@@ -1,0 +1,26 @@
+{
+  "name": "mtal-acik-kampus",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Çoklu MTAL bölümü (Sağlık Hizmetleri, Elektrik-Elektronik Teknolojisi, Muhasebe ve Finansman, Bilişim/Ortak) destekleyen sunucusuz, PWA tabanlı açık kaynak çalışma kampüsü altyapısı.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "validate:data": "node scripts/validate-data.mjs",
+    "build:manifest": "node scripts/build-manifest.mjs",
+    "build:glossary": "node scripts/build-glossary.mjs",
+    "build:data": "node scripts/build-manifest.mjs && node scripts/build-glossary.mjs && node scripts/validate-data.mjs"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.0.0",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4"
+  }
+}
