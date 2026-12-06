@@ -1,0 +1,338 @@
+{
+  "id": "12-elektrik-elektronik-aydinlatma-ve-kontrolu-u7",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Aydınlatma ve Kontrolü",
+  "subjectSlug": "aydinlatma-ve-kontrolu",
+  "branches": [
+    "elektrik-tesisatlari-ve-dagitim"
+  ],
+  "unitNumber": 7,
+  "title": "LED'lerde Verimlilik",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Aydınlatma Ve Kontrolü 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/AYDINLATMA VE KONTROLÜ 11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "372-411",
+    "chapter": "7. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "LED Çipinde Verimlilik (SMD ve Power LED'ler)",
+      "coreIdea": "LED çip verimliliği, çipin tükettiği birim elektrik gücü başına ürettiği ışık akısıdır (lm/W) ve çip teknolojisi, çalışma akımı ile jonksiyon sıcaklığına bağlıdır.",
+      "detailedExplanation": "Aydınlatma sistemlerinde toplam verimliliğin ilk halkası LED çipidir. Günümüzde aydınlatmada başlıca iki çip paket yapısı öne çıkar: SMD (Surface Mount Device - Yüzey Montajlı) LED'ler (2835, 3528, 5050, 5630 vb.) ince ve düz yapıları sayesinde PCB üzerine otomatik dizilir, düşük-orta güçte geniş açılı aydınlatma sağlar ve yüksek verim (120–180 lm/W çip düzeyi) sunar. Power LED'ler (ve COB - Chip on Board modüller) ise tek noktadan yüksek ışık akısı üretir, mercek/reflektör ile odaklanmaya uygundur ve projektör, sokak armatürü, high-bay gibi güçlü uygulamalarda kullanılır. LED çipinin verimliliği çalışma akımı arttıkça bir noktaya kadar artsa da aşırı akımda 'verim düşüşü (efficiency droop)' ve ısınma nedeniyle lm/W değeri azalır; bu nedenle çipler nominal akımının biraz altında sürüldüğünde çok daha yüksek verim ve uzun ömür elde edilir.",
+      "bulletPoints": [
+        "SMD LED kodları (2835, 5050 vb.) kılıfın milimetrenin onda biri cinsinden en ve boy ölçüsünü verir (ör. 2,8×3,5 mm).",
+        "Power LED ve COB LED'ler dar alandan yüksek ışık akısı sağlayarak optik lenslerle odaklamaya uygundur.",
+        "LED çip verimliliği (lm/W) jonksiyon sıcaklığı yükseldikçe azalır.",
+        "Çiplerin aşırı akım yerine nominal veya hafif düşük akımda sürülmesi ışıksal verimi artırır.",
+        "Soğuk beyaz çipler genellikle aynı serideki sıcak beyaz çiplerden biraz daha yüksek lm/W değerine sahiptir."
+      ],
+      "examTip": "SMD kılıf kodlarının (2835 = 2,8×3,5 mm; 5050 = 5,0×5,0 mm) fiziksel boyutları gösterdiğini ve aşırı akım/sıcaklığın LED çip verimini düşürdüğünü unutma.",
+      "commonMistakes": [
+        "Bir LED çipine daha fazla akım vererek verimliliğinin (lm/W) de sonsuza kadar artacağını sanmak (lümen artar ama lm/W verimi düşer ve çip ısınır).",
+        "SMD 5050 ile 2835'in sadece parlaklık kodu olduğunu düşünmek (boyut kodudur)."
+      ],
+      "realWorldExample": "Bir armatür üreticisi 1 W kapasiteli 2835 SMD LED'leri 0,5 W seviyesinde sürerek hem jonksiyon sıcaklığını düşük tutar hem de 160 lm/W üzerinde yüksek sistem verimliliği yakalar.",
+      "textDiagram": "+--------------------+-------------------------------------+\n| LED CIP TIPI       | OZELLIK VE KULLANIM                 |\n+--------------------+-------------------------------------+\n| SMD (2835 / 5050)  | Yuzey montaj, genis aci, panel/serit|\n| Power LED          | Yuksek guc, lens uyumlu, projektor  |\n| COB LED            | Coklu cip tek yuzeyde, yuksek lumen |\n+--------------------+-------------------------------------+"
+    },
+    {
+      "heading": "LED Modülünde Verimliliği Etkileyen Faktörler ve Hesabı",
+      "coreIdea": "LED modülünün gerçek verimi yalnızca çiplerin değil, akım sınırlama dirençleri ve PCB bakır yollarının harcadığı kayıp güçlerin de hesaba katılmasıyla bulunur.",
+      "detailedExplanation": "Şerit LED veya sabit gerilimli modüllerde çip kataloğundaki yüksek verimlilik değerine birebir ulaşılamaz. Çünkü modül üzerinde LED çiplerine ek olarak akımı sınırlayan SMD dirençler ve bakır iletken yollar da elektriksel güç harcar ve ısı üretir. Örneğin 12 V'luk bir şerit LED grubunda 3 adet 3,1 V'luk LED seri bağlıysa toplam 9,3 V LED'ler üzerinde düşer; kalan 2,7 V ise seri ön direnç üzerinde ısıya dönüşür (yaklaşık %22,5 kayıp sadece dirençte harcanır). Ayrıca farklı uzunluktaki şeritlerin ölçümü karşılaştırılabilir olması için standart 1 metre uzunluk baz alınarak yapılır. Modül verimliliği hesabı şu şekildedir: η_modül = Φ_modül (lm) / P_toplam (W); burada P_toplam = P_LED + P_direnç + P_iletken toplamıdır. Sabit akım modüllerinde seri ön direnç bulunmadığından direnç kaybı yoktur ve modül verimi sabit gerilim şeritlere göre daha yüksektir.",
+      "bulletPoints": [
+        "Şerit LED'lerde akım sınırlayan SMD dirençler ve PCB bakır yolları ek güç kaybı (ısı) oluşturur.",
+        "Modül verimliliği = Toplam Modül Işık Akısı (lm) / Modülün Çektiği Toplam Güç (W).",
+        "Şerit LED verimliliği karşılaştırması için standart 1 metre referans uzunluk baz alınır.",
+        "24 V şerit LED'lerde seri LED sayısı daha fazla (ör. 6-7 adet) olduğu için direnç üzerindeki kayıp oranı 12 V'a göre daha düşüktür.",
+        "Sabit akım modüllerinde ön direnç olmadığı için modül verimliliği en yüksek düzeydedir."
+      ],
+      "examTip": "Şerit LED verimlilik hesabında sadece LED çip gücünün değil, ön dirençlerin ve iletken yolların harcadığı toplam gücün paydaya yazılması gerektiğini unutma!",
+      "commonMistakes": [
+        "12 V şerit LED'deki ön dirençlerin güç harcamadığını varsayıp çip verimini doğrudan şerit verimi sanmak.",
+        "Farklı uzunluklardaki şeritleri metre başına normalize etmeden karşılaştırmak."
+      ],
+      "realWorldExample": "1 metresi 12 V DC'de 1 A akım (P = 12 W) çeken bir şerit LED 1080 lümen ışık veriyorsa, ön direnç ve yol kayıpları dâhil modül verimliliği η = 1080 / 12 = 90 lm/W olarak hesaplanır.",
+      "textDiagram": "  [12V Giris] -> [On Direnc Kaybi] -> [3x LED Isik] -> [Bakir Yol Kaybi]\n  -----------------------------------------------------------------------\n  Modul Verimi (lm/W) = Toplam Lumen / (P_led + P_direnc + P_iletken)"
+    },
+    {
+      "heading": "LED Sürücülerinde ve Komple Armatürlerde Sistem Verimliliği",
+      "coreIdea": "Komple bir LED armatürün sistem verimliliği; LED modül verimi, sürücü verimi (%85-%92) ve optik difüzör/lens geçirgenlik veriminin çarpımıyla belirlenir.",
+      "detailedExplanation": "Aydınlatma projesinde şebekeden çekilen her Watt'ın ne kadarının kullanılabilir ışığa dönüştüğünü anlamak için sistem (armatür) verimliliğine bakılır. İlk olarak LED sürücüsü şebeke 230 V AC'yi DC'ye çevirirken anahtarlama ve doğrultma kayıpları yaşar; kaliteli bir LED sürücüsünün verimi η_sürücü = P_çıkış(DC) / P_giriş(AC) olup genellikle %85 ile %93 arasındadır. İkinci olarak LED modülünden çıkan ışığın bir kısmı armatürün önündeki buzlu/opal difüzör, cam veya lens tarafından emilir ya da yansıtılır; buna optik verim (LOR - Light Output Ratio) denir ve şeffaf camda %90+ iken yoğun opal difüzörde %75-%85 civarındadır. Dolayısıyla komple armatürün sistem etkinlik faktörü: η_sistem = Φ_armatür / P_şebeke(AC) formülüyle hesaplanır. Enerji verimliliğini artırmak için yüksek verimli çip + sabit akım sürücü + düşük kayıplı optik lens + etkin soğutma birlikte tasarlanmalıdır.",
+      "bulletPoints": [
+        "Sürücü verimi: η_sürücü = P_çıkış(DC) / P_giriş(AC) (ör. 36 W çıkış / 40 W giriş = %90).",
+        "Optik verim (LOR): Difüzör, cam ve reflektörün ışığı dışarı iletme oranıdır.",
+        "Armatür sistem verimliliği: Armatürden dışarı çıkan gerçek lümenin şebekeden çekilen AC güce oranıdır.",
+        "Kirli veya sararmış armatür camları optik verimi düşürdüğü için periyodik temizlik enerji tasarrufu sağlar.",
+        "Yüksek verimli sistemler daha az elektrik tüketir ve bina soğutma yükünü (klima) azaltır."
+      ],
+      "examTip": "Çip verimi ile armatür sistem verimi arasındaki farkı bil: Armatür sistem verimi sürücü kayıplarını ve difüzör/optik kayıplarını da içerdiği için her zaman çip veriminden düşüktür.",
+      "commonMistakes": [
+        "Armatür kutusuna yalnızca içindeki çıplak LED çipinin 160 lm/W değerini yazıp sürücü ve cam kayıplarını gizlemek.",
+        "Sürücü verimini %100 kabul ederek şebekeden çekilen gücü hesaplamak."
+      ],
+      "realWorldExample": "Çıplak LED modülü 36 W güçte 4680 lm (130 lm/W) üretiyor; sürücü %90 verimle şebekeden 40 W çekiyor ve opal difüzör ışığın %85'ini geçiriyorsa armatür çıkışı 3978 lm ve sistem verimliliği 3978 / 40 = 99,45 lm/W olur.",
+      "textDiagram": "  [Sebeke AC: 40W] -> [Surucu (%90)] -> [Modül: 36W, 4680 lm]\n                                               |\n                                      [Difuzor (%85 Optik)]\n                                               v\n                        Armatur Cikisi: 3978 lm (Sistem: 99,4 lm/W)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "SMD LED",
+      "definition": "Baskı devre kartı yüzeyine doğrudan lehimlenen (Surface Mount Device) kompakt LED çip paketi (2835, 5050 vb.)."
+    },
+    {
+      "term": "COB LED (Chip on Board)",
+      "definition": "Çok sayıda LED çipinin tek bir altlık üzerine yoğun şekilde dizilip ortak fosfor tabakasıyla kaplandığı yüksek güçlü modül."
+    },
+    {
+      "term": "Sürücü Verimliliği",
+      "definition": "LED sürücünün çıkışına verdiği DC gücün şebekeden çektiği AC güce oranı (P_çıkış / P_giriş)."
+    },
+    {
+      "term": "Optik Verim (LOR)",
+      "definition": "Armatür içindeki lambanın/modülün ürettiği ışığın difüzör, lens ve reflektörden geçerek dışarı çıkabilen yüzdesi."
+    },
+    {
+      "term": "Sistem Verimliliği",
+      "definition": "Sürücü ve optik kayıplar dâhil komple armatürden çıkan net ışık akısının şebekeden çekilen toplam AC güce oranı (lm/W)."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "SMD 2835 ve SMD 5050 LED kodlarındaki sayılar neyi ifade eder?",
+      "back": "LED paketinin milimetrenin onda biri cinsinden fiziksel boyutlarını (2,8×3,5 mm ve 5,0×5,0 mm).",
+      "hint": "Fiziksel kılıf ölçüsü",
+      "tag": "SMD"
+    },
+    {
+      "front": "Şerit LED'lerin verimlilik hesabı yapılırken sadece LED çiplerinin gücü mü dikkate alınır?",
+      "back": "Hayır; akım sınırlayan ön dirençlerin ve PCB bakır yollarının harcadığı kayıp güçler de toplam güce eklenir.",
+      "hint": "Toplam çekilen güç",
+      "tag": "Verimlilik"
+    },
+    {
+      "front": "LED sürücüsünün verimliliği nasıl hesaplanır?",
+      "back": "η_sürücü = (Çıkış DC Gücü / Giriş AC Gücü) × 100.",
+      "hint": "P_out / P_in",
+      "tag": "Formül"
+    },
+    {
+      "front": "Bir LED armatürün sistem verimliliği neden içindeki çıplak LED çipinin verimliliğinden daha düşüktür?",
+      "back": "Çünkü sürücüdeki elektriksel dönüşüm kayıpları, sıcaklık artışı ve difüzör/lens optik kayıpları toplam ışık verimini düşürür.",
+      "hint": "Sürücü + Optik kayıplar",
+      "tag": "Sistem"
+    },
+    {
+      "front": "Şerit LED modüllerinde verimlilik karşılaştırması yapılırken genellikle hangi standart uzunluk baz alınır?",
+      "back": "1 metre standart uzunluk baz alınır.",
+      "hint": "Birim metre",
+      "tag": "Ölçüm"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "LED çipinin jonksiyon sıcaklığı arttıkça ışıksal verimi (lm/W) yükselir.",
+      "isTrue": false,
+      "explanation": "Sıcaklık arttıkça LED çipinin ışık akısı ve verimliliği düşer, ömrü kısalır."
+    },
+    {
+      "statement": "Sabit gerilimli şerit LED'lerde akım sınırlama dirençleri güç harcadığı için modül verimliliğini bir miktar düşürür.",
+      "isTrue": true,
+      "explanation": "Ön dirençler üzerinde düşen gerilim ısıya dönüşerek elektriksel kayıp yaratır."
+    },
+    {
+      "statement": "Bir LED sürücüsü şebekeden 50 W çekip çıkışına 45 W DC veriyorsa sürücü verimliliği %90'dır.",
+      "isTrue": true,
+      "explanation": "45 / 50 = 0,90 (%90) verimlilik bulunur."
+    },
+    {
+      "statement": "Opal (buzlu) difüzörlü bir armatürün optik verimi, çıplak LED modülünün ışık çıkışının %100'üne eşittir.",
+      "isTrue": false,
+      "explanation": "Difüzör ışığın bir kısmını soğurup geri yansıttığı için optik verim %100'ün altındadır."
+    },
+    {
+      "statement": "Sabit akım LED modüllerinde seri ön direnç bulunmadığından modül verimliliği sabit gerilim şeritlere göre daha yüksektir.",
+      "isTrue": true,
+      "explanation": "Akım sürücü tarafından doğrudan kontrol edildiği için direnç üzerinde ısı kaybı oluşmaz."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Baskı devre kartı yüzeyine doğrudan lehimlenen 2835, 5050 gibi kılıf tiplerine ____ LED denir.",
+      "answer": "SMD",
+      "acceptableAnswers": [
+        "smd",
+        "Yüzey montajlı"
+      ],
+      "hint": "Surface Mount Device",
+      "explanation": "SMD LED'ler yüzey montaj teknolojisiyle PCB'ye otomatik dizilir."
+    },
+    {
+      "prompt": "LED sürücünün çıkışında verdiği DC gücün şebekeden çektiği AC güce oranına ____ verimliliği denir.",
+      "answer": "sürücü",
+      "acceptableAnswers": [
+        "Sürücü",
+        "güç kaynağı"
+      ],
+      "hint": "AC/DC dönüşüm verimidir.",
+      "explanation": "Sürücü verimliliği ne kadar yüksekse güç kaynağındaki ısınma o kadar az olur."
+    },
+    {
+      "prompt": "Şerit LED modüllerinin ışık akısı ve güç tüketimi karşılaştırılırken standart olarak ____ metre uzunluk baz alınır.",
+      "answer": "1",
+      "acceptableAnswers": [
+        "bir",
+        "1 m"
+      ],
+      "hint": "Birim metredir.",
+      "explanation": "1 metre referansı farklı şeritlerin adil karşılaştırılmasını sağlar."
+    },
+    {
+      "prompt": "Armatür içindeki LED modülünden çıkan ışığın difüzör ve camdan geçerek dışarı ulaşabilen oranına ____ verim denir.",
+      "answer": "optik",
+      "acceptableAnswers": [
+        "Optik",
+        "LOR"
+      ],
+      "hint": "Işık geçirgenlik verimidir.",
+      "explanation": "Optik verim (LOR) armatür camı ve reflektör tasarımına bağlıdır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "SMD 2835",
+      "right": "2,8 × 3,5 mm yüzey montaj LED kılıfı",
+      "hint": "Kılıf boyutu"
+    },
+    {
+      "left": "COB LED",
+      "right": "Tek altlıkta yoğun çoklu çip paketi",
+      "hint": "Spot/Projektör"
+    },
+    {
+      "left": "Ön Direnç Kaybı",
+      "right": "Sabit gerilim şerit LED'lerde ısı kaybı",
+      "hint": "Modül verimini düşürür"
+    },
+    {
+      "left": "Sürücü Verimi",
+      "right": "P_çıkış(DC) / P_giriş(AC)",
+      "hint": "Genelde %85-%93"
+    },
+    {
+      "left": "Optik Verim (LOR)",
+      "right": "Difüzör ve lens ışık geçirgenliği",
+      "hint": "Armatür verimi"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir LED sürücüsü şebekeden 40 W aktif güç çekmekte ve çıkışındaki LED modülüne 34 W DC güç aktarmaktadır. Bu sürücünün verimliliği yüzde kaçtır?",
+      "options": [
+        "%75",
+        "%85",
+        "%90",
+        "%95"
+      ],
+      "correctIndex": 1,
+      "explanation": "η = (34 / 40) × 100 = %85 olarak hesaplanır."
+    },
+    {
+      "question": "1 metresi 24 W güç çeken bir şerit LED modülü 2400 lümen ışık akısı üretmektedir. Bu şerit LED'in modül etkinlik faktörü kaç lm/W'tır?",
+      "options": [
+        "50 lm/W",
+        "100 lm/W",
+        "120 lm/W",
+        "240 lm/W"
+      ],
+      "correctIndex": 1,
+      "explanation": "2400 lm / 24 W = 100 lm/W bulunur."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi komple bir LED armatürün sistem verimliliğini artırmak için yapılması gereken doğru bir uygulamadır?",
+      "options": [
+        "Işık geçirgenliği düşük kalın koyu difüzör kullanmak",
+        "Yüksek verimli sürücü, etkin soğutucu ve yüksek geçirgenlikli optik lens kullanmak",
+        "LED çiplerini maksimum akım sınırının üzerinde sürmek",
+        "Alüminyum PCB yerine havasız plastik kutu kullanmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yüksek sürücü verimi, iyi soğutma ve düşük kayıplı optik tasarım armatürün toplam lm/W verimini yükseltir."
+    },
+    {
+      "question": "Sabit akım LED modüllerinin sabit gerilim şerit LED'lere göre daha yüksek modül verimine sahip olmasının temel nedeni nedir?",
+      "options": [
+        "Üzerlerinde güç harcayan akım sınırlama ön dirençlerinin bulunmaması",
+        "Bakır yollarının daha ince olması",
+        "Doğrudan 230 V AC ile çalışmaları",
+        "Soğutucuya ihtiyaç duymamaları"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sabit akım modüllerinde akım sürücü tarafından düzenlendiği için ön direnç üzerinde ısı kaybı oluşmaz."
+    },
+    {
+      "question": "Bir LED çipine nominal akımının çok üzerinde akım verilmesi durumunda aşağıdakilerden hangisi gözlenir?",
+      "options": [
+        "Jonksiyon sıcaklığı artar, çip verimliliği (lm/W) düşer ve ömrü kısalır",
+        "Çip soğur ve ömrü iki katına çıkar",
+        "Çip AC gerilim üretmeye başlar",
+        "Optik difüzör kaybı sıfırlanır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Aşırı akım verim düşüşüne (droop) ve aşırı ısınmaya yol açarak LED ömrünü kısaltır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir LED armatürün şebekeden ortama kadar olan verimlilik zincirini enerji akış sırasına göre diziniz.",
+      "items": [
+        "Şebeke 230 V AC giriş gücü (P_AC)",
+        "LED sürücü dönüşüm verimi (AC -> DC)",
+        "LED PCB modülü verimi (çip + varsa direnç/iletken kayıpları)",
+        "Armatür optik verimi (difüzör/lens çıkışı -> net lümen)"
+      ],
+      "explanation": "Enerji sırasıyla sürücüden, LED modülünden ve armatür optiğinden geçerek ortama ulaşır."
+    },
+    {
+      "prompt": "1 metrelik bir şerit LED'in modül verimliliğini laboratuvarda ölçme adımlarını sıralayınız.",
+      "items": [
+        "Şerit LED'den 1 metrelik numune kesip sabit gerilim kaynağına bağla.",
+        "Giriş gerilimini ve çekilen akımı ölçerek toplam elektriksel gücü (W) hesapla.",
+        "Entegre küre veya fotometre ile 1 metrelik şeridin toplam ışık akısını (lm) ölç.",
+        "Toplam ışık akısını toplam güce bölerek modül verimliliğini (lm/W) kaydet."
+      ],
+      "explanation": "Numune hazırlığı -> Elektriksel güç ölçümü -> Işık akısı ölçümü -> Oranlama sırası izlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Katalogdaki Çip Verimi ile Armatür Verimi Farkı",
+      "scenario": "Bir belediye ihalesinde firma, armatür içinde kullanılan LED çipinin kataloğunda '160 lm/W' yazdığını belirterek komple armatürün de 160 lm/W verimli olduğunu iddia etmiştir. Ancak akredite testte armatür 115 lm/W çıkmıştır.",
+      "question": "Bu farkın teknik açıklaması nedir?",
+      "options": [
+        "160 lm/W yalnızca ideal soğutmalı çıplak çip değeridir; sürücü kaybı (%10), sıcaklık artışı ve difüzör cam kaybı (%15) komple armatür verimini 115 lm/W seviyesine düşürmüştür",
+        "Test laboratuvarı lüksmetre yerine meger kullanmıştır",
+        "230 V şebekede frekans 50 Hz olduğu için düşmüştür",
+        "Armatürün IK10 olması lümeni yarıya indirir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Armatür sistem verimi her zaman sürücü verimi, termal kayıplar ve optik (difüzör/lens) kayıplar düşüldükten sonraki gerçek çıkış değeridir."
+    },
+    {
+      "title": "Kirli Armatür Camlarının Verime Etkisi",
+      "scenario": "Bir marangoz ve tekstil atölyesinde tavan yüksekliğindeki LED high-bay armatürlerin 2 yıl sonra çalışma masalarında %30 daha az aydınlık düzeyi (lüks) verdiği ölçülmüştür.",
+      "question": "İlk kontrol ve bakım müdahalesi ne olmalıdır?",
+      "options": [
+        "Armatür cam/lens yüzeylerindeki toz ve talaş birikintisi temizlenmeli, ardından lüksmetre ile ölçüm tekrarlanmalıdır",
+        "Tüm sürücüler 24 V sabit gerilimle değiştirilmelidir",
+        "Tavan yüksekliği düşürülmelidir",
+        "Tüm armatürlere ek ön direnç bağlanmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tozlu atölyelerde armatür optik yüzeyinin kirlenmesi optik verimi (LOR) hızla düşürür; temizlik sonrası aydınlık düzeyi büyük ölçüde geri kazanılır."
+    }
+  ]
+}

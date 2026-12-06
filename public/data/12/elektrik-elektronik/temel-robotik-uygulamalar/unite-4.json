@@ -1,0 +1,403 @@
+{
+  "id": "12-elektrik-elektronik-temel-robotik-uygulamalar-u4",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Temel Robotik Uygulamalar",
+  "subjectSlug": "temel-robotik-uygulamalar",
+  "unitNumber": 4,
+  "title": "Robotik Sistem Tasarımı ve Montajı",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Temel Robotik Uygulamalar 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TEMEL ROBOTİK UYGULAMALAR_11-12 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "102-145",
+    "chapter": "4. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "V Modeli Tasarım Süreci, Gereksinim Analizi ve Sistem Mimarisi",
+      "coreIdea": "V Modeli robotik geliştirmenin her tasarım basamağını (gereksinim, sistem, bileşen, gerçekleştirim) kendi doğrulama testiyle (birim, sistem, entegrasyon, kabul) eşleştirerek hataların erken yakalanmasını sağlar.",
+      "detailedExplanation": "Robotik sistem tasarımı mekanik, elektrik-elektronik ve gömülü yazılım disiplinlerinin eş zamanlı çalıştığı mühendislik sürecidir. Bu çok disiplinli yapıyı yönetmek için kullanılan en klasik yaşam döngüsü modeli 'V Modeli'dir. V Modelinin sol kolu yukarıdan aşağıya tasarım aşamalarını, sağ kolu ise aşağıdan yukarıya test ve doğrulama aşamalarını eşleştirir: (1) Gereksinim Analizi <-> Kabul Testi: Robotun görevi, ortamı, hız sınırı (ör. 0,5 m/s), ağırlık/taşıma kapasitesi (~500 g), pil ömrü (≥1 saat), eyleyici, algılayıcı, kontrolcü ve güvenlik riskleri belirlenir; en sonda kabul testinde bu şartların tamamı doğrulanır. (2) Sistem Tasarımı <-> Entegrasyon Testi: Güç dağıtımı, kontrolcü, sürücü, sensörler ve mekanik gövdenin genel blok diyagramı ve mimarisi çizilir; entegrasyon testinde tüm alt sistemler donanım+yazılım birlikte denenir. (3) Bileşen Tasarımı <-> Sistem Doğrulama: Motor sürücü, algılayıcı kartı, güç koruma ve yazılım modülleri ayrıntılı tasarlanır; sistem doğrulamada parçalar arası sinyal/güç uyumu kontrol edilir. (4) Gerçekleştirim (Uygulama) <-> Birim Testi: PCB üretilir, mekanik gövde imal edilir, kod yazılır ve her bileşen (L298, IR, güç bloğu, MCU) önce tek başına birim testine alınır. Test başarısız olduğunda tüm sistemi rastgele sökmek yerine hatanın kaynaklandığı ilgili tasarım aşamasına geri dönülür.",
+      "bulletPoints": [
+        "V Modelinin temel amacı: Geliştirme (sol kol) ve test/doğrulama (sağ kol) aşamalarını bire bir eşleştirmektir.",
+        "Sol kol: Gereksinim Analizi -> Sistem Tasarımı -> Bileşen Tasarımı -> Gerçekleştirim (Uygulama).",
+        "Sağ kol: Birim Testi -> Sistem Doğrulama -> Entegrasyon Testi -> Kabul Testi.",
+        "Bir test başarısız olursa en doğru mühendislik yaklaşımı hatanın kaynaklandığı tasarım aşamasına geri dönmektir.",
+        "Gereksinim analizi sonrası tüm güç ve sinyal yollarını gösteren donanım blok diyagramı çizilir."
+      ],
+      "examTip": "V Modeli eşleştirmelerini kesin bil: Gerçekleştirim -> Birim Testi; Bileşen -> Sistem Doğrulama; Sistem -> Entegrasyon; Gereksinim -> Kabul Testi. Ve unutma: Test kalırsa hatanın kaynaklandığı aşamaya dönülür!",
+      "commonMistakes": [
+        "Birim testini yapmadan tüm parçaları birleştirip doğrudan kabul testine geçmek (hata çıktığında kaynağını bulmak çok zorlaşır).",
+        "Sadece yazılımın hatasız olmasının robotun tüm performansını garanti edeceğini düşünmek (mekanik, güç ve elektronik uyum şarttır)."
+      ],
+      "realWorldExample": "İki tekerlekli eğitim robotunda önce L298 sürücü ve TCRT5000 sensör tek tek birim testinden geçirilir, ardından kartla birleştirilip entegrasyon testi yapılır ve son olarak siyah bantlı parkurda 1 saatlik kabul testi gerçekleştirilir.",
+      "textDiagram": "+--------------------------------------------------------------+\n|             ROBOTİK TASARIMDA V MODELİ YAŞAM DÖNGÜSÜ         |\n+--------------------------------------------------------------+\n|  Gereksinim Analizi  <===================>  Kabul Testi      |\n|     \\                                          /             |\n|      Sistem Tasarımı  <=================>  Entegrasyon Testi |\n|         \\                                  /                 |\n|          Bileşen Tasarımı  <=======>  Sistem Doğrulama       |\n|             \\                          /                     |\n|              Gerçekleştirim  <==>  Birim Testi               |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Bileşen Seçimi, Batarya Çalışma Süresi Hesabı ve Li-ion Güvenliği",
+      "coreIdea": "Motor torku, L298 akım kapasitesi, ATmega328P pin/bellek özellikleri ve 2S 18650 Li-ion batarya enerjisi (Wh) mühendislik hesabıyla doğrulanmalı; Li-ion pillerde aşırı şarj/deşarj ve termal kaçak riskine karşı katı güvenlik önlemleri uygulanmalıdır.",
+      "detailedExplanation": "Örnek eğitim robotunda her bileşen gereksinimlere göre sayısal olarak doğrulanır: (1) Eyleyici (TT Motor, 1:48 dişli, 6 V): 65 mm tekerlekle ~250 RPM boşta devir (~0,85 m/s hız > 0,5 m/s gereksinimi) ve ~0,098 Nm tork (gereken 0,0081 Nm'nin üzerinde güvenlik payı) sağlar; yük altında akımı 450–600 mA, kilitli rotor akımı 0,8–1,5 A'dir. (2) Batarya (2× seri 18650 Li-ion, 3,7 V, 2000 mAh = 2,0 Ah): Toplam nominal gerilim 7,4 V, teorik enerji E = 7,4 V × 2,0 Ah = 14,8 Wh'tir. İç kayıplar ve güvenli kullanım nedeniyle %70 kullanılabilirlik alınırsa E_kull ≈ 14,8 × 0,7 = 10,4 Wh bulunur. İki motor 0,45–0,60 A çektiğinde güç P = 7,4 × 0,45 = 3,33 W ile 4,44 W arası olur ve çalışma süresi t = E_kull / P = 10,4 / 3,33 ≈ 3,1 saat ile 2,3 saat arası çıkar (>1 saat gereksinimi). (3) Motor Sürücü (L298 çift H-köprüsü): 5–35 V besleme, kanal başı 1 A sürekli / 2 A tepe akım sağlar; Darlington çıkış yapısı nedeniyle belirgin gerilim düşümü ve 70–80 °C ısınma riski dikkate alınmalıdır. (4) Sensör ve Kontrolcü: TCRT5000 (3,3–5 V, 2–15 mm algılama) ve ATmega328P modül (5 V çalışma, 7–12 V Vin, 14 dijital [6 PWM], 8 analog [10-bit], 32 KB Flash [2 KB bootloader], 2 KB SRAM, 1 KB EEPROM, 16 MHz, pin başı güvenli 20 mA / maks. 40 mA). (5) Kritik Li-ion Güvenliği: 2S pakette 8,4 V üzeri aşırı şarj yangın/patlama, 6,0 V altı aşırı deşarj (hücre başı < 3,0 V) kalıcı hasar, 45 °C üzeri ise termal kaçak riski doğurur. Pil aniden ısınır veya şişerse İLK ADIM: Güç/şarjı derhâl kesip paketi sistemden ayırmak! Alev varsa ABC/CO2/Halon söndürücüyle bastırılıp bol suyla uzun süre soğutulur, yanmaz kaba alınır, duman solunmadan havalandırılır ve 112 aranır (hücre ASLA delinmez!).",
+      "bulletPoints": [
+        "Batarya enerji ve süre hesabı: E = V × Ah; kullanılabilir enerji ≈ %70; çalışma süresi t = E_kull / (V × I).",
+        "2S 18650 Li-ion güvenli gerilim penceresi: 6,0 V (hücre başı 3,0 V) ile 8,4 V (hücre başı 4,2 V) arasıdır; >45 °C termal kaçak riskidir.",
+        "L298 çift H-köprüsü kanal başı 1 A sürekli / 2 A tepe akım verir; Darlington düşümü nedeniyle ısınmaya dikkat edilmelidir.",
+        "ATmega328P: 16 MHz, 32 KB Flash, 2 KB SRAM, 1 KB EEPROM, 14 dijital (6 PWM), 8 analog (10-bit), pin başı güvenli 20 mA.",
+        "Pil şişmesi/aşırı ısınmasında İLK adım güç/şarjı derhâl kesmek ve paketi ayırmaktır; hücre kesinlikle delinmez!"
+      ],
+      "examTip": "Li-ion acil durum sorusunu kaçırma: 'Pil aniden ısınıyor ve şişiyor -> İlk yapılacak işlem = Güç/şarjı derhâl kesip paketi sistemden ayırmak!' Ayrıca pil süresi formülü `t = (V × Ah × 0,7) / (V × I)` pratik hesaplarda çok işe yarar.",
+      "commonMistakes": [
+        "Şişmiş bir Li-ion pilin gazını tahliye etmek için hücresini delmeye çalışmak (anında şiddetli yangın ve zehirli gaz patlamasına yol açar!).",
+        "L298 çıkışında motorlara pil geriliminin tamamının kayıpsız ulaştığını sanmak (Darlington transistör yapısı nedeniyle ~1,5–2 V gerilim düşümü oluşur)."
+      ],
+      "realWorldExample": "İki adet 2800 mAh (2,8 Ah) 18650 Li-ion pil seri bağlandığında (7,4 V) teorik enerji 20,72 Wh, %70 kullanılabilir enerji 14,5 Wh olur; 0,5 A (3,7 W) çeken robot yaklaşık 3,9 saat kesintisiz çalışır.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      2S 18650 LI-ION BATARYA HESABI VE GÜVENLİK SINIRLARI    |\n+--------------------------------------------------------------+\n|  Gerilim: 2 × 3,7 V = 7,4 V   |  Aşırı Şarj (>8,4 V): YANGIN |\n|  Enerji : E = V × Ah × 0,70   |  Güvenli    (6,0–8,4 V): OK  |\n|  Süre   : t = E_kull / (V·I)  |  Aşırı Deşarj (<6,0 V): HASAR|\n|                               |  Termal Kaçak (>45 °C): RİSK |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Şematik Çizim İlkeleri, Koruma Devreleri ve Batarya Gerilim İzleme",
+      "coreIdea": "Profesyonel şematik çizimde sinyal soldan sağa, güç yukarıdan aşağıya akar; robot ana kartı PTC sigorta, 1N5400 ters kutup diyotu, 100 nF dekuplaj kondansatörleri ve dirençli gerilim bölücüyle korunur.",
+      "detailedExplanation": "Şematik çizim, devrenin üretim ve bakım dilidir; uluslararası standartlarda şu kurallar uygulanır: (1) Sinyal akışı soldan sağa (girişler solda, çıkışlar sağda), güç dağıtımı yukarıdan aşağıya (besleme rayları üstte, GND altta) çizilir. (2) Her eleman benzersiz referans kodu (R1, C1, D1, U1) ve değer/paket bilgisi taşır; takılmayacak parçalar DNP/DNI olarak işaretlenir. (3) Bağlantılar 90° dik hatlarla çizilir, dört yollu kesişimden kaçınılır, gerçek bağlantı dolu düğüm noktasıyla gösterilir; analog (AGND) ve sayısal (DGND) topraklar ayrılıp tek noktada birleştirilir. (4) MEB robotik ana kart şemasında güç girişi üçlü korumaya sahiptir: ~1,35 A kendiliğinden resetlenen PTC sigorta (aşırı akımda ısınıp direncini yükselterek akımı sınırlar, arıza geçince normale döner), seri bağlı 1N5400 diyot (pillerin ters takılmasına karşı ters kutup koruması — ileri yönde ~0,7 V düşüm yapar) ve açma-kapama anahtarı. (5) Pil gerilimini 5 V'luk MCU'ya zarar vermeden izlemek için iki eşit dirençten (R1 = R2 = 10 kΩ) oluşan gerilim bölücü kurulur ve orta noktası 100 nF filtre kondansatörüyle ADC pinine verilir; bu sayede ADC pil geriliminin yarısını ölçer ve yazılımda `Vbat = ADC_degeri * (5.0 / 1023.0) * 2.0` formülüyle gerçek pil gerilimi hesaplanarak düşük gerilim koruması yapılır. Ayrıca MCU'nun VCC–GND uçları arasına ani akım darbelerini bastırmak için 100 nF dekuplaj kondansatörü yerleştirilir.",
+      "bulletPoints": [
+        "Şematik akış kuralı: Sinyal soldan sağa, güç yukarıdan aşağıya (besleme üstte, GND altta); dört yollu kesişim yapılmaz.",
+        "PTC sigorta (1,35 A): Aşırı akımda ısınarak direncini artırıp akımı keser, arıza giderilince kendiliğinden eski hâline döner.",
+        "1N5400 diyot: Pilin ters kutupta bağlanmasına karşı devreyi korur (multimetre diyot testinde ileri yönde 0,6–0,8 V verir).",
+        "Gerilim bölücü (R1 = R2 = 10 kΩ): 7,4 V bataryayı 5 V ADC sınırına indirir; `Vbat = ADC * (5.0 / 1023.0) * 2`.",
+        "100 nF dekuplaj kondansatörleri MCU beslemesindeki ve ADC ölçüm hattındaki ani salınımları sönümler."
+      ],
+      "examTip": "Batarya ölçüm formülü `Vbat = ADC * (5 / 1023) * 2` (eşit iki dirençli gerilim bölücü) ve `PTC sigorta = kendini yenileyen aşırı akım koruması`, `1N5400 = ters kutup koruması` eşleştirmelerini mutlaka bil!",
+      "commonMistakes": [
+        "7,4 V veya 8,4 V lityum pil hattını gerilim bölücü kullanmadan doğrudan 5 V'luk ATmega328P analog giriş pinine bağlamak (ADC pinini ve mikrodenetleyiciyi yakar!).",
+        "PTC sigortanın tek kullanımlık cam sigorta gibi yandıktan sonra değiştirilmesi gerektiğini sanmak (PTC soğuyunca otomatik normale döner)."
+      ],
+      "realWorldExample": "İki 18650 pilin voltajı 6,4 V'a düştüğünde gerilim bölücü ADC pinine 3,2 V verir (ADC ≈ 655); yazılım `Vbat < 6.5 V` algıladığında motorları durdurup LED'i yakarak pilleri aşırı deşarjdan korur.",
+      "textDiagram": "+--------------------------------------------------------------+\n|       ROBOT ANA KARTI GÜÇ KORUMA VE GERİLİM ÖLÇÜMÜ           |\n+--------------------------------------------------------------+\n|  [2x18650 +]─[PTC 1,35A]─[1N5400]─[SW1]─┬─> +VCC (Motor/Vin) |\n|                                         │                    |\n|                                       [R1=10k]               |\n|                                         ├──┬──> ADC (A0)     |\n|                                       [R2=10k] [100nF]       |\n|  [2x18650 -]────────────────────────────┴──┴──> GND          |\n|  Formül: Vbat = ADC_degeri × (5 V / 1023) × 2                |\n+--------------------------------------------------------------+",
+      "codeExample": "// Gerilim bolucu (R1=R2=10k) ile 2S Li-ion batarya gerilimi izleme\nconst int pilPin = A0;\nvoid setup() { Serial.begin(9600); }\nvoid loop() {\n  int adc = analogRead(pilPin);\n  float vBat = adc * (5.0 / 1023.0) * 2.0;\n  Serial.print(\"Batarya: \"); Serial.print(vBat); Serial.println(\" V\");\n  if (vBat < 6.5) Serial.println(\"UYARI: Dusuk Pil! Sarj edin.\");\n  delay(500);\n}"
+    },
+    {
+      "heading": "PCB Tasarım Kuralları, Üretim (Toner Transfer-Asit) ve Lehimleme-Montaj Sırası",
+      "coreIdea": "Baskılı devre (PCB) kablo karmaşasını ortadan kaldırır; güç/motor yolları en az 1 mm kalınlıkta ve sinyal yolları 45° açılarla çizilir, lehimleme en düşük profilli elemandan en yükseğe doğru yapılır ve ilk enerji akım sınırlamalı kaynakla verilir.",
+      "detailedExplanation": "Baskılı Devre Kartı (PCB), devre bağlantılarını kablo karmaşası olmadan bakır yollar üzerinde güvenilir biçimde düzenler. CAD yazılımında PCB yerleşimi yapılırken temel mühendislik kuralları uygulanır: (1) Güç (VCC/GND) ve yüksek akım çeken L298 motor çıkış yolları ısınmayı önlemek için standart sinyal yollarından daha kalın (en az 1 mm) çizilir ve geniş GND dönüş alanı bırakılır. (2) Sinyal yollarında keskin 90° dönüşlerden kaçınılır; 45° açılı veya kavisli yönlendirme tercih edilir. (3) Tasarım Kuralı Kontrolü (DRC) çalıştırılarak kısa devre ve aralık hataları giderilir. Atölye üretimi şu sırayla yapılır: 600×600 DPI siyah-beyaz lazer yazıcıyla parlak toner transfer kâğıdına çıktı -> 180 °C buharsız ütüyle FR4 bakır plakete aktarma -> perhidrol + tuz ruhu veya demir üç klorür (FeCl3) asit çözeltisiyle fazla bakırın eritilmesi (maske ve gözlük zorunlu!) -> 0,9–1,2 mm uçlarla sütunlu matkapta delik açma -> izopropil alkol ve ince telle oksit temizliği. Lehimleme ve montajda ise katı bir disiplin izlenir: Topraklı ESD bileklik takılır; lehimleme DAİMA en düşük profilli bileşenlerden (dirençler, küçük seramik kondansatörler, diyotlar) başlayıp soket/pin başlıklarına, en son ise yüksek profilli elemanlara (elektrolitik kondansatör, klemens, anahtar, pil yuvası) ilerler; hassas MCU ve motor sürücü doğrudan plakete lehimlenmeyip pin başlığı/soket üzerine takılır. Lehim bittikten sonra büyüteçle köprü kontrolü yapılır, multimetreyle VCC–GND kısa devre testi ve 1N5400 diyot testi (0,6–0,8 V) gerçekleştirilir. İlk enerjilendirme MCU ve motorlar takılı değilken akım sınırlamalı laboratuvar güç kaynağında (7,4 V, 0,1–0,3 A limit) yapılır. Mekanik kablolamada güç hatları kısa/kalın, algılayıcı sinyal kabloları ise elektromanyetik paraziti azaltmak için güç kablolarından ayrı geçirilir; lehim pastası kalıntıları izopropil alkolle temizlenir.",
+      "bulletPoints": [
+        "PCB tasarım kuralı: Güç/motor yolları kalın (≥ 1 mm), sinyal yolları 90° yerine 45° açılı çizilir ve DRC kontrolü yapılır.",
+        "Atölye PCB üretimi: Lazer çıktı (≥600 DPI) -> 180 °C ütü transfer -> Asit (FeCl3 veya perhidrol+tuz ruhu) -> 0,9–1,2 mm delme.",
+        "Lehimleme sırası: En düşük profilli elemanlardan (direnç, diyot) -> soket/başlıklar -> en yüksek elemanlara (klemens, pil yuvası).",
+        "İlk enerjilendirme: MCU ve motorlar sökülüyken akım sınırlamalı laboratuvar kaynağında (7,4 V, 0,1–0,3 A) yapılır.",
+        "Güç kabloları ile sensör sinyal kablolarının ayrı hatlardan taşınması elektromanyetik paraziti azaltır (yalnız estetik değildir!)."
+      ],
+      "examTip": "Üç kritik montaj kuralını unutma: (1) Lehimleme düşük profilden yüksek profile gider; (2) İlk enerjilendirme akım sınırlamalı laboratuvar kaynağıyla yapılır; (3) Güç-sinyal kablo ayrımı estetik için değil elektromanyetik paraziti azaltmak içindir!",
+      "commonMistakes": [
+        "Kablo düzenlemesinin yalnızca robotun güzel görünmesi (estetik) için yapıldığını sanmak (paraziti azaltır, hareketli parçalara dolanmayı ve kısa devreyi önler).",
+        "Lehimleme biter bitmez MCU ve motorları takıp doğrudan yüksek akımlı 2S Li-ion pilleri bağlamak (kısa devre varsa kart ve piller yanar; önce akım sınırlamalı güç kaynağıyla test edilir)."
+      ],
+      "realWorldExample": "Yeni lehimlenen robot kartına 7,4 V ve 0,2 A akım sınırlı güç kaynağı bağlandığında kaynak hemen akım sınırlama (CC) moduna geçerse teknisyen pilleri hiç yakmadan VCC–GND arasındaki lehim köprüsünü büyüteçle bulup temizler.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      PCB ÜRETİM, LEHİMLEME VE GÜVENLİ ENERJİLENDİRME         |\n+--------------------------------------------------------------+\n|  1. CAD PCB (Güç ≥1mm, Sinyal 45°, DRC) -> Lazer + 180°C Ütü |\n|  2. Asit İndirme (KKD!) -> 0,9-1,2mm Delme -> Alkol Temizlik |\n|  3. Lehimleme: Direnç/Diyot -> Soket/Başlık -> Klemens/Pil   |\n|  4. Multimetre: VCC-GND Kısa Devre & 1N5400 (0,6-0,8V) Testi |\n|  5. İlk Enerji: MCU/Motor Sökük, Lab Kaynağı (7,4V / 0,2A)   |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Yazılım Soyutlama, Anti-Phase Motor Testi ve V Modeli Test Basamakları",
+      "coreIdea": "Yazılımda donanım soyutlama, yumuşak kalkış (rampa) ve düşük gerilim koruması güvenilirliği artırır; donanım kademeli olarak birim, sistem doğrulama, entegrasyon ve kabul testlerinden geçirilir.",
+      "detailedExplanation": "Montajı tamamlanan robotik kartın devreye alınmasında yazılım ve test birlikte yürütülür. Eş değer (klon) ATmega328P kartlarda bağlantı sorunu yaşanmaması için CH340/CP210x USB sürücüsü kurulur ve gerekirse 'ATmega328P (Old Bootloader)' seçilir. İyi bir robotik yazılım mimarisinde donanımı doğrudan sürmek yerine soyutlama fonksiyonları (`motorSur()`, `motorDur()`, `ledYakSondur()`) tanımlanır; böylece pin değişikliğinde yalnız üstteki sabitler güncellenir. MEB 4.5 Uygulaması'ndaki motor test kodunda ENA/ENB pinleri sabit HIGH tutulur ve IN1–IN4 pinlerine birbirinin tümleyeni PWM (`solPWM` ve `255 - solPWM`, yani anti-phase sürüş) uygulanır; seri porttan (115200 bps) `'s'` veya `'n'` gelirse motorlar durur, aksi hâlde sırasıyla Sağ Motor Rampa -> Sol Motor Rampa -> Düz Sürüş -> Yerinde Dönüş (`motorSur(-HIZ, HIZ)`) testleri icra edilir. Ayrıca PWM frekansının yanlış seçilmesi motorlarda aşırı ısınmaya yol açabileceğinden uygun PWM yapılandırması önemlidir. Devreye alma testleri V Modeli sağ koluna göre dört basamakta yapılır: (1) Birim Testi: L298 sürücü çıkışı, TCRT5000 siyah/beyaz tepkisi (beyaz yüksek, siyah düşük yansıma), 18650 güç bloğu/ters kutup/gerilim bölücü ve MCU Blink testi ayrı ayrı doğrulanır. (2) Sistem Doğrulama: Tekerlekler havadayken sensör -> MCU -> motor yön uyumu doğrulanır; ters dönen motorun iki kablosu yer değiştirilir. (3) Entegrasyon Testi: Tüm donanım+yazılım birlikte denenir, acil durdurma (`Dur` komutu) ve termal ısınma (< 70 °C) izlenir. (4) Kabul Testi: Robot siyah bantlı test parkurunda 10 dakika farklı hız/yön profilleriyle çalıştırılıp tüm veriler raporlanır.",
+      "bulletPoints": [
+        "İlk yazılım testi daima basit 'Blink' (Durum LED'i) ile başlar, ardından seri port ve motor rampa testine geçilir.",
+        "Yazılımsal hız rampası (yumuşak kalkış) ve düşük gerilim koruması pil ile motorların ömrünü uzatır.",
+        "Yanlış PWM frekansı seçimi DC motorların aşırı ısınmasına neden olabilir.",
+        "Tekerlekler havadayken sağ motor ileri komutunda geri dönüyorsa yalnızca o motorun iki kablosunun yeri değiştirilir.",
+        "Son kabul testinde sürücü sıcaklığı (< 70 °C), acil durdurma tepkisi ve parkur performansı birlikte doğrulanır."
+      ],
+      "examTip": "Üç pratik test bilgisini unutma: (1) Klon ATmega328P bağlantı hatasında CH340/CP210x sürücüsü ve 'Old Bootloader' kontrol edilir; (2) Yanlış PWM frekansı = motorların aşırı ısınması; (3) Tüm sistem testi önce tekerlekler HAVADAYKEN yapılır!",
+      "commonMistakes": [
+        "Motor test kodunu yükler yüklemez robotu masanın kenarına bırakmak (ters bağlantı veya tam hız komutu robotun masadan düşmesine yol açar; önce tekerlekler havada test edilir).",
+        "Bir motor ters döndüğünde sürücü kartını yeniden lehimlemeye çalışmak (sadece o motorun iki klemens kablosunu yer değiştirmek veya yazılımda pin tanımını çevirmek yeterlidir)."
+      ],
+      "realWorldExample": "Motor testinde seri monitörden 't' gönderildiğinde sol motor ileri, sağ motor geri dönüyorsa teknisyen enerjiyi kesip sağ motor klemensindeki iki kabloyu yer değiştirir; tekrar testte `duzSurus()` robotu tam doğrusal ilerletir.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      KADEMELİ TEST VE DEVREYE ALMA AKIŞI (V MODELİ SAĞ KOL)  |\n+--------------------------------------------------------------+\n|  [1. Birim Testi]       -> Güç, Blink, TCRT5000, L298 ayrı   |\n|  [2. Sistem Doğrulama]  -> Tekerlekler HAVADA yön/PWM testi  |\n|  [3. Entegrasyon Testi] -> Sensör+MCU+Motor+Acil Dur (<70°C) |\n|  [4. Kabul Testi]       -> Siyah bantlı parkurda 10 dk sürüş |\n+--------------------------------------------------------------+",
+      "codeExample": "// Soyutlanmis motor surme ve rampa testi (MEB 4.5 Uygulama)\nbyte pwmDegeri(int komut) {\n  komut = constrain(komut, -255, 255);\n  return (byte)((komut + 255) / 2); // -255->0, 0->127, +255->255\n}\nvoid motorSur(int sol, int sag) {\n  byte s = pwmDegeri(sol), g = pwmDegeri(sag);\n  analogWrite(3, s); analogWrite(5, 255 - s);   // Sol motor\n  analogWrite(9, g); analogWrite(10, 255 - g);  // Sag motor\n}"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "V Modeli",
+      "definition": "Sol kolunda tasarım aşamalarını, sağ kolunda ise her tasarım adımının karşılığı olan test ve doğrulama aşamalarını eşleştiren mühendislik geliştirme modeli."
+    },
+    {
+      "term": "PTC Sigorta",
+      "definition": "Aşırı akımda sıcaklıkla birlikte direnci hızla artarak devre akımını sınırlayan ve arıza geçip soğuduğunda kendiliğinden eski hâline dönen resetlenebilir sigorta."
+    },
+    {
+      "term": "Ters Kutup Koruması",
+      "definition": "Bataryanın artı-eksi uçlarının yanlışlıkla ters bağlanması durumunda devre elemanlarının yanmasını önleyen koruma (ör. seri 1N5400 diyot)."
+    },
+    {
+      "term": "Gerilim Bölücü",
+      "definition": "İki seri direnç kullanarak yüksek pil gerilimini (ör. 7,4–8,4 V) mikrodenetleyici ADC girişinin güvenli ölçüm aralığına (0–5 V) düşüren devre."
+    },
+    {
+      "term": "Dekuplaj Kondansatörü",
+      "definition": "Entegre ve mikrodenetleyicilerin VCC–GND uçlarına en yakın noktaya bağlanarak ani akım çekişlerindeki besleme dalgalanmalarını bastıran (tipik 100 nF) kondansatör."
+    },
+    {
+      "term": "DRC (Tasarım Kuralı Kontrolü)",
+      "definition": "PCB tasarım yazılımında bakır yol kalınlıkları, minimum aralıklar, çakışmalar ve bağlantısız hatların üretim öncesi otomatik denetlenmesi."
+    },
+    {
+      "term": "Termal Kaçak",
+      "definition": "Lityum iyon pillerde 45 °C üzerindeki aşırı ısınma, kısa devre veya aşırı şarj nedeniyle kontrolsüz ısı artışı ve yangın/patlamaya giden tehlikeli zincirleme tepkime."
+    },
+    {
+      "term": "Birim Testi",
+      "definition": "V Modeli sağ kolunun ilk basamağı olarak motor sürücü, sensör, güç bloğu ve mikrodenetleyicinin birleştirilmeden önce tek tek bağımsız doğrulanması."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "V Modelinin sol (tasarım) ve sağ (doğrulama) kollarındaki 4 çift aşama nelerdir?",
+      "back": "Gereksinim Analizi <-> Kabul Testi; Sistem Tasarımı <-> Entegrasyon Testi; Bileşen Tasarımı <-> Sistem Doğrulama; Gerçekleştirim <-> Birim Testi."
+    },
+    {
+      "front": "2 adet seri 18650 (3,7 V, 2000 mAh) pilden oluşan bataryanın nominal gerilimi, %70 kullanılabilir enerjisi ve 0,5 A'deki yaklaşık çalışma süresi nedir?",
+      "back": "Gerilim = 7,4 V; Teorik enerji = 14,8 Wh; %70 kullanılabilir = ~10,4 Wh; P = 7,4 × 0,5 = 3,7 W; Süre t = 10,4 / 3,7 ≈ 2,8 saat."
+    },
+    {
+      "front": "Lityum iyon pil laboratuvar testinde aniden ısınıyor ve şişiyorsa yapılacak İLK işlem nedir?",
+      "back": "Güç/şarjı derhâl kesip pil paketini sistemden ayırmaktır (hücre kesinlikle delinmez!)."
+    },
+    {
+      "front": "Robot ana kartında R1 = R2 = 10 kΩ gerilim bölücü ile ADC'den batarya gerilimi hangi formülle hesaplanır?",
+      "back": "Vbat = ADC_degeri × (5,0 / 1023,0) × 2,0."
+    },
+    {
+      "front": "PCB çiziminde güç yolları ile sinyal yolları nasıl çizilir?",
+      "back": "Güç (VCC/GND) ve motor yolları ısınmayı önlemek için kalın (en az 1 mm), sinyal yolları ise 90° dik dönüş yerine 45° açılı veya kavisli çizilir."
+    },
+    {
+      "front": "Baskılı devrede elemanlar hangi sırayla lehimlenir ve ilk enerji nasıl verilir?",
+      "back": "En düşük profilli elemanlardan (direnç, küçük kondansatör, diyot) soket/başlıklara, en son yüksek elemanlara (klemens, pil yuvası) doğru lehimlenir. İlk enerji MCU/motorlar sökük hâlde akım sınırlamalı laboratuvar güç kaynağıyla (7,4 V, 0,1–0,3 A) verilir."
+    },
+    {
+      "front": "Montajda güç ve sinyal kablolarının ayrı hatlardan taşınmasının temel amacı nedir?",
+      "back": "Yüksek akımlı motor/pil hatlarının hassas sensör kablolarında oluşturacağı elektromanyetik paraziti (gürültüyü) azaltmaktır."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "V Model yaklaşımında tasarımın her aşaması, kendi karşılığı olan bir doğrulama ve test adımıyla eşleştirilir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. V Modelinin temel amacı geliştirme aşamalarını birim, sistem, entegrasyon ve kabul testleriyle bire bir eşleştirmektir."
+    },
+    {
+      "statement": "Bir robotik sistemde yalnızca yazılımın hatasız olması, sistemin tüm performansının garanti altına alınması için yeterlidir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Robotik sistem mekanik, güç, elektronik ve yazılımın bütünüdür; mekanik denge, kablo/güç sağlığı ve sensör kalibrasyonu da zorunludur."
+    },
+    {
+      "statement": "Montaj sırasında kablo düzeninin iyileştirilmesi ve güç-sinyal hatlarının ayrılması yalnızca estetik bir unsurdur.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Kablo ayrımı elektromanyetik paraziti azaltır, hareketli parçalara sıkışmayı ve kısa devre riskini önler."
+    },
+    {
+      "statement": "PCB (Baskı Devre Kartı), elektronik devre bağlantılarını kablo kullanmadan bakır yollar üzerinde düzenlemek için kullanılır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. PCB kablo karmaşasını ortadan kaldırarak güvenilir ve tekrar üretilebilir montaj sağlar."
+    },
+    {
+      "statement": "Lehimlenen devreye ilk enerjinin akım sınırlamalı bir laboratuvar güç kaynağıyla verilmesi, olası kısa devre arızalarının zarar vermeden teşhis edilmesini kolaylaştırır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. 0,1–0,3 A akım sınırı kısa devre hâlinde bileşenlerin ve pillerin yanmasını önler."
+    },
+    {
+      "statement": "2S 18650 lityum iyon pil paketinde gerilim 6,0 V'un (hücre başı 3,0 V) altına düşürülürse piller daha uzun ömürlü olur.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. 6,0 V altı aşırı deşarj bölgesidir ve lityum iyon hücrelerde kalıcı kapasite kaybı ile güvenlik riskine yol açar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Robotik sistem tasarımı genellikle ____, elektronik ve yazılım olmak üzere üç temel mühendislik bileşeninden oluşur.",
+      "answer": "mekanik",
+      "acceptableAnswers": ["mekanik", "Mekanik"],
+      "explanation": "Robotik sistemler mekanik gövde/aktarım, elektrik-elektronik donanım ve gömülü yazılımın bütünleşmesidir."
+    },
+    {
+      "prompt": "Motor sürücü seçimi yapılırken kullanılacak motorun çalışma gerilimi ile çekeceği ____ değerleri mutlaka dikkate alınmalıdır.",
+      "answer": "akım",
+      "acceptableAnswers": ["akım", "Akım", "akım ve gerilim", "tork ve akım"],
+      "explanation": "Sürücünün sürekli ve tepe akım kapasitesi, motorun yük ve kilitli rotor akımını güvenle karşılamalıdır."
+    },
+    {
+      "prompt": "Montaj aşamasında güç ve sinyal kablolarının ayrı hatlarda taşınması ____ paraziti azaltmak için önemlidir.",
+      "answer": "elektromanyetik",
+      "acceptableAnswers": ["elektromanyetik", "Elektromanyetik", "elektriksel", "EMI"],
+      "explanation": "Yüksek akımlı PWM motor hatları yanındaki sensör kablolarında elektromanyetik parazit indükleyebilir."
+    },
+    {
+      "prompt": "Lityum iyon batarya hücreleri taşınırken veya depolanırken ____ oluşmasını önlemek için uçlarının izole edilmesi gerekir.",
+      "answer": "kısa devre",
+      "acceptableAnswers": ["kısa devre", "Kısa devre"],
+      "explanation": "Li-ion pil uçlarının metal bir nesneyle kısa devre olması ani ısınma, termal kaçak ve yangına yol açabilir."
+    },
+    {
+      "prompt": "Mikrodenetleyici ADC girişiyle 7,4 V batarya gerilimini güvenli biçimde ölçebilmek için iki dirençten oluşan ____ devresi kullanılır.",
+      "answer": "gerilim bölücü",
+      "acceptableAnswers": ["gerilim bölücü", "Gerilim bölücü", "voltaj bölücü"],
+      "explanation": "Eşit dirençli gerilim bölücü (ör. 10 kΩ + 10 kΩ) batarya voltajını yarıya bölerek 5 V ADC sınırında ölçüm sağlar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "V Modeli",
+      "right": "Geliştirme ve test/doğrulama aşamalarını eşleştiren tasarım modeli"
+    },
+    {
+      "left": "PTC Sigorta (1,35 A)",
+      "right": "Aşırı akımda direnci artan, arıza geçince normale dönen koruma"
+    },
+    {
+      "left": "1N5400 Diyot",
+      "right": "Bataryanın ters bağlanmasına karşı ters kutup koruması"
+    },
+    {
+      "left": "R1 = R2 = 10 kΩ Bölücü",
+      "right": "Vbat = ADC × (5/1023) × 2 ile batarya gerilimi ölçümü"
+    },
+    {
+      "left": "DRC (Tasarım Kuralı Kontrolü)",
+      "right": "PCB'de yol kalınlığı, aralık ve bağlantı hatalarının denetimi"
+    },
+    {
+      "left": "İzopropil Alkol Temizliği",
+      "right": "Lehim pastası kalıntılarını gidererek yüzey kaçağını ve pası önler"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "V Modelinin robotik sistem mühendisliğinde hizmet ettiği temel amaç aşağıdakilerden hangisidir?",
+      "options": [
+        "Donanımı hiç test etmeden doğrudan üretime geçmek",
+        "Yalnızca mekanik gövde çizimini hızlandırmak",
+        "Her geliştirme aşamasını karşılık gelen test ve doğrulama aşamasıyla eşleştirmek",
+        "Sadece yazılım kodlamasını blok tabanlı hâle getirmek"
+      ],
+      "correctIndex": 2,
+      "explanation": "V Modeli sol koldaki gereksinim, sistem, bileşen ve gerçekleştirim adımlarını sağ koldaki kabul, entegrasyon, sistem doğrulama ve birim testleriyle eşleştirir."
+    },
+    {
+      "question": "Bir robotik sistemde test aşaması başarısız olduğunda izlenmesi gereken en doğru mühendislik yaklaşımı hangisidir?",
+      "options": [
+        "Tüm mekanik ve elektronik sistemi baştan sona söküp yenilemek",
+        "Hatanın kaynaklandığı ilgili tasarım aşamasına geri dönüp sorunu orada çözmek",
+        "Yalnızca bataryayı daha yüksek voltajlı pille değiştirmek",
+        "Test sonuçlarını yok sayıp kabul aşamasına geçmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "V Modelinin en büyük gücü, test başarısız olduğunda tüm sistemi yıkmak yerine doğrudan hatanın kaynaklandığı tasarım basamağına dönülmesini sağlamasıdır."
+    },
+    {
+      "question": "Laboratuvar testinde lityum iyon pil aniden aşırı ısınıyor ve pilde şişme belirtileri görülüyorsa yapılması gereken İLK şey nedir?",
+      "options": [
+        "Hücreyi ince bir iğneyle delerek içindeki gazı tahliye etmek",
+        "Güç ve şarjı derhâl kesip pil paketini sistemden güvenli biçimde ayırmak",
+        "Hızlı şarj cihazına takıp hücreleri dengelemek",
+        "Soğutucu fan açarak teste devam etmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Li-ion acil durum protokolünde ilk adım gücü/şarjı derhâl kesmek ve alanı güvenli hâle getirmektir; şişmiş hücreye asla delme/ezme uygulanmaz."
+    },
+    {
+      "question": "Motor kontrolünde PWM sinyali frekansının yanlış seçilmesi sonucunda aşağıdaki sorunlardan hangisi meydana gelir?",
+      "options": [
+        "LED'lerin ters renkte yanması",
+        "Motorların aşırı ısınması ve verimsiz çalışması",
+        "PCB üzerindeki deliklerin genişlemesi",
+        "Bataryanın kendi kendine şarj olması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yanlış PWM frekansı anahtarlama ve çekirdek/sargı kayıplarını artırarak motorların ve sürücünün aşırı ısınmasına yol açar."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi bir robotik sistemin temel teknik bileşenlerinden biri DEĞİLDİR?",
+      "options": [
+        "Mekanik yapı",
+        "Enerji sistemi",
+        "Elektronik kontrol ve yazılım algoritması",
+        "Ambalaj ve görsel afiş tasarımı"
+      ],
+      "correctIndex": 3,
+      "explanation": "Robotik sistemin temel bileşenleri mekanik yapı, enerji sistemi, elektronik kontrol (sensör/sürücü/MCU) ve yazılım algoritmasıdır."
+    },
+    {
+      "question": "İki adet 2800 mAh (2,8 Ah) 3,7 V 18650 Li-ion pil seri bağlanıp %70 kullanılabilir enerji hesabı yapıldığında, toplam 0,5 A akım çeken bir robot yaklaşık kaç saat çalışır?",
+      "options": [
+        "1,2 saat",
+        "2,1 saat",
+        "3,9 saat",
+        "7,8 saat"
+      ],
+      "correctIndex": 2,
+      "explanation": "V = 7,4 V; E_teorik = 7,4 × 2,8 = 20,72 Wh; E_kull = 20,72 × 0,7 = 14,50 Wh; P = 7,4 × 0,5 = 3,7 W; t = 14,50 / 3,7 ≈ 3,92 saat."
+    },
+    {
+      "question": "Baskılı devre (PCB) lehimlemesi ve ilk enerjilendirme prosedürü için aşağıdakilerden hangisi doğrudur?",
+      "options": [
+        "Önce pil yuvaları ve klemensler, en son dirençler lehimlenir",
+        "Önce en düşük profilli elemanlar (direnç, diyot) lehimlenir; ilk enerji MCU ve motorlar sökükken akım sınırlamalı laboratuvar güç kaynağıyla verilir",
+        "Mikrodenetleyici soket kullanmadan doğrudan yüksek ısıda plakete lehimlenir",
+        "Multimetre kısa devre kontrolü ancak batarya takılıp duman çıktığında yapılır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lehimleme düşük profilden yüksek profile ilerler; hassas MCU soketle takılır ve ilk enerji mutlaka akım sınırlamalı güç kaynağıyla (7,4 V, 0,1–0,3 A) verilir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir eğitim robotu PCB'sinin tasarımından delinmesine kadar atölye üretim adımlarını doğru sıraya diziniz.",
+      "items": [
+        "CAD ortamında devre şemasını çizip PCB arayüzüne aktarmak, güç yollarını ≥ 1 mm ve sinyal yollarını 45° çizerek DRC kontrolü yapmak",
+        "PCB desenini en az 600×600 DPI siyah-beyaz lazer yazıcıyla parlak toner transfer kâğıdına basmak",
+        "180 °C buharsız ütü yardımıyla toner desenini temizlenmiş FR4 bakır plakete aktarmak",
+        "Gözlük ve maske takarak asit çözeltisinde (FeCl3 veya perhidrol+tuz ruhu) fazla bakırı eritmek",
+        "Sütunlu matkap ve 0,9–1,2 mm uçlarla eleman deliklerini açıp bakır yüzeyi izopropil alkolle temizlemek"
+      ],
+      "explanation": "CAD + DRC -> Lazer çıktı -> Ütü transferi -> Asit indirme -> Delik açma ve temizlik."
+    },
+    {
+      "prompt": "Lityum iyon bataryada yangın veya termal kaçak oluştuğunda uygulanması gereken acil durum basamaklarını sıraya diziniz.",
+      "items": [
+        "Gücü ve şarj bağlantısını derhâl kesip çalışma alanını güvenli hâle getirmek",
+        "Alev varsa uygun yangın söndürücüyle (ABC / CO2 / Halon) alevi bastırmak",
+        "Termal kaçağı durdurmak için bataryayı bol suyla uzun süre soğutmak",
+        "Hasarlı pil paketini yanmaz bir kaba alıp yeniden tutuşma riskine karşı gözetim altında tutmak",
+        "Zehirli dumanı solumadan ortamı havalandırmak ve 112 acil yardımı aramak"
+      ],
+      "explanation": "MEB Görsel 4.8 acil durum sırası: Gücü kes -> Söndürücüyle bastır -> Bol suyla soğut -> Yanmaz kapta gözet -> Havalandır & 112."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "İlk Enerjilendirmede 5 V Hattında Kısa Devre ve Termal Risk",
+      "scenario": "Baskılı devre kartının lehimlemesini bitiren bir öğrenci, multimetreyle kısa devre kontrolü yapmadan doğrudan ATmega328P modülünü takmış ve tam dolu 2S 18650 (8,3 V) lityum iyon pil paketini karta bağlamıştır. Anahtarı açtığı anda karttaki güç LED'i yanmamış, birkaç saniye içinde PTC sigorta çok ısınmış ve pil yuvasından koku gelmeye başlamıştır.",
+      "question": "Öğrencinin atladığı hangi standart montaj/test adımları bu arızayı önleyebilirdi ve şimdi ne yapmalıdır?",
+      "options": [
+        "Önce güç anahtarını derhâl kapatıp pilleri ayırmalıdır; multimetre süreklilik moduyla VCC–GND kısa devre kontrolü yapıp, MCU takılı değilken akım sınırlamalı laboratuvar güç kaynağıyla (7,4 V / 0,2 A) test etseydi hasarsız teşhis yapabilirdi.",
+        "PTC sigortayı söküp yerine kalın bakır tel lehimleyerek akımı artırmalıdır.",
+        "1N5400 ters kutup koruma diyotunu iptal edip 3S (12,6 V) pil bağlamalıdır.",
+        "Kartı suya batırıp piller takılıyken çalışmasını beklemelidir."
+      ],
+      "correctIndex": 0,
+      "explanation": "Lehimleme sonrası mutlaka (1) büyüteçle köprü kontrolü, (2) multimetre VCC–GND direnç/kısa devre testi, (3) MCU sökükken akım sınırlamalı güç kaynağıyla (0,1–0,3 A) ilk enerjilendirme yapılmalıdır."
+    },
+    {
+      "title": "Düz Sürüş Testinde Robotun Kendi Etrafında Dönmesi",
+      "scenario": "V Modeli sistem doğrulama aşamasında robot tekerlekleri havadayken `duzSurus()` (`motorSur(160, 160)`) komutu çalıştırılmıştır. Sol tekerleğin ileri yönde, sağ tekerleğin ise geri yönde döndüğü; ayrıca seri monitör açıldığında yalnızca anlamsız semboller göründüğü tespit edilmiştir.",
+      "question": "Bu iki sorunun en hızlı ve doğru çözümü aşağıdakilerden hangisidir?",
+      "options": [
+        "PCB yeniden basılmalı ve L298 entegresi değiştirilmelidir.",
+        "Enerji kesilip sağ motorun klemense giren iki kablosunun yeri değiştirilerek yönü düzeltilmeli; seri monitör hızı koddaki `Serial.begin(115200)` hızıyla eşleştirilmelidir.",
+        "Pil gerilimi 6 V'un altına düşürülmeli ve 1N5400 diyot ters çevrilmelidir.",
+        "TCRT5000 sensörleri sökülüp yerine buzzer takılmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "DC motorun dönüş yönü iki ucunun kutupları değiştirilerek tersine çevrilir; seri monitörde anlamsız karakter görünmesi ise monitör baud hızının koddaki `Serial.begin(115200)` değerinden farklı olmasından kaynaklanır."
+    }
+  ]
+}

@@ -1,0 +1,348 @@
+{
+  "id": "11-elektrik-elektronik-haberlesme-u5",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Haberleşme",
+  "subjectSlug": "haberlesme",
+  "branches": [
+    "haberlesme-sistemleri"
+  ],
+  "unitNumber": 5,
+  "title": "Bina İçi Haberleşme Tesisatı",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Haberleşme 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/HABERLEŞME-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "215-251",
+    "chapter": "5. Öğrenme Birimi: Bina İçi Haberleşme Tesisatı"
+  },
+  "summaryCards": [
+    {
+      "heading": "Bina İçi Haberleşme Tesisatı Elemanları ve Teknik Şartname",
+      "coreIdea": "Modern binalarda fiber/bakır haberleşme altyapısı; Bina Giriş Kutusu (OBK), Kat Dağıtım Kutuları (KDK), Rack Kabinet, Patch Panel, Switch ve Daire Sonlandırma Kutularından oluşur.",
+      "detailedExplanation": "BTK ve MEB standartlarına göre yeni binalarda bina içi elektronik haberleşme tesisatı (internet, telefon, TV/uydu, interkom) tek bir düzenli altyapıda projelendirilir. Tesisat, dış şebekeden (ISP) gelen fiber veya bakır hattın girdiği Ana Dağıtım/Sistem Odası (veya Bina Ana Kutusu - OBK/MDF) ile başlar. Buradan dikey şaftlar (zayıf akım şaftı) içinden her kata çıkan dağıtım kabloları Kat Dağıtım Kutularına (KDK) veya doğrudan her daire içindeki Daire İçi Zayıf Akım Kutusu'na (ev içi dağıtım kutusu) ulaşır. Daire içindeki tüm odalara (salon, çalışma odası vb.) çekilen Cat6 data ve RG-6 uydu kabloları bu daire kutusunda toplanarak düzenli şekilde sonlandırılır.",
+      "bulletPoints": [
+        "Temel elemanlar: Bina Sistem Odası / Ana Dağıtım Kutusu, Şaft Taşıyıcı Kablo Tavası, Kat Dağıtım Kutuları (KDK), Daire Zayıf Akım Kutusu.",
+        "Zayıf akım (haberleşme) kabloları ile 230/400 V kuvvet kabloları elektromanyetik paraziti önlemek için ayrı şaft/kanallardan çekilmelidir.",
+        "Her daireye minimum Cat6 ve/veya FTTH (eve kadar fiber) sonlandırma ucu bırakılır.",
+        "Tüm hatlar ve prizler oda/daire numarasına göre kalıcı olarak etiketlenir."
+      ],
+      "examTip": "Bina içi haberleşme (zayıf akım) kabloları asla 230 V enerji kablolarıyla aynı boru veya kanal içinden çekilmemelidir; paralel geçişlerde standart ayırma mesafesi bırakılır.",
+      "commonMistakes": [
+        "Zayıf akım Cat6 kablolarını yüksek akımlı bina ana kolon kablosuyla aynı kanala koymak.",
+        "Daire içindeki zayıf akım prizlerini tek odada bırakıp diğer odalara bağlantı çekmemek."
+      ],
+      "realWorldExample": "Yeni bir apartmanda her dairenin giriş vestiyerinde bulunan Zayıf Akım Kutusu'na dışarıdan fiber optik kablo (FTTH) ve uydu hattı gelir, oradan odalardaki RJ-45 ve TV prizlerine dağılır.",
+      "textDiagram": "[Dış Şebeke (Fiber/Bakır)] ─► [Sistem Odası / Rack Kabinet] ─(Şaft)─► [Kat Dağıtım Kutusu] ─► [Daire Zayıf Akım Kutusu] ─► [Oda Prizleri]"
+    },
+    {
+      "heading": "Sistem Odası ve Rack Kabinet Kurulumu",
+      "coreIdea": "Sistem odası kuru, soğutmalı, topraklı ve UPS destekli olmalıdır; içindeki Rack Kabinette Patch Panel, Switch, Router, NVR ve UPS düzenli U-yerleşimiyle monte edilir.",
+      "detailedExplanation": "Büyük binalarda ve işletmelerde tüm haberleşme ağının merkezi Sistem Odası (Server/Telekom Odası) ve 19 inç Rack Kabinettir. Sistem odası su borularından uzak, nem kontrolü ve klima/soğutması olan, yükseltilmiş döşemeli veya kablo tavası düzenli, kilitli ve yangın algılama/söndürme sistemli bir oda olmalıdır. 19 inç Rack Kabinetin yüksekliği 'U' birimiyle (1U = 44,45 mm = 1,75 inç) ölçülür. Kabinet içinde: en altta ağır olan UPS (Kesintisiz Güç Kaynağı), üstte Switch ve Patch Panel (bağlantı paneli), ara katlarda düzenleyici (organizer), tepe kısmında ise fan modülü yer alır. Sahadan gelen Cat6 kablolar Patch Panel arkasına Krone/punch-down aletiyle çakılır; ön yüzden kısa patch cord kablolarla Switch'e bağlanır.",
+      "bulletPoints": [
+        "19 inç Rack Kabinet yükseklik birimi 'U' dur (1U ≈ 44,45 mm; yaygın kabinetler 9U, 12U, 24U, 42U).",
+        "Patch Panel (Dağıtım Paneli) saha kablolarının sabit sonlandırıldığı yerdir; cihaz arızasında saha kablosu bozulmaz.",
+        "Rack kabinet metal gövdesi ve kapakları mutlaka topraklama barasına bağlanmalıdır.",
+        "UPS kesintisiz güç kaynağı elektrik kesintisinde ağ ve telefon sistemlerinin çalışmaya devam etmesini sağlar."
+      ],
+      "examTip": "Rack kabinetlerde yükseklik birimi 'U' (1U = 44,45 mm) olup saha Cat6 kabloları doğrudan Switch'e değil, önce Patch Panel arkasına punch-down ile çakılır!",
+      "commonMistakes": [
+        "Saha kablolarını doğrudan RJ-45 ile Switch'e takıp kablo düzenini ve etiketlemeyi kaybetmek.",
+        "Sistem odasını su borusu altındaki nemli bodrum katına havalandırmasız kurmak."
+      ],
+      "realWorldExample": "Bir okulun sistem odasındaki 24U Rack kabinette en altta 3 kVA UPS, ortada 24 portlu 2 adet Cat6 Patch Panel ve 2 adet PoE Switch, aralarında ise yatay kablo düzenleyiciler yer alır.",
+      "textDiagram": "19\" Rack Kabinet:\n[Fan Modülü] ─► [Fiber Patch Panel] ─► [Switch] ─► [Organizer] ─► [Cat6 Patch Panel] ─► [UPS (En Altta)]"
+    },
+    {
+      "heading": "Bina İçi Haberleşme Tesisatı Montajı, Bakımı ve Onarımı",
+      "coreIdea": "Montajda kablo çekme gerginliği ve bükülme yarıçapına uyulur; bakım ve onarımda kablo test cihazları, punch-down pensesi ve port/switch teşhis LED'leri kullanılır.",
+      "detailedExplanation": "Bina içi kablolama sırasında Cat6 kablolar boru içinden çekilirken aşırı kuvvetle çekilmemeli (maksimum ~110 N) ve keskin 90° dirseklerden kaçınılmalıdır; aksi hâlde kablo içindeki bükülme adımı bozulur ve hız düşer. Patch panel ve duvar RJ-45 priz (keystone jack) bağlantılarında renk kodlarına (T568B) uyulup Krone (punch-down) bıçağıyla teller yuvalara bastırılır. Bakım ve arıza onarımında bir odadaki internet veya telefon hattı çalışmıyorsa: önce kullanıcı cihazının patch kablosu denenir, ardından duvardaki keystone jack ve kabinetteki patch panel bağlantısı kablo test cihazıyla (Wiremap / Fluke) kontrol edilir; switch portundaki Link/Activity LED'lerinin yanıp yanmadığı incelenir.",
+      "bulletPoints": [
+        "Keystone jack ve Patch Panel uçları T568B (veya proje standardı T568A) renklerine göre punch-down aletiyle basılır.",
+        "Kablo çekiminde aşırı germe ve bükme Cat6 performansını (NEXT/RL) bozar.",
+        "Switch portunda Link LED'i yanmıyorsa kablo kopukluğu, yanlış çakım veya arızalı port aranır.",
+        "Periyodik bakımda sistem odası sıcaklığı, kabinet fanları, UPS akü durumu ve kablo etiketleri kontrol edilir."
+      ],
+      "examTip": "Bir oda prizinde internet yoksa arıza arama sırası: Patch kablo değişimi -> Switch port LED kontrolü -> Kablo test cihazıyla priz-patch panel arası Wiremap testi.",
+      "commonMistakes": [
+        "Patch panelde veya keystone jack'te telleri Krone bıçağı yerine düz tornavidayla itip kontak bıçaklarını açmak (temassızlık yapar).",
+        "Kabinetteki fan filtrelerini temizlemeyip switch ve UPS'in aşırı ısınmasına yol açmak."
+      ],
+      "realWorldExample": "Bir ofiste çalışmayan data prizinin arkasındaki keystone jack açıldığında 3 numaralı yeşil-beyaz telin yerinden çıktığı görülür; Krone pensesiyle yeniden basılarak sorun çözülür.",
+      "textDiagram": "[Oda Priz (Keystone)] ══(Duvar İçi Cat6)══► [Patch Panel (Krone)] ──(Patch Cord)──► [Switch Port (Link LED)]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Rack Kabinet (19 inç)",
+      "definition": "Switch, Patch Panel, sunucu, NVR ve UPS gibi ağ cihazlarının standart 19 inç genişlik ve 'U' yükseklik birimiyle monte edildiği dolap."
+    },
+    {
+      "term": "Patch Panel",
+      "definition": "Sahadan gelen sabit ağ kablolarının arkasına çakıldığı, ön yüzünden kısa patch kablolarla Switch'e bağlanan pasif dağıtım paneli."
+    },
+    {
+      "term": "Keystone Jack",
+      "definition": "Duvar prizlerinin içine takılan ve Cat6 kabloların punch-down aletiyle sonlandırıldığı dişi RJ-45 modül."
+    },
+    {
+      "term": "Punch-Down (Krone) Aleti",
+      "definition": "Cat6 veya telefon tellerini patch panel ve keystone jack bıçaklarının arasına keserek ve sıkıştırarak oturtan el aleti."
+    },
+    {
+      "term": "Zayıf Akım Şaftı",
+      "definition": "Bina katları arasında haberleşme, TV, yangın ve güvenlik kablolarının enerji kablolarından ayrı taşındığı dikey tesisat boşluğu."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Rack kabinetlerde kullanılan 'U' yükseklik birimi kaç milimetredir?",
+      "back": "1U = 44,45 mm (1,75 inç)."
+    },
+    {
+      "front": "Bina içi haberleşme tesisatında zayıf akım kabloları neden 230 V enerji kablolarıyla aynı borudan çekilmez?",
+      "back": "Enerji kablolarının oluşturduğu elektromanyetik alan (EMI) veri kablolarında parazit ve hız kaybı yaratır; ayrıca elektrik güvenliği riski doğurur."
+    },
+    {
+      "front": "Sistem odasındaki saha Cat6 kabloları neden doğrudan Switch yerine önce Patch Panel'e bağlanır?",
+      "back": "Sabit tesisat kablolarının zarar görmesini önlemek, düzenli etiketleme ve kolay port değişikliği sağlamak için."
+    },
+    {
+      "front": "Rack kabinet yerleşiminde en ağır cihaz olan UPS genellikle nereye konur ve neden?",
+      "back": "Kabinetin en alt kısmına; ağırlık merkezini aşağıda tutarak kabinetin devrilmesini önlemek için."
+    },
+    {
+      "front": "Duvar prizindeki keystone jack veya patch panel uçları hangi el aletiyle bağlanır?",
+      "back": "Punch-down (Krone) çakma aleti ile."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Bina içi haberleşme kabloları yer tasarrufu için 230 V elektrik kolon kablolarıyla aynı borunun içine çekilmelidir.",
+      "isTrue": false,
+      "explanation": "Kuvvet ve zayıf akım hatları parazit ve güvenlik nedeniyle ayrı boru/kanallardan çekilmelidir."
+    },
+    {
+      "statement": "19 inç Rack kabinetlerde 1U yüksekliği yaklaşık 44,45 mm'ye karşılık gelir.",
+      "isTrue": true,
+      "explanation": "U (Rack Unit) uluslararası 44,45 mm standart yükseklik birimidir."
+    },
+    {
+      "statement": "Patch panel ile keystone jack bağlantılarında telleri bastırmak için düz tornavida kullanmak en doğru yöntemdir.",
+      "isTrue": false,
+      "explanation": "Düz tornavida IDC bıçaklarını bozar; mutlaka punch-down (Krone) aleti kullanılmalıdır."
+    },
+    {
+      "statement": "Sistem odasında bulunan Rack kabinetlerin metal gövdeleri topraklama hattına bağlanmalıdır.",
+      "isTrue": true,
+      "explanation": "Elektrik güvenliği ve EMI koruması için kabinet topraklaması zorunludur."
+    },
+    {
+      "statement": "Ağ kablosu çekilirken kablonun aşırı gerilmesi ve keskin açıyla bükülmesi veri iletim kalitesini düşürür.",
+      "isTrue": true,
+      "explanation": "Aşırı germe tellerin burulma adımını bozarak yüksek frekansta sinyal kaybına yol açar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Sahadan gelen ağ kablolarının sistem odasında düzenli olarak sonlandırıldığı pasif dağıtım paneline ____ panel denir.",
+      "answer": "Patch",
+      "acceptableAnswers": [
+        "Patch",
+        "patch"
+      ],
+      "hint": "Switch ile saha kabloları arasındaki panel.",
+      "explanation": "Patch panel düzenli sonlandırma ve etiketleme sağlar."
+    },
+    {
+      "prompt": "19 inç Rack kabinetlerde cihazların yüksekliği ____ birimiyle (1U = 44,45 mm) ifade edilir.",
+      "answer": "U",
+      "acceptableAnswers": [
+        "U",
+        "u"
+      ],
+      "hint": "Tek harfli Rack Unit birimi.",
+      "explanation": "U birimi kabinet içi yerleşim planlamasını standartlaştırır."
+    },
+    {
+      "prompt": "Duvar prizlerinde Cat6 kabloların sonlandırıldığı dişi modüle ____ jack denir.",
+      "answer": "keystone",
+      "acceptableAnswers": [
+        "keystone",
+        "Keystone"
+      ],
+      "hint": "Duvar prizi RJ-45 modülü.",
+      "explanation": "Keystone jack punch-down ile bağlanıp priz çerçevesine oturur."
+    },
+    {
+      "prompt": "Patch panel ve keystone jack yuvalarına telleri keserek basan özel el aletine ____ (Krone) aleti denir.",
+      "answer": "punch-down",
+      "acceptableAnswers": [
+        "punch-down",
+        "punch down",
+        "Krone",
+        "krone"
+      ],
+      "hint": "Çakma aleti.",
+      "explanation": "Punch-down aleti temiz ve sıkı IDC teması sağlar."
+    },
+    {
+      "prompt": "Sistem odasında elektrik kesintisinde cihazların kapanmasını önlemek için kabinetin en altına ____ (Kesintisiz Güç Kaynağı) konur.",
+      "answer": "UPS",
+      "acceptableAnswers": [
+        "UPS",
+        "ups"
+      ],
+      "hint": "Uninterruptible Power Supply.",
+      "explanation": "UPS ağ ve güvenlik sistemlerinin kesintisiz çalışmasını sağlar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Patch Panel",
+      "right": "Saha Cat6 kablolarını kabinette sonlandırır",
+      "hint": "Switch öncesi dağıtım"
+    },
+    {
+      "left": "Keystone Jack",
+      "right": "Oda duvar prizindeki dişi RJ-45 modülü",
+      "hint": "Duvar sonlandırması"
+    },
+    {
+      "left": "Punch-Down Aleti",
+      "right": "Tellerin Krone/IDC bıçaklarına basılmasını sağlar",
+      "hint": "Özel çakma aleti"
+    },
+    {
+      "left": "1U (44,45 mm)",
+      "right": "19 inç Rack kabinet yükseklik birimi",
+      "hint": "Rack Unit"
+    },
+    {
+      "left": "UPS",
+      "right": "Kabinet en altında yer alan kesintisiz güç kaynağı",
+      "hint": "Ağır akü destek ünitesi"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bina içi haberleşme tesisatı tasarlanırken sistem odasının yeri için aşağıdakilerden hangisi en uygundur?",
+      "options": [
+        "Ana su borularının hemen altı",
+        "Kuru, soğutma/havalandırmalı, kilitli, topraklı ve su tesisatından uzak bir oda",
+        "Asansör kuyu dibi",
+        "Açık balkon"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sistem odası nem, ısı ve yetkisiz erişimden korunmalıdır."
+    },
+    {
+      "question": "24U yüksekliğinde bir Rack kabinet düzenlenirken en ağır ekipman olan UPS nereye monte edilmelidir?",
+      "options": [
+        "En tepeye",
+        "En alta (tabana)",
+        "Kabinetin dışına asılı olarak",
+        "Fanların üzerine"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ağır UPS'in en alta konması ağırlık merkezini düşürerek kabineti dengeler."
+    },
+    {
+      "question": "Bir ofis odasındaki RJ-45 duvar prizinden bilgisayar internete bağlanamıyor ve switch port ışığı hiç yanmıyor. İlk teşhis aracı hangisidir?",
+      "options": [
+        "Hipot cihazı",
+        "Kablo test cihazı (Wiremap) ile priz-patch panel arası pin kontrolü",
+        "Havya",
+        "Satfinder"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kablo test cihazı duvar içi hattın kopuk veya yanlış basılmış pinini anında gösterir."
+    },
+    {
+      "question": "Keystone jack veya Patch Panel arka kısmına Cat6 kabloları sonlandırırken hangi alet kullanılmalıdır?",
+      "options": [
+        "Düz tornavida",
+        "Punch-down (Krone) çakma aleti",
+        "Yan keski",
+        "Boru anahtarı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Punch-down aleti teli kesmeden/bozmadan IDC yarığına bastırır ve fazlalığı keser."
+    },
+    {
+      "question": "Bina içi şaftta Cat6 data kablolarının 230 V aydınlatma/kuvvet kablolarıyla yan yana aynı borudan çekilmesi neye yol açar?",
+      "options": [
+        "İnternet hızının artmasına",
+        "50 Hz ve anahtarlama parazitlerinin data hattına kuple olup hızı ve kararlılığı bozmasına",
+        "Kabinetin soğumasına",
+        "UPS'in şarj olmasına"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kuvvet hatları zayıf akım kablolarında elektromanyetik girişim (EMI) yaratır."
+    },
+    {
+      "question": "Rack kabinet içinde saha kablolarının sabitlenip düzenlenmesi ve patch cordların karışmaması için Patch Panel ile Switch arasına ne takılır?",
+      "options": [
+        "Yatay kablo düzenleyici (Organizer)",
+        "Termik sigorta",
+        "LNB",
+        "Tampon"
+      ],
+      "correctIndex": 0,
+      "explanation": "Yatay ve dikey organizerler patch kabloların bükülmeden düzenli kalmasını sağlar."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bina içi haberleşme tesisatı kurulum adımlarını sıraya diziniz.",
+      "items": [
+        "Projeye göre zayıf akım şaftı, daire kutuları ve oda priz kanallarını enerji hatlarından ayrı döşemek",
+        "Cat6 ve fiber kabloları aşırı germeden ve keskin bükmeden çekip her iki ucunu etiketlemek",
+        "Sistem odasında Rack kabineti topraklayıp UPS, Switch ve Patch Panel montajını yapmak",
+        "Keystone jack ve Patch Panelleri T568B'ye göre çakıp kablo test cihazıyla tüm uçları test etmek"
+      ],
+      "explanation": "Altyapı kanalları -> Kablo çekimi -> Kabinet montajı -> Sonlandırma ve test."
+    },
+    {
+      "prompt": "Çalışmayan bir bina içi ağ prizinde arıza giderme sırasını oluşturunuz.",
+      "items": [
+        "Bilgisayar ile duvar prizi arasındaki kısa patch kablosunu sağlam bir kabloyla test etmek",
+        "Sistem odasında ilgili Patch Panel portu ile Switch arasındaki bağlantıyı ve Link LED'ini kontrol etmek",
+        "Kablo test cihazını duvar prizine ve Patch Panel portuna takıp 1–8 pin sürekliliğini ölçmek",
+        "Temassız/kopuk pini keystone jack veya patch panelde Krone aletiyle yeniden basmak"
+      ],
+      "explanation": "Patch kablo -> Switch/Panel kontrolü -> Wiremap testi -> Onarım."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Asansör Motoru Çalışınca Kopan İnternet",
+      "scenario": "Yeni bir apartmanda 3. kat dairesinin internet bağlantısı her asansör çalıştığında kopuyor. Tesisat incelendiğinde zayıf akım Cat6 kablosunun asansör 3 fazlı besleme kablosuyla aynı metal boru içinden çekildiği görülüyor.",
+      "question": "Bu sorunun teknik sebebi ve kalıcı çözümü nedir?",
+      "options": [
+        "Asansör beslemesindeki yüksek akım ve VVVF parazitleri yanındaki Cat6 kablosuna EMI kuplajı yapmaktadır; data kablosu ayrı borudan/şafttan çekilmeli veya ekranlı kablo/fiber kullanılmalıdır",
+        "Patch panel ters takılmıştır",
+        "UPS bozuktur",
+        "1U yüksekliği yanlıştır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kuvvet ve zayıf akım hatları aynı boruda çekilmemelidir."
+    },
+    {
+      "title": "Isınarak Kilitlenen Sistem Odası Switch'i",
+      "scenario": "Bir iş merkezinin merdiven altındaki havalandırmasız küçük dolabına 24 port PoE Switch ve UPS kapatılmıştır. Öğle saatlerinde Switch aşırı ısınıp tüm kameraları ve telefonları düşürüyor.",
+      "question": "Sistem odası/kabinet tasarımında eksik bırakılan unsur nedir?",
+      "options": [
+        "Kabinet fanı/soğutma ve sistem odası havalandırması ile yeterli hava sirkülasyonu sağlanmamıştır",
+        "Keystone jack kullanılmıştır",
+        "T568B uygulanmıştır",
+        "Topraklama yapılmıştır"
+      ],
+      "correctIndex": 0,
+      "explanation": "PoE Switch ve UPS sürekli ısı üretir; sistem odası ve kabinetler mutlaka soğutmalı/havalandırmalı olmalıdır."
+    }
+  ]
+}

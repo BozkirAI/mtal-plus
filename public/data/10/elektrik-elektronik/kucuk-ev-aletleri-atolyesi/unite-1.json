@@ -1,0 +1,398 @@
+{
+  "id": "10-elektrik-elektronik-kucuk-ev-aletleri-atolyesi-u1",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Küçük Ev Aletleri Atölyesi",
+  "subjectSlug": "kucuk-ev-aletleri-atolyesi",
+  "branches": [
+    "elektrikli-ev-aletleri"
+  ],
+  "unitNumber": 1,
+  "title": "İçecek Su Isıtıcısı Ev Aletleri",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Küçük Ev Aletleri Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KÜÇÜK EV ALETLERİ ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "16-33",
+    "chapter": "1. Öğrenme Birimi: İçecek Su Isıtıcısı Ev Aletleri"
+  },
+  "summaryCards": [
+    {
+      "heading": "Kettle ve Su Isıtıcılarının Yapısı ve Çalışma Prensibi",
+      "coreIdea": "Kettle, elektrik enerjisini rezistans üzerinden ısı enerjisine dönüştürerek suyu kaynama noktasına getirir ve bimetal termostatla devreyi otomatik keser.",
+      "detailedExplanation": "Kettle (su ısıtıcısı), tabanındaki yüksek dirençli boru tipi veya gizli disk rezistans sayesinde elektrik enerjisini Joule yasasına (Q = I² · R · t) göre ısı enerjisine dönüştürür. Açma-kapama anahtarına basıldığında faz akımı 360° dönebilen alt besleme tabanı (strix/otomatik kontak grubu) üzerinden rezistansa ve paralel bağlı sinyal lambasına ulaşır. Su 100 °C'ye ulaştığında oluşan su buharı, gövde içindeki buhar kanalından geçerek anahtar mekanizmasındaki bimetal termostata etki eder. Farklı genleşme katsayılarına sahip iki metalden oluşan bimetal plaka ısınarak bükülür ve anahtar mandalını serbest bırakarak devreyi açar. Susuz çalıştırmada ise alt tabandaki ikinci koruma termostatı (kuru kaynama koruması) devreye girerek rezistansın yanmasını önler.",
+      "bulletPoints": [
+        "Temel elemanlar: Güç kablosu ve alt taban konnektörü, rezistans, bimetal termostat, açma-kapama anahtarı, sinyal lambası ve susuz çalışma koruması.",
+        "Gizli (taban) rezistanslı modellerde ısıtıcı plaka temizliği kolaydır ve kireç tutma yüzeyi daha düzenlidir.",
+        "Buhar kanalı tıkanırsa veya kapak tam kapanmazsa buhar termostata ulaşamaz ve cihaz kaynadığı hâlde otomatik kapanmaz.",
+        "Topraklama hattı metal gövdeli su ısıtıcılarında kaçak akım riskine karşı hayati önem taşır."
+      ],
+      "examTip": "Sınavda kettle'ın su kaynadığı hâlde kapanmama nedeni sorulursa önce kapağın açık kalması/buhar kanalının tıkanması ve bimetal termostat arızası akla gelmelidir.",
+      "commonMistakes": [
+        "Cihazı enerjisi kesilmeden ve tabandaki suyu boşaltılmadan ölçü aletiyle ohm kademesinde ölçmeye çalışmak.",
+        "Termik sigorta veya bimetal termostat arızasında güvenlik elemanını köprüleyerek (iptal ederek) cihazı çalıştırmak."
+      ],
+      "realWorldExample": "2000 W gücündeki bir kettle 230 V şebekede yaklaşık 8,7 A akım çeker; bu nedenle priz ve taban kontaklarında gevşeme varsa ark oluşarak kontak erimesine yol açar.",
+      "textDiagram": "Faz (L) ──► [Anahtar] ──► [Termostat (Bimetal)] ──► [Rezistans] ──► Nötr (N)\n                                │\n                         [Sinyal Lambası] ──► Nötr (N)"
+    },
+    {
+      "heading": "Kettle Arıza Tespiti ve Ölçü Aletiyle Kontroller",
+      "coreIdea": "Su ısıtıcılarında arıza tespiti enerji kablosundan başlanarak sırasıyla taban kontakları, anahtar, termik koruma ve rezistans direnci ölçümüyle yapılır.",
+      "detailedExplanation": "Çalışmayan bir kettle'da ilk adım görsel kontrol ve enerji kablosunun fiş uçlarından taban kontaklarına kadar süreklilik (buzzer) testidir. Kablo sağlam ise 360° döner tabandaki bakır kontakların oksitlenip oksitlenmediği veya yay tansiyonunu kaybedip kaybetmediği kontrol edilir. Ardından cihazın alt kapağı sökülerek rezistans uçlarından avometrenin direnç (ohm) kademesiyle ölçüm yapılır. Örneğin 2000 W – 230 V bir kettle rezistansı oda sıcaklığında R = U² / P ≈ 230² / 2000 ≈ 26,45 Ω civarında bir değer vermelidir; sonsuz direnç (OL) rezistansın koptuğunu gösterir. Aynı ölçüm rezistans uçları ile metal gövde arasında megaohm kademesinde tekrarlanarak yalıtkanlık (gövdeye kaçak) kontrolü yapılır.",
+      "bulletPoints": [
+        "Fiş ve kablo kopukluğu en sık fiş dibi veya taban girişindeki bükülme noktasında görülür.",
+        "Rezistans direnci P = U² / R formülüyle tahmin edilip ölçülen değerle karşılaştırılır.",
+        "Rezistans-gövde arası yalıtkanlık direnci sonsuz (megaohm mertebesinde açık devre) olmalıdır; aksi hâlde kaçak akım rölesi atar.",
+        "Kireç birikimi ısı transferini yavaşlatarak termostatın erken atmasına veya rezistansın aşırı ısınıp yanmasına neden olur."
+      ],
+      "examTip": "Rezistans ölçümünde hem iki uç arası direnç (20-35 Ω aralığı) hem de uç-gövde arası yalıtım (açık devre) birlikte kontrol edilmelidir.",
+      "commonMistakes": [
+        "Kireçli tabanı metal spatulayla kazıyarak paslanmaz çelik veya rezistans kaplamasını delmek.",
+        "Ölçüm sırasında sinyal lambası veya diğer paralel kolların etkisini ayırmadan hatalı direnç okumak."
+      ],
+      "realWorldExample": "Müşteri 'kettle suyu ısıtmıyor ama ışığı yanıyor' şikayetiyle geldiğinde şebeke gerilimi rezistansa kadar gelmektedir; arıza doğrudan açık devre olmuş rezistanstadır.",
+      "textDiagram": "Arıza Arama Sırası:\n[Fiş/Kablo] ──► [Alt Taban Kontağı] ──► [Anahtar & Termostat] ──► [Rezistans (R=U²/P)]"
+    },
+    {
+      "heading": "Çay Makineleri (Semaver ve İkili Demlik Tipi) Yapısı ve Bakımı",
+      "coreIdea": "Çay makineleri yüksek güçlü kaynatma rezistansı ile düşük güçlü sıcak tutma (demleme) rezistansını termostat kontrollü olarak birlikte kullanır.",
+      "detailedExplanation": "Elektrikli çay makineleri su ısıtıcısı haznesi ve üst demlikten oluşur; kaynatma ve sıcak tutma olmak üzere iki ayrı ısıtma moduna sahiptir. Bazı modellerde çift rezistans (örneğin 1600 W kaynatma + 150 W sıcak tutma) bulunurken bazılarında tek rezistans diyot üzerinden yarım dalga doğrultularak güç düşürülür. Kaynatma anahtarı açıkken tam güçle su kaynatılır; su kaynadığında buhar/taban termostatı kaynatma devresini açarak cihazı otomatik olarak sıcak tutma (dem) konumuna geçirir. Sıcak tutma konumunda su yaklaşık 85-90 °C civarında sabit tutulur. Yaygın arızalar arasında ikili anahtar kontaklarının yanması, kireçlenme nedeniyle musluk/süzgeç tıkanması ve termik sigortanın atması yer alır.",
+      "bulletPoints": [
+        "Kaynatma modu yüksek akım çeker; sıcak tutma modu düşük güçle suyu ideal dem sıcaklığında sabitler.",
+        "Çift konumlu anahtar veya iki ayrı termostat (kaynatma + sıcak tutma) ile sıcaklık kademelendirilir.",
+        "Kireçlenme sadece rezistansı değil semaver tipi modellerdeki musluk contasını da sertleştirip su sızıntısına yol açar.",
+        "Bakımda sitrik asit/sirke bazlı kireç çözücü ile temizlik sonrası bol suyla durulama yapılmalıdır."
+      ],
+      "examTip": "Çay makinesinde su kaynadığı hâlde sıcak tutma moduna geçmiyorsa kaynatma termostatı kontakları yapışmış olabilir.",
+      "commonMistakes": [
+        "Sıcak tutma modunda yarım dalga diyodun arızalanmasını kontrol etmeden doğrudan rezistansı değiştirmek.",
+        "Semaver musluğunu sökerken silikon contayı ters veya yıpranmış hâlde geri takmak."
+      ],
+      "realWorldExample": "Bir çay makinesinde sıcak tutma ışığı yanıyor fakat su sürekli fokurdayarak taşıyorsa sıcak tutma termostatı veya diyot kısa devre olmuş demektir.",
+      "textDiagram": "Faz ──► [Ana Güç Anahtarı] ─┬─► [Kaynatma Termostatı] ──► [Büyük Rezistans (1600W)]\n                            └─► [Sıcak Tutma Termostatı / Diyot] ──► [Küçük Rezistans (150W)]"
+    },
+    {
+      "heading": "Filtre Kahve ve Kapsüllü Kahve Makineleri",
+      "coreIdea": "Filtre kahve makineleri U tipi alüminyum blok ısıtıcı ve tek yönlü çekvalf yardımıyla suyu ısıtıp damlama borusundan kahve haznesine taşır.",
+      "detailedExplanation": "Filtre kahve makinelerinde soğuk su haznesinden gelen su, yerçekimi ve tek yönlü çekvalf (geri tepme valfi) üzerinden tabandaki U veya C şeklindeki alüminyum döküm ısıtıcı bloğa girer. Isıtıcı blok içindeki boruda hızla ısınan su, oluşan buhar basıncının etkisiyle yükselen su borusundan yukarı çıkarak filtre sepetindeki öğütülmüş kahvenin üzerine damlar. Alt cam potun altında kalan aynı ısıtıcı blok, demlenen kahveyi sıcak tutma işlevini de görür. Kapsüllü ve basınçlı espresso makinelerinde ise su basıncını artırmak için titreşimli (vibrasyon) su pompası, NTC sıcaklık sensörü ve elektronik kontrol kartı bulunur. Termik sigortalar genellikle ısıtıcı blok gövdesine ısı iletim makaronu içinde sıkıca sabitlenir.",
+      "bulletPoints": [
+        "Çekvalf arızalanırsa ısınan su yukarı çıkmak yerine soğuk su haznesine geri teper.",
+        "Isıtıcı blok üzerinde 1 adet çalışma termostatı ve 1 adet tek kullanımlık termik sigorta (ör. 184 °C - 216 °C) bulunur.",
+        "Kapsüllü makinelerde su pompası çalışıp su vermiyorsa pompa içinde hava kalmış veya kireç tıkanıklığı oluşmuş olabilir.",
+        "Kontrol kartlı modellerde NTC sensör direnci sıcaklıkla ters orantılı değişir ve arızasında cihaz ısıtmayı başlatmaz."
+      ],
+      "examTip": "Termik sigorta (thermal fuse) tek kullanımlıktır; attığında ölçü aletiyle açık devre okunur ve mutlaka aynı sıcaklık-akım değerinde yenisiyle değiştirilmelidir.",
+      "commonMistakes": [
+        "Termik sigortayı lehimlemek: Havya ısısı yeni termik sigortayı daha montaj sırasında yakar; bu nedenle sıkmalı yüzük (krimp/pabuç) ile bağlanmalıdır.",
+        "Damlama kesici yaylı valfi temizlemeden filtre sepetinin taşmasına neden olan tıkanıklığı gözden kaçırmak."
+      ],
+      "realWorldExample": "Filtre kahve makinesinin tabanı ısınmıyor ve hiçbir lamba yanmıyorsa ilk bakılacak parça alüminyum ısıtıcı bloğa kelepçelenmiş termik sigortadır.",
+      "textDiagram": "[Su Haznesi] ──► [Çekvalf] ──► [Alüminyum Isıtıcı Blok (Rezistans + Termostat + Termik Sigorta)] ──► [Yükselen Boru] ──► [Kahve Filtresi]"
+    },
+    {
+      "heading": "Türk Kahvesi Makineleri ve Sensörlü Kontrol",
+      "coreIdea": "Türk kahvesi makineleri cezve tabanındaki ısıtıcıyı taşma/köpük sensörü ve NTC sıcaklık sensörü içeren elektronik kartla yönetir.",
+      "detailedExplanation": "Elektrikli Türk kahvesi makineleri geleneksel cezve formunda veya otomatik taşma önleyici hazneli tasarımda üretilir. Basit cezve modellerinde taban rezistansı, anahtar ve koruma termostatı bulunurken; otomatik Türk kahvesi makinelerinde mikrodenetleyicili kontrol kartı, su/köpük taşma algılayıcı (optik kızılötesi sensör veya iletkenlik probu), NTC sıcaklık sensörü, sesli uyarı (buzzer) ve gizli taban rezistansı yer alır. Pişirme sırasında cezve içi sıcaklık ve köpük yükselmesi optik sensörle izlenir; köpük belirli seviyeye ulaştığında kart triyak veya röle üzerinden rezistans enerjisini kesip kullanıcıya sesli uyarı verir. Optik sensör penceresinin kahve lekesiyle kirlenmesi cihazın sürekli erken durmasına veya taşmasına yol açar.",
+      "bulletPoints": [
+        "Basit elektrikli cezvelerde anahtar, rezistans ve aşırı ısınma termostatı bulunur.",
+        "Otomatik makinelerde optik taşma sensörü (IR verici-alıcı) kahve köpüğünün yükselmesini algılar.",
+        "Elektronik kart üzerindeki röle kontaklarının yapışması kahvenin sürekli kaynayıp taşmasına neden olur.",
+        "Bakımda optik sensör camı çizilmeden nemli yumuşak bezle temizlenmeli, cezve taban kontaklarına su kaçırılmamalıdır."
+      ],
+      "examTip": "Otomatik Türk kahvesi makinesi kahveyi pişirmeden erken bip sesi verip duruyorsa optik taşma sensörü yüzeyi kirli veya sensör arızalıdır.",
+      "commonMistakes": [
+        "Cezveyi tamamen suya daldırarak alt taban elektrik soketlerine ve sensör kartına su sızdırmak.",
+        "Sensör camını aşındırıcı süngerle çizerek optik geçirgenliği bozmak."
+      ],
+      "realWorldExample": "Kahve yaparken cezve tam dolmadan cihazın erken kapanması, bir önceki pişirmeden sensör penceresine sıçrayan kahve lekesinin IR ışını kesmesinden kaynaklanır.",
+      "textDiagram": "[NTC Sıcaklık Sensörü] ──┐\n                         ├──► [Mikrodenetleyici Kart] ──► [Röle / Triyak] ──► [Taban Rezistansı]\n[Optik Köpük Sensörü] ───┘             │\n                                 [Buzzer & LED]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Rezistans",
+      "definition": "Elektrik akımına karşı yüksek direnç göstererek elektrik enerjisini ısı enerjisine dönüştüren ısıtıcı eleman."
+    },
+    {
+      "term": "Bimetal Termostat",
+      "definition": "Genleşme katsayıları farklı iki metal şeridin birleşiminden oluşan, belirli sıcaklıkta bükülerek elektrik devresini açıp kapatan sıcaklık kontrol elemanı."
+    },
+    {
+      "term": "Termik Sigorta",
+      "definition": "Aşırı ısınma durumunda belirli bir sıcaklık değerinde kalıcı olarak eriyip devreyi kesen tek kullanımlık güvenlik elemanı."
+    },
+    {
+      "term": "NTC Sensör",
+      "definition": "Sıcaklık arttıkça elektriksel direnci azalan (Negatif Sıcaklık Katsayılı) yarı iletken sıcaklık algılayıcı."
+    },
+    {
+      "term": "Çekvalf",
+      "definition": "Filtre kahve makinelerinde suyun yalnızca tek yönde (ısıtıcıya doğru) akmasına izin verip geri tepmesini önleyen valf."
+    },
+    {
+      "term": "Optik Taşma Sensörü",
+      "definition": "Otomatik Türk kahvesi makinelerinde kızılötesi ışın yardımıyla kahve köpüğünün yükselmesini algılayarak taşmayı önleyen sensör."
+    },
+    {
+      "term": "Sıcak Tutma Modu",
+      "definition": "Çay makinelerinde su kaynadıktan sonra cihazın daha düşük güçle suyu yaklaşık 85-90 °C'de sabit tuttuğu çalışma durumu."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Kettle'da su kaynadığında cihazı otomatik kapatan eleman hangisidir?",
+      "back": "Bimetal termostat (buhar kanalından gelen buharla ısınarak bükülür ve anahtarı açar)."
+    },
+    {
+      "front": "2000 W, 230 V bir kettle rezistansının beklenen direnci yaklaşık kaç ohmdur?",
+      "back": "R = U² / P = 230² / 2000 ≈ 26,45 Ω."
+    },
+    {
+      "front": "Termik sigorta neden lehimle değil sıkmalı pabuç (krimp) ile bağlanır?",
+      "back": "Havya sıcaklığı montaj sırasında termik sigortanın içindeki eriyen alaşımı bozarak sigortayı yakacağı için."
+    },
+    {
+      "front": "Filtre kahve makinesinde su ısıtılmadan soğuk su haznesine geri tepiyorsa hangi parça arızalıdır?",
+      "back": "Tek yönlü çekvalf (geri tepme valfi) arızalı veya kireçten açık kalmıştır."
+    },
+    {
+      "front": "Otomatik Türk kahvesi makinesinde erken kapanma arızasının en yaygın sebebi nedir?",
+      "back": "Optik köpük/taşma sensörü penceresinin kahve artığı veya kireçle kirlenmesi."
+    },
+    {
+      "front": "Çay makinesinde kaynatmadan sıcak tutmaya geçişi ne sağlar?",
+      "back": "Kaynatma termostatının devreyi açıp düşük güçlü sıcak tutma rezistansını (veya diyotlu yarım dalga kolunu) devrede bırakması."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Kettle rezistansının uçları ile metal gövde arasında ölçü aletiyle düşük direnç okunması normaldir.",
+      "isTrue": false,
+      "explanation": "Rezistans uçları ile metal gövde arasında elektriksel yalıtım olmalıdır (sonsuz direnç / açık devre); düşük direnç kaçak akım tehlikesi anlamına gelir."
+    },
+    {
+      "statement": "Kettle'ın kapağı açık bırakılırsa buhar termostata yeterince ulaşamayacağı için cihaz kaynadığı hâlde kapanmayabilir.",
+      "isTrue": true,
+      "explanation": "Buharlı otomatik kapanma sistemi kapağın kapalı olmasıyla buharı kanaldan bimetal termostata yönlendirir."
+    },
+    {
+      "statement": "Termik sigorta attıktan sonra soğuyunca otomatik olarak tekrar iletime geçer.",
+      "isTrue": false,
+      "explanation": "Termik sigorta tek kullanımlık bir güvenlik elemanıdır; attığında yenisiyle değiştirilmelidir. Soğuyunca geri dönen eleman bimetal termostattır."
+    },
+    {
+      "statement": "Filtre kahve makinelerinde su pompası yerine ısınan suyun buhar basıncı ve tek yönlü çekvalf suyun yukarı çıkmasını sağlar.",
+      "isTrue": true,
+      "explanation": "Klasik damlamalı filtre kahve makinelerinde U ısıtıcı blokta ısınan su, çekvalf sayesinde geriye kaçamaz ve yükselen borudan kahve sepetine basılır."
+    },
+    {
+      "statement": "Kireçlenme sadece suyun tadını bozar, rezistans ömrüne bir etkisi yoktur.",
+      "isTrue": false,
+      "explanation": "Kireç tabakası ısı yalıtkanı gibi davranarak rezistansın aşırı ısınmasına, termostatın hatalı çalışmasına ve rezistansın yanmasına neden olur."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Kettle'da su kaynadığında buhar kanalından gelen buhar ____ yapılı termostata etki ederek devreyi açar.",
+      "answer": "bimetal",
+      "acceptableAnswers": [
+        "bimetal",
+        "Bimetal"
+      ],
+      "hint": "Farklı genleşme katsayılı iki metalden oluşur.",
+      "explanation": "Bimetal termostat sıcaklıkla bükülerek anahtar mandalını serbest bırakır."
+    },
+    {
+      "prompt": "Aşırı ısınma durumunda devreyi kalıcı olarak kesen tek kullanımlık koruma elemanına ____ denir.",
+      "answer": "termik sigorta",
+      "acceptableAnswers": [
+        "termik sigorta",
+        "Termik sigorta"
+      ],
+      "hint": "Lehimlenmeden pabuçla bağlanan güvenlik elemanı.",
+      "explanation": "Termik sigorta yangın riskini önlemek için belirli sıcaklıkta kalıcı açık devre olur."
+    },
+    {
+      "prompt": "Filtre kahve makinesinde ısınan suyun soğuk su deposuna geri dönmesini engelleyen parçaya ____ denir.",
+      "answer": "çekvalf",
+      "acceptableAnswers": [
+        "çekvalf",
+        "Çekvalf",
+        "tek yönlü valf"
+      ],
+      "hint": "Yalnızca tek yöne akışa izin veren valf.",
+      "explanation": "Çekvalf suyun yalnızca ısıtıcı bloktan yukarı doğru çıkmasını sağlar."
+    },
+    {
+      "prompt": "Otomatik Türk kahvesi makinelerinde köpük yükselmesini algılamak için ____ sensör kullanılır.",
+      "answer": "optik",
+      "acceptableAnswers": [
+        "optik",
+        "Optik",
+        "kızılötesi"
+      ],
+      "hint": "Işık/kızılötesi prensibiyle çalışan taşma algılayıcı.",
+      "explanation": "Optik sensör köpüğün yükselmesini algılayarak ısıtmayı durdurur."
+    },
+    {
+      "prompt": "Elektrikli su ısıtıcılarında rezistans gücü ve gerilim biliniyorsa sağlam rezistans direnci ____ formülüyle hesaplanır.",
+      "answer": "U²/P",
+      "acceptableAnswers": [
+        "U²/P",
+        "V²/P",
+        "U^2/P",
+        "V^2/P"
+      ],
+      "hint": "Güç formülü P = U²/R'den R çekilir.",
+      "explanation": "Ohm ve güç bağıntısından R = U² / P elde edilir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Bimetal Termostat",
+      "right": "Kaynama buharıyla devreyi otomatik açar",
+      "hint": "Kettle otomatik kapanma elemanı"
+    },
+    {
+      "left": "Termik Sigorta",
+      "right": "Aşırı sıcaklıkta devreyi kalıcı keser",
+      "hint": "Tek kullanımlık güvenlik elemanı"
+    },
+    {
+      "left": "Çekvalf",
+      "right": "Filtre kahvede suyun geri tepmesini önler",
+      "hint": "Tek yönlü su valfi"
+    },
+    {
+      "left": "Optik Taşma Sensörü",
+      "right": "Türk kahvesi köpüğünü algılar",
+      "hint": "Kızılötesi algılayıcı"
+    },
+    {
+      "left": "Alt Taban Strix Kontağı",
+      "right": "360° dönen güç bağlantısı sağlar",
+      "hint": "Kablosuz gövde-taban birleşimi"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir su ısıtıcısı (kettle) fişe takılıp anahtara basıldığında sinyal lambası yanıyor ancak su hiç ısınmıyorsa en olası arıza hangisidir?",
+      "options": [
+        "Enerji kablosu kopmuştur",
+        "Rezistans açık devre olmuştur",
+        "Bimetal termostat sürekli kapalı kalmıştır",
+        "Alt taban güç kontağı oksitlenmiştir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sinyal lambası rezistansa paralel bağlıdır; lambanın yanması enerjinin kablodan, tabandan ve anahtardan geçtiğini gösterir. Su ısınmıyorsa rezistans kopmuştur."
+    },
+    {
+      "question": "230 V şebekede çalışan 1800 W gücündeki bir çay makinesi rezistansının sağlamlık ölçümünde beklenen direnç yaklaşık kaç ohmdur?",
+      "options": [
+        "2,9 Ω",
+        "12,8 Ω",
+        "29,4 Ω",
+        "180 Ω"
+      ],
+      "correctIndex": 2,
+      "explanation": "R = U² / P = 230² / 1800 = 52900 / 1800 ≈ 29,39 Ω bulunur."
+    },
+    {
+      "question": "Termik sigorta değişimi sırasında uyulması gereken en önemli montaj kuralı nedir?",
+      "options": [
+        "Yüksek wattlı havya ile hızlıca lehimlenmelidir",
+        "Sıkmalı pabuç (krimp) ile lehim kullanmadan bağlanmalıdır",
+        "Aynı değerde yoksa bakır tel ile köprülenmelidir",
+        "Isıdan etkilenmemesi için rezistanstan uzağa sarkıtılmalıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lehim ısısı yeni termik sigortayı yakabileceği için sıkmalı metal yüzük/pabuç ile bağlanmalıdır."
+    },
+    {
+      "question": "Filtre kahve makinesinde ısınan su filtre sepetine çıkmıyor ve soğuk su haznesinde fokurdama oluyorsa arıza nerededir?",
+      "options": [
+        "Sinyal lambası yanmıştır",
+        "Tek yönlü çekvalf arızalanmıştır",
+        "Cam pot çatlamıştır",
+        "Güç kablosu ters bağlanmıştır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Çekvalf görevini yapmazsa ısıtıcı blokta buharlaşan su yukarı çıkmak yerine su haznesine geri teper."
+    },
+    {
+      "question": "Otomatik Türk kahvesi makinesinin kahve henüz pişmeden erken durmasının en sık rastlanan nedeni aşağıdakilerden hangisidir?",
+      "options": [
+        "Optik taşma sensörünün kirlenmesi",
+        "Şebeke frekansının 50 Hz olması",
+        "Topraklama hattının bağlı olması",
+        "Rezistans direncinin düşük olması"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sensör penceresindeki kahve veya kireç lekesi IR ışını keserek kartın köpük taşması algılamasına yol açar."
+    },
+    {
+      "question": "Kireçlenmiş bir çay makinesi veya kettle temizliğinde hangi yöntem doğrudur?",
+      "options": [
+        "Metal bıçakla rezistansı kazımak",
+        "Tuz ruhu ile uzun süre bekletmek",
+        "Sitrik asit (limon tuzu) veya uygun kireç çözücü ile çözüp bol suyla durulamak",
+        "Zımpara kağıdıyla tabanı aşındırmak"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mekanik kazıma ve kuvvetli asitler metal yüzeye ve contalara zarar verir; gıdaya uygun kireç çözücü kullanılmalıdır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Hiç çalışmayan bir kettle'da arıza tespit adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Fişi prizden çekip cihazın soğumasını ve suyunun boşaltılmasını sağlamak",
+        "Enerji kablosu ve alt besleme tabanı kontaklarının sürekliliğini ölçmek",
+        "Gövde alt kapağını sökerek anahtar ve termostat kontaklarını kontrol etmek",
+        "Rezistans uçları arası direnci ve gövdeye yalıtkanlığı ölçmek"
+      ],
+      "explanation": "Önce iş güvenliği sağlanır, ardından enerjinin giriş yolundan (kablo-taban-anahtar) rezistansa doğru adım adım kontrol yapılır."
+    },
+    {
+      "prompt": "Bir kettle'ın suyu kaynatıp otomatik kapanma sürecini sıraya koyunuz.",
+      "items": [
+        "Açma anahtarına basılarak rezistansın enerjilenmesi",
+        "Suyun ısınarak kaynama noktasına ulaşması ve buhar üretmesi",
+        "Su buharının buhar kanalından bimetal termostata ulaşması",
+        "Bimetal plakanın bükülerek anahtarı açması ve devreyi kesmesi"
+      ],
+      "explanation": "Buhar kanalı üzerinden iletilen ısı bimetal elemanı bükerek mekanik mandalı serbest bırakır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Kaynadığı Hâlde Kapanmayan Kettle",
+      "scenario": "Bir atölye uygulamasına getirilen 2200 W metal gövdeli kettle, suyu hızlıca kaynatıyor ancak su tamamen kaynamasına rağmen otomatik olarak kapanmıyor ve sürekli buhar çıkarıyor. Kapağın sağlam olduğu ve tam kapandığı görülüyor.",
+      "question": "Bu arızanın giderilmesi için teknisyenin yapması gereken en doğru işlem nedir?",
+      "options": [
+        "Rezistansı daha düşük güçlü bir rezistansla değiştirmek",
+        "Buhar kanalını kontrol edip tıkalı değilse bimetal termostat/anahtar grubunu değiştirmek",
+        "Termik sigortayı iptal etmek",
+        "Güç kablosunun topraklama ucunu sökmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kapak kapalı olduğu hâlde kettle kaynamada durmuyorsa ya buhar kanalı kireç/parça ile tıkanmıştır ya da bimetal termostat mekanizması bozulmuştur."
+    },
+    {
+      "title": "Kaçak Akım Rölesini Attıran Çay Makinesi",
+      "scenario": "İkili çelik çay makinesi fişe takılıp çalıştırıldıktan birkaç saniye sonra evdeki 30 mA kaçak akım rölesi devreyi açıyor. Gövde altında hafif nem ve kireç izleri görülüyor.",
+      "question": "Teknisyen ilk olarak hangi ölçümü yaparak arızalı bileşeni kesinleştirmelidir?",
+      "options": [
+        "Sinyal lambasının voltajını ölçmek",
+        "Fişi çekip rezistans uçları ile metal gövde arasında yalıtım direnci (megaohm) ölçümü yapmak",
+        "Sadece kablo fişinin sıcaklığını elle kontrol etmek",
+        "Demlik kapağının ağırlığını ölçmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kaçak akım rölesi toprağa/gövdeye sızan akım nedeniyle atar; rezistans yalıtım delinmesi veya alt soket nemlenmesi megaohm/direnç ölçümüyle tespit edilir."
+    }
+  ]
+}

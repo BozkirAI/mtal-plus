@@ -1,0 +1,348 @@
+{
+  "id": "11-elektrik-elektronik-bilgisayarli-asansor-tasarimi-u2",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Bilgisayarlı Asansör Tasarımı",
+  "subjectSlug": "bilgisayarli-asansor-tasarimi",
+  "branches": [
+    "asansor-sistemleri"
+  ],
+  "unitNumber": 2,
+  "title": "Bilgisayarlı Elektrik-Elektronik Devrelerinin Çizimi",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Bilgisayarlı Asansör Tasarımı 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/BİLGİSAYARLI ASANSÖR TASARIMI-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "58-120",
+    "chapter": "2. Öğrenme Birimi: Bilgisayarlı Elektrik-Elektronik Devrelerinin Çizimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "CAD ile Elektronik Sembol ve Devre Şeması Çizimi",
+      "coreIdea": "Elektronik devre şemaları standart semboller (direnç, kondansatör, diyot, transistör, op-amp) bloklanarak oluşturulur ve bağlantı düğümleriyle birleştirilir.",
+      "detailedExplanation": "Bilgisayar ortamında elektronik devrelerin çiziminde uluslararası IEC/TSE sembol standartlarına uyulur. Direnç, kondansatör, bobin, diyot, LED, BJT/MOSFET transistör, işlemsel yükselteç ve entegre sembolleri CAD ortamında bir kez doğru oranlarda çizilip Block (kütüphane) olarak kaydedilir. Devre şeması çizilirken bileşenler düzenli bir ızgara (Grid/Snap) üzerinde yatay ve dikey hizalanır; hat kesişmelerinde elektriksel bağlantı varsa koyu bir ek noktası (junction dot) konur, bağlantı yoksa hatlar noktasız geçer veya atlama yayı yapılır. Her elemana referans kodu (R1, C1, D1, Q1) ve değeri (10 kΩ, 100 µF) eklenir.",
+      "bulletPoints": [
+        "Sembol kütüphanesi (Block) oluşturmak şema çizim hızını artırır ve standart görünüm sağlar.",
+        "Tesisat ve devre hatlarında kesişen ama birleşmeyen yollar ile elektriksel ek noktaları (ek düğümü) açıkça ayırt edilmelidir.",
+        "Grid ve Snap modları devre hatlarının düzgün ve simetrik hizalanmasına yardımcı olur.",
+        "Eleman etiketleri (R1, D1, U1) hatların üzerine binmeyecek şekilde yerleştirilir."
+      ],
+      "examTip": "Devre şemalarında T-bağlantılarda ve kesişip birleşen hatlarda mutlaka bağlantı noktası (dolu nokta) konmalıdır.",
+      "commonMistakes": [
+        "Standart dışı farklı boyutlarda semboller çizerek şemanın okunabilirliğini bozmak.",
+        "Birbiri üzerinden atlayan hatlarla elektriksel olarak bağlı hatları ayırt etmemek."
+      ],
+      "realWorldExample": "Bir asansör emniyet veya kumanda kartının şeması çizilirken 24 V DC doğrultucu köprü diyotları ve optokuplör blokları kütüphaneden çağrılarak hata yapmadan yerleştirilir.",
+      "textDiagram": "[Trafo] ──► [Köprü Diyot (D1-D4)] ──┬──► [Filtre Kondansatörü (C1)] ──► [Regülatör (U1)] ──► +24V DC\n                                     └──(Bağlantı Noktası)──► GND"
+    },
+    {
+      "heading": "Elektrik Kuvvet ve Kumanda Devrelerinin Çizimi",
+      "coreIdea": "Elektrik projelerinde tek hat şemaları, kuvvet (güç) devreleri ve açık kumanda devreleri standart harf-rakam kodlamasıyla çizilir.",
+      "detailedExplanation": "Elektrik-elektronik projelerinde motor kumanda, pano ve tesisat şemaları iki şekilde çizilir: Tek Hat Şeması (enerji akışını ve koruma cihazlarını tek çizgiyle özetler) ve Açık (Çok Hatlı) Şema (tüm fazlar, nötr, kontaktör kontakları ve bobin uçlarını ayrıntılı gösterir). Kumanda devreleri üstte L1/R (veya +24 V), altta N/Mp (veya 0 V) yatay besleme baraları arasına dikey akım yolları (sütunlar) hâlinde çizilir. Her kontaktör bobininin (K1) altına, o kontaktörün şemanın hangi sütunlarında NO ve NC kontaklarının kullanıldığını gösteren çapraz referans tablosu eklenir.",
+      "bulletPoints": [
+        "Açık şemada güç devresi (kalın/ayrı) ile kumanda devresi (ince/sütunlu) yan yana veya ayrı sayfalarda çizilir.",
+        "Sembol kodlamaları: F (sigorta/termik), S (buton/anahtar), K (kontaktör/röle), M (motor), H (sinyal lambası).",
+        "Çapraz referans sistemi büyük panolarda bir kontaktörün tüm kontaklarının hangi sayfada/sütunda olduğunu gösterir.",
+        "Klemens numaraları (X1:1, X1:2...) saha bağlantı şemasında belirtilir."
+      ],
+      "examTip": "IEC sembol kodlarında: F = Koruma (Sigorta/Termik), K = Kontaktör/Röle, S = Buton/Anahtar, M = Motor, H = İkaz Lambası anlamındadır.",
+      "commonMistakes": [
+        "Kumanda devresinde aynı kontaktörün farklı kontaklarına farklı isim verip çapraz referansı bozmak.",
+        "Güç ve kumanda hatlarını aynı çizgi kalınlığı ve katmanla çizerek şemayı karmaşıklaştırmak."
+      ],
+      "realWorldExample": "Bir asansör kumanda panosu projesinde 1. sayfada 3 fazlı motor güç devresi, 2. sayfada ise emniyet devresi ve kat kumanda sütunları numaralandırılarak çizilir.",
+      "textDiagram": "L1 ──┬── [F1] ── [S0 NC] ── [S1 NO // K1] ── [K1 Bobin] ── N\n     └── (Sütun 1)         (Sütun 2)        (Çapraz Ref: 13-14/Sütun 2)"
+    },
+    {
+      "heading": "Mimari Kat Planına Elektrik ve Asansör Proje Çizimi",
+      "coreIdea": "Mimari plan üzerinde aydınlatma, priz, zayıf akım linyeleri ve kolon hatları standart sembollerle çizilip yükleme cetveli hazırlanır.",
+      "detailedExplanation": "Bilgisayarlı proje çizimlerinde mimari kat planı altlık (Xref veya kilitli katman) olarak alınır. Bu plan üzerine pano yerleri, aydınlatma armatürleri, anahtarlar, prizler, telefon/data/yangın algılama elemanları ve asansör kuyu besleme hattı yerleştirilir. Linyeler duvarlara paralel ve köşeleri yumuşatılmış hatlarla çizilir; aynı hattan geçen hat sayısı çizgi üzerine eğik çizgilerle (ör. 3x2,5 mm²) belirtilir. Projenin sonunda tüm linyelerin güçlerini, faz dağılımını (L1-L2-L3 dengesi), sigorta akımlarını ve kablo kesitlerini gösteren Yükleme Cetveli ile gerilim düşümü hesap tablosu çizime eklenir.",
+      "bulletPoints": [
+        "Mimari altlık soluk/kilitli bir katmanda tutulur, elektrik tesisatı canlı renklerle üst katmana çizilir.",
+        "Aydınlatma linyeleri genellikle 1,5 mm², priz linyeleri 2,5 mm², asansör kuvvet beslemesi ise motor gücüne göre kalın kesitli çizilir.",
+        "Yükleme cetvelinde L1, L2, L3 fazlarına bağlanan güçler mümkün olduğunca dengeli dağıtılır.",
+        "Proje kapağı, sembol lejandı (açıklama tablosu), kolon şeması ve yükleme cetveli standart proje paftalarını oluşturur."
+      ],
+      "examTip": "Mimari elektrik projesinde sembollerin anlamını açıklayan tabloya 'Lejant', linyelerin fazlara göre güç ve sigorta dağılımını gösteren tabloya ise 'Yükleme Cetveli' denir.",
+      "commonMistakes": [
+        "Lejant tablosu koymadan özel semboller kullanmak.",
+        "Tüm tek fazlı yükleri L1 fazına yükleyip fazlar arası dengesizlik (nötr akımı) oluşturmak."
+      ],
+      "realWorldExample": "Apartman projesinde daire aydınlatma/prizleri dengeli biçimde L1-L2-L3 fazlarına dağıtılırken, asansör makine dairesi panosuna sayaç panosundan ayrı bir 3 fazlı kolon hattı çizilir.",
+      "textDiagram": "[Mimari Altlık (Kilitli)] + [Elektrik Sembolleri & Linyeler] + [Lejant] + [Kolon Şeması] + [Yükleme Cetveli]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Tek Hat Şeması",
+      "definition": "Üç fazlı veya çok iletkenli bir elektrik tesisatının güç akışını ve koruma elemanlarını tek çizgi üzerinde özetleyen şema."
+    },
+    {
+      "term": "Lejant",
+      "definition": "Proje paftasında kullanılan tüm elektrik-elektronik sembollerin, çizgi tiplerinin ve kısaltmaların ne anlama geldiğini gösteren açıklama tablosu."
+    },
+    {
+      "term": "Yükleme Cetveli",
+      "definition": "Bir panodaki tüm linyelerin güçlerini, bağlı oldukları fazı, akımlarını, sigorta ve kablo kesitlerini gösteren hesap tablosu."
+    },
+    {
+      "term": "Çapraz Referans",
+      "definition": "Açık kumanda şemalarında bir kontaktör veya röle bobininin altında, ona ait kontakların hangi sayfa/sütunda yer aldığını gösteren indeks."
+    },
+    {
+      "term": "Ek Düğümü (Junction)",
+      "definition": "Devre şemasında iki veya daha fazla iletkenin elektriksel olarak birbirine bağlandığını gösteren dolu nokta işareti."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "IEC standardına göre elektrik şemalarında F, K, S, M ve H harfleri hangi elemanları gösterir?",
+      "back": "F: Sigorta/Termik (Koruma), K: Kontaktör/Röle, S: Buton/Anahtar, M: Motor, H: İkaz/Sinyal Lambası."
+    },
+    {
+      "front": "Tek hat şeması ile açık (çok hatlı) şema arasındaki fark nedir?",
+      "back": "Tek hat şeması sistemi tek çizgiyle özetler; açık şema tüm fazları, nötrü, kontak uç numaralarını ayrıntılı gösterir."
+    },
+    {
+      "front": "Elektrik projesinde kullanılan sembollerin anlamını açıklayan tabloya ne ad verilir?",
+      "back": "Lejant (Sembol Açıklama Tablosu)."
+    },
+    {
+      "front": "Yükleme cetvelinde tek fazlı linyeler L1, L2 ve L3 fazlarına nasıl dağıtılmalıdır?",
+      "back": "Fazlar arası akım ve güç dengesizliğini önlemek için mümkün olduğunca eşit (dengeli) dağıtılmalıdır."
+    },
+    {
+      "front": "CAD'de mimari kat planı üzerine tesisat çizerken altlık planın yanlışlıkla kaymaması için ne yapılır?",
+      "back": "Mimari altlık katmanı (Layer) kilitlenir (Lock) ve genellikle soluk renk tonunda tutulur."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "IEC kodlamasında 'K' harfi motorları, 'M' harfi ise kontaktörleri ifade eder.",
+      "isTrue": false,
+      "explanation": "Tam tersidir: K kontaktör/röleyi, M ise motoru ifade eder."
+    },
+    {
+      "statement": "Lejant tablosu proje paftasında kullanılan sembollerin ne anlama geldiğini açıklar.",
+      "isTrue": true,
+      "explanation": "Projeyi okuyan herkesin sembolleri doğru anlaması için lejant zorunludur."
+    },
+    {
+      "statement": "Tek hat şemasında üç fazlı bir kablonun üç iletkeni de ayrı ayrı çizgiyle gösterilir.",
+      "isTrue": false,
+      "explanation": "Tek hat şemasında tüm iletkenler tek çizgi olarak çizilir, iletken sayısı çizgi üzerindeki eğik çizgilerle (ör. 3 çizgi) belirtilir."
+    },
+    {
+      "statement": "Yükleme cetvelinde L1, L2, L3 fazlarının toplam güçleri mümkün olduğunca dengeli olmalıdır.",
+      "isTrue": true,
+      "explanation": "Dengesiz yükleme nötr hattından yüksek akım akmasına ve gerilim dengesizliğine yol açar."
+    },
+    {
+      "statement": "CAD ortamında elektronik sembolleri Block hâline getirip kütüphane oluşturmak hem hız hem standart sağlar.",
+      "isTrue": true,
+      "explanation": "Blok kütüphanesi her projede aynı ölçü ve kalitede sembol kullanımını garantiler."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Elektrik projesinde kullanılan sembollerin anlamlarını açıklayan tabloya ____ denir.",
+      "answer": "lejant",
+      "acceptableAnswers": [
+        "lejant",
+        "Lejant"
+      ],
+      "hint": "Sembol açıklama tablosu.",
+      "explanation": "Lejant projedeki tüm sembolleri tanımlar."
+    },
+    {
+      "prompt": "Panodaki linyelerin güçlerini, faz dağılımını, sigorta ve kablo kesitlerini gösteren tabloya ____ denir.",
+      "answer": "yükleme cetveli",
+      "acceptableAnswers": [
+        "yükleme cetveli",
+        "Yükleme cetveli"
+      ],
+      "hint": "Faz dengesi ve güç özet tablosu.",
+      "explanation": "Yükleme cetveli pano boyutlandırmasının temelidir."
+    },
+    {
+      "prompt": "IEC standart kodlamasında sigorta ve termik röle gibi koruma elemanları ____ harfiyle gösterilir.",
+      "answer": "F",
+      "acceptableAnswers": [
+        "F",
+        "f"
+      ],
+      "hint": "Fuse kelimesinin baş harfi.",
+      "explanation": "F1, F2 koruma elemanlarını temsil eder."
+    },
+    {
+      "prompt": "Devre şemasında iki kablonun elektriksel olarak birleştiği noktaya dolu daire biçiminde ____ konur.",
+      "answer": "ek noktası",
+      "acceptableAnswers": [
+        "ek noktası",
+        "bağlantı noktası",
+        "düğüm",
+        "junction"
+      ],
+      "hint": "T-bağlantı veya kesişim noktası işareti.",
+      "explanation": "Ek noktası olmadan kesişen çizgiler birleşmemiş kabul edilir."
+    },
+    {
+      "prompt": "Güç akışını tek çizgi üzerinde özetleyen elektrik şemasına ____ şeması denir.",
+      "answer": "tek hat",
+      "acceptableAnswers": [
+        "tek hat",
+        "Tek hat"
+      ],
+      "hint": "Çok hatlının özeti.",
+      "explanation": "Tek hat şeması dağıtım sisteminin genel yapısını gösterir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "F (IEC Kodu)",
+      "right": "Sigorta ve termik koruma elemanları",
+      "hint": "Koruma grubu"
+    },
+    {
+      "left": "K (IEC Kodu)",
+      "right": "Kontaktör ve yardımcı röleler",
+      "hint": "Anahtarlama bobinleri"
+    },
+    {
+      "left": "S (IEC Kodu)",
+      "right": "Start/Stop butonları ve sınır anahtarları",
+      "hint": "Kumanda vericileri"
+    },
+    {
+      "left": "Lejant",
+      "right": "Projede kullanılan sembolleri açıklar",
+      "hint": "Açıklama tablosu"
+    },
+    {
+      "left": "Yükleme Cetveli",
+      "right": "Linyelerin faz dağılımı ve kesitlerini listeler",
+      "hint": "Güç tablosu"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir elektrik projesinde 'F1, K1, S1, M1' şeklinde kodlanan elemanlar sırasıyla hangileridir?",
+      "options": [
+        "Motor, Buton, Sigorta, Kontaktör",
+        "Sigorta, Kontaktör, Buton, Motor",
+        "Kontaktör, Sigorta, Motor, Lamba",
+        "Lamba, Motor, Sigorta, Buton"
+      ],
+      "correctIndex": 1,
+      "explanation": "IEC standardına göre F: Sigorta, K: Kontaktör, S: Buton/Anahtar, M: Motor."
+    },
+    {
+      "question": "CAD ortamında bir mimari plan üzerine elektrik tesisatı çizilirken mimari duvar çizgilerinin yanlışlıkla silinmesini veya kaymasını önlemek için ne yapılmalıdır?",
+      "options": [
+        "Mimari katmanı silmek",
+        "Mimari katmanı kilitlemek (Lock)",
+        "Ortho modunu kapatmak",
+        "Plot almak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Katman kilitleme (Lock) altlık çizimi görünür tutar ama düzenlenmesini engeller."
+    },
+    {
+      "question": "Açık kumanda şemalarında bir kontaktör bobininin hemen altında yer alan '13-14 / 3, 21-22 / 5' ifadesi neyi gösterir?",
+      "options": [
+        "Kontaktörün fiyatını",
+        "Çapraz referansı (açık kontağın 3. sütunda, kapalı kontağın 5. sütunda olduğunu)",
+        "Kablo uzunluğunu",
+        "Sigorta akımını"
+      ],
+      "correctIndex": 1,
+      "explanation": "Çapraz referans büyük şemalarda kontakların hangi sütunda/sayfada kullanıldığını hızla bulmayı sağlar."
+    },
+    {
+      "question": "Bir elektrik projesinde daire ve ortak alan linyelerinin L1, L2, L3 fazlarına dengeli dağıtıldığı hangi tablodan kontrol edilir?",
+      "options": [
+        "Lejant tablosu",
+        "Yükleme cetveli",
+        "Bimetal kataloğu",
+        "Plot önizleme"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yükleme cetvelinde her fazın toplam gücü ve akımı ayrı ayrı hesaplanır."
+    },
+    {
+      "question": "Elektronik devre şemasında iki tel kesiştiği hâlde birbirine elektriksel olarak bağlı değilse nasıl gösterilir?",
+      "options": [
+        "Koyu bağlantı noktası konur",
+        "Bağlantı noktası konulmadan düz geçilir (veya atlama yayı çizilir)",
+        "Kesik çizgiyle silinir",
+        "Kırmızıya boyanır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bağlantı noktası (dot) yalnızca elektriksel birleşme varsa konur."
+    },
+    {
+      "question": "Tek hat şemasında bir hat üzerinde 3 adet kısa eğik çizgi bulunması genellikle neyi ifade eder?",
+      "options": [
+        "Hattın kesik olduğunu",
+        "O hattan 3 adet iletken geçtiğini",
+        "3 metre uzunlukta olduğunu",
+        "3 katlı bina olduğunu"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tek hat çizimi üzerindeki eğik çizgiler o kablodaki iletken sayısını belirtir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "CAD ile elektronik devre şeması çizim adımlarını sıraya diziniz.",
+      "items": [
+        "Grid/Snap ve katman ayarlarını yapıp standart eleman sembollerini Block olarak hazırlamak",
+        "Sembolleri kütüphaneden çağırıp hizalı şekilde şema alanına yerleştirmek",
+        "Bağlantı hatlarını ve ek noktalarını (junction) çizmek",
+        "Eleman referans kodlarını (R1, C1), değerlerini ve anteti ekleyip kontrol etmek"
+      ],
+      "explanation": "Hazırlık -> Yerleşim -> Bağlantı -> Etiketleme sırası temiz şema üretir."
+    },
+    {
+      "prompt": "Mimari kat planı üzerine elektrik proje çizim sürecini sıraya koyunuz.",
+      "items": [
+        "Mimari kat planını altlık olarak alıp katmanını kilitlemek",
+        "Pano, aydınlatma, priz ve kuvvet sembollerini standartlara göre yerleştirmek",
+        "Linyeleri ve kolon hatlarını çizip iletken kesitlerini yazmak",
+        "Lejant ve yükleme cetvelini ekleyerek projeyi ölçekli çıktıya hazırlamak"
+      ],
+      "explanation": "Altlık -> Semboller -> Linyeler -> Tablolar ve çıktı."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Dengesiz Faz Dağılımlı Yükleme Cetveli",
+      "scenario": "Bir öğrenci 12 adet tek fazlı priz ve aydınlatma linyesini yükleme cetveline girerken 10 linyeyi L1 fazına, 1 linyeyi L2'ye ve 1 linyeyi L3'e bağlıyor.",
+      "question": "Bu proje kontrolünde öğretmenin vereceği düzeltme uyarısı ne olmalıdır?",
+      "options": [
+        "Linyeler L1, L2 ve L3 fazlarına güç bakımından dengeli şekilde dağıtılmalıdır",
+        "Tüm linyeler L1'de toplanmalıdır",
+        "Nötr hattı iptal edilmelidir",
+        "Lejant tablosu silinmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Fazlar arası aşırı dengesizlik gerilim düşümüne, nötr aşırı yüklenmesine ve şalter atmasına yol açar."
+    },
+    {
+      "title": "Kesişen Hatlarda Belirsiz Devre Şeması",
+      "scenario": "Atölyede çizilen bir kumanda kartı şemasında yatay ve dikey kabloların kesiştiği hiçbir yere bağlantı noktası (dolu nokta) konulmadığı, ancak devrenin çalışması için bazılarının birleşmesi gerektiği görülüyor.",
+      "question": "Baskı devre (PCB) veya pano montajı yapan teknisyen bu şemada ne sorun yaşar?",
+      "options": [
+        "Hangi hatların birbirine bağlanıp hangilerinin sadece üzerinden geçtiğini anlayamaz ve hatalı bağlantı yapar",
+        "Yazı yüksekliği büyür",
+        "DWG dosyası açılmaz",
+        "Ortho modu bozulur"
+      ],
+      "correctIndex": 0,
+      "explanation": "Elektriksel bağlantı olan tüm T ve çapraz kesişimlerde mutlaka bağlantı noktası (ek düğümü) gösterilmelidir."
+    }
+  ]
+}

@@ -1,0 +1,372 @@
+{
+  "id": "10-elektrik-elektronik-kumanda-ve-kontrol-atolyesi-u2",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Kumanda ve Kontrol Atölyesi",
+  "subjectSlug": "kumanda-ve-kontrol-atolyesi",
+  "branches": [
+    "endustriyel-bakim-onarim",
+    "otomasyon-sistemleri"
+  ],
+  "unitNumber": 2,
+  "title": "Asenkron Motorlara Yol Verme Teknikleri",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Kumanda Ve Kontrol Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KUMANDA VE KONTROL ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "93-150",
+    "chapter": "2. Öğrenme Birimi: Asenkron Motorlara Yol Verme Teknikleri"
+  },
+  "summaryCards": [
+    {
+      "heading": "Asenkron Motorlarda Kalkınma Akımı ve Yol Verme Yöntemleri",
+      "coreIdea": "Asenkron motorlar ilk kalkışta nominal akımlarının 5–8 katı kalkış akımı çeker; yüksek güçlü motorlarda şebeke gerilim düşümünü önlemek için düşük gerilimle yol verilir.",
+      "detailedExplanation": "Bir asenkron motora doğrudan tam şebeke gerilimi uygulandığında (Direct-On-Line / DOL), rotor henüz durgun olduğu için kayma s = 1 ve zıt EMK sıfırdır; bu nedenle motor anma akımının 5 ila 8 katı kadar yüksek bir kalkış (demeraj) akımı çeker. Küçük güçlü motorlarda (genellikle ≤ 4 kW) doğrudan yol verme sakınca doğurmazken, yüksek güçlü motorlarda bu akım şebekede gerilim çökmesine, sigorta atmasına ve mekanik darbelere yol açar. Kalkış akımını düşürmek için uygulanan gerilimi azaltma yöntemleri şunlardır: Yıldız-Üçgen (Y-Δ) yol verme, oto-trafolu yol verme, stator dirençli/reaktanslı yol verme, yumuşak yolverici (soft starter) ve AC motor sürücü (frekans konvertörü / inverter).",
+      "bulletPoints": [
+        "Doğrudan (DOL) yol verme küçük güçlü motorlarda basit ve ekonomiktir; tam kalkış torku verir.",
+        "Motor akımı gerilimle doğru, kalkış momenti ise gerilimin karesiyle (M ~ U²) orantılıdır.",
+        "Gerilim düşürülerek yol verildiğinde kalkış akımı azalırken kalkış torku da azalır; bu yüzden ağır yük altında kalkışta dikkat edilmelidir.",
+        "Yumuşak yolvericiler (soft starter) tristör faz açısı kontrolüyle gerilimi rampa şeklinde yükseltir."
+      ],
+      "examTip": "Kalkış momenti gerilimin karesiyle orantılı olduğundan, motor sargı gerilimi √3 kat düşürülürse (Yıldız bağlantıda) kalkış akımı ve kalkış momenti 1/3'üne düşer!",
+      "commonMistakes": [
+        "Doğrudan tam yük altında kalkması gereken yüksek ataletli makineye kalkış torku 1/3'e düşen Yıldız-Üçgen yol verme seçmek.",
+        "Soft starter ile AC sürücüyü (frekans konvertörünü) karıştırmak: soft starter sadece gerilimi kontrol eder, hız ayarı yapmaz."
+      ],
+      "realWorldExample": "22 kW bir santrifüj fan motoruna doğrudan yol verildiğinde atölye aydınlatması anlık göz kırpar ve ana şalter açabilir; Yıldız-Üçgen veya soft starter ile bu darbe önlenir.",
+      "textDiagram": "Yol Verme: [DOL (≤4kW)] | [Yıldız-Üçgen (400/690V)] | [Soft Starter (Gerilim Rampası)] | [AC Sürücü (V/f Hız + Kalkış)]"
+    },
+    {
+      "heading": "Yıldız-Üçgen (Y-Δ) Yol Verme Devresi",
+      "coreIdea": "Yıldız-Üçgen yol vermede 400/690 V etiketli motor önce yıldız bağlanarak 1/3 akımla kalkınır, zaman rölesi süresi dolunca üçgen bağlantıya geçer.",
+      "detailedExplanation": "Yıldız-Üçgen yol vermenin uygulanabilmesi için motorun klemens kutusunda 6 adet sargı ucu (U1-V1-W1, U2-V2-W2) bulunmalı ve normal çalışma geriliminde motor Üçgen (Δ) çalışmaya uygun (400/690 V) olmalıdır. Güç devresinde 3 kontaktör yer alır: K1 (Ana kontaktör, U1-V1-W1'i besler), K2 (Yıldız kontaktörü, U2-V2-W2'yi kısa devre eder) ve K3 (Üçgen kontaktörü, U2-V2-W2'yi fazlarla eşleştirir). Start'a basıldığında önce K1 ve K2 ile düz zaman rölesi (ZR) enerjilenir; motor yıldız bağlantıda hızlanır. Ayarlanan süre (örneğin 5–8 saniye) sonunda ZR kontağı K2'yi düşürür ve K3'ü devreye alır. K2 ve K3 arasında mutlaka elektriksel (ve mümkünse mekanik) kilitleme yapılır.",
+      "bulletPoints": [
+        "Yıldız bağlantıda hat akımı ve kalkış momenti, üçgen bağlantının 1/3'ü kadardır.",
+        "K2 (Yıldız) ve K3 (Üçgen) kontaktörleri kesinlikle aynı anda çekmemelidir (kısa devre olur).",
+        "Termik röle genellikle ana kontaktör K1'in altına (faz hattı akımına göre In/√3 ayarlı) veya hat girişine konur.",
+        "Motor nominal devrinin yaklaşık %80'ine ulaştığında üçgene geçiş yapılmalıdır."
+      ],
+      "examTip": "Yıldız-Üçgen yol verme yalnızca normalde Üçgen çalışacak motorlara (400 V şebekede 400/690 V etiketli motorlara) uygulanabilir; 230/400 V motora uygulanamaz!",
+      "commonMistakes": [
+        "Üçgen kontaktörü K3'ün çıkışında U2-V2-W2 uçlarını yanlış fazlara bağlayıp geçiş anında motorun ters dönmeye çalışmasına veya kısa devreye yol açmak.",
+        "Yıldız-Üçgen geçiş süresini çok kısa tutmak (motor hızlanmadan yüksek akım darbesiyle üçgene geçer)."
+      ],
+      "realWorldExample": "Kompresör veya vantilatör gibi yüksüz/düşük yükte kalkış yapan 11 kW motorlarda Yıldız-Üçgen yol verme panosu standart olarak kullanılır.",
+      "textDiagram": "Start ──► [K1 (Ana) + K2 (Yıldız) + ZR] ──(t sn sonra)──► [K2 Düşer] ──► [K1 (Ana) + K3 (Üçgen)]"
+    },
+    {
+      "heading": "AC Motor Sürücüler (Frekans Konvertörleri / İnverterler)",
+      "coreIdea": "AC motor sürücüler şebekeden aldığı sabit 50 Hz AC gerilimi önce DC'ye doğrultup sonra IGBT inverterle değişken frekans ve gerilimde (V/f sabit) AC'ye çevirir.",
+      "detailedExplanation": "Asenkron motorun devir sayısı n_s = 120 · f / p formülüne göre frekansla doğru orantılıdır. AC motor sürücüsü (VFD - Variable Frequency Drive) üç ana kattan oluşur: Doğrultucu katı (diyot köprüsü, 50 Hz AC'yi DC'ye çevirir), DC Bara (kondansatörlerle DC gerilimi filtreler ve depolar, ~560 V DC) ve İnverter katı (IGBT güç transistörleri PWM tekniğiyle istenen frekansta üç fazlı AC üretir). Motor manyetik akısının sabit kalması ve torkun düşmemesi için sürücü frekansla birlikte gerilimi de orantılı (V/f = sabit) değiştirir. Sürücü klemenslerinden dijital girişlerle (DI1 ileri, DI2 geri) ve analog girişlerle (0–10 V / 4–20 mA potansiyometre) kontrol edilir.",
+      "bulletPoints": [
+        "AC sürücü üç temel kat: Doğrultucu + DC Bara (Kondansatörler) + IGBT İnverter.",
+        "Hızlanma (rampa kalkış) ve yavaşlama (rampa duruş) süreleri parametrelerle ayarlanarak yüksek kalkış akımı tamamen önlenir.",
+        "Sürücü enerjisi kesildikten sonra DC bara kondansatörleri yüksek voltaj tuttuğu için birkaç dakika beklemeden kapağı açılmaz.",
+        "Tek fazlı 230 V girişli sürücüler çıkışta 3 fazlı 230 V üretir; bu durumda 230/400 V motor klemensi Üçgen (Δ) bağlanır."
+      ],
+      "examTip": "230 V tek faz girişli bir AC sürücünün çıkışı 3x230 V olduğundan, sürücüye bağlanacak 230/400 V etiketli motor mutlaka ÜÇGEN (Δ) bağlanmalıdır!",
+      "commonMistakes": [
+        "AC sürücü çıkışına (U-V-W) doğrudan kontaktör veya kondansatör bağlamak (IGBT katına zarar verir).",
+        "Sürücünün elektriğini kestikten hemen sonra DC bara deşarj olmadan klemenslere dokunmak."
+      ],
+      "realWorldExample": "Bir konveyör hattında 1 faz 230 V girişli 1,5 kW AC sürücü ile 230/400 V motor üçgen bağlanarak 10 Hz ile 50 Hz arasında hassas hız ayarı yapılır.",
+      "textDiagram": "[50 Hz AC Giriş] ──► [Doğrultucu Köprü] ──► [DC Bara (~560V)] ──► [IGBT İnverter (PWM)] ──► [Değişken V/f 3~ Çıkış]"
+    },
+    {
+      "heading": "Çift Devirli (Dahlander) Asenkron Motorlar",
+      "coreIdea": "Çift devirli motorlar stator sargı bağlantılarını değiştirerek kutup sayısını yarıya indirip iki kat devir elde eden Dahlander sargılı veya çift sargılı motorlardır.",
+      "detailedExplanation": "Asenkron motorlarda devir sayısı kutup sayısıyla ters orantılıdır (n_s = 120·f/p). Tek sargılı çift devirli Dahlander motorlarda stator sargıları iki yarıma bölünmüştür ve klemens kutusunda 6 uç bulunur. Düşük devirde (örneğin 4 kutup, 1500 d/dk) sargılar Üçgen (Δ) bağlanır ve fazlar 1U-1V-1W uçlarına verilirken 2U-2V-2W boşta kalır. Yüksek devirde (2 kutup, 3000 d/dk) ise 1U-1V-1W uçları kısa devre edilip fazlar 2U-2V-2W uçlarına uygulanarak sargılar Çift Yıldız (YY) bağlanır. Çift ayrı sargılı motorlarda ise stator içinde birbirinden bağımsız iki ayrı sarım bulunur (örneğin 1000/1500 d/dk). Kumanda devresinde düşük ve yüksek devir kontaktörleri arasında mutlaka elektriksel kilitleme yapılır.",
+      "bulletPoints": [
+        "Dahlander motorda düşük devir Üçgen (Δ), yüksek devir Çift Yıldız (YY) bağlantıdır (1:2 devir oranı, ör. 1500/3000 d/dk).",
+        "Çift ayrı sargılı motorlarda iki farklı hız oranı (ör. 750/1000 veya 1000/1500 d/dk) elde edilebilir.",
+        "Yüksek devirde çalıştırmak için 3 kontaktörlü (K1 düşük devir, K2+K3 yüksek devir) güç devresi kurulur.",
+        "Yüksek devirden düşük devire geçerken frenleme etkisi oluşmaması için araya zaman gecikmesi veya Stop konur."
+      ],
+      "examTip": "Dahlander motorlar sabit 1:2 devir oranı verir (ör. 750/1500 veya 1500/3000 d/dk); 1000/1500 d/dk gibi oranlar için iki ayrı sargılı motor gerekir.",
+      "commonMistakes": [
+        "Dahlander motoru yüksek devirde çalıştırırken 1U-1V-1W uçlarını kısa devre eden K3 kontaktörünü eklemeyi unutmak.",
+        "Düşük ve yüksek devirde iki kontaktörü kilitlemeden aynı anda çekmeye zorlamak."
+      ],
+      "realWorldExample": "Sanayi tipi aspiratör ve matkap tezgâhlarında düşük ve yüksek hız seçimi için Dahlander çift devirli motor kullanılır.",
+      "textDiagram": "Dahlander: Düşük Devir (Δ) = Fazlar 1U-1V-1W (2U-2V-2W Boş) | Yüksek Devir (YY) = Fazlar 2U-2V-2W (1U-1V-1W Kısa Devre)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Demeraj (Kalkış) Akımı",
+      "definition": "Asenkron motorun durgun hâlden ilk kalkış anında nominal akımının 5–8 katı kadar çektiği yüksek başlangıç akımı."
+    },
+    {
+      "term": "Yıldız-Üçgen Yol Verme",
+      "definition": "Motoru kalkışta yıldız bağlayarak akımı ve momenti 1/3'e düşürüp hızlandıktan sonra zaman rölesiyle üçgene geçiren yol verme tekniği."
+    },
+    {
+      "term": "AC Motor Sürücü (VFD)",
+      "definition": "Şebeke geriliminin frekans ve genliğini V/f oranı sabit kalacak şekilde değiştirerek asenkron motor hızını ayarlayan elektronik cihaz."
+    },
+    {
+      "term": "DC Bara",
+      "definition": "AC motor sürücülerde doğrultucu çıkışı ile inverter katı arasında yer alan ve kondansatörlerle DC gerilimi tutan bölüm."
+    },
+    {
+      "term": "Dahlander Bağlantı",
+      "definition": "Tek sargıyı Δ / YY şeklinde bağlayarak kutup sayısını değiştirip 1:2 oranında iki farklı devir elde eden motor sargı yapısı."
+    },
+    {
+      "term": "Soft Starter",
+      "definition": "Tristörler yardımıyla motora uygulanan gerilimi sıfırdan nominal değere rampa şeklinde yükselterek yumuşak kalkış sağlayan cihaz."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Yıldız-Üçgen yol vermede yıldız bağlantının kalkış akımı ve kalkış momenti üçgene göre nasıldır?",
+      "back": "Hem kalkış akımı hem de kalkış momenti üçgen bağlantının 1/3'ü kadardır."
+    },
+    {
+      "front": "400 V şebekede Yıldız-Üçgen yol verilecek motorun etiket gerilimi ne olmalıdır?",
+      "back": "400 V / 690 V (Δ / Y)."
+    },
+    {
+      "front": "AC motor sürücüsünün (inverter) üç ana katı nelerdir?",
+      "back": "1) Doğrultucu katı, 2) DC Bara (kondansatörler), 3) IGBT İnverter katı."
+    },
+    {
+      "front": "230 V tek faz girişli bir AC sürücüye 230/400 V etiketli motor nasıl bağlanmalıdır?",
+      "back": "Sürücü çıkışı 3x230 V olduğu için motor klemensinden Üçgen (Δ) bağlanmalıdır."
+    },
+    {
+      "front": "Dahlander motorlar hangi devir oranında çalışır ve sargı bağlantıları nelerdir?",
+      "back": "1:2 devir oranında çalışır; düşük devirde Üçgen (Δ), yüksek devirde Çift Yıldız (YY) bağlanır."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Asenkron motorlar ilk kalkışta nominal akımlarının yaklaşık 5 ila 8 katı kalkış akımı çeker.",
+      "isTrue": true,
+      "explanation": "Kalkış anında rotor durgun ve zıt EMK sıfır olduğu için akım çok yüksektir."
+    },
+    {
+      "statement": "Yıldız-Üçgen yol verme yöntemi etiketinde 230/400 V yazan bir motora 400 V şebekede güvenle uygulanabilir.",
+      "isTrue": false,
+      "explanation": "230/400 V motor 400 V şebekede üçgen konumuna geçirilirse sargılar 230 V yerine 400 V görür ve yanar."
+    },
+    {
+      "statement": "AC motor sürücülerde motor hızını ayarlarken tork kaybını önlemek için V/f oranı sabit tutulur.",
+      "isTrue": true,
+      "explanation": "Frekans düşerken gerilim de orantılı düşürülür ki stator manyetik akısı sabit kalsın."
+    },
+    {
+      "statement": "Soft starter (yumuşak yolverici) motorun sürekli çalışma devrini frekans değiştirerek ayarlayabilir.",
+      "isTrue": false,
+      "explanation": "Soft starter yalnızca kalkış ve duruşta gerilimi kontrol eder; frekans ve sürekli hız ayarı AC sürücüyle yapılır."
+    },
+    {
+      "statement": "Dahlander motorlarda düşük devirde Çift Yıldız (YY), yüksek devirde Üçgen (Δ) bağlantı yapılır.",
+      "isTrue": false,
+      "explanation": "Tam tersidir: düşük devirde Üçgen (Δ), yüksek devirde Çift Yıldız (YY) bağlanır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Yıldız-Üçgen yol vermede yıldız bağlantıda kalkış akımı üçgen bağlantının ____ kadardır.",
+      "answer": "1/3",
+      "acceptableAnswers": [
+        "1/3",
+        "üçte biri"
+      ],
+      "hint": "Üçte bir oranı.",
+      "explanation": "Sargı gerilimi √3 kat düştüğü için hat akımı 3 kat azalır."
+    },
+    {
+      "prompt": "AC motor sürücülerde doğrultulan gerilimin kondansatörlerle filtrelendiği ara kata ____ denir.",
+      "answer": "DC bara",
+      "acceptableAnswers": [
+        "DC bara",
+        "dc bara",
+        "DC Bara"
+      ],
+      "hint": "Doğru akım barası.",
+      "explanation": "DC bara doğrultucu ile IGBT inverter arasında enerji depolar."
+    },
+    {
+      "prompt": "AC motor sürücülerde motor torkunun düşmemesi için frekansla birlikte gerilim de değiştirilerek ____ oranı sabit tutulur.",
+      "answer": "V/f",
+      "acceptableAnswers": [
+        "V/f",
+        "v/f",
+        "gerilim/frekans"
+      ],
+      "hint": "Gerilim bölü frekans oranı.",
+      "explanation": "V/f kontrolü manyetik akıyı sabit tutar."
+    },
+    {
+      "prompt": "Tek sargılı olup kutup sayısı değiştirilerek 1:2 oranında iki devir veren motora ____ motor denir.",
+      "answer": "Dahlander",
+      "acceptableAnswers": [
+        "Dahlander",
+        "dahlander"
+      ],
+      "hint": "Δ / YY bağlantılı çift devirli motor.",
+      "explanation": "Dahlander sargı iki yarım sargının seri/paralel bağlanmasıyla iki devir üretir."
+    },
+    {
+      "prompt": "Yıldız-Üçgen devresinde Yıldız kontaktörü ile Üçgen kontaktörünün aynı anda çekmesini önlemek için ____ kilitleme yapılır.",
+      "answer": "elektriksel",
+      "acceptableAnswers": [
+        "elektriksel",
+        "mekanik",
+        "elektriksel ve mekanik"
+      ],
+      "hint": "Karşılıklı NC kontaklarla kilitleme.",
+      "explanation": "K2 ve K3 aynı anda çekerse faz-faz kısa devresi oluşur."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Doğrudan Yol Verme (DOL)",
+      "right": "Küçük güçlü (≤4 kW) motorlarda kullanılır",
+      "hint": "Tam gerilimle kalkış"
+    },
+    {
+      "left": "Yıldız-Üçgen Yol Verme",
+      "right": "Kalkış akımını ve momentini 1/3'e düşürür",
+      "hint": "400/690 V motorlarda uygulanır"
+    },
+    {
+      "left": "AC Motor Sürücü (VFD)",
+      "right": "V/f kontrolüyle frekans ve hız ayarı yapar",
+      "hint": "IGBT inverterli sürücü"
+    },
+    {
+      "left": "Soft Starter",
+      "right": "Tristörle gerilim rampası oluşturur",
+      "hint": "Yumuşak yolverici"
+    },
+    {
+      "left": "Dahlander Motor",
+      "right": "1:2 oranında çift devirli çalışma sağlar",
+      "hint": "Δ / YY sargı bağlantısı"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "400 V şebekede çalıştırılacak 15 kW'lık bir motora Yıldız-Üçgen yol verme uygulanabilmesi için motorun etiket gerilimi ne olmalıdır?",
+      "options": [
+        "230/400 V",
+        "400/690 V",
+        "110/220 V",
+        "690/1000 V"
+      ],
+      "correctIndex": 1,
+      "explanation": "Motor sürekli çalışmada 400 V'ta üçgen çalışacağı için etiketi 400/690 V olmalıdır."
+    },
+    {
+      "question": "Yıldız-Üçgen yol vermede zaman rölesinin görevi nedir?",
+      "options": [
+        "Motorun dönüş yönünü değiştirmek",
+        "Motor yıldızda hızlandıktan sonra ayarlanan süre sonunda yıldız kontaktörünü düşürüp üçgen kontaktörünü devreye almak",
+        "Aşırı akımı ölçmek",
+        "Frekansı 60 Hz'e çıkarmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Düz zaman rölesi kalkış süresi dolduğunda Y'den Δ'ya geçişi sağlar."
+    },
+    {
+      "question": "AC motor sürücüsünün kapağını açıp klemenslere dokunmadan önce neden birkaç dakika beklenmelidir?",
+      "options": [
+        "Motorun soğuması için",
+        "DC bara kondansatörlerinin tehlikeli yüksek gerilimi (500+ V) deşarj etmesi için",
+        "Frekansın sıfırlanması için",
+        "IGBT'lerin ısınması için"
+      ],
+      "correctIndex": 1,
+      "explanation": "DC bara kondansatörleri enerji kesildikten sonra da yüksek DC voltaj tutar ve elektrik çarpması riski taşır."
+    },
+    {
+      "question": "230 V tek fazlı girişe sahip bir AC motor sürücüye bağlı 230/400 V etiketli motor hangi bağlantıyla bağlanır?",
+      "options": [
+        "Yıldız (Y)",
+        "Üçgen (Δ)",
+        "Dahlander",
+        "Seri"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tek faz 230 V girişli sürücünün çıkışı 3 faz 230 V'tur; bu gerilimde tam güç almak için motor Üçgen (Δ) bağlanır."
+    },
+    {
+      "question": "Bir Dahlander motorda 1500 d/dk ve 3000 d/dk hızları elde ediliyorsa hangi hızda hangi bağlantı aktiftir?",
+      "options": [
+        "1500 d/dk'da Çift Yıldız, 3000 d/dk'da Üçgen",
+        "1500 d/dk'da Üçgen (Δ), 3000 d/dk'da Çift Yıldız (YY)",
+        "Her iki hızda da Yıldız",
+        "Her iki hızda da Üçgen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dahlander bağlantıda düşük devir Üçgen (Δ), yüksek devir Çift Yıldız (YY) olarak çalışır."
+    },
+    {
+      "question": "Ağır yük altında yüksek kalkış momenti gerektiren bir kırıcı motorda Yıldız-Üçgen yerine neden Soft Starter veya AC Sürücü tercih edilir?",
+      "options": [
+        "Yıldız bağlantıda kalkış momenti 1/3'e düştüğü için motor yükü kaldıramaz",
+        "Yıldız-Üçgen çok hızlı döner",
+        "AC sürücü daha ucuzdur",
+        "Soft starter üç fazı iki faza düşürür"
+      ],
+      "correctIndex": 0,
+      "explanation": "Yıldız bağlantıda moment 1/3'e düşer; ağır yüklerde kalkış torku yetersiz kalır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Yıldız-Üçgen yol verme devresinin çalışma aşamalarını sıraya diziniz.",
+      "items": [
+        "Start butonuna basılmasıyla Ana (K1), Yıldız (K2) kontaktörlerinin ve Zaman Rölesinin enerjilenmesi",
+        "Motorun yıldız bağlantıda 1/3 kalkış akımıyla hızlanması",
+        "Zaman rölesi süresi dolduğunda K2 (Yıldız) kontaktörünün düşmesi",
+        "K2'nin kapalı kontağı üzerinden K3 (Üçgen) kontaktörünün çekerek motoru tam gerilime geçirmesi"
+      ],
+      "explanation": "Önce K1+K2+ZR çekerek yıldız kalkış yapılır, süre sonunda K2 bırakır ve K3 devreye girer."
+    },
+    {
+      "prompt": "Bir AC motor sürücüsü (VFD) içindeki enerji dönüşüm aşamalarını sıraya koyunuz.",
+      "items": [
+        "50 Hz sabit AC şebeke geriliminin doğrultucu köprüye girmesi",
+        "Doğrultulan gerilimin DC bara kondansatörlerinde filtrelenip depolanması",
+        "IGBT inverter katının PWM anahtarlama ile istenen V/f oranında AC üretmesi",
+        "Üretilen değişken frekanslı üç fazlı gerilimin asenkron motora uygulanması"
+      ],
+      "explanation": "AC -> DC (Doğrultucu) -> DC Bara (Filtre) -> Değişken AC (İnverter) sırası izlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Yıldızdan Üçgene Geçerken Atan Sigorta",
+      "scenario": "Atölyede kurulan Yıldız-Üçgen yol verme panosunda Start'a basıldığında motor yıldız bağlantıda normal dönmeye başlıyor; ancak 6 saniye sonra zaman rölesi üçgen kontaktörü K3'ü çektiği anda ana sigortalar atıyor.",
+      "question": "Bu arızanın en muhtemel iki nedeni aşağıdakilerden hangisidir?",
+      "options": [
+        "K2 ve K3 arası elektriksel kilitleme eksiktir veya K3 çıkışında U2-V2-W2 faz eşleştirmesi yanlış bağlanmıştır",
+        "Start butonu ters bağlanmıştır",
+        "Motor 50 Hz'de çalışmaktadır",
+        "Termik röle 97-98 ucu açıktır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Geçiş anında sigorta atması ya K2 bırakmadan K3'ün çekmesinden ya da üçgen köprüleme faz sırasının yanlış bağlanmasından kaynaklanır."
+    },
+    {
+      "title": "Tek Faz Girişli AC Sürücüde Güç Kaybı",
+      "scenario": "Bir öğrenci 230 V tek faz girişli AC sürücünün çıkışına 230/400 V etiketli 0,75 kW asenkron motoru Yıldız (Y) bağlayarak çalıştırıyor; motor yüke bindiğinde tork üretemeyip duruyor.",
+      "question": "Teknisyen/öğretmen öğrencinin hangi bağlantıyı düzeltmesini istemelidir?",
+      "options": [
+        "Motor klemensini Yıldız (Y) yerine Üçgen (Δ) bağlamasını",
+        "Sürücü girişine iki faz vermesini",
+        "Frekansı 5 Hz'e düşürmesini",
+        "Kablo kesitini küçültmesini"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tek faz 230 V beslemeli sürücünün çıkışı 3x230 V olduğundan 230/400 V motor Üçgen (Δ) bağlanmalıdır; Yıldız bağlanırsa sargılar 133 V görür ve tork 1/3'e düşer."
+    }
+  ]
+}

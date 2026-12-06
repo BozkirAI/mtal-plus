@@ -1,0 +1,397 @@
+{
+  "id": "12-elektrik-elektronik-ac-motor-kumanda-ve-sarim-teknikleri-u4",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "AC Motor Kumanda ve Sarım Teknikleri",
+  "subjectSlug": "ac-motor-kumanda-ve-sarim-teknikleri",
+  "unitNumber": 4,
+  "title": "Asenkron Motorlarda Frenleme",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "AC Motor Kumanda ve Sarım Teknikleri 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/AC MOTOR KUMANDA VE SARIM TEKNİKLERİ_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "125-142",
+    "chapter": "4. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Frenleme Sistemlerinin Amacı, Sınıflandırılması ve Seçim Ölçütleri",
+      "coreIdea": "Asenkron motorların enerjisi kesildiğinde eylemsizlikle dönmeye devam etmesini önlemek, ölü zamanı kısaltmak ve yük altında mil kilitlemesi sağlamak için mekanik veya elektriksel frenleme yöntemleri uygulanır.",
+      "detailedExplanation": "Üç fazlı asenkron motorların elektrik enerjisi kesildiğinde rotor ve bağlı mekanik sistem sahip olduğu eylemsizlik (atalet) nedeniyle hemen durmaz, bir süre daha boşta dönmeyi sürdürür. Vinçler, asansörler, CNC tezgâhları, presler ve seri üretim konveyörleri gibi hassas veya tehlikeli uygulamalarda motorun anında durması ve gerektiğinde belirli bir konumda kilitli kalması zorunludur. Frenleme ekipmanı kullanımı boşta çalışma süresini ve 'ölü zaman bölgesini' kısaltarak işletme verimini ve iş güvenliğini artırır. Bir frenleme sistemi planlanırken en kritik soru, motor hızı sıfır (0 d/dk) olduktan sonra motor milinin SERBEST mi kalacağı yoksa KİLİTLİ mi tutulacağıdır: Elektriksel frenleme yöntemlerinde (dinamik frenleme, ani durdurma vb.) motor durduktan sonra frenleme kuvveti kalktığı için mil serbest kalır; bu nedenle vinç/asansör gibi asılı yük taşıyan sistemlerde mutlaka mekanik (balatalı) frenleme ile güvenlik sağlanmalıdır. Asenkron motorlarda kullanılan başlıca frenleme sistemleri şunlardır: Balatalı (mekanik/elektromanyetik) frenleme, Dinamik frenleme, Rejeneratif frenleme, Reostatik frenleme, Kondansatör ile frenleme, Ani durdurma (ters akım), Mikroişlemcili/güç elektroniği cihazlarıyla (soft starter ve AC motor sürücü/VFD) frenleme. Uygun frenleme seçimi motorun gücüne, yük tipine, çalışma sıklığına ve duruş sonrası kilit gereksinimine göre yapılır.",
+      "bulletPoints": [
+        "Frenleme, enerji kesilince eylemsizlikten kaynaklanan boşta dönmeyi ve ölü zaman bölgesini kısaltarak verim ve güvenliği artırır.",
+        "Frenleme planlanırken duruş sonrası milin serbest mi yoksa kilitli mi kalacağı mutlaka belirlenmelidir.",
+        "Asılı yük taşıyan vinç ve asansör gibi sistemlerde elektriksel frenleme durunca mili serbest bıraktığı için balatalı frenleme zorunludur.",
+        "Başlıca yöntemler: Balatalı, dinamik, rejeneratif, reostatik, kondansatörlü, ani durdurma, soft starter ve VFD ile frenleme.",
+        "Frenleme sisteminin seçimi doğrudan motorun gücüne ve mekanik yükün eylemsizliğine göre yapılır."
+      ],
+      "examTip": "İki temel mantık sorusunu yakala: (1) Vinç/yük taşıma sistemlerinde neden balatalı frenleme şarttır? Çünkü elektriksel frenleme durunca mili serbest bırakır, balatalı fren enerjisizken mili kilitler! (2) Frenleme seçiminde motorun RENGİ veya MARKASI değil, GÜCÜ dikkate alınır!",
+      "commonMistakes": [
+        "Dinamik frenleme ile motor durdurulduktan sonra vinçteki askılı yükün havada güvenle asılı kalacağını sanmak (dinamik frenleme durunca akım kesilir ve mil serbest kalır; yük düşer!).",
+        "Frenleme sistemlerinin yalnızca güvenlik için kullanıldığını, üretim verimine katkısı olmadığını düşünmek (ölü zamanı kısaltarak çevrim süresini hızlandırır)."
+      ],
+      "realWorldExample": "Bir tavan vincinde 7,5 kW kaldırma motoruna yay baskılı balatalı fren takılır; elektrik kesintisi yaşandığında fren yayı balatayı anında diske bastırarak 5 tonluk çelik bobinin aşağı kaymasını önler.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      ASENKRON MOTOR FRENLEME YÖNTEMLERİ KARŞILAŞTIRMASI      |\n+--------------------------------------------------------------+\n|  Yöntem             | Besleme | Duruş Sonrası | Kullanım     |\n|  ───────────────────┼─────────┼───────────────┼────────────  |\n|  Balatalı (Yaylı)   | DC Bobin| MİL KİLİTLİ   | Vinç/Asansör |\n|  Balatalı (Akımlı)  | DC Bobin| Enerjili Kilit| Sık frenleme |\n|  Dinamik Frenleme   | DC Sargı| Mil Serbest   | Tezgâh/Fan   |\n|  Ani Durdurma       | 3~ AC   | Mil Serbest   | Küçük Motor  |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Balatalı (Mekanik / Elektromanyetik) Frenleme: Yay Baskılı ve Akım Baskılı Tipler",
+      "coreIdea": "Balatalı frenleme motor milindeki kinetik enerjiyi sürtünmeyle ısıya dönüştürerek durdurur; yay baskılı tip enerji yokken mili kilitlediği için en güvenli tiptir, akım baskılı tip ise sık aralıklı frenlemelerde kullanılır.",
+      "detailedExplanation": "Balatalı (mekanik) frenleme, motor miline veya mile bağlı fren diskine/kasnağına balataların baskı yaparak sürtünme yoluyla motoru durdurduğu yöntemdir. Motorun mekanik kinetik enerjisi balata-disk temasında ısı enerjisine dönüşür; bu ısının hasar vermemesi için balata kapasitesi motor gücüne göre hesaplanır ve fiziksel aşınma yaşandığı için balatalı sistemler periyodik bakıma ve balata değişimine ihtiyaç duyar. Balata diski bir elektromıknatısla kontrol edildiğinden 'elektromanyetik fren' adını da alır ve iki temel tipte üretilir: (1) Yay Baskılı Elektromanyetik Fren: Sistemde elektrik enerjisi YOKKEN güçlü yaylar fren diskini iterek balatayı sıkıştırır ve milin dönmesini engeller (vinç, asansör ve otomasyonda fail-safe güvenlik!). Fren bobinine doğru akım (DC) uygulandığında elektromıknatıs yay kuvvetini yenip diskleri ayırır ve motor serbest kalarak döner. Güvenlik kuralı: Motor sargılarına enerji verilmediği sürece fren elektromıknatısının yanlışlıkla çekmesini engelleyen bir kontrol kilitlemesi bulunmalıdır; ayrıca elektrik kesintisinde mili manuel serbest bırakabilmek için gövdede 'elle ayırma kolu' yer alır. (2) Akım Baskılı Elektromanyetik Fren: Kısa aralıklarla sık frenleme yapılacak sistemlerde tercih edilir; motor durdurulmak istendiğinde elektromıknatısa DC enerji verilerek diskler birbirine yapıştırılır. Asenkron motor AC ile çalışırken fren bobini DC ile çalıştığından klemens kutusuna veya kumanda devresine köprü tipi doğrultucu devre (230 V / 12–24 V trafo + doğrultucu veya fazlar arası doğrultucu) eklenir.",
+      "bulletPoints": [
+        "Fiziksel sürtünme nedeniyle kinetik enerji ısıya dönüşür; balatalı sistemler periyodik bakım ve balata değişimi gerektirir.",
+        "Yay baskılı fren: Enerji yokken yaylar mili KİLİTLER; bobine DC verilince elektromıknatıs diski ayırıp mili serbest bırakır.",
+        "Akım baskılı fren: Durdurma anında elektromıknatısa enerji verilip diskler yapıştırılır (sık aralıklı frenleme).",
+        "Yay baskılı frende elektrik kesintisinde manuel kurtarma için 'elle ayırma kolu' bulunur.",
+        "Fren bobini DC ile çalıştığından AC motora köprü doğrultucu devre eklenir; motor enerjisizken frenin açılmasını önleyen kilitleme şarttır."
+      ],
+      "examTip": "İki zıt tipi net ayır: 'Yay baskılı = enerji kesilince yaylar FRENLER (en güvenli, vinç/asansör)'; 'Akım baskılı = enerji verilince mıknatıs FRENLER (sık aralıklı frenleme)'. Ve balatalı fren bobini AC değil DC ile beslenir!",
+      "commonMistakes": [
+        "Balatalı frenleme sisteminin hiç bakım gerektirmediğini sanmak (fiziksel sürtünme ve balata aşınması olduğundan düzenli bakım ve boşluk ayarı şarttır).",
+        "Balatalı fren elektromıknatısının doğrudan 400 V AC ile çalıştığını düşünmek (fren kontrol bobini DC ile çalışır, doğrultucu devre kullanılır)."
+      ],
+      "realWorldExample": "Bir yük asansöründe 3 fazlı motorun K1 kontaktörü çektiğinde aynı anda doğrultucu üzerinden 24 V DC fren bobini beslenip balata açılır; kat hizasında veya elektrik kesintisinde K1 bırakınca yaylar balatayı anında sıkarak kabini sabitler.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      YAY BASKILI ELEKTROMANYETİK FREN ÇALIŞMA MANTIĞI        |\n+--------------------------------------------------------------+\n|  [Enerji YOK (K1 Açık)] : Yaylar Diski İter  ──> MİL KİLİTLİ |\n|  [Enerji VAR (K1 Kapalı)]: Doğrultucu (DC) -> Elektromıknatıs|\n|                            Yayı Yener, Disk Ayrılır -> DÖNER |\n|  [Elektrik Kesintisi]    : Elle Ayırma Kolu -> Manuel Serbest|\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Balatalı Frenin Montajı, Parçaları ve Sentil (Filler) Çakısı ile Hava Boşluğu Ayarı",
+      "coreIdea": "Balatalı fren motorun arka soğutma pervanesi çıkarılarak uzatılan mile monte edilir; fren gövdesi ile balata diski arasındaki katalog hava boşluğu mutlaka 'sentil (filler) çakısı' ile hassas biçimde ayarlanır.",
+      "detailedExplanation": "Balatalı fren ekipmanlı bir üç fazlı asenkron motorun arka tarafında 11 temel mekanik parça sıralanır (MEB Görsel 4.6): (1) Motor arka kapağı, (2) Kaplin, (3) Fren diski, (4) Şaft freni, (5) Vida, (6) Fren mekanizması, (7) Ayar vidası, (8) Fan (soğutma pervanesi), (9) Sıkma bileziği, (10) Kasa ve (11) Pervane kapağı. Montaj işlemi şu mühendislik sırasıyla yapılır: Önce motorun arka pervane kapağı ve soğutma pervanesi çıkarılarak uzatılmış mil ucuna erişilir. İlk olarak motor mili ile balata diskini birbirine sabitleyen dişli/kaplin parçası mile takılır. Ardından fren diski ve elektromıknatıslı fren gövde bloku yerleştirilir. Montajın en hassas adımı hava boşluğu (air gap) ayarıdır: Balata ile fren diski arasındaki boşluk motor fren kataloğunda belirtilen milimetrik değere (ör. 0,2–0,4 mm) getirilmek üzere 'sentil (filler) çakısı' adı verilen kalınlık ölçüm aletiyle kontrol edilir! Önemli ayrım: Sentil çakısı balatalı fren sisteminin içine monte edilen bir makine parçası DEĞİL, yalnız hava boşluğunu ayarlamak için kullanılan ölçüm aletidir. Boşluk çok dar bırakılırsa motor dönerken balata diske sürtünür, ısınır ve çabuk aşınır; boşluk çok geniş bırakılırsa elektromıknatıs yay kuvvetini yenip diski çekemez ve fren açılmaz! Uygun boşluk sentil ile doğrulandıktan sonra sabitleme/ayar vidaları iyice sıkılır, fan ve pervane kapağı geri takılır.",
+      "bulletPoints": [
+        "Balatalı fren, motorun arka soğutma pervanesi çıkarılıp uzatılan mil ucuna monte edilir.",
+        "Fren parçaları: Arka kapak, kaplin, fren diski, şaft freni, fren mekanizması, ayar vidası, sıkma bileziği, fan ve kasa.",
+        "Balata ile fren diski arasındaki katalog hava boşluğu 'sentil (filler) çakısı' ile ayarlanır.",
+        "Sentil çakısı frenin bir parçası değil, boşluk ölçüm aletidir!",
+        "Boşluk çok dar = sürtünme ve ısınma; boşluk çok geniş = elektromıknatıs diski çekemez, motor sıkışık kalır."
+      ],
+      "examTip": "Ölçme sorusu klasiğini yakala: 'Aşağıdakilerden hangisi balatalı frenleme sisteminin PARÇALARINDAN biri DEĞİLDİR?' -> Doğru cevap 'Sentil'dir (çünkü sentil parça değil, boşluk ayar aletidir)!",
+      "commonMistakes": [
+        "Sentil çakısını balatalı frenin içinde kalan bir mekanik parça olarak saymak.",
+        "Fren balatası aşındıkça hava boşluğunun büyüdüğünü göz ardı etmek (boşluk büyüyünce elektromıknatıs artık diski çekemez hâle gelir; periyodik sentil ayarı gerekir)."
+      ],
+      "realWorldExample": "Uzun süre çalışan bir vinç freninde balata 0,3 mm aşınınca hava boşluğu 0,6 mm'ye çıkmış ve fren bobini diski açamamıştır; bakım teknisyeni ayar vidaları ve 0,30 mm sentil çakısıyla boşluğu tekrar katalog değerine getirerek arızayı gidermiştir.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      BALATALI FREN MONTAJ PARÇALARI & SENTİL BOŞLUK AYARI    |\n+--------------------------------------------------------------+\n|  [Motor Arka Kapak]─[Kaplin]─[Fren Diski]◄─(Hava Boşluğu)─►  |\n|                                                ▲             |\n|                              Sentil (Filler) Çakısı ile Ayar!|\n|  ─[Fren Mekanizması & Ayar Vidası]─[Fan]─[Pervane Kapağı]    |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Dinamik (Elektriksel) Frenleme Prensibi, Yıldız/Üçgen Gerilim-Güç Formülleri ve Zaman Rölesi",
+      "coreIdea": "Dinamik frenlemede AC besleme kesilip stator sargılarından iki faza DC gerilim uygulanarak sabit manyetik alanla rotor durdurulur; sargıların yanmaması için yıldız (R_eş = 1,5·R) ve üçgen (R_eş = R/2) hesabı yapılmalı ve duruş sonrası DC zaman rölesiyle kesilmelidir.",
+      "detailedExplanation": "Dinamik frenleme (elektriksel frenleme), çalışmakta olan üç fazlı asenkron motorun AC şebeke beslemesinin kesilip hemen ardından stator sargılarına düşük değerde doğru akım (DC) uygulanmasıyla yapılır. Üç faz ucundan ikisi birleştirilip (kısa devre edilip) DC kaynağın bir kutbuna, kalan tek faz ucu ise DC kaynağın diğer kutbuna bağlanır. Stator sargılarından geçen DC akım, dönmeyen SABİT bir manyetik kutup alanı oluşturur; bu sabit manyetik alan içinde eylemsizlikle dönen rotor çubuklarında zıt akımlar indüklenir ve bu akımlar rotorun dönüşüne karşı güçlü bir frenleme momenti yaratarak motoru kısa sürede durdurur. Akım ve sargı sarım sayısı arttıkça frenleme kuvveti artar ANCAK sargılar DC altında yalnızca düşük omik direnç (endüktif reaktans X_L = 0!) gösterdiğinden kontrolsüz yüksek akım uygulanırsa sargılar hızla yanar! Bu nedenle DC frenleme gerilimi (`U_DF`) ve gücü (`P_DF`) bağlantı şekline göre kesin hesaplanır (her faz sargısının omik direnci `R1 = R2 = R3 = R` alınarak): (1) YILDIZ BAĞLI MOTORA DİNAMİK FRENLEME: İki faz birleştirilince R2 ve R3 paralel, R1 bunlara seri olur -> `R_eş = R1 + (R2·R3)/(R2+R3) = R + R/2 = 1,5 · R`. Uygulanacak DC gerilim `U_DF = I_DF · R_eş = 1,5 · I_DF · R`, frenleme gücü `P_DF = I_DF · U_DF`. (2) ÜÇGEN BAĞLI MOTORA DİNAMİK FRENLEME: İki faz birleştirilince R3 kısa devre olur (hesaba katılmaz), R1 ve R2 paralel kalır -> `R_eş = (R1·R2)/(R1+R2) = R / 2`. Her koldan `I_DF` akımı geçtiğinde toplam akım `2·I_DF` olduğundan `U_DF = 2 · I_DF · R_eş = I_DF · R`, frenleme gücü `P_DF = 2 · I_DF · U_DF`. Hayati kural: Motor durduğunda DC gerilim uzun süre bağlı kalırsa sargılar yanar; bu nedenle düz zaman rölesi (TR) kullanılarak motor durma süresinin sonunda (MEB 4.3 Uygulaması) K2 dinamik frenleme kontaktörü otomatik açılır!",
+      "bulletPoints": [
+        "Dinamik frenlemede AC kesilir, 3 fazdan ikisi birleştirilip diğer faza DC uygulanarak statorda sabit kutup oluşturulur.",
+        "Yıldız bağlı motorda: `R_eş = 1,5 · R`, `U_DF = I_DF · 1,5 · R`, `P_DF = I_DF · U_DF`.",
+        "Üçgen bağlı motorda (R3 kısa devre): `R_eş = R / 2`, `U_DF = I_DF · R`, `P_DF = 2 · I_DF · U_DF`.",
+        "Sargılar DC'de yalnız omik direnç gösterdiğinden 'ne kadar yüksek akım o kadar iyi fren' yaklaşımı YANLIŞTIR (sargıları yakar!).",
+        "Motor hızı sıfıra indiğinde DC besleme mutlaka düz zaman rölesiyle (TR) kesilmelidir; aksi hâlde sargılar ısınarak yanar."
+      ],
+      "examTip": "İki formül çiftini karşılaştırarak ezberle: Yıldızda `R_eş = 1,5·R` ve `U_DF = 1,5·I_DF·R`; Üçgende `R_eş = R/2` ve `U_DF = I_DF·R`! Ayrıca 'Dinamik frenlemede ne kadar yüksek akım o kadar iyi fren' ifadesinin YANLIŞ olduğunu unutma!",
+      "commonMistakes": [
+        "Dinamik frenlemede motorun nominal AC gerilimi olan 400 V'u doğrultup doğrudan stator sargılarına vermek (DC'de X_L = 0 olduğundan çok büyük akım geçer ve motor saniyeler içinde yanar; 12–24 V gibi düşük hesaplanmış DC gerilim kullanılır!).",
+        "Dinamik frenleme kontaktörünü (K2) zaman rölesi olmadan sürekli mühürlü bırakmak (motor durduktan sonra da DC akım akmaya devam ederek sargıları yakar)."
+      ],
+      "realWorldExample": "Her faz sargı omik direnci R = 2 Ω olan yıldız bağlı bir motora I_DF = 8 A dinamik frenleme akımı uygulanacaksa eş değer direnç `R_eş = 1,5 × 2 = 3 Ω`, gereken DC gerilim `U_DF = 8 × 3 = 24 V DC` ve güç `P_DF = 8 × 24 = 192 W` olarak hesaplanır.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      DİNAMİK FRENLEME EŞ DEĞER DİRENÇ VE FORMÜLLERİ          |\n+--------------------------------------------------------------+\n|  YILDIZ (Y): R1 seri (R2 // R3)    ÜÇGEN (Δ): R3 Kısa Devre  |\n|   R_eş = R + R/2 = 1,5·R            R_eş = R // R = R/2      |\n|   U_DF = 1,5 · I_DF · R             U_DF = I_DF · R          |\n|   P_DF = I_DF · U_DF                P_DF = 2 · I_DF · U_DF   |\n+--------------------------------------------------------------+\n|  [!] K1(AC) <-> K2(DC) Kilitlemeli + TR Zaman Rölesi Şart!   |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Ani Durdurma (Ters Akım) Frenlemesi ve Devir Sıfırlama Anahtarı",
+      "coreIdea": "Ani durdurma, dönen üç fazlı asenkron motorun iki fazının yerini değiştirerek ters yönde frenleme momenti üretir; DC kaynağına ihtiyaç duymaz ancak yüksek mekanik zorlanma nedeniyle yalnız küçük güçlü motorlarda ve ani durdurma anahtarıyla kullanılır.",
+      "detailedExplanation": "Ani durdurma (ters akım / counter-current braking), belirli bir yönde dönmekte olan üç fazlı asenkron motorun K1 çalışma kontaktörünün açılıp aynı anda faz uçlarından İKİ TANESİNİN yerini değiştiren K2 (A.D.) ani durdurma kontaktörünün kapatılmasıyla yapılan elektriksel frenleme yöntemidir. Temel mantığı, motorun stator döner alanını aniden ters yöne çevirerek motoru ters yönde dönmeye zorlamaktır. Bu yöntem, balatalı ve dinamik frenlemeden farklı olarak DOĞRU AKIM (DC) kaynağına veya doğrultucu devreye HİÇ İHTİYAÇ DUYMAZ; yalnızca 3 fazlı AC şebeke ve iki elektriksel/butonsal kilitlemeli kontaktörle (K1 ve K2) kurulur (MEB 4.1 Uygulaması). Ancak iki çok önemli sınırlaması vardır: (1) Rotor hızı ters döner alanla çarpıştığı için kayma `s ≈ 2` olur, çok yüksek akım çekilir ve mil/dişli kutusunda çok büyük mekanik darbe gerilmeleri oluşur; bu nedenle ani durdurma YÜKSEK GÜÇLÜ MOTORLARDA TERCİH EDİLMEZ, yalnızca küçük güçlü motorlarda kullanılır. (2) Motor sıfır devire ulaştığı anda K2 kontaktörü kesilmezse motor bu kez TERS YÖNDE hızlanıp dönmeye başlar! Bunu önlemek için motor miline mekanik olarak bağlı bir 'ani durdurma anahtarı (devir şalteri / hız rölesi)' kullanılır; bu anahtar motorun hızı tam 0 d/dk olduğu anda kontağını açarak K2'yi ve motoru şebekeden ayırır.",
+      "bulletPoints": [
+        "Ani durdurma, dönen 3 fazlı motorun herhangi iki fazının yerini değiştirerek ters dönme momentiyle frenleme yapar.",
+        "Balatalı ve dinamik frenlemeden farklı olarak ani durdurmada DOĞRU AKIM (DC) kaynağına ihtiyaç duyulmaz.",
+        "Büyük mekanik gerilme ve yüksek akım oluşturduğundan yüksek güçlü motorlarda tercih edilmez; küçük güçlü motorlar içindir.",
+        "Motor sıfır devire ulaştığında ters yöne dönmesini engellemek için mile bağlı 'ani durdurma anahtarı' (hız şalteri) kullanılır.",
+        "K1 (normal çalışma) ve K2 (ani durdurma) kontaktörleri faz-faz kısa devresini önlemek için kesinlikle elektriksel kilitlemeli bağlanır."
+      ],
+      "examTip": "Ölçme sorularının 3 kesin cevabı burada: (1) Hangi frenlemede DC'ye ihtiyaç duyulmaz? -> ANİ DURDURMA! (2) Yüksek güçlü motorlarda ani durdurma en iyi yöntem midir? -> YANLIŞ (küçük güçlü motorlar içindir)! (3) Ters dönmeyi ne engeller? -> Mile bağlı ANİ DURDURMA ANAHTARI!",
+      "commonMistakes": [
+        "Ani durdurma frenlemesinde doğrultucu köprü ve DC besleme kullanıldığını sanmak (tamamen 3 fazlı AC faz sırası değişimiyle çalışır).",
+        "Ani durdurma kontaktörü K2 basılı tutulmaya devam edilirse motorun sıfır devirde kilitli kalacağını düşünmek (ters yönde hızlanıp dönmeye başlar!)."
+      ],
+      "realWorldExample": "Küçük bir torna tezgâhında S2 (A.D.) butonuna basıldığında K1 açılıp iki fazı tersleyen K2 çeker; tezgâh aynası 1 saniyeden kısa sürede sıfır devire düştüğü anda mil üzerindeki hız şalteri K2'yi keserek aynanın ters dönmesini önler.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      ANİ DURDURMA (TERS AKIM) FRENLEME DEVRESİ MANTIĞI       |\n+--------------------------------------------------------------+\n|  [K1 Çekili] : L1->U1, L2->V1, L3->W1  ==> Motor İleri Döner |\n|  [S2 (A.D.)] : K1 Açar, K2 Çeker (Kilitlemeli!)              |\n|  [K2 Çekili] : L1->W1, L2->V1, L3->U1  ==> Ters Moment/Fren! |\n|  [n = 0 d/dk]: Mile Bağlı Ani Durdurma Anahtarı K2'yi Açar!  |\n|                (DC Kaynağı YOK | Yalnız Küçük Motorlar İçin) |\n+--------------------------------------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Frenleme",
+      "definition": "Enerjisi kesilen asenkron motorun eylemsizlikle dönmesini engelleyerek mil hızını kısa sürede sıfıra indirme ve gerektiğinde kilitleme işlemi."
+    },
+    {
+      "term": "Balatalı (Mekanik) Frenleme",
+      "definition": "Motor miline veya kasnağına balatalarla sürtünme baskısı uygulayarak mekanik enerjiyi ısıya çevirip motoru durduran ve kilitleyen yöntem."
+    },
+    {
+      "term": "Yay Baskılı Elektromanyetik Fren",
+      "definition": "Enerji kesikken yay kuvvetiyle mili kilitli tutan, bobinine DC enerji uygulandığında elektromıknatısla diskleri ayırıp motoru serbest bırakan güvenli fren tipi."
+    },
+    {
+      "term": "Akım Baskılı Elektromanyetik Fren",
+      "definition": "Kısa aralıklarla sık frenleme gereken yerlerde kullanılan, durdurma anında elektromıknatısa DC enerji verilerek disklerin yapıştırıldığı fren tipi."
+    },
+    {
+      "term": "Sentil (Filler) Çakısı",
+      "definition": "Balatalı fren montajında ve bakımında balata ile fren diski arasındaki milimetrik hava boşluğunu katalog değerine göre ayarlamak için kullanılan ölçüm aleti."
+    },
+    {
+      "term": "Dinamik (Elektriksel) Frenleme",
+      "definition": "Motorun AC beslemesi kesildikten sonra stator sargılarına (iki faz birleştirilerek) kısa süreli DC gerilim uygulanıp sabit manyetik alanla rotorun durdurulması."
+    },
+    {
+      "term": "Ani Durdurma (Ters Akım)",
+      "definition": "Dönen 3 fazlı asenkron motorun iki fazının yerini değiştirerek ters yönde döndürme momentiyle frenleme yapan, DC gerektirmeyen küçük motor frenleme yöntemi."
+    },
+    {
+      "term": "Ani Durdurma Anahtarı",
+      "definition": "Ani durdurma frenlemesinde motor hızı tam sıfıra ulaştığında ters yönde dönmesini önlemek için motor miline bağlı olup beslemeyi kesen devir anahtarı."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Yay baskılı elektromanyetik fren ile akım baskılı elektromanyetik fren arasındaki temel çalışma farkı nedir?",
+      "back": "Yay baskılı frende enerji YOKKEN yaylar mili kilitler (DC verilince açılır; vinç/asansör güvenliği). Akım baskılı frende ise durdurma anında bobine DC enerji VERİLİNCE diskler yapışıp frenler."
+    },
+    {
+      "front": "Balatalı fren montajında balata ile fren diski arasındaki hava boşluğu hangi aletle ayarlanır?",
+      "back": "Sentil (filler) çakısı ile motor fren kataloğundaki değere göre ayarlanır (sentil frenin bir parçası değil, ölçüm aletidir)."
+    },
+    {
+      "front": "Dinamik frenlemede yıldız bağlı ve üçgen bağlı motorlar için R_eş, U_DF ve P_DF formülleri nelerdir?",
+      "back": "Yıldız: R_eş = 1,5·R, U_DF = 1,5·I_DF·R, P_DF = I_DF·U_DF. Üçgen (R3 kısa devre): R_eş = R/2, U_DF = I_DF·R, P_DF = 2·I_DF·U_DF."
+    },
+    {
+      "front": "Dinamik frenlemede motor durduktan sonra DC akımı kesmek için kumanda devresine hangi eleman eklenir? Neden?",
+      "back": "Düz zaman rölesi (TR) eklenir; çünkü DC akım uzun süre sargılarda kalırsa omik ısınmayla stator sargılarını yakar."
+    },
+    {
+      "front": "Aşağıdaki frenleme yöntemlerinden hangisinde DC kaynağına ihtiyaç duyulmaz: Balatalı, Dinamik, Ani Durdurma?",
+      "back": "Ani durdurma frenlemesinde DC kaynağına ihtiyaç duyulmaz; 3 fazlı AC beslemede iki fazın yeri değiştirilerek yapılır."
+    },
+    {
+      "front": "Ani durdurma yönteminde motorun sıfır devirden sonra ters yönde dönmeye başlaması nasıl engellenir?",
+      "back": "Motor miline bağlı 'ani durdurma anahtarı' (hız şalteri) devir sıfır olduğu anda K2 kontaktörünün enerjisini keserek motoru şebekeden ayırır."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Balatalı frenleme sistemlerinde fiziksel sürtünme ve aşınma olduğu için periyodik bakım ve balata değişimi gereklidir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Balatalı frenleme sürtünmeyle kinetik enerjiyi ısıya çevirdiğinden düzenli bakım ve sentil ayarı ister."
+    },
+    {
+      "statement": "Dinamik frenlemede stator sargılarına ne kadar yüksek doğru akım uygulanırsa sargılara hiçbir zarar vermeden o kadar iyi frenleme yapılır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Sargılar DC altında yalnız düşük omik direnç gösterdiğinden aşırı yüksek DC akım stator sargılarını yakar; gerilim ve akım mutlaka hesaplanmalıdır."
+    },
+    {
+      "statement": "Yüksek güçlü asenkron motorlarda ani durdurma (ters akım) frenlemesi en ideal ve en güvenli yöntemdir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Ani durdurma çok büyük mekanik darbe gerilmeleri oluşturduğu için yüksek güçlü motorlarda tercih edilmez, küçük güçlü motorlarda kullanılır."
+    },
+    {
+      "statement": "Asılı yük taşıyan vinç ve kaldırma sistemlerinde elektriksel frenleme sonrasında mil serbest kalacağından mutlaka balatalı (mekanik) frenleme ile güvenlik sağlanmalıdır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Yay baskılı balatalı fren enerji kesildiğinde mili mekanik olarak kilitli tutar."
+    },
+    {
+      "statement": "Ani durdurma frenleme yönteminde doğru akım (DC) güç kaynağına veya doğrultucu devreye ihtiyaç duyulmaz.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Ani durdurma 3 fazlı AC beslemedeki iki fazın yer değiştirilmesiyle gerçekleşir."
+    },
+    {
+      "statement": "Üçgen bağlı üç fazlı asenkron motora dinamik frenleme uygulanırken iki faz kısa devre edildiğinde üçüncü faz sargısı (R3) kısa devre olur ve eş değer direnç R/2 olarak hesaplanır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. R3 kısa devre olunca kalan R1 ve R2 birbirine paralel bağlanır ve R_eş = R / 2 olur."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Enerjisi kesilen asenkron motorların mil hızını eylemsizliği yenerek kısa sürede sıfıra indirme işlemine ____ denir.",
+      "answer": "frenleme",
+      "acceptableAnswers": ["frenleme", "Frenleme"],
+      "explanation": "Frenleme ölü zaman bölgesini kısaltır ve güvenliği artırır."
+    },
+    {
+      "prompt": "Motor miline veya ona bağlı kasnağa doğrudan sürtünme baskısı uygulayarak mekanik enerjiyi ısıya çeviren frenleme çeşidine ____ frenleme denir.",
+      "answer": "balatalı",
+      "acceptableAnswers": ["balatalı", "Balatalı", "mekanik", "Mekanik"],
+      "explanation": "Balatalı (mekanik/elektromanyetik) frenleme fiziksel temasla durdurur ve enerji kesikken mili kilitleyebilir."
+    },
+    {
+      "prompt": "Üç fazlı asenkron motorun AC beslemesi kesilip stator faz uçlarına düşük değerli doğru akım (DC) uygulandığında ____ frenleme gerçekleşir.",
+      "answer": "dinamik",
+      "acceptableAnswers": ["dinamik", "Dinamik", "elektriksel"],
+      "explanation": "DC akım statorda sabit kutuplar oluşturarak rotorun dönüşünü hızla durdurur."
+    },
+    {
+      "prompt": "Balatalı fren montajında balata ile fren diski arasındaki uygun hava boşluğu ____ (filler) çakısı yardımıyla ayarlanır.",
+      "answer": "sentil",
+      "acceptableAnswers": ["sentil", "Sentil", "filler"],
+      "explanation": "Sentil çakısı frenin bir parçası değil, boşluk ayarında kullanılan hassas ölçüm aletidir."
+    },
+    {
+      "prompt": "Ani durdurma yönteminde motorun hızı sıfıra indiğinde ters yönde dönmeye başlamasını önlemek için motor miline bağlı ____ anahtarı kullanılır.",
+      "answer": "ani durdurma",
+      "acceptableAnswers": ["ani durdurma", "Ani durdurma", "hız", "devir"],
+      "explanation": "Ani durdurma anahtarı hız sıfır olduğunda motoru şebekeden ayırır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Yay Baskılı Elektromanyetik Fren",
+      "right": "Enerji yokken yaylar mili kilitler; DC verilince açılır"
+    },
+    {
+      "left": "Akım Baskılı Elektromanyetik Fren",
+      "right": "Sık aralıklı frenlemede enerji verilerek diskleri yapıştırır"
+    },
+    {
+      "left": "Sentil (Filler) Çakısı",
+      "right": "Balata ile fren diski arasındaki katalog boşluğunu ayarlayan alet"
+    },
+    {
+      "left": "Yıldız Dinamik Frenleme",
+      "right": "R_eş = 1,5·R, U_DF = 1,5·I_DF·R, P_DF = I_DF·U_DF"
+    },
+    {
+      "left": "Üçgen Dinamik Frenleme",
+      "right": "R3 kısa devre; R_eş = R/2, U_DF = I_DF·R, P_DF = 2·I_DF·U_DF"
+    },
+    {
+      "left": "Ani Durdurma (Ters Akım)",
+      "right": "DC gerekmez; iki fazın yeri değiştirilir (küçük motorlar)"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdaki frenleme sistemlerinden hangisinde doğru akıma (DC) veya doğrultucu devreye HİÇ ihtiyaç duyulmaz?",
+      "options": [
+        "Ani durdurma",
+        "Dinamik frenleme",
+        "Yay baskılı elektromanyetik frenleme",
+        "Akım baskılı elektromanyetik frenleme"
+      ],
+      "correctIndex": 0,
+      "explanation": "Balatalı fren bobinleri ve dinamik frenleme DC gerilimle çalışır; ani durdurma ise yalnızca 3 fazlı AC şebekede iki fazın yer değiştirmesiyle gerçekleşir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi balatalı frenleme sisteminin motor üzerine monte edilen PARÇALARINDAN biri DEĞİLDİR?",
+      "options": [
+        "Fren diski",
+        "Kaplin",
+        "Şaft freni ve sıkma bileziği",
+        "Sentil (filler) çakısı"
+      ],
+      "correctIndex": 3,
+      "explanation": "Sentil (filler) çakısı fren mekanizmasının bir parçası değil, balata ile fren diski arasındaki boşluğu ayarlamaya yarayan ölçüm aletidir."
+    },
+    {
+      "question": "Bir asenkron motora uygun frenleme sistemini seçerken aşağıdakilerden hangisi temel mühendislik ölçütüdür?",
+      "options": [
+        "Motor blokunun boya rengi",
+        "Motorun gücü, yük eylemsizliği ve duruş sonrası kilit gereksinimi",
+        "Motorun üretici marka logosu",
+        "Klemens kutusunun kapak malzemesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Frenleme kapasitesi ve ısı/mekanik dayanımı motorun gücüne, yük tipine ve milin kilitli kalma ihtiyacına göre seçilir."
+    },
+    {
+      "question": "Her faz sargısının omik direnci R = 4 Ω olan YILDIZ bağlı bir üç fazlı asenkron motora I_DF = 5 A akımla dinamik frenleme uygulanacaktır. Eş değer direnç (R_eş) ve uygulanacak DC gerilim (U_DF) kaçtır?",
+      "options": [
+        "R_eş = 2 Ω, U_DF = 10 V",
+        "R_eş = 4 Ω, U_DF = 20 V",
+        "R_eş = 6 Ω, U_DF = 30 V",
+        "R_eş = 12 Ω, U_DF = 60 V"
+      ],
+      "correctIndex": 2,
+      "explanation": "Yıldız bağlı motorda R_eş = 1,5 · R = 1,5 × 4 = 6 Ω; U_DF = I_DF · R_eş = 5 × 6 = 30 V DC bulunur."
+    },
+    {
+      "question": "Her faz sargısının omik direnci R = 6 Ω olan ÜÇGEN bağlı üç fazlı bir motora koldan I_DF = 4 A akım geçecek şekilde dinamik frenleme yapıldığında R_eş, U_DF ve toplam frenleme gücü P_DF kaç olur?",
+      "options": [
+        "R_eş = 3 Ω, U_DF = 24 V, P_DF = 192 W",
+        "R_eş = 9 Ω, U_DF = 36 V, P_DF = 144 W",
+        "R_eş = 6 Ω, U_DF = 12 V, P_DF = 48 W",
+        "R_eş = 1,5 Ω, U_DF = 6 V, P_DF = 24 W"
+      ],
+      "correctIndex": 0,
+      "explanation": "Üçgende R3 kısa devre olur: R_eş = R / 2 = 6 / 2 = 3 Ω; U_DF = I_DF · R = 4 × 6 = 24 V; P_DF = 2 · I_DF · U_DF = 2 × 4 × 24 = 192 W."
+    },
+    {
+      "question": "Yay baskılı elektromanyetik fren takılı bir vinç motorunda enerji kesildiğinde veya elektrik arızası olduğunda ne gerçekleşir ve gerekirse yük nasıl indirilir?",
+      "options": [
+        "Motor mili tamamen serbest kalır ve yük aşağı düşer",
+        "Yaylar fren diskini sıkıştırarak motor milini güvenle kilitler; acil durumda manuel kurtarma için gövdedeki 'elle ayırma kolu' kullanılır",
+        "Doğrultucu otomatik olarak 400 V AC üretir",
+        "Motor ters yönde dönerek yükü yukarı çıkarır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yay baskılı fren enerji yokken yaylarla mili kilitler; elektrik kesintisinde manuel müdahale için üzerindeki elle ayırma kolu kullanılır."
+    },
+    {
+      "question": "Düz zaman röleli dinamik frenleme kumanda devresinde (MEB 4.3 Uygulaması) TR zaman rölesinin temel görevi nedir?",
+      "options": [
+        "Motorun kalkış akımını 1/3'e düşürmek",
+        "Motor hızı sıfıra indikten sonra K2 dinamik frenleme kontaktörünü açarak DC akımın uzun süre sargılarda kalıp motoru yakmasını önlemek",
+        "Motorun dönüş yönünü her 5 saniyede bir ters çevirmek",
+        "Balata hava boşluğunu otomatik ölçmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dinamik frenleme DC akımı motor durduktan sonra kesilmezse sargılar aşırı ısınıp yanar; TR zaman rölesi durma süresi sonunda K2'yi otomatik kapatır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir üç fazlı asenkron motora balatalı elektromanyetik frenin montaj ve ayar basamaklarını doğru sıraya diziniz.",
+      "items": [
+        "Motorun arka pervane kapağını ve soğutma pervanesini çıkararak uzatılmış mil ucunu açığa çıkarmak",
+        "Motor mili ile fren balata diskini sabitleyen dişli/kaplin parçasını mile takmak",
+        "Fren diski ve elektromıknatıslı fren gövde blokunu arka kapağa yerleştirmek",
+        "Motor fren kataloğundaki değere göre sentil (filler) çakısı kullanarak balata–disk hava boşluğunu ayarlayıp sabitleme vidalarını sıkmak",
+        "Fren bobini DC doğrultucu bağlantısını ve motor enerjisizken fren açılmamasını sağlayan kilitlemeyi doğrulayıp fan ve kapağı takmak"
+      ],
+      "explanation": "Pervane sökümü -> Dişli/kaplin -> Fren diski & gövde -> Sentil ile boşluk ayarı -> DC doğrultucu ve kapak montajı."
+    },
+    {
+      "prompt": "Düz zaman röleli dinamik frenleme devresinde (MEB Görsel 4.12) çalışan motorun durdurulma sürecini doğru sıraya diziniz.",
+      "items": [
+        "S0 durdurma (veya frenleme) butonuna basılarak K1 ana çalışma kontaktörünün enerjisinin kesilmesi ve motorun AC şebekeden ayrılması",
+        "K1 ile elektriksel kilitlemeli K2 dinamik frenleme kontaktörünün ve TR düz zaman rölesinin enerjilenmesi",
+        "230 V / 12–24 V trafo ve köprü doğrultucudan elde edilen DC gerilimin motorun iki birleştirilmiş fazı ile üçüncü fazı arasına uygulanması",
+        "Statorda oluşan sabit manyetik alanın dönen rotor üzerinde frenleme momenti oluşturarak mil hızını hızla sıfıra indirmesi",
+        "Ayarlanan durma süresi sonunda TR zaman rölesinin kontağını açarak K2'yi ve DC frenleme akımını devreden çıkarması"
+      ],
+      "explanation": "AC kesme (K1 açar) -> K2 & TR çeker -> Sargılara DC uygulanır -> Sabit alanla duruş -> TR süresi dolunca DC kesilir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Dinamik Frenlemede Zaman Rölesi Olmaması Nedeniyle Stator Sargılarının Yanması",
+      "scenario": "Bir ahşap kesme dairesinde 4 kW'lık yıldız bağlı üç fazlı asenkron motora dinamik frenleme devresi kurulmuştur. Ancak panocu, durdurma butonuna basıldığında K2 dinamik frenleme kontaktörünü mühürlemiş ve devreye zaman rölesi (TR) koymayı unutmuştur. Testere 3 saniyede durmuş ancak operatör öğle arasına gittiğinde 24 V DC gerilim 45 dakika boyunca motor sargılarında bağlı kalmış ve motordan duman yükselmiştir.",
+      "question": "Motor sargılarının yalnızca 24 V DC ile yanmasının nedeni nedir ve devre nasıl düzeltilmelidir?",
+      "options": [
+        "24 V DC çok düşük olduğu için sargılar yanamaz, arıza şebekedendir.",
+        "Stator sargıları DC altında endüktif reaktans (X_L = 0) göstermeyip yalnız düşük omik dirence (R_eş = 1,5·R) sahip olduğundan yüksek DC akım sürekli I²·R ısısı üretmiştir; K2 bobini önüne motorun durma süresine (ör. 4–5 sn) ayarlı bir düz zaman rölesi (TR) eklenerek duruş sonrası DC otomatik kesilmelidir.",
+        "24 V DC yerine doğrudan 400 V DC uygulanmalıdır.",
+        "Motor yıldız yerine üçgen bağlanırsa DC akım sıfıra düşer."
+      ],
+      "correctIndex": 1,
+      "explanation": "MEB 4.3 uyarısı: Dinamik frenlemede DC uzun süre uygulanırsa sargılara zarar verir ve yakar; motor durduğu anda enerji düz zaman rölesiyle (TR) kesilmelidir."
+    },
+    {
+      "title": "Vinç Freninde Balata Aşınması Sonrası Frenin Açılmaması",
+      "scenario": "Altı aydır yoğun kullanılan yay baskılı elektromanyetik frenli bir atölye vincinde, kaldırma butonuna basıldığında motor uğultu çıkararak çok yüksek akım çekmekte ancak mil hiç dönmemektedir. Doğrultucu çıkışı ölçüldüğünde 24 V DC'nin fren bobinine ulaştığı görülmüştür. Pervane kapağı sökülüp sentil çakısı sokulduğunda balata ile fren diski arasındaki hava boşluğunun katalog değeri olan 0,30 mm yerine 0,75 mm'ye çıktığı tespit edilmiştir.",
+      "question": "Fren bobinine 24 V DC geldiği hâlde motor milinin neden kilitli kaldığını ve kalıcı çözümü açıklayınız.",
+      "options": [
+        "Balata aşındığı için hava boşluğu 0,75 mm'ye büyümüş ve elektromıknatısın manyetik çekim kuvveti bu geniş aralıkta yayların itme kuvvetini yenip diski ayıramamıştır; balata kalınlığı kontrol edilip (aşırı aşınmışsa değiştirilip) ayar vidaları ve sentil çakısıyla boşluk tekrar 0,30 mm'ye ayarlanmalıdır.",
+        "Fren yayları tamamen sökülüp atılmalıdır.",
+        "24 V DC yerine 230 V AC doğrudan bobine bağlanmalıdır.",
+        "Kaplin sökülerek motor frensiz çalıştırılmalıdır."
+      ],
+      "correctIndex": 0,
+      "explanation": "Hava boşluğu büyüdükçe manyetik relüktans artar ve elektromıknatıs diski çekemez; balatalı frenler fiziksel aşınma sebebiyle periyodik bakım ve sentil ile boşluk ayarı gerektirir."
+    }
+  ]
+}

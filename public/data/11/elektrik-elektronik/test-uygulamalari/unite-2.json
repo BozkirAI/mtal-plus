@@ -1,0 +1,342 @@
+{
+  "id": "11-elektrik-elektronik-test-uygulamalari-u2",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Test Uygulamaları",
+  "subjectSlug": "test-uygulamalari",
+  "branches": [
+    "savunma-elektronik",
+    "haberlesme-sistemleri",
+    "endustriyel-bakim-onarim"
+  ],
+  "unitNumber": 2,
+  "title": "Kablo Testleri",
+  "estimatedMinutes": 30,
+  "sourceBook": {
+    "title": "Test Uygulamaları 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TEST UYGULAMALARI_11 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "84-113",
+    "chapter": "2. Öğrenme Birimi: Kablo Testleri"
+  },
+  "summaryCards": [
+    {
+      "heading": "Kabloların Fiziksel Kontrol ve Çekme (Pull) Testleri",
+      "coreIdea": "Kablo takımlarında elektriksel testten önce gözle muayene (etiket, boy, krimp, makaron) ve krimp sağlamlığını doğrulayan mekanik çekme (pull) testi uygulanır.",
+      "detailedExplanation": "Üretilen kablo ve kablo ağaçlarının saha koşullarında arızalanmaması için iki aşamalı test yapılır: Fiziksel kontrol ve Elektriksel test. Göz ile kontrolde kablo boyu toleransı, ısı büzüşmeli makaronların düzgün büzüşmesi, etiketlerin okunurluğu, konnektör pinlerinin yamuk/gömük olmaması ve kılıf zedelenmesi bulunmaması incelenir. Krimp (sıkma) bağlantılarının mekanik dayanımını ölçmek için ise numune veya üretim başı örnekler üzerinde Kablo Çekme Testi (Pull Test) yapılır. Çekme test cihazının çenelerine tel ve sıkılmış kontak bağlanır, standartlarda (IPC/WHMA-A-620) kablo AWG kesitine göre belirlenen minimum kopma kuvveti (ör. 20 AWG için belirli Newton değeri) sağlanana kadar kontrollü hızla çekilerek kuvvet ölçülür.",
+      "bulletPoints": [
+        "Gözle kontrolde konnektör pin hizası, krimp gözetleme deliği, kablo bükülme yarıçapı ve etiket doğruluğu incelenir.",
+        "Kablo çekme (pull) testi yıkıcı (kopana kadar) veya yıkıcı olmayan (belirli kuvvete kadar) şekilde yapılabilir.",
+        "Çekme testinde pinin krimp yuvasından sıyrılıp çıkması sıkma pensesi kalibrasyon hatasını gösterir.",
+        "Konnektör takıldıktan sonra pinlerin yuvadan çıkmadığını görmek için hafif çekme (tug test) uygulanır."
+      ],
+      "examTip": "Kablo çekme (pull) testi, krimp pensesiyle sıkılan kontağın mekanik kopma/sıyrılma dayanımının kablo AWG kesiti standardını karşılayıp karşılamadığını doğrular.",
+      "commonMistakes": [
+        "Çekme test cihazının hızını ani darbeli çekme şeklinde ayarlayıp hatalı düşük sonuç okumak.",
+        "Konnektör arka grommetinde boş kalan pin yuvalarını sızdırmazlık tapası (sealing plug) takmadan bırakmak."
+      ],
+      "realWorldExample": "Üretim hattında her vardiya başında 22 AWG kablo üzerine sıkılan bir kontak çekme test cihazında çekilerek minimum kopma kuvvetini geçtiği onaylandıktan sonra seri üretime geçilir.",
+      "textDiagram": "Fiziksel Kontrol: [Gözle Muayene (Etiket/Pin/Makaron)] ──► [Çekme Testi (Pull Test - Newton)] ──► [Elektriksel Test]"
+    },
+    {
+      "heading": "Kabloların Elektriksel Testleri ve Kablo Test Cihazları",
+      "coreIdea": "Otomatik kablo test cihazları çok pinli kablo ağaçlarında açık devre, kısa devre, yanlış bağlantı (miswire), yalıtım direnci ve yüksek gerilim (Hipot) testlerini saniyeler içinde yapar.",
+      "detailedExplanation": "Çok sayıda iletken ve konnektör içeren bir kablo ağacını tek tek multimetre ile ölçmek hem çok yavaştır hem de çapraz kısa devreleri kaçırabilir. Bu nedenle programlanabilir Kablo Test Cihazları (Cable/Harness Tester) kullanılır. Kablo ağacı ara adaptör kablolarıyla test cihazına bağlanır ve tel listesi (netlist) programa yüklenir. Cihaz dört temel elektriksel testi uygular: 1) Süreklilik (Continuity): Bağlı olması gereken pinler arası direncin düşük olduğunu doğrular (Açık devre yok). 2) İzolasyon/Kısa Devre Testi: Birbirine bağlı olmaması gereken tüm pin çiftleri arasında kısa devre olmadığını (ve 500 V DC'de MΩ seviyesinde yalıtımı) doğrular. 3) Yanlış Bağlantı (Miswire): Pinlerin doğru hedef pine gittiğini kontrol eder. 4) Hipot Testi: Kablolar arası dielektrik dayanımı denetler.",
+      "bulletPoints": [
+        "Kablo test cihazının ölçtüğü başlıca hatalar: Open (Açık devre), Short (Kısa devre), Miswire (Yanlış pin bağlantısı).",
+        "Örnek (Altın) sağlam kablodan öğrenme (Self-Learn) veya tel listesinden yükleme ile test programı hazırlanır.",
+        "4 telli (Kelvin) ölçüm tekniği kablo direncini miliohm hassasiyetinde ölçerek adaptör kablosu direncini sıfırlar.",
+        "Yüksek voltaj Hipot testi öncesi test alanı güvenlik kapağı veya ışık perdesi kapatılır."
+      ],
+      "examTip": "Kablo test cihazı raporunda: 'Open' kopuk bağlantıyı, 'Short' iki farklı hattın birbirine değmesini, 'Miswire' ise telin yanlış pine bağlandığını gösterir.",
+      "commonMistakes": [
+        "Test cihazı adaptör kablolarının kendi direncini veya aşınmış pinlerini kontrol etmeden kablo ağacını arızalı sanmak.",
+        "Yüksek voltajlı Hipot testini kablo ağacındaki aktif elektronik bileşenleri (ör. diyot/direnç) ayırmadan uygulamak."
+      ],
+      "realWorldExample": "120 pinli bir savunma kablo ağacı test cihazına takıldığında cihaz 3 saniye içinde J1-14 ile J2-14 arasında açık devre ve J1-22 ile J1-23 arasında kısa devre olduğunu listeler.",
+      "textDiagram": "[Kablo Test Cihazı] ─┬─► Süreklilik (Open Yok)\n                      ├─► Kısa Devre / Miswire (Yanlış Pin Yok)\n                      └─► Yalıtım (MΩ) & Hipot (Dielektrik)"
+    },
+    {
+      "heading": "RF Kablolar ve Network Analizör (VNA) Kalibrasyonu",
+      "coreIdea": "Yüksek frekanslı RF ve veri kablolarında empedans uyumu, geri dönüş kaybı (S11) ve iletim kaybı (S21) Vektör Network Analizör (VNA) ile kalibrasyon sonrası ölçülür.",
+      "detailedExplanation": "Klasik multimetre veya kablo test cihazları DC/düşük frekansta süreklilik ölçer; ancak GHz bandında çalışan RF koaksiyel kabloların (SMA, N-tipi) performansını ölçemez. Yüksek frekans kablolarının karakteristik empedans (50 Ω), Sinyal Zayıflaması / İletim Kaybı (Insertion Loss - S21) ve Yansıma / Geri Dönüş Kaybı (Return Loss - S11 / VSWR) değerlerini ölçmek için Network Analizör (VNA) kullanılır. Ölçümden önce test kablolarının etkisini ortadan kaldırmak için mutlaka Kalibrasyon Kiti (SOLT: Short - Open - Load 50 Ω - Thru) ile frekans aralığında kalibrasyon yapılır. Doğru kalibrasyon yapılmadan alınan RF kablo ölçümleri geçersizdir.",
+      "bulletPoints": [
+        "VNA kalibrasyonunda kullanılan standart kalibrasyon kiti: Open (Açık), Short (Kısa), Load (50 Ω Yük) ve Thru (Geçiş).",
+        "S21 (Insertion Loss): Kablodan geçen sinyalin dB cinsinden zayıflaması (0 dB'e yakın olması istenir).",
+        "S11 (Return Loss) / VSWR: Empedans uyumsuzluğundan geri yansıyan sinyal (empedans 50 Ω'dan saparsa yansıma artar).",
+        "RF konnektörleri tork anahtarıyla (ör. SMA için belirli N·m) sıkılmalıdır; el ile gevşek bırakılırsa S11 bozulur."
+      ],
+      "examTip": "Network Analizör (VNA) ile RF kablo testi yapılmadan önce mutlaka Open, Short, Load (50 Ω) ve Thru (SOLT) kalibrasyonu yapılmalıdır.",
+      "commonMistakes": [
+        "Kalibrasyon yapmadan veya farklı frekans bandında yapılmış eski kalibrasyonla RF kablo ölçmek.",
+        "SMA konnektörleri el ile gevşek bırakmak veya kalibrasyon kitini düşürüp hassas uçlarını bozmak."
+      ],
+      "realWorldExample": "Bir radar anten kablosu 2–4 GHz bandında VNA ile test edilirken kablonun ortasındaki ezilme S11 geri dönüş kaybında ani sıçrama olarak hemen görülür.",
+      "textDiagram": "[VNA Port 1] ──(SOLT Kalibrasyon)──► [Test Edilen 50Ω RF Kablo] ──► [VNA Port 2]  (S11 Yansıma, S21 İletim)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Çekme Testi (Pull Test)",
+      "definition": "Kablo ucuna sıkılan krimp kontağın standart kopma kuvvetine dayanıp dayanmadığını ölçen mekanik test."
+    },
+    {
+      "term": "Miswire (Yanlış Bağlantı)",
+      "definition": "Kablo testinde bir iletkenin şemadaki hedef pin yerine yanlış bir pine bağlanmış olması hatası."
+    },
+    {
+      "term": "Network Analizör (VNA)",
+      "definition": "RF kabloların ve devrelerin yüksek frekanstaki iletim kaybı (S21), yansıma (S11) ve empedans özelliklerini ölçen cihaz."
+    },
+    {
+      "term": "SOLT Kalibrasyon",
+      "definition": "VNA cihazında ölçüm öncesi Short (Kısa), Open (Açık), Load (50 Ω Yük) ve Thru (Geçiş) standartlarıyla yapılan kalibrasyon."
+    },
+    {
+      "term": "4 Telli (Kelvin) Ölçüm",
+      "definition": "Test kablosu direncini sıfırlayarak miliohm seviyesinde hassas direnç ölçümü sağlayan dört uçlu ölçüm tekniği."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Kablo test cihazı ekranında görülen Open, Short ve Miswire hataları ne anlama gelir?",
+      "back": "Open: Açık devre (kopuk hat); Short: İki farklı hattın kısa devresi; Miswire: Telin yanlış pine bağlanması."
+    },
+    {
+      "front": "Kablo çekme (Pull) testi neyi doğrulamak için yapılır?",
+      "back": "Krimp pensesiyle tele sıkılan kontağın mekanik tutunma ve kopma dayanımının standartları karşıladığını."
+    },
+    {
+      "front": "Network Analizör (VNA) ile RF kablo ölçümü öncesi yapılan SOLT kalibrasyonunun 4 adımı nedir?",
+      "back": "Short (Kısa devre), Open (Açık devre), Load (50 Ω hassas yük) ve Thru (Port1-Port2 geçiş)."
+    },
+    {
+      "front": "RF kablo testinde S21 ve S11 parametreleri neyi gösterir?",
+      "back": "S21: İletim kaybı (sinyalin kablodan geçerken ne kadar zayıfladığı); S11: Geri dönüş kaybı (empedans uyumsuzluğundan yansıyan sinyal)."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Kablo çekme (Pull) testi, kablo üzerindeki ısı büzüşmeli makaronun rengini ölçmek için kullanılır.",
+      "isTrue": false,
+      "explanation": "Çekme testi krimp bağlantısının mekanik kopma/sıyrılma kuvvetini (Newton) ölçer."
+    },
+    {
+      "statement": "Network Analizör (VNA) ile RF kablo ölçümünden önce SOLT kalibrasyonu yapılmalıdır.",
+      "isTrue": true,
+      "explanation": "Kalibrasyon test kablolarının ve adaptörlerin kayıp/faz etkisini ölçümden çıkarır."
+    },
+    {
+      "statement": "Kablo test cihazında 'Miswire' hatası, kablonun tamamen koptuğunu (açık devre olduğunu) gösterir.",
+      "isTrue": false,
+      "explanation": "Kopuk hat 'Open', telin yanlış bir pine bağlanması ise 'Miswire' olarak raporlanır."
+    },
+    {
+      "statement": "RF kablolarda kablo ortasından keskin şekilde ezilirse empedans bozulur ve S11 yansıma kaybı artar.",
+      "isTrue": true,
+      "explanation": "Fiziksel ezilme 50 Ω geometrisini bozarak sinyal yansımasına yol açar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Kablo ucundaki krimp bağlantısının mekanik kopma dayanımını ölçen teste kablo ____ (Pull) testi denir.",
+      "answer": "çekme",
+      "acceptableAnswers": [
+        "çekme",
+        "Çekme"
+      ],
+      "hint": "Newton cinsinden kopma kuvveti ölçümü.",
+      "explanation": "Çekme testi krimp pensesi sıkma kalitesini doğrular."
+    },
+    {
+      "prompt": "Kablo test cihazında bir iletkenin hedef pin yerine başka bir pine bağlanması hatasına ____ denir.",
+      "answer": "Miswire",
+      "acceptableAnswers": [
+        "Miswire",
+        "miswire",
+        "yanlış bağlantı"
+      ],
+      "hint": "Yanlış kablolama hatası.",
+      "explanation": "Miswire pin sıralaması hatasını belirtir."
+    },
+    {
+      "prompt": "RF kabloların yüksek frekanstaki iletim ve yansıma kayıplarını ölçen cihaza ____ Analizör (VNA) denir.",
+      "answer": "Network",
+      "acceptableAnswers": [
+        "Network",
+        "network",
+        "Vektör Network"
+      ],
+      "hint": "S11 ve S21 ölçen RF cihazı.",
+      "explanation": "Network analizör yüksek frekans kablo karakteristiğini çıkarır."
+    },
+    {
+      "prompt": "Network analizör kalibrasyon kitinde Short, Open, ____ (50 Ω) ve Thru standartları bulunur.",
+      "answer": "Load",
+      "acceptableAnswers": [
+        "Load",
+        "load",
+        "yük"
+      ],
+      "hint": "SOLT'taki L harfi.",
+      "explanation": "Load 50 Ω referans yük sonlandırmasıdır."
+    },
+    {
+      "prompt": "Test kablosu direncini ölçümden sıfırlayarak miliohm seviyesinde ölçüm yapan tekniğe ____ telli (Kelvin) ölçüm denir.",
+      "answer": "4",
+      "acceptableAnswers": [
+        "4",
+        "dört"
+      ],
+      "hint": "İki yerine ... telli ölçüm.",
+      "explanation": "4 telli ölçüm akım ve gerilim ölçüm uçlarını ayırır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Pull Test",
+      "right": "Krimp bağlantısının mekanik çekme dayanımını ölçer",
+      "hint": "Newton cinsinden kuvvet"
+    },
+    {
+      "left": "Open Hatası",
+      "right": "İletken hattın kopuk/bağlantısız olması",
+      "hint": "Açık devre"
+    },
+    {
+      "left": "Miswire Hatası",
+      "right": "Telin yanlış konnektör pinine bağlanması",
+      "hint": "Pin sırası hatası"
+    },
+    {
+      "left": "Network Analizör (VNA)",
+      "right": "RF kabloda S11 yansıma ve S21 kayıp ölçer",
+      "hint": "SOLT kalibrasyonu gerekir"
+    },
+    {
+      "left": "4 Telli (Kelvin) Ölçüm",
+      "right": "Test kablosu direncini sıfırlayıp hassas ölçer",
+      "hint": "Miliohm ölçümü"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir kablo ağacının üretiminde krimp pensesinin pini tele yeterince sıkıp sıkmadığını doğrulamak için yapılan mekanik test hangisidir?",
+      "options": [
+        "Hipot testi",
+        "Kablo çekme (Pull) testi",
+        "S11 yansıma testi",
+        "Yalıtım direnci testi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Çekme testi krimp bağlantısının mekanik sağlamlığını ölçer."
+    },
+    {
+      "question": "Otomatik kablo test cihazı J1-5 ile J2-5 arasında bağlantı beklerken J1-5'in J2-6'ya gittiğini tespit ederse raporda hangi hata yazar?",
+      "options": [
+        "Open (Açık devre)",
+        "Short (Kısa devre)",
+        "Miswire (Yanlış bağlantı)",
+        "Pass (Geçti)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Doğru hedef pin yerine başka pine gitmesi Miswire hatasıdır."
+    },
+    {
+      "question": "Network Analizör (VNA) ile 50 Ω bir RF koaksiyel kablo test edilmeden önce neden kalibrasyon (SOLT) yapılır?",
+      "options": [
+        "Kabloyu ısıtmak için",
+        "Ölçüm cihazının kendi test kablolarının ve konnektörlerinin kayıp/faz etkisini ölçümden çıkarmak için",
+        "Kablo boyunu uzatmak için",
+        "Sadece ekran rengini değiştirmek için"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kalibrasyon referans düzlemini test edilecek kablonun uçlarına taşır."
+    },
+    {
+      "question": "Kablo test cihazında iki bağımsız sinyal hattı arasında 500 V DC uygulandığında beklenen yalıtım direnci nasıl olmalıdır?",
+      "options": [
+        "0,1 Ω",
+        "10 Ω",
+        "Megaohm (MΩ) mertebesinde çok yüksek",
+        "Sıfır"
+      ],
+      "correctIndex": 2,
+      "explanation": "Bağımsız hatlar birbirinden yüksek dirençle (MΩ) yalıtılmış olmalıdır."
+    },
+    {
+      "question": "RF kablo testinde VNA ekranında S21 (Insertion Loss) parametresi neyi gösterir?",
+      "options": [
+        "Kablodan geçen sinyalin zayıflama miktarını",
+        "Kablo ağırlığını",
+        "Krimp kopma kuvvetini",
+        "Etiket yazısını"
+      ],
+      "correctIndex": 0,
+      "explanation": "S21 bir porttan girip diğer porttan çıkan sinyal iletim kaybıdır."
+    },
+    {
+      "question": "Çok pinli bir kabloda fiziksel göz muayenesi yaparken aşağıdakilerden hangisi hata olarak değerlendirilir?",
+      "options": [
+        "Etiketlerin okunaklı olması",
+        "Konnektör pinlerinden birinin yuvasında geriye kaçmış (gömük) veya eğilmiş olması",
+        "Makaronun düzgün büzüşmesi",
+        "Boyun tolerans içinde olması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Geri kaçmış veya eğilmiş pin karşı konnektöre temas etmez."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir kablo takımının komple test sürecini sıraya diziniz.",
+      "items": [
+        "Gözle kontrol ile etiket, boy, makaron ve konnektör pinlerini muayene etmek",
+        "Numune üzerinde kablo çekme (Pull) testi ile krimp dayanımını doğrulamak",
+        "Kablo test cihazında süreklilik, kısa devre, miswire, yalıtım ve Hipot testlerini yapmak",
+        "Test sonuçlarını seri numarasıyla kaydedip onay/red etiketi yapıştırmak"
+      ],
+      "explanation": "Gözle kontrol -> Mekanik çekme testi -> Elektriksel testler -> Raporlama."
+    },
+    {
+      "prompt": "Network Analizör (VNA) ile RF kablo ölçüm adımlarını sıraya koyunuz.",
+      "items": [
+        "Ölçülecek frekans aralığını (Start/Stop) cihazda ayarlamak",
+        "Kalibrasyon kitiyle Short, Open, Load (50 Ω) ve Thru adımlarını tamamlamak",
+        "Test edilecek RF kabloyu tork anahtarıyla VNA test kablolarına bağlamak",
+        "S11 (geri dönüş kaybı) ve S21 (iletim kaybı) grafiklerini okuyup kaydetmek"
+      ],
+      "explanation": "Frekans ayarı -> SOLT kalibrasyon -> Torklu bağlantı -> S-parametre ölçümü."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Çekme Testinden Kalan Kablo Numunesi",
+      "scenario": "Üretim başlangıcında 20 AWG kablo ile sıkılan kontak numunesi çekme test cihazına bağlanıyor. Standart minimum 85 N dayanım isterken tel 35 N kuvvetle kontak içinden sıyrılıp çıkıyor.",
+      "question": "Teknisyen seri üretime başlamadan önce ne yapmalıdır?",
+      "options": [
+        "Üretime devam etmelidir",
+        "Krimp pensesinin kalibrasyonunu/ayarını ve doğru pin-kablo kesiti uyumunu kontrol edip sorun çözülmeden seri üretime izin vermemelidir",
+        "Çekme cihazının birimini değiştirmelidir",
+        "Makaron ısıtmalıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Krimp sıyrılması pense aşınması veya yanlış ayar belirtisidir; seri üretim öncesi mutlaka düzeltilmelidir."
+    },
+    {
+      "title": "VNA Ölçümünde Hatalı Kayıp Değerleri",
+      "scenario": "Yeni bir teknisyen 6 GHz'lik RF kabloyu Network Analizör'e bağlayıp S21 kaybını ölçüyor ve normalde -1 dB çıkması gereken yerde +0,5 dB kazanç gibi imkânsız bir değer okuyor.",
+      "question": "Bu mantıksız ölçümün en olası sebebi nedir?",
+      "options": [
+        "Pasif kablo kazanç üretmiştir",
+        "Ölçüm öncesi seçilen frekans bandında SOLT kalibrasyonu yapılmamış veya bozuk kalibrasyon dosyası açık kalmıştır",
+        "Kablo çok uzundur",
+        "Krimp pensesi bozuktur"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pasif bir kablo asla kazanç (+ dB) veremez; bu durum VNA kalibrasyonunun yapılmadığını veya bozulduğunu gösterir."
+    }
+  ]
+}

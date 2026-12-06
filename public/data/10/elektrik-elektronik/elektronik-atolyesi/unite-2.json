@@ -1,0 +1,537 @@
+{
+  "id": "10-elektrik-elektronik-elektronik-atolyesi-u2",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Elektronik Atölyesi",
+  "subjectSlug": "elektronik-atolyesi",
+  "unitNumber": 2,
+  "title": "Sensörler ve Transdüserler",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Elektronik Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/ELEKTRONİK ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "80-137",
+    "chapter": "2. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Sensör, Transdüser, Transmitter Kavramları ve Seçim Ölçütleri",
+      "coreIdea": "Fiziksel ortam değişimlerini (ısı, ışık, basınç, manyetizma, ses) algılayan elemanlara sensör, bu algılamayı elektrik enerjisine çevirenlere transdüser, çıkışı endüstriyel standartlara (4-20 mA, 0-10 V) dönüştürenlere ise transmitter denir.",
+      "detailedExplanation": "Fiziksel dünya ile elektronik kontrol devreleri arasındaki köprüyü sensörler ve transdüserler kurar. Algıla-dönüştür döngüsünün başarısı beş temel performans parametresiyle ölçülür: 1) Ölçüm Aralığı (Measurement Range): Sensörün algılayabildiği en alt ve en üst sınır (ör. ateş ölçerde 20 °C – 50 °C yeterliyken endüstriyel fırında yüzlerce derece gerekir). 2) Tekrarlanabilirlik (Repeatability): Aynı giriş koşullarında çıkışın çevresel etkenlerden sapmadan sürekli aynı değeri üretmesi. 3) Hassasiyet (Precision): Ölçümdeki tolerans ve gerçek değere yakınlık (ör. ±1 °C hassasiyetli termometre 20 °C gösteriyorsa gerçek sıcaklık 19 °C – 21 °C arasındadır). 4) Tepki Süresi (Response Time): Fiziksel değişimin algılanıp çıkışa aktarılma süresi; yavaş tepki sistem kararlılığını bozar. 5) Doğruluk (Accuracy): Ölçülen değerin teorik/beklenen değere uygunluk yüzdesi (beklenen ile ölçülen farkı hatadır).\n\nSensörler çıkış yapılarına göre analog (sürekli gerilim/akım, çoğu zaman µV-mV mertebesinde olup yükselteç gerektirir) ve dijital (lojik 0/1 bit veya byte çıkışı) olarak ayrılır. Endüstriyel uygulamalarda beş çıkış sinyali grubu kullanılır: Anahtarlama çıkışlı (bimetal termostat, sınır/basınç anahtarı), darbe frekanslı çıkışlı (enkoder, devir/açı sensörleri), dolaylı küçük sinyal çıkışlı (PT100, termokupl, piezo, Hall elemanı), direkt analog çıkışlı (dahili elektroniğiyle 0-10 V, -5..+5 V, 1-5 V, 0-20 mA, 4-20 mA) ve standart veri yolu çıkışlı (RS-232-C, RS-422-A, RS-485, CANbus, Profibus, LINbus). Sensör seçerken önce kullanım ortamı (suya/toza dayanım), ölçüm aralığı, hassasiyet, tepki süresi ve ekonomik verimlilik birlikte değerlendirilir.",
+      "bulletPoints": [
+        "Sensör algılar, transdüser elektrik sinyaline dönüştürür, transmitter standart endüstriyel çıkışa (4-20 mA / 0-10 V) çevirir.",
+        "5 temel sensör ölçütü: Ölçüm aralığı, tekrarlanabilirlik, hassasiyet, tepki süresi ve doğruluk.",
+        "Analog sensör çıkışları genellikle µV–mV düzeyindedir ve işlenmeden önce op-amp ile yükseltilmelidir.",
+        "Standart direkt endüstriyel analog aralıklar: 0-10 V, 1-5 V, 0-20 mA ve 4-20 mA.",
+        "Standart haberleşme çıkışlı sensörler RS-485, CANbus, Profibus veya RS-232-C protokolleriyle veri aktarır.",
+        "Gereğinden aşırı hassas veya çok geniş aralıklı sensör seçimi proje maliyetini gereksiz yere yükseltir."
+      ],
+      "examTip": "Sensör, transdüser ve transmitter ayrımını zincir olarak ezberle: Fiziksel Büyüklük -> [Sensör: Algılar] -> [Transdüser: Elektriğe Çevirir] -> [Transmitter: 4-20 mA / 0-10 V Standartlaştırır].",
+      "commonMistakes": [
+        "Doğruluk (gerçek değere yakınlık) ile tekrarlanabilirlik (aynı şartta aynı sonucu tekrar üretme) kavramlarını karıştırmak.",
+        "Küçük sinyal çıkışlı (mV düzeyinde) termokupl veya loadcell çıkışını yükselteç kullanmadan doğrudan bir LED ya da röleye bağlamak.",
+        "Sensör seçiminde ortam şartlarını (su, nem, sıcaklık sınırı) göz ardı edip yalnızca fiyata bakmak."
+      ],
+      "realWorldExample": "Bir fabrika buhar kazanında PT100 sıcaklık sensörü sıcaklığı direnç değişimine çevirir; buna bağlı transmitter bu direnci 4-20 mA akım sinyaline dönüştürerek 100 metre uzaktaki PLC analog girişine gürültüsüz aktarır.",
+      "textDiagram": "[Fiziksel Ortam] ---> [ SENSÖR ] ---> [ TRANSDÜSER ] ---> [ TRANSMİTTER ] ---> [PLC / MCU]\n(Isı, Işık, Basınç)    (Algılama)      (mV, Ω, C)          (4-20 mA / 0-10 V)    (Kontrol)"
+    },
+    {
+      "heading": "Sıcaklık Sensörleri: NTC, PTC, Termokupl, PT100 ve LM35 (Temrin 20-24)",
+      "coreIdea": "Sıcaklık sensörleri çalışma aralığı, doğrusallık ve çıkış türüne göre seçilir: termistörler (NTC/PTC) ekonomik direnç değişimi, termokupl çok yüksek sıcaklıkta mV çıkışı, PT100 yüksek doğruluklu lineer direnç, LM35 ise 10 mV/°C doğrusal gerilim sağlar.",
+      "detailedExplanation": "Termistörler (manganez, nikel, bakır, kobalt oksit yarı iletkenler) -60 °C ile +150 °C aralığında çalışır. NTC (Negatif Sıcaklık Katsayılı) ısıtıldığında direnci AZALIR, ölçüm ve kontrol devrelerinde yaygındır (Temrin 20: 10 kΩ NTC oda sıcaklığında 8-10 kΩ iken 100 °C'de 1 kΩ altına düşer; gerilim bölücüyle BC237'yi 0,7 V'ta iletime sokup LED'i yakar). PTC (Pozitif Sıcaklık Katsayılı) ısıtıldığında direnci ARTAR, doğrusal olmadığından ölçmeden çok motor sargı/şarjlı pil korumada kullanılır (Temrin 21: 82 Ω PTC ısınınca direnci ve üzerindeki gerilim yükselerek BC237'yi tetikler). Sağlamlık testinde ohmmetreyle oda sıcaklığı değeri okunup havya ile ısıtılır: NTC düşmeli, PTC yükselmelidir.\n\nTermokupl (ısıl çift), farklı iki metalin sıcak uçta birleştirilmesiyle -200 °C ile +2000 °C (endüstride -260..1800 °C) arasında sıcaklık farkıyla orantılı mV gerilim üretir; soğuk uç 0 °C referanslı veya ortam telafili olmalıdır. Sağlamlık testi önce kısa devre kontrolü, sonra ısıtılarak mV kademesinde gerilim okunmasıyla yapılır (Temrin 22: K-tipi termokuplun 1 mV düzeyindeki çıkışı çift katlı LM358 op-amp ile ≈ 1000 kat yükseltilerek 1 V seviyesine çıkarılır). RTD (Rezistans Termometre) PT100, platin telin doğrusal direnç değişimini kullanır (-200 °C – +850 °C): 0 °C'de 100 Ω, 100 °C'de 138,5 Ω olup değişim +0,385 Ω/°C'dir (R(T) = 100 + 0,385 × T). Uzun kablo direncini elemek için 3 veya 4 telli üretilir; 3 uçlu PT100 testinde a1-a2 arası 0 Ω, a-b arası 100-200 Ω okunur (Temrin 23: PT100 25 °C'de ≈ 110 Ω, >55 °C'de >120 Ω olunca LM358 karşılaştırıcı LED'i yakar). Entegre sıcaklık sensörü LM35 (-50..+150 °C, 4-20 V besleme) tamamen doğrusal 10 mV/°C çıkış verir: Vç = 10 mV/°C × T (25 °C -> 250 mV, 40 °C -> 400 mV, 50 °C -> 500 mV). Temrin 24'te Vref = 500 mV (50 °C) ayarlanıp LM35 ısıtıldığında Vg > Vref olunca LM358 LED'i (veya Darlington + röleyle 220 V fanı) çalıştırır.",
+      "bulletPoints": [
+        "NTC (Temrin 20): Sıcaklık arttıkça direnç düşer (10 kΩ -> <1 kΩ); PTC (Temrin 21): Sıcaklık arttıkça direnç artar.",
+        "Termokupl (Temrin 22): -200 °C .. +2000 °C arası ölçer, mV üretir; LM358 ile ≈ 1000 kat yükseltilir.",
+        "PT100 (Temrin 23): 0 °C'de 100 Ω, +0,385 Ω/°C doğrusal değişim (-200..+850 °C); inset koruma tüpü içinde bulunur.",
+        "LM35 (Temrin 24): Doğrusal 10 mV/°C çıkış (Vout = 10 mV × T); 25 °C'de 250 mV, 50 °C'de 500 mV verir.",
+        "Termostatlar iç yapısına göre elektronik (klima), elektromekanik bimetal (oda termostatı) ve mekanik (su ısıtıcı) olarak ayrılır.",
+        "3 telli RTD sağlamlık testinde iki uç arası 0 Ω (kablo kompanzasyon çifti), diğer çiftle 100-200 Ω okunmalıdır."
+      ],
+      "examTip": "Sıcaklık sensörü hesaplarında iki altın formül: LM35 için V(mV) = 10 × T(°C) ve PT100 için R(Ω) ≈ 100 + 0,385 × T(°C). Ayrıca çok yüksek fırın sıcaklığı (1000+ °C) sorulursa cevap daima Termokupl'dur.",
+      "commonMistakes": [
+        "NTC ile PTC'nin sıcaklık-direnç yönünü karıştırmak (N = Negatif/ters, P = Pozitif/doğru orantı).",
+        "Termokuplun sağlamlığını yalnızca ohmmetrede 0 Ω gördüğü için 'kısa devre bozuk' sanmak (sağlam termokupl metal tel birleşimidir, düşük direnç verir ve ısıtılınca mV üretir).",
+        "LM35'in çıkış gerilimini 1 mV/°C sanarak Vref referansını 10 kat küçük ayarlamak (doğrusu 10 mV/°C)."
+      ],
+      "realWorldExample": "Çelik döküm ocaklarında 1400 °C ölçüm için K/S tipi termokupl, endüstriyel proses kazanlarında hassas 0-400 °C kontrol için 3 telli PT100, bilgisayar anakartları ve batarya paketlerinde ise 10 kΩ NTC veya LM35 kullanılır.",
+      "textDiagram": "Sıcaklık Sensörleri Karşılaştırma\nSensör     | Çalışma Aralığı  | Çıkış / Karakteristik      | Temrin\n-----------+------------------+----------------------------+-----------\nNTC / PTC  | -60 .. +150 °C   | Direnç (NTC ↓, PTC ↑)      | Temrin 20-21\nLM35       | -50 .. +150 °C   | 10 mV/°C (Doğrusal DC)     | Temrin 24\nPT100(RTD) | -200 .. +850 °C  | 100 Ω + 0,385 Ω/°C (Lineer)| Temrin 23\nTermokupl  | -200 .. +2000 °C | mV gerilim (Sıcak-Soğuk)   | Temrin 22"
+    },
+    {
+      "heading": "Manyetik Sensörler: Reed Röle ve Hall Etkisi Sensörü (Temrin 25-26)",
+      "coreIdea": "Reed röle cam tüp içindeki mekanik manyetik dil kontakla, Hall sensörü ise yarı iletken levhadaki yük taşıyıcılarının manyetik alanla sapması (Hall etkisi) sayesinde temassız konum, hız ve güvenlik algılaması yapar.",
+      "detailedExplanation": "Manyetik sensörler doğal mıknatıs veya elektromıknatısın manyetik alanına tepki vererek temassız algılama sağlar. Reed röle (dil kontak), içi elektrik arkını önlemek ve iletimi kolaylaştırmak amacıyla %97 azot ve %3 hidrojen gazıyla doldurulmuş kapalı cam tüp içine yerleştirilen iki esnek metal kontaktan oluşur. Yakınına mıknatıs getirildiğinde kontaklar manyetik çekimle kapanır (veya NC tipte açılır). Kapı-pencere hırsız alarm sistemlerinde çok yaygındır. Temrin 25'te 14 mm reed röle, 2×BC547 (NPN), 1×BC557 (PNP) ve aktif buzzer ile kapı alarmı kurulur: Mıknatıs uzakken reed röle açıktır; TR1, TR2 ve TR3 iletime geçerek aktif buzzerı öttürür. Mıknatıs yaklaştırılıp reed kontak kapandığında TR1'in beyzi şaseye çekilerek üç transistör de kesime gider ve buzzer susar.\n\nHall sensörü ise içinden sabit akım geçen GaAs, InSb veya InAs gibi ince p-tipi yarı iletken bir levhadan oluşur. Manyetik alan (akı yoğunluğu B) levhaya dik uygulandığında elektronlar ve oyuklar ters kenarlara saparak levhada Hall gerilimi adı verilen potansiyel farkını oluşturur. Mekanik kontağı olmadığı için aşınmaz, titreşim/toz/suya dayanıklıdır ve çok yüksek hızlarda anahtarlama yapabilir. Hall sensörleri iki tiptir: Unipolar sensörler S kutbu yaklaşınca çıkış verir, mıknatıs uzaklaşınca çıkışı keser. Bipolar (latch) sensörler ise S kutbuyla tetiklenir ve mıknatıs uzaklaşsa bile çıkışı korur; çıkışı kapatmak için ters kutup olan N kutbunun yaklaştırılması gerekir. Temrin 26'da kullanılan US1881 bipolar, open-drain (aktif-0) çıkışlı bir Hall sensörüdür: 10 kΩ pull-up direnci ve LED bağlıyken S kutbu yaklaştırıldığında OUT pini 0 V'a iner ve LED yanar; mıknatıs çekilse de yanık kalır, N kutbu yaklaştırıldığında çıkış kesilir ve LED söner.",
+      "bulletPoints": [
+        "Reed röle cam tüpü, arkı önlemek ve teması kolaylaştırmak için %97 azot + %3 hidrojen gazıyla doludur.",
+        "Temrin 25 (Reed röle alarmı): Mıknatıs uzakken (kapı açık) reed kontak açıktır ve aktif buzzer çalar; mıknatıs yakınken susar.",
+        "Hall etkisi, akım geçen GaAs/InSb yarı iletken levhaya manyetik alan uygulanınca yan yüzeylerde gerilim oluşmasıdır.",
+        "Unipolar Hall sensörü mıknatıs (S) uzaklaşınca hemen bırakır; Bipolar Hall sensörü (US1881) bırakmak için N kutbu ister.",
+        "Temrin 26'da US1881 open-drain (aktif 0) çıkışlıdır: S kutbu -> OUT = 0 V (LED yanık), N kutbu -> OUT = yüksek (LED sönük).",
+        "Hall sensörleri temassız ve aşınmasız olduğu için motor devir ölçümü (BLDC), ABS tekerlek hızı ve konum algılamada tercih edilir."
+      ],
+      "examTip": "US1881 (Temrin 26) için iki kritik detay sorulur: 1) Bipolar olduğu için S kutbu yakar, N kutbu söndürür. 2) Open-drain (aktif 0) çıkışlı olduğu için iletime geçtiğinde çıkış ucu 0 V'a düşerek LED'in katodunu şaseye bağlar.",
+      "commonMistakes": [
+        "Bipolar US1881 Hall sensöründe S kutbunu uzaklaştırınca LED'in hemen söneceğini sanmak (sönmesi için N kutbu yaklaştırılmalıdır).",
+        "Reed röleyi yüksek akımlı bir güç rölesi gibi doğrudan 220 V büyük motor yüküne bağlamak (cam tüp kontakları düşük akımlıdır, sürücü katıyla kullanılmalıdır).",
+        "Reed rölenin cam gövdesini bükerken kırıp içindeki %97 N₂ + %3 H₂ koruyucu gazı kaçırmak."
+      ],
+      "realWorldExample": "Dizüstü bilgisayar ekran kapaklarının kapandığını algılayan uyku sensörü, fırçasız DC (BLDC) fan motorlarının rotor konum algılayıcısı ve otomobil ABS hız sensörleri Hall sensörü kullanır; ev alarm kapı manyetikleri ise reed röledir.",
+      "textDiagram": "Temrin 26: US1881 Bipolar Hall Sensörü       Manyetik Kutup Tepkisi\n    +12V ---+---------+                      [S Kutbu] --> OUT = 0 V --> LED YANAR\n            |         |                                    (Mıknatıs çekilse de YANIK)\n          [R1 10k]  [R2 1k]                  [N Kutbu] --> OUT = +Vcc -> LED SÖNER\n            |         |\n            |       [D1 LED]\n            +----+----+\n                 |\n    VDD(1) ---[US1881]--- OUT(3) (Open-Drain / Aktif 0)\n    GND(2) ------+"
+    },
+    {
+      "heading": "Basınç, Kuvvet ve Ağırlık Sensörleri: FSR, Piezo, Strain Gauge ve Load Cell (Temrin 27-28)",
+      "coreIdea": "Basınç (P = F / A) ve ağırlık sensörleri mekanik zorlanmayı kapasite, direnç veya piezoelektrik gerilim değişimine çevirir; çok küçük direnç değişimleri (Strain Gauge ve Load Cell) Wheatstone köprüsü ve op-amp ile ölçülebilir gerilime dönüştürülür.",
+      "detailedExplanation": "Basınç, birim yüzeye etkiyen kuvvettir (P = F / A). Çalışma prensibine göre altı basınç sensörü grubu vardır: 1) Kapasitif basınç sensörü: Elastik diyafram basınçla eğilince elektrot mesafesi azalır ve sığa değişir; bir giriş atmosfere açıksa mutlak, iki girişliyse diferansiyel basınç ölçer. 2) Rezistif kuvvet sensörü (FSR - Force Sensitive Resistor): İki elektrot arasındaki polimer tabakanın direnci baskısızken ≈ 1 MΩ iken elle bastırıldığında ≈ 100 kΩ seviyesine düşer. 3) Piezodirençli basınç sensörü: Diyafram ve sıkıştırılamaz silikon yağıyla silikon Wheatstone köprüsüne basınç iletir, sapmasız olduğu için statik basınçta ilk tercihtir. 4) Piezoelektrik sensör: Kuvvet uygulandığında kristal yüzeyinde elektrik yükü üretir (ters piezoelektrik etkide gerilim uygulanınca şekil değiştirir); sabit statik basınçta sinyali sıfıra düştüğünden dinamik basınç, darbe, titreşim ve motor yanma ölçümünde kullanılır.\n\n5) Strain Gauge (Gerinim Ölçer): İnce film üzerine serili ≈ 300 Ω esnek iletken şerittir; eğilme/gerinimle direnci değişir. Küçük direnç değişimi Wheatstone köprüsüyle okunur. Köprünün denge denklemi R1 × Rx = R2 × R3 olup buradan bilinmeyen direnç Rx = (R2 × R3) / R1 şeklinde hesaplanır (dengede voltmetre 0 V gösterir). 6) Load Cell (Yük Hücresi): Alaşımlı çelik veya alüminyum gövde üzerine yapıştırılmış strain gauge'lerle ağırlığın oluşturduğu mikro bükülmeyi elektrik sinyaline çevirir; altı yaygın tipi vardır (kolon baskı, çift lama, lama, S tipi, gergi, tek noktalı). Temrin 27'de 15 mm piezo diske parmakla bas-çek yapılarak üretilen AC darbe gerilimi 4×1N4148 köprü diyotla doğrultulur, 22 µF kondansatörde depolanır ve butona basıldığında LED kısa süre yakılır. Temrin 28'de ise yarım köprü kare loadcell (2×1 kΩ iç kol), R1=1 kΩ ve R2=1 kΩ gerilim bölücüyle (Vref = 6 V) LM358 karşılaştırıcısına bağlanır; sensöre parmakla baskı uygulandığında çıkış gerilimi Vref'i aşar ve LED yanar.",
+      "bulletPoints": [
+        "Temel basınç formülü: P = F / A (Kuvvet / Yüzey Alanı); Wheatstone denge denklemi: R1 × Rx = R2 × R3 -> Rx = (R2 × R3) / R1.",
+        "FSR (Rezistif kuvvet sensörü): Yüksüz ≈ 1 MΩ, elle bastırıldığında ≈ 100 kΩ değerine düşer.",
+        "Piezodirençli sensör statik basınç ölçümü için; Piezoelektrik sensör ise dinamik basınç, darbe ve titreşim ölçümü için uygundur.",
+        "Temrin 27 (Piezo enerji hasadı): Piezo diskin darbe gerilimi 4×1N4148 köprü diyotla doğrultulup 22 µF kondansatörde biriktirilir.",
+        "Strain gauge tipik direnci ≈ 300 Ω'dur; Load Cell içinde bükülmeyi algılayıp enstrümantasyon yükselteciyle (ör. INA125P) yükseltilir.",
+        "Temrin 28 (Ağırlık sensörü): +12 V beslemede R1 = R2 = 1 kΩ ile Vref = 6 V oluşturulur; loadcell baskı görünce LM358 LED'i yakar."
+      ],
+      "examTip": "Piezodirençli vs Piezoelektrik farkı sınavlarda çok ayırt edicidir: Sabit (statik) basınç -> Piezodirençli (Wheatstone köprüsü); hızlı değişen (dinamik) darbe/titreşim -> Piezoelektrik!",
+      "commonMistakes": [
+        "Piezoelektrik sensörle sürekli sabit kalan bir ağırlığı (statik basıncı) uzun süre ölçmeye çalışmak (çıkış yükü zamanla sıfıra sönümlenir).",
+        "Wheatstone köprüsünde çapraz kolların çarpımı (R1 × Rx = R2 × R3) yerine yan yana kolları çarpmak.",
+        "Temrin 27'deki piezo diskin ürettiği enerjiyle LED'i doğrudan sürekli güç kaynağı gibi besleyebileceğini sanmak (yalnızca kondansatörde birikince anlık yakar)."
+      ],
+      "realWorldExample": "Dijital market terazilerinde tek noktalı, tır kantarlarında kolon baskı veya çift lama tipi loadcell kullanılırken; araç hava yastığı darbe sensörleri ve elektronik davul pedleri piezoelektrik sensörle çalışır.",
+      "textDiagram": "Wheatstone Köprüsü (Denge: R1 x Rx = R2 x R3)\n            +Vcc\n             |\n        +----+----+\n        |         |\n      [R1]       [R2]\n        |         |\n        +---(V)---+   <-- Dengede V = 0 V\n        |         |\n      [R3]       [Rx] (Strain Gauge)\n        |         |\n        +----+----+\n             |\n            GND"
+    },
+    {
+      "heading": "Optik Sensörler: LDR, Foto Diyot, IR Alıcı ve Fotovoltaik Pil (Temrin 29-34)",
+      "coreIdea": "Optik sensörler ışık şiddetini direnç, ters akım veya DC gerilim değişimine dönüştürür; tepki hızı sırası Foto Diyot > Foto Transistör > LDR şeklindedir, uzaktan kumandalarda ise gün ışığından etkilenmemek için 38 kHz modüleli TSOP1738 alıcı kullanılır.",
+      "detailedExplanation": "Işık tayfı düşük frekanstan yükseğe kızılötesi (IR - kumandalar), görünür ışık (4×10¹⁴ Hz kırmızıdan 7×10¹⁴ Hz mora) ve morötesi (UV) bölgelerini kapsar. LDR (Foto Direnç) üzerine ışık düştükçe direnci azalan, karanlıkta MΩ seviyesine çıkan doğrusal olmayan bir elemandır; sağlamlık testinde ohmmetreyle üzeri kapatılıp açıldığında direnç keskin düşmelidir. Temrin 29'da 10 kΩ LDR + 100 kΩ POT1 + BC237 ile karanlıkta yanan LED kurulur (karanlıkta LDR direnci artar, beyz gerilimi 0,7 V'a ulaşır ve transistör iletime geçer; Vbe 0,7 V'u geçemediğinden kalan 11,3 V üst kola düşer). Temrin 30'da LDR, BT136 triyak ve DB1 diyaklı 220 V dimmer devresinde kondansatöre paralel bağlanarak karanlıkta tam güç, aydınlıkta faz açısı kaydırılmış düşük güç sağlar.\n\nFoto diyot, devreye TERS polarma altında (katot +, anot -) bağlanır ve üzerine düşen ışıkla ters sızıntı akımını artırır; LDR'den çok daha hızlıdır. Temrin 31'de SB-5010IRB IR verici ile ters bağlı SB-5243SC-CT IR foto diyot karşılıklı yerleştirilir: Işık doğrudan alıcıya düşerken D2 iletimdedir ve BC548'in beyzini şaseye çekip LED'i sönük tutar; araya cisim girince D2 kesime gider ve LED yanar. Foto transistör mercekli pencereden gelen fotonlarla beyz polarması alır (hızı LDR'den iyi, foto diyottan yavaştır). Uzaktan kumandalarda ortam ışığından etkilenmemek için 38 kHz modüleli IR sinyali kullanılır: Temrin 32'de TSOP1738 (aktif 0 çıkışlı) + LED + piezo disk ile kumanda test cihazı yapılır. Temrin 33'te TSOP1738 çıkışı BC557 üzerinden CD4017 sayıcısının 14 no.lu CLK girişini sürer: Başlangıçta Q0 (kırmızı LED) aktiftir; 1. kumanda basışında Q1 (mavi LED + BC548 + 5 V röle -> 220 V lamba) aktif olur; 2. basışta Q2, MR (pin 15) resetine bağlı olduğundan sistem tekrar Q0'a döner ve lamba söner. Fotovoltaik (PV) pil ise PN yarı iletken eklemde fotonlarla doğrudan DC üretir (≈ %20 verim, DC voltmetreyle ışıkta gerilim ölçülerek test edilir). Temrin 34'te 1,5 V güneş pilinin düşük gerilimi 2×BC547 ve 300 µH bobinli 130 kHz DC/DC yükselticiyle 30 mA tepe darbeli akıma dönüştürülerek az ışıkta bile LED yakılır.",
+      "bulletPoints": [
+        "LDR (Temrin 29-30): Aydınlıkta düşük direnç (<10 kΩ), karanlıkta çok yüksek direnç (MΩ); ışıkla ters orantılıdır.",
+        "Foto diyot (Temrin 31) devreye TERS polarize bağlanır ve tepki hızı en yüksek optik algılayıcıdır (Foto diyot > Foto transistör > LDR).",
+        "Kızılötesi (IR) ışık insan gözüyle görülmez ancak cep telefonu kamerasıyla test edilebilir; düşük frekanslı tayf bölgesindedir.",
+        "TSOP1738 (Temrin 32-33): Yalnızca 38 kHz modüleli IR sinyale tepki veren aktif-0 çıkışlı alıcıdır; gün ışığından etkilenmez.",
+        "Temrin 33'te CD4017 entegresinin Q2 çıkışı MR (pin 15) reset ucuna bağlanarak tek tuşla aç/kapa (toggle) yük kontrolü elde edilir.",
+        "Fotovoltaik pil (Temrin 34): Fotonları ≈ %20 verimle DC'ye çevirir; daha fazla gerilim için seri, daha fazla akım için paralel bağlanır."
+      ],
+      "examTip": "Optik elemanların tepki hızı sıralaması ve bağlantı polaritesi klasiktir: En hızlı Foto Diyot (TERS polarma), orta Foto Transistör, en yavaş LDR (kutuplamasız direnç).",
+      "commonMistakes": [
+        "Foto diyodu devreye normal LED gibi doğru polarma bağlayarak ışık algılamasını tamamen bozmak.",
+        "TSOP1738'in sürekli yanan düz DC bir IR LED ile tetikleneceğini sanmak (TSOP1738 yalnızca 38 kHz taşıyıcılı sinyali algılar).",
+        "Temrin 29'da karanlıkta çalışan devreyi aydınlıkta çalışacak hâle getirmek için ne yapılacağını karıştırmak (LDR ile POT1+R1 yer değiştirilir)."
+      ],
+      "realWorldExample": "Sokak lambası fotoselleri LDR ile, otomatik garaj kapısı güvenlik bariyerleri IR alıcı-vericiyle, TV/klima alıcı gözleri TSOP1738 ailesiyle, nabız oksimetreleri ise LED + foto transistör çiftiyle çalışır.",
+      "textDiagram": "Temrin 33: 38 kHz Kumanda ile 220 V Yük Kontrolü (Toggle)\n[Kumanda 38kHz] ~~~> [TSOP1738 (Aktif 0)] ---> [TR1 BC557] ---> [CD4017 CLK(14)]\n                                                                    |    |    |\n                                                             Q0(3)--+    |    +--Q2(4)->MR(15) Reset\n                                                          (Kırmızı LED)  |\n                                                                       Q1(2) -> [Mavi LED + BC548 + 5V Röle] -> [220V Lamba]"
+    },
+    {
+      "heading": "Ses Dönüştürücüleri: Mikrofon, Hoparlör ve Alkışla Çalışan Devre (Temrin 35)",
+      "coreIdea": "İnsan kulağı 16 Hz – 20 kHz arasındaki akustik dalgaları işitir; mikrofon sesi elektrik sinyaline çeviren giriş transdüseri, hoparlör ise elektrik sinyalini tekrar hava basıncına çeviren çıkış transdüseridir.",
+      "detailedExplanation": "Ses, hava/sıvı/katı ortamda mekanik titreşimlerle yayılan akustik basınç dalgasıdır; 20 °C havada yayılma hızı 340 m/s'dir. İnsan işitme sınırı 16 Hz – 20 kHz aralığındadır; 20 kHz üzerindeki seslere ultrasound (ultrason) denir. Giriş dönüştürücüsü olan mikrofonlar iki ana tipte incelenir: 1) Dinamik mikrofon: Ses dalgalarıyla titreşen diyaframa bağlı ses bobini sabit mıknatısın manyetik alanı içinde ileri-geri hareket ederek indüksiyon yoluyla zayıf analog elektrik sinyali üretir; haricî DC beslemeye ihtiyaç duymaz. 2) Kapasitif (kondenser) mikrofon: Sabit arka plaka ile sesle titreşen esnek iletken diyafram arasında hava aralıklı bir kondansatör oluşturur; çalışabilmesi için 1,5 V – 4,5 V aralığında sürekli DC besleme gerilimi şarttır. Ses geldiğinde plakalar arası mesafe ve dolayısıyla kapasite değişir, seri direnç üzerinde zayıf bir gerilim sinyali oluşur. Çok küçük boyutlu ve yüksek hassasiyetli olduğundan cep telefonları, yaka mikrofonları ve stüdyolarda yaygındır.\n\nÇıkış dönüştürücüsü olan hoparlörler de iki gruptur: 1) Dinamik hoparlör (bobin, sabit mıknatıs, körük/süspansiyon, diyafram koni): Ses bobinine uygulanan AC ses sinyali değişken manyetik alan oluşturarak bobini ve koniyi itip çeker, havada basınç dalgaları yaratır. 2) Piezo (kristal) hoparlör: Ters piezoelektrik etkiyle gerilim uygulanınca titreşen kristalden oluşur; tiz ses üreten tweeter veya endüstriyel ikaz veren piezo buzzer olarak kullanılır. Temrin 35'te (Alkışla Çalışan Devre) kapasitif mikrofon 100 kΩ R1 üzerinden DC beslenir ve iki BC547 transistör ile CD4017 sayıcısına bağlanır: Başlangıçta TR1 iletimde, TR2 kesimdedir. İlk alkışta mikrofonun kapasite değişimi TR1'in beyzini anlık şaseye çekerek TR1'i kesime, TR2'yi iletime sokar; CD4017'nin 14 no.lu CLK girişine saat darbesi gider ve Q1 (pin 2) aktif olarak LED'i yakar. İkinci alkışta gelen yeni darbe Q2 çıkışını aktif eder, Q2 doğrudan MR (pin 15) reset ucuna bağlı olduğu için sayıcı Q0'a döner ve LED söner. Çıkışa transistör + röle eklenerek 220 V lamba alkışla kontrol edilebilir; ayrıca CD4017'nin 10 çıkışına LED bağlanarak sıralı yakma veya 4013 flip-flop ile alternatif tasarım yapılabilir.",
+      "bulletPoints": [
+        "İnsan işitme aralığı: 16 Hz – 20 kHz (20 kHz üstü ultrasound); 20 °C havada ses hızı 340 m/s'dir.",
+        "Dinamik mikrofon elektromanyetik indüksiyonla çalışır (DC besleme istemez); kapasitif mikrofon 1,5-4,5 V DC besleme ister.",
+        "Dinamik hoparlör bobin + mıknatıs + koni ile geniş bant ses, piezo hoparlör ise kristal titreşimiyle tiz ses (tweeter/buzzer) üretir.",
+        "Temrin 35 (Alkış devresi): Kapasitif mikrofon + 2×BC547 + CD4017 (Q2 -> MR reset) ile her alkışta LED durumu terslenir.",
+        "Mikrofon çıkışları mV düzeyinde çok zayıf olduğundan hoparlörü doğrudan süremez, mutlaka ön yükselteç (preamplifikatör) gerektirir.",
+        "CD4017'nin 14. bacağı CLK (saat girişi), 15. bacağı MR (master reset), 3. bacağı Q0 ve 2. bacağı Q1 çıkışıdır."
+      ],
+      "examTip": "Kapasitif mikrofonun en önemli sınav sorusu: 'Neden 1,5-4,5 V DC besleme olmadan çalışmaz?' Cevap: Çalışma prensibi, şarjlı bir kondansatörün plakalar arası mesafesi sesle değişirken yük/kapasite değişimiyle akım üretmesine dayanır; DC besleme yoksa kondansatör şarj olamaz.",
+      "commonMistakes": [
+        "Kapasitif mikrofonu devreye ters kutuplu bağlamak (gövdeye bağlı metal ayak mutlaka GND/eksi hatta bağlanmalıdır).",
+        "Dinamik mikrofon ile kapasitif mikrofonun çalışma prensiplerini karıştırmak (bobin-mıknatıs = dinamik; plaka-kapasite = kapasitif).",
+        "Alkış devresinde CD4017'nin Q2 (pin 4) ucunu MR (pin 15) resetine bağlamayı unutup 2. alkışta LED'in sönmemesine ve 10 alkış beklemesine neden olmak."
+      ],
+      "realWorldExample": "Akıllı hoparlörlerde ve telefon ahizelerinde yüksek hassasiyetli minyatür kapasitif mikrofonlar kullanılırken, sahne vokallerinde yüksek ses basıncına dayanıklı dinamik mikrofonlar tercih edilir.",
+      "textDiagram": "Temrin 35: Alkışla Çalışan Devre Blok Akışı\n[Alkış Sesi] -> [Kapasitif Mikrofon (DC Beslemeli)]\n                        |\n                        v\n          [TR1 BC547 (İletim->Kesim)] -> [TR2 BC547 (Kesim->İletim)]\n                        |\n                        v (Saat Darbesi - CLK Pin 14)\n                   [ CD4017 ] -- Q1 (Pin 2) --> [330Ω + LED / Röle]\n                       ^------ Q2 (Pin 4) --> MR (Pin 15) [2. Alkışta Sıfırla]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Sensör ve Transdüser",
+      "definition": "Fiziksel ortam değişimlerini algılayan elemana sensör, bu algılamayı elektrik enerjisine dönüştüren elemana transdüser denir.",
+      "note": "Transmitter ise transdüser çıkışını 4-20 mA veya 0-10 V standart sinyaline çevirir."
+    },
+    {
+      "term": "Termistör (NTC / PTC)",
+      "definition": "Sıcaklıkla elektriksel direnci değişen yarı iletken direnç; NTC'de sıcaklık arttıkça direnç azalır, PTC'de sıcaklık arttıkça direnç artar.",
+      "note": "Çalışma aralığı genellikle -60 °C ile +150 °C arasıdır."
+    },
+    {
+      "term": "Termokupl (Isıl Çift)",
+      "definition": "Farklı iki metal telin sıcak uçta birleştirilmesiyle oluşturulan ve sıcak-soğuk uç farkıyla orantılı mV gerilim üreten yüksek sıcaklık sensörü.",
+      "note": "-200 °C ile +2000 °C aralığında ölçüm yapabilir."
+    },
+    {
+      "term": "RTD (PT100)",
+      "definition": "Platin telin sıcaklıkla doğrusal direnç değişimini kullanan direnç termometresi; 0 °C'de 100 Ω olup her 1 °C'de 0,385 Ω artar.",
+      "note": "Algılama elemanı seramik izolatörlü boru (inset) içinde korunur."
+    },
+    {
+      "term": "LM35",
+      "definition": "4-20 V DC ile beslenen, -50 °C ile +150 °C arasında 10 mV/°C doğrusal analog çıkış gerilimi üreten entegre sıcaklık sensörü."
+    },
+    {
+      "term": "Reed Röle (Dil Kontak)",
+      "definition": "Ark önleyici %97 azot + %3 hidrojen gazı dolu cam tüp içine yerleştirilmiş, mıknatıs veya elektromıknatısla konum değiştiren temassız manyetik kontak."
+    },
+    {
+      "term": "Hall Etkisi Sensörü",
+      "definition": "İçinden akım geçen ince p-tipi yarı iletken levhaya manyetik alan uygulandığında yan yüzeylerde gerilim (Hall gerilimi) üreten temassız manyetik sensör.",
+      "note": "Unipolar ve bipolar (US1881) çeşitleri vardır."
+    },
+    {
+      "term": "Wheatstone Köprüsü",
+      "definition": "Dört direnç kolundan oluşan ve R1 × Rx = R2 × R3 denge şartıyla Strain Gauge / Load Cell gibi elemanlardaki çok küçük direnç değişimlerini gerilime çeviren ölçüm köprüsü."
+    },
+    {
+      "term": "Load Cell (Yük Hücresi)",
+      "definition": "Ağırlığın metal gövdede oluşturduğu mikro bükülmeyi üzerine yapıştırılmış strain gauge'lerle elektrik sinyaline çeviren kuvvet/ağırlık dönüştürücüsü."
+    },
+    {
+      "term": "Kapasitif (Kondenser) Mikrofon",
+      "definition": "Sabit arka plaka ile sesle titreşen diyafram arasındaki kapasite değişimini elektrik sinyaline çeviren, çalışmak için 1,5-4,5 V DC besleme gerektiren hassas mikrofon."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Sensör, transdüser ve transmitter arasındaki temel fark nedir?",
+      "back": "Sensör fiziksel büyüklüğü algılar, transdüser bunu elektrik enerjisine çevirir, transmitter ise çıkışı standart endüstriyel kontrol sinyaline (4-20 mA, 0-10 V) dönüştürür.",
+      "hint": "Algıla -> Dönüştür -> Standartlaştır",
+      "tag": "Temel Kavramlar"
+    },
+    {
+      "front": "LM35 sıcaklık sensörü 25 °C, 40 °C ve 50 °C sıcaklıklarda çıkışından kaç mV gerilim verir?",
+      "back": "LM35 her 1 °C'de 10 mV verir: 25 °C -> 250 mV, 40 °C -> 400 mV, 50 °C -> 500 mV.",
+      "hint": "Vout = 10 mV/°C × T",
+      "tag": "Sıcaklık / Temrin 24"
+    },
+    {
+      "front": "PT100 sensörünün 0 °C ve 100 °C'deki direnci ile sıcaklık katsayısı nedir?",
+      "back": "0 °C'de 100 Ω, 100 °C'de ≈ 138,5 Ω; her 1 °C'de 0,385 Ω doğrusal artış gösterir (-200 °C ile +850 °C aralığı).",
+      "hint": "R(T) ≈ 100 + 0,385 × T",
+      "tag": "Sıcaklık / Temrin 23"
+    },
+    {
+      "front": "3 uçlu bir PT100 sensörünün ohmmetre ile sağlamlık kontrolünde hangi değerler okunmalıdır?",
+      "back": "a1-a2 uçları arası 0 Ω, a1 (veya a2) ile b ucu arası 100 Ω – 200 Ω arasında okunmalıdır; herhangi bir ikilide açık devre görülmesi arızadır.",
+      "hint": "Üçüncü tel kablo direnci kompanzasyonu içindir.",
+      "tag": "Sağlamlık Testi"
+    },
+    {
+      "front": "Bipolar Hall sensörü (US1881 - Temrin 26) ile Unipolar Hall sensörü arasındaki çalışma farkı nedir?",
+      "back": "Unipolar sensörde S kutbu yaklaşınca çıkış verir, mıknatıs gidince kesilir. Bipolar US1881'de ise S kutbuyla aktif-0 çıkış verir ve N kutbu yaklaştırılana kadar bu durumu korur.",
+      "hint": "Bi = iki kutup (S açar, N kapatır).",
+      "tag": "Manyetik / Temrin 26"
+    },
+    {
+      "front": "Wheatstone köprüsünün denge denklemi nedir ve R1 = 100 Ω, R2 = 200 Ω, R3 = 150 Ω iken denge için Rx kaç Ω olmalıdır?",
+      "back": "R1 × Rx = R2 × R3 -> Rx = (R2 × R3) / R1 = (200 × 150) / 100 = 300 Ω.",
+      "hint": "Dengede köprü ortasındaki voltmetre 0 V gösterir.",
+      "tag": "Basınç / Hesaplama"
+    },
+    {
+      "front": "Statik basınç ile dinamik basınç ölçümünde piezodirençli ve piezoelektrik sensörlerden hangisi nerede tercih edilir?",
+      "back": "Piezodirençli sensör sapmasız olduğu için statik basınçta; piezoelektrik sensör sabit basınçta sıfıra düştüğü için yalnızca dinamik basınç/darbe/titreşimde tercih edilir.",
+      "hint": "Piezo kristal sabit yükü tutamaz.",
+      "tag": "Basınç"
+    },
+    {
+      "front": "LDR, Foto Diyot ve Foto Transistörü tepki hızına göre en hızlıdan en yavaşa sıralayınız.",
+      "back": "1) Foto Diyot (en hızlı, ters polarma), 2) Foto Transistör (orta), 3) LDR (en yavaş).",
+      "hint": "Yüksek frekanslı optik algılamada foto diyot seçilir.",
+      "tag": "Optik"
+    },
+    {
+      "front": "Temrin 32 ve 33'te kullanılan TSOP1738 IR alıcısının çalışma frekansı ve çıkış tipi nedir?",
+      "back": "38 kHz taşıyıcı frekanslı kızılötesi sinyalleri algılar ve aktif sıfır (aktif 0) çıkış verir (sinyal gelince çıkış 0 V olur).",
+      "hint": "Son iki rakamı (38) frekansı gösterir.",
+      "tag": "IR / Temrin 32-33"
+    },
+    {
+      "front": "İnsan kulağının duyabildiği frekans aralığı ve 20 °C havada sesin yayılma hızı nedir?",
+      "back": "İşitme aralığı 16 Hz – 20 kHz (20 kHz üstü ultrasound); 20 °C havada ses hızı 340 m/s'dir.",
+      "hint": "Ses boşlukta yayılmaz, ortam gerekir.",
+      "tag": "Ses / Temrin 35"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "PTC termistörün sağlamlık kontrolünde eleman ısıtıldığında ohmmetrede okunan direnç değeri düşüyorsa PTC sağlamdır.",
+      "isTrue": false,
+      "explanation": "PTC (Pozitif Sıcaklık Katsayılı) ısıtıldığında direnci ARTAN termistördür; ısıtılınca direnci düşen eleman NTC'dir."
+    },
+    {
+      "statement": "Termokupl sensörler -200 °C ile +2000 °C gibi çok yüksek sıcaklık aralıklarında ölçüm yapabilir ve çıkışından mV düzeyinde gerilim üretir.",
+      "isTrue": true,
+      "explanation": "Farklı iki metal çiftinden oluşan termokupllar endüstriyel fırın ve döküm potaları gibi çok yüksek sıcaklıklarda mV mertebesinde gerilim üretir (Temrin 22'de LM358 ile ≈ 1000× yükseltilir)."
+    },
+    {
+      "statement": "Reed rölenin cam tüpü içine ark oluşumunu önlemek için %97 azot ve %3 hidrojen karışımı gaz doldurulur.",
+      "isTrue": true,
+      "explanation": "Kapalı cam tüpteki koruyucu gaz karışımı kontak oksitlenmesini ve anahtarlama arkını önleyerek uzun ömürlü temassız çalışma sağlar."
+    },
+    {
+      "statement": "Piezoelektrik basınç sensörleri sabit (statik) basınçların uzun süreli hassas ölçümü için en ideal sensörlerdir.",
+      "isTrue": false,
+      "explanation": "Piezoelektrik sensörlerin çıkış sinyali sabit basınç altında kademeli olarak sıfıra düşer; bu nedenle dinamik basınç ve darbe ölçümü için uygundur (statik basınçta piezodirençli tercih edilir)."
+    },
+    {
+      "statement": "Foto diyotlar elektronik devrelerde genellikle ters polarma altında (katoda +, anoda -) bağlanarak çalıştırılır.",
+      "isTrue": true,
+      "explanation": "Ters polarma altında ışık şiddetiyle orantılı sızıntı akımı çok hızlı tepki verdiğinden foto diyotlar pratikte ters polarize kullanılır."
+    },
+    {
+      "statement": "Kapasitif (kondenser) mikrofonlar haricî DC besleme gerilimi olmadan da kendi enerjisini üreterek çalışabilir.",
+      "isTrue": false,
+      "explanation": "Haricî besleme istemeyen dinamik mikrofondur; kapasitif mikrofonun sürekli şarjlı kalabilmesi için 1,5 V – 4,5 V DC besleme gerilimi zorunludur."
+    },
+    {
+      "statement": "Fotovoltaik (güneş) pillerinin sağlamlık kontrolü AVOmetrenin DC gerilim kademesinde ışık altında uç gerilimi ölçülerek yapılır.",
+      "isTrue": true,
+      "explanation": "Güneş pili ışık altında doğrudan DC gerilim üretir; ışık tutulduğunda voltmetrede gerilim okunuyorsa eleman sağlamdır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Transdüserden alınan sinyali 4-20 mA veya 0-10 V gibi standart endüstriyel kontrol sinyallerine dönüştüren cihaza ____ denir.",
+      "answer": "transmitter",
+      "acceptableAnswers": ["Transmitter", "gönderici", "Gönderici"],
+      "hint": "İngilizce 'gönderici' anlamına gelir.",
+      "explanation": "Transmitter, sensör-transdüser çıkışını gürültüye dayanıklı standart endüstriyel akım/gerilim aralıklarına dönüştürür."
+    },
+    {
+      "prompt": "PT100 rezistans termometresinin 0 °C'deki direnci ____ Ω olup sıcaklık her 1 °C arttığında direnci yaklaşık 0,385 Ω artar.",
+      "answer": "100",
+      "acceptableAnswers": ["100 Ω", "100 ohm", "yüz"],
+      "hint": "Adındaki sayı 0 °C değerini gösterir.",
+      "explanation": "PT100'deki 'PT' platini, '100' ise 0 °C sıcaklıktaki 100 Ω direnç değerini ifade eder."
+    },
+    {
+      "prompt": "Uygulanan kuvvetle direnci yaklaşık 1 MΩ'dan 100 kΩ seviyesine düşen rezistif kuvvet algılama sensörü kısaca ____ harfleriyle gösterilir.",
+      "answer": "FSR",
+      "acceptableAnswers": ["fsr", "Force Sensitive Resistor"],
+      "hint": "Force Sensitive Resistor kısaltmasıdır.",
+      "explanation": "FSR sensörleri dokunmatik paneller, robotik parmak uçları ve koltuk doluluk algılamada kullanılır."
+    },
+    {
+      "prompt": "Ağırlığın metal gövdede oluşturduğu mikro gerinimi veya burkulmayı strain gauge'ler aracılığıyla ölçen kuvvet dönüştürücüsüne ____ denir.",
+      "answer": "load cell",
+      "acceptableAnswers": ["loadcell", "Load Cell", "Loadcell", "yük hücresi", "Yük hücresi"],
+      "hint": "Türkçe karşılığı 'yük hücresi'dir.",
+      "explanation": "Load cell (yük hücresi), kantar, baskül ve endüstriyel dolum sistemlerinin temel ağırlık sensörüdür."
+    },
+    {
+      "prompt": "Üzerine ışık düştüğünde direnci azalan, karanlıkta ise MΩ mertebesine yükselen optik algılayıcıya ____ denir.",
+      "answer": "LDR",
+      "acceptableAnswers": ["ldr", "foto direnç", "fotodirenç", "Foto direnç"],
+      "hint": "Light Dependent Resistor kısaltmasıdır.",
+      "explanation": "LDR (foto direnç), Temrin 29'da karanlıkta yanan LED ve Temrin 30'da ışık kontrollü dimmer devresinde kullanılır."
+    },
+    {
+      "prompt": "İnsan kulağının duyabildiği üst sınır olan 20 kHz'in üzerindeki yüksek frekanslı ses dalgalarına ____ denir.",
+      "answer": "ultrasound",
+      "acceptableAnswers": ["Ultrasound", "ultrason", "Ultrason", "ses ötesi"],
+      "hint": "Tıbbi görüntülemede ve mesafe sensörlerinde de bu adla anılır.",
+      "explanation": "İnsan işitme aralığı 16 Hz – 20 kHz olup bunun ötesindeki akustik dalgalar ultrasound (ultrason) olarak adlandırılır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "NTC (Temrin 20)",
+      "right": "Sıcaklık arttıkça direnci azalan termistör",
+      "hint": "Negatif sıcaklık katsayılı"
+    },
+    {
+      "left": "K-Tipi Termokupl (Temrin 22)",
+      "right": "Çok yüksek sıcaklıklarda mV üreten metal çifti",
+      "hint": "LM358 ile ~1000× yükseltilir"
+    },
+    {
+      "left": "LM35 (Temrin 24)",
+      "right": "Her 1 °C için 10 mV doğrusal gerilim üreten entegre",
+      "hint": "25 °C -> 250 mV"
+    },
+    {
+      "left": "US1881 Hall Sensörü (Temrin 26)",
+      "right": "S kutbuyla aktif-0 çıkış veren, N kutbuyla kapanan bipolar sensör",
+      "hint": "Open-drain manyetik anahtar"
+    },
+    {
+      "left": "Strain Gauge + Wheatstone Köprüsü",
+      "right": "≈ 300 Ω esnek filmdeki mikro gerinimi gerilime çeviren sistem",
+      "hint": "R1 × Rx = R2 × R3"
+    },
+    {
+      "left": "TSOP1738 (Temrin 32-33)",
+      "right": "38 kHz modüleli kızılötesi sinyalleri alan aktif-0 alıcı",
+      "hint": "Uzaktan kumanda alıcısı"
+    },
+    {
+      "left": "Kapasitif Mikrofon (Temrin 35)",
+      "right": "1,5-4,5 V DC beslemeyle kapasite değişiminden ses sinyali üreten sensör",
+      "hint": "Alkış devresi girişi"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Hassasiyeti ±1 °C olan bir dijital termometrenin ekranında 24 °C okunduğuna göre ölçülen ortamın gerçek sıcaklığı hangi aralıktadır?",
+      "options": [
+        "23,5 °C ile 24,5 °C arasında",
+        "23 °C ile 25 °C arasında",
+        "22 °C ile 26 °C arasında",
+        "Kesin olarak 24,0 °C'dir"
+      ],
+      "correctIndex": 1,
+      "explanation": "±1 °C hassasiyet, gerçek değerin okunan değerden en fazla 1 °C eksik veya fazla olabileceğini gösterir: 24 - 1 = 23 °C ile 24 + 1 = 25 °C arası."
+    },
+    {
+      "question": "Temrin 22'deki K-tipi termokupl uygulamasında termokupl uçlarında oluşan 0,001 V (1 mV) gerilim, çift katlı LM358 devresinin çıkışında 1 V olarak ölçülmektedir. Bu yükselteç devresinin toplam gerilim kazancı kaçtır?",
+      "options": [
+        "10",
+        "100",
+        "1000",
+        "10000"
+      ],
+      "correctIndex": 2,
+      "explanation": "Gerilim kazancı Av = Vçıkış / Vgiriş = 1 V / 0,001 V = 1000 bulunur. Termokupl sinyali çok küçük olduğundan doğrudan LED veya röle süremez, bu yüzden ~1000 kat yükseltilir."
+    },
+    {
+      "question": "Temrin 24'te LM35 sıcaklık sensörü ile 35 °C'nin üzerinde bir soğutma fanını devreye sokmak için LM358 karşılaştırıcısının Vref referans gerilimi kaç milivolt (mV) olarak ayarlanmalıdır?",
+      "options": [
+        "35 mV",
+        "175 mV",
+        "350 mV",
+        "3500 mV"
+      ],
+      "correctIndex": 2,
+      "explanation": "LM35 her 1 °C sıcaklık için 10 mV doğrusal gerilim üretir. 35 °C için Vref = 35 × 10 mV = 350 mV (0,35 V) ayarlanmalıdır."
+    },
+    {
+      "question": "0 °C'de 100 Ω dirence ve +0,385 Ω/°C doğrusal değişim katsayısına sahip bir PT100 sensörünün 100 °C sıcaklıktaki direnci yaklaşık kaç Ω olur?",
+      "options": [
+        "103,85 Ω",
+        "110,0 Ω",
+        "138,5 Ω",
+        "200,0 Ω"
+      ],
+      "correctIndex": 2,
+      "explanation": "R(100 °C) = R(0 °C) + (0,385 Ω/°C × 100 °C) = 100 + 38,5 = 138,5 Ω (ders kitabında yaklaşık 138 Ω) bulunur."
+    },
+    {
+      "question": "Temrin 25'teki reed röleli (2×BC547, 1×BC557, aktif buzzer) alarm devresinde mıknatıs reed röleye yaklaştırıldığında aşağıdakilerden hangisi gerçekleşir?",
+      "options": [
+        "Reed röle kontakları kapanır, TR1-TR2-TR3 kesime gider ve aktif buzzer susar.",
+        "Reed röle kontakları açılır ve aktif buzzer yüksek sesle ötmeye başlar.",
+        "Yalnızca BC557 iletime geçerek 100 µF kondansatörü kısa devre eder.",
+        "Mıknatısın N veya S kutbu olmadığı için hiçbir değişiklik olmaz."
+      ],
+      "correctIndex": 0,
+      "explanation": "Temrin 25'te mıknatıs uzakken reed röle açıktır ve üç transistör iletimde olup buzzerı öttürür (kapı açıldı alarmı). Mıknatıs yaklaşınca reed kontak kapanır, TR1 kesime gider ve buzzer susar."
+    },
+    {
+      "question": "Bir Wheatstone köprüsünde R1 = 120 Ω, R2 = 120 Ω ve R3 = 300 Ω olarak bağlanmıştır. Köprü dengedeyken (voltmetre 0 V gösterirken) dördüncü koldaki strain gauge direnci (Rx) kaç Ω'dur?",
+      "options": [
+        "120 Ω",
+        "240 Ω",
+        "300 Ω",
+        "360 Ω"
+      ],
+      "correctIndex": 2,
+      "explanation": "Denge denklemi R1 × Rx = R2 × R3 => Rx = (R2 × R3) / R1 = (120 × 300) / 120 = 300 Ω bulunur."
+    },
+    {
+      "question": "Temrin 29'daki (12 V beslemeli, BC237 NPN transistörlü) LDR'li karanlıkta çalışan LED devresinde karanlık ortamda LDR üzerindeki gerilim (beyz-şase arası) 0,7 V ölçüldüğüne göre üst koldaki R1 + POT1 toplamı üzerine yaklaşık kaç volt düşmektedir?",
+      "options": [
+        "0,7 V",
+        "6,0 V",
+        "11,3 V",
+        "12,0 V"
+      ],
+      "correctIndex": 2,
+      "explanation": "Seri gerilim bölücü kuralına göre Vcc = V(R1+POT1) + Vbe => V(R1+POT1) = 12 V - 0,7 V = 11,3 V düşer. Beyz-emiter jonksiyonu LDR uçlarındaki gerilimi ≈ 0,7 V seviyesinde sınırlar."
+    },
+    {
+      "question": "Temrin 33'teki TSOP1738 + CD4017 kumandalı yük kontrol devresinde ve Temrin 35'teki alkışla çalışan devrede CD4017'nin Q2 (4 no.lu) bacağının MR (15 no.lu) sıfırlama bacağına bağlanmasının amacı nedir?",
+      "options": [
+        "Çıkış gerilimini 5 V'tan 12 V'a yükseltmek",
+        "10 çıkışın tamamını gezmeden sistemin yalnızca Q0 (kapalı) ve Q1 (açık) arasında iki durumlu (aç/kapa) döngü yapmasını sağlamak",
+        "IR alıcının 38 kHz frekansını 50 Hz'e indirmek",
+        "CD4017'nin besleme akımını sınırlamak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Başlangıçta Q0 aktiftir (yük kapalı). İlk tetiklemede Q1 aktif olur (yük açılır). İkinci tetiklemede Q2 aktif olduğu anda MR (Master Reset) ucunu tetikleyerek sayıcıyı anında Q0'a geri döndürür."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Temrin 24'te LM35 sıcaklık sensörünü 50 °C alarm eşiğine ayarlayıp test etme adımlarını doğru sıraya diziniz.",
+      "items": [
+        "LM35, LM358, 10 kΩ direnç, 1 kΩ potansiyometre ve LED devresini +5 V beslemeyle kur.",
+        "Voltmetreyi LM358'in referans girişine (Vref) bağla ve potansiyometreyle Vref = 500 mV (50 °C) ayarla.",
+        "Oda sıcaklığında (≈ 250 mV < 500 mV) LED'in sönük olduğunu gözlemleyip tabloya kaydet.",
+        "Voltmetreyi Vg çıkışına alıp LM35'i ısıt; Vg > 500 mV olduğunda LED'in yandığını doğrula."
+      ],
+      "explanation": "Önce Vref eşiği LM35'in 10 mV/°C katsayısına göre 500 mV'a ayarlanır, ardından oda sıcaklığı ve ısıtılmış durum karşılaştırılarak karşılaştırıcının çalıştığı kanıtlanır."
+    },
+    {
+      "prompt": "Bir K-tipi termokuplun atölyede AVOmetre ile sağlamlık kontrolü adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Termokuplun devre bağlantısını ayır ve AVOmetreyi direnç/kısa devre test kademesine al.",
+        "İki ölçüm ucu arasında iletim (düşük direnç / kısa devre) olduğunu doğrulayarak sıcak uç birleşiminin kopuk olmadığını kontrol et.",
+        "AVOmetreyi milivolt (mV) DC gerilim ölçme kademesine geçir.",
+        "Termokuplun sıcak ucunu ısıt ve ekranda sıcaklıkla artan mV gerilim okunduğunu doğrula."
+      ],
+      "explanation": "Önce iç tel bütünlüğü (kısa devre/düşük direnç) kontrol edilir; ardından mV kademesinde ısıtma ile termo-elektrik gerilim üretimi teyit edilir."
+    },
+    {
+      "prompt": "Temrin 29'da LDR'nin sağlamlık kontrolü ve karanlıkta çalışan LED devresinin devreye alma adımlarını sıralayınız.",
+      "items": [
+        "Devreye takmadan önce AVOmetre ohm kademesinde LDR'nin karanlıkta (MΩ) ve aydınlıkta (<10 kΩ) direncini ölçüp sağlamlığını doğrula.",
+        "BC237, 10 kΩ LDR, 100 kΩ potansiyometre, dirençler ve LED ile 12 V devreyi kur.",
+        "Devreye enerji verip potansiyometreyle aydınlıkta LED sönük, karanlıkta yanık olacak en iyi eşiği ayarla.",
+        "Voltmetreyle beyz gerilimini (B noktası) ölçerek karanlıkta ≈ 0,7 V'ta LED'in yandığını tabloya kaydet."
+      ],
+      "explanation": "Sensörü devreye montajlamadan önce ohmmetreyle test etmek, devrede yaşanabilecek olası arızaları baştan önler."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Temrin 20'de Isıtıldığında Sönmesi İstenen NTC Devresinin Ters Çalışması",
+      "scenario": "Bir öğrenci Temrin 20'deki 10 kΩ NTC + BC237 (NPN) devresini kurmuştur. Mevcut bağlantıda NTC üst kolda (+12 V ile beyz arasında), 1 kΩ potansiyometre ise alt kolda (beyz ile GND arasında) olduğundan NTC ısıtıldığında LED yanmaktadır. Öğretmen ise bir soğutma alarmı için NTC ısıtıldığında LED'in SÖNMESİNİ (soğukken yanmasını) istemektedir.",
+      "question": "Aynı NPN BC237 transistörünü koruyarak NTC ısıtıldığında LED'in sönmesi için gerilim bölücüde nasıl bir değişiklik yapılmalıdır?",
+      "options": [
+        "NTC ile potansiyometrenin yerleri değiştirilmelidir (NTC beyz-GND arasına, ayarlı direnç +12 V-beyz arasına alınmalıdır).",
+        "Besleme gerilimi 12 V'tan 24 V'a çıkarılmalıdır.",
+        "LED'in anot ve katot uçları ters çevrilmelidir.",
+        "R2 LED koruma direnci 1 kΩ'dan 100 Ω'a düşürülmelidir."
+      ],
+      "correctIndex": 0,
+      "explanation": "NTC alt kola (beyz-GND arasına) alındığında oda sıcaklığında direnci yüksek (8-10 kΩ) olacağından beyz gerilimi 0,7 V'u geçer ve LED yanar. NTC ısıtılınca direnci (<1 kΩ) düşerek beyz gerilimini 0,7 V'un altına çeker, BC237 kesime gider ve LED söner."
+    },
+    {
+      "title": "Temrin 31'de IR Alıcı-Verici Bariyerinin Gündüz Kendiliğinden Yanlış Tetiklenmesi",
+      "scenario": "Bir öğrenci Temrin 31'deki düz DC IR LED (SB-5010IRB) ve IR foto diyot (SB-5243SC-CT) devresini pencere kenarındaki masada denerken araya cisim koymadığı hâlde güneş ışığı doğrudan alıcıya geldiğinde devrenin kararsız davrandığını fark eder. Buna karşılık Temrin 32'deki TSOP1738 devresinde güneş ışığı hiçbir yanlış tetikleme yapmamaktadır.",
+      "question": "TSOP1738'in gün ışığından etkilenmeden kararlı çalışmasının teknik nedeni nedir?",
+      "options": [
+        "TSOP1738 kızılötesi yerine yalnızca morötesi (UV) ışık algılar.",
+        "TSOP1738 içinde bant geçiren filtre ve demodülatör bulunduğundan yalnızca 38 kHz frekansla modüle edilmiş IR sinyallerine tepki verir, sabit gün ışığını reddeder.",
+        "TSOP1738 güneş ışığını elektrik enerjisine çevirip kendi kendini şarj eder.",
+        "TSOP1738 sadece 220 V AC ile beslendiği için gürültü almaz."
+      ],
+      "correctIndex": 1,
+      "explanation": "Güneş ışığı geniş spektrumda sabit (modülesiz) kızılötesi bileşen içerdiğinden düz IR foto diyotu etkiler. TSOP1738 ise dahili 38 kHz filtresi sayesinde yalnızca 38 kHz taşıyıcılı uzaktan kumanda darbelerini kabul eder."
+    },
+    {
+      "title": "Temrin 26'da US1881 Hall Sensörünün Mıknatıs Çekilince Kapanmaması",
+      "scenario": "Temrin 26'yı kuran bir öğrenci, mıknatısın S kutbunu US1881 Hall sensörüne yaklaştırdığında kırmızı LED'in başarıyla yandığını görür. Ancak mıknatısı tamamen masadan uzaklaştırmasına rağmen LED sönmemektedir. Öğrenci US1881'in kısa devre olduğunu düşünüp entegreyi değiştirmek ister.",
+      "question": "Öğrencinin gözlemlediği durum bir arıza mıdır ve LED'i söndürmek için ne yapmalıdır?",
+      "options": [
+        "Evet, US1881 içinden kısa devre olmuştur; yenisiyle değiştirilmelidir.",
+        "Hayır, US1881 bipolar (kilitli) bir Hall sensörüdür; S kutbuyla açıldıktan sonra mıknatıs çekilse de durumunu korur, LED'i söndürmek için mıknatısın N kutbu sensöre yaklaştırılmalıdır.",
+        "Hayır, sadece 10 kΩ R1 pull-up direnci sökülürse LED kendiliğinden söner.",
+        "Evet, 100 nF C2 kondansatörü ters bağlandığı için sensör kilitlenmiştir."
+      ],
+      "correctIndex": 1,
+      "explanation": "US1881 bipolar (latching) Hall sensörüdür: S kutbu çıkışı aktif 0'a (0 V) kilitler ve mıknatıs uzaklaşsa da LED yanık kalır. Çıkışı tekrar kesmek için ters polarite olan N kutbunun yaklaştırılması normal çalışma özelliğidir."
+    }
+  ]
+}

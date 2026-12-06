@@ -1,0 +1,433 @@
+{
+  "id": "10-elektrik-elektronik-kumanda-teknikleri-atolyesi-u9",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Kumanda Teknikleri Atölyesi",
+  "subjectSlug": "kumanda-teknikleri-atolyesi",
+  "unitNumber": 9,
+  "title": "Frekans İnvertörleri",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Kumanda Teknikleri Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KUMANDA TEKNİKLERİ ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "316-360",
+    "chapter": "9. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Frekans İnvertörünün Tanımı, İç Yapısı (Doğrultucu–DC Bara–Evirici) ve Avantajları",
+      "coreIdea": "Frekans invertörü (sürücü/hız kontrol cihazı), şebeke AC enerjisini önce DC'ye çevirip süzen, ardından 6 IGBT'li evirici ve PWM tekniğiyle ayarlanabilir frekanslı ve gerilimli 3 faz AC üreterek asenkron motorların hızını ve yol almasını kontrol eden cihazdır.",
+      "detailedExplanation": "Asenkron motorların besleme kaynağının frekansını ve gerilimini (V/f oranını koruyarak) değiştirip geniş aralıkta devir kontrolü sağlayan elektronik cihazlara frekans invertörü (sürücü, hız kontrol cihazı, frekans konvertörü, driver) denir. Bir frekans invertörü iç yapısında üç ana güç katından oluşur: (1) Doğrultucu Katı: Girişteki 1 fazlı (200–240 V AC) veya 3 fazlı (380–400 V AC) alternatif gerilimi güç diyotları kullanarak doğru gerilime çevirir. (2) DC Bara (Filtre Devresi): Doğrultulmuş gerilimi bobin ve yüksek kapasiteli elektrolitik kondansatörlerle süzerek düzgün DC bara gerilimine (şebeke etkin geriliminin ~1,41 katı; ör. 220 V girişte ~310 V DC, 380 V girişte ~535 V DC) dönüştürür ve harmonikleri azaltır. (3) Evirici (Inverter) Katı: Üç fazlı köprü yapısındaki altı adet güç yarı iletkeniyle (genellikle IGBT modülü) Darbe Genişlik Modülasyonu (PWM) tekniği kullanarak istenen frekans ve genlikte üç fazlı AC çıkış üretir.\n\nİnvertörler hız kontrolünün yanı sıra diğer tüm yol vericilere göre en düşük kalkış akımıyla yumuşak yol verme yapar, mekanik ve termal zorlanmaları azaltarak sistem ömrünü uzatır ve özellikle değişken yüklerde (pompa/fan) motoru ihtiyacı kadar besleyerek %50'ye varan enerji tasarrufu sağlar. Bununla birlikte anahtarlama nedeniyle şebekede harmonikler ürettiklerinden uygun filtre/tedbirler alınmalıdır. Çok önemli iş güvenliği kuralı: DC bara kondansatörleri enerji kesildikten sonra da uzun süre yüksek gerilim tutmaya devam ettiğinden, kılavuzda belirtilen deşarj süresi dolmadan invertör gövdesine ve güç kablolarına kesinlikle temas edilmemelidir.",
+      "bulletPoints": [
+        "İnvertörün diğer adları: sürücü, hız kontrol cihazı, frekans konvertörü, konvertör, driver.",
+        "Üç ana iç kat: Doğrultucu (AC→DC) → DC Bara / Filtre (bobin-kondansatör, ≈1,41·Uac) → Evirici (6 IGBT, PWM ile değişken f ve V).",
+        "Tüm yol vericilere göre en düşük kalkış akımını çeker ve değişken yüklerde %50'ye kadar enerji tasarrufu sağlar.",
+        "Yüksek frekanslı PWM anahtarlaması harmonik ürettiğinden sistemde harmonik tedbirleri dikkate alınmalıdır.",
+        "Güvenlik: Şebeke kesildikten sonra DC bara kondansatörleri yüksek gerilim sakladığı için beklemeden kablolara dokunulmamalıdır."
+      ],
+      "examTip": "İnvertörün üç ana blok sırasını ve DC bara katsayısını aklında tut: Doğrultucu (diyotlar) → DC Bara (filtre, ~1,41 × U_AC) → Evirici (6 IGBT, PWM). 'Filtre devresi hangisidir?' sorusunun cevabı DC BARA'dır!",
+      "commonMistakes": [
+        "İnvertör şebeke sigortası indirilir indirilmez kablo sökülmesinin güvenli olduğunu sanmak (DC bara kondansatörleri ölümcül voltaj tutar, kılavuz süresi beklenmelidir).",
+        "Dahlender motoru frekans invertörünün bir diğer adı sanmak (Dahlender çift devirli asenkron motor türüdür, sürücü değildir).",
+        "Doğrultucu ile evirici katlarının görevini ters söylemek (doğrultucu AC→DC, evirici DC→değişken frekanslı AC yapar)."
+      ],
+      "realWorldExample": "Bina hidrofor pompaları, soğutma kulesi fanları, fabrika konveyör bantları ve modern asansörler, hem yumuşak kalkış/duruş hem de %50'ye varan elektrik tasarrufu için frekans invertörüyle sürülür.",
+      "textDiagram": "  Frekans İnvertörü 3 Ana Güç Katı:\n  [1~ 220V / 3~ 380V AC] -> [1. Doğrultucu (Diyot)] -> [2. DC Bara (L-C Filtre, ≈1,41·U)] -> [3. Evirici (6 IGBT, PWM)] -> [3~ Motor]"
+    },
+    {
+      "heading": "İnvertör Giriş–Çıkış Gerilim Uyumu, Motor Y/Δ Bağlantısı ve Terminal Yapısı",
+      "coreIdea": "İnvertör çıkış anma gerilimi giriş anma gerilimini aşamaz: 1 faz 220 V girişli invertör çıkışında 3 faz 220 V üretir (220/380 V motor Δ bağlanır), 3 faz 380 V girişli invertör ise 3 faz 380 V üretir (220/380 V motor Y bağlanır).",
+      "detailedExplanation": "Frekans invertörleri genel olarak 200–240 V AC bir faz girişli (L1, L2/N) veya 380–400 V AC üç faz girişli (L1, L2, L3) olarak üretilir. Kritik elektriksel kural: Bir invertörün çıkış anma gerilimi giriş anma gerilimine eşittir; örneğin 1 faz 220 V AC beslenen bir invertör çıkışından en fazla 3 faz 220 V AC üretebilir, 380 V üretemez! Buna göre motor klemens bağlantısı mutlaka doğru yapılmalıdır:\n\n(1) Girişi 1 faz 220 V AC olan invertörün çıkışına (3 faz 220 V) etiketi '220/380 V Δ/Y' yazılı üç fazlı motor bağlanacaksa motor MUTLAKA ÜÇGEN (Δ) bağlanmalıdır (U1-W2, V1-U2, W1-V2 dikey üç köprü). (2) Girişi 3 faz 380 V AC olan invertörün çıkışına (3 faz 380 V) etiketi '220/380 V Δ/Y' yazılı motor bağlanacaksa motor MUTLAKA YILDIZ (Y) bağlanmalıdır (W2-U2-V2 kısa devre köprüsü). (3) Girişi 3 faz 380 V olan invertöre etiketi 'Δ 380 V' (büyük güçlü >3 kW) motor bağlanacaksa motor ÜÇGEN (Δ) bağlanır. Hem invertör girişi hem de motor çıkışı mutlaka koruma toprağı (PE) ile topraklanmalıdır.\n\nİnvertör kontrol terminalleri (klemensler) üzerinde şu uçlar yer alır: Dijital girişler (DI1–DI4: butonlar ve dijital sensörler için, dahili 0–24 V DC beslemeli), Analog girişler (AI1, AI2: haricî potansiyometre veya analog sensörle hız ayarı için, dahili 0–10 V DC beslemeli), Dijital çıkışlar (transistör veya röle çıkışı: arıza/çalışma ikazı için) ve Seri haberleşme uçları (RS-485 P+, N−: USS veya Modbus kontrolü için).",
+      "bulletPoints": [
+        "1 faz 220 V girişli invertör → çıkış 3 faz 220 V AC → 220/380 V Δ/Y motor mutlaka ÜÇGEN (Δ) bağlanır.",
+        "3 faz 380 V girişli invertör → çıkış 3 faz 380 V AC → 220/380 V Δ/Y motor mutlaka YILDIZ (Y) bağlanır; Δ 380 V motor ise ÜÇGEN bağlanır.",
+        "Hem invertör besleme girişi hem de motor çıkışı mutlaka PE koruma iletkeniyle topraklanmalıdır.",
+        "Dijital girişler (DI) buton/sensörler için dahili 24 V DC, analog girişler (AI) haricî potansiyometre/hız ayarı için dahili 0–10 V DC kullanır.",
+        "Haberleşme uçları (RS-485 P+, N−) üzerinden USS veya Modbus protokolleriyle veri okuma ve uzaktan kontrol yapılabilir."
+      ],
+      "examTip": "1 faz 220 V invertöre 220/380 V motor bağlanırken düşülen en büyük tuzak: Çıkış 3 fazlı olduğu için öğrencinin motoru yıldız bağlamasıdır! Çıkış 3 fazlıdır ama HAT GERİLİMİ 220 V'tur; bu yüzden 220/380 V motor ÜÇGEN (Δ) bağlanmalıdır!",
+      "commonMistakes": [
+        "1 faz 220 V girişli bir invertörün çıkışından 3 faz 380 V üretebildiğini sanmak (çıkış 3 faz 220 V'tur).",
+        "İnvertör giriş ve çıkış topraklamasını (PE) ihmal etmek (yüksek frekanslı kaçak akımlar ve parazit açısından tehlikelidir).",
+        "Analog hız potansiyometresini 0–10 V analog giriş (AI) yerine 24 V dijital giriş (DI) klemensine bağlamak."
+      ],
+      "realWorldExample": "Üç fazlı sanayi hattı bulunmayan küçük atölyelerde 220 V ev prizinden beslenen 1 faz girişli frekans invertörü kullanılarak, 220/380 V etiketli küçük üç fazlı asenkron motorlar üçgen (Δ) bağlantıyla sorunsuz çalıştırılır.",
+      "textDiagram": "  İnvertör–Motor Gerilim Eşleştirme Kuralı:\n  1~ 220V Giriş --> [İnvertör] --(3~ 220V)--> Motor (220/380V Δ/Y) ==> ÜÇGEN (Δ) Bağla!\n  3~ 380V Giriş --> [İnvertör] --(3~ 380V)--> Motor (220/380V Δ/Y) ==> YILDIZ (Y) Bağla!\n  3~ 380V Giriş --> [İnvertör] --(3~ 380V)--> Motor (Δ 380V)       ==> ÜÇGEN (Δ) Bağla!"
+    },
+    {
+      "heading": "Yerleşik Temel Operatör Paneli (BOP), Menü Yapısı ve Makrolar (Cn / AP)",
+      "coreIdea": "İnvertör ayarları Yerleşik Temel Operatör Paneli (BOP) üzerindeki M, OK, ↑, ↓, I ve 0 tuşlarıyla Kurulum, Görüntüleme ve Parametre menülerinden yapılır; Cn bağlantı makroları ve AP uygulama makroları hızlı devreye alma sağlar.",
+      "detailedExplanation": "İnvertörün ön yüzünde parametre girişlerinin ve anlık durum izlemenin yapıldığı LCD ekranlı kontrol bölümüne Yerleşik Temel Operatör Paneli (BOP — Basic Operator Panel) denir. BOP üzerindeki tuşlar: (I) başlatma, (0) durdurma (el modunda; terminal kontrolünde devre dışı kalır), (M) menüler arası geçiş (<2 sn kısa basma parametre menüsü/sonraki ekran; >2 sn uzun basma kurulum menüsü/durum ekranı), (OK) seçim/onay ve hata temizleme (>2 sn uzun basma basamak basamak hızlı düzenleme), (↑) ve (↓) değer artırma/azaltma (iki yön tuşuna birlikte basılınca motor yönü değişir; OK+M kombinasyonu Otomatik/El/Aralıklı mod geçişi yapar).\n\nİnvertör yazılımı üç ana menüden oluşur: (1) Kurulum/Ayar Menüsü (Setup): Hızlı devreye alma içindir; Motor Bilgileri, Bağlantı Makroları (Cn), Uygulama Makroları (AP) ve Ortak Parametreler alt menülerini içerir. (2) Görüntüleme/Ekran Menüsü (Display): Çalışma anındaki frekans, akım, gerilim, devir, DC bara gerilimi ve gücü izler. (3) Parametre Menüsü: Tüm parametrelere doğrudan erişim sağlar. Bağlantı Makroları (Cn) klemens senaryolarını tek adımda atar: Cn000 fabrika ayarı, Cn001 BOP (panelden) kontrol, Cn002 terminal (klemens) kontrol, Cn003 sabit frekanslarla kontrol, Cn004 binary sabit frekanslar, Cn005 analog+sabit frekans, Cn006 harici ani temaslı butonlarla kontrol, Cn007 analog+harici butonlar, Cn008–Cn009 PID kontrol, Cn010 USS, Cn011 Modbus. (Bağlantı makrosu sonradan değiştirilecekse önce invertöre fabrika reseti atılmalıdır.) Uygulama Makroları (AP) ise yük tipine göre hazır ayar sunar: AP000 fabrika, AP010 basit pompa, AP020 basit fan, AP021 kompresör ve AP030 konveyör.",
+      "bulletPoints": [
+        "BOP (Yerleşik Temel Operatör Paneli): LCD ekran + I, 0, M, OK, ↑, ↓ tuşlarıyla parametre girişi ve izleme yapar.",
+        "Menüler arası geçiş 'M' tuşuyla (<2 sn kısa, >2 sn uzun basma), değer ayarı ↑/↓ ve onay 'OK' tuşuyla yapılır.",
+        "Üç ana menü: Kurulum (Setup), Görüntüleme (Display) ve Parametre (Parameter) menüsü.",
+        "Bağlantı Makroları (Cn): Cn000 Fabrika, Cn001 BOP, Cn002 Klemens, Cn003 Sabit Frekans, Cn006 Harici Buton, Cn011 Modbus.",
+        "Uygulama Makroları (AP): AP010 Pompa, AP020 Fan, AP021 Kompresör, AP030 Konveyör."
+      ],
+      "examTip": "Makro ön eklerini ve ilk 6 bağlantı makrosunu kesin ezberle: Cn = Bağlantı Makrosu (Cn000 Fabrika, Cn001 BOP, Cn002 Klemens, Cn003 Sabit Frekans, Cn006 Harici Buton); AP = Uygulama Makrosu (Pompa/Fan/Kompresör/Konveyör)!",
+      "commonMistakes": [
+        "Bağlantı makrolarının harfini 'AP', uygulama makrolarının harfini 'Cn' sanmak (tam tersi: Cn = Connection, AP = Application).",
+        "Önceki bağlantı makrosunu fabrika reseti atmadan doğrudan başka bir Cn makrosuyla değiştirmeye çalışmak.",
+        "BOP'taki '0' durdurma tuşunun terminal (klemens) kontrol modundayken de her zaman aktif olduğunu sanmak (terminal modunda BOP stop devre dışı kalabilir)."
+      ],
+      "realWorldExample": "Atölyede bir konveyör bandı haricî Start/Stop butonları ve sabit hızlarla çalıştırılacaksa tek tek 30 parametre girmek yerine sadece Cn006 (veya Cn003) bağlantı makrosu ile AP030 (Konveyör) uygulama makrosu seçilerek dakikalar içinde devreye alınır.",
+      "textDiagram": "  BOP Menü ve Makro Haritası:\n  [BOP Tuşları: M, OK, ↑, ↓, I, 0]\n     |-- Kurulum Menüsü (Setup) --> Motor Etiketi | Cn (Bağlantı) | AP (Uygulama) | Ortak\n     |-- Görüntüleme (Display)  --> Hz, A, V, RPM, DC Bara V, kW\n     +-- Parametre Menüsü       --> Tüm Pxxxx Parametreleri"
+    },
+    {
+      "heading": "Kritik İnvertör Parametreleri ve Fabrika Ayarlarına Dönüş",
+      "coreIdea": "İnvertörün motoru koruması ve doğru sürmesi için önce P0010=30 ve P0970=21 ile fabrika sıfırlaması yapılır, ardından P0010=1 hızlı devreye alma modunda motor etiket bilgileri (P0304–P0311), komut/hız kaynağı (P0700, P1000) ve rampalar (P1120, P1121) girilir.",
+      "detailedExplanation": "Bir invertörün daha önce hangi ayarlarla kullanıldığı bilinmiyorsa veya hata oluştuysa en güvenli ilk adım Fabrika Ayarlarına Dönüş yapmaktır: bunun için önce P0010 = 30 (fabrika ayarı modu), ardından P0970 = 1 (kullanıcı varsayılanına sıfırla) veya P0970 = 21 (tüm parametreleri tamamen fabrika varsayılanına sıfırla) girilir. Sıfırlamadan sonra P0010 = 1 (Hızlı devreye alma) ve P0100 = 0 (Avrupa standardı: kW ve 50 Hz) seçilerek motor etiket bilgileri eksiksiz tanımlanır:\n\nTemel motor ve çalışma parametreleri (Tablo 9.5): P0003 (Erişim seviyesi: 1 Standart, 2 Genişletilmiş, 3 Uzman), P0304 (Motor anma gerilimi — V, Y/Δ bağlantıya göre), P0305 (Motor anma akımı — A; motor aşırı yük koruması buna göre hesaplanır), P0307 (Motor anma gücü — kW), P0308 (Güç katsayısı cos φ), P0310 (Anma frekansı — 50 Hz), P0311 (Anma devir sayısı — RPM), P0640 (Aşırı yüklenme faktörü — varsayılan %150), P1900 = 2 (Motor veri tanımlama). Kontrol ve hız parametreleri: P0700 (Başlangıç komut kaynağı: 1=BOP panel, 2=Klemens, 5=RS485 USS/Modbus), P0701–P0704 (DI1–DI4 dijital giriş işlevleri: 1=ON/OFF1, 10=JOG sağa, 12=Ters yön, 9=Hata onayı vb.), P1000 (Frekans/Hız referans kaynağı: 1=MOP, 2=Analog AI1 potansiyometre, 3=Sabit frekans, 5=USS/Modbus), P1001–P1004 (Sabit frekans 1–4: varsayılan 10/15/25/50 Hz), P1080 (Minimum frekans — 5 Hz), P1082 (Maksimum frekans — 50 Hz), P1120 (Kalkış hızlanma rampa süresi — 10 sn) ve P1121 (Durma yavaşlama rampa süresi — 10 sn).",
+      "bulletPoints": [
+        "Fabrika ayarlarına dönüş: P0010 = 30 ardından P0970 = 1 (kullanıcı varsayılanı) veya P0970 = 21 (tam fabrika sıfırlama).",
+        "Motor etiketi parametreleri: P0304 (Gerilim V), P0305 (Akım A), P0307 (Güç kW), P0308 (cos φ), P0310 (Frekans Hz), P0311 (Devir RPM).",
+        "Komut kaynağı P0700 (1=BOP, 2=Klemens, 5=RS485) ve Hız referans kaynağı P1000 (1=MOP, 2=Analog/Pot, 3=Sabit Frekans, 5=RS485).",
+        "Frekans sınırları: P1080 (Min frekans), P1082 (Max frekans); Sabit hızlar: P1001–P1004.",
+        "Rampa süreleri: P1120 (Kalkış hızlanma süresi — sn) ve P1121 (Durma yavaşlama süresi — sn); P1032 ters yön engelleme."
+      ],
+      "examTip": "Sınavda en sık sorulan 6 parametre numarasını kodla: P0010 (Devreye alma: 1 hızlı, 30 fabrika), P0304 (Gerilim), P0305 (Akım — Ölçme Soru 17!), P0700 (Komut kaynağı), P1000 (Hız kaynağı), P1120/P1121 (Kalkış/Duruş rampaları).",
+      "commonMistakes": [
+        "Motor etiket akımını (P0305) ve gerilimini (P0304) girmeden motoru çalıştırmak (termal motor koruması ve tork hesabı hatalı çalışır).",
+        "P0970 = 1 ile P0970 = 21 farkını karıştırmak (21 tüm parametreleri tam fabrika varsayılanına siler).",
+        "P0700 = 2 (klemens) yapıp BOP üzerindeki Start/Stop tuşlarının neden çalışmadığına şaşırmak."
+      ],
+      "realWorldExample": "Ağır bir konveyör bandı aniden durdurulduğunda ürünler devriliyorsa, bakım teknisyeni P1121 (durma yavaşlama rampa süresi) parametresini 3 saniyeden 12 saniyeye çıkararak sarsıntısız yumuşak duruş sağlar.",
+      "textDiagram": "  Hızlı Devreye Alma Parametre Zinciri:\n  1) Reset: P0010=30 -> P0970=21\n  2) Motor: P0010=1 -> P0100=0 (50Hz/kW) -> P0304(V), P0305(A), P0307(kW), P0308(cosφ), P0310(Hz), P0311(RPM)\n  3) Kontrol: P0700 (Komut: 1=BOP, 2=Klemens) | P1000 (Hız: 2=Analog, 3=Sabit)\n  4) Sınır & Rampa: P1080(Min Hz), P1082(Max Hz), P1120(Kalkış sn), P1121(Duruş sn)"
+    },
+    {
+      "heading": "Haricî Kontrol Yöntemleri ve PLC ile Frekans İnvertörü Kontrolü",
+      "coreIdea": "İnvertörler BOP dışında sabit frekans anahtarları, haricî butonlar, analog potansiyometre veya doğrudan PLC dijital/analog çıkışları ve RS-485 haberleşmesiyle tam otomatik olarak yönetilebilir.",
+      "detailedExplanation": "Endüstriyel uygulamalarda invertör genellikle pano içinde kapalı olduğundan BOP yerine haricî kontrol yöntemleri (Temrin 2–7) kullanılır: (1) Sabit Frekanslarla Kontrol (Cn003): DI girişlerine bağlanan anahtarlarla P1001 (10 Hz), P1002 (15 Hz), P1003 (25 Hz), P1004 (50 Hz) gibi önceden tanımlı hız kademeleri seçilir. (2) Haricî Butonlarla Kontrol (Cn006): Pano kapağındaki ani temaslı Start/Stop/Ters Yön butonlarıyla 3 kablolu kontrol yapılır. (3) Potansiyometre ile Hız Kontrolü (P1000 = 2): İnvertörün dahili 10 V – 0 V beslemesine bağlanan potansiyometrenin orta ucu AI1 analog girişine verilerek motor hızı kesintisiz 0–50 Hz aralığında ayarlanır.\n\nPLC ile Frekans İnvertörü Kontrolünde (Bölüm 9.3 ve Temrin 7) iki yöntem kullanılır: Klemens (I/O) üzerinden kontrolde saha butonları ve sensörleri PLC girişlerine (I0.x) bağlanır; PLC yazılımı iş akışına göre dijital çıkışları (Q0.x) üzerinden invertörün DI1 (ileri), DI2 (geri), DI3/DI4 (sabit hızlar veya hata sıfırlama) uçlarını tetikler ve gerekirse PLC analog çıkışı (AQ, 0–10 V) invertörün AI1 girişine hız referansı gönderir. Haberleşme üzerinden kontrolde ise P0700 = 5 ve P1000 = 5 ayarlanarak (Cn010 USS veya Cn011 Modbus makroları) yalnızca iki telli RS-485 (P+, N−) hattıyla tüm start/stop, yön, hız ayarı ve akım/hata okuma işlemleri PLC'den gerçekleştirilir. Böylece çoklu motorların senkron hız kontrolü ve SCADA izlemesi tek bir PLC merkezinden yönetilir.",
+      "bulletPoints": [
+        "Haricî kontrol seçenekleri: Sabit hızlar (Cn003), ani temaslı butonlar (Cn006), analog potansiyometre (P1000=2) ve PLC kontrolü.",
+        "PLC + İnvertör I/O kontrolünde: Buton/sensör → PLC Girişi (I0.x) → PLC Çıkışı (Q0.x / AQ) → İnvertör DI/AI girişi → 3~ Motor.",
+        "RS-485 haberleşme kontrolünde (USS: Cn010, Modbus: Cn011) P0700 = 5 ve P1000 = 5 seçilir.",
+        "Potansiyometre ile hız kontrolünde AI1 girişine 0–10 V uygulanır; 0 V minimum frekansı (P1080), 10 V maksimum frekansı (P1082) üretir.",
+        "Hız doğrulaması atölyede analog veya dijital takometre ile motor milinden ölçülerek kontrol edilir."
+      ],
+      "examTip": "PLC ile invertör kontrol akışını unutma: Saha butonları/sensörleri İNVERTÖRE değil PLC'ye bağlanır; karar veren PLC, çıkışları (veya RS-485 hattı) üzerinden invertöre start/yön/hız emri verir!",
+      "commonMistakes": [
+        "Potansiyometre bağlandığı hâlde P1000 parametresini 2 (Analog ayar noktası 1) yapmayı unutup hızın neden değişmediğini anlayamamak.",
+        "PLC transistör çıkışının ortak ucu (M) ile invertör dijital giriş ortak ucunun (DIC) referans uyumunu kontrol etmeden bağlantı yapmak.",
+        "İnvertör çıkışıyla motor arasına standart kontaktör koyup motor yükte dönerken kontaktörü açıp kapatmak (invertör çıkışında ani kesme IGBT'lere zarar verebilir; durdurma invertör kontrol girişinden yapılmalıdır)."
+      ],
+      "realWorldExample": "Otomatik tekstil boyama veya bantlı fırın tesislerinde, bir S7-1200 PLC sıcaklık ve fotosel sensörlerini okuyarak 5 farklı frekans invertörünün ileri/geri yönünü ve bant hızlarını Modbus/RS-485 veya 0–10 V analog çıkışla anlık olarak yönetir.",
+      "textDiagram": "  PLC ile Frekans İnvertörü Kontrol Mimarisi:\n  [Butonlar / Sensörler] ---> [ PLC (I0.x) ]\n                                   | (Q0.0: İleri, Q0.1: Geri, AQ: 0-10V Hız)\n                                   v\n                         [ Frekans İnvertörü (DI1, DI2, AI1) ]\n                                   | (U, V, W - Değişken f & V)\n                                   v\n                         [ 3~ Asenkron Motor ]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Frekans İnvertörü (Sürücü)",
+      "definition": "Asenkron motorların besleme frekansını ve gerilimini değiştirerek geniş aralıkta devir kontrolü ve düşük kalkış akımlı yol verme sağlayan elektronik hız kontrol cihazı."
+    },
+    {
+      "term": "DC Bara (Filtre Devresi)",
+      "definition": "İnvertörde doğrultucudan çıkan DC gerilimi bobin ve kondansatörlerle süzerek düzgün DC (≈1,41·Uac) hâline getiren ve harmonikleri azaltan ara kat."
+    },
+    {
+      "term": "Evirici (IGBT Köprüsü)",
+      "definition": "Filtrelenmiş DC bara gerilimini altı adet IGBT güç anahtarı ve PWM tekniğiyle ayarlanabilir frekanslı üç fazlı AC gerilime çeviren invertör çıkış katı."
+    },
+    {
+      "term": "BOP (Yerleşik Temel Operatör Paneli)",
+      "definition": "İnvertörün ön yüzünde bulunan, LCD ekranı ve kontrol tuşlarıyla (M, OK, ↑, ↓, I, 0) parametre girişi ve anlık durum izleme yapılmasını sağlayan panel."
+    },
+    {
+      "term": "Bağlantı Makrosu (Cn)",
+      "definition": "İnvertör klemens bağlantı senaryolarına (BOP, klemens, sabit frekans, harici buton, Modbus vb.) ait hazır parametre dizilerini tek seçimle atayan kurulum makrosu."
+    },
+    {
+      "term": "Uygulama Makrosu (AP)",
+      "definition": "Pompa (AP010), fan (AP020), kompresör (AP021) ve konveyör (AP030) gibi belirli yük tiplerine göre optimize edilmiş hazır parametre grubu."
+    },
+    {
+      "term": "Rampa Süresi (P1120 / P1121)",
+      "definition": "Motorun 0 Hz'den maksimum frekansa ulaşma süresi (P1120 kalkış hızlanma rampası) ve durma anında 0 Hz'e inme süresi (P1121 yavaşlama rampası)."
+    },
+    {
+      "term": "Parametre (Pxxxx)",
+      "definition": "İnvertörün motor etiketi, koruma limitleri, kontrol kaynağı, hız sınırları ve rampa ayarlarını belirleyen kodlu yazılım ayarları (ör. P0305 motor anma akımı)."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Bir frekans invertörünün üç ana iç bölümü ve görevleri nelerdir?",
+      "back": "1) Doğrultucu (AC→DC), 2) DC Bara / Filtre (bobin-kondansatörle düzgün DC ve harmonik azaltma, ≈1,41·Uac), 3) Evirici (6 IGBT + PWM ile ayarlanabilir f ve V'li 3 faz AC)."
+    },
+    {
+      "front": "1 faz 220 V girişli bir invertöre etiketi '220/380 V Δ/Y' olan 3 fazlı asenkron motor nasıl bağlanmalıdır?",
+      "back": "İnvertör çıkışı 3 faz 220 V AC olacağından motor mutlaka ÜÇGEN (Δ) bağlanmalıdır (3 faz 380 V girişli invertörde ise aynı motor YILDIZ bağlanır)."
+    },
+    {
+      "front": "İnvertör enerjisi kesildikten sonra neden kablolara hemen dokunulmamalıdır?",
+      "back": "DC bara filtre kondansatörleri yüksek gerilimi (310–535 V DC) bir süre depolamaya devam eder; kılavuzdaki deşarj süresi dolmadan temas etmek ölümcül elektrik çarpmasına yol açabilir."
+    },
+    {
+      "front": "Bağlantı makroları (Cn) ile Uygulama makroları (AP) arasındaki fark nedir?",
+      "back": "Bağlantı makroları (Cn000–Cn011) klemens/kontrol kablolamasını (BOP, buton, sabit frekans, Modbus); Uygulama makroları (AP010–AP030) ise yük tipini (pompa, fan, kompresör, konveyör) yapılandırır."
+    },
+    {
+      "front": "İnvertörü tüm ayarlarıyla fabrika varsayılanına sıfırlamak için hangi iki parametre sırasıyla kaç yapılır?",
+      "back": "Önce P0010 = 30 (Fabrika ayarı modu), ardından P0970 = 21 (tüm parametreleri fabrika varsayılanına sıfırla; P0970 = 1 kullanıcı varsayılanına döner)."
+    },
+    {
+      "front": "P0304, P0305, P0700, P1000, P1120 ve P1121 parametrelerinin görevleri nelerdir?",
+      "back": "P0304: Motor gerilimi (V), P0305: Motor akımı (A), P0700: Başlangıç komut kaynağı, P1000: Frekans/hız kaynağı, P1120: Kalkış rampası (sn), P1121: Duruş rampası (sn)."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Frekans invertörleri asenkron motorlarda geniş aralıkta hız kontrolünün yanında en düşük kalkış akımıyla yol verme işlemi de yapabilir.",
+      "isTrue": true,
+      "explanation": "Doğru. İnvertörler motoru düşük frekans ve gerilimle yumuşak biçimde hızlandırarak kalkış akımını en aza indirir."
+    },
+    {
+      "statement": "Frekans invertörleri 200–240 V AC bir faz girişli veya 380–400 V AC üç faz girişli olarak üretilir.",
+      "isTrue": true,
+      "explanation": "Doğru. Küçük güçlü uygulamalarda 1 faz 200–240 V girişli, büyük güçlülerde 3 faz 380–400 V girişli modeller kullanılır."
+    },
+    {
+      "statement": "Frekans invertörlerinin giriş ve çıkış klemenslerinin topraklanmasına (PE) gerek yoktur.",
+      "isTrue": false,
+      "explanation": "Yanlış. Hem invertör besleme girişi hem de motor çıkış hattı güvenlik ve parazit bastırma için mutlaka PE iletkeniyle topraklanmalıdır."
+    },
+    {
+      "statement": "İnvertörün şebeke enerjisi kesilir kesilmez beklemeden kablo bağlantıları sökülebilir.",
+      "isTrue": false,
+      "explanation": "Yanlış. DC bara kondansatörleri enerji kesildikten sonra da yüksek gerilim barındırdığı için kılavuzda belirtilen deşarj süresi boyunca kesinlikle dokunulmamalıdır."
+    },
+    {
+      "statement": "İnvertörler motoru yük ihtiyacına göre akım ve gerilim hesaplayarak çalıştırdığı için %50'ye varan enerji tasarrufu sağlayabilir.",
+      "isTrue": true,
+      "explanation": "Doğru. Özellikle pompa ve fan gibi değişken torklu uygulamalarda devir ayarıyla çok yüksek enerji tasarrufu elde edilir."
+    },
+    {
+      "statement": "1 faz 220 V girişli bir invertörün çıkışından 3 faz 380 V AC anma gerilimi elde edilir.",
+      "isTrue": false,
+      "explanation": "Yanlış. İnvertörün çıkış anma gerilimi giriş anma gerilimini aşamaz; 1 faz 220 V girişli invertörün çıkışı 3 faz 220 V AC'dir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "İnvertörler hem analog hem de ____ programlanabilir giriş-çıkış kanallarına sahiptir.",
+      "answer": "dijital",
+      "acceptableAnswers": [
+        "dijital",
+        "sayısal"
+      ],
+      "hint": "Buton ve dijital sensörlerin bağlandığı DI/DQ kanalları."
+    },
+    {
+      "prompt": "İnvertörlerin analog girişlerine (0–10 V) kesintisiz hız kontrolü amacıyla genellikle haricî bir ____ bağlanır.",
+      "answer": "potansiyometre",
+      "acceptableAnswers": [
+        "potansiyometre",
+        "analog sensör"
+      ],
+      "hint": "Üç uçlu ayarlı direnç."
+    },
+    {
+      "prompt": "İnvertör parametre girişlerinin ve durum izlemenin yapıldığı Yerleşik Temel Operatör Panelinin kısa adı ____ şeklindedir.",
+      "answer": "BOP",
+      "acceptableAnswers": [
+        "BOP"
+      ],
+      "hint": "Basic Operator Panel baş harfleri."
+    },
+    {
+      "prompt": "İnvertör menüleri arasında geçişler genellikle operatör paneli üzerinde bulunan ____ tuşu (<2 sn kısa veya >2 sn uzun basma) ile gerçekleştirilir.",
+      "answer": "M",
+      "acceptableAnswers": [
+        "M",
+        "(M)",
+        "Menu"
+      ],
+      "hint": "Menü kelimesinin baş harfi."
+    },
+    {
+      "prompt": "İnvertörün doğrultucu katından çıkan DC gerilimi bobin ve kondansatörle süzen ve gerilimi şebekenin yaklaşık 1,41 katı olan filtre bölümüne ____ denir.",
+      "answer": "DC bara",
+      "acceptableAnswers": [
+        "DC bara",
+        "DC Bara",
+        "filtre devresi"
+      ],
+      "hint": "Doğrultucu ile evirici arasındaki ara kat."
+    },
+    {
+      "prompt": "İnvertörlerde motorun kalkış hızlanma süresi ____, durma yavaşlama süresi ise P1121 parametresiyle ayarlanır.",
+      "answer": "P1120",
+      "acceptableAnswers": [
+        "P1120"
+      ],
+      "hint": "P1121'den bir önceki parametre numarası."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Cn000",
+      "right": "Fabrika ayarı bağlantı makrosu (parametre değişikliği yapılamaz)"
+    },
+    {
+      "left": "Cn001",
+      "right": "Temel operatör paneli (BOP) üzerinden kontrol bağlantı makrosu"
+    },
+    {
+      "left": "Cn002",
+      "right": "Terminal (klemens) kontrol (PNP/NPN) bağlantı makrosu"
+    },
+    {
+      "left": "Cn003",
+      "right": "Sabit frekanslarla (P1001–P1004) hız kontrol bağlantı makrosu"
+    },
+    {
+      "left": "Cn006",
+      "right": "Haricî ani temaslı butonlarla kontrol bağlantı makrosu"
+    },
+    {
+      "left": "AP010 / AP020 / AP030",
+      "right": "Sırasıyla pompa, fan ve konveyör uygulama makroları"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi endüstride frekans invertörleri için kullanılan diğer isimlerden biri DEĞİLDİR?",
+      "options": [
+        "Sürücü",
+        "Driver",
+        "Dahlender",
+        "Hız kontrol cihazı"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sürücü, driver, konvertör ve hız kontrol cihazı frekans invertörünün diğer adlarıdır; Dahlender ise özel sargılı çift devirli asenkron motor türüdür."
+    },
+    {
+      "question": "İnvertör parametre listesinde motorun anma akımını (A) tanımlamak için kullanılan parametre kodu aşağıdakilerden hangisidir?",
+      "options": [
+        "P0304",
+        "P0305",
+        "P0307",
+        "P0010"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tablo 9.5'e göre P0304 motor anma gerilimi, P0305 motor anma akımı (A), P0307 motor anma gücü (kW/hp) ve P0010 devreye alma parametresidir."
+    },
+    {
+      "question": "Frekans invertörünün iç yapısında doğrultucu çıkışındaki gerilimi bobin ve kondansatörlerle süzerek düzgün DC hâline getiren ve harmonikleri azaltan bölüm aşağıdakilerden hangisidir?",
+      "options": [
+        "Doğrultucu",
+        "Evirici",
+        "DC Bara",
+        "BOP paneli"
+      ],
+      "correctIndex": 2,
+      "explanation": "DC Bara (filtre devresi), doğrultucu ile evirici arasında bulunur; bobin ve kondansatörlerle gerilimi şebekenin ~1,41 katında düzgün DC'ye çevirir."
+    },
+    {
+      "question": "Giriş besleme gerilimi 3 faz 380 V AC olan bir frekans invertörünün çıkışından alınabilecek maksimum anma gerilimi kaç volttur?",
+      "options": [
+        "24 V",
+        "110 V",
+        "220 V",
+        "380 V"
+      ],
+      "correctIndex": 3,
+      "explanation": "İnvertörün çıkış anma gerilimi giriş anma gerilimine eşittir: 3 faz 380–400 V girişli invertör çıkışında 3 faz 380–400 V AC üretir."
+    },
+    {
+      "question": "İnvertör kurulum menüsünde pompa, fan, kompresör ve konveyör gibi yük türlerine özel hazır ayarları temsil eden uygulama makroları hangi harflerle sembolize edilir?",
+      "options": [
+        "Cn",
+        "AP",
+        "DI",
+        "PE"
+      ],
+      "correctIndex": 1,
+      "explanation": "Uygulama makroları AP (AP010 pompa, AP020 fan, AP021 kompresör, AP030 konveyör), bağlantı makroları ise Cn harfleriyle sembolize edilir."
+    },
+    {
+      "question": "1 faz 220 V AC beslemeli bir frekans invertörünün çıkışına etiketi '220/380 V Δ/Y' yazılı 0,75 kW üç fazlı asenkron motor bağlanacaktır. Motorun klemens bağlantısı nasıl yapılmalıdır?",
+      "options": [
+        "Yıldız (Y — W2, U2, V2 kısa devre)",
+        "Üçgen (Δ — U1-W2, V1-U2, W1-V2 köprülü)",
+        "Yalnızca iki faz bağlanarak",
+        "Sargılar seri bağlanarak"
+      ],
+      "correctIndex": 1,
+      "explanation": "1 faz 220 V girişli invertörün çıkışı 3 faz 220 V AC'dir. 220/380 V Δ/Y etiketli motor 220 V üç fazlı sistemde tam momentle çalışabilmek için mutlaka ÜÇGEN (Δ) bağlanmalıdır."
+    },
+    {
+      "question": "Önceki ayarları bilinmeyen bir frekans invertörünü tüm parametreleriyle tamamen fabrika varsayılanına sıfırlamak için hangi parametre değerleri girilmelidir?",
+      "options": [
+        "P0010 = 1 ve P0700 = 1",
+        "P0010 = 30 ve P0970 = 21",
+        "P1080 = 0 ve P1082 = 50",
+        "P1120 = 0 ve P1121 = 0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Fabrika ayarlarına dönüş için önce P0010 = 30 (fabrika ayarı modu), ardından P0970 = 21 (tüm parametreleri fabrika varsayılanına sıfırla) girilir."
+    },
+    {
+      "question": "Bir frekans invertörünü haricî klemens butonlarıyla başlatıp durdurmak ve AI1 ucuna bağlı potansiyometre ile hızını ayarlamak için P0700 (komut kaynağı) ve P1000 (hız kaynağı) parametreleri kaç yapılmalıdır?",
+      "options": [
+        "P0700 = 1, P1000 = 1",
+        "P0700 = 2, P1000 = 2",
+        "P0700 = 5, P1000 = 3",
+        "P0700 = 0, P1000 = 0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tablo 9.5'e göre P0700 = 2 başlangıç komutunu klemenslere (DI), P1000 = 2 ise hız referansını Analog ayar noktası 1'e (AI1 potansiyometre) yönlendirir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Şebekeden gelen AC enerjinin frekans invertörü içinden geçerek hız kontrollü üç fazlı motora aktarılma aşamalarını sıraya diziniz:",
+      "items": [
+        "1 faz 220 V veya 3 faz 380 V AC şebeke gerilimi Doğrultucu katında güç diyotlarıyla DC'ye çevrilir.",
+        "DC Bara (filtre devresi) bobin ve kondansatörlerle gerilimi şebekenin ~1,41 katında düzgün DC'ye süzer.",
+        "Evirici katındaki 6 adet IGBT güç anahtarı, PWM tekniğiyle istenen frekans ve genlikte 3 faz AC üretir.",
+        "Üretilen değişken frekanslı gerilim motor statoruna uygulanarak geniş aralıkta yumuşak hız kontrolü yapılır."
+      ]
+    },
+    {
+      "prompt": "Daha önce kullanılmış bir frekans invertörünü sıfırdan devreye alma (Temrin 1) adımlarını doğru sıraya koyunuz:",
+      "items": [
+        "İnvertör giriş-çıkış, motor (Y/Δ uyumlu) ve PE topraklama bağlantıları enerji kapalıyken yapılır.",
+        "Enerji verilip P0010 = 30 ve P0970 = 21 girilerek invertör fabrika ayarlarına döndürülür.",
+        "P0010 = 1 hızlı devreye alma modunda P0100 = 0 ve motor etiket bilgileri (P0304–P0311) eksiksiz girilir.",
+        "Uygun bağlantı (Cn) ve uygulama (AP) makroları ile rampa süreleri (P1120/P1121) ayarlanıp motor test edilir."
+      ]
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "1 Faz 220 V İnvertörde 220/380 V Motorun Yükte Zayıf Çekmesi ve Aşırı Akım Hatası",
+      "scenario": "Bir atölyede 1 faz 220 V girişli frekans invertörüne 0,37 kW gücünde, etiketinde '220/380 V Δ/Y — 2,0/1,15 A' yazılı üç fazlı asenkron motor bağlanıyor. Öğrenci, motoru '3 fazlı olduğu için' Yıldız (Y) köprüyle bağlıyor ve P0304 = 220 V giriyor. Motor boşta dönse de miline hafif bir yük bindiğinde hızla bayılıyor ve invertör ekranda aşırı akım uyarısı veriyor.",
+      "question": "Bu sorunun nedeni nedir ve motor klemens bağlantısı nasıl düzeltilmelidir?",
+      "options": [
+        "İnvertörün P1082 maksimum frekansı 200 Hz yapılmalıdır.",
+        "1 faz 220 V invertör çıkışı 3 faz 220 V ürettiğinden, 220/380 V motor yıldız bağlandığında sargılar anma geriliminin altında (127 V) kalmış ve momenti üçte birine düşmüştür; motor ÜÇGEN (Δ) bağlanmalıdır.",
+        "Motor topraklama (PE) kablosu sökülmelidir.",
+        "İnvertör girişine 380 V üç faz verilmelidir."
+      ],
+      "correctIndex": 1,
+      "explanation": "220/380 V Δ/Y motorun bir faz sargısı 220 V'a dayanıklıdır. 3 faz 220 V çıkış veren invertöre yıldız bağlanırsa her sargıya yalnızca 220/√3 = 127 V düşer ve motor momenti çok zayıflar. Klemens köprüleri ÜÇGEN (Δ) yapılarak her sargının 220 V alması sağlanmalıdır."
+    },
+    {
+      "title": "Ağır Volanlı Makinede Ani Duruşta İnvertörün 'Aşırı DC Bara Gerilimi' Hatasına Geçmesi",
+      "scenario": "Yüksek ataletli büyük bir sanayi fanını süren 3 fazlı frekans invertöründe durma yavaşlama süresi P1121 = 1 saniye olarak ayarlanmıştır. Stop komutu verildiğinde ağır fan motoru generatör gibi davranarak DC baraya yüksek enerji geri basmakta ve invertör her duruşta aşırı gerilim (Overvoltage) hatası verip korumaya geçmektedir.",
+      "question": "Donanım değişikliği yapmadan bu aşırı gerilim hatasını gidermek için hangi parametre nasıl düzenlenmelidir?",
+      "options": [
+        "P1121 (durma yavaşlama rampa süresi) artırılarak (ör. 10–20 sn) fanın daha uzun sürede kontrollü yavaşlaması sağlanmalıdır.",
+        "P1121 süresi 0 saniyeye indirilmelidir.",
+        "P0305 motor anma akımı yarıya düşürülmelidir.",
+        "P0700 parametresi 5 (Modbus) yapılmalıdır."
+      ],
+      "correctIndex": 0,
+      "explanation": "Yüksek ataletli yükler çok kısa P1121 rampasıyla zorla yavaşlatıldığında mekanik kinetik enerji motora geri dönüp DC bara gerilimini aşırı yükseltir. P1121 yavaşlama rampa süresini artırmak geri beslenen enerjiyi zamana yayar ve aşırı gerilim hatasını önler."
+    }
+  ]
+}

@@ -1,0 +1,348 @@
+{
+  "id": "11-elektrik-elektronik-goruntu-sistemleri-u3",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Görüntü Sistemleri",
+  "subjectSlug": "goruntu-sistemleri",
+  "branches": [
+    "goruntu-ve-ses-sistemleri"
+  ],
+  "unitNumber": 3,
+  "title": "Kapalı Devre Kamera Sistemleri",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Görüntü Sistemleri 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/GÖRÜNTÜ SİSTEMLERİ-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "124-178",
+    "chapter": "3. Öğrenme Birimi: Kapalı Devre Kamera Sistemleri"
+  },
+  "summaryCards": [
+    {
+      "heading": "Analog HD CCTV Sistemi: DVR, Kameralar, CCTV Kablo ve BNC",
+      "coreIdea": "Analog HD (AHD/TVI/CVI) CCTV sistemlerinde kameralar koaksiyel+güç (2+1 CCTV) kablosu ve BNC konnektör üzerinden DVR kayıt cihazına bağlanır ve 12 V DC ile beslenir.",
+      "detailedExplanation": "Kapalı Devre Televizyon (CCTV) sistemleri Analog HD ve Sayısal (IP) olmak üzere iki ana mimariye sahiptir. Analog HD sistemlerde (AHD, HD-TVI, HD-CVI) kameralardan gelen görüntü sinyali koaksiyel hat üzerinden DVR (Digital Video Recorder) kayıt cihazına taşınır. Kablolamada genellikle tek kılıf içinde hem RG-59/RG-6 koaksiyel görüntü kablosu hem de 2 damarlı 12 V DC besleme kablosu barındıran '2+1 CCTV Kablo' (uzun mesafede 4+1) kullanılır. Görüntü uçlarına BNC konnektör, güç uçlarına ise DC power jak takılır ve tüm kameralar merkezi 12 V DC güç kaynağından beslenir. Gece görüşü için kameralarda ortam kararınca devreye giren kızılötesi (IR) LED'ler bulunur; IR LED'ler açıldığında kameranın çektiği akım artar.",
+      "bulletPoints": [
+        "Analog HD sistemde kayıt cihazı DVR, kablo tipi 2+1 CCTV koaksiyel kablo, görüntü konnektörü ise BNC'dir.",
+        "Kamera beslemesi genellikle 12 V DC'dir; uzun kablo mesafelerinde gerilim düşümüne dikkat edilmelidir (gece IR LED'ler açılınca kamera kapanabilir).",
+        "DVR içine güvenlik sınıfı (7/24 yazma dayanımlı) SATA Hard Disk (HDD) monte edilir.",
+        "Dış ortam kameraları yağmur ve toza karşı en az IP66/IP67 koruma sınıfında olmalıdır."
+      ],
+      "examTip": "Analog kamerada gündüz görüntü normal ama gece karanlıkta görüntü gidip geliyorsa en sık neden: gece IR LED'lerin devreye girmesiyle artan akım sonucu ince kabloda veya zayıf 12 V adaptörde oluşan voltaj düşmesidir.",
+      "commonMistakes": [
+        "DVR içine standart masaüstü PC diski takmak (7/24 kayıt altında kısa sürede bozulur; güvenlik/surveillance HDD gerekir).",
+        "BNC konnektör bağlantısında örgü telin orta bakıra değerek görüntüyü kesmesine yol açmak."
+      ],
+      "realWorldExample": "8 kameralı bir iş yerinde 12 V 10 A merkezi güç kaynağı ve 8 kanallı DVR + 2 TB güvenlik HDD ile 2+1 CCTV kablolama kurulur.",
+      "textDiagram": "[Analog HD Kamera (12V DC + IR)] ══(2+1 CCTV Kablo + BNC)══► [DVR Kayıt Cihazı (SATA HDD)] ──► [Monitör]"
+    },
+    {
+      "heading": "Sayısal (IP) CCTV Sistemi: NVR, IP Kameralar, PoE Switch ve Cat6",
+      "coreIdea": "IP CCTV sistemlerinde kameralar kendi içinde görüntüyü sayısallaştırıp sıkıştırarak Cat6 Ethernet kablosu ve RJ-45 jak üzerinden PoE Switch aracılığıyla NVR kayıt cihazına gönderir.",
+      "detailedExplanation": "Sayısal (IP) kamera sistemleri çok daha yüksek çözünürlük (2 MP, 4 MP, 8 MP/4K), akıllı video analizi (hareket, çizgi geçme, yüz/plaka tanıma) ve ağ üzerinden esnek genişleme sunar. IP kameralar kendi IP adresine sahiptir ve veriyi Cat5e/Cat6 UTP/FTP kablo ile RJ-45 konnektör üzerinden Ethernet Switch'e aktarır. PoE (Power over Ethernet - IEEE 802.3af/at) destekli switch kullanıldığında hem veri hem de DC besleme enerjisi aynı Cat6 kablo üzerinden kameraya gider; böylece ayrıca güç kablosu ve adaptör çekmeye gerek kalmaz. Kayıt işlemi NVR (Network Video Recorder) cihazında yapılır; her kamera ağ üzerinden NVR'a eklenir.",
+      "bulletPoints": [
+        "IP sistem bileşenleri: IP Kamera + Cat6 Kablo (RJ-45) + PoE Ethernet Switch + NVR Kayıt Cihazı.",
+        "PoE (Power over Ethernet) tek Cat6 kablo üzerinden hem veri hem enerji (48 V DC civarı) taşır.",
+        "Standart Ethernet (Cat6) kablo maksimum tek parça çekim mesafesi 100 metredir; daha uzun mesafelerde fiber optik veya PoE repeater kullanılır.",
+        "IP kameralar ile NVR aynı IP ağ alt ağında (subnet) olmalı ve IP çakışması bulunmamalıdır."
+      ],
+      "examTip": "Analog sistemde DVR + Koaksiyel/BNC, IP sistemde ise NVR + Cat6/RJ-45 ve PoE Switch kullanılır!",
+      "commonMistakes": [
+        "Cat6 kabloyu 100 metreden uzun tek parça çekip bağlantı kopmasına veya PoE voltaj düşmesine yol açmak.",
+        "İki IP kameraya aynı statik IP adresini verip ağda görüntü kesintisi oluşturmak."
+      ],
+      "realWorldExample": "Bir okul kampüsünde 16 adet 4 MP IP kamera Cat6 kablolarla 16 portlu Gigabit PoE Switch'e, oradan da NVR cihazına bağlanarak hem tek kabloyla enerji verilir hem yüksek çözünürlüklü kayıt alınır.",
+      "textDiagram": "[IP Kamera] ══(Cat6 + RJ-45: Veri + PoE Güç)══► [PoE Switch] ──► [NVR Kayıt Cihazı] ──► [Ağ / Monitör]"
+    },
+    {
+      "heading": "Kamera Lensleri, Görüş Açısı ve Bakım/Arıza Kontrolü",
+      "coreIdea": "Lens odak uzaklığı (mm) kameranın görüş açısını ve netlik mesafesini belirler; kısa odak (2,8 mm) geniş açı, uzun odak (12 mm) dar/yakın görüş sağlar.",
+      "detailedExplanation": "CCTV sisteminde kamera seçimi kadar doğru lens seçimi de önemlidir. Sabit odaklı (ör. 2,8 mm veya 3,6 mm) lensler geniş alanları (koridor, otopark, salon) izlemek için kullanılırken, Varifokal (değişken odaklı, ör. 2,8–12 mm manuel veya motorize) lensler kapı girişi veya kasa üzeri gibi uzak/dar noktaları yaklaştırmak için ayarlanır. Lens odak uzaklığı (mm) küçüldükçe görüş açısı genişler ancak uzaktaki detaylar küçülür; odak uzaklığı büyüdükçe görüş açısı daralır ve uzaktaki nesneler büyür. Bakımda kamera camı temizliği, BNC/RJ-45 oksit kontrolü, HDD sağlığı (S.M.A.R.T.) ve tarih-saat senkronizasyonu (delil geçerliliği için kritik) kontrol edilir.",
+      "bulletPoints": [
+        "2,8 mm lens: Geniş görüş açısı (~100°+) | 6–12 mm lens: Dar açı, uzun mesafe yakınlaştırma.",
+        "Varifokal lensler kurulum sırasında zoom ve fokus ayarı yapılarak ortama uyarlanır.",
+        "DVR/NVR cihazında tarih ve saat yanlışsa kayıtlar hukuki delil olarak kullanılamaz; NTP ile senkronize edilmelidir.",
+        "Dış mekan kamera bağlantıları su geçirmez buat kutusu içine alınmalıdır."
+      ],
+      "examTip": "Kamerada odak uzaklığı (mm) küçüldükçe görüş açısı GENİŞLER (2,8 mm > 3,6 mm > 6 mm); odak uzaklığı büyüdükçe açı daralır ve uzak nesne yakınlaşır.",
+      "commonMistakes": [
+        "Giriş kapısından geçen yüzleri veya araç plakalarını görmek için uzak bir direğe 2,8 mm geniş açı kamera takmak (detay okunmaz).",
+        "Dış ortam kamerasının BNC/RJ-45 eklerini koruyucu buat kutusuna almadan açıkta bırakmak."
+      ],
+      "realWorldExample": "Bir fabrika nizamiye kapısında araç plakası okunacak kamera için 2,8–12 mm motorize varifokal lensli kamera takılıp kapı girişine göre zoom ayarlanır.",
+      "textDiagram": "Lens Odak Mesafesi: [2,8 mm = Geniş Açı / Yakın Alan] <───> [12 mm = Dar Açı / Uzak Detay]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "DVR (Digital Video Recorder)",
+      "definition": "Analog ve Analog HD (AHD/TVI/CVI) kameralardan BNC ile gelen görüntüleri sıkıştırıp sabit diske kaydeden kayıt cihazı."
+    },
+    {
+      "term": "NVR (Network Video Recorder)",
+      "definition": "IP kameralardan bilgisayar ağı (Ethernet) üzerinden gelen dijital görüntü akışlarını kaydeden ağ kayıt cihazı."
+    },
+    {
+      "term": "PoE (Power over Ethernet)",
+      "definition": "IP kameralara hem veri iletişimini hem de DC elektrik beslemesini tek Cat6 Ethernet kablosu üzerinden sağlayan teknoloji."
+    },
+    {
+      "term": "BNC Konnektör",
+      "definition": "Analog CCTV sistemlerinde koaksiyel kabloyu kameraya ve DVR cihazına bağlayan kilitlemeli görüntü konnektörü."
+    },
+    {
+      "term": "Varifokal Lens",
+      "definition": "Odak uzaklığı (ör. 2,8–12 mm) ayarlanabilen ve kurulacağı alana göre görüş açısı daraltılıp genişletilebilen kamera lensi."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Analog HD CCTV ile IP CCTV sistemlerinde kullanılan kayıt cihazları, kablolar ve konnektörler nelerdir?",
+      "back": "Analog HD: DVR + 2+1 CCTV Kablo + BNC/DC Jak; IP CCTV: NVR + Cat6 Kablo + RJ-45 ve PoE Switch."
+    },
+    {
+      "front": "PoE (Power over Ethernet) teknolojisinin IP kamera kurulumundaki avantajı nedir?",
+      "back": "Tek bir Cat6 kablo üzerinden hem ağ verisini hem de kameranın çalışma enerjisini taşıyarak ayrı güç kablosu ve adaptör ihtiyacını ortadan kaldırır."
+    },
+    {
+      "front": "2,8 mm lens ile 12 mm lens arasındaki görüş açısı farkı nasıldır?",
+      "back": "2,8 mm çok geniş görüş açısı (yakın alanı geniş görme), 12 mm ise dar görüş açısı (uzak nesneleri yakınlaştırma) sağlar."
+    },
+    {
+      "front": "Analog bir kamera gündüz normal çalışıp gece kararınca görüntüyü kesiyorsa en olası sebep nedir?",
+      "back": "Gece IR LED'lerin yanmasıyla artan akım nedeniyle kablo gerilim düşümü yaşanması veya 12 V güç kaynağının yetersiz kalması."
+    },
+    {
+      "front": "Cat6 Ethernet kablosunun IP kamera sistemlerinde tek parça maksimum çekim mesafesi kaç metredir?",
+      "back": "100 metre."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Analog HD kameralar doğrudan bir Ethernet Switch üzerinden NVR kayıt cihazına bağlanır.",
+      "isTrue": false,
+      "explanation": "Analog HD kameralar BNC konnektör ve koaksiyel kabloyla DVR cihazına bağlanır; Switch ve NVR IP kameralar içindir."
+    },
+    {
+      "statement": "PoE destekli bir Switch kullanıldığında IP kameralar için ayrı bir 12 V güç kablosu çekmeye gerek kalmaz.",
+      "isTrue": true,
+      "explanation": "PoE hem veri hem elektrik enerjisini aynı Cat6 kablo üzerinden taşır."
+    },
+    {
+      "statement": "Kamera lensinin odak uzaklığı (mm) büyüdükçe görüş açısı genişler.",
+      "isTrue": false,
+      "explanation": "Odak uzaklığı büyüdükçe görüş açısı daralır ve kamera uzağı yakınlaştırır (zoom)."
+    },
+    {
+      "statement": "DVR ve NVR kayıt cihazlarında 7/24 kesintisiz yazma yüküne dayanıklı güvenlik (surveillance) tipi SATA HDD kullanılmalıdır.",
+      "isTrue": true,
+      "explanation": "Standart masaüstü diskler sürekli video kaydında hızlı bozulur."
+    },
+    {
+      "statement": "Gece görüşlü kameralarda karanlıkta IR LED'ler devreye girdiğinde kameranın çektiği akım artar.",
+      "isTrue": true,
+      "explanation": "Kızılötesi LED'ler ek akım çektiği için güç kaynağı kapasitesi gece tüketimine göre seçilmelidir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Analog HD kamera sistemlerinde kayıt cihazı olarak ____, IP kamera sistemlerinde ise NVR kullanılır.",
+      "answer": "DVR",
+      "acceptableAnswers": [
+        "DVR",
+        "dvr"
+      ],
+      "hint": "Digital Video Recorder kısaltması.",
+      "explanation": "DVR analog görüntü sinyallerini sayısallaştırıp kaydeder."
+    },
+    {
+      "prompt": "Tek bir Cat6 Ethernet kablosu üzerinden hem veri hem enerji ileten teknolojiye ____ (Power over Ethernet) denir.",
+      "answer": "PoE",
+      "acceptableAnswers": [
+        "PoE",
+        "poe",
+        "POE"
+      ],
+      "hint": "Ethernet üzerinden güç.",
+      "explanation": "PoE IP kamera tesisatını sadeleştirir."
+    },
+    {
+      "prompt": "Analog CCTV kameralarda koaksiyel görüntü kablosunun ucuna ____ konnektör bağlanır.",
+      "answer": "BNC",
+      "acceptableAnswers": [
+        "BNC",
+        "bnc"
+      ],
+      "hint": "Çeyrek tur kilitlemeli koaksiyel konnektör.",
+      "explanation": "BNC konnektör kamerayı DVR girişine bağlar."
+    },
+    {
+      "prompt": "Geniş açı görmek için 2,8 mm gibi küçük, uzağı yakınlaştırmak için ise 12 mm gibi büyük ____ uzaklıklı lens seçilir.",
+      "answer": "odak",
+      "acceptableAnswers": [
+        "odak",
+        "Odak",
+        "fokal"
+      ],
+      "hint": "Milimetre cinsinden lens değeri.",
+      "explanation": "Odak uzaklığı görüş açısını ve zoom oranını belirler."
+    },
+    {
+      "prompt": "Cat6 Ethernet kablosu ile IP kamera bağlantısında tek parça maksimum kablo uzunluğu ____ metredir.",
+      "answer": "100",
+      "acceptableAnswers": [
+        "100",
+        "100 m"
+      ],
+      "hint": "Ethernet standart mesafe sınırı.",
+      "explanation": "100 m sonrasında veri kaybı başlar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "DVR",
+      "right": "Analog HD kameraların görüntüsünü kaydeder",
+      "hint": "BNC girişli kayıt cihazı"
+    },
+    {
+      "left": "NVR",
+      "right": "IP kameraların ağ görüntülerini kaydeder",
+      "hint": "Network Video Recorder"
+    },
+    {
+      "left": "PoE Switch",
+      "right": "IP kameraya Cat6 ile veri ve enerji verir",
+      "hint": "Power over Ethernet"
+    },
+    {
+      "left": "2+1 CCTV Kablo",
+      "right": "Koaksiyel görüntü + 12 V güç hattını birlikte taşır",
+      "hint": "Analog kamera kablosu"
+    },
+    {
+      "left": "2,8 mm Lens",
+      "right": "Geniş açılı genel alan izleme sağlar",
+      "hint": "Kısa odak uzaklığı"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir IP kamera kurulumunda her kameraya ayrıca 12 V adaptör ve güç kablosu çekmeden kurulum yapmak için hangi cihaz kullanılmalıdır?",
+      "options": [
+        "DVR cihazı",
+        "PoE destekli Ethernet Switch",
+        "BNC konnektör",
+        "Multiswitch"
+      ],
+      "correctIndex": 1,
+      "explanation": "PoE Switch aynı Cat6 kablo üzerinden hem veri hem enerji sağlar."
+    },
+    {
+      "question": "Analog HD bir kamerada gündüz görüntü netken hava kararınca IR LED'ler yandığı anda görüntü gidip geliyorsa en olası sebep nedir?",
+      "options": [
+        "Lens odak ayarı bozulmuştur",
+        "IR LED'lerin çektiği ek akım nedeniyle zayıf güç kaynağında veya ince kabloda gerilim düşümü olmaktadır",
+        "DVR diski dolmuştur",
+        "IP adresi çakışmıştır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gece IR LED'ler açıldığında kamera akımı artar; yetersiz adaptör veya ince kabloda gerilim 12 V'un altına düşerek kamerayı kapatır."
+    },
+    {
+      "question": "Uzak bir bahçe kapısından geçen araçların plakalarını okuyabilmek için hangi lens seçimi en uygundur?",
+      "options": [
+        "2,8 mm sabit geniş açı lens",
+        "6 mm – 12 mm (veya varifokal 2,8–12 mm ayarlanmış) dar açılı lens",
+        "1,8 mm balık gözü lens",
+        "Lenssiz sensör"
+      ],
+      "correctIndex": 1,
+      "explanation": "Uzak mesafede detay (plaka) okumak için büyük odak uzaklıklı dar açılı lens gerekir."
+    },
+    {
+      "question": "IP CCTV sisteminde kameraların görüntüsü NVR cihazına hangi kablo ve konnektörle taşınır?",
+      "options": [
+        "2+1 CCTV kablo ve BNC",
+        "Cat5e/Cat6 kablo ve RJ-45",
+        "RG-6 ve F konnektör",
+        "SCART kablo"
+      ],
+      "correctIndex": 1,
+      "explanation": "IP ağ sistemleri Cat6 Ethernet kablosu ve RJ-45 jak kullanır."
+    },
+    {
+      "question": "DVR veya NVR kayıt cihazlarında kayıtlı görüntülerin hukuki delil olarak geçerli olabilmesi için hangi ayar mutlaka doğru olmalıdır?",
+      "options": [
+        "Ekran parlaklığı",
+        "Cihazın tarih ve saat ayarı (NTP senkronizasyonu)",
+        "Kamera gövde rengi",
+        "Switch port numarası"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yanlış tarih-saat damgalı kayıtlar olay zamanını kanıtlamada sorun yaratır."
+    },
+    {
+      "question": "Analog 2+1 CCTV kabloya BNC konnektör bağlanırken dış örgü tellerden biri orta bakır tele değerse ne olur?",
+      "options": [
+        "Görüntü kalitesi 4K'ya çıkar",
+        "Video sinyali kısa devre olur ve ekranda 'Video Yok' uyarısı görünür",
+        "PoE aktif olur",
+        "HDD hızlanır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Canlı uç ile şase örgüsünün teması video sinyalini sıfırlar."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Analog HD CCTV kamera sistemi kurulum adımlarını sıraya diziniz.",
+      "items": [
+        "Kamera montaj noktalarını belirleyip 2+1 CCTV kablolarını çekmek",
+        "Kablo uçlarına BNC ve DC power jakları bağlayıp dış ekleri buat içine almak",
+        "DVR cihazına güvenlik tipi SATA HDD takıp kameraları ve 12 V DC güç kaynağını bağlamak",
+        "Monitörden kamera açılarını, gece IR görüşünü ve kayıt tarih-saatini kontrol etmek"
+      ],
+      "explanation": "Kablolama -> Konnektör/buat -> DVR/HDD/Güç -> Test ve ayar."
+    },
+    {
+      "prompt": "IP CCTV kamera sistemi kurulum adımlarını sıraya koyunuz.",
+      "items": [
+        "100 m sınırına dikkat ederek IP kamera noktalarına Cat6 kabloları çekmek",
+        "Kablo uçlarına T568B standardında RJ-45 jakları çakıp kablo test cihazıyla doğrulamak",
+        "Kameraları PoE Switch'e, Switch'i de HDD takılı NVR cihazına bağlamak",
+        "Kamera IP adreslerini yapılandırıp NVR'a ekleyerek görüntü ve kaydı test etmek"
+      ],
+      "explanation": "Cat6 çekimi -> RJ-45 ve test -> PoE Switch & NVR -> IP yapılandırma."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Gece Kaybolan Kamera Görüntüsü",
+      "scenario": "Bir depo bahçesindeki 60 metre uzaklıktaki analog kamera gündüz sorunsuz görüntü veriyor; ancak akşam hava kararıp kameranın IR LED'leri devreye girdiği anda görüntü gidip geliyor veya tamamen kesiliyor.",
+      "question": "Bu arızanın sebebi ve çözümü nedir?",
+      "options": [
+        "Uzun ince güç kablosu ve gece artan IR akımı nedeniyle kamera ucunda gerilim düşümü yaşanmaktadır; kamera yakınına yerel 12 V DC adaptör konmalı veya güç kablosu kesiti artırılmalıdır",
+        "BNC konnektör gece küçülmektedir",
+        "DVR diski gece durmaktadır",
+        "2,8 mm lens takılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gece IR LED'lerin çektiği akım gerilim düşümünü artırır; kamera beslemesi 12 V altında kalınca cihaz kapanır."
+    },
+    {
+      "title": "Aynı IP Nedeniyle Çakışan IP Kameralar",
+      "scenario": "Yeni kurulan IP kamera sisteminde 5. ve 6. kameralar PoE Switch'e takıldığında ekranda iki kameranın görüntüsü sırayla gidip geliyor.",
+      "question": "Teknisyen NVR/ağ ayarlarında neyi kontrol etmelidir?",
+      "options": [
+        "İki kameraya aynı statik IP adresinin (IP çakışması) atanıp atanmadığını",
+        "BNC konnektörü",
+        "DVR fanını",
+        "2+1 kabloyu"
+      ],
+      "correctIndex": 0,
+      "explanation": "Aynı ağda iki cihaz aynı IP adresini alırsa paketler çakışır ve görüntüler sürekli kesilir."
+    }
+  ]
+}

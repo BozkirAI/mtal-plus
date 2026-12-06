@@ -1,0 +1,337 @@
+{
+  "id": "11-elektrik-elektronik-mikrodenetleyiciler-ve-guvenlik-atolyesi-u3",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Mikrodenetleyiciler ve Güvenlik Atölyesi",
+  "subjectSlug": "mikrodenetleyiciler-ve-guvenlik-atolyesi",
+  "branches": [
+    "guvenlik-sistemleri"
+  ],
+  "unitNumber": 3,
+  "title": "Mikrodenetleyici Uygulamaları",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Mikrodenetleyiciler Ve Güvenlik Atölyesi 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/MİKRODENETLEYİCİLER VE GÜVENLİK ATÖLYESİ-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "168-289",
+    "chapter": "3. Öğrenme Birimi: Mikrodenetleyici Uygulamaları"
+  },
+  "summaryCards": [
+    {
+      "heading": "Kütüphane, Keypad ve I2C LCD Ekran Uygulamaları",
+      "coreIdea": "Güvenlik panellerinde kullanıcı arayüzü olarak 4x4 matris keypad ve I2C (A4/A5) 16x2 LCD ekran kütüphanelerle entegre edilir.",
+      "detailedExplanation": "Şifreli geçiş ve alarm kontrol projelerinde kullanıcıdan şifre almak için 4x4 matris tuş takımı (Keypad) ve durum mesajı göstermek için 16x2 LCD ekran kullanılır. Gerekli kütüphaneler Arduino IDE'ye Taslak -> Library Ekle menüsü üzerinden yüklenir (`Keypad.h`, `LiquidCrystal_I2C.h`). 4x4 Keypad yalnızca 8 dijital pinle (4 satır + 4 sütun) matris taraması yaparak 16 tuşu okur. I2C modüllü 16x2 LCD ise paralel 6-7 pin yerine yalnızca A4 (SDA) ve A5 (SCL) pinlerini kullanarak mikrodenetleyicide önemli pin tasarrufu sağlar; ekran kontrastı modül arkasındaki mavi trimpot ile, I2C adresi ise genellikle 0x27 veya 0x3F olarak ayarlanır.",
+      "bulletPoints": [
+        "Keypad taraması 4 satır ve 4 sütun olmak üzere toplam 8 dijital pin gerektirir.",
+        "I2C LCD bağlantısı: VCC (+5 V), GND, SDA (A4), SCL (A5).",
+        "I2C LCD'de yaygın adresler 0x27 veya 0x3F'tir; ekran boşsa kontrast potansiyometresi veya adres kontrol edilir.",
+        "`lcd.setCursor(sutun, satir)` 0 tabanlı indeks kullanır."
+      ],
+      "examTip": "I2C LCD bağlantısında Arduino Uno'nun A4 pini SDA'ya, A5 pini SCL'ye bağlanır; şifre girişi sonrası ekranı temizlemek için `lcd.clear()` kullanılır.",
+      "commonMistakes": [
+        "SDA ve SCL kablolarını ters bağlamak (ekran hiç yazı göstermez).",
+        "Keypad kütüphanesinde satır ve sütun pin dizilerini fiziksel kablolamayla ters yazmak."
+      ],
+      "realWorldExample": "4x4 Keypad ile 4 haneli şifre doğru girildiğinde LCD'de 'KAPI ACILDI' yazar ve röle 3 saniye çekilir.",
+      "textDiagram": "[4x4 Keypad (8 Pin)] ──► [Arduino Uno] ──(A4 SDA, A5 SCL)──► [I2C 16x2 LCD (0x27)]",
+      "codeExample": "#include <Keypad.h>\nchar tuslar[4][4] = {{'1','2','3','A'},{'4','5','6','B'},{'7','8','9','C'},{'*','0','#','D'}};\nbyte satirPin[4] = {9,8,7,6}; byte sutunPin[4] = {5,4,3,2};\nKeypad kp = Keypad(makeKeymap(tuslar), satirPin, sutunPin, 4, 4);"
+    },
+    {
+      "heading": "Güvenlik Sensör Uygulamaları (PIR, Ultrasonik, Gaz/Sıcaklık, LDR)",
+      "coreIdea": "Mikrodenetleyici ortam güvenliği için PIR hareket, HC-SR04 ultrasonik mesafe, MQ gaz/duman, LM35/DHT11 sıcaklık ve LDR ışık sensörlerini okur.",
+      "detailedExplanation": "Güvenlik sistemlerinde farklı tehlikeleri algılamak için uygun sensörler seçilir: PIR sensörü insan vücudunun yaydığı kızılötesi ısı değişimini algılayarak dijital HIGH çıktısı verir ve üzerindeki potansiyometrelerden hassasiyet ile bekleme süresi ayarlanır. HC-SR04 ultrasonik sensör `Trig` pininden 10 µs ses darbesi gönderip `Echo` süresinden `(sure * 0.034) / 2` formülüyle mesafe ölçer. MQ serisi (MQ-2, MQ-5) gaz/duman sensörleri ve LM35 sıcaklık sensörü ise analog gerilim üreterek `analogRead()` ile okunur; belirlenen eşik değer aşıldığında buzzer, uyarı LED'i ve güvenlik rölesi otomatik olarak tetiklenir.",
+      "bulletPoints": [
+        "HC-SR04 mesafe formülü: `(sure * 0.034) / 2` (gidiş-dönüş nedeniyle 2'ye bölünür).",
+        "PIR sensöründe iki ayar potansiyometresi bulunur: Hassasiyet (mesafe) ve Bekleme Süresi (delay).",
+        "MQ gaz sensörlerinin doğru ölçüm için iç ısıtıcısının 1–2 dakika ısınması gerekir.",
+        "LDR ışık sensörü sabit dirençle gerilim bölücü kurularak analog pine bağlanır."
+      ],
+      "examTip": "PIR sensörü ortamda hareket olmadığında da tetikleniyorsa hassasiyet potansiyometresi çok açık olabilir veya sensör doğrudan ısı kaynağına/güneşe bakıyordur.",
+      "commonMistakes": [
+        "HC-SR04 formülünde 2'ye bölmeyi unutmak.",
+        "PIR sensörünün ilk açılışta kalibrasyon için 30–60 saniye beklemesi gerektiğini bilmeden hatalı okuma sanmak."
+      ],
+      "realWorldExample": "Koridordaki HC-SR04 sensörü mesafeyi normal 200 cm yerine 100 cm altına düşmüş ölçerse buzzer ve kamera kaydını tetikler.",
+      "textDiagram": "[PIR / MQ Gaz / HC-SR04] ──► [Arduino Karşılaştırma] ──► [Buzzer + Röle + LED]",
+      "codeExample": "int gaz = analogRead(A1);\nif (gaz > 400) {\n  digitalWrite(8, HIGH); // Buzzer & Alarm\n} else {\n  digitalWrite(8, LOW);\n}"
+    },
+    {
+      "heading": "Motor Sürücüleri (DC, Servo, Step) ve Kablosuz Haberleşme",
+      "coreIdea": "Otomatik kapı/bariyer için Servo ve L298N DC motor sürücüleri kullanılır; uzaktan kontrol ve bildirim için Bluetooth (HC-05) veya RF modüller UART seri portla bağlanır.",
+      "detailedExplanation": "Güvenlik uygulamalarında bariyer kolları ve kilit dilleri için 0°–180° açılı Servo motorlar (`Servo.h`), kayar kapılar için L298N H-köprülü DC motorlar (IN1/IN2 yön, ENA PWM hız kontrolü) ve hassas kamera veya tarayıcı yönlendirme için Step motorlar (ULN2003 sürücüyle) kullanılır. Uzaktan cep telefonuyla alarm kurma/çözme veya kapı açma için HC-05 Bluetooth modülü TX-RX çapraz bağlantıyla UART seri portuna bağlanır; motorların çektiği yüksek akımın Arduino'yu resetlememesi için harici güç kaynağı kullanılır ve tüm güç kaynaklarının GND uçları mutlaka Arduino GND'si ile ortak bağlanır.",
+      "bulletPoints": [
+        "Servo motorlar `Servo.h` ile 0°–180° arasında konumlanır (bariyer/kilit).",
+        "L298N H-köprüsü DC motorun hem yönünü (IN1/IN2) hem PWM hızını (ENA) yönetir.",
+        "HC-05 Bluetooth modülünde TX -> RX ve RX -> TX çapraz bağlanır.",
+        "Motor ve röle güç kaynaklarının GND'si Arduino GND'si ile ortak olmalıdır."
+      ],
+      "examTip": "Servo motor bariyer projesinde kapı açma/kapama için `myServo.write(90)` ve `myServo.write(0)` komutları kullanılır; güçlü servolar harici 5 V kaynakla (ortak GND) beslenmelidir.",
+      "commonMistakes": [
+        "Servo motoru USB'den beslenen Arduino 5 V pinine bağlayıp servo hareket edince Arduino'nun resetlenmesine yol açmak.",
+        "UART bağlantısında TX-RX uçlarını çapraz bağlamayı unutmak."
+      ],
+      "realWorldExample": "Bluetooth üzerinden 'AC' komutu geldiğinde servo bariyer 90° kalkar, 5 saniye sonra 0° konumuna iner.",
+      "textDiagram": "[Telefon App] ◄═(Bluetooth HC-05 TX/RX)═► [Arduino] ──► [Servo Bariyer / L298N Kapı]",
+      "codeExample": "if (Serial.available()) {\n  char c = Serial.read();\n  if (c == '1') bariyer.write(90);\n  else if (c == '0') bariyer.write(0);\n}"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "PIR Sensörü",
+      "definition": "Pasif kızılötesi teknolojisiyle ortamdaki hareketli canlıların yaydığı ısı değişimini algılayan güvenlik sensörü."
+    },
+    {
+      "term": "I2C LCD Modülü",
+      "definition": "16x2 LCD ekranı yalnızca SDA (A4) ve SCL (A5) olmak üzere 2 veri hattıyla sürmeyi sağlayan arayüz kartı."
+    },
+    {
+      "term": "4x4 Keypad",
+      "definition": "16 tuşu 4 satır ve 4 sütun matris taramasıyla 8 dijital pin üzerinden okuyan tuş takımı."
+    },
+    {
+      "term": "H-Köprüsü (L298N)",
+      "definition": "DC motorların dönüş yönünü ve PWM hızını mikrodenetleyici sinyalleriyle yöneten sürücü modül."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Arduino Uno'da I2C LCD ekranın SDA ve SCL pinleri nereye bağlanır?",
+      "back": "SDA -> A4, SCL -> A5."
+    },
+    {
+      "front": "HC-SR04 sensöründe Echo süresi 1500 µs ise mesafe kaç cm'dir?",
+      "back": "(1500 · 0,034) / 2 = 25,5 cm."
+    },
+    {
+      "front": "4x4 tuş takımı (Keypad) Arduino'da kaç pin kaplar?",
+      "back": "8 dijital pin (4 satır + 4 sütun)."
+    },
+    {
+      "front": "HC-05 Bluetooth modülünün TX ve RX pinleri Arduino'ya nasıl bağlanır?",
+      "back": "Çapraz bağlanır: HC-05 TX -> Arduino RX, HC-05 RX -> Arduino TX."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "4x4 matris keypad'i mikrodenetleyiciye bağlamak için 16 adet dijital pin gerekir.",
+      "isTrue": false,
+      "explanation": "Matris tarama sayesinde 4 satır + 4 sütun = 8 pin yeterlidir."
+    },
+    {
+      "statement": "HC-SR04 ultrasonik sensör mesafeyi hesaplarken ölçülen yankı süresini ses hızıyla çarpıp 2'ye böler.",
+      "isTrue": true,
+      "explanation": "Ses dalgası gidip döndüğü için tek yön mesafesi yarısıdır."
+    },
+    {
+      "statement": "PIR sensörü yalnızca nesnelerin ağırlığını ölçen bir sensördür.",
+      "isTrue": false,
+      "explanation": "PIR pasif kızılötesi hareket algılayıcıdır."
+    },
+    {
+      "statement": "Harici güç kaynağıyla beslenen bir servo motorun eksi (-) ucu Arduino'nun GND pinine bağlanmalıdır.",
+      "isTrue": true,
+      "explanation": "Ortak referans (GND) olmadan PWM sinyali algılanamaz."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "I2C LCD ekran bağlantısında Arduino Uno'nun A4 pini SDA, A5 pini ise ____ hattıdır.",
+      "answer": "SCL",
+      "acceptableAnswers": [
+        "SCL",
+        "scl"
+      ],
+      "hint": "Saat sinyali hattı.",
+      "explanation": "A5 pini I2C saat (SCL) hattıdır."
+    },
+    {
+      "prompt": "HC-SR04 sensöründe yankının dönüş süresini ölçmek için ____() komutu kullanılır.",
+      "answer": "pulseIn",
+      "acceptableAnswers": [
+        "pulseIn",
+        "pulseIn()"
+      ],
+      "hint": "Mikrosaniye darbe süresi ölçer.",
+      "explanation": "pulseIn(echo, HIGH) yankı süresini verir."
+    },
+    {
+      "prompt": "DC motorun ileri-geri yönünü ve hızını kontrol eden L298N devresine ____ sürücü denir.",
+      "answer": "H-köprüsü",
+      "acceptableAnswers": [
+        "H-köprüsü",
+        "H köprüsü",
+        "H-köprü"
+      ],
+      "hint": "4 anahtarlı yön değiştirici.",
+      "explanation": "H-köprüsü motor polaritesini değiştirir."
+    },
+    {
+      "prompt": "Ortamda hareket eden canlıların yaydığı kızılötesi ısı değişimini algılayan sensöre ____ sensörü denir.",
+      "answer": "PIR",
+      "acceptableAnswers": [
+        "PIR",
+        "pir"
+      ],
+      "hint": "Passive Infrared kısaltması.",
+      "explanation": "PIR sensörleri güvenlik sistemlerinde hareket algılar."
+    },
+    {
+      "prompt": "Bluetooth modülü bağlantısında Arduino TX pini modülün ____ pinine bağlanır.",
+      "answer": "RX",
+      "acceptableAnswers": [
+        "RX",
+        "rx"
+      ],
+      "hint": "Çapraz bağlantı.",
+      "explanation": "Verici uç alıcı uca bağlanır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "I2C LCD",
+      "right": "A4 (SDA) ve A5 (SCL) pinleriyle çalışır",
+      "hint": "2 kablolu veri iletişimi"
+    },
+    {
+      "left": "4x4 Keypad",
+      "right": "8 dijital pinle 16 tuşu tarar",
+      "hint": "Satır-sütun matrisi"
+    },
+    {
+      "left": "PIR Sensör",
+      "right": "Kızılötesi hareket algılar",
+      "hint": "Hırsız algılayıcı"
+    },
+    {
+      "left": "HC-SR04",
+      "right": "Ultrasonik mesafe ölçümü yapar",
+      "hint": "Trig ve Echo"
+    },
+    {
+      "left": "Servo Motor",
+      "right": "0°–180° arası açısal konum alır",
+      "hint": "Bariyer/kilit kolu"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "HC-SR04 sensörü ile `Echo` süresi 1000 µs olarak ölçüldüğünde mesafe kaç cm bulunur?",
+      "options": [
+        "8,5 cm",
+        "17 cm",
+        "34 cm",
+        "68 cm"
+      ],
+      "correctIndex": 1,
+      "explanation": "mesafe = (1000 · 0,034) / 2 = 17 cm."
+    },
+    {
+      "question": "I2C LCD ekranın arka ışığı yanıyor ama ekranda yazı görünmüyorsa ilk kontrol edilecek parça hangisidir?",
+      "options": [
+        "I2C modülündeki kontrast ayar potansiyometresi",
+        "Keypad kablosu",
+        "Servo motor",
+        "PIR sensörü"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kontrast ayarı kapalıysa yazılar görünmez."
+    },
+    {
+      "question": "Arduino ile bariyer kapısı açmak için kullanılan servo motoru 90° konumuna getiren komut hangisidir?",
+      "options": [
+        "analogWrite(9, 90);",
+        "bariyer.write(90);",
+        "digitalWrite(9, 90);",
+        "Serial.print(90);"
+      ],
+      "correctIndex": 1,
+      "explanation": "Servo.h kütüphanesinde açı `write(aci)` metoduyla verilir."
+    },
+    {
+      "question": "4x4 tuş takımında 16 tuş için 16 pin yerine 8 pin kullanılabilmesini sağlayan yöntem nedir?",
+      "options": [
+        "I2C protokolü",
+        "4 satır ve 4 sütun matris taraması",
+        "PWM modülasyonu",
+        "Ultrasonik tarama"
+      ],
+      "correctIndex": 1,
+      "explanation": "Satır ve sütun kesişimleri taranarak pin tasarrufu sağlanır."
+    },
+    {
+      "question": "Harici 6 V güç kaynağıyla beslenen DC motor sürücüsünün GND pini Arduino GND'sine bağlanmazsa ne olur?",
+      "options": [
+        "Motor iki kat hızlı döner",
+        "Ortak referans olmadığı için kontrol sinyalleri çalışmaz veya motor kararsız davranır",
+        "LCD ekran renklenir",
+        "Keypad bozulur"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lojik sinyallerin okunabilmesi için ortak GND şarttır."
+    },
+    {
+      "question": "MQ-2 gaz sensörü ilk enerjilendirildiğinde neden hemen kararlı değer vermeyip 1–2 dakika beklenir?",
+      "options": [
+        "İçindeki ısıtıcı elemanın çalışma sıcaklığına ulaşması gerektiği için",
+        "LCD ekranın ısınması için",
+        "Bluetooth bağlantısı için",
+        "Servo motorun dönmesi için"
+      ],
+      "correctIndex": 0,
+      "explanation": "MQ sensörlerindeki SnO₂ algılama elemanı ısıtıcı bobin çalışma sıcaklığına gelince doğru okuma yapar."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Şifreli kapı kilidi uygulamasının çalışma adımlarını sıraya diziniz.",
+      "items": [
+        "4x4 Keypad'den girilen tuşların okunup I2C LCD'de '*' olarak gösterilmesi",
+        "Girilen 4 haneli şifrenin kayıtlı doğru şifreyle karşılaştırılması",
+        "Şifre doğruysa LCD'de 'KAPI ACILDI' yazdırılıp röle/servo kilidin açılması",
+        "3 saniye sonra kilidin tekrar kapanıp ekranın başa dönmesi"
+      ],
+      "explanation": "Tuş okuma -> Doğrulama -> Kilit açma -> Yeniden kilitleme."
+    },
+    {
+      "prompt": "HC-05 Bluetooth modülü ile telefon kontrolü kurulum adımlarını sıraya koyunuz.",
+      "items": [
+        "HC-05 VCC ve GND bağlantısını yapmak (kod yüklerken TX/RX'i boş bırakmak)",
+        "Arduino'ya Serial.read() ile komut alan kodu yüklemek",
+        "Arduino TX -> HC-05 RX ve Arduino RX -> HC-05 TX çapraz bağlantısını yapmak",
+        "Telefondan Bluetooth eşleştirmesi yapıp komut göndererek çıkışı test etmek"
+      ],
+      "explanation": "Besleme -> Kod yükleme -> Çapraz TX/RX -> Eşleştirme ve test."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Mesafeyi İki Katı Gösteren Park/Güvenlik Sensörü",
+      "scenario": "Bir öğrenci HC-SR04 ultrasonik sensör ile kapı yaklaşım alarmı yapıyor. Duvara 50 cm uzaklıktayken LCD ekranda '100 cm' yazıyor.",
+      "question": "Koddaki matematiksel hata nedir?",
+      "options": [
+        "Ses dalgasının gidiş-dönüş süresi ölçüldüğü hâlde formülde 2'ye bölme işlemi unutulmuştur",
+        "I2C adresi yanlıştır",
+        "Keypad satırları terstir",
+        "Servo açısı 180°'dir"
+      ],
+      "correctIndex": 0,
+      "explanation": "mesafe = (sure * 0.034) / 2 formülünde 2'ye bölünmezse mesafe 2 kat çıkar."
+    },
+    {
+      "title": "Bluetooth'tan Veri Alamayan Kapı Kontrolü",
+      "scenario": "Telefon HC-05 Bluetooth modülüne başarıyla bağlanıyor ve veri gönderiyor; ancak Arduino'nun LED'i hiç yanmıyor. Bağlantıda HC-05 TX ucunun Arduino D1 (TX) pinine, RX ucunun D0 (RX) pinine takıldığı görülüyor.",
+      "question": "Bağlantı nasıl düzeltilmelidir?",
+      "options": [
+        "HC-05 TX ucu Arduino RX (D0) pinine, HC-05 RX ucu ise Arduino TX (D1) pinine çapraz bağlanmalıdır",
+        "HC-05 A4'e bağlanmalıdır",
+        "Baud hızı 100 yapılmalıdır",
+        "LCD sökülmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "UART seri haberleşmede TX ile RX uçları çapraz bağlanmalıdır."
+    }
+  ]
+}

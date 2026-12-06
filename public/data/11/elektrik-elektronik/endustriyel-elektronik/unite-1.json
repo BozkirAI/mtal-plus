@@ -1,0 +1,561 @@
+{
+  "id": "11-elektrik-elektronik-endustriyel-elektronik-u1",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Endüstriyel Elektronik",
+  "subjectSlug": "endustriyel-elektronik",
+  "unitNumber": 1,
+  "title": "Endüstriyel Anahtarlama Devreleri ve Arıza Arama",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Endüstriyel Elektronik 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/ENDÜSTRİYEL ELEKTRONİK-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "18-79",
+    "chapter": "1. Öğrenme Birimi: Anahtarlama Devreleri"
+  },
+  "summaryCards": [
+    {
+      "heading": "Arıza Arama Yöntemleri ve Elektronik Malzeme Testleri",
+      "coreIdea": "Elektrik-elektronik sistemlerde arıza, sistemden elemana doğru tümdengelim metodu ve sistematik test noktası (TP) izleme teknikleriyle tespit edilip giderilir.",
+      "detailedExplanation": "Elektrik-elektronik bir sistem kararlı çalışma şartlarının dışına çıkıp bu şartlara geri dönemiyorsa arızalı kabul edilir. Sistematik arıza tespiti; sistem → cihaz → kart (devre) → malzeme (eleman) sırasını izleyen tümdengelim metodu ile yürütülür. İlk ön kontrol her zaman enerji kontrolüdür: şebeke bağlantısı, sigorta sağlamlığı ve batarya doluluğu doğrulanır. Ardından göz, koku ve işitme duyularıyla yanık direnç, kopuk yol, soğuk lehim, şişmiş kondansatör veya yanık kokusu aranır (duyusal kontrol). Daha ileri aşamada bilinen sinyalin devrede nerede bozulduğunu bulmak için test noktaları (TP) üzerinde üç temel sinyal izleme metodu uygulanır: girişten çıkışa izleme, çıkıştan girişe izleme ve en hızlı sınırlandırmayı sağlayan ikiye bölme metodu.\n\nMalzeme düzeyinde arıza doğrulaması için iki ana cihaz grubu kullanılır: komple kartı otomatik test eden ATE (Automatic Test Equipments) sistemleri ve tekil eleman test cihazları. Empedans testi ile elemanların V-I karakteristik eğrileri sağlam referansla karşılaştırılır; LCRmetre bobin, kondansatör ve direnç değerlerini hassas biçimde ölçer; kısa devre testi Vcc ile GND arasındaki hatalı bağlantıyı yakalar; termal test enerji altındaki kartta aşırı ısınan elemanı termal kamera ile açığa çıkarır; BGA gibi bacakları altta kalan karmaşık entegrelerde ise devre içi Boundary-Scan testi ve programlı entegrelerde yazılım yedekleme/yazma işlemleri uygulanır. Onarım aşamasında arızalı eleman yenilenir, kopuk bakır yollar onarılır, çatlak lehimler tazelenir ve kart selülozik tiner veya uygun elektronik temizleyici ile temizlenerek fonksiyonel teste alınır.",
+      "bulletPoints": [
+        "Tümdengelim sırası: Sistem → Cihaz → Kart (Devre) → Eleman (Malzeme).",
+        "Ön kontroller: Önce enerji kontrolü (besleme, sigorta, pil), sonra duyusal kontrol (göz, koku, sıcaklık).",
+        "Üç sinyal izleme metodu: Girişten çıkışa, çıkıştan girişe ve ikiye bölme (ortadaki TP noktasından başlama).",
+        "Test yöntemleri: Empedans testi, LCRmetre, kısa devre testi (Vcc-GND), termal test, fonksiyonel test ve Boundary-Scan (BGA).",
+        "ATE sistemleri komple kartı otomatik test eder; programlı entegrelerde arıza öncesi yedek alınması onarımı hızlandırır."
+      ],
+      "examTip": "İkiye bölme metodunda devrenin ortasındaki TP noktasında sinyal doğruysa arıza orta nokta ile çıkış arasındadır; sinyal yanlış veya yoksa arıza giriş ile orta nokta arasındadır.",
+      "commonMistakes": [
+        "Enerji ve sigorta kontrolü yapmadan doğrudan pahalı entegreleri sökmeye başlamak.",
+        "BGA kılıflı entegreleri standart multimetre probuyla ölçmeye çalışmak (Boundary-Scan gerekir)."
+      ],
+      "realWorldExample": "Bir üretim hattındaki 24 V güç kartı çalışmadığında teknisyen önce giriş sigortasını ve 24 V beslemeyi kontrol eder, ardından orta TP noktasında 5 V regülatör çıkışını ölçerek arızanın giriş doğrultucu katında mı yoksa çıkış sürücü katında mı olduğunu dakikalar içinde sınırlandırır.",
+      "textDiagram": "[Giriş] ---TP1--- [Kat 1] ---TP2 (Orta)--- [Kat 2] ---TP3--- [Çıkış]\n                                |\n                +---------------+---------------+\n                |                               |\n         TP2 Sinyali DOĞRU               TP2 Sinyali YANLIŞ/YOK\n     Arıza: TP2 -> Çıkış arası        Arıza: Giriş -> TP2 arası"
+    },
+    {
+      "heading": "Manyetik Röleli Anahtarlama, Koruma Diyodu ve Mühürleme",
+      "coreIdea": "Manyetik röle, düşük gerilim ve akımlı bir bobinle yüksek akım-gerilimli yükleri galvanik izolasyon sağlayarak kontrol eden elektromanyetik anahtardır.",
+      "detailedExplanation": "Manyetik röle; bobin (A1-A2), yumuşak demir nüve, hareketli palet, gergi yayı ve kontaklardan (COM, NO, NC) oluşur. Bobin ile kontaklar arasında hiçbir elektriksel bağlantı bulunmadığı için röleler kumanda devresi ile güç devresi arasında galvanik (elektriksel) izolasyon sağlar. Bobinler 5 V, 9 V, 12 V, 24 V, 48 V DC veya 110 V–220 V AC gerilimlerde çalışır ve genellikle 5 mA–150 mA akım çeker. Enerjisiz durumda ortak uç (COM) normalde kapalı kontakla (NC) kısa devredir; bobine anma gerilimi uygulandığında oluşan elektromıknatıs paleti çeker ve COM ucu normalde açık kontağa (NO) bağlanır. Röle seçiminde üç gerilim kritik önem taşır: anma gerilimi (nominal çalışma gerilimi), tutma gerilimi (yaklaşık anma geriliminin %70'i) ve bırakma gerilimi (yaklaşık anma geriliminin %10'u; her zaman tutma geriliminden küçüktür).\n\nRöle bobininin enerjisi kesildiğinde manyetik alanın ani sönümü yüksek değerli ters elektromotor kuvvet (ters EMK) üretir. Bu darbe, röleyi süren transistör veya entegreyi bozabilir. Önlemek için bobin uçlarına ters paralel (katodu +Vcc'ye, anodu transistör kollektörüne) 1N4001 gibi bir koruma (damper) diyodu bağlanır. Uygulamada DPDT (çift kutuplu iki konumlu) rölelerle mühürleme devresi kurularak başlatma butonundan el çekilse bile rölenin kendi NO kontağı üzerinden enerjili kalması sağlanır; ayrıca DPDT kontaklarıyla DC motorun kutupları yer değiştirilerek H-köprüsü (ileri-geri yön değiştirme) yapılır.",
+      "bulletPoints": [
+        "Bobin direnci sağlam SPDT/DPDT mini rölelerde genellikle 10 Ω üzerindedir; enerjisizken COM-NC arası 0 Ω ölçülür.",
+        "Tutma gerilimi ≈ %70 × V_anma, bırakma gerilimi ≈ %10 × V_anma (V_tutma > V_bırakma).",
+        "Bobine ters paralel bağlanan damper (koruma) diyodu (ör. 1N4001) kesim anındaki ters EMK'yi sönümler.",
+        "Kontak yüzeyleri oksitlenmeyi azaltmak için platin veya tungsten üzerine gümüş kaplanır.",
+        "Başlıca arızalar: Bobin kopması/kısa devresi, kontak yapışması, kontak oksitlenmesi, yay bozulması ve AC röleye DC verilmesi."
+      ],
+      "examTip": "Röle uçlarını bulurken önce ohmmetre ile 10 Ω üstü direnç gösteren bobin uçları (A1-A2) bulunur; sonra enerjisiz 0 Ω veren COM-NC ve enerjiliyken 0 Ω veren COM-NO belirlenir.",
+      "commonMistakes": [
+        "Koruma diyodunu bobine doğru polarma (ileri yönlü) bağlayarak güç kaynağında kısa devre oluşturmak.",
+        "AC bobinli röleyi DC gerilimle beslemek (endüktif reaktans olmadığı için bobin aşırı akımdan yanar)."
+      ],
+      "realWorldExample": "12 V DC bobinli ve 10 A / 277 V AC kontak etiketli bir röle, mikrodenetleyiciden gelen 15 mA'lik transistörlü kontrol sinyaliyle 220 V AC şebekedeki bir ısıtıcıyı elektriksel olarak yalıtılmış biçimde açıp kapatır.",
+      "textDiagram": "       +12V\n        |\n   +----+----+\n   |        [|] D1 (1N4001 ters paralel)\n  (RL)       |\n   |        [+]\n   +----+----+\n        |\n      C /\nB ----|   TR (BC237)\n      E \\\n        |\n       GND"
+    },
+    {
+      "heading": "BJT Transistörlü Anahtarlama, RC Zaman Sabitesi ve Schmitt Trigger",
+      "coreIdea": "BJT transistör anahtarlama için kesim (açık anahtar) ve doyum (kapalı anahtar) bölgelerinde çalıştırılır; RC devreleriyle zaman gecikmesi, Schmitt Trigger ile gürültüsüz kare dalga elde edilir.",
+      "detailedExplanation": "Entegre devre çıkışları genellikle yaklaşık 20 mA akım sürebildiğinden röle, motor ve yüksek akımlı LED gibi yükleri kontrol etmek için BJT (NPN: BC237, PNP: BC327) transistörler anahtar olarak kullanılır. Transistörün üç çalışma bölgesinden aktif bölge yükseltme, kesim (cut-off) ve doyum (saturasyon) bölgeleri ise anahtarlama içindir. Silisyum NPN transistörde Vbe < 0,7 V ise transistör kesimdedir (Ic = 0 mA, Vce = Vcc, anahtar açık); Vbe ≥ 0,7 V ve yeterli beyz akımı (Ib = Ic / β) sağlandığında transistör doyumdadır (Ic maksimum, Vce ≈ 0 V, anahtar kapalı). Beyz direnci Rb = (Vcc − Vbe) / Ib formülüyle hesaplanır.\n\nTransistör beyzine bağlı R-C devresiyle zaman gecikmeli anahtarlama yapılır. Zaman sabitesi τ = R × C (saniye) olarak hesaplanır. Boş bir kondansatör 1τ sürede kaynak geriliminin %63,2'sine şarj olur, dolu kondansatör 1τ sürede %36,8'ine deşarj olur; tam şarj/deşarj 5τ (%99,33) sürede gerçekleşir. Buton bırakıldıktan bir süre sonra yükü kapatan devrelere Turn Off (merdiven otomatiği), buton bırakıldıktan bir süre sonra yükü çalıştıran devrelere Turn On denir. Yavaş değişen veya gürültülü analog sinyalleri kesin iki seviyeli (0 V / Vcc) kare dalgaya çevirmek için iki farklı eşik gerilimine (üst eşik V1, alt eşik V2; histerezis) sahip Schmitt Trigger devresi kullanılır. Histerezis sayesinde transistör aktif bölgede kararsız kalarak ısınmaz.",
+      "bulletPoints": [
+        "Kesim bölgesi: Vbe < 0,7 V, Ic = 0 mA, Vce = Vcc (açık anahtar).",
+        "Doyum bölgesi: Vbe ≈ 0,7 V, Ic = Vcc / RL, Vce ≈ 0 V (kapalı anahtar); Rb = (Vcc − 0,7) / Ib.",
+        "RC zaman sabitesi: τ = R × C (1τ'da şarj %63,2, deşarj %36,8; tam dolma/boşalma 5τ).",
+        "Turn Off devresi buton bırakıldıktan belirli süre sonra yükü durdurur; Turn On devresi belirli süre sonra yükü başlatır.",
+        "Schmitt Trigger iki ayrı eşik gerilimi (V1 > V2) ile histerezis sağlar ve yavaş değişen/sinüzoidal sinyali temiz kare dalgaya dönüştürür."
+      ],
+      "examTip": "RC hesap sorularında birim dönüşümünü unutma: R mutlaka Ohm (Ω), C mutlaka Farad (F) cinsinden yazılmalıdır. Örnek: 22 kΩ × 1000 μF = 22000 × 0,001 = 22 s; tam şarj 5τ = 110 s.",
+      "commonMistakes": [
+        "μF ve kΩ birimlerini dönüştürmeden çarpıp sonucu yanlış mertebede bulmak.",
+        "Anahtarlama devresinde transistörü aktif bölgede çalıştırarak yüksek Vce × Ic güç kaybıyla ısınmasına yol açmak.",
+        "Beyz akım sınırlama direnci (R1) koymadan beyzi doğrudan Vcc'ye bağlayıp B-E eklemini yakmak."
+      ],
+      "realWorldExample": "Apartman merdiven otomatiğinde butona basıldığında lamba hemen yanar (Turn Off devresi) ve C1 kondansatörü R1 + potansiyometre üzerinden şarj olup TR1 eşik gerilimine ulaştığında TR2 kesime giderek lambayı belirlenen süre sonunda söndürür.",
+      "textDiagram": "RC Şarj Eğrisi (Vc)                 Schmitt Trigger Histerezis\nVc ^                                Çıkış ^\n100%----------- (5τ = %99.3)        Vcc   |     +--------->\n63.2%---* (1τ)                            |     ^    |\n   |  /                              0V   +-----*----v---->\n   | /                                         V2   V1   Giriş\n 0 +----------------> t (s)             (V1: Üst eşik, V2: Alt eşik)"
+    },
+    {
+      "heading": "FET ve MOSFET'li Anahtarlama Devreleri ve Sağlamlık Kontrolü",
+      "coreIdea": "JFET ve MOSFET, drain-source akımını geyt ucundan akım çekmeden yalnızca geyt gerilimiyle kontrol eden yüksek giriş empedanslı alan etkili transistörlerdir.",
+      "detailedExplanation": "BJT akım kontrollü ve düşük giriş empedanslı bir elemanken, FET (Field Effect Transistor) elektrik alanı prensibiyle çalışan, tek kutuplu, yüksek giriş empedanslı ve gerilim kontrollü bir anahtarlama elemanıdır. Üç ucu vardır: Drain (oluk — BJT'deki kollektör), Source (kaynak — emiter) ve Gate (kapı — beyz). FET'ler iki ana aileye ayrılır: JFET (Eklem Alan Etkili Transistör) ve MOSFET (Metal Oksit Yarı İletken Alan Etkili Transistör). JFET'te geyt-kanal arası P-N eklemidir ve ters polariteli geyt gerilimiyle kanal daraltılarak akım kontrol edilir (N-kanalda ok içeri, P-kanalda ok dışarı).\n\nMOSFET'te ise geyt terminali kanaldan ince bir silisyum dioksit (SiO2) yalıtkan tabakasıyla ayrıldığı için giriş empedansı son derece yüksektir ve geytten neredeyse hiç akım akmaz. MOSFET'ler azaltan tip (D-MOSFET: geyt gerilimi yokken D-S iletkendir) ve çoğaltan tip (E-MOSFET: geyt gerilimi yokken D-S yalıtkandır, geyt gerilimi arttıkça D-S akımı artar) olarak ikiye ayrılır; güç anahtarlamada en çok N-kanal E-MOSFET (ör. IRFZ44N) ve P-kanal E-MOSFET (ör. IRF9Z24N) kullanılır. Yalıtkan SiO2 tabakası statik elektriğe (ESD) karşı çok hassas olduğundan MOSFET'e dokunmadan önce topraklama yapılmalı ve topraklı düşük güçlü havya kullanılmalıdır. Ayrıca birçok güç MOSFET'inin D-S arasında ters bağlı tümleşik Schottky damper diyodu bulunur; bu nedenle sağlamlık ölçümünde D-S arasında bir yönde düşük, diğer yönde yüksek direnç (veya diyot yoksa her iki yönde yüksek direnç) görülür, kısa devre görülmemelidir.",
+      "bulletPoints": [
+        "Terminal karşılıkları: Collector → Drain (D), Base → Gate (G), Emitter → Source (S).",
+        "MOSFET'in geyt ucu SiO2 yalıtkan tabakasıyla ayrıldığı için giriş empedansı çok yüksektir ve geyt akımı sıfıra yakındır.",
+        "E-MOSFET (çoğaltan): Vgs = 0 iken kesimde; D-MOSFET (azaltan): Vgs = 0 iken iletimdedir.",
+        "ESD koruması şarttır: Statik elektrik SiO2 yalıtkanını delebilir; pull-down direnci geytin boşta kalıp kendiliğinden tetiklenmesini önler.",
+        "IRFZ44N ile DC motor hız kontrolünde geyt gerilimi (veya PWM) artırılarak D-S akımı ayarlanır; motora ters paralel 1N4007 damper diyodu bağlanır."
+      ],
+      "examTip": "N-kanal E-MOSFET ölçümünde D-G ve S-G arası her iki yönde yüksek dirençtir; (-) prob S'de iken (+) prob önce G'ye sonra D'ye değdirildiğinde geyt kapasitesi şarj olacağı için D-S arası düşük direnç okunur.",
+      "commonMistakes": [
+        "MOSFET'in D-S arasındaki dahili ters damper (body/Schottky) diyodunu arıza sanmak (datasheet kontrol edilmelidir).",
+        "Geyt ucuna pull-down direnci koymayıp el/ortam statik yüküyle MOSFET'in istem dışı iletimde kalmasına sebep olmak."
+      ],
+      "realWorldExample": "12 V DC motor hız kontrol devresinde IRFZ44N N-kanal MOSFET'in geyt ucuna 22 kΩ potansiyometre veya PWM sinyali uygulanarak düşük kontrol gücüyle yüksek motor akımı verimli biçimde sürülür.",
+      "textDiagram": "N-Kanal E-MOSFET (IRFZ44N) Motor Sürücü:\n       +12V\n        |\n   +----+----+\n   |        [|] 1N4007 (Damper)\n  (M)        |\n   |        [+]\n   +----+----+\n        | D\n G  ----||<-+  IRFZ44N\n(POT/   |   | S\n PWM)  [Rpd]+\n        |   |\n       GND GND"
+    },
+    {
+      "heading": "IGBT'li Anahtarlama Devreleri ve 555 ile PWM Dimmer",
+      "coreIdea": "IGBT, MOSFET'in yüksek giriş empedanslı kolay sürülme özelliğini BJT'nin düşük iletim kaybı ve yüksek akım-gerilim kapasitesiyle birleştiren güç yarı iletkenidir.",
+      "detailedExplanation": "Yüksek gerilim ve yüksek akım gerektiren güç elektroniği uygulamalarında tek başına BJT yüksek sürme akımı isterken MOSFET'in iletim direnci yüksek gerilimlerde artar. Bu sınırlamaları aşmak için geliştirilen IGBT (Insulated Gate Bipolar Transistor — Yalıtılmış Kapılı İki Kutuplu Transistör), girişte MOSFET, çıkışta BJT eş değerine sahip üç terminalli (Gate, Collector, Emitter) hibrit bir anahtarlama elemanıdır. Geyt gerilim kontrollü olduğu için kolay sürülür; iletimdeyken kollektör-emiter doygunluk gerilimi düşük olduğundan güç kaybı azdır. İç yapısında N+ tampon katmanı bulunanlara PT (Punch-Through) IGBT, bulunmayanlara NPT (Non-Punch-Through) IGBT adı verilir.\n\nKitaptaki Temrin 12 uygulamasında IXGC16N60C2 IGBT kullanılarak 220 V AC lamba dimmer devresi kurulur. Şebeke gerilimi köprü diyotla (1N5408) doğrulur; IGBT geyt beslemesi gerilim bölücü ve 12 V zener (BZV85C12) ile düzenlenir. 555 entegresiyle üretilen PWM (Darbe Genişlik Modülasyonu) sinyali, 4N35 optokuplör üzerinden galvanik yalıtımla IGBT geytine 0 V / 12 V kare dalga olarak aktarılır. 555 devresinde D7 ve D8 diyotları sayesinde şarj direnci Ra ile t_on, deşarj direnci Rb ile t_off bağımsız ayarlanır ve periyot T = 0,693 × (Ra + Rb) × C sabit kalır. Görev zamanı Duty Cycle = (t_on / T) × 100 olup, Duty Cycle %100'e yaklaştıkça çıkış gerilimi ve lamba parlaklığı artar.",
+      "bulletPoints": [
+        "IGBT terminalleri: Gate (G — MOSFET girişi), Collector (C) ve Emitter (E — BJT çıkışı).",
+        "Avantajları: Yüksek giriş empedansı, düşük Vce(sat) iletim kaybı, yüksek akım-gerilim dayanımı ve hızlı anahtarlama.",
+        "İki yapısal çeşidi: N+ tampon katmanlı PT IGBT ve tampon katmansız NPT IGBT.",
+        "PWM'de periyot T sabittir; görev zamanı Duty Cycle = (t_on / T) × 100 değiştirilerek ortalama çıkış gücü ayarlanır.",
+        "Yüksek gerilimli (220 V AC) IGBT dimmer devresinde 555 kontrol katı ile güç katı 4N35 optokuplörle izole edilir."
+      ],
+      "examTip": "IGBT'nin hangi iki elemanın birleşimi olduğunu ve hangi özelliğini hangisinden aldığını net bil: Giriş (yüksek empedans, gerilim kontrolü) = MOSFET; Çıkış (yüksek akım, düşük iletim kaybı) = BJT.",
+      "commonMistakes": [
+        "IGBT uç isimlerini Drain-Source-Gate sanmak (doğrusu Gate-Collector-Emitter'dır).",
+        "555 PWM devresinde yönlendirme diyotlarını (D7-D8) çıkarıp periyodun sabit kalmasını beklemek."
+      ],
+      "realWorldExample": "Endüstriyel AC motor sürücülerinde (VFD/invertör), kaynak makinelerinde ve kesintisiz güç kaynaklarında (UPS) yüksek güçlü DC barayı yüksek frekanslı PWM ile anahtarlamak için IGBT modülleri kullanılır.",
+      "textDiagram": "IGBT Eş Değeri & PWM Görev Zamanı:\n   C (Collector)                V ^\n   |                              |   +----+      +----+\n  [BJT]                           |   |t_on| t_off|    |\nG--|MOSFET                        +---+    +------+    +--> t\n   |                                  |<---- T ---->| \n   E (Emitter)                  Duty Cycle = (t_on / T) x 100"
+    },
+    {
+      "heading": "Tristörlü (SCR) Anahtarlama, Tetikleme ve Durdurma Yöntemleri",
+      "coreIdea": "Tristör (SCR), PNPN dört katmanlı, tek yönlü akım geçiren ve küçük bir geyt tetikleme akımıyla büyük DC veya AC yükleri kontrol eden yarı iletken anahtardır.",
+      "detailedExplanation": "Tristör (Silicon Controlled Rectifier — SCR), PNPN veya NPNP dört yarı iletken tabakanın birleşiminden oluşan; Anot (A), Katot (K) ve Gate (G) uçlarına sahip güç kontrol elemanıdır. 50 V–8000 V ve 0,4 A–4500 A gibi çok geniş güç aralıklarında üretilir. P-kapılı tristörün iletime geçmesi için anodun (+), katodun (-) doğru polarize edilmesi ve geyt ucuna (+) tetikleme sinyali verilmesi gerekir. DC devrede tristör bir kez tetiklendiğinde, geyt sinyali kesilse bile anot-katot akımı tutma akımının altına düşmediği sürece iletimde (kilitli) kalır. AC devrede ise her yarım periyot sonunda akım sıfırdan geçtiği ve negatif alternansta ters polarma oluştuğu için tristör kendiliğinden kesime gider; dolayısıyla AC'de sadece pozitif alternanslarda (yarım dalga/yarım güç) iletim yapar ve sürekli geyt tetiklemesi gerektirir.\n\nTristörü tetikleme yöntemleri: geyt akımı, izolasyon trafosu, optokuplör, yüksek A-K gerilimi, yüksek sıcaklık ve ışıkla tetiklemedir. DC'de iletimdeki tristörü durdurmak (komütasyon) için seri anahtarla akımı kesme, A-K'ye paralel butonla akımı üzerinden geçirme, kapasitif (tersleyici kondansatörlü) durdurma, rezonansla durdurma veya AC ile durdurma yöntemleri kullanılır. AVOmetre ohm kademesinde sağlam tristörde A-K ve A-G arası her iki yönde yüksek direnç, G-K arası ise bir yönde düşük (kırmızı prob G, siyah prob K), diğer yönde yüksek direnç gösterir.",
+      "bulletPoints": [
+        "Yapısı: PNPN 4 katmanlı, 3 uçlu (Anot, Katot, Gate), tek yönlü kontrollü doğrultucu (ör. BT151).",
+        "DC'de geyt bir kez tetiklendiğinde geyt kesilse de iletimde kalır; kesime sokmak için A-K akımı sıfırlanmalıdır.",
+        "AC'de yalnızca pozitif alternansta iletim yapar; RC faz kaydırma devresiyle tetikleme açısı geciktirilerek yük gücü ayarlanır.",
+        "Durdurma yöntemleri: Seri anahtar, paralel anahtar, kapasitif tersleme, rezonans ve AC alternans değişimi.",
+        "AVOmetre uç tespiti: Sadece G-K arası bir yönde düşük direnç verir (kırmızı prob = G, siyah prob = K); A-K ve A-G her iki yönde yüksek dirençtir."
+      ],
+      "examTip": "Paralel butonla durdurmada butona basılıyken yük akımı butondan geçerek yanmaya devam eder (el çekilince söner); kapasitif durdurmada ise kondansatör ters gerilim uygulayarak tristörü ve yükü anında söndürür.",
+      "commonMistakes": [
+        "DC devrede tristörü kapatmak için yalnızca geyt butonunu bırakmanın yeteceğini sanmak.",
+        "Tristörün AC devrede hem pozitif hem negatif alternansı geçireceğini düşünmek (tek yönlüdür; çift yönlü olan triyaktır)."
+      ],
+      "realWorldExample": "Temrin 15'teki AC faz kaydırmalı BT151 devresinde 22 kΩ potansiyometre ve 1 μF kondansatör, pozitif alternans içindeki tetikleme anını geciktirerek 12 V lambanın parlaklığını kademesiz ayarlar.",
+      "textDiagram": "Tristör (SCR) Ölçüm Özeti (BT151):\n  Anot (A) ----|>|---- Katot (K)\n                |\n             Gate (G)\n  A - K : Her iki yönde MAX (yüksek direnç)\n  A - G : Her iki yönde MAX (yüksek direnç)\n  G - K : (+)G, (-)K -> MIN (düşük) | (-)G, (+)K -> MAX"
+    },
+    {
+      "heading": "Diyak ve Triyaklı AC Anahtarlama ve Dimmer Devreleri",
+      "coreIdea": "Triyak, geytleri ortak iki ters paralel tristörden oluşan çift yönlü AC anahtardır; simetrik tetikleme için çoğunlukla 24–36 V kırılma gerilimli diyak ile sürülür.",
+      "detailedExplanation": "Alternatif akımda her iki alternansta da tam dalga güç kontrolü yapmak için tristör yerine triyak kullanılır. Triyak; Anot 1 (A1), Anot 2 (A2) ve Gate (G) uçlarına sahip, iki tristörün geytleri ortak olacak biçimde ters paralel bağlanmasına eş değer yarı iletken anahtarlama elemanıdır. Pozitif alternansta bir tristör, negatif alternansta diğer tristör iletime geçer; akım sıfırdan geçtiğinde kesime gider ve yeni alternansta tekrar geyt tetiklemesi ister. DC devrede ise tristör gibi davranarak her iki kutup yönünde de tetiklendiğinde iletimde kilitli kalır. Mekanik rölelere kıyasla sessizdir, ark üretmez, bakım gerektirmez ve çok hızlıdır; örneğin 220 V / 10 A'lik bir yükte (2200 W) triyak üzerinde yaklaşık 1,5 V düşer (15 W ısı kaybı) ve uygun soğutucuyla uzun ömürlü çalışır.\n\nTriyak tetiklemede en yaygın eleman diyaktır (ör. DB3). Diyak, iki adet PNPN diyodun ters paralel bağlanmasıyla oluşan, geytsiz, iki uçlu (A1-A2) çift yönlü tetikleme elemanıdır ve kırılma gerilimi 24–36 V aralığındadır. Triyaklı dimmer devresinde (Temrin 17: BT136 + DB3) kondansatör potansiyometre üzerinden şarj olup diyakın kırılma gerilimine ulaştığında diyak aniden iletime geçerek triyak geytine keskin bir tetikleme darbesi gönderir. Potansiyometre değiştirilerek her iki alternansta simetrik faz kaydırma yapılır. AVOmetre ile sağlam triyak ölçümünde G-A1 arası her iki yönde düşük direnç, G-A2 ve A1-A2 arası her iki yönde yüksek direnç gösterir; diyot kademesinde sağlam diyak her iki yönde yüksek direnç gösterir.",
+      "bulletPoints": [
+        "Diyak (DB3): İki uçlu, çift yönlü tetikleme elemanı; kırılma gerilimi 24–36 V; AVOmetre ile her iki yönde yüksek direnç ölçülür.",
+        "Triyak (BT136): A1, A2 ve G uçlu, AC'de her iki alternansta iletim yapan çift yönlü güç anahtarı.",
+        "BT136 pin dizilimi (yazısı önde, soldan sağa): 1 = A1, 2 = A2 (ve gövde), 3 = Gate.",
+        "Sağlam triyak ohmmetre testi: G-A1 arası her iki yönde DÜŞÜK direnç; G-A2 ve A1-A2 arası her iki yönde YÜKSEK direnç.",
+        "Triyaklı dimmerde RC faz kontrolü + diyak sayesinde akkor flamanlı lambalar ve üniversal motorlarda her iki alternansta simetrik güç ayarı yapılır."
+      ],
+      "examTip": "Tristör ile triyakın AVOmetre ölçüm farkını karıştırma: Tristörde G-K sadece TEK yönde düşük direnç verirken, triyakta G-A1 HER İKİ yönde düşük direnç verir.",
+      "commonMistakes": [
+        "Diyakı ohmmetrede her iki yönde sonsuz direnç gösterdiği için açık devre (bozuk) sanmak; diyak ancak 24–36 V üzerinde iletime geçer.",
+        "Yüksek akım çeken triyakı soğutucusuz çalıştırıp ısınma nedeniyle tetikleme karakteristiğinin bozulmasına veya yanmasına yol açmak."
+      ],
+      "realWorldExample": "Evlerdeki 220 V ayarlı lamba anahtarları (dimmer) ve elektrikli süpürge/matkap üniversal motor hız ayar devreleri, BT136 sınıfı bir triyak ve DB3 diyak ikilisiyle faz açısı kontrolü yapar.",
+      "textDiagram": "Triyaklı Dimmer (220V AC Faz Kontrolü):\n220V ~ ---[Lamba]---+---(A2) BT136 (A1)---+--- Nötr\n                    |         | (G)       |\n                 [R1+POT]   [DB3]         |\n                    |         |           |\n                    +---------+---[C1]----+"
+    },
+    {
+      "heading": "Optokuplörler ve Katı Hâl Röleleri (SSR)",
+      "coreIdea": "Optokuplör, girişindeki IR LED ve çıkışındaki foto-alıcı arasında ışınım yoluyla haberleşerek alçak gerilimli kumanda devresi ile yüksek gerilimli güç devresini elektriksel olarak yalıtır.",
+      "detailedExplanation": "Farklı gerilim seviyelerinde çalışan devrelerin (örneğin 5 V mikrodenetleyici ile 220 V şebeke yükünün) doğrudan elektriksel bağlantısı arıza anında kontrol kartını yakar ve can güvenliğini tehlikeye atar. Optokuplör (optik yalıtıcı), tek bir ışık geçirmez kılıf içinde girişte kızılötesi (IR) LED ve çıkışta ışığa duyarlı yarı iletken alıcı bulunduran elemandır. Giriş LED'ine akım uygulandığında yayılan ışık çıkış alıcısını iletime geçirir; böylece elektriksel temas olmadan sinyal aktarılır. Çıkış alıcısına göre dört temel çeşidi vardır: LED-Foto Diyot, LED-Foto Transistör (ör. 4N35), LED-Foto Tristör ve AC yük sürmede çok yaygın olan LED-Foto Triyak (ör. MOC3023 serisi).\n\nOpto-triyak ile güç triyağının tek bir kullanıma hazır endüstriyel modül içinde birleştirilmiş hâline SSR (Solid State Relay — Katı Hâl Rölesi) denir. SSR'ler 3 V–32 V DC gibi düşük kontrol gerilimleriyle 48 V–220 V AC (ve üstü) yükleri anahtarlar; girişteki dahili sabit akım devresi farklı kontrol gerilimlerinde LED'i korur. Hareketli mekanik kontağı olmadığı için SSR'ler çok hızlı çalışır, uzun ömürlüdür, kıvılcım (ark) çıkarmaz, manyetik parazit üretmez ve patlayıcı/tozlu ortamlarda klasik elektromanyetik röle ve kontaktörlere göre büyük üstünlük sağlar.",
+      "bulletPoints": [
+        "Optokuplör yapısı: Girişte IR LED, çıkışta foto-diyot, foto-transistör (4N35), foto-tristör veya foto-triyak (MOC3023).",
+        "Temel görevi: Kumanda ve güç devreleri arasında yüksek gerilimli elektriksel (optik) izolasyon sağlamak.",
+        "4N35 sağlamlık kontrolünde butona basılı değilken çıkış Vce = Vcc, basıldığında Vce ≈ 0 V ölçülür.",
+        "SSR (Katı Hâl Rölesi): 3–32 V DC girişle 48–220 V AC yükleri süren, opto-triyak + güç triyağı tabanlı yarı iletken röledir.",
+        "SSR avantajları: Sessiz, arksız, yüksek hızlı, uzun ömürlü, düşük sürüş akımlı ve manyetik parazitsiz çalışma."
+      ],
+      "examTip": "AC 220 V şebeke yükünü izoleli sürmek için MOC3023 gibi bir opto-triyak tek başına yüksek akımı taşımaz; çıkışına BT136 gibi bir güç triyağının geyt ucu bağlanır (SSR'nin iç mantığı da budur).",
+      "commonMistakes": [
+        "Optokuplörün giriş (5 V) ve çıkış (12 V veya 220 V) şaselerini (GND) birleştirerek optik izolasyonu tamamen bozmak.",
+        "Giriş IR LED'ine seri akım sınırlama direnci bağlamadan besleme vererek optokuplör LED'ini yakmak."
+      ],
+      "realWorldExample": "Temrin 19'da 555 zamanlayıcı entegresi 5 V'luk düşük gerilimli kare dalga üretirken, MOC3023 opto-triyak üzerinden BT136 triyağını tetikleyerek 220 V AC akkor lambayı tam elektriksel yalıtımla flaşör gibi yakıp söndürür.",
+      "textDiagram": "Opto-Triyak (MOC3023) + Güç Triyağı (BT136) İzolasyonu:\n  [5V Kontrol]        || Optik ||        [220V AC Güç]\n  555 --[R]--> (IR LED)  ~ ~ ~>  (Foto-Triyak) --[R]--> Gate (BT136)\n  GND_5V ------|      ||Yalıtım||                       A2 --[Lamba]-- Faz\n                                                        A1 ---------- Nötr"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Tümdengelim Metodu",
+      "definition": "Elektronik arıza tespitinde sistemden cihaza, cihazdan karta ve karttan arızalı elemana doğru kademeli daraltma yaklaşımı.",
+      "note": "Sistematik arıza gidermenin temel prensibidir."
+    },
+    {
+      "term": "Test Noktası (TP)",
+      "definition": "Elektronik kart üzerinde bilinen elektriksel sinyalin veya gerilimin ölçülmesi için bırakılmış ölçüm noktası.",
+      "note": "İkiye bölme ve sinyal izleme metotlarında kullanılır."
+    },
+    {
+      "term": "Damper (Koruma) Diyodu",
+      "definition": "Röle bobini veya motor gibi endüktif yüklere ters paralel bağlanarak kesim anında oluşan yüksek ters EMK'yi sönümleyen diyot.",
+      "note": "Örnek: 1N4001 veya 1N4007; bazı MOSFET'lerde dahili Schottky diyot olarak bulunur."
+    },
+    {
+      "term": "Mühürleme",
+      "definition": "Başlatma butonundan el çekildikten sonra rölenin kendi normalde açık (NO) kontağı üzerinden bobin enerjisini sürdürmesi işlemi.",
+      "note": "Durdurma (NC) butonuna basılıncaya kadar devre aktif kalır."
+    },
+    {
+      "term": "Zaman Sabitesi (τ)",
+      "definition": "R-C seri devrede boş kondansatörün %63,2 dolması veya dolu kondansatörün %36,8 seviyesine inmesi için geçen τ = R × C süresi.",
+      "note": "Tam şarj/deşarj yaklaşık 5τ sürer."
+    },
+    {
+      "term": "Schmitt Trigger",
+      "definition": "Üst ve alt olmak üzere iki farklı eşik gerilimine (histerezis) sahip, yavaş değişen analog sinyalleri keskin kare dalgaya çeviren devre.",
+      "note": "Anahtarlama transistörünün aktif bölgede kararsız kalmasını engeller."
+    },
+    {
+      "term": "IGBT",
+      "definition": "MOSFET'in yalıtılmış yüksek empedanslı kapısı ile BJT'nin düşük kayıplı yüksek akım çıkışını birleştiren üç uçlu güç transistörü.",
+      "note": "PT (N+ tampon katmanlı) ve NPT çeşitleri vardır."
+    },
+    {
+      "term": "Tristör (SCR)",
+      "definition": "PNPN dört katmanlı, anot-katot arası tek yönlü akım geçiren ve geyt tetiklemesiyle iletime geçen kontrollü güç doğrultucusu.",
+      "note": "DC'de tetiklenince kilitli kalır; AC'de her sıfır geçişinde kesime gider."
+    },
+    {
+      "term": "SSR (Katı Hâl Rölesi)",
+      "definition": "İçerisinde opto-triyak ve güç yarı iletkeni barındıran, hareketli kontaksız, arksız ve hızlı çalışan elektronik röle modülü.",
+      "note": "3–32 V DC girişle 48–220 V AC yükleri izoleli kontrol eder."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Rölede tutma gerilimi ve bırakma gerilimi anma geriliminin yaklaşık yüzde kaçıdır?",
+      "back": "Tutma gerilimi yaklaşık %70, bırakma gerilimi yaklaşık %10'udur. Tutma gerilimi her zaman bırakma geriliminden büyüktür.",
+      "hint": "Kontak çekme ve bırakma yüzdeleri",
+      "tag": "Röle"
+    },
+    {
+      "front": "BJT transistör anahtarlama yaparken hangi iki bölgede çalışır ve Vce gerilimleri nedir?",
+      "back": "Kesim bölgesinde (açık anahtar, Vce = Vcc, Ic = 0) ve doyum bölgesinde (kapalı anahtar, Vce ≈ 0 V, Ic maksimum).",
+      "hint": "Aktif bölge yükseltme içindir",
+      "tag": "Transistör"
+    },
+    {
+      "front": "1000 μF kondansatör 22 kΩ direnç üzerinden şarj oluyorsa zaman sabitesi (τ) ve tam dolma süresi (5τ) kaç saniyedir?",
+      "back": "τ = 22000 Ω × 0,001 F = 22 saniye; tam dolma süresi 5τ = 110 saniyedir.",
+      "hint": "τ = R × C",
+      "tag": "Hesaplama"
+    },
+    {
+      "front": "Çoğaltan (E-MOSFET) ile azaltan (D-MOSFET) tip MOSFET arasındaki temel fark nedir?",
+      "back": "E-MOSFET'te geyt gerilimi yokken D-S yalıtkandır (gerilimle iletime geçer); D-MOSFET'te geyt gerilimi yokken D-S iletkendir (gerilimle akım azalır).",
+      "hint": "Vgs = 0 V durumu",
+      "tag": "MOSFET"
+    },
+    {
+      "front": "IGBT'nin üç terminalinin adları nelerdir?",
+      "back": "Gate (Geyt), Collector (Kollektör) ve Emitter (Emiter).",
+      "hint": "Giriş MOSFET, çıkış BJT",
+      "tag": "IGBT"
+    },
+    {
+      "front": "PWM sinyalinde Duty Cycle (görev zamanı) nasıl hesaplanır?",
+      "back": "Duty Cycle = (t_on / T) × 100. Periyot (T) sabitken t_on arttıkça çıkış ortalama gerilimi artar.",
+      "hint": "İletim süresinin periyoda oranı",
+      "tag": "PWM"
+    },
+    {
+      "front": "AVOmetre ohm kademesinde sağlam bir tristörün (SCR) uçları nasıl tespit edilir?",
+      "back": "A-K ve A-G her iki yönde yüksek dirençtir; yalnızca G-K arası bir yönde düşük direnç verir (kırmızı prob = G, siyah prob = K).",
+      "hint": "Tek yönlü düşük direnç hangi iki uç arasında?",
+      "tag": "Tristör"
+    },
+    {
+      "front": "Diyakın kırılma gerilimi aralığı nedir ve triyak devrelerinde ne amaçla kullanılır?",
+      "back": "Kırılma gerilimi 24–36 V aralığındadır; her iki alternansta simetrik ve keskin tetikleme darbesi üretmek için triyakın geyt ucuna bağlanır.",
+      "hint": "DB3 elemanı",
+      "tag": "Triyak-Diyak"
+    },
+    {
+      "front": "Optokuplörde galvanik izolasyon nasıl sağlanır ve MOC3023 hangi tip optokuplördür?",
+      "back": "Girişteki IR LED ile çıkıştaki foto-alıcı arasında elektriksel bağlantı olmadan ışıkla sinyal aktarılır. MOC3023, LED-Foto Triyak tipi optokuplördür.",
+      "hint": "AC dimmer ve flaşör uygulamaları",
+      "tag": "Optokuplör"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Elektronik kartta arıza ararken ilk yapılması gereken işlem, enerji ve sigorta kontrolüdür.",
+      "isTrue": true,
+      "explanation": "Ön kontrollerde önce besleme gerilimi, kablo, sigorta veya pil durumu (enerji kontrolü), ardından duyusal kontrol yapılır."
+    },
+    {
+      "statement": "BGA kılıflı entegrelerin bacakları gövdenin altında kaldığı için arıza tespitinde Boundary-Scan test metodu kullanılır.",
+      "isTrue": true,
+      "explanation": "Ball Grid Array (BGA) entegrelerin lehim kürelerine probla dokunulamadığından devre içi Boundary-Scan testi uygulanır."
+    },
+    {
+      "statement": "Rölenin bırakma gerilimi her zaman tutma geriliminden büyüktür.",
+      "isTrue": false,
+      "explanation": "Tutma gerilimi anma geriliminin yaklaşık %70'i, bırakma gerilimi yaklaşık %10'udur; tutma gerilimi daima bırakma geriliminden büyüktür."
+    },
+    {
+      "statement": "MOSFET transistörler akım kontrollü elemanlar olup yüksek geyt akımı çekerler.",
+      "isTrue": false,
+      "explanation": "MOSFET'ler gerilim kontrollüdür; geyt ucu SiO2 yalıtkanıyla kanaldan ayrıldığı için giriş empedansı çok yüksektir ve geyt akımı neredeyse sıfırdır."
+    },
+    {
+      "statement": "DC devrede bir kez tetiklenen tristör, geyt akımı kesildiğinde hemen kesime gider.",
+      "isTrue": false,
+      "explanation": "DC devrede tristör iletime geçtikten sonra geyt sinyali kesilse bile anot-katot akımı kesilmedikçe iletimde kalmaya devam eder."
+    },
+    {
+      "statement": "Sağlam bir triyakta AVOmetre ohm kademesinde G-A1 uçları arasında her iki yönde de düşük direnç ölçülür.",
+      "isTrue": true,
+      "explanation": "Triyak çift yönlü ters paralel tristör yapısında olduğundan G-A1 arası her iki yönde düşük, G-A2 ve A1-A2 arası her iki yönde yüksek direnç gösterir."
+    },
+    {
+      "statement": "SSR (Katı Hâl Rölesi) hareketli mekanik kontak içermediği için ark oluşturmaz ve klasik rölelerden çok daha hızlı anahtarlama yapar.",
+      "isTrue": true,
+      "explanation": "SSR, opto-triyak ve güç yarı iletkeni kullandığından arksız, sessiz, uzun ömürlü ve yüksek hızlı çalışır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Elektronik kartta bilinen bir sinyalin ölçülüp arızanın sınırlandırıldığı özel noktalara ____ denir.",
+      "answer": "test noktası",
+      "acceptableAnswers": ["test noktası", "TP", "Test Point", "Test Noktası"],
+      "hint": "Kısaltması TP olan kavram.",
+      "explanation": "Test noktaları (TP), sinyal izleme ve ikiye bölme metotlarıyla arızalı katmanı hızla lokalize etmeyi sağlar."
+    },
+    {
+      "prompt": "Röle bobininin enerjisi kesildiğinde oluşan yüksek ters EMK'yi sönümlemek için bobine ters paralel bağlanan elemana ____ diyodu denir.",
+      "answer": "koruma",
+      "acceptableAnswers": ["koruma", "damper", "serbest geçiş", "flyback"],
+      "hint": "Kitapta 'koruma (damper)' olarak adlandırılır.",
+      "explanation": "Ters paralel bağlı 1N4001 gibi koruma (damper) diyodu bobindeki manyetik enerjiyi güvenle sönümleyerek sürücü transistörü korur."
+    },
+    {
+      "prompt": "R-C seri devrede boş bir kondansatörün tam olarak şarj olması için yaklaşık ____ zaman sabitesi kadar süre geçmelidir.",
+      "answer": "5τ",
+      "acceptableAnswers": ["5τ", "5 tau", "5t", "5"],
+      "hint": "%99,33 doluluk oranına karşılık gelen kat sayı.",
+      "explanation": "1τ sonunda %63,2 dolan kondansatör, 5τ sonunda %99,33 seviyesine ulaşarak tam şarj kabul edilir."
+    },
+    {
+      "prompt": "MOSFET'in geyt terminali, kanaldan ____ yalıtkan tabakası ile elektriksel olarak izole edilmiştir.",
+      "answer": "silisyum dioksit",
+      "acceptableAnswers": ["silisyum dioksit", "SiO2", "SiO₂"],
+      "hint": "Kimyasal formülü SiO2'dir.",
+      "explanation": "Silisyum dioksit (SiO2) yalıtkan tabakası MOSFET'e çok yüksek giriş empedansı kazandırır."
+    },
+    {
+      "prompt": "Geytleri ortak iki tristörün ters paralel bağlanmasına eş değer olan ve AC'de her iki yönde akım geçiren anahtarlama elemanına ____ denir.",
+      "answer": "triyak",
+      "acceptableAnswers": ["triyak", "Triyak", "TRIAC"],
+      "hint": "A1, A2 ve G uçlarına sahiptir.",
+      "explanation": "Triyak, AC devrenin hem pozitif hem negatif alternansında iletim yapabilen çift yönlü yarı iletken anahtardır."
+    },
+    {
+      "prompt": "Opto-triyak ile güç triyağının tek bir modülde birleştirilerek 3–32 V DC ile AC yükleri anahtarladığı elemana ____ denir.",
+      "answer": "SSR",
+      "acceptableAnswers": ["SSR", "katı hal rölesi", "katı hâl rölesi", "Solid State Relay"],
+      "hint": "Solid State Relay kısaltması.",
+      "explanation": "SSR (Katı Hâl Rölesi) hareketli parça olmadan yüksek hızda ve arksız anahtarlama sağlar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "LCRmetre",
+      "right": "Bobin, kondansatör ve direnç değerlerini hassas ölçer",
+      "hint": "Pasif eleman test cihazı"
+    },
+    {
+      "left": "DPDT Röle + H-Köprüsü",
+      "right": "DC motorun kutuplarını değiştirerek dönüş yönünü tersler",
+      "hint": "Temrin 3 uygulaması"
+    },
+    {
+      "left": "Schmitt Trigger",
+      "right": "İki eşik gerilimi (histerezis) ile kare dalga üretir",
+      "hint": "Yavaş değişen sinyali dijitalleştirir"
+    },
+    {
+      "left": "E-MOSFET (IRFZ44N)",
+      "right": "Geyt gerilimi yokken yalıtkan, gerilimle iletken olur",
+      "hint": "Çoğaltan tip alan etkili transistör"
+    },
+    {
+      "left": "IGBT (IXGC16N60C2)",
+      "right": "MOSFET girişli, BJT çıkışlı yüksek güçlü anahtar",
+      "hint": "G, C, E terminalleri"
+    },
+    {
+      "left": "Diyak (DB3)",
+      "right": "24–36 V kırılma gerilimli çift yönlü tetikleme elemanı",
+      "hint": "Triyak geytini simetrik tetikler"
+    },
+    {
+      "left": "Optokuplör (4N35 / MOC3023)",
+      "right": "IR LED ve foto-alıcı ile elektriksel izolasyon sağlar",
+      "hint": "Kumanda ve güç katını ayırır"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "İkiye bölme sinyal izleme metodunda devrenin ortasındaki TP noktasında sinyal doğru ölçülüyorsa arıza hangi bölgededir?",
+      "options": [
+        "Giriş ile orta TP noktası arasında",
+        "Orta TP noktası ile çıkış arasında",
+        "Yalnızca şebeke besleme kablosunda",
+        "Devrede arıza yoktur, ölçü aleti hatalıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Orta TP noktasındaki sinyal doğruysa girişten bu noktaya kadar devre sağlam demektir; dolayısıyla arıza orta TP noktası ile çıkış arasında aranmalıdır."
+    },
+    {
+      "question": "12 V anma gerilimli bir manyetik rölenin yaklaşık tutma ve bırakma gerilimleri sırasıyla hangi değerlere en yakındır?",
+      "options": [
+        "1,2 V ve 8,4 V",
+        "8,4 V ve 1,2 V",
+        "12 V ve 6 V",
+        "6 V ve 6 V"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tutma gerilimi anma geriliminin yaklaşık %70'i (12 × 0,70 = 8,4 V), bırakma gerilimi ise yaklaşık %10'udur (12 × 0,10 = 1,2 V)."
+    },
+    {
+      "question": "12 V DC beslemeli bir röle bobini direnci 240 Ω ve sürücü NPN transistörün akım kazancı β = 100 ise transistörü doyuma sokmak için hesaplanan yaklaşık beyz akımı (Ib) ve beyz direnci (Rb) nedir? (Vbe = 0,7 V)",
+      "options": [
+        "Ib = 50 mA, Rb = 226 Ω",
+        "Ib = 0,5 mA, Rb = 22,6 kΩ",
+        "Ib = 5 mA, Rb = 2,26 kΩ",
+        "Ib = 1 mA, Rb = 12 kΩ"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ic = Vcc / RL = 12 / 240 = 50 mA = 0,05 A. Ib = Ic / β = 50 mA / 100 = 0,5 mA = 0,0005 A. Rb = (Vcc − Vbe) / Ib = (12 − 0,7) / 0,0005 = 11,3 / 0,0005 = 22600 Ω = 22,6 kΩ."
+    },
+    {
+      "question": "500 kΩ potansiyometre + 10 kΩ seri direnç ve 1000 μF kondansatörden oluşan Turn On devresinde zaman sabitesi (τ) kaç saniyedir?",
+      "options": [
+        "5,1 s",
+        "51 s",
+        "510 s",
+        "0,51 s"
+      ],
+      "correctIndex": 2,
+      "explanation": "Toplam direnç R = 500 kΩ + 10 kΩ = 510 kΩ = 510000 Ω, C = 1000 μF = 0,001 F. τ = R × C = 510000 × 0,001 = 510 saniye."
+    },
+    {
+      "question": "555 entegreli IGBT dimmer devresinde periyot T = 10 ms ve t_on = 7 ms ise PWM görev zamanı (Duty Cycle) yüzde kaçtır?",
+      "options": [
+        "%30",
+        "%50",
+        "%70",
+        "%85"
+      ],
+      "correctIndex": 2,
+      "explanation": "Duty Cycle = (t_on / T) × 100 = (7 / 10) × 100 = %70 bulunur."
+    },
+    {
+      "question": "AC 12 V devresinde tek bir tristör (BT151) seri bir lamba ile çalıştırıldığında lamba neden tam parlaklıkta değil yaklaşık yarım güçte yanar?",
+      "options": [
+        "Tristör yalnızca negatif alternansta iletime geçtiği için",
+        "Tristör tek yönlü eleman olduğundan yalnızca pozitif alternanslarda iletim yaptığı için",
+        "Tristörün geyt akımı lambadan geçtiği için",
+        "AC gerilimde tristör hiç iletime geçmediği için"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tristör (SCR) tek yönlü kontrollü doğrultucudur; AC'de sadece pozitif alternansta doğru polarize olup iletime geçer, negatif alternansta kesimde kalır."
+    },
+    {
+      "question": "AVOmetre ohm kademesinde sağlam bir N-kanal E-MOSFET'in D-S uçları arasında bir yönde düşük, diğer yönde yüksek direnç okunmasının temel sebebi nedir?",
+      "options": [
+        "MOSFET'in geyt yalıtkanının delinmiş olması",
+        "Drain-Source arasında tümleşik ters bağlı Schottky/damper diyodu bulunması",
+        "MOSFET'in aslında BJT transistör olması",
+        "AVOmetre pilinin bitmiş olması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Birçok güç MOSFET'inde endüktif yüklerin ters indükleme akımını sönümlemek için D-S arasında ters bağlı tümleşik damper (Schottky) diyodu yer alır."
+    },
+    {
+      "question": "4N35 optokuplörlü anahtarlama devresinde girişteki 5 V butona basıldığında çıkış fotoğraf transistörünün Vce gerilimi yaklaşık kaç volt ölçülür?",
+      "options": [
+        "Yaklaşık 0 V (doyum/iletim)",
+        "Çıkış kaynak gerilimi Vcc (12 V)",
+        "İki kaynağın toplamı 17 V",
+        "Negatif -5 V"
+      ],
+      "correctIndex": 0,
+      "explanation": "Butona basıldığında IR LED ışık yayar, çıkıştaki foto-transistör doyuma geçerek kapalı anahtar gibi davranır ve Vce gerilimi yaklaşık 0 V ölçülür."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Elektronik bir kartta sistematik arıza arama ve giderme adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Enerji kontrolü yaparak besleme gerilimi, kablo ve sigortaları doğrula.",
+        "Duyusal kontrol ile yanık eleman, kopuk yol, şişmiş kondansatör ve soğuk lehimleri incele.",
+        "Test noktalarında (TP) sinyal izleme / ikiye bölme metoduyla arızalı katmanı lokalize et.",
+        "Şüpheli elemanı LCRmetre, ohmmetre veya empedans testiyle doğrulayıp değiştir.",
+        "Kartı uygun temizleyiciyle temizleyip enerji vererek fonksiyonel testini tamamla."
+      ],
+      "explanation": "Sistematik arıza giderme en basit ve hızlı ön kontrollerden başlayıp ölçümle yer tespiti, onarım ve fonksiyonel doğrulama ile tamamlanır."
+    },
+    {
+      "prompt": "5 bacaklı tek kutuplu iki konumlu (SPDT) bir rölenin uçlarını AVOmetre ile bulma adımlarını sıraya diziniz.",
+      "items": [
+        "AVOmetreyi ohm (Ω) kademesine al.",
+        "Probları uçlar arasında gezdirerek 10 Ω üzerinde direnç gösteren iki bobin ucunu (A1-A2) belirle.",
+        "Bobine enerji vermeden kalan üç uç arasında 0 Ω gösteren iki ucu (COM ve NC) tespit et.",
+        "Bobine anma gerilimi uygulayarak 0 Ω gösteren yeni çifti (COM ve NO) bul.",
+        "Her iki ölçümde de ortak kalan ucu COM, enerjisiz kapalı olanı NC, enerjili kapalı olanı NO olarak işaretle."
+      ],
+      "explanation": "Önce bobin uçları ayrılır; ardından enerjisiz ve enerjili kontak ölçümlerinin kesişimi ortak ucu (COM) kesin olarak ortaya çıkarır."
+    },
+    {
+      "prompt": "Triyaklı dimmer devresinde AC bir alternans boyunca lambanın yanma sırasını doğru sıraya diziniz.",
+      "items": [
+        "AC şebeke gerilimi sıfırdan yükselmeye başlar ve C1 kondansatörü R1 + potansiyometre üzerinden şarj olur.",
+        "C1 kondansatörü üzerindeki gerilim DB3 diyakın 24–36 V kırılma gerilimine ulaşır.",
+        "Diyak aniden iletime geçerek BT136 triyağının geyt ucuna tetikleme darbesi gönderir.",
+        "Triyak A1-A2 arası iletime geçer ve alternansın kalan kısmında lamba üzerinden akım akar.",
+        "AC gerilim sıfır noktasına ulaştığında triyak kesime gider ve sonraki ters alternansta döngü tekrarlanır."
+      ],
+      "explanation": "Potansiyometrenin ayarı C1'in şarj süresini, dolayısıyla diyakın ve triyağın alternans içindeki tetiklenme açısını (faz kaydırmayı) belirler."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Transistörlü Röle Sürücü Kartında Tekrarlayan Transistör Arızası",
+      "scenario": "Bir atölyede 12 V DC röleyi BC237 NPN transistör ile süren kontrol kartında röle birkaç kez açılıp kapandıktan sonra BC237 transistörü sürekli C-E kısa devresi vererek bozulmaktadır. Yapılan incelemede bobin akımının 45 mA (BC237 sınırları içinde) olduğu, ancak röle bobini uçlarına bağlı olması gereken 1N4001 diyodunun lehimlenmediği görülmüştür.",
+      "question": "BC237 transistörünün kısa sürede bozulmasının temel sebebi nedir ve nasıl giderilir?",
+      "options": [
+        "Röle bobini kesime giderken yüksek ters EMK üretmektedir; bobine ters paralel 1N4001 koruma (damper) diyodu bağlanmalıdır.",
+        "BC237 yalnızca AC devrelerde çalışır; yerine BT136 triyak takılmalıdır.",
+        "12 V besleme röle için çok düşüktür; besleme 24 V'a çıkarılmalıdır.",
+        "Rölenin COM ve NC uçları birbirine lehimlenmelidir."
+      ],
+      "correctIndex": 0,
+      "explanation": "Endüktif yük olan röle bobini enerjisi kesildiğinde yüksek gerilimli ters EMK darbesi üretir. Ters paralel bağlanan damper diyodu bu enerjiyi bobin üzerinde sönümleyerek transistörü korur."
+    },
+    {
+      "title": "Isınan Sensörlü Anahtarlama Devresi",
+      "scenario": "Yavaş değişen bir ortam sensöründen gelen 0–5 V analog sinyal doğrudan bir BJT anahtarlama transistörünün beyzine bağlanmıştır. Ortam eşik değer civarındayken çıkıştaki röle sürekli tıkırdayıp titremekte ve sürücü transistör aşırı ısınmaktadır.",
+      "question": "Bu kararsız titreme ve aşırı ısınma sorununu çözmek için en uygun devre değişikliği hangisidir?",
+      "options": [
+        "Transistörün beyz direncini tamamen çıkarıp kısa devre etmek",
+        "Sensör çıkışı ile sürücü kat arasına iki eşik gerilimine (histerezis) sahip bir Schmitt Trigger devresi eklemek",
+        "Röle yerine bir diyak bağlamak",
+        "Besleme gerilimini 220 V AC'ye çevirmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yavaş değişen analog sinyal transistörü aktif bölgede uzun süre tutarak ısınmaya ve röle titreşimine yol açar. Schmitt Trigger devresi üst ve alt eşik gerilimleriyle (histerezis) çıkışı kesin 0 V veya Vcc seviyesine çeker."
+    },
+    {
+      "title": "220 V AC Flaşör Devresinde Mikrodenetleyici/555 Kartının Hasar Görmesi",
+      "scenario": "Bir öğrenci 555 zamanlayıcı entegresinin 3 numaralı çıkışını doğrudan 220 V AC hattındaki BT136 triyağının geyt ucuna bağlamış ve iki devrenin şaselerini birleştirmiştir. Enerji verildiği anda 555 entegresi yanmıştır.",
+      "question": "555 kontrol katını 220 V AC güç katından güvenli biçimde ayırarak triyağı sürmek için hangi eleman kullanılmalıdır?",
+      "options": [
+        "1000 μF elektrolitik kondansatör",
+        "MOC3023 gibi bir opto-triyak (optokuplör) ile elektriksel izolasyon sağlanmalı ve şaseler kesinlikle birleştirilmemelidir",
+        "BC327 PNP transistör",
+        "Yalnızca 1 kΩ direnç"
+      ],
+      "correctIndex": 1,
+      "explanation": "Alçak gerilimli kontrol devresi (555/MCU) ile 220 V AC güç devresi arasında MOC3023 gibi bir opto-triyak kullanılarak tam optik izolasyon sağlanmalı, iki tarafın toprak hatları ayrı tutulmalıdır."
+    }
+  ]
+}

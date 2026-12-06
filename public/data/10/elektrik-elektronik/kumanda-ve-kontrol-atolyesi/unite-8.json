@@ -1,0 +1,351 @@
+{
+  "id": "10-elektrik-elektronik-kumanda-ve-kontrol-atolyesi-u8",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Kumanda ve Kontrol Atölyesi",
+  "subjectSlug": "kumanda-ve-kontrol-atolyesi",
+  "branches": [
+    "endustriyel-bakim-onarim",
+    "otomasyon-sistemleri"
+  ],
+  "unitNumber": 8,
+  "title": "Pano İçi Kumanda Elemanlarının Kablolar İle Bağlanması",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Kumanda Ve Kontrol Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KUMANDA VE KONTROL ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "256-282",
+    "chapter": "8. Öğrenme Birimi: Pano İçi Kumanda Elemanlarının Kablolar İle Bağlanması"
+  },
+  "summaryCards": [
+    {
+      "heading": "Kaçak Akım Rölesi, Sigorta ve Motor Koruma Şalteri Seçimi",
+      "coreIdea": "Pano girişinde 30 mA hayat koruma veya 300 mA yangın koruma eşikli kaçak akım rölesi, uygun karakteristikli sigortalar ve motor koruma şalterleri yer alır.",
+      "detailedExplanation": "Kumanda ve güç panolarının güvenli çalışması için koruma elemanları devrenin yük karakteristiğine göre seçilir. Otomatik sigortalar (MCB) B, C ve D tipi açma eğrilerine sahiptir: B tipi evsel/aydınlatma yüklerinde (3–5·In ani açma), C tipi endüktif/motor ve priz devrelerinde (5–10·In), D tipi ise yüksek demerajlı büyük motor ve trafolarda (10–20·In) kullanılır. Kaçak akım rölesi (KAR/RCD) ise fazlardan giden akımla nötrden dönen akımın vektörel toplamını toroid akım trafosuyla denetler; 30 mA eşikli KAR insan hayatını, 300 mA eşikli KAR yangın riskini önler. Motor Koruma Şalteri (MKŞ) ise hem ayarlanabilir termik koruma hem de manyetik kısa devre korumasını tek cihazda birleştirir.",
+      "bulletPoints": [
+        "C tipi otomatik sigortalar motor ve kumanda devrelerinde en yaygın kullanılan tiptir.",
+        "30 mA Kaçak Akım Rölesi insan koruması için, 300 mA Kaçak Akım Rölesi ise tesisat yangın koruması için kullanılır.",
+        "Kaçak akım rölesinin çalışma doğruluğu üzerindeki 'Test (T)' butonuna basılarak periyodik olarak kontrol edilir.",
+        "Motor koruma şalterinin (MKŞ) termik akım ayarı motor etiketindeki nominal akım (In) değerine ayarlanır."
+      ],
+      "examTip": "Kumanda panosunda insan hayatını korumak için 30 mA, ana dağıtım/yangın koruması için 300 mA kaçak akım rölesi seçilir.",
+      "commonMistakes": [
+        "Kaçak akım rölesinin çıkışındaki nötrü başka bir devrenin nötrüyle veya toprak barasıyla birleştirmek (KAR sürekli atar).",
+        "Yüksek kalkış akımlı motorda B tipi sigorta kullanıp her kalkışta sigortanın atmasına yol açmak."
+      ],
+      "realWorldExample": "4 kW üç fazlı motorun etiket akımı 8,5 A ise motor koruma şalteri kadranı 8,5 A'e ayarlanır ve kumanda/güç güvenliği tek şalterde sağlanır.",
+      "textDiagram": "[Ana Şalter] ──► [KAR (30mA/300mA)] ──► [C Tipi Sigorta / MKŞ] ──► [Kontaktör] ──► [Motor]"
+    },
+    {
+      "heading": "Kablo Renk Kodları, Pabuç-Yüksük Çakma ve Numaralandırma",
+      "coreIdea": "Çok telli kabloların uçlarına mutlaka kablo yüksüğü veya kablo pabucu sıkılır; her iletken renk koduna uyularak kablo numarasıyla etiketlenir.",
+      "detailedExplanation": "Pano içi kablolamada esneklik ve titreşim dayanımı için çok telli (H05V-K / H07V-K) bakır kablolar kullanılır. Çok telli kablo ucu doğrudan klemens vidasının altına sıkılırsa teller dağılır, temas alanı küçülür ve gevşeyerek ark/ısınma yapar; bu yüzden kablo kesitine uygun izoleli kablo yüksüğü (ferrule) veya pabuç yüksük pensesiyle sıkılmalıdır. Standart kablo renkleri: L1-L2-L3 fazlar (Kahverengi, Siyah, Gri), Nötr (Mavi), Koruma Toprağı PE (Sarı-Yeşil), AC kumanda fazı (Kırmızı veya Siyah), 24 V DC kumanda (+24 V Koyu Mavi, 0 V Beyaz/Mavi-Beyaz). Bakımı kolaylaştırmak için kablonun her iki ucuna da şema numarasına uygun kablo numaratörleri geçirilir.",
+      "bulletPoints": [
+        "Çok telli kablolar yüksüksüz veya pabuçsuz klemense bağlanmamalıdır.",
+        "Yüksük pensesi kablo kesitine uygun sıkma yaparak tel kopmasını ve gevşemeyi önler.",
+        "Sarı-yeşil renk yalnızca koruma topraklaması (PE) için kullanılır; asla faz veya nötr yapılmaz.",
+        "Kablo numaratörleri şemadaki hat numaralarıyla birebir eşleşmelidir."
+      ],
+      "examTip": "Pano içinde çok telli kablo uçlarının vida altında dağılıp kısa devre ve ısınma yapmasını önleyen eleman kablo yüksüğüdür.",
+      "commonMistakes": [
+        "Yüksük pensesi yerine yan keski veya penseyle yüksüğü ezerek gevşek bağlantı bırakmak.",
+        "Aynı klemens yuvasına ikili (çiftli) yüksük kullanmadan iki kalın kabloyu sıkıştırmaya çalışmak."
+      ],
+      "realWorldExample": "Vibrasyonlu bir elek makinesinin panosunda yüksüksüz bağlanan kontaktör ucu zamanla gevşer, ark yaparak kontaktör plastik gövdesini eritir.",
+      "textDiagram": "[Çok Telli Kablo] ──► [Soyma] ──► [Numaratör Geçirme] ──► [Kablo Yüksüğü + Sıkma Pensesi] ──► [Klemens Bağlantısı]"
+    },
+    {
+      "heading": "Kabloların Düzenlenmesi, Spiral Sarım ve Son Testler",
+      "coreIdea": "Pano kabloları taraklı kanallar içinde düzenlenir, kapak geçişlerinde kablo bağı ve spiral ile toplanır; enerji vermeden önce soğuk testler yapılır.",
+      "detailedExplanation": "Tüm elemanlar kablolandıktan sonra kablolar kanal dışına taşmayacak şekilde düzenlenir; kapak butonlarına giden kablolar kablo bağlarıyla demetlenip spiral koruyucu içine alınır ve kablo bağı uçları keskin kalmayacak şekilde sıfır kesilir. Enerji verilmeden önce mutlaka 'soğuk testler' (enerjisiz kontroller) yapılır: tüm vidaların tork/sıkılık kontrolü, şemaya göre kablo takibi, fazlar arası ve faz-toprak arası kısa devre testi (buzzer/ohmmetre). Ardından önce kumanda sigortası açılarak kontaktörlerin çekme-bırakma ve kilitleme senaryoları test edilir; her şey doğruysa güç sigortası açılarak motor bağlantısı ve akım değerleri kontrol edilir.",
+      "bulletPoints": [
+        "Kablo bağlarının (plastik kelepçe) kesilen uçları eli kesmeyecek şekilde sıfır (flush) kesilmelidir.",
+        "Enerji vermeden önce faz-faz ve faz-toprak arası kısa devre ölçümü zorunludur.",
+        "İlk enerjilendirmede önce kumanda devresi test edilir, ardından güç devresine enerji verilir.",
+        "Pano içi şeması ve etiket listesi pano cebinde bulundurulmalıdır."
+      ],
+      "examTip": "Yeni kurulan panoya enerji vermeden önce yapılacak en kritik işlem, multimetre ile faz-faz ve faz-toprak arasında kısa devre olmadığını doğrulamaktır.",
+      "commonMistakes": [
+        "Kısa devre kontrolü yapmadan doğrudan ana şalteri kaldırıp yüksek kısa devre akımıyla kontaktörleri yakmak.",
+        "Test sırasında aynı anda hem kumanda hem güç devresini açarak yanlış bağlantıda motorun tehlikeli hareket etmesine sebep olmak."
+      ],
+      "realWorldExample": "Atölyede kurulan Yıldız-Üçgen panoda ilk önce güç sigortası kapalı tutulup kumanda sigortası açılır; K1+K2'nin çekip 5 sn sonra K2'nin düşüp K3'ün çektiği gözlemlendikten sonra güç devresi açılır.",
+      "textDiagram": "Devreye Alma: [Sıkılık Kontrolü] ─► [Kısa Devre Testi] ─► [Kumanda Testi (Güç Kapalı)] ─► [Güç & Akım Testi]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Kablo Yüksüğü",
+      "definition": "Çok telli kabloların ucuna geçirilip sıkılarak tel dağılmasını ve gevşek teması önleyen metal borucuklu bağlantı elemanı."
+    },
+    {
+      "term": "Kaçak Akım Rölesi (KAR)",
+      "definition": "Devreye giren ve çıkan akımlar arasındaki farkı algılayarak 30 mA (hayat) veya 300 mA (yangın) eşiğinde devreyi açan koruma cihazı."
+    },
+    {
+      "term": "Motor Koruma Şalteri (MKŞ)",
+      "definition": "Bir motoru hem aşırı yüke (termik) hem de kısa devreye (manyetik) karşı koruyan ve açıp kapatan kombine şalter."
+    },
+    {
+      "term": "C Tipi Sigorta",
+      "definition": "Nominal akımının 5–10 katında ani manyetik açma yapan, motor ve endüktif yük devrelerine uygun otomatik sigorta."
+    },
+    {
+      "term": "Kablo Numaratörü",
+      "definition": "Kablo uçlarına geçirilerek elektrik şemasındaki hat numarasını gösteren ve arıza takibini kolaylaştıran etiket."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "İnsan hayatını korumak için ve yangın koruması için seçilen kaçak akım rölesi eşikleri nelerdir?",
+      "back": "İnsan hayatı koruması: 30 mA; yangın koruması: 300 mA."
+    },
+    {
+      "front": "Çok telli pano kablolarının ucuna neden kablo yüksüğü sıkılır?",
+      "back": "Klemens vidasının altında bakır tellerin dağılmasını, kesilmesini ve gevşeyip ark/ısınma yapmasını önlemek için."
+    },
+    {
+      "front": "Standart pano kablolamasında Mavi ve Sarı-Yeşil renkler neyi temsil eder?",
+      "back": "Mavi: Nötr (N), Sarı-Yeşil: Koruma Topraklaması (PE)."
+    },
+    {
+      "front": "Yeni kablolanmış bir panoya enerji verirken neden önce sadece kumanda sigortası açılır?",
+      "back": "Kumanda mantığını (mühürleme, kilitleme, zamanlama) motor dönmeden güvenle test etmek için."
+    },
+    {
+      "front": "B, C ve D tipi otomatik sigortalardan motor ve kumanda panolarında en yaygın hangisi kullanılır?",
+      "back": "C tipi (5–10·In ani açma karakteristiğiyle motor kalkış akımına dayanıklıdır)."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Çok telli kabloları yüksük kullanmadan doğrudan klemens vidasının altına sıkmak zamanla gevşemeye ve ısınmaya yol açar.",
+      "isTrue": true,
+      "explanation": "Vida döndükçe ince telleri keser ve dağıtır; yüksük sıkı ve kalıcı temas sağlar."
+    },
+    {
+      "statement": "Kaçak akım rölesinin çalışma testi yalnızca nötr kablosunu toprağa değdirerek yapılmalıdır.",
+      "isTrue": false,
+      "explanation": "Test için cihaz üzerindeki 'T' (Test) butonu veya özel tesisat test cihazı kullanılır."
+    },
+    {
+      "statement": "Sarı-yeşil renkli kablo yalnızca koruma topraklaması (PE) hattı için kullanılabilir.",
+      "isTrue": true,
+      "explanation": "Sarı-yeşil rengin faz veya nötr olarak kullanılması ağır iş güvenliği ihlalidir."
+    },
+    {
+      "statement": "Yeni kurulan panoda enerji verilmeden önce fazlar arası ve faz-toprak arası kısa devre testi yapılmalıdır.",
+      "isTrue": true,
+      "explanation": "Soğuk test ile kısa devreler enerji verilmeden yakalanır."
+    },
+    {
+      "statement": "Motor koruma şalterinin (MKŞ) akım ayar kadranı motorun nominal akımının 3 katına ayarlanmalıdır.",
+      "isTrue": false,
+      "explanation": "Termik koruma kadranı motor etiketindeki nominal akım (In) değerine ayarlanır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Çok telli kabloların klemens altında dağılmasını önlemek için uçlarına ____ sıkılır.",
+      "answer": "yüksük",
+      "acceptableAnswers": [
+        "yüksük",
+        "kablo yüksüğü",
+        "Yüksük"
+      ],
+      "hint": "Yüksük pensesiyle sıkılan borucuklu uç.",
+      "explanation": "Kablo yüksüğü kaliteli elektriksel temas sağlar."
+    },
+    {
+      "prompt": "İnsan hayatını elektrik çarpmasından korumak için ____ mA eşikli kaçak akım rölesi kullanılır.",
+      "answer": "30",
+      "acceptableAnswers": [
+        "30",
+        "30 mA"
+      ],
+      "hint": "Yangın koruması 300 mA, hayat koruması ... mA.",
+      "explanation": "30 mA insan vücudu için kritik güvenlik eşiğidir."
+    },
+    {
+      "prompt": "Elektrik panolarında yalnızca koruma topraklaması (PE) için kullanılabilen kablo rengi ____ renktir.",
+      "answer": "sarı-yeşil",
+      "acceptableAnswers": [
+        "sarı-yeşil",
+        "sarı yeşil",
+        "Sarı-yeşil"
+      ],
+      "hint": "Çift renkli koruma iletkeni.",
+      "explanation": "Sarı-yeşil evrensel koruma toprağı rengidir."
+    },
+    {
+      "prompt": "Hem aşırı yük hem de kısa devre korumasını tek gövdede birleştiren şaltere ____ şalteri denir.",
+      "answer": "motor koruma",
+      "acceptableAnswers": [
+        "motor koruma",
+        "MKŞ",
+        "Motor koruma"
+      ],
+      "hint": "Kısaltması MKŞ.",
+      "explanation": "Motor koruma şalteri termik ve manyetik koruma sağlar."
+    },
+    {
+      "prompt": "Arıza takibini kolaylaştırmak için kabloların her iki ucuna şemaya uygun ____ geçirilir.",
+      "answer": "numaratör",
+      "acceptableAnswers": [
+        "numaratör",
+        "etiket",
+        "kablo numaratörü"
+      ],
+      "hint": "Rakamlı/harfli kablo etiketi.",
+      "explanation": "Kablo numaratörleri bakım süresini kısaltır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "30 mA KAR",
+      "right": "İnsan hayatını çarpılmaya karşı korur",
+      "hint": "Hayat koruma eşiği"
+    },
+    {
+      "left": "300 mA KAR",
+      "right": "Tesisatta kaçak akım yangınını önler",
+      "hint": "Yangın koruma eşiği"
+    },
+    {
+      "left": "Kablo Yüksüğü",
+      "right": "Çok telli kablo ucunu klemense uygun hâle getirir",
+      "hint": "Sıkma pensesiyle takılır"
+    },
+    {
+      "left": "Motor Koruma Şalteri",
+      "right": "Termik ve manyetik korumayı birlikte yapar",
+      "hint": "MKŞ"
+    },
+    {
+      "left": "Spiral Kablo Koruyucu",
+      "right": "Kapak geçişindeki kabloları bir arada korur",
+      "hint": "Esnek demet kılıfı"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Pano içi bağlantılarda çok telli kablo ucuna yüksük sıkılmadan doğrudan klemense bağlanırsa hangi sorun ortaya çıkar?",
+      "options": [
+        "Kablo akım kapasitesi artar",
+        "Teller dağılır, temas direnci artar, ısınma ve gevşeme oluşur",
+        "Gerilim yükselir",
+        "Sigorta akımı düşer"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dağılan ince teller hem komşu klemense kısa devre yapabilir hem de gevşek temastan ısınır."
+    },
+    {
+      "question": "Motorlu bir kumanda devresinin ana beslemesinde ani demeraj akımından dolayı gereksiz yere atmaması için hangi tip otomatik sigorta seçilmelidir?",
+      "options": [
+        "B tipi",
+        "C veya D tipi",
+        "Z tipi",
+        "Sadece ince tel"
+      ],
+      "correctIndex": 1,
+      "explanation": "C tipi (5-10·In) ve D tipi (10-20·In) sigortalar motor kalkış akımlarına dayanıklıdır."
+    },
+    {
+      "question": "Kaçak akım rölesi (KAR) çıkışındaki nötr hattı yanlışlıkla toprak barasına değerse ne olur?",
+      "options": [
+        "Hiçbir şey olmaz",
+        "KAR enerjilendiği anda (veya yük çekildiğinde) hemen açar",
+        "Motor hızlanır",
+        "Voltaj 400 V'a çıkar"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nötr akımının bir kısmı topraktan döneceği için KAR fark algılayıp devreyi açar."
+    },
+    {
+      "question": "Kablolanmış bir panoyu ilk kez devreye alırken doğru test sırası nasıldır?",
+      "options": [
+        "Önce güç sigortasını açıp sonra kısa devre bakmak",
+        "Enerjisiz kısa devre/sıkılık testi -> Sadece kumanda sigortası ile test -> Güç sigortası ile yük testi",
+        "Doğrudan tüm şalterleri kaldırmak",
+        "Önce motoru söküp sonra ölçmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aşamalı devreye alma olası bir kablolama hatasında büyük hasarı önler."
+    },
+    {
+      "question": "Aynı klemens noktasına iki adet çok telli kablo girilmesi gerekiyorsa en uygun bağlantı yöntemi hangisidir?",
+      "options": [
+        "Kabloları birbirine burup çıplak sıkmak",
+        "İkili (ikiz/twin) kablo yüksüğü kullanmak",
+        "Birini bantlayıp dışarıda bırakmak",
+        "Klemensi kırmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "İkili yüksük iki kablonun aynı yuvada eşit ve güvenli şekilde sıkılmasını sağlar."
+    },
+    {
+      "question": "Motor koruma şalterinin (MKŞ) üzerindeki termik ayar kadranı neye göre ayarlanır?",
+      "options": [
+        "Pano ağırlığına göre",
+        "Motor etiketindeki nominal çalışma akımına (In) göre",
+        "Kablo rengine göre",
+        "Şebeke frekansına göre"
+      ],
+      "correctIndex": 1,
+      "explanation": "Motorun aşırı akımdan yanmaması için nominal anma akımı ayarlanır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir kumanda kablosunu klemense bağlama hazırlık adımlarını sıraya koyunuz.",
+      "items": [
+        "Kabloyu kanal içinde uygun pay bırakarak kesmek",
+        "Kablo ucunu yüksük boyu kadar (yaklaşık 8–10 mm) sıyırmak",
+        "Kabloya şemaya uygun numaratör geçirip ucuna yüksük takmak",
+        "Yüksük sıkma pensesiyle sıkıp klemens vidasına sağlamca bağlamak"
+      ],
+      "explanation": "Kesme, soyma, numaratör/yüksük ve sıkma sırası düzgün bağlantı sağlar."
+    },
+    {
+      "prompt": "Kablolaması bitmiş bir kumanda panosunu ilk kez devreye alma adımlarını sıraya diziniz.",
+      "items": [
+        "Tüm klemens vidalarının sıkılığını ve şemaya uygunluğu gözle/elle kontrol etmek",
+        "Enerji yokken faz-faz ve faz-toprak arası kısa devre testi yapmak",
+        "Güç sigortası kapalıyken kumanda sigortasını açıp röle/kontaktör senaryosunu test etmek",
+        "Güç sigortasını açarak motorun yönünü ve çektiği akımı ölçmek"
+      ],
+      "explanation": "Enerjisiz kontrol -> Kumanda testi -> Güç testi en güvenli devreye alma yöntemidir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Devreye Alındığında Sürekli Atan Kaçak Akım Rölesi",
+      "scenario": "Yeni toplanan kumanda panosunda ana sigorta ve 30 mA kaçak akım rölesi (KAR) açıldığında, kumanda trafosu/sinyal lambaları devreye girer girmez KAR anında atıyor. Ölçümde gövdeye kaçak bulunmuyor ancak nötr kablolarının KAR öncesi ve sonrası aynı ortak baraya bağlandığı görülüyor.",
+      "question": "KAR'ın atmasının sebebi ve çözümü nedir?",
+      "options": [
+        "KAR bozuktur",
+        "KAR çıkışındaki nötr, KAR girişindeki nötrle ortak barada birleştiği için akım dengesizliği oluşmaktadır; KAR çıkışı için ayrı bir nötr barası kullanılmalıdır",
+        "Yüksükler küçüktür",
+        "C tipi sigorta yerine B tipi takılmalıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kaçak akım rölesinden geçen fazın nötrü mutlaka aynı rölenin çıkış nötrüne dönmelidir; ortak nötr barası kullanılırsa röle sürekli atar."
+    },
+    {
+      "title": "Kontaktör Ucu Eriyen Pano",
+      "scenario": "Bir pompa panosunda 3 kW motoru süren kontaktörün L1 çıkış klemensinin plastik gövdesinin eridiği ve kablo izolasyonunun karardığı tespit ediliyor. İncelemede çok telli kablonun yüksüksüz bağlandığı ve birkaç telinin gevşediği görülüyor.",
+      "question": "Bu arızayı kalıcı olarak önlemek için ne yapılmalıdır?",
+      "options": [
+        "Kablo ucu yanmış kısım kesilerek temiz bakıra uygun kesitte kablo yüksüğü sıkılmalı ve hasarlı kontaktör değiştirilmelidir",
+        "Sadece elektrik bandı sarılmalıdır",
+        "Sigorta değeri büyütülmelidir",
+        "Topraklama sökülmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gevşek ve yüksüksüz bağlantı yüksek temas direnci ve ark oluşturarak klemensi eritir; yüksük ve torklu sıkma şarttır."
+    }
+  ]
+}

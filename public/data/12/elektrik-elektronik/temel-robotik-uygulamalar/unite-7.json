@@ -1,0 +1,391 @@
+{
+  "id": "12-elektrik-elektronik-temel-robotik-uygulamalar-u7",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Temel Robotik Uygulamalar",
+  "subjectSlug": "temel-robotik-uygulamalar",
+  "unitNumber": 7,
+  "title": "Altı Ayaklı Robot Projesi",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Temel Robotik Uygulamalar 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TEMEL ROBOTİK UYGULAMALAR_11-12 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "184-209",
+    "chapter": "7. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Altı Ayaklı Robotların Biyomimetik Yapısı, Tripod Yürüyüş ve Kinematik",
+      "coreIdea": "Doğadaki böceklerden esinlenen altı ayaklı robotlar 'tripod yürüyüş' sayesinde her an en az üç ayağıyla yere basarak engebeli arazide yüksek statik denge sunar; hareket analizinde ileri ve ters kinematik kullanılır.",
+      "detailedExplanation": "Altı ayaklı (heksapod) robotlar, böceklerin hareket biçimini taklit eden biyomimetik robotlardır. Böceklerin yürürken her adımda üç ayağını yerde destek olarak tutup diğer üç ayağını havada ileri taşıması 'tripod (üçayak) yürüyüş' olarak adlandırılır. Üç nokta geometrik olarak kararlı bir destek düzlemi (üçgen) oluşturduğundan altı ayaklı robotlar iki veya dört ayaklı robotlara kıyasla devrilmeye karşı çok daha dayanıklıdır; taşlı, çukurlu, enkazlı ve kaygan arazilerde tekerlekli araçların geçemediği engelleri aşabilir. Bu nedenle araştırma-kurtarma, eğitim, endüstriyel küçük yük taşıma ve uzay gezegen keşiflerinde kullanılırlar. Çok eklemli yürüyen robotların hareketi 'Robot Kinematiği' ile matematiksel olarak incelenir: (1) İleri Kinematik: Robotun eklem (servo) açıları bilindiğinde ayak ucunun (veya robot kol tutucusunun) uzaydaki konumunun hesaplanmasıdır. (2) Ters Kinematik: Ayak ucunun basması gereken hedef koordinat bilindiğinde o noktaya ulaşmak için eklem servolarının hangi açılara gitmesi gerektiğinin hesaplanmasıdır. Kinematik sayesinde tüm ayakların eş zamanlı ve dengeli adım atması sağlanır.",
+      "bulletPoints": [
+        "Tripod yürüyüş: Her adımda 3 ayak yere basarak destek üçgeni oluştururken diğer 3 ayak havada hareket eder.",
+        "Altı ayaklı yapı iki ve dört ayaklı robotlara göre çok yüksek statik denge ve engebeli arazi uyumu sağlar.",
+        "İleri kinematik: Eklem (servo) açıları bilinen robotun uç nokta konumunun hesaplanmasıdır.",
+        "Ters kinematik: Uç noktanın hedef konumu bilindiğinde gereken eklem (servo) açılarının hesaplanmasıdır.",
+        "Kullanım alanları: Tehlikeli dar alan/enkaz araştırması, eğitim, küçük endüstriyel taşıma ve uzay keşifleri."
+      ],
+      "examTip": "İleri Kinematik ile Ters Kinematik ayrımını net kodla: 'Açılar biliniyor -> Uç konum bulunuyor = İleri Kinematik'; 'Uç hedef konum biliniyor -> Eklem açıları bulunuyor = Ters Kinematik'!",
+      "commonMistakes": [
+        "İleri kinematik ile ters kinematiği birbirine karıştırmak (hedef noktadan açı hesaplamak TERS kinematiktir).",
+        "Altı ayaklı bir robotun yürüyebilmesi için mutlaka 18 adet servo motor gerektiğini sanmak (akıllı mekanik mafsal ve tek parça orta ayak tasarımıyla MEB projesinde yalnız 3 servo motorla 6 ayak yürütülebilmektedir)."
+      ],
+      "realWorldExample": "Deprem sonrası dar enkaz boşluklarına tekerlekli araçlar giremediğinde tripod yürüyüşlü altı ayaklı keşif robotu molozlar üzerinden devrilmeden ilerleyip termal kamerayla canlı taraması yapar.",
+      "textDiagram": "+--------------------------------------------------------------+\n|         İLERİ KİNEMATİK vs. TERS KİNEMATİK & TRİPOD          |\n+--------------------------------------------------------------+\n|  İLERİ KİNEMATİK : Eklem Açıları (θ1,θ2) ──> Uç Konum (x,y)  |\n|  TERS KİNEMATİK  : Hedef Konum (x,y)     ──> Eklem Açıları   |\n+--------------------------------------------------------------+\n|  TRİPOD YÜRÜYÜŞ  : [3 Ayak Yerde Destek] + [3 Ayak Havada]   |\n|                    -> Engebeli arazide devrilmeden yürüyüş!  |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "3 Servo Motorla 6 Ayak Mekanizması ve İleri-Geri-Sağ-Sol Yürüyüş Fazları",
+      "coreIdea": "MEB projesinde 3 adet MG995 metal dişli servo motor (sol, sağ ve orta), mafsallı ön-arka ayak bağlantıları ve tek parçalı orta ayak sayesinde 2 fazlı ileri/geri ve 4 fazlı sağ/sol tripod yürüyüş üretir.",
+      "detailedExplanation": "MEB 7. Öğrenme Birimi'nin özgün mühendislik tasarımı, az sayıda motorla (yalnız 3 adet büyük boy metal dişli MG995 servo motor) tam dengeli altı ayaklı yürüyüş üretmeye dayanır. Şasi ve ayak parçaları 3 mm pleksi (akrilik) levhadan lazer kesimle (10 mm referans dairesi ölçeklemesiyle) üretilir ve eklemler gevşemeyi önleyen M4 fiberli somunlarla (ne aşırı sıkı ne gevşek!) birleştirilir. Mekanik bağlantı düzeni şöyledir: Sol ön ayak (1) ile sol arka ayak (3) mafsalla birbirine bağlıdır ve 'Sol Servo' (D3) ikisini birden ileri-geri sürer. Sağ ön ayak (4) ile sağ arka ayak (6) mafsalla bağlıdır ve 'Sağ Servo' (D4) ikisini birden sürer. Orta ayaklar (2 ve 5) ise tek parça bir tahterevalli gibi 'Orta Servo' (D2) tarafından eğilir: Orta servo sağa (`OrtaSag = 95°`) yattığında 5 numaralı sağ orta ayak yere basarak 4 ve 6 numaralı ayakları havaya kaldırır (bu sırada 1 ve 3 yerdedir); orta servo sola (`OrtaSol = 80°`) yattığında ise 2 numaralı sol orta ayak yere basarak 1 ve 3'ü havaya kaldırır (bu sırada 4 ve 6 yerdedir). Hareket fazları: İleri gidiş 2 fazdır — Faz 1'de 5 yere basar, 4-6 havada ileri, 1-3 yerde geri iter (`ServoGonder(OrtaSag, SolG, SagI)`); Faz 2'de 2 yere basar, 1-3 havada ileri, 4-6 yerde geri iter (`ServoGonder(OrtaSol, SolI, SagG)`). Geri gidiş bunun tam tersi 2 fazdır. Sağa ve sola dönüşler ise 4'er fazlı adım dizisiyle robotun gövdesini yerinde veya yay çizerek döndürür.",
+      "bulletPoints": [
+        "Yalnız 3 adet MG995 metal dişli servo motorla 6 ayak kontrol edilir: Orta (D2), Sol (D3), Sağ (D4).",
+        "Sol ön (1) ve sol arka (3) mafsalla Sol Servoya; sağ ön (4) ve sağ arka (6) mafsalla Sağ Servoya bağlıdır.",
+        "Tek parça orta ayaklar (2 ve 5) Orta Servo ile eğilerek sırayla sağ (4-6) veya sol (1-3) ayak çiftini havaya kaldırır.",
+        "İleri ve geri yürüyüş 2 fazlı, sağa ve sola dönüşler ise 4 fazlı servo açı dizileriyle gerçekleştirilir.",
+        "Eklemlerde kullanılan M4 fiberli somunlar gevşemeyi önler; sürtünme yaratmayacak dengeli torkla sıkılmalıdır."
+      ],
+      "examTip": "3 servo - 6 ayak mantığını net bil: Orta servo gövdeyi hafifçe yana eğerek bir tarafın ön-arka ayaklarını havaya kaldırır; o esnada yerde basan diğer taraf gövdeyi iter, havadaki taraf ise yeni adım için öne/geriye uzanır!",
+      "commonMistakes": [
+        "Eklem yerlerindeki M4 fiberli somunları sonuna kadar aşırı sıkmak (pleksi mafsalları kilitler, MG995 servolar zorlanıp yüksek akım çeker ve yanar).",
+        "Servo motorları mekanik olarak ayaklara vidalamadan önce 90° orta açıya kalibre etmeyi unutmak (ayaklar yanlış açıda takılırsa şasiye çarpıp kırılır)."
+      ],
+      "realWorldExample": "Mafsallı 3 servo tasarımında 5 numaralı orta ayak yere basıp gövdeyi hafif sola yatırdığında 4 ve 6 numaralı sağ ayaklar yerden 1 cm kesilip öne uzanırken, 1 ve 3 numaralı sol ayaklar zemini geriye iterek robotu ileri taşır.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      3 SERVOLU ALTI AYAKLI ROBOT ÜST GÖRÜNÜM VE FAZLAR       |\n+--------------------------------------------------------------+\n|          [Ön]                    İLERİ HAREKET (2 FAZ):      |\n|   (1)Sol Ön   (4)Sağ Ön          Faz 1: Orta->Sağ (5 basar)  |\n|      │           │                      1-3 Yerde Geri İter  |\n|   (2)Orta Sol─(5)Orta Sağ               4-6 Havada İleri     |\n|      │ (Orta Srv)│               Faz 2: Orta->Sol (2 basar)  |\n|   (3)Sol Ark  (6)Sağ Ark                4-6 Yerde Geri İter  |\n|   [Sol Srv:D3] [Sağ Srv:D4]             1-3 Havada İleri     |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "90° Servo Kalibrasyonu, Yumuşak Adımlama ve Düşük Batarya Koruması",
+      "coreIdea": "Ayak montajından önce üç servo mutlaka 90° merkez açısına kalibre edilmeli; yazılımda hedef açılara `AdimAcisi` ve `ServoSure` ile kademeli gidilerek sarsıntısız yürüyüş sağlanmalı ve 6,5 V altında `detach()` ile servolar korunmalıdır.",
+      "detailedExplanation": "Çok servolu yürüyen robotlarda montaj öncesi yazılım kalibrasyonu zorunlu bir adımdır. Ayaklar vidalanmadan önce mikrodenetleyiciye kalibrasyon kodu yüklenir ve `SagAyak.write(90); SolAyak.write(90); OrtaAyak.write(90);` komutlarıyla tüm servolar tam orta (90°) konumuna alınır; ayaklar ve dairesel servo başlıkları tam bu konumda gövdeye dik hizalanarak monte edilir. Yürüyüş yazılımında servolara doğrudan 60°'den 120°'ye tek seferde atlama komutu verilmez; çünkü ani atlama robotu zıplatır, pleksi mafsalları zorlar ve yüksek ani akım çeker. Bunun yerine MEB 7.4 yazılımında `ServoHareket()` ve `ServoGonder()` fonksiyonları kullanılarak mevcut açı hedef açıya doğru `AdimAcisi = 4` derece ve her adımda `ServoSure = 20–40 ms` gecikmeyle adım adım yumuşak biçimde ilerletilir (sınır aşım korumasıyla `mevcut = hedef` kelepçelenir). Ayrıca `ServoGonder()` önce orta servoyu yatırır, ardından sol ve sağ servoları aynı `while` döngüsü içinde EŞ ZAMANLI sürer ve sonunda orta servoyu tekrar `OrtaNrm` (87–90°) merkezine getirir. Güç yönetiminde ise A0 pinindeki 10 kΩ – 10 kΩ gerilim bölücüden okunan voltaj diyot düşümü eklenerek hesaplanır: `BataryaV = (VADC * 2.0) + 0.7`. Eğer 2S 18650 pil gerilimi `DusukGerilim = 6.5 V` altına düşerse `ortaServo.detach()`, `solServo.detach()` ve `sagServo.detach()` çağrılarak tüm servoların PWM kontrol sinyali kesilir, aşırı deşarj ve titreme engellenir.",
+      "bulletPoints": [
+        "Montaj öncesi tüm servolar yazılımla 90° merkez konumuna getirilip ayak bağlantıları bu konumda yapılır.",
+        "Sarsıntısız yürüyüş için hedef açılara `AdimAcisi` (ör. 4°) ve `ServoSure` (ms) gecikmesiyle kademeli gidilir.",
+        "Sol ve sağ servolar tek `while` döngüsünde eş zamanlı sürülerek senkron adım atılır.",
+        "Batarya ölçümü: `BataryaV = (ADCDeger * 5.0 / 1023.0) * 2.0 + 0.7` (10k-10k bölücü + diyot düşümü).",
+        "Batarya < 6,5 V ise `servo.detach()` ile tüm servolar kapatılır ve seri monitöre düşük gerilim uyarısı yazılır."
+      ],
+      "examTip": "Yürüyüş hızının iki parametresini ve `detach()` korumasını bil: `ServoSure` azalırsa / `AdimAcisi` artarsa robot HIZLANIR; batarya 6,5 V altına inerse `detach()` ile tüm servolar koruma amaçlı devreden çıkarılır!",
+      "commonMistakes": [
+        "Ayakların adım açılarını (ör. 60°–120° sınırını) 20°–160° gibi aşırı genişletip pleksi ayakların şasiye çarparak servo dişlilerini kırmasına yol açmak.",
+        "`ServoHareket()` kullanmadan doğrudan `write(120)` ve `write(60)` çağırarak robotun zeminde zıplayıp devrilmesine sebep olmak."
+      ],
+      "realWorldExample": "Uzun süren test sonunda 2S Li-ion batarya 6,42 V'a indiğinde `BataryaOku()` bunu tespit eder, üç MG995 servoyu `detach()` ile durdurarak pillerin 6,0 V altındaki kalıcı hasar bölgesine inmesini engeller.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      YUMUŞAK SERVO ADIMLAMA VE BATARYA KORUMA AKIŞI          |\n+--------------------------------------------------------------+\n|  loop() ──> BataryaOku() (Vbat = V_ADC*2 + 0,7 V)            |\n|               ├── Vbat < 6,5 V ──> detach() [Servoları Kes!] |\n|               └── Vbat >= 6,5 V -> ServoGonder():            |\n|                    1. Orta Servoyu Yatır (OrtaSag/OrtaSol)   |\n|                    2. Sol & Sağ Servoyu Eş Zamanlı Adımla    |\n|                    3. Orta Servoyu Merkeze (OrtaNrm) Getir   |\n+--------------------------------------------------------------+",
+      "codeExample": "// MEB 7.4 Batarya koruma ve yumusak es zamanli servo adimlama ozeti\nvoid BataryaOku() {\n  float vADC = analogRead(A0) * 5.0 / 1023.0;\n  BataryaV = (vADC * 2.0) + 0.7; // 10k-10k bolucu + diyot dusumu\n}\nvoid IleriHareket() {\n  ServoGonder(OrtaSag, SolG, SagI); // Faz 1: 5 basar, 1-3 iter, 4-6 one\n  ServoGonder(OrtaSol, SolI, SagG); // Faz 2: 2 basar, 4-6 iter, 1-3 one\n}"
+    },
+    {
+      "heading": "IR Uzaktan Kumanda ile Yön, Dinamik Hız Kontrolü ve Otonom Görev",
+      "coreIdea": "Altı ayaklı robot D5 pinine bağlı IR alıcı ve `IRremote.hpp` kütüphanesiyle kablosuz yönetilir; yön tuşlarıyla yürüyüş, 1-2 tuşlarıyla dinamik hız ayarı (`ServoSure` ve `AdimAcisi`) ve hedef/dur tuşlarıyla otonom görev yürütülür.",
+      "detailedExplanation": "MEB 7.5 uygulamasında altı ayaklı robot, yalnızca sabit bir diziyi tekrarlayan sistemden kızılötesi (IR) uzaktan kumandayla etkileşimli yönetilebilen bir platforma dönüştürülür. Elektronik ara kartta 3 MG995 servo için yüksek akım beslemesi sağlanırken, IR alıcı göz modülü D5 pinine bağlanır ve yazılıma `#include <IRremote.hpp>` (v4.5.0) kütüphanesi eklenir. `setup()` içinde `IrReceiver.begin(IR_RECEIVE_PIN, DISABLE_LED_FEEDBACK)` ile alıcı başlatılır. `loop()` içinde `IrReceiver.decode()` doğru döndüğünde `IrReceiver.decodedIRData.decodedRawData` ile 32-bitlik hexadecimal (HEX) tuş kodu okunur ve seri monitöre yazdırılır (her kumandanın kendi HEX tuş kodları seri monitörden okunup `IR_ILERI`, `IR_GERI`, `IR_SAGA`, `IR_SOLA`, `IR_HIZ_ARTIR`, `IR_HIZ_AZALT` sabitlerine işlenir). Yön tuşları ilgili `IleriHareket()`, `GeriHareket()`, `SagHareket()`, `SolHareket()` fonksiyonlarını tetikler. Hız kontrolünde ise 1 tuşu `hizArtir()` fonksiyonunu çağırarak `ServoSure` bekleme süresini 5 ms azaltır (min 5 ms) ve `AdimAcisi` değerini 1° artırır (maks 10°); 2 tuşu `hizAzalt()` ile tersini yapar (`ServoSure` +5 ms, `AdimAcisi` -1°). Ayrıca işlem basamaklarında belirtildiği gibi bir tuşa belirli hedefe otonom yürüme görevi, başka bir tuşa ise acil durdurma atanabilir; her IR komutu işlendikten sonra `IrReceiver.resume()` çağrılarak bir sonraki sinyalin alınmasına izin verilir.",
+      "bulletPoints": [
+        "IR alıcı D5 pinine bağlanır ve `IRremote.hpp` kütüphanesiyle 32-bit HEX kumanda kodları çözülür.",
+        "Her farklı IR kumandanın tuş HEX kodları önce seri monitörden okunup yazılımdaki sabitlere tanımlanmalıdır.",
+        "Hız artırma (`hizArtir`): `ServoSure` azaltılır (min 5 ms), `AdimAcisi` artırılır (maks 10°).",
+        "Hız azaltma (`hizAzalt`): `ServoSure` artırılır (maks 100 ms), `AdimAcisi` azaltılır (min 1°).",
+        "Servo motorlar yüksek akım çektiğinden doğrudan MCU 5 V pininden değil, servo ara kartı güç hattından beslenir."
+      ],
+      "examTip": "Altı ayaklı robotta hızın PWM ile değil, iki yazılımsal parametre olan `ServoSure` (küçüldükçe hızlanır) ve `AdimAcisi` (büyüdükçe hızlanır) ile değiştirildiğini unutma!",
+      "commonMistakes": [
+        "Farklı bir marka IR kumanda kullanırken kodun içindeki örnek HEX kodlarını (`0xE718FF00` vb.) değiştirmeden robotun neden tepki vermediğini aramak.",
+        "Üç adet yüksek torklu MG995 metal dişli servoyu doğrudan mikrodenetleyicinin 5 V regülatör pininden beslemeye çalışmak (regülatör aşırı ısınır ve kart sürekli reset atar)."
+      ],
+      "realWorldExample": "Laboratuvarda farklı bir TV/kit kumandası kullanan öğrenci, seri monitörü açıp yukarı ok tuşuna bastığında `0xFF18E7` kodunu görür, bunu `IR_ILERI` sabitine yazar ve kumandayla robotu anında yürütür.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      IR KUMANDA İLE YÖN VE DİNAMİK HIZ KONTROL MANTIĞI       |\n+--------------------------------------------------------------+\n|  [IR Kumanda] ──(38 kHz IR)──> [IR Alıcı (D5)] ──> MCU       |\n|                                                     │        |\n|   • Yön Tuşları -> İleri / Geri (2 Faz) | Sağ / Sol (4 Faz)  |\n|   • 1 Tuşu (Hız Artır) -> ServoSure -= 5 | AdimAcisi += 1    |\n|   • 2 Tuşu (Hız Azalt) -> ServoSure += 5 | AdimAcisi -= 1    |\n+--------------------------------------------------------------+",
+      "codeExample": "// MEB 7.5 IR Kumanda ile dinamik yuruyus hizi ayar fonksiyonlari\nvoid hizArtir() {\n  if (ServoSure > 5)   ServoSure -= 5; // Bekleme kisalir -> hizlanir\n  if (AdimAcisi < 10)  AdimAcisi += 1; // Adim buyur      -> hizlanir\n}\nvoid hizAzalt() {\n  if (ServoSure < 100) ServoSure += 5; // Bekleme uzar    -> yavaslar\n  if (AdimAcisi > 1)   AdimAcisi -= 1; // Adim kuculur    -> yavaslar\n}"
+    },
+    {
+      "heading": "Altı Ayaklı Robotun Mekanik Montajı, Ağırlık Merkezi ve Test Süreci",
+      "coreIdea": "Altı ayaklı robotun dengeli yürüyebilmesi için pil ve kontrol kartının şasi merkezinde ağırlık dengesi kurması, kablo hareket payı bırakılması, ayak adım açılarının şasiye çarpmaması ve farklı zeminlerde test edilmesi gerekir.",
+      "detailedExplanation": "Çok ayaklı bir robotun mekanik ve elektriksel montajı doğrudan yürüyüş kararlılığını belirler. MEB 7.2 ve 7.3 bölümlerinde üretim ve montaj şu kritik kurallara bağlanır: (1) Lazer kesim veya CNC router ile 3 mm pleksiden kesilen üst/alt şasi, ara parçalar ve ayaklar kesim öncesi 10 mm referans dairesiyle ölçek doğruluğu açısından kontrol edilir. (2) Kontrol kartı şasinin tam merkezine, 2 adet 18650 pil yuvası ise ağırlık merkezini tam ortaya (orta ayakların basma eksenine) getirecek şekilde konumlandırılır; ağırlık merkezi öne veya arkaya kaçarsa orta ayak bastığında robotun bir tarafı havaya kalkamaz. (3) Servo motor kabloları ayak-eklem konumlarına göre numaralandırılarak ara karta bağlanır ve eklemlerin hareketi sırasında sıkışıp kopmayacak biçimde izole edilip sabitlenir. (4) Montajda eklem noktalarında M4 fiberli somunlar gevşek kalmayacak ama mafsalı da kilitlemeyecek torkta sıkılır; tüm mekanik hizalama doğrulandıktan sonra ayak uçları sabitlenir. (5) Test aşamasında önce 6,5 V batarya kontrolü yapılır, ardından temel 5 adım ileri-geri-sağ-sol testi ve IR kumanda yön-hız testleri yürütülür. Adım açıları büyütülürken ayakların şasiye veya birbirine çarpmamasına dikkat edilir; farklı zeminlerde (kaygan fayans, halı, pürüzlü yüzey) yürüyüş stabilitesi doğrulanır.",
+      "bulletPoints": [
+        "Lazer/CNC kesim öncesi çizimler 10 mm referans dairesi ölçüsüne göre boyutlandırılarak doğruluk sağlanır.",
+        "Kontrol kartı ve 2×18650 pil paketi, orta ayakların gövdeyi rahatça kaldırabilmesi için ağırlık merkezine yerleştirilir.",
+        "Orta servo açıları (OrtaSag=95°, OrtaNrm=87–90°, OrtaSol=80°) gövdeyi aşırı yatırmadan ayakları yerden kesmeye ayarlıdır.",
+        "Adım açıları büyütülürken ayakların şasiye veya komşu ayaklara mekanik temas etmemesi kontrol edilir.",
+        "Farklı zemin sürtünmelerinde (pürüzsüz masa vs. halı) yürüyüş dengesi test edilip gerekirse ayak uçlarına kaydırmaz eklenir."
+      ],
+      "examTip": "Ağırlık merkezi dengesini unutma: Orta ayak (2 ve 5) gövdeyi tahterevalli gibi eğip sağ/sol ayakları havaya kaldırdığından pil ve kart ağırlığı mutlaka şasinin tam merkezinde olmalıdır!",
+      "commonMistakes": [
+        "2×18650 pil yuvasını robotun en arka ucuna yerleştirmek (ağırlık arkaya kaydığı için ön ayaklar sürekli havada kalır, arka ayaklar yerden kesilemez).",
+        "Kaygan cam/fayans yüzeyde ayakların kayarak olduğu yerde saymasını yazılım hatası sanmak (ayak uçlarına kauçuk/silikon kaydırmaz takılmalıdır)."
+      ],
+      "realWorldExample": "İlk denemede sağa çekerek yürüyen altı ayaklı robotta orta ayak normal açısı `OrtaNrm` 90°'den 87°'ye ayarlanıp pil yuvası 1 cm merkeze kaydırıldığında robot dümdüz ve sarsıntısız yürümeye başlar.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      ALTI AYAKLI ROBOT MEKANİK DENGE VE TEST KONTROLÜ        |\n+--------------------------------------------------------------+\n|  • Kesim Ölçeği  : 3 mm pleksi (10 mm referans dairesi)      |\n|  • Kalibrasyon   : Montaj öncesi 3 MG995 servo = 90°         |\n|  • Eklemler      : M4 fiberli somun (dengeli sıkılık)        |\n|  • Ağırlık Merk. : Pil + Kart tam şasi merkezinde            |\n|  • Güvenlik      : Batarya >= 6,5 V | Ayak-şasi teması yok   |\n+--------------------------------------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Tripod Yürüyüş",
+      "definition": "Böceklerden esinlenen altı ayaklı robotlarda her adımda üç ayağın yere basarak destek üçgeni oluşturması, diğer üç ayağın ise havada hareket etmesi prensibi."
+    },
+    {
+      "term": "İleri Kinematik",
+      "definition": "Robotun eklem (servo) açıları bilindiğinde uç noktasının (ayak veya tutucunun) uzaydaki konumunun matematiksel olarak hesaplanması."
+    },
+    {
+      "term": "Ters Kinematik",
+      "definition": "Robotun uç noktasının ulaşması gereken hedef koordinat bilindiğinde her bir eklemin alması gereken servo açılarının hesaplanması."
+    },
+    {
+      "term": "MG995 Servo Motor",
+      "definition": "Yüksek torklu ve metal dişli yapısıyla çok ayaklı robotların gövde ağırlığını taşımaya uygun büyük boy RC servo motor."
+    },
+    {
+      "term": "Fiberli Somun",
+      "definition": "İçindeki naylon/fiber halka sayesinde hareketli robot mafsal ve eklemlerinde titreşimle gevşemeyi önleyen kilitlemeli somun."
+    },
+    {
+      "term": "servo.detach()",
+      "definition": "Servo motora gönderilen PWM kontrol sinyalini kesen yazılım komutu; düşük batarya (< 6,5 V) durumunda servoları ve pilleri korumak için kullanılır."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Tripod yürüyüş nedir ve altı ayaklı robotlara nasıl bir avantaj kazandırır?",
+      "back": "Her adımda 3 ayağın yere basıp diğer 3 ayağın havada adım atmasıdır; üç nokta kararlı destek düzlemi oluşturduğu için engebeli arazide devrilmeden yürümeyi sağlar."
+    },
+    {
+      "front": "İleri kinematik ile ters kinematik arasındaki fark nedir?",
+      "back": "İleri kinematik: Eklem açılarından uç nokta konumu hesaplanır. Ters kinematik: İstenen uç nokta konumundan gereken eklem açıları hesaplanır."
+    },
+    {
+      "front": "MEB altı ayaklı robot projesinde 6 ayak kaç adet servo motorla ve hangi eşleşmeyle hareket ettirilir?",
+      "back": "3 adet MG995 servo motorla: Sol Servo (D3) 1-3 numaralı ayakları, Sağ Servo (D4) 4-6 numaralı ayakları, Orta Servo (D2) ise tek parçalı 2-5 orta ayakları kontrol eder."
+    },
+    {
+      "front": "Montaj sırasında 3 MG995 servo motoru ayaklara bağlamadan önce hangi kalibrasyon yapılır?",
+      "back": "Kalibrasyon kodu yüklenerek her üç servo 90° orta açıya getirilir ve ayak bağlantıları bu konumda sabitlenir."
+    },
+    {
+      "front": "Altı ayaklı robot yazılımında yürüyüş hızı nasıl artırılır ve azaltılır?",
+      "back": "Hız artırmak için `ServoSure` bekleme süresi azaltılır ve `AdimAcisi` artırılır; hız azaltmak için `ServoSure` artırılır ve `AdimAcisi` azaltılır."
+    },
+    {
+      "front": "Altı ayaklı robotta batarya gerilimi 6,5 V'un altına düştüğünde yazılım hangi koruma işlemini uygular?",
+      "back": "`ortaServo.detach()`, `solServo.detach()` ve `sagServo.detach()` komutlarıyla tüm servoları kapatır ve seri monitöre düşük gerilim uyarısı gönderir."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Tripod yürüyüşte altı ayaklı robotun her adımda üç ayağı yere basarak destek sağlarken diğer üç ayağı havada hareket eder.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Böceklerden esinlenen tripod yürüyüş yüksek statik denge sağlar."
+    },
+    {
+      "statement": "Robot ucunun gitmesi gereken hedef konum biliniyorken eklem açılarının hesaplanmasına ileri kinematik denir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Hedef konumdan eklem açılarını hesaplamak TERS kinematiktir; eklem açılarından uç konumu bulmak ileri kinematiktir."
+    },
+    {
+      "statement": "MEB altı ayaklı robot projesinde 6 ayağın tamamı, mafsal bağlantıları ve tek parça orta ayak sayesinde yalnızca 3 adet MG995 servo motorla hareket ettirilir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Sol servo 1-3, sağ servo 4-6 ve orta servo 2-5 numaralı ayakları kontrol eder."
+    },
+    {
+      "statement": "Altı ayaklı robotun eklem yerlerindeki M4 fiberli somunlar hareketi tamamen kilitleyecek kadar aşırı sıkılmalıdır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Fiberli somunlar gevşemeyecek ama eklemin serbest dönmesini de engellemeyecek dengeli sıkılıkta takılmalıdır."
+    },
+    {
+      "statement": "Altı ayaklı robot yazılımında `ServoSure` bekleme süresini azaltmak ve `AdimAcisi` değerini artırmak robotun yürüyüş hızını artırır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. `hizArtir()` fonksiyonunda `ServoSure -= 5` ve `AdimAcisi += 1` uygulanarak daha hızlı adım atılır."
+    },
+    {
+      "statement": "Ayak montajından önce servoları 90° orta konumuna kalibre etmeye gerek yoktur, yazılım bunu kendiliğinden düzeltir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Servolar 90°'ye alınmadan takılırsa 60°–120° çalışma aralığı kayar ve ayaklar şasiye çarpıp servo dişlilerini kırabilir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Böceklerden esinlenen altı ayaklı robotlarda üç ayağın yere basıp diğer üç ayağın havada adım attığı yürüyüş biçimine ____ yürüyüş denir.",
+      "answer": "tripod",
+      "acceptableAnswers": ["tripod", "Tripod", "üçayak"],
+      "explanation": "Tripod yürüyüş her an 3 destek noktasıyla yüksek denge sağlar."
+    },
+    {
+      "prompt": "Robotun uç noktasının ulaşması gereken hedef koordinattan eklem açılarının hesaplandığı kinematik türü ____ kinematiktir.",
+      "answer": "ters",
+      "acceptableAnswers": ["ters", "Ters"],
+      "explanation": "Uç konumdan eklem açısına gitmek ters kinematik, açıdan uç konuma gitmek ileri kinematiktir."
+    },
+    {
+      "prompt": "Altı ayaklı robotun montajından önce tüm servoların kalibrasyon koduyla getirildiği merkez açı değeri ____ derecedir.",
+      "answer": "90",
+      "acceptableAnswers": ["90", "90°", "doksan"],
+      "explanation": "180° aralıklı servoların tam orta noktası 90° olup ileri/geri limitler (60°–120°) bunun etrafında simetrik tanımlanır."
+    },
+    {
+      "prompt": "Altı ayaklı robot yazılımında 2S Li-ion batarya gerilimi 6,5 V'un altına indiğinde servoları devre dışı bırakmak için kullanılan fonksiyon ____ fonksiyonudur.",
+      "answer": "detach",
+      "acceptableAnswers": ["detach", "detach()", "servo.detach()"],
+      "explanation": "`detach()` servo PWM sinyalini keserek hem servoları hem bataryayı korur."
+    },
+    {
+      "prompt": "Altı ayaklı robotun hareketli mafsal eklemlerinde titreşimle gevşemeyi önlemek için M4 ____ somun kullanılır.",
+      "answer": "fiberli",
+      "acceptableAnswers": ["fiberli", "Fiberli"],
+      "explanation": "Fiberli somunlar hareketli eklemlerde tam sıkma gerektirmeden kendi kendini kilitleme sağlar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "İleri Kinematik",
+      "right": "Eklem açıları bilindiğinde uç noktanın konumunu hesaplama"
+    },
+    {
+      "left": "Ters Kinematik",
+      "right": "Hedef uç konumundan gereken eklem açılarını hesaplama"
+    },
+    {
+      "left": "Orta Servo (D2)",
+      "right": "2 ve 5 numaralı tek parça orta ayakları eğerek sağ/sol ayakları kaldırır"
+    },
+    {
+      "left": "Sol & Sağ Servo (D3, D4)",
+      "right": "Mafsallı 1-3 ve 4-6 numaralı ön-arka ayak çiftlerini sürer"
+    },
+    {
+      "left": "hizArtir() (IR 1 Tuşu)",
+      "right": "ServoSure'yi azaltır (≥5 ms), AdimAcisi'nı artırır (≤10°)"
+    },
+    {
+      "left": "BataryaV < 6,5 V",
+      "right": "Tüm servolara detach() uygulanarak düşük gerilim koruması yapılır"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Altı ayaklı robotların taşlı, çukurlu ve engebeli arazilerde iki veya dört ayaklı robotlara göre çok daha az devrilmesinin temel nedeni nedir?",
+      "options": [
+        "Çok ağır kurşun aküler kullanmaları",
+        "Tripod yürüyüşle her an en az üç ayağın yere basarak kararlı bir destek üçgeni oluşturması",
+        "Hiç eklem ve mafsal içermemeleri",
+        "Yalnızca düz cam yüzeylerde çalışabilmeleri"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tripod yürüyüşte bir grup 3 ayak sürekli yere basarak kararlı destek üçgeni oluştururken diğer 3 ayak adım atar."
+    },
+    {
+      "question": "Bir yürüyen robotun eklem açıları (θ1, θ2, θ3) bilindiğinde ayağın yere basacağı (x, y, z) koordinatının hesaplanması aşağıdakilerden hangisidir?",
+      "options": [
+        "İleri kinematik",
+        "Ters kinematik",
+        "Açık-kapalı kontrol",
+        "PWM modülasyonu"
+      ],
+      "correctIndex": 0,
+      "explanation": "Eklem açılarından uç nokta konumunu hesaplamak ileri kinematik; hedef konumdan eklem açılarını bulmak ters kinematiktir."
+    },
+    {
+      "question": "MEB altı ayaklı robot projesinde ileri yürüyüşün 1. fazında (`ServoGonder(OrtaSag, SolG, SagI)`) ayakların hareketi nasıldır?",
+      "options": [
+        "Tüm 6 ayak aynı anda havaya kalkar",
+        "5 numaralı sağ orta ayak yere basar; 4 ve 6 numaralı ayaklar havada ileri giderken, 1 ve 3 numaralı ayaklar yerde geriye itme yapar",
+        "Yalnızca 1 numaralı ayak hareket eder, diğerleri sabittir",
+        "2 numaralı sol orta ayak yere basar ve robot geri gider"
+      ],
+      "correctIndex": 1,
+      "explanation": "Faz 1'de OrtaSag konumu 5 numaralı sağ orta ayağı yere bastırıp 4-6'yı kaldırır; 4-6 havada ileri uzanırken yere basan 1-3 geriye iterek gövdeyi öne taşır."
+    },
+    {
+      "question": "Altı ayaklı robot yazılımında `ServoHareket()` fonksiyonunun hedef açıya doğrudan `servo.write(hedef)` yerine `AdimAcisi` ve `delay(ServoSure)` ile döngü içinde gitmesinin amacı nedir?",
+      "options": [
+        "Servoların daha fazla akım çekmesini sağlamak",
+        "Ani sıçramaları, mekanik darbeyi ve devrilmeyi önleyerek yumuşak, senkron ve dengeli yürüyüş elde etmek",
+        "Mikrodenetleyicinin Flash belleğini doldurmak",
+        "IR uzaktan kumandayı devre dışı bırakmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kademeli açı artışı ani darbe ve zıplamayı önler, sol-sağ servoların eş zamanlı ve akıcı yürümesini sağlar."
+    },
+    {
+      "question": "MEB 7.4 kodundaki `BataryaOku()` fonksiyonunda `V = (VADC * 2.0) + 0.7;` ifadesindeki `+ 0.7` sabiti neyi telafi etmektedir?",
+      "options": [
+        "Servo motorun dişli boşluğunu",
+        "Güç girişindeki ters kutup koruma diyotunun ileri yön gerilim düşümünü (~0,7 V)",
+        "IR alıcı gözün besleme voltajını",
+        "Pleksi şasinin kalınlığını"
+      ],
+      "correctIndex": 1,
+      "explanation": "10k-10k gerilim bölücü ters kutup koruma diyotundan sonra bağlandığı için gerçek pil voltajını bulmak adına diyot üzerindeki ~0,6–0,7 V gerilim düşümü geri eklenir."
+    },
+    {
+      "question": "IR kumandalı altı ayaklı robotta kullanıcı hızı artırmak için '1' tuşuna (`hizArtir()`) bastığında yazılımda hangi iki değişiklik gerçekleşir?",
+      "options": [
+        "ServoSure artar, AdimAcisi azalır",
+        "ServoSure azalır (bekleme kısalır), AdimAcisi artar (her adımda daha büyük açı ilerlenir)",
+        "Tüm servolar detach() edilir",
+        "Batarya düşük gerilim eşiği 10 V'a çıkarılır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Adımlar arası beklemenin kısalması (`ServoSure -= 5`) ve her döngüdeki açı artışının büyümesi (`AdimAcisi += 1`) servoları hızlandırır."
+    },
+    {
+      "question": "Altı ayaklı robotun lazer kesim pleksi parçaları üretilmeden önce teknik çizimde verilen 10 mm çaplı referans dairesi ne amaçla kontrol edilir?",
+      "options": [
+        "IR kumanda menzilini artırmak için",
+        "Çizimin lazer kesiciye bire bir doğru ölçekte (1:1) aktarıldığını doğrulamak ve vida/servo yuvalarının tam oturmasını sağlamak için",
+        "Batarya kapasitesini ölçmek için",
+        "Servo motorun devir sayısını hesaplamak için"
+      ],
+      "correctIndex": 1,
+      "explanation": "Referans dairesi (Ø10 mm) kesim dosyasının ölçek kayması olmadan tam ölçüsünde kesildiğini garanti eder."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Altı ayaklı robotun ileri yönde tam bir tripod adımı tamamlama aşamalarını sıraya diziniz.",
+      "items": [
+        "Tüm servoların başlangıçta 90° (OrtaNrm) merkez konumunda dengede durması",
+        "Faz 1: Orta servonun sağa (OrtaSag) yatıp 5 numaralı orta ayağı yere bastırarak 4 ve 6 numaralı ayakları havaya kaldırması",
+        "Faz 1 devam: 4 ve 6 havada ileri uzanırken yere basan 1 ve 3 numaralı ayakların gövdeyi ileri itmesi",
+        "Faz 2: Orta servonun sola (OrtaSol) yatıp 2 numaralı orta ayağı yere bastırarak 1 ve 3 numaralı ayakları havaya kaldırması",
+        "Faz 2 devam: 1 ve 3 havada ileri uzanırken yere basan 4 ve 6'nın gövdeyi ileri itip orta servonun merkeze dönmesi"
+      ],
+      "explanation": "Merkez -> Faz 1 (5 basar, 1-3 iter, 4-6 öne) -> Faz 2 (2 basar, 4-6 iter, 1-3 öne) -> Merkez."
+    },
+    {
+      "prompt": "Altı ayaklı robotun mekanik montaj ve yazılım kalibrasyon adımlarını doğru sıraya diziniz.",
+      "items": [
+        "3 mm pleksi şasi, ara parça ve ayakları 10 mm referans ölçeğiyle lazer kesimle üretmek",
+        "Servo ara kartını, IR alıcı gözü (D5) ve aç-kapa anahtarını lehimleyip alt şasiye servoları monte etmek",
+        "Ayakları takmadan önce kalibrasyon kodunu yükleyerek 3 MG995 servoyu 90° merkez açısına getirmek",
+        "Üst şasiyi, ön-arka ayakları ve mafsalları M4 fiberli somunlarla aşırı sıkmadan monte etmek",
+        "Batarya gerilimini (≥ 6,5 V) doğrulayıp temel yürüyüş ve IR uzaktan kontrol yazılımını test etmek"
+      ],
+      "explanation": "Lazer kesim -> Elektronik ve servo gövde montajı -> 90° yazılım kalibrasyonu -> Ayak/mafsal montajı -> Batarya ve yürüyüş testi."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Kalibrasyonsuz Montaj Sonrası Ayakların Şasiye Çarpması",
+      "scenario": "Altı ayaklı robotu monte eden bir grup öğrenci, MG995 servoları 90° kalibrasyon kodunu yüklemeden doğrudan kutudan çıktığı açıda ayaklara vidalamıştır. Temel yürüyüş yazılımı yüklendiğinde sol ön ve arka ayaklar şasi kenarına sertçe dayanıp zorlanmakta, servolardan vızıltı sesi gelmekte ve birkaç saniye içinde batarya gerilimi hızla düşmektedir.",
+      "question": "Bu arızanın nedeni nedir ve servolara zarar vermeden nasıl düzeltilmelidir?",
+      "options": [
+        "Servolar 90° orta konumda kalibre edilmeden takıldığı için 60°–120° çalışma aralığı mekanik engelle çakışmaktadır; enerji kesilip ayak başlıkları sökülmeli, önce kalibrasyon koduyla 3 servo 90°'ye alınmalı ve ayaklar bu konumda dik hizalanarak tekrar monte edilmelidir.",
+        "Bataryaya bir adet daha 18650 pil eklenerek gerilim 11,1 V'a çıkarılmalıdır.",
+        "Yazılımdaki `DusukGerilim` eşiği 6,5 V'tan 2,0 V'a indirilmelidir.",
+        "Sol servo tamamen sökülüp robot yalnız 2 servoyla yürütülmelidir."
+      ],
+      "correctIndex": 0,
+      "explanation": "Mekanik olarak şasiye dayanan servo kilitli rotor akımı çeker ve dişli/motor yanar. Ayaklar sökülüp tüm servolar yazılımla 90°'ye getirildikten sonra yeniden takılmalıdır."
+    },
+    {
+      "title": "Yürüyüş Sırasında Robotun Bir Tarafının Ayaklarının Yerden Kesilememesi",
+      "scenario": "Montajı tamamlanan altı ayaklı robot test edildiğinde Faz 1'de (sağ orta ayak basarken) 4 ve 6 numaralı ayaklar yerden düzgün kalkıp ileri uzanmaktadır; ancak Faz 2'de (sol orta ayak basarken) 1 ve 3 numaralı ayaklar yerden kesilememekte ve zemine sürtünerek robotun sağa sapmasına neden olmaktadır.",
+      "question": "Bu asimetrik yürüyüş sorununun en olası iki nedeni ve çözümü hangisidir?",
+      "options": [
+        "IR uzaktan kumandanın pili zayıflamıştır.",
+        "Pil yuvası/ağırlık merkezi sol tarafa kaymıştır veya `OrtaSol` / `OrtaNrm` açısı sol ayakları yerden kesecek eğimi vermemektedir; ağırlık merkezi şasi ortasına dengelenmeli ve `OrtaSol` açısı kontrollü olarak ince ayarlanmalıdır.",
+        "M4 fiberli somunlar sökülüp ayaklar tamamen sabit yapıştırılmalıdır.",
+        "Seri monitör hızı 9600 bps'ten 115200 bps'e çıkarılmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Orta ayak tahterevalli mantığıyla çalıştığından ağırlık merkezinin bir tarafa kayması veya `OrtaSol` açısının yetersiz kalması o taraftaki ayakların yerden kalkmasını engeller."
+    }
+  ]
+}

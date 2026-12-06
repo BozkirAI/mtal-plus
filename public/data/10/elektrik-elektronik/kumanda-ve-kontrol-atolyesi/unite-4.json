@@ -1,0 +1,374 @@
+{
+  "id": "10-elektrik-elektronik-kumanda-ve-kontrol-atolyesi-u4",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Kumanda ve Kontrol Atölyesi",
+  "subjectSlug": "kumanda-ve-kontrol-atolyesi",
+  "branches": [
+    "endustriyel-bakim-onarim",
+    "otomasyon-sistemleri"
+  ],
+  "unitNumber": 4,
+  "title": "Pnömatik Sistemler",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Kumanda Ve Kontrol Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KUMANDA VE KONTROL ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "165-194",
+    "chapter": "4. Öğrenme Birimi: Pnömatik Sistemler"
+  },
+  "summaryCards": [
+    {
+      "heading": "Basınçlı Hava Üretimi ve Hava Şartlandırıcı (FRL)",
+      "coreIdea": "Pnömatik sistemler kompresörle sıkıştırılan havayı tankta depolar, şartlandırıcıda (filtre-regülatör-yağlayıcı) temizleyip basınçlandırarak iş elemanlarına gönderir.",
+      "detailedExplanation": "Pnömatik sistemler basınçlı hava enerjisini doğrusal veya dönel mekanik harekete dönüştürür. Sistemin başlangıcında elektrik motoruyla tahrik edilen kompresör atmosfer havasını sıkıştırarak hava tankına (basınçlı kap) basar; tank üzerindeki basınç şalteri (presostat) ve emniyet valfi basıncı güvenli sınırda (genellikle 6–8 bar) tutar. Hava hattındaki nem, pas ve yağ kalıntılarını temizlemek için hava şartlandırıcı (FRL ünitesi) kullanılır. Şartlandırıcı üç birimden oluşur: Filtre (F) su ve katı partikülleri ayırır, Regülatör (R) çalışma basıncını manometreyle izlenen sabit değerde tutar, Yağlayıcı (L) ise valf ve silindirlere ince yağ buharı katar.",
+      "bulletPoints": [
+        "Temel üretim grubu: Kompresör, soğutucu/kurutucu, hava tankı, emniyet valfi ve basınç şalteri.",
+        "FRL (Şartlandırıcı) sırası: Filtre -> Basınç Regülatörü (+ Manometre) -> Yağlayıcı.",
+        "Hava tankı dibinde biriken yoğuşmuş su, tahliye musluğundan düzenli olarak boşaltılmalıdır.",
+        "Pnömatik sistemler hızlı, temiz ve patlayıcı ortamlarda kıvılcım riski olmadan çalışır."
+      ],
+      "examTip": "Hava şartlandırıcı ünitesindeki (FRL) bileşenlerin sırası sorulursa: önce Filtre, sonra Regülatör (basınç ayarlayıcı), en son Yağlayıcı gelir.",
+      "commonMistakes": [
+        "Yağlayıcı haznesine kalın motor yağı koymak (özel ince pnömatik yağ kullanılmalıdır).",
+        "Hava tankı suyunu tahliye etmeyip valf ve silindirlerin paslanmasına yol açmak."
+      ],
+      "realWorldExample": "Ambalaj makinelerinde pistonların hızı ve basıncı sabit kalsın diye her makine girişinde mutlaka FRL şartlandırıcı bulunur.",
+      "textDiagram": "[Kompresör] ──► [Hava Tankı + Manometre] ──► [F: Filtre] ──► [R: Regülatör] ──► [L: Yağlayıcı] ──► [Valfler]"
+    },
+    {
+      "heading": "Pnömatik Silindirler ve İş Elemanları",
+      "coreIdea": "Tek etkili silindirler basınçlı havayla ileri çıkıp yayla geri dönerken, çift etkili silindirler hem ileri hem geri hareketi basınçlı havayla gerçekleştirir.",
+      "detailedExplanation": "Pnömatik sistemlerde mekanik işi silindirler (pistonlar) ve pnömatik motorlar yapar. Tek etkili silindirlerde yalnızca bir hava girişi vardır; basınçlı hava pistonu ileri iter, hava kesildiğinde içindeki geri getirme yayı pistonu başlangıç konumuna döndürür (düşük kuvvetli sıkıştırma/fırlatma işlerinde kullanılır). Çift etkili silindirlerde ise ön ve arka iki hava giriş portu vardır; arka porttan hava verildiğinde piston ileri çıkar, ön porttan hava verildiğinde geri çekilir. Silindirlerin strok sonlarında çarpma sesini ve mekanik hasarı azaltmak için ayarlanabilir yastıklama vidaları bulunur. Ayrıca silindir hızını ayarlamak için egzoz hatlarına tek yönlü kısma (hız ayar) valfleri takılır.",
+      "bulletPoints": [
+        "Tek etkili silindir 3/2 yön kontrol valfi ile, çift etkili silindir 5/2 (veya 4/2) yön kontrol valfi ile sürülür.",
+        "Çift etkili silindirin ileri itme kuvveti (F = P · A), piston kolu kesiti olmadığı için geri çekme kuvvetinden biraz daha büyüktür.",
+        "Hız kontrolü genellikle silindirden çıkan havayı kısarak (egzoz kısma / meter-out) yapılır; bu sayede piston sarsıntısız ilerler.",
+        "Manyetik pistonlu silindirler gövde dışına takılan reed/manyetik sensörlerle konum bilgisi verebilir."
+      ],
+      "examTip": "Çift etkili silindirin sarsıntısız (akıcı) hız ayarı için kısma valfi silindire giren havayı değil, silindirden ÇIKAN (egzoz) havayı kısacak şekilde bağlanır.",
+      "commonMistakes": [
+        "Çift etkili silindiri geri getirme yayı olmayan 3/2 valfe bağlamaya çalışmak.",
+        "Tek yönlü hız ayar valfini ters bağlayıp hızın hiç değişmemesine neden olmak."
+      ],
+      "realWorldExample": "Bir CNC tezgâhında iş parçasını mengeneye sıkıştıran çift etkili pnömatik silindirde 5/2 valf ve her iki porta bağlı hız ayar valfleri bulunur.",
+      "textDiagram": "Tek Etkili: [3/2 Valf] ──► [Piston (Hava İleri / Yay Geri)]\nÇift Etkili: [5/2 Valf] ══(Port A & B)══► [Hız Ayar Valfleri] ══► [Çift Etkili Piston]"
+    },
+    {
+      "heading": "Pnömatik Yön Kontrol Valfleri ve ISO Sembol Okuma",
+      "coreIdea": "Yön kontrol valfleri port (yol) sayısı ve konum sayısına göre (ör. 3/2, 5/2) adlandırılır; kare kutucuklar konumları, port numaraları ise bağlantıları gösterir.",
+      "detailedExplanation": "Pnömatik valfler havanın akış yolunu açar, kapatır veya yönlendirir. ISO 1219 standardına göre valf sembolünde her kare bir konumu, kare içindeki oklar ise akış yönünü gösterir. Örneğin 3/2 valf 3 bağlantı portuna ve 2 konuma sahiptir; 5/2 valf ise 5 porta ve 2 konuma sahiptir. Port numaralandırması standarttır: 1 (P) basınçlı hava girişi, 2 ve 4 (A, B) iş elemanına (silindire) giden çıkışlar, 3 ve 5 (R, S) egzoz (atmosfere çıkış) portları, 12 ve 14 ise pilot kumanda uçlarıdır. Valf üzerinde kumanda yöntemi (buton, makara, yay geri getirmeli, pilot havalı, bobinli) sembolün yanlarına çizilir.",
+      "bulletPoints": [
+        "Port kodları: 1 = Basınç girişi (P), 2 ve 4 = Silindir çıkışları (A, B), 3 ve 5 = Egzoz (R, S).",
+        "Normalde kapalı (NC) 3/2 valfte normal konumda 1 nolu giriş tıkalıdır, 2 nolu çıkış 3 nolu egzoza bağlıdır.",
+        "VE (AND) valfi iki girişte de hava varken çıkış verir; VEYA (OR / mekik) valfi iki girişten herhangi birinde hava varken çıkış verir.",
+        "Çabuk egzoz valfi silindir içindeki havayı doğrudan atmosfere atarak piston hızını artırır."
+      ],
+      "examTip": "Pnömatik sembollerde 1 (Basınç), 2-4 (Çıkış), 3-5 (Egzoz) numaralandırması ve VEYA (Mekik) ile VE (İki basınç) valfleri mutlaka bilinmelidir.",
+      "commonMistakes": [
+        "5/2 valfte 1 nolu basınç girişi yerine 3 veya 5 nolu egzoz portuna kompresör hattını bağlamak.",
+        "3/2 valfin ilk sayısını konum, ikinci sayısını port sanmak (ilk sayı port/yol sayısı, ikinci sayı konum sayısıdır)."
+      ],
+      "realWorldExample": "Bir pres makinesinde operatörün iki elini birden koruma alanından çekip iki butona aynı anda basması için iki adet 3/2 butonlu valfin çıkışı VE (AND) valfine bağlanır.",
+      "textDiagram": "3/2 Valf: [1: Basınç (P)] | [2: Çıkış (A)] | [3: Egzoz (R)]\n5/2 Valf: [1: Basınç] | [2,4: Çıkışlar] | [3,5: Egzozlar] | [12,14: Pilotlar]"
+    },
+    {
+      "heading": "Pnömatik Devre Şeması, Simülasyon ve Güvenlik",
+      "coreIdea": "Pnömatik devre şemaları alttan üste enerji akışı sırasıyla çizilir; kurulum öncesi FluidSIM/Automation Studio gibi yazılımlarda simüle edilip test edilir.",
+      "detailedExplanation": "Pnömatik devre şeması çizilirken en altta basınçlı hava kaynağı ve şartlandırıcı (FRL), onun üzerinde giriş sinyali veren buton/makara valfler, orta katta mantık ve zaman valfleri (VE, VEYA), onun üzerinde ana kumanda valfi (5/2) ve en üstte ise iş elemanı (silindir) yer alır. Endirekt kumandada büyük silindirleri süren 5/2 valf, küçük 3/2 pilot valflerden gelen hava sinyaliyle konum değiştirir. Kurulum sırasında hortumlar keskin bükülmemeli, hızlı bağlantı (rakor) uçlarına tam oturtulmalıdır. Çalışma öncesi hortumların yerinden fırlamaması için bağlantılar elle çekilerek kontrol edilir ve basınç yavaşça açılır.",
+      "bulletPoints": [
+        "Şema katmanları (alttan üste): Enerji Üretimi -> Sinyal Giriş (Buton/Sınır) -> İşlem (VE/VEYA) -> Son Kontrol (5/2) -> İş Elemanı (Silindir).",
+        "Sınır anahtarlı (makaralı 3/2 valf) devrelerde silindir sona ulaşınca otomatik geri dönüş sağlanır.",
+        "Simülasyon programlarında basınçlı hatlar koyu mavi, egzoz hatları açık mavi ile gösterilerek mantık hataları önceden görülür.",
+        "Basınçlı hava kesinlikle vücuda veya göze tutulmamalı, hortum sökülmeden önce hat basıncı boşaltılmalıdır."
+      ],
+      "examTip": "İki el emniyetli veya çok noktadan başlatmalı devrelerde 'VEYA' için mekik valfi, 'VE' için iki basınç valfi kullanılır.",
+      "commonMistakes": [
+        "Sistemde 6 bar basınç varken pnömatik rakordan hortumu sökmeye çalışmak (hortum kamçı gibi fırlayabilir).",
+        "Çift etkili silindirin sadece bir portunu bağlayıp diğerini tıkamak (piston hava sıkışmasından hareket edemez)."
+      ],
+      "realWorldExample": "Otomatik damgalama makinesinde silindir ileri çıkıp 3/2 makaralı sınır valfine bastığında 5/2 valfin 12 numaralı pilotuna hava gider ve silindir otomatik geri döner.",
+      "textDiagram": "[Silindir] ◄── [5/2 Pilotlu Valf] ◄── [VE / VEYA Valfi] ◄── [3/2 Buton / Makara Valfi] ◄── [FRL + Hava Kaynağı]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "FRL (Hava Şartlandırıcı)",
+      "definition": "Pnömatik hat girişinde havayı süzen (Filtre), basıncı sabitleyen (Regülatör) ve yağ buharı katan (Yağlayıcı) üçlü ünite."
+    },
+    {
+      "term": "Çift Etkili Silindir",
+      "definition": "Hem ileri çıkış hem geri dönüş hareketini basınçlı hava ile gerçekleştiren, iki hava portlu pnömatik iş elemanı."
+    },
+    {
+      "term": "3/2 Yön Kontrol Valfi",
+      "definition": "3 bağlantı portuna (1: basınç, 2: çıkış, 3: egzoz) ve 2 çalışma konumuna sahip pnömatik valf."
+    },
+    {
+      "term": "5/2 Yön Kontrol Valfi",
+      "definition": "Çift etkili silindirleri sürmek için kullanılan 5 portlu (1 basınç, 2-4 çıkış, 3-5 egzoz) ve 2 konumlu valf."
+    },
+    {
+      "term": "VE (İki Basınç) Valfi",
+      "definition": "İki giriş portuna da aynı anda basınçlı hava geldiğinde çıkış veren pnömatik mantık valfi."
+    },
+    {
+      "term": "VEYA (Mekik) Valfi",
+      "definition": "İki giriş portundan en az birine basınçlı hava geldiğinde çıkış veren pnömatik mantık valfi."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Hava şartlandırıcı (FRL) ünitesini oluşturan üç eleman sırasıyla nelerdir?",
+      "back": "Filtre (F), Basınç Regülatörü (R) ve Yağlayıcı (L)."
+    },
+    {
+      "front": "Tek etkili ve çift etkili silindirler hangi yön kontrol valfleriyle sürülür?",
+      "back": "Tek etkili silindir 3/2 valf ile; çift etkili silindir 5/2 (veya 4/2) valf ile sürülür."
+    },
+    {
+      "front": "ISO 1219 standardına göre pnömatik valflerde 1, 2-4 ve 3-5 numaralı portlar neyi ifade eder?",
+      "back": "1: Basınç girişi (P), 2 ve 4: İş elemanına çıkışlar (A, B), 3 ve 5: Egzoz (R, S)."
+    },
+    {
+      "front": "Çift etkili silindirde sarsıntısız hız ayarı için hız ayar valfi hangi hatta bağlanır?",
+      "back": "Silindirden çıkan (egzoz) havayı kısacak şekilde bağlanır."
+    },
+    {
+      "front": "İki el emniyetli bir preste aynı anda iki butona basılmadan silindirin çalışmaması için hangi mantık valfi kullanılır?",
+      "back": "VE (İki basınç / AND) valfi."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "3/2 yön kontrol valfi 2 portlu ve 3 konumlu bir valftir.",
+      "isTrue": false,
+      "explanation": "İlk rakam port (yol) sayısını, ikinci rakam konum sayısını gösterir; 3/2 valf 3 portlu ve 2 konumludur."
+    },
+    {
+      "statement": "Tek etkili pnömatik silindirde piston basınçlı havayla ileri gider, yay kuvvetiyle geri döner.",
+      "isTrue": true,
+      "explanation": "Tek etkili silindirin tek hava portu vardır; dönüş hareketi içindeki yayla sağlanır."
+    },
+    {
+      "statement": "Hava tankının altında biriken yoğuşma suyu düzenli olarak tahliye edilmelidir.",
+      "isTrue": true,
+      "explanation": "Su birikimi valf ve silindirlerde korozyon ile donma/arıza sorunlarına yol açar."
+    },
+    {
+      "statement": "VEYA (mekik) valfi yalnızca iki girişinde de aynı anda basınç varken çıkış verir.",
+      "isTrue": false,
+      "explanation": "İki girişte de aynı anda basınç isteyen valf VE (iki basınç) valfidir; VEYA valfi tek girişte hava varken de çıkış verir."
+    },
+    {
+      "statement": "Pnömatik hortumlar basınç altındayken rakorlardan sökülmemelidir.",
+      "isTrue": true,
+      "explanation": "Basınçlı hortum aniden sökülürse kamçı gibi fırlayarak yaralanmaya neden olabilir; önce hava kesilip boşaltılmalıdır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Pnömatik sistemde havayı süzen, basıncı ayarlayan ve yağlayan üniteye ____ (FRL) denir.",
+      "answer": "şartlandırıcı",
+      "acceptableAnswers": [
+        "şartlandırıcı",
+        "hava şartlandırıcı",
+        "Şartlandırıcı"
+      ],
+      "hint": "Filtre-Regülatör-Yağlayıcı grubu.",
+      "explanation": "Hava şartlandırıcı temiz, sabit basınçlı ve yağlı hava sağlar."
+    },
+    {
+      "prompt": "Çift etkili silindiri sürmek için genellikle ____ yön kontrol valfi kullanılır.",
+      "answer": "5/2",
+      "acceptableAnswers": [
+        "5/2",
+        "4/2"
+      ],
+      "hint": "5 portlu, 2 konumlu valf.",
+      "explanation": "5/2 valfin 2 ve 4 nolu çıkışları çift etkili silindirin iki odasını besler."
+    },
+    {
+      "prompt": "Pnömatik valflerde 1 numaralı port ____ girişini, 3 ve 5 numaralı portlar ise egzozu gösterir.",
+      "answer": "basınç",
+      "acceptableAnswers": [
+        "basınç",
+        "hava",
+        "basınçlı hava"
+      ],
+      "hint": "Kompresör/FRL'den gelen besleme portu.",
+      "explanation": "1 (P) basınçlı hava besleme girişidir."
+    },
+    {
+      "prompt": "İki ayrı noktadan başlatma yapılabilmesi için iki buton valfin çıkışları ____ (mekik) valfine bağlanır.",
+      "answer": "VEYA",
+      "acceptableAnswers": [
+        "VEYA",
+        "veya",
+        "OR",
+        "mekik"
+      ],
+      "hint": "Herhangi bir girişte hava varsa çıkış verir.",
+      "explanation": "VEYA (OR) valfi iki farklı sinyal kaynağını birbirine hava kaçırmadan birleştirir."
+    },
+    {
+      "prompt": "Silindirin ileri-geri hızını sarsıntısız ayarlamak için ____ kısma yöntemi kullanılır.",
+      "answer": "egzoz",
+      "acceptableAnswers": [
+        "egzoz",
+        "çıkış",
+        "Egzoz"
+      ],
+      "hint": "Silindirden çıkan havayı kısma.",
+      "explanation": "Egzoz kısma pistonu iki taraftan basınç yastığı arasında tutarak titreşimsiz hareket sağlar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "FRL Ünitesi",
+      "right": "Havayı filtreler, basıncı ayarlar ve yağlar",
+      "hint": "Hava şartlandırıcı"
+    },
+    {
+      "left": "3/2 Valf",
+      "right": "Tek etkili silindiri veya pilot hattını sürer",
+      "hint": "3 portlu 2 konumlu"
+    },
+    {
+      "left": "5/2 Valf",
+      "right": "Çift etkili silindiri ileri-geri sürer",
+      "hint": "5 portlu 2 konumlu"
+    },
+    {
+      "left": "VE (AND) Valfi",
+      "right": "İki el emniyet devresinde kullanılır",
+      "hint": "İki girişte de hava ister"
+    },
+    {
+      "left": "Çabuk Egzoz Valfi",
+      "right": "Silindir havasını hemen atarak hızı artırır",
+      "hint": "Yüksek dönüş hızı"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir pnömatik devrede iki ayrı butondan herhangi birine basıldığında silindirin ileri çıkması isteniyorsa butonların çıkışları hangi valfe bağlanır?",
+      "options": [
+        "VE (İki basınç) valfi",
+        "VEYA (Mekik) valfi",
+        "Çabuk egzoz valfi",
+        "Basınç regülatörü"
+      ],
+      "correctIndex": 1,
+      "explanation": "VEYA (mekik) valfi iki girişten birine basınç geldiğinde diğer girişe kaçırmadan çıkış verir."
+    },
+    {
+      "question": "5/2 yön kontrol valfi üzerinde bulunan 3 ve 5 numaralı portların görevi nedir?",
+      "options": [
+        "Basınçlı hava girişi",
+        "Silindire giden çıkışlar",
+        "Kullanılan havanın atmosfere atıldığı egzoz portları",
+        "Pilot kumanda girişleri"
+      ],
+      "correctIndex": 2,
+      "explanation": "1 basınç girişi, 2-4 çıkışlar, 3-5 egzoz portlarıdır."
+    },
+    {
+      "question": "Hava şartlandırıcının (FRL) regülatör kısmı arızalanırsa sistemde ne gözlenir?",
+      "options": [
+        "Hava yağlanmaz",
+        "Çalışma basıncı ayarlanamaz ve sabit tutulamaz",
+        "Tanktaki su boşaltılamaz",
+        "Elektrik motoru ters döner"
+      ],
+      "correctIndex": 1,
+      "explanation": "Regülatör basıncı istenen değerde (örneğin 6 bar) sabit tutar."
+    },
+    {
+      "question": "Çift etkili silindirde silindir ileri komutu verildiğinde hareket ediyor ancak sonuna doğru titreyerek/zıplayarak gidiyorsa hangi ayar eksik veya yanlıştır?",
+      "options": [
+        "Egzoz hız ayar valfleri (giriş kısma yapılmış olabilir)",
+        "Tank emniyet valfi",
+        "Manometre",
+        "Mekik valfi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Giriş kısma yapıldığında sürtünme etkisiyle piston zıplayarak (stick-slip) gider; egzoz kısma yapılmalıdır."
+    },
+    {
+      "question": "Silindir pistonunun strok sonuna ulaştığını mekanik temasla algılayıp geri dönüş sinyali üreten eleman hangisidir?",
+      "options": [
+        "Manometre",
+        "Makaralı 3/2 sınır anahtarı valfi",
+        "Yağlayıcı",
+        "Emniyet valfi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Piston ucu makaraya çarptığında 3/2 sınır valfi konum değiştirir ve pilot sinyali gönderir."
+    },
+    {
+      "question": "Pnömatik sistem kurulumu tamamlandıktan sonra hortum bağlantıları test edilirken uyulması gereken ilk güvenlik adımı nedir?",
+      "options": [
+        "Maksimum basıncı aniden açmak",
+        "Tüm rakor bağlantılarını çekerek kontrol edip basıncı regülatörden kademeli açmak",
+        "Egzoz portlarını tıkamak",
+        "Manometreyi sökmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gevşek hortum fırlamasını önlemek için bağlantılar kontrol edilip basınç yavaşça verilmelidir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Basınçlı havanın üretimden silindire ulaşma yolunu sıraya diziniz.",
+      "items": [
+        "Kompresörün havayı sıkıştırıp hava tankına basması",
+        "Havanın FRL şartlandırıcıda filtrelenip basıncının ayarlanması ve yağlanması",
+        "3/2 buton valfiyle 5/2 ana kontrol valfine pilot sinyali gönderilmesi",
+        "5/2 valf üzerinden basıncın çift etkili silindiri hareket ettirmesi"
+      ],
+      "explanation": "Üretim -> Şartlandırma -> Sinyal/Kontrol -> İş elemanı sırası izlenir."
+    },
+    {
+      "prompt": "Pnömatik bir devrede bakım veya hortum değişikliği yaparken izlenecek güvenli sırayı oluşturunuz.",
+      "items": [
+        "Ana hava besleme (kesme) valfini kapatmak",
+        "Devre içindeki artık basınçlı havayı boşaltıp manometrenin sıfır olduğunu görmek",
+        "Arızalı hortum veya valfi değiştirip rakorları sabitlemek",
+        "Basıncı kademeli olarak açıp hava kaçağı kontrolü yapmak"
+      ],
+      "explanation": "Basınç altında söküm yapılmaz; önce hat boşaltılır, sonra değişim ve kaçak testi yapılır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "İki El Emniyetli Pres Devresi",
+      "scenario": "Bir atölye presinde iş güvenliği gereği operatörün sağ ve sol el butonlarının ikisine birden basmadan silindirin aşağı inmemesi gerekiyor. Teknisyen devreyi kuruyor ancak sadece sol butona basıldığında bile silindir iniyor.",
+      "question": "Teknisyen devrede hangi mantık valfi hatasını yapmıştır?",
+      "options": [
+        "VE (iki basınç) valfi yerine VEYA (mekik) valfi bağlamıştır",
+        "5/2 valf yerine 3/2 valf bağlamıştır",
+        "Yağlayıcıyı ters bağlamıştır",
+        "Manometreyi söküp atmıştır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tek butonla çalışması devrede VE valfi yerine VEYA (mekik) valfi kullanıldığını gösterir."
+    },
+    {
+      "title": "Hareketsiz Kalan Çift Etkili Silindir",
+      "scenario": "Yeni kurulan bir pnömatik devrede 5/2 valfin mandalına basıldığında valften tıslama sesi geliyor fakat çift etkili silindir hiç hareket etmiyor.",
+      "question": "Teknisyen ilk olarak neyi kontrol etmelidir?",
+      "options": [
+        "5/2 valfin 1 (basınç) ve 3-5 (egzoz) portlarının doğru bağlanıp bağlanmadığını ve regülatör basıncını",
+        "Kompresör boyasını",
+        "Tankın dış çapını",
+        "Yağlayıcı hazne rengini"
+      ],
+      "correctIndex": 0,
+      "explanation": "Basınç girişi egzoza bağlanırsa veya basınç regülatörü kapalıysa (0 bar) valf ses çıkarsa bile silindir hareket etmez."
+    }
+  ]
+}

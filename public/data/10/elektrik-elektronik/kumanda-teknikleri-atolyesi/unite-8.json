@@ -1,0 +1,453 @@
+{
+  "id": "10-elektrik-elektronik-kumanda-teknikleri-atolyesi-u8",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Kumanda Teknikleri Atölyesi",
+  "subjectSlug": "kumanda-teknikleri-atolyesi",
+  "unitNumber": 8,
+  "title": "PLC Programlama Teknikleri",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Kumanda Teknikleri Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KUMANDA TEKNİKLERİ ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "198-315",
+    "chapter": "8. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "PLC Programlama Yöntemleri, Dilleri, Hafıza Adresleme ve Ağ Ayarları",
+      "coreIdea": "PLC programlamada lineer ve yapısal yöntemler ile LAD, FBD, SCL dilleri kullanılır; veriler Bit, Byte, Word ve Double Word alanlarında adreslenir ve PC–PLC bağlantısı aynı alt ağdaki farklı IP adresleriyle kurulur.",
+      "detailedExplanation": "Kumanda kurallarının uygun bir yazılım diliyle PLC belleğine aktarılmasına programlama denir ve iki yöntemle yapılır: (1) Lineer Programlama: Tüm komutlar tek bir ana blok içine yazılır ve son satırdan başa dönülerek sürekli yürütülür (basit sistemler). (2) Yapısal Programlama: Program fonksiyonlara göre alt bloklara bölünür; Organizasyon Blokları (OB), Fonksiyonlar (FC), Fonksiyon Blokları (FB) ve Veri Blokları (DB) çağrılarak büyük projeler modüler yönetilir. En yaygın PLC programlama dilleri: LAD (Ladder / Merdiven Diyagramı — ANSI klasik kumanda şemasına benzer, yatay satırların her birine Network denir, soldan sağa ve yukarıdan aşağıya taranır, takibi en kolay dildir), FBD (Fonksiyon Blok Diyagramı — lojik kapı kutularından oluşur) ve SCL (yüksek seviyeli metin tabanlı dil; karmaşık matematik ve sistem fonksiyonları için uzmanlık ister).\n\nPLC hafıza alanları 4 büyüklükte adreslenir: Bit (0/1 — ör. I0.2: 0. byte 2. bit, Q1.4: çıkış 1. byte 4. bit), Byte (8 bit — IB3, QB2), Word (16 bit = 2 Byte — IW0 = IB0+IB1, MW2, DW4) ve Double Word (32 bit = 2 Word = 4 Byte — ID0 = IW0+IW2, MD0). Programın bilgisayardan PLC'ye yüklenebilmesi (Download) veya PLC'den çekilebilmesi (Upload) için Ethernet (TCP/IPv4) ayarları yapılır: PC ve PLC'nin haberleşebilmesi için alt ağ maskesi aynı (ör. 255.255.255.0), IP adreslerinin ilk üç bölümü (alan kodu) AYNI (ör. 192.168.0.xxx), son bölümü (cihaz kodu) ise çakışmayı önlemek için FARKLI (ör. PC: 192.168.0.100, PLC: 192.168.0.1) olmalıdır.",
+      "bulletPoints": [
+        "İki programlama yöntemi: Lineer (tek blok) ve Yapısal (OB, FC, FB, DB alt blokları).",
+        "LAD (Merdiven Diyagramı): ANSI kumanda şemasına benzer, yatay satırlara 'Network' denir; FBD kapı bloklu, SCL yüksek seviyelidir.",
+        "Hafıza büyüklükleri: 1 Bit (I0.2) → 1 Byte = 8 Bit (IB0) → 1 Word = 16 Bit (MW2) → 1 Double Word = 32 Bit (MD0).",
+        "Hafıza alan ön ekleri: I (Input giriş), Q (Output çıkış), M (Memory dahili hafıza), D (Data Block).",
+        "IPv4 Ethernet ayar kuralı: PC ve PLC IP adreslerinin ilk üç okteti aynı (192.168.0.xxx), son okteti mutlaka farklı olmalıdır."
+      ],
+      "examTip": "Word ve Double Word adreslerinin kaç bayt kapladığına dikkat et: IW0 (IB0 + IB1'i kapsar) kullandıysan bir sonraki bağımsız Word adresi IW1 değil, IW2 olmalıdır; yoksa hafıza alanları çakışır!",
+      "commonMistakes": [
+        "PC ile PLC'ye bire bir aynı IP adresini (ör. ikisine de 192.168.0.100) verip IP çakışması yüzünden haberleşememek.",
+        "LAD dilini yüksek seviyeli metin dili sanmak (klasik kumandaya benzeyen grafiksel merdiven dili LAD'dir; metin dili SCL'dir).",
+        "MW0 kullandıktan sonra hemen ardışık olarak MW1'i bağımsız bir 16-bit değişken sanıp kullanmak (MW0 = MB0+MB1 olduğundan sonraki boş Word MW2'dir)."
+      ],
+      "realWorldExample": "Bir fabrika otomasyon mühendisi TIA Portal editöründe PLC projesi açarken ana akışı OB1'de, motor kontrol rutinlerini ayrı FB bloklarında yazar ve dizüstü bilgisayarına 192.168.0.100 IP vererek 192.168.0.1 adresli PLC'ye programı yükler.",
+      "textDiagram": "  PLC Hafıza Örtüşmesi (Big-Endian):     Ethernet IPv4 Kuralı:\n  [       MD0 (32-bit Double Word)       ]  PC : 192.168.0.100 (Son hane FARKLI)\n  [   MW0 (16b)   ] | [   MW2 (16b)   ]     PLC: 192.168.0.1   (İlk 3 hane AYNI)\n  [ MB0 ] | [ MB1 ] | [ MB2 ] | [ MB3 ]     Maske: 255.255.255.0\n  M0.7..M0.0 ..."
+    },
+    {
+      "heading": "Kapalı Kontak (Stop/Acil Stop) Güvenlik Kuralı, Mantık, SET-RESET ve Kenar Tetikleme",
+      "coreIdea": "Sahada fiziksel olarak normalde kapalı (NC) bağlanan Stop, Acil Stop ve Aşırı Akım kontakları, kablo kopmasında fail-safe güvenlik için PLC Ladder programında normalde açık (--| |--) kontak olarak yazılır.",
+      "detailedExplanation": "PLC programlamanın en kritik iş güvenliği kurallarından biri Kapalı Kontak Kullanımıdır (Temrin 2, Tablo 8.2): Klasik kumandadaki Stop butonu, Acil Stop ve termik aşırı akım rölesi (95–96) sahada PLC girişine FİZİKSEL OLARAK NORMALDE KAPALI (NC) bağlanır. Bu sayede butona basılmadığında PLC girişine sürekli +24 V (Lojik 1) gelir. Eğer Ladder programında da kapalı kontak (--|/|-- ) yazılırsa giriş 1 olduğu için kontak terslenip açılır ve sistem hiç çalışmaz (mantık hatası). Doğru kullanım: Sahada NC bağlanan Stop/Acil Stop elemanı Ladder diyagramında NORMALDE AÇIK (--| |--) kontak olarak yazılır! Böylece normalde +24 V geldiği için Ladder kontağı kapalıdır ve akım geçer; Stop'a basıldığında VEYA kablo koptuğunda/buton bozulduğunda giriş 0'a düşer ve sistem anında güvenle durur (fail-safe). Sahada NO bağlayıp Ladder'da NC yazmak çalışır gibi görünse de kablo koparsa sistem bir daha durdurulamayacağı için tehlikelidir.\n\nTemel Bit Mantık Komutları: Seri bağlı kontaklar VE (AND), paralel bağlı kontaklar VEYA (OR), kapalı kontak DEĞİL (NOT) işlevi görür. Sürekli çalışma (mühürleme) klasik olarak çıkışın açık kontağını Start'a paralel bağlayarak ya da SET (S — çıkışı kalıcı 1 yap) ve RESET (R — çıkışı 0 yap) komutlarıyla (ayrıca SR öncelikli reset / RS öncelikli set bloklarıyla) yapılır. Kenar Tetikleme komutları ise sinyalin tüm süresi boyunca değil yalnızca değişim anında 1 tarama çevrimi boyunca darbe üretir: Pozitif Kenar (P — 0'dan 1'e yükselen kenar) ve Negatif Kenar (N — 1'den 0'a düşen kenar); özellikle tek butonla motoru hem çalıştırıp hem durdurma (Temrin 13–14) ve hassas sayma işlemlerinde kullanılır.",
+      "bulletPoints": [
+        "Altın Güvenlik Kuralı: Sahada fiziksel NC olan Stop / Acil Stop / Termik (95-96), Ladder'da AÇIK (--| |--) kontak yazılır.",
+        "Bu kural sayesinde kablo kopması veya güç kaybı durumunda PLC girişi 0'a düşerek sistemi otomatik acil durdurur.",
+        "Seri kontak = AND (VE), paralel kontak = OR (VEYA), ters kontak = NOT (DEĞİL).",
+        "Mühürleme (sürekli çalışma) çıkış kontağı paralellenerek veya SET (S) – RESET (R) komut grubuyla sağlanır.",
+        "Pozitif (P) ve Negatif (N) kenar tetikleme, sinyalin geçiş anında yalnızca 1 tarama çevrimi süren tek bir darbe üretir."
+      ],
+      "examTip": "Tablo 8.2'nin 4 satırını tek cümlede özetle: Fiziksel NC + Ladder NO = DOĞRU VE GÜVENLİ! Fiziksel NO + Ladder NC = Hatalı/Tehlikeli (kablo koparsa motor durmaz)! Fiziksel NC + Ladder NC = Mantık Hatası!",
+      "commonMistakes": [
+        "Stop butonunu sahada NC bağlayıp Ladder programında da klasik şemadaki gibi kapalı (--|/|-- ) çizmek (motor asla çalışmaz).",
+        "Stop butonunu sahada NO bağlayıp Ladder'da NC yazmayı güvenli sanmak (kablo koparsa Stop işlevsiz kalır).",
+        "Tek butonla başlat-durdur (Temrin 13) yaparken kenar tetikleme (P) kullanmayı unutmak (butona basılı tutulan her taramada çıkış 0-1-0-1 titreşir)."
+      ],
+      "realWorldExample": "Endüstriyel pres ve konveyör panolarında Acil Stop mantar butonu daima fiziksel NC olarak I0.0'a bağlanır ve Ladder'da tüm motor kollarının başına açık kontak (--| I0.0 |--) olarak seri eklenir.",
+      "textDiagram": "  Doğru Stop Butonu Kullanımı (Fail-Safe):\n  Saha (Fiziksel): +24V ---[Stop NC]---> I0.0  (Normalde 1, basılınca/kopunca 0)\n  Ladder Program : ---| I0.0 |---+---| I0.1 (Start) |---+---( Q0.0 Motor )\n                    (Açık Kont.) |---| Q0.0 (Mühür) |---+"
+    },
+    {
+      "heading": "PLC Zamanlayıcıları (TP, TON, TOF, TONR) ve Sistem/Clock Hafıza Bitleri",
+      "coreIdea": "PLC'de TP (darbe), TON (çekmede gecikmeli), TOF (bırakmada gecikmeli) ve TONR (kalıcı/toplamalı) olmak üzere 4 zamanlayıcı bulunur; dahili Sistem ve Clock hafıza bitleri ise ilk tarama, sabit 0/1 ve 0,5–10 Hz hazır kare dalga darbeleri sunar.",
+      "detailedExplanation": "Zamanlayıcılar ayarlanan süre (PT — Preset Time) kadar gecikme sağlar ve her biri kendi veri bloğuna (DB) sahiptir. Temel uçları: IN (tetikleme girişi), PT (istenen süre — T#...d...h...m...s...ms biçiminde, ör. T#5s veya T#1m30s; maksimum T#24d20h31m23s647ms), Q (çıkış), ET (Elapsed Time — o ana kadar geçen süre) ve TONR'da R (Reset). Dört temel zamanlayıcı:\n\n(1) TP (Timer Pulse — Darbe/Pals): IN tetiklendiği anda Q çıkışı hemen 1 olur ve PT süresi boyunca (IN erken kesilse bile) 1 kalır, süre bitince 0 olur. (2) TON (Timer On — Çekmede Gecikmeli / Düz Zamanlayıcı): Klasik düz zaman rölesi gibidir; IN=1 olduğunda saymaya başlar, PT süresi dolduğunda Q=1 olur; IN kesilince Q ve ET hemen sıfırlanır (yıldız-üçgen geçişi, zaman ayarlı başlatma). (3) TOF (Timer Off — Bırakmada Gecikmeli / Ters Zamanlayıcı): IN=1 olunca Q anında 1 olur; geri sayım ancak IN 0'a düştüğünde başlar ve PT süresi sonunda Q=0 olur (soğutma fanı gecikmeli durdurma). (4) TONR (Kalıcı/Toplamalı): IN kesildiğinde geçen süreyi (ET) hafızada saklar, tekrar IN=1 olunca kaldığı yerden toplamaya devam eder; toplamda PT'ye ulaşınca Q=1 olur ve yalnızca R (Reset) girişiyle sıfırlanır.\n\nAyrıca PLC donanım ayarlarından aktif edilen iki özel dahili bit grubu vardır: Sistem Hafıza Bitleri (4 bit: First Cycle — yalnızca ilk taramada 1, Diagnostic Status Changed — teşhis/hata değişikliğinde 1, Always 1 — daima 1, Always 0 — daima 0) ve Darbe Üreteci / Clock Memory Bitleri (8 bitlik kare dalga üreteçleri, Tablo 8.6: Bit 0 = 10 Hz / 0,1 s en hızlı, Bit 1 = 5 Hz / 0,2 s, Bit 2 = 2,5 Hz / 0,4 s, Bit 3 = 2 Hz / 0,5 s, Bit 4 = 1,25 Hz / 0,8 s, Bit 5 = 1 Hz / 1 s, Bit 6 = 0,625 Hz / 1,6 s, Bit 7 = 0,5 Hz / 2 s en yavaş). Bu alanlar aktif edildiğinde atanmış bayt adresleri (ör. MB20, MB50) başka amaçla kullanılmamalı ve donanım yapılandırması CPU'ya yüklenmelidir.",
+      "bulletPoints": [
+        "4 zamanlayıcı: TP (sabit süreli darbe), TON (düz/çekmede gecikmeli), TOF (ters/bırakmada gecikmeli), TONR (toplamalı + R resetli).",
+        "Zamanlayıcı parametreleri: IN (giriş), PT (istenen süre, ör. T#10s), Q (çıkış), ET (geçen süre), R (TONR reset).",
+        "Klasik kumandadaki düz zaman rölesinin PLC karşılığı TON, ters zaman rölesinin karşılığı TOF'tur.",
+        "Sistem hafıza bitleri: First Cycle, Diagnostic Status Changed, Always 1 (High) ve Always 0 (Low).",
+        "Clock memory (8 bit): Bit 0 en hızlı (10 Hz, T=0,1 s), Bit 5 = 1 Hz (T=1 s), Bit 7 en yavaş (0,5 Hz, T=2 s)."
+      ],
+      "examTip": "Zamanlayıcıların farkını tek kelimede ayır: TP = 'Darbe' (IN gitse de PT sürer), TON = 'ON gecikmesi' (düz ZR), TOF = 'OFF gecikmesi' (ters ZR), TONR = 'Retentive/Kalıcı' (süreyi biriktirir, R ile sıfırlanır)!",
+      "commonMistakes": [
+        "TON zamanlayıcının IN girişine yay geri dönüşlü (anlık) buton bağlayıp mühürlemeden PT süresinin dolmasını beklemek (el çekilince ET sıfırlanır).",
+        "Clock memory bitlerinde Bit 0'ın en yavaş, Bit 7'nin en hızlı olduğunu sanmak (tam tersi: Bit 0 = 10 Hz en hızlı, Bit 7 = 0,5 Hz en yavaş).",
+        "System/Clock memory bitlerini aktif ettikten sonra sadece yazılımı yükleyip donanım yapılandırmasını CPU'ya yüklemeyi unutmak."
+      ],
+      "realWorldExample": "Bir asenkron motorun yıldızdan üçgene 6 saniyede geçirilmesi (Temrin 19) TON zamanlayıcıyla, bir makinenin toplam 1000 saatlik bakım süresinin biriktirilmesi TONR ile, arıza ikaz lambasının saniyede 1 kez (1 Hz) yanıp sönmesi ise Clock Bit 5 ile yapılır.",
+      "textDiagram": "  TON (Çekmede Gecikmeli):        TOF (Bırakmada Gecikmeli):\n  IN: ___|---------|___           IN: ___|-----|_______\n  Q : _______|-----|___           Q : ___|---------|___\n         |<PT>|                                |<PT>|\n  Clock Memory: Bit0=10Hz(0,1s) ... Bit5=1Hz(1s) ... Bit7=0,5Hz(2s)"
+    },
+    {
+      "heading": "PLC Sayıcıları (CTU, CTD, CTUD) ve Karşılaştırma Komutları",
+      "coreIdea": "Sayıcılar (CTU, CTD, CTUD) giriş darbelerini 16 bitlik alanda 32767'ye kadar sayar; karşılaştırma komutları (==, <>, >=, <=, >, <, IN_Range, OUT_Range) ise sayaç veya sensör değerlerini belirli sınırlarla kıyaslayarak çıkış üretir.",
+      "detailedExplanation": "Sayıcılar girişlerine gelen yükselen kenar darbelerini sayarak kurma değerine (PV — Preset Value) göre çıkış verir ve her biri kendi veri bloğuna (DB) sahiptir. Sayma değeri 16 bit (1 Word) alanda tutulur; 15 bit sayı büyüklüğü, 16. bit ise işaret biti olduğundan pozitif maksimum sayma sınırı 2¹⁵ − 1 = 32767'dir. Üç temel sayıcı vardır: (1) CTU (Counter Up — Yukarı Sayıcı): CU girişine her darbe geldiğinde 0'dan ileri sayar; anlık değer CV ≥ PV olunca Q çıkışı 1 olur; R (Reset) girişi CV'yi 0'lar ve çıkışı sıfırlar. (2) CTD (Counter Down — Aşağı Sayıcı): Önce LD (Load) girişi tetiklenerek PV değeri sayıcıya yüklenir; CD girişine her darbe geldiğinde geri sayar ve CV ≤ 0 olunca Q=1 olur (0'a indikten sonra tekrar saymak için LD yeniden tetiklenmelidir; LD sürekli 1 kalırsa sayma yapmaz). (3) CTUD (Counter Up-Down — Yukarı/Aşağı Sayıcı): Hem CU (artır) hem CD (azalt) girişine, R (sıfırla) ve LD (PV yükle) uçlarına, ayrıca QU (yukarı çıkış) ve QD (aşağı çıkış) uçlarına sahiptir (ör. Temrin 24 Otopark araç giriş-çıkış sayımı).\n\nKarşılaştırma İşlemleri (Comparator Operations): IN1 ve IN2 değerlerini Byte, Int, DInt, Real veya Time veri tiplerinde karşılaştırır; şart sağlanıyorsa kontak kapanır ve enerji geçişi olur. Temel karşılaştırma kontakları: `==` (eşit), `<>` (eşit değil), `>=` (büyük eşit), `<=` (küçük eşit), `>` (büyük) ve `<` (küçük). Ayrıca aralık ve geçerlilik komutları bulunur: `IN_Range` (değer MIN ile MAX arasında veya sınırlara eşitse aktif), `OUT_Range` (değer MIN–MAX aralığının dışındaysa aktif), `OK` (değer geçerli ondalıklı/Real sayıysa aktif) ve `NOT_OK` (geçerli ondalıklı sayı değilse aktif).",
+      "bulletPoints": [
+        "3 sayıcı: CTU (yukarı: CU, R, PV, Q, CV), CTD (aşağı: CD, LD, PV, Q, CV), CTUD (iki yönlü: CU, CD, R, LD, QU, QD, CV).",
+        "16 bitlik işaretli sayıcı (15 bit değer + 1 işaret biti) en fazla 32767 değerine kadar sayabilir.",
+        "CTD aşağı sayıcıda saymaya başlamak için LD (Load) ile PV yüklenmelidir; LD sürekli aktif kalırsa sayıcı çalışmaz.",
+        "Karşılaştırma kontakları: CMP ==, <>, >=, <=, >, < ile aralık kontrolü yapan IN_Range ve OUT_Range.",
+        "Sayıcı (CV) + Karşılaştırma birlikte kullanılarak tek sayıcıyla çok kademeli otomasyon (otopark doluluk, çoklu motor sırası) kurulur."
+      ],
+      "examTip": "Sayıcı girişlerini karıştırma: R (Reset) sayıcıyı SIFIRLAR (CV = 0, CTU/CTUD); LD (Load) sayıcıya PV DEĞERİNİ YÜKLER (CV = PV, CTD/CTUD)!",
+      "commonMistakes": [
+        "CTD aşağı sayıcıda LD (Load) girişini tetiklemeden CD'ye darbe verip geriye saymasını beklemek (CV zaten 0 olduğundan çıkış baştan aktif kalır).",
+        "16 bitlik işaretli PLC sayıcısının maksimum değerini 65535 sanmak (16. bit işaret biti olduğundan 32767'dir).",
+        "IN_Range komutunun yalnızca MIN ve MAX sınırlarının kesin içini (sınırlar hariç) aldığını sanmak (MIN ve MAX değerlerine eşitlik de dâhildir)."
+      ],
+      "realWorldExample": "Otopark otomasyonunda (Temrin 24) giriş bariyer sensörü CTUD sayıcısının CU ucunu, çıkış sensörü CD ucunu tetikler; CMP == komutu CV değerini kapasiteyle kıyaslayarak 'DOLU' ışığını yakıp giriş bariyerini kilitler.",
+      "textDiagram": "  CTUD Sayıcı + Karşılaştırıcı (Otopark Örneği):\n  Giriş Sensörü --> [CU]  +------+  [CV] --> [CMP == (CV, 50)] --> (Q0.0 DOLU Lambası)\n  Çıkış Sensörü --> [CD]  | CTUD |           [IN_Range 1..49 ] --> (Q0.1 BOŞ YER VAR)\n  Sıfırla       --> [R ]  | PV=50|\n  Yükle         --> [LD]  +------+"
+    },
+    {
+      "heading": "Matematiksel İşlemler, Taşıma (MOVE), Kaydırma/Döndürme ve Program Kontrolü",
+      "coreIdea": "PLC'lerde ADD/SUB/MUL/DIV ile aritmetik hesaplar, MOVE ile veri aktarımı, SHL/SHR ile sıfır dolgulu kaydırma, ROL/ROR ile dairesel bit döndürme ve JMP/Label/RET ile şartlı program akışı kontrolü yapılır.",
+      "detailedExplanation": "Otomasyon sistemlerinde sensör verileriyle direnç/akım hesabı, üretim ortalaması veya reçete yönetimi için Matematiksel İşlemler (Math Operations) kullanılır: ADD (toplama), SUB (çıkarma), MUL (çarpma), DIV (bölme), MOD (mod/kalan alma), CALCULATE (çoklu formül), MIN/MAX (en küçük/en büyük seçimi), SQR (kare) ve SQRT (karekök). Taşıma (MOVE) komutu ise EN girişi aktif olduğunda IN ucundaki sabit sayıyı veya değişkeni OUT adresine kopyalar; örneğin Temrin 29'da farklı butonlarla MOVE komutu üzerinden bir zamanlayıcının PT süresine farklı zamanlar (ör. 5 s, 10 s, 20 s) dinamik olarak yüklenebilir.\n\nBit düzeyinde Kaydırma (Shift) ve Döndürme (Rotate) komutları arasındaki fark çok önemlidir (Tablo 8.9): SHL (Sola Kaydırma) ve SHR (Sağa Kaydırma) komutları IN verisinin bitlerini N basamak sola/sağa kaydırır ve kaydırma sonrası boşalan bit konumlarına daima '0' doldurulur (dışarı taşan bitler kaybolur). Buna karşılık ROL (Sola Döndürme) ve ROR (Sağa Döndürme) komutlarında bir uçtan çıkan N adet bit kaybolmaz, dairesel olarak diğer başa yerleştirilir! Örneğin 16 bitlik `1110 1100 1010 1001` sayısı N = 2 için: SHL → `1011 0010 1010 0100` (sağa 00 geldi), ROL → `1011 0010 1010 0111` (soldaki 11 sağa geçti). Aynı sayıya önce N bit ROL sonra N bit ROR uygulanırsa ilk sayının aynısı geri elde edilir. Program Kontrol Komutları ise çalışma akışını dallandırır: JMP (Jump — Atlama) girişi 1 olduğunda aradaki networkleri atlayarak etiketlenmiş Label (Etiket) hedefine sıçrar; RET (Return) komutu ise önündeki şart aktif olduğunda çalışılan alt programdan ana programa geri dönüş yapar.",
+      "bulletPoints": [
+        "Matematik komutları: ADD (topla), SUB (çıkar), MUL (çarp), DIV (böl), MOD (kalan); zaman gecikmesi değil aritmetik yaparlar.",
+        "MOVE komutu, EN aktifken IN değerini OUT hafıza/zamanlayıcı alanına taşır (ör. dinamik zamanlayıcı süresi seçimi).",
+        "SHL / SHR (Kaydırma): bitleri N basamak kaydırır, boşalan yerlere '0' yazar (taşan bitler silinir).",
+        "ROL / ROR (Döndürme): bir uçtan çıkan N biti dairesel olarak diğer uca taşır (veri kaybı olmaz).",
+        "Program kontrolü: JMP komutu Label etiketine şartlı atlama yapar; RET alt programdan ana programa döner."
+      ],
+      "examTip": "SHIFT ile ROTATE farkını tek cümlede tut: SHIFT (SHL/SHR) boşalan yere SIFIR (0) koyar ve taşanı atar; ROTATE (ROL/ROR) taşan biti diğer başa DÖNDÜRÜR (bit sayısı/1 sayısı korunur)!",
+      "commonMistakes": [
+        "SUB komutunu zaman gecikmesi sağlayan bir zamanlayıcı sanmak (SUB = Subtract, çıkarma işlemidir; Ölçme Değerlendirme Soru 4 bunu yoklar!).",
+        "SHL/SHR ile ROL/ROR sonuçlarını aynı sanıp kaydırmada boşalan yerlere taşan bitleri yazmak.",
+        "JMP komutunu karşılığı olan bir Label etiketi tanımlamadan kullanmaya çalışmak."
+      ],
+      "realWorldExample": "Konveyör üzerindeki hatalı ürünlerin 8 istasyon sonraki itici pistona ulaştığında hattan atılması için ürün takip kaydı SHL/SHR kaydırmalı bit register'larıyla, yürüyen ışıklı sıralı pompa değişimi ise ROL/ROR döndürme komutlarıyla programlanır.",
+      "textDiagram": "  SHL vs ROL (N = 2 bit sola):\n  Giriş : 1110 1100 1010 1001\n  SHL(2): 1011 0010 1010 01[00]  <-- Boşalan yerlere 00 gelir!\n  ROL(2): 1011 0010 1010 01[11]  <-- Soldan çıkan 11 sağa döner!"
+    },
+    {
+      "heading": "PLC Analog İşlemleri: 0–27648 Dönüşümü, 4–20 mA Üstünlüğü, NORM_X ve SCALE_X",
+      "coreIdea": "PLC analog giriş/çıkışları hafızada 1 Word (16 bit: IW64, IW66) yer kaplar ve 0–10 V / 4–20 mA sinyalleri 0–27648 sayısal aralığına dönüştürülür; yazılım içinde NORM_X ile 0,0–1,0'a normalize edilip SCALE_X ile gerçek mühendislik birimine (°C, bar, Hz) ölçeklenir.",
+      "detailedExplanation": "Sıcaklık, basınç, seviye ve hız gibi sürekli analog büyüklükler sensör ve sinyal çeviricilerle 0–10 V gerilim, 0–20 mA akım veya 4–20 mA akım standardına çevrilip PLC analog girişine (AI) uygulanır. Analog sinyaller PLC hafızasında 1 Byte değil 1 Word (16 bit) alan kaplar; bu yüzden adresler ikişer artar (ör. IW64 → IW66, çıkışta QW80 → QW82). Standart Siemens/endüstriyel PLC'lerde 0–10 V veya 0/4–20 mA aralığının CPU içindeki nominal sayısal karşılığı 0 ile +27648 (çift kutuplu ±10 V'ta −27648..+27648; taşma sınırı ±32767) arasındadır. Örneğin 0–100 °C ölçen 0–10 V bir sensör 100 °C'de 10 V (CPU'da 27648), 50 °C'de 5 V (CPU'da 13824) üretir. Dönüşümdeki bit sayısı çözünürlüğü belirler: 2 bit = 2² = 4 durum (0–10 V için 2,5 V/adım), 11 bit = 2¹¹ = 2048 durum (10/2048 ≈ 4,88 mV/adım).\n\nNeden 4–20 mA akım standardı tercih edilir? 0–10 V gerilim sinyali uzun kabloda gerilim düşümü ve elektromanyetik gürültüden etkilenir. 0–20 mA akım sinyali mesafe ve gürültü sorununu çözer ancak sensör 0 mA gönderdiğinde 'ölçülen değer gerçekten 0 °C mi yoksa kablo mu koptu?' ayırt edilemez! 4–20 mA standardında ise 0 °C (minimum ölçüm) = 4 mA'dir; dolayısıyla PLC 0 mA okuduğunda hatta kablo kopukluğu/sensör arızası olduğu anında tespit edilir (canlı sıfır — live zero). Yazılımda ham 0–27648 değerini gerçek fiziksel birime çevirmek için iki blok arka arkaya kullanılır: (1) NORM_X (Normalleştirme): MIN = 0, MAX = 27648, VALUE = IW64 girişini alıp OUT çıkışında 0,0 ile 1,0 arasında ondalıklı (Real) değere çevirir. (2) SCALE_X (Ölçekleme): NORM_X'ten gelen 0,0–1,0 değerini MIN = 0,0, MAX = 100,0 (ör. °C) gerçek mühendislik aralığına ölçekleyerek OUT'ta doğrudan sıcaklık değerini verir!",
+      "bulletPoints": [
+        "Analog sinyaller PLC hafızasında 1 Word (16 bit) yer kaplar; adresler ikişer artar (IW64, IW66; QW80, QW82).",
+        "Nominal sayısal karşılık: 0–10 V veya 4–20 mA → 0 ile +27648 (ör. 5 V = 13824; taşma limiti 32767).",
+        "4–20 mA'nın 0–20 mA ve 0–10 V'a üstünlüğü: uzun mesafede gürültü bağışıklığı + 0 mA ile kablo kopukluğunu anında tespit edebilmesi.",
+        "NORM_X: Ham analog veriyi (0..27648) doğrusal olarak 0,0..1,0 (Real) aralığına normalleştirir.",
+        "SCALE_X: Normalleştirilmiş 0,0..1,0 değerini gerçek fiziksel aralığa (ör. 0..100 °C veya 0..50 Hz) ölçekler."
+      ],
+      "examTip": "Analog işlem ikilisini sırasıyla ezberle: Önce NORM_X (0..27648 → 0,0..1,0), sonra SCALE_X (0,0..1,0 → 0..100 °C). Ayrıca analog sinyalin 1 Byte değil 1 WORD (16 bit) kapladığını unutma!",
+      "commonMistakes": [
+        "Analog giriş adreslerini ardışık tek sayılarla (IW64, IW65) tanımlamak (her analog kanal 2 byte / 1 Word kapladığı için IW64, IW66 olmalıdır).",
+        "NORM_X ile SCALE_X sırasını veya görevini karıştırmak (normalleştirme NORM_X, gerçek birime ölçekleme SCALE_X'tir).",
+        "0–20 mA akım döngüsünde 0 mA okununca kesinlikle kablo kopukluğu olduğunu sanmak (kablo kopukluğu ile gerçek 0 değeri yalnızca 4–20 mA'de ayırt edilebilir)."
+      ],
+      "realWorldExample": "Temrin 30'da (Ortam Sıcaklığı ile Motor Kontrolü) 0–10 V sıcaklık sensöründen IW64'e gelen 0–27648 ham değer önce NORM_X ile 0–1'e, ardından SCALE_X ile 0–100 °C'ye dönüştürülür ve karşılaştırıcı ile belirlenen sıcaklıkta soğutma fan motoru çalıştırılır.",
+      "textDiagram": "  PLC Analog Sinyal İşleme Zinciri (Temrin 30):\n  [Sensör 0-10V] -> [ADC (IW64: 0..27648)] -> [NORM_X (0..27648 -> 0.0..1.0)] -> [SCALE_X (0..100 °C)] -> [CMP >= 30°C] -> (Fan)\n  Örnek: 5 V giriş => IW64 = 13824 => NORM_X = 0,5 => SCALE_X = 50,0 °C"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "LAD (Merdiven Diyagramı) ve Network",
+      "definition": "Klasik ANSI kumanda şemalarına benzeyen grafiksel PLC programlama dili (LAD) ve bu diyagramdaki her bir yatay komut basamağı (Network)."
+    },
+    {
+      "term": "Yapısal Programlama (OB, FC, FB, DB)",
+      "definition": "Büyük PLC programlarının organizasyon bloğu (OB), fonksiyon (FC), fonksiyon bloğu (FB) ve veri bloğu (DB) gibi modüler alt programlara bölünerek yazılması yöntemi."
+    },
+    {
+      "term": "TON / TOF / TP / TONR",
+      "definition": "PLC zamanlayıcı türleri: sırasıyla çekmede gecikmeli (düz), bırakmada gecikmeli (ters), sabit süreli darbe (pals) ve kalıcı/toplamalı (resetli) zamanlayıcı."
+    },
+    {
+      "term": "Clock Memory (Darbe Üreteci) Bitleri",
+      "definition": "PLC donanım ayarlarından aktif edilen ve 0. bit 10 Hz'den (0,1 s) 7. bit 0,5 Hz'e (2 s) kadar 8 farklı frekansta hazır kare dalga üreten dahili hafıza bitleri."
+    },
+    {
+      "term": "CTU / CTD / CTUD",
+      "definition": "PLC'de 16 bitlik alanda 32767'ye kadar yukarı (CTU), aşağı (CTD) ve her iki yöne (CTUD) darbe sayımı yapan sayıcı fonksiyon blokları."
+    },
+    {
+      "term": "SHL/SHR ve ROL/ROR",
+      "definition": "Bit dizilerini sola/sağa kaydırıp boşalan yere 0 dolduran kaydırma (SHL/SHR) komutları ile çıkan biti dairesel olarak diğer başa aktaran döndürme (ROL/ROR) komutları."
+    },
+    {
+      "term": "NORM_X ve SCALE_X",
+      "definition": "PLC analog işlemlerde 0–27648 ham sayısal veriyi 0,0–1,0 aralığına normalleştiren (NORM_X) ve gerçek mühendislik birimine dönüştüren (SCALE_X) komut çifti."
+    },
+    {
+      "term": "Canlı Sıfır (4–20 mA)",
+      "definition": "Analog akım ölçümünde minimum değerin 4 mA olarak belirlenmesi sayesinde 0 mA okunduğunda kablo kopukluğunun gerçek sıfır değerinden ayırt edilebilmesi özelliği."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "PC ile PLC'nin Ethernet (TCP/IPv4) üzerinden çakışmasız haberleşebilmesi için IP adresi kuralı nedir?",
+      "back": "Alt ağ maskesi aynı (255.255.255.0), IP adresinin ilk üç bölümü (alan kodu, ör. 192.168.0) aynı, son bölümü (cihaz kodu) ise mutlaka farklı olmalıdır."
+    },
+    {
+      "front": "Sahada fiziksel olarak normalde kapalı (NC) bağlanan Stop ve Acil Stop butonları PLC Ladder programında nasıl kontak olarak yazılır ve neden?",
+      "back": "Ladder programında NORMALDE AÇIK (--| |--) kontak olarak yazılır; böylece normalde +24 V geldiği için akım geçer, butona basıldığında VEYA kablo koptuğunda giriş 0'a düşerek sistem güvenle durur."
+    },
+    {
+      "front": "TP, TON, TOF ve TONR zamanlayıcılarının çalışma farkları nelerdir?",
+      "back": "TP: tetiklenince PT süresince sabit darbe verir; TON: IN=1 iken PT sonra çıkış 1 olur (düz ZR); TOF: IN=0 olduktan PT sonra çıkış 0 olur (ters ZR); TONR: geçen süreyi biriktirir, R ile sıfırlanır."
+    },
+    {
+      "front": "Clock Memory bitleri içinde en hızlı ve en yavaş bitler hangileridir?",
+      "back": "Bit 0 en hızlı (10 Hz, T = 0,1 sn), Bit 7 en yavaş (0,5 Hz, T = 2 sn) darbe üretecidir (Bit 5 = 1 Hz, T = 1 sn)."
+    },
+    {
+      "front": "SHL/SHR (Kaydırma) ile ROL/ROR (Döndürme) komutları arasındaki temel fark nedir?",
+      "back": "SHL/SHR kaydırmada taşan bitler silinir ve boşalan konumlara '0' yazılır; ROL/ROR döndürmede ise bir uçtan çıkan bitler kaybolmadan diğer uca taşınır."
+    },
+    {
+      "front": "PLC analog girişinde 0–10 V sinyali CPU içinde hangi sayısal aralığa dönüştürülür ve neden 4–20 mA, 0–20 mA'ya tercih edilir?",
+      "back": "0–10 V sinyali 0–27648 sayısal aralığına (1 Word, ör. IW64) dönüştürülür. 4–20 mA'de minimum ölçüm 4 mA olduğu için 0 mA okunduğunda kablo kopukluğu/sensör arızası hemen anlaşılır."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "NOT (değil) komutu, PLC'deki temel bit mantık işlemi komutlarındandır.",
+      "isTrue": true,
+      "explanation": "Doğru. Bit mantık işlemleri temel olarak VE (AND), VEYA (OR) ve DEĞİL (NOT) komutlarıyla oluşturulur."
+    },
+    {
+      "statement": "Analog sinyaller PLC hafızasında 1 byte'lık (8 bit) alan kaplar.",
+      "isTrue": false,
+      "explanation": "Yanlış. Analog sinyaller PLC hafızasında 1 Word'lük (16 bit = 2 byte) alan kaplar (ör. IW64, IW66)."
+    },
+    {
+      "statement": "SUB komutu PLC programlamada ayarlanan süre kadar zaman gecikmesi sağlar.",
+      "isTrue": false,
+      "explanation": "Yanlış. SUB (Subtract) matematiksel çıkarma komutudur; zaman gecikmesi TP, TON, TOF ve TONR zamanlayıcılarıyla sağlanır."
+    },
+    {
+      "statement": "Lineer ve yapısal olmak üzere iki temel PLC programlama yöntemi vardır.",
+      "isTrue": true,
+      "explanation": "Doğru. Basit uygulamalarda tek bloklu lineer programlama, kapsamlı projelerde OB/FC/FB/DB bloklu yapısal programlama kullanılır."
+    },
+    {
+      "statement": "Sahada fiziksel olarak normalde kapalı (NC) bağlanan Stop butonu, kablo kopmasına karşı güvenlik için Ladder diyagramında normalde açık kontak olarak programlanır.",
+      "isTrue": true,
+      "explanation": "Doğru. Bu sayede buton arızalandığında veya kablo koptuğunda giriş 0'a düşerek acil stop etkisiyle sistemi durdurur."
+    },
+    {
+      "statement": "ROL (sola döndürme) komutunda soldan taşan bitler silinir ve sağda boşalan bitlere sıfır (0) yazılır.",
+      "isTrue": false,
+      "explanation": "Yanlış. Boşalan yere 0 yazan komut SHL (sola kaydırma) komutudur; ROL soldan çıkan bitleri sağ başa dairesel olarak yerleştirir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "LAD (merdiven) diyagramındaki yatay program satırlarının her birine ____ denir.",
+      "answer": "network",
+      "acceptableAnswers": [
+        "network",
+        "Network",
+        "basamak"
+      ],
+      "hint": "Her bir işlem basamağının İngilizce terimi."
+    },
+    {
+      "prompt": "PLC programlamada '0' veya '1' bilgisini saklayan en küçük hafıza birimine ____ denir.",
+      "answer": "bit",
+      "acceptableAnswers": [
+        "bit",
+        "Bit"
+      ],
+      "hint": "8 tanesi 1 Byte oluşturur."
+    },
+    {
+      "prompt": "PLC cihazlarının programlanması, simülasyonu ve yüklenmesi için kullanılan bilgisayar yazılımlarına programlama ____ denir.",
+      "answer": "editörü",
+      "acceptableAnswers": [
+        "editörü",
+        "editör",
+        "yazılımı"
+      ],
+      "hint": "8.2 numaralı konu başlığında geçer."
+    },
+    {
+      "prompt": "Analog bir elektrik sinyali dijital sinyallere dönüştürülürken dönüştürüldüğü bit sayısına ____ denir.",
+      "answer": "çözünürlük",
+      "acceptableAnswers": [
+        "çözünürlük"
+      ],
+      "hint": "Bit sayısı arttıkça ölçüm hassasiyetini artıran parametre."
+    },
+    {
+      "prompt": "IN girişindeki sinyal kesildiğinde geçen süreyi hafızada saklayıp yeniden tetiklendiğinde kaldığı yerden toplamaya devam eden kalıcı zamanlayıcı ____ zamanlayıcısıdır.",
+      "answer": "TONR",
+      "acceptableAnswers": [
+        "TONR"
+      ],
+      "hint": "R (Reset) girişine sahip toplamalı zamanlayıcı."
+    },
+    {
+      "prompt": "Analog girişten okunan 0–27648 ham sayısal değerini 0,0–1,0 aralığına dönüştürmek için ____, gerçek mühendislik birimine dönüştürmek için ise SCALE_X komutu kullanılır.",
+      "answer": "NORM_X",
+      "acceptableAnswers": [
+        "NORM_X",
+        "NORM X"
+      ],
+      "hint": "Normalleştirme (Normalization) komutu."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "CTU",
+      "right": "CU girişinden gelen darbelerle sıfırdan PV değerine yukarı sayan fonksiyon"
+    },
+    {
+      "left": "CMP ==",
+      "right": "IN1 ve IN2 değerleri birbirine eşit olduğunda kapanan karşılaştırma kontağı"
+    },
+    {
+      "left": "ADD",
+      "right": "İki sayısal giriş değerini toplayan matematiksel işlem komutu"
+    },
+    {
+      "left": "JMP",
+      "right": "Şart sağlandığında aradaki networkleri atlayıp Label etiketine sıçrayan komut"
+    },
+    {
+      "left": "MOVE",
+      "right": "EN aktifken IN girişindeki bilgiyi OUT hafıza veya zamanlayıcı alanına aktaran komut"
+    },
+    {
+      "left": "SCALE_X",
+      "right": "Normalleştirilmiş 0,0–1,0 değerini gerçek mühendislik aralığına (°C, bar) ölçekleyen komut"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi PLC programlamada sürekli çalışmayı sağlamak (mühürleme) amacıyla kullanılan komut grubudur?",
+      "options": [
+        "TON – TOF",
+        "MUL – MOD",
+        "SET – RESET",
+        "SHL – SHR"
+      ],
+      "correctIndex": 2,
+      "explanation": "SET (S) komutu çıkışı kalıcı olarak lojik 1'de mühürler, RESET (R) komutu ise çıkışı lojik 0'a sıfırlar."
+    },
+    {
+      "question": "Klasik ANSI kumanda devre şemasına en çok benzeyen, yatay networklerden oluşan ve takibi en kolay PLC programlama dili hangisidir?",
+      "options": [
+        "FBD",
+        "LAD",
+        "SCL",
+        "STL"
+      ],
+      "correctIndex": 1,
+      "explanation": "LAD (Ladder / Merdiven Diyagramı) klasik ANSI kumanda şemalarına benzer, network basamaklarından oluşur ve endüstride en yaygın kullanılan dildir."
+    },
+    {
+      "question": "Klasik kumanda devrelerindeki 'düz zaman rölesi' (enerji geldikten ayarlanan süre sonra kontak konum değiştiren) görevini PLC'de hangi zamanlayıcı yapar?",
+      "options": [
+        "TP",
+        "TON",
+        "TOF",
+        "CTU"
+      ],
+      "correctIndex": 1,
+      "explanation": "TON (Timer On — Çekmede Gecikmeli) zamanlayıcı, IN aktif olduktan PT süresi sonra Q çıkışını 1 yapar ve klasik düz zaman rölesi gibi çalışır."
+    },
+    {
+      "question": "0–100 °C aralığında ölçüm yapan ve 0–10 V çıkış veren bir sıcaklık sensörü PLC analog girişine (IW64, 0–27648 aralığı) bağlanmıştır. Ortam sıcaklığı 50 °C olduğunda sensör çıkış gerilimi ve CPU içindeki sayısal IW64 değeri kaç olur?",
+      "options": [
+        "2,5 V ve 6912",
+        "5 V ve 13824",
+        "5 V ve 16384",
+        "10 V ve 27648"
+      ],
+      "correctIndex": 1,
+      "explanation": "50 °C, 0–100 °C aralığının tam yarısı olduğundan sensör gerilimi 10 V / 2 = 5 V, CPU sayısal değeri ise 27648 / 2 = 13824 olur."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi PLC'de analog sinyallerin normalleştirme (0,0–1,0) sonrası gerçek mühendislik birimine (ör. 0–100 °C) ölçeklenmesinde kullanılan komuttur?",
+      "options": [
+        "NORM_X",
+        "SCALE_X",
+        "SHIFT",
+        "DIV"
+      ],
+      "correctIndex": 1,
+      "explanation": "NORM_X ham 0–27648 veriyi 0,0–1,0 aralığına normalleştirir; SCALE_X ise bu 0,0–1,0 değerini gerçek mühendislik birimine ölçekler."
+    },
+    {
+      "question": "İkilik 16 bitlik (1110 1100 1010 1001)₂ sayısına N = 2 değeriyle Sola Kaydırma (SHL) ve Sola Döndürme (ROL) uygulandığında en sağdaki son iki bit sırasıyla nasıl olur?",
+      "options": [
+        "SHL'de 11, ROL'de 00",
+        "SHL'de 00, ROL'de 11",
+        "Her ikisinde de 00",
+        "Her ikisinde de 11"
+      ],
+      "correctIndex": 1,
+      "explanation": "SHL (Sola Kaydırma) boşalan en sağdaki 2 bite '00' doldurur; ROL (Sola Döndürme) ise en soldan çıkan '11' bitlerini en sağa aktarır."
+    },
+    {
+      "question": "Bir PLC'de 0–10 V analog giriş sinyali 11 bitlik çözünürlükle dijitale çevrilmektedir. Bu durumda oluşacak toplam adım sayısı ve 1 bitlik gerilim çözünürlüğü yaklaşık kaçtır?",
+      "options": [
+        "256 adım, 39,1 mV",
+        "1024 adım, 9,77 mV",
+        "2048 adım, 4,88 mV",
+        "4096 adım, 2,44 mV"
+      ],
+      "correctIndex": 2,
+      "explanation": "11 bit için toplam durum sayısı 2¹¹ = 2048'dir. Adım gerilimi 10 V / 2048 = 0,00488 V ≈ 4,88 mV olarak hesaplanır."
+    },
+    {
+      "question": "PLC hafıza adreslerinden 'MW4' ve 'Q1.4' ifadelerinin doğru açılımları aşağıdakilerden hangisidir?",
+      "options": [
+        "MW4: 4 bitlik motor çıkışı; Q1.4: 14. giriş biti",
+        "MW4: Hafıza alanı 4. Word (MB4 ve MB5'i kapsayan 16 bit); Q1.4: Çıkış alanı 1. byte 4. bit",
+        "MW4: 4. analog giriş; Q1.4: 4. byte 1. bit",
+        "MW4: 32 bitlik double word; Q1.4: 4. zamanlayıcı"
+      ],
+      "correctIndex": 1,
+      "explanation": "M = Memory (hafıza), W = Word (16 bit: MW4 = MB4+MB5); Q = Output (çıkış), 1 = 1. byte, .4 = 4. bit anlamındadır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir PLC projesini bilgisayar editöründe hazırlayıp Ethernet üzerinden PLC'ye yükleme ve test etme aşamalarını sıraya diziniz:",
+      "items": [
+        "Programlama editöründe yeni proje oluşturulur, kullanılan PLC CPU modeli ve donanım yapılandırması seçilir.",
+        "PC Ethernet (TCP/IPv4) ayarlarında PLC ile aynı alt ağda ancak farklı son haneli IP adresi (ör. 192.168.0.100) tanımlanır.",
+        "Etiket tablosu düzenlenir, LAD/FBD networkleri yazılır ve program derlenip PLC'ye yüklenir (Download).",
+        "PC–PLC arasında online bağlantı kurulup Watch Table / simülasyon üzerinden giriş-çıkışların doğru çalıştığı gözlemlenir."
+      ]
+    },
+    {
+      "prompt": "0–10 V sıcaklık sensöründen okunan veriyi PLC'de işleyerek 35 °C üzerinde fan motorunu çalıştırma akışını sıraya koyunuz:",
+      "items": [
+        "Sensörden gelen 0–10 V analog gerilim, PLC analog girişindeki (IW64) ADC tarafından 0–27648 sayısal değerine çevrilir.",
+        "NORM_X komutu IW64 ham değerini (MIN=0, MAX=27648) 0,0–1,0 arasında ondalıklı (Real) bir değere normalleştirir.",
+        "SCALE_X komutu bu 0,0–1,0 değerini sensör aralığına (MIN=0,0, MAX=100,0 °C) ölçekleyerek gerçek sıcaklığı hesaplar.",
+        "CMP >= karşılaştırma kontağı hesaplanan sıcaklığı 35,0 °C ile kıyaslayarak koşul sağlandığında fan çıkışını (Q0.0) aktif eder."
+      ]
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "PLC Programında Stop Butonuna Basılmadan Motorun Hiç Çalışmaması",
+      "scenario": "Atölyede Temrin 7 (Üç Fazlı Asenkron Motora PLC ile Direkt Yol Verme) uygulamasını yapan bir öğrenci, Stop butonunu güvenlik kuralına uygun biçimde fiziksel NC (normalde kapalı) olarak I0.0 girişine, Start butonunu ise fiziksel NO olarak I0.1 girişine bağlıyor. Ancak Ladder diyagramında klasik kumanda alışkanlığıyla I0.0 Stop kontağını da KAPALI KONTAK (--|/|-- ) olarak yazıp PLC'ye yüklüyor. Start butonuna bastığında motorun kesinlikle çalışmadığını, ancak Stop butonuna basılı tutarken Start'a basınca motorun çalıştığını görüyor.",
+      "question": "Bu ters çalışmanın sebebi nedir ve Ladder diyagramı nasıl düzeltilmelidir?",
+      "options": [
+        "Stop butonu sahada NO kontağa çevrilmelidir.",
+        "Fiziksel NC buton normalde I0.0'a sürekli 1 gönderdiği için Ladder'daki kapalı kontak (--|/|-- ) terslenip açılmaktadır; Ladder'daki I0.0 kontağı NORMALDE AÇIK (--| |--) yapılarak hem doğru çalışma hem kablo kopma güvenliği sağlanmalıdır.",
+        "Start butonu ile Stop butonunun kabloları birbirine kısa devre edilmelidir.",
+        "Q0.0 çıkışı yerine TON zamanlayıcı kullanılmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Sahada NC bağlı Stop butonu basılmadığında PLC girişine +24 V (lojik 1) verir. Ladder'da kapalı kontak yazılırsa 1'in değili 0 olacağından enerji geçmez. Ladder'da açık kontak (--| I0.0 |--) yazıldığında normalde kapalı geçit oluşur, basılınca veya kablo kopunca enerji kesilir."
+    },
+    {
+      "title": "0–20 mA Sıcaklık Sensöründe Kablo Kopmasının '0 °C' Olarak Yanlış Algılanması",
+      "scenario": "Bir soğuk hava deposu otomasyonunda 0–100 °C ölçen ve 0–20 mA çıkış veren bir sıcaklık sensörü PLC'ye bağlıdır. Bir gün depodaki sıcaklık gerçekten 25 °C olduğu hâlde sensör kablosu mekanik darbeyle kopar ve PLC girişine 0 mA gelir. PLC bunu 'sıcaklık 0 °C'ye düştü' şeklinde yorumlayarak soğutma kompresörünü kapatır ve ürünlerin bozulmasına yol açar.",
+      "question": "Sensör kablosu koptuğunda sistemin bunu gerçek 0 °C ölçümüyle karıştırmadan anında arıza olarak algılayabilmesi için hangi analog standart kullanılmalıdır?",
+      "options": [
+        "0 – 10 V gerilim standardı",
+        "4 – 20 mA akım standardı (0 °C = 4 mA olduğundan 0 mA / <4 mA durumu kesin kablo kopukluğu alarmı üretir)",
+        "0 – 5 V gerilim standardı",
+        "Dijital NPN anahtarlama çıkışı"
+      ],
+      "correctIndex": 1,
+      "explanation": "4–20 mA standardında minimum ölçüm noktası 4 mA'e karşılık gelir (canlı sıfır). Kablo koptuğunda veya sensör beslemesi kesildiğinde akım 0 mA'e düşer; PLC akımın 4 mA altına indiğini görerek bunu gerçek 0 °C değil kablo kopukluğu arızası olarak alarm verir."
+    }
+  ]
+}

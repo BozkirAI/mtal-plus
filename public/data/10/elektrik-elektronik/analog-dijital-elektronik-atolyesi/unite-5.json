@@ -1,0 +1,439 @@
+{
+  "id": "10-elektrik-elektronik-analog-dijital-elektronik-atolyesi-u5",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Analog-Dijital Elektronik Atölyesi",
+  "subjectSlug": "analog-dijital-elektronik-atolyesi",
+  "unitNumber": 5,
+  "title": "Radyo Frekans Devreleri",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Analog-Dijital Elektronik Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/ANALOG-DİJİTAL ELEKTRONİK ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "258-271",
+    "chapter": "5. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Radyo Frekans Haberleşmesi ve Genlik Modülasyonu / Demodülasyonu (GM / AM)",
+      "coreIdea": "Alçak frekanslı bilgi sinyallerinin atmosferden uzun mesafelere iletilebilmesi için yüksek frekanslı radyo frekans (RF) taşıyıcıya bindirilmesine modülasyon, alıcıda ayrılmasına ise demodülasyon denir.",
+      "detailedExplanation": "Ses, görüntü veya veri gibi alçak frekanslı bilgi sinyalleri doğrudan elektromanyetik dalga olarak uzak mesafelere yayınlanamaz; bu nedenle yüksek frekanslı bir RF taşıyıcı dalgaya ihtiyaç duyulur. Bilgi sinyalinin taşıyıcı sinyalin genlik, frekans veya faz özelliğini değiştirmesi işlemine modülasyon (devresine modülatör), alıcıda modüleli dalgadan bilgi sinyalinin geri kazanılmasına ise demodülasyon (devresine demodülatör/dedektör) adı verilir.\n\nGenlik Modülasyonunda (GM / AM) sinüzoidal RF taşıyıcının frekansı sabit kalır, genliği ise bilgi sinyalinin anlık genliğine ve frekansına göre değişir: bilgi sinyalinin pozitif alternansında taşıyıcı genliği büyür, negatif alternansında küçülür. Oluşan üst ve alt sınıra modülasyon zarfı denir. Gürültüsüz ve bozulmasız iletim için taşıyıcı ile bilgi genliği arasındaki uyum modülasyon faktörüyle (%m) ölçülür: %m = [(emax − emin) / (emax + emin)] × 100. Burada emax modüleli sinyalin tepeden tepeye maksimum genliği, emin tepeden tepeye minimum genliğidir; kaliteli bir GM yayınında tipik değer yaklaşık %30 (aşırı modülasyon %100'ü geçmeden) tutulur. Örneğin osiloskopta emax = 13 Vpp, emin = 7 Vpp okunursa %m = [(13 − 7)/(13 + 7)] × 100 = (6/20) × 100 = %30 bulunur. Taşıyıcı tek başına bilgi taşımadığı için verimi artırmak amacıyla taşıyıcının bastırıldığı Çift Yan Bant (DSB) ve taşıyıcıyla birlikte bir yan bandın daha bastırıldığı Tek Yan Bant (SSB) modülasyonu geliştirilmiştir. Genlik demodülasyonu senkron (çarpım dedektörü, anahtarlamalı dedektör, PLL) veya en az elemanlı senkronsuz (diyotlu zarf dedektörü) yöntemle yapılır.",
+      "bulletPoints": [
+        "Modülasyon: alçak frekanslı bilginin yüksek frekanslı RF taşıyıcıya bindirilmesi; Demodülasyon: bilginin taşıyıcıdan ayrılması.",
+        "Genlik modülasyonunda (GM) taşıyıcının frekansı sabit, genliği bilgi sinyaline göre değişir ve üst/alt modülasyon zarfı oluşur.",
+        "Modülasyon yüzdesi formülü: %m = [(emax − emin) / (emax + emin)] × 100 (osiloskopla kolayca ölçülür).",
+        "Verim artırma yöntemleri: DSB (taşıyıcı bastırılmış çift yan bant) ve SSB (taşıyıcı + bir yan bant bastırılmış tek yan bant).",
+        "GM demodülasyonu senkron (çarpım, anahtarlamalı, PLL) veya basit senkronsuz (doğrultma + süzme) dedektörlerle gerçekleştirilir."
+      ],
+      "examTip": "Modülasyon faktörü hesabında emax ve emin değerlerinin ikisinin de aynı türden (ikisi de tepeden tepeye Vpp veya ikisi de tepe Vm) olmasına dikkat et; oran aldığın için birimler sadeleşir ama birini tepe diğerini tepeden tepeye alırsan sonuç yanlış çıkar.",
+      "commonMistakes": [
+        "Modülasyon yüzdesi formülünde pay ve paydayı ters yazmak veya %100'ün üzerindeki aşırı modülasyonun daha kaliteli olduğunu sanmak.",
+        "DSB ile SSB'yi karıştırmak: DSB'de sadece taşıyıcı bastırılır (iki yan bant gönderilir), SSB'de taşıyıcı ile birlikte bir yan bant daha bastırılır.",
+        "Taşıyıcı sinyalin doğrudan ses bilgisini içerdiğini düşünmek (bilgi yan bantlarda taşınır)."
+      ],
+      "realWorldExample": "Uzun, orta ve kısa dalga AM radyo yayınlarında klasik genlik modülasyonu; amatör telsizcilik ve havacılık uzun mesafe HF haberleşmelerinde ise düşük güç tüketimi ve dar bant genişliği nedeniyle SSB (tek yan bant) kullanılır.",
+      "textDiagram": "  Bilgi (Fm) :  ~~~~      (Alçak frekanslı ses/veri)\n  Taşıyıcı   : ||||||||   (Yüksek frekanslı sabit RF)\n  GM (AM)    : ..||!!||.. (Üst ve alt zarf bilgiyi izler)\n               emax (en büyük Vpp), emin (en küçük Vpp)\n               %m = [(emax - emin) / (emax + emin)] x 100"
+    },
+    {
+      "heading": "Frekans Modülasyonu (FM), Frekans Sapması ve FM Demodülasyonu",
+      "coreIdea": "Frekans modülasyonunda (FM) taşıyıcı sinyalin genliği daima sabit kalırken frekansı bilgi sinyalinin genliğine bağlı olarak merkez frekans (Fc) etrafında ±ΔF kadar sapar.",
+      "detailedExplanation": "Frekans Modülasyonunda (FM) yüksek frekanslı taşıyıcının genliği hiç değişmez; bunun yerine frekansı, alçak frekanslı bilgi sinyalinin (Fm) anlık genliğine orantılı olarak değişir. Bilgi sinyali sıfırken çıkış tam merkez frekansta (Fc) kalır; bilgi sinyalinin pozitif alternansında frekans yükselerek pozitif tepede maksimum değerine (Fc + ΔF) ulaşır, negatif alternansında ise azalarak negatif tepede minimum değerine (Fc − ΔF) iner. Taşıyıcı frekansındaki bu maksimum kaymaya frekans sapması (ΔF) denir. FM ticari müzik yayıncılığı 88 MHz – 108 MHz VHF bandında yapılır ve ders kitabına göre tek bir yayın kanalı için tipik gerekli bant genişliği 100 kHz düzeyindedir (geniş bant stereo yayıncılıkta kanal aralığı 200 kHz'e kadar çıkar). Bilgi genlik değişiminde değil frekans değişiminde taşındığı için FM, atmosferik ve elektriksel gürültülere karşı GM'ye kıyasla çok daha dayanıklıdır.\n\nFM üretiminin temel ilkesi bir RF osilatörün frekansını bilgi sinyaliyle değiştirmektir ve üç yöntemle uygulanır: (1) Kapasitif Mikrofon Yöntemi (ses basıncı mikrofon kapasitesini, o da osilatör frekansını doğrudan değiştirir), (2) Varikap Diyotlu Yöntem (ters polarmalı silisyum diyodun kapasitesi uç gerilimiyle ters orantılı değişerek tank devresi frekansını modüle eder) ve (3) Gerilim Kontrollü Osilatör (VCO) Yöntemi (giriş gerilimi arttıkça çıkış frekansı artar; az elemanlı ve kolay montajlıdır). FM demodülasyonu yani frekans değişiminin doğrusal gerilim değişimine çevrilmesi ise iki ana yöntemle yapılır: Diskriminatörlü Yöntem (FM'yi önce GM'ye çevirip diyot/transistörlü dedektörle bilgiyi ayırır) ve Faz Kilitlemeli Çevrim (PLL — Phase Locked Loop) geri besleme yöntemi.",
+      "bulletPoints": [
+        "FM'de taşıyıcı genliği sabit kalır; bilgi sinyali pozitifken frekans artar (+ΔF), negatifken frekans azalır (−ΔF).",
+        "Merkez frekans Fc, frekans sapması ΔF ile gösterilir; FM radyo yayın bandı 88 MHz – 108 MHz (VHF) aralığındadır.",
+        "Üç temel FM modülasyon yöntemi: Kapasitif mikrofon, ters polarmalı Varikap diyot ve VCO (Gerilim Kontrollü Osilatör).",
+        "Varikap diyot ters polarma altında çalışır; ters gerilim arttıkça kapasitesi azalır (ters orantılıdır).",
+        "İki temel FM demodülasyon yöntemi: Diskriminatörlü yöntem ve Faz Kilitlemeli Çevrim (PLL)."
+      ],
+      "examTip": "FM'de sık sorulan bir ayrıntı: Taşıyıcı frekansının ne kadar sapacağını (ΔF) bilgi sinyalinin GENLİĞİ belirler; frekansın saniyede kaç kez ileri-geri değişeceğini ise bilgi sinyalinin FREKANSI belirler.",
+      "commonMistakes": [
+        "Varikap diyodun doğru polarmada kapasitör gibi çalıştığını sanmak (varikap diyot mutlaka ters polarma altında kullanılır).",
+        "FM sinyalde taşıyıcı genliğinin de bilgiyle birlikte değiştiğini düşünmek (FM'de genlik sabittir, bozulmaları alıcıdaki limitör kırpar).",
+        "FM yayın bandını (88–108 MHz) AM orta dalga bandıyla (535–1605 kHz) karıştırmak."
+      ],
+      "realWorldExample": "Yüksek kaliteli stereo FM radyo istasyonları (88–108 MHz), kablosuz yaka mikrofonları ve iki yönlü VHF/UHF telsiz haberleşme sistemleri, parazit bağışıklığı yüksek olduğu için frekans modülasyonu kullanır.",
+      "textDiagram": "  FM Spektrumu ve Zaman Değişimi:\n    Bilgi (+) --> Sıklaşan dalga (Fc + ΔF)   [Genlik SABİT]\n    Bilgi (0) --> Normal taşıyıcı (Fc)\n    Bilgi (-) --> Seyrekleşen dalga (Fc - ΔF)\n  Spektrum:  [ Fc - ΔF ] <--- Fc (Merkez) ---> [ Fc + ΔF ]"
+    },
+    {
+      "heading": "GM ve FM Verici Devrelerinin Blok Yapısı ve Kat Görevleri",
+      "coreIdea": "RF vericiler bilgi sinyalini yükselterek taşıyıcı üzerine bindirir, tampon/sürücü katlarıyla frekans kararlılığını korur ve RF çıkış katı üzerinden antenle elektromanyetik dalga olarak yayar.",
+      "detailedExplanation": "Genlik Modülasyonlu (GM) bir verici en az altı temel kattan oluşur: (1) RF Osilatör (sabit ve kararlı taşıyıcı üretmek için genellikle kristal osilatör kullanılır), (2) Taşınacak Bilgi Sinyali ve Alçak Frekans (AF) Yükselteci (ses, görüntü veya veriyi uygun seviyeye yükseltir), (3) Modülatör (bilgi sinyalini RF taşıyıcıya bindirir), (4) Sürücü / Tampon Katı (modülatör ile yüksek güçlü çıkış katını yalıtarak osilatör frekansının yükten etkilenmesini önler ve empedans uygunlaştırır), (5) RF Çıkış Katı (modüleli sinyali antene aktarılacak güç düzeyine yükseltir) ve (6) Anten (elektriksel RF enerjisini elektromanyetik dalgalara dönüştürüp uzaya yayar).\n\nFM Vericilerde (örneğin Temrin 74'teki üç transistörlü BC237–BF495–2N2218 FM verici devresinde) üç ana bölüm öne çıkar: İlk bölüm olan Ses Frekans Yükselteci, kapasitif mikrofondan gelen çok küçük ses sinyallerini A sınıfı polarmalı TR1 transistörüyle yükseltip kuplaj kondansatörü üzerinden sonraki kata aktarır. İkinci bölüm olan Osilatör-Modülatör katında TR2 (BF495) gerilim kontrollü osilatör (VCO) ve modülatör görevini birlikte yapar; C4, C5, C7 kondansatörleri ve L1 bobini 88–108 MHz VHF çalışma frekansını belirlerken gelen ses sinyali osilatör frekansını değiştirerek FM oluşturur. Üçüncü bölüm olan Tampon, Sürücü ve RF Çıkış katında TR3 (2N2218) sinyali güçlendirir; C11, C13 ve L2 bobininden oluşan tank devresi empedans uyumu sağlayarak sinyali teleskopik antene aktarır. L1 veya L2 bobininin sarım sayısı artırılırsa endüktans (L) büyür ve fo = 1/(2π√LC) gereği verici frekansı düşer.",
+      "bulletPoints": [
+        "GM verici blok sırası: RF Osilatör + Bilgi/AF Yükselteç → Modülatör → Sürücü (Tampon) → RF Çıkış Katı → Anten.",
+        "RF osilatörde frekans kaymasını önlemek için GM vericilerde çoğunlukla kristal osilatör tercih edilir.",
+        "Tampon (Buffer) katı yüksek giriş, düşük çıkış empedansıyla osilatörün çıkış katı tarafından yüklenip frekansının kaymasını önler.",
+        "Temrin 74 FM vericisinde TR1 (BC237) ses yükselteci, TR2 (BF495) VCO/modülatör, TR3 (2N2218) RF çıkış sürücüsüdür.",
+        "Tank bobininin sarım sayısı (veya fiziksel boyutu) artırıldığında L artar, dolayısıyla FM verici çıkış frekansı azalır."
+      ],
+      "examTip": "Vericilerde 'Tampon (Buffer) katının görevi nedir?' sorusunun anahtar cevabı: Osilatörü sonraki yüksek güçlü katlardan yalıtarak yüklenme kaynaklı frekans kaymasını önlemek ve empedans uygunlaştırmaktır.",
+      "commonMistakes": [
+        "Verici tank bobininin sarım sayısı artınca yayın frekansının da artacağını sanmak (L artarsa fo = 1/(2π√LC) azalır).",
+        "RF vericide tampon katı olmadan çıkış katının osilatöre doğrudan bağlanmasının sorun çıkarmayacağını düşünmek (anten yakınlaşması bile frekansı kaydırır).",
+        "Kuplaj kondansatörleri ile besleme gürültüsünü süzmeye yarayan dekuplaj kondansatörlerinin görevini karıştırmak."
+      ],
+      "realWorldExample": "Kampüs radyo istasyonları, otomobillerde telefondaki müziği araç radyosuna aktaran küçük FM transmitter cihazları ve kablosuz konferans mikrofonları aynı ses yükselteci → VCO/modülatör → RF tampon/çıkış mimarisiyle çalışır.",
+      "textDiagram": "  FM Verici Blok Şeması (88 - 108 MHz VHF):\n  [Mikrofon] -> [Ses Frekans Yükselteci (A Sınıfı, TR1)]\n                       |\n                       v\n  [VCO Osilatör & Modülatör (TR2, L1-C tankı)]\n                       |\n                       v\n  [Tampon / Sürücü / RF Çıkış Katı (TR3, L2-C tankı)] ---> (( Anten ))"
+    },
+    {
+      "heading": "GM Frekans Bantları ve Süperheterodin GM Radyo Alıcıları",
+      "coreIdea": "Süperheterodin alıcı, antenden gelen farklı frekanslardaki tüm istasyonları lokal osilatörle karıştırıp sabit 455 kHz ara frekansa (IF) dönüştürerek tüm bant boyunca eşit seçicilik ve yüksek kazanç sağlar.",
+      "detailedExplanation": "Genlik modülasyonlu (GM/AM) radyo yayınları uluslararası standart olarak üç bantta yapılır: Uzun Dalga (LF: 150 kHz – 350 kHz, yer yüzeyine paralel yayılır ve uzak mesafeden dinlenir), Orta Dalga (MF: 535 kHz – 1605 kHz, doğrusal yayılır ve orta mesafelidir) ve Kısa Dalga (HF: 6 MHz – 18 MHz, iyonosfer ile yer yüzeyi arasında zikzak yansımalar yaparak çok uzaklara ulaşır; gece iyonosfer soğuyup yükseldiğinde dinlenme mesafesi artar). Yüksek frekanslarda devre elemanlarının oluşturduğu parazit (kaçak) kapasiteler frekans değiştikçe farklı etki yaptığı için her istasyonda aynı seçiciliği ve kazancı korumak zordur. Bu sorunu çözen mimari Süperheterodin Alıcıdır ('süper' üstün, 'heterodin' iki frekansın karıştırılması anlamındadır).\n\nSüperheterodin GM alıcının katları sırasıyla şöyledir: (1) Anten ve RF Yükselteci (zayıf anten sinyalini FA seçer ve yükseltir), (2) Lokal (Yerel) Osilatör (Fo frekansını üretir; üstten karıştırmada Fo = FA + IF), (3) Mikser / Frekans Değiştirici (FA ve Fo karıştırıldığında çıkışta FA, Fo, Fo+FA ve Fo−FA olmak üzere 4 frekans oluşur; fark bileşeni olan sabit IF = Fo − FA = 455 kHz seçilir — örneğin 1000 kHz'lik bir orta dalga istasyonu dinlenirken lokal osilatör 1455 kHz üretir), (4) Ara Frekans (IF) Yükselteci (mikserden gelen ~15 µV'luk 455 kHz sinyali yükseltir; alıcıdaki EN YÜKSEK kazanç bu katta elde edilir), (5) Otomatik Volüm Kontrolü (AVC — güçlü istasyonlarda paraziti önlemek için negatif geri beslemeyle IF kazancını dengeler), (6) Dedektör Katı (455 kHz taşıyıcıdan ses bilgisini ayırır) ve (7) Ses Frekans (AF) Yükselteci (sesi hoparlörü sürecek güce çıkarır).",
+      "bulletPoints": [
+        "GM radyo bantları: LF Uzun Dalga (150–350 kHz), MF Orta Dalga (535–1605 kHz), HF Kısa Dalga (6–18 MHz).",
+        "Mikser çıkışındaki 4 frekans: FA, Fo, Fo + FA ve fark frekansı olan IF = Fo − FA (GM'de standart 455 kHz).",
+        "Üstten karıştırmada lokal osilatör frekansı daima Fo = FA + 455 kHz olarak ayarlanır.",
+        "Bir süperheterodin radyo alıcısında en yüksek kazanç ve ana seçicilik Ara Frekans (IF) yükselteç katında sağlanır.",
+        "AVC (Otomatik Volüm Kontrolü), negatif geri besleme kullanarak farklı güçteki istasyonlarda aşırı sinyal bozulmasını engeller."
+      ],
+      "examTip": "Süperheterodin alıcıda iki standart IF değerini kesinlikle ezberle: GM (AM) alıcılarda IF = 455 kHz, FM alıcılarda IF = 10,7 MHz! Üstten karıştırmada daima Fo = FA + IF formülünü kullan.",
+      "commonMistakes": [
+        "Alıcıdaki en yüksek kazancın RF giriş yükselteç katında elde edildiğini sanmak (en yüksek kazanç sabit frekansa ayarlı IF katındadır).",
+        "Mikser çıkışında sadece fark frekansının (Fo − FA) oluştuğunu düşünmek (FA, Fo, Fo+FA ve Fo−FA olmak üzere dört bileşen oluşur, IF filtresi farkı seçer).",
+        "Kısa dalga yayınlarının gündüz daha uzak mesafelerden dinlendiğini sanmak (geceleri iyonosfer koşulları nedeniyle orta ve kısa dalga daha uzaktan dinlenir)."
+      ],
+      "realWorldExample": "Geleneksel AM/MW/SW masaüstü radyolar, acil durum afet radyoları ve havacılık NDB seyrüsefer alıcıları, tek bir sabit 455 kHz ara frekans zinciriyle yüksek seçicilik sunan süperheterodin mimarisini kullanır.",
+      "textDiagram": "  Süperheterodin GM (AM) Alıcı Blok Şeması (IF = 455 kHz):\n  ((Anten)) -> [RF Yükselteç (FA)] -> [Mikser] -> [IF Yükselteç (455 kHz)] -> [Dedektör] -> [AF Yükselteç] -> [Hoparlör]\n                                         ^                 ^\n                                         |                 | (Negatif G.B.)\n                                  [Lokal Osilatör]       [AVC]\n                                  (Fo = FA + 455 kHz)"
+    },
+    {
+      "heading": "FM Süperheterodin Alıcı Katları (Limitör, Diskriminatör, AFC) ve Entegreli FM Alıcı",
+      "coreIdea": "FM alıcılar 10,7 MHz ara frekans, parazit genliklerini kırpan limitör, frekans değişimini sese çeviren diskriminatör ve istasyon kaymasını önleyen AFC katlarıyla yüksek ses kalitesi sunar.",
+      "detailedExplanation": "Frekans Modülasyonlu (FM) süperheterodin radyo alıcısı, genel blok yapısı bakımından GM alıcıya benzer ancak FM'nin gürültü bağışıklığını ve yüksek ses kalitesini sağlayan kritik farklı katlar içerir. Antenden alınan 88–108 MHz bandındaki FM sinyali önce RF yükselteçte kuvvetlendirilir. Mikser katında bu sinyal, lokal osilatörün ürettiği Fo = FA + 10,7 MHz frekansıyla karıştırılarak 10,7 MHz sabit ara frekans (IF) elde edilir (örneğin 98,5 MHz'lik bir FM istasyonu dinlenirken lokal osilatör 98,5 + 10,7 = 109,2 MHz üretir). İki veya daha fazla katlı 10,7 MHz IF yükselteci sinyali kuvvetlendirir.\n\nFM alıcıya özgü üç temel kat bulunur: (1) Limitör: Elektrikli aletler, araç ateşleme motorları veya yıldırım gibi parazit kaynaklarının FM dalga üzerinde oluşturduğu istenmeyen genlik değişimlerini tepe noktalarından kırparak sabit genlikli temiz FM sinyali elde eder (böylece FM yayınları parazitsiz duyulur). (2) Diskriminatör: 10,7 MHz'lik sabit genlikli FM sinyalin frekans değişimlerini doğrusal olarak ses frekanslı gerilim değişimine dönüştürür (FM demodülatörü). (3) AFC (Otomatik Frekans Kontrolü): Diskriminatör çıkışından elde edilen DC geri besleme gerilimini lokal osilatördeki varikap diyoda uygulayarak istasyon frekans kaymalarını ve istasyonlar arası seviye dengesizliklerini telafi eder. Son aşamada ses frekans yükselteci sinyali hoparlör/kulaklık seviyesine çıkarır. Günümüzde Temrin 75'teki RDA7088 gibi SMD tek çip FM alıcı entegreleri, 32,768 kHz kristal, birkaç kondansatör, 100 nH bobin ve butonlarla 32 Ω stereo kulaklık sürebilen tam dijital ses işlemcili FM alıcı oluşturur.",
+      "bulletPoints": [
+        "FM alıcılarda ara frekans IF = 10,7 MHz'dir; üstten karıştırmada lokal osilatör Fo = FA + 10,7 MHz üretir.",
+        "Limitör katı, FM sinyal üzerindeki parazit kaynaklı genlik dalgalanmalarını kırparak ses bozulmasını önler.",
+        "Diskriminatör katı, 10,7 MHz FM dalganın frekans değişimlerini ses frekanslı (AF) gerilim sinyaline dönüştürür.",
+        "AFC (Otomatik Frekans Kontrolü), diskriminatörden aldığı DC gerilimi varikap diyoda vererek lokal osilatörü kararlı tutar.",
+        "Modern SMD entegreler (ör. RDA7088), haricî birkaç pasif eleman ve 32,768 kHz kristalle tek çipte stereo FM alıcı sağlar."
+      ],
+      "examTip": "GM alıcı ile FM alıcının farkını tek bakışta ayır: GM'de IF = 455 kHz, Dedektör ve AVC vardır; FM'de IF = 10,7 MHz, Limitör (parazit genlik kırpıcı), Diskriminatör ve AFC (varikaplı geri besleme) vardır.",
+      "commonMistakes": [
+        "Limitör katının FM alıcıda frekans değişimini sese çevirdiğini sanmak (frekansı sese çeviren Diskriminatördür; Limitör sadece genlik parazitlerini kırpar).",
+        "FM alıcının ara frekansını 455 kHz ile karıştırmak (FM'de standart IF = 10,7 MHz'dir).",
+        "AFC geri beslemesinin RF antene uygulandığını sanmak (AFC, lokal osilatör tank devresindeki varikap diyoda uygulanır)."
+      ],
+      "realWorldExample": "Akıllı telefonlarda (kulaklık kablosunu anten olarak kullanan) ve araç multimedya ünitelerinde yer alan tek çipli FM alıcılar (RDA5807/RDA7088 ailesi) 88–108 MHz bandında düşük güç tüketimiyle stereo yayın çözer.",
+      "textDiagram": "  FM Süperheterodin Alıcı Blok Şeması (IF = 10,7 MHz):\n  ((Anten)) -> [RF Yüks.] -> [Mikser] -> [IF Yüks. (10,7 MHz)] -> [Limitör] -> [Diskriminatör] -> [AF Yüks.] -> [Hoparlör]\n                                ^                                                     |\n                                |                                                     v\n                         [Lokal Osilatör (Varikaplı)] <---------- [ AFC (DC Geri Besleme) ] --+\n                         (Fo = FA + 10,7 MHz)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Modülasyon",
+      "definition": "Alçak frekanslı bilgi sinyalinin uzak mesafelere iletilebilmesi için yüksek frekanslı taşıyıcı sinyalin genlik, frekans veya faz gibi bir özelliğinin bilgiye bağlı olarak değiştirilmesi işlemi."
+    },
+    {
+      "term": "Demodülasyon",
+      "definition": "Alıcı tarafında yüksek frekanslı modüleli RF sinyal içerisinden alçak frekanslı bilgi sinyalinin süzülerek geri kazanılması işlemi (algılama)."
+    },
+    {
+      "term": "Modülasyon Faktörü (%m)",
+      "definition": "Genlik modülasyonunda bilgi sinyali ile taşıyıcı sinyal genlikleri arasındaki oranı yüzde olarak gösteren büyüklük; %m = [(emax − emin)/(emax + emin)] × 100 ile hesaplanır."
+    },
+    {
+      "term": "Tek Yan Bant (SSB)",
+      "definition": "Genlik modülasyonunda güç verimini artırmak ve bant genişliğini daraltmak amacıyla taşıyıcı sinyalin ve yan bantlardan birinin bastırılıp tek yan bandın iletildiği modülasyon türü."
+    },
+    {
+      "term": "Frekans Sapması (ΔF)",
+      "definition": "Frekans modülasyonunda (FM) bilgi sinyalinin genliğine bağlı olarak taşıyıcı sinyalin merkez frekansından (Fc) yukarı veya aşağı doğru yaptığı maksimum frekans kayması."
+    },
+    {
+      "term": "Varikap Diyot",
+      "definition": "Ters polarma altında çalışan ve uçlarına uygulanan gerilim arttıkça eş değer kapasitesi azalan (gerilimle ayarlı kondansatör görevi yapan) özel silisyum diyot."
+    },
+    {
+      "term": "Süperheterodin Alıcı",
+      "definition": "Antenden gelen istasyon frekansını lokal osilatör sinyaliyle karıştırarak sabit bir ara frekansa (IF) dönüştüren ve tüm bant boyunca eşit seçicilik ile yüksek kazanç sağlayan alıcı mimarisi."
+    },
+    {
+      "term": "Ara Frekans (IF)",
+      "definition": "Süperheterodin alıcının mikser katında lokal osilatör (Fo) ile anten sinyali (FA) farkından elde edilen sabit frekans; GM alıcılarda 455 kHz, FM alıcılarda 10,7 MHz'dir."
+    },
+    {
+      "term": "Limitör",
+      "definition": "FM alıcılarda demodülasyondan önce yer alarak dış gürültü ve parazitlerin FM dalga üzerinde oluşturduğu istenmeyen genlik değişimlerini kırpan kat."
+    },
+    {
+      "term": "Diskriminatör",
+      "definition": "FM alıcılarda 10,7 MHz'lik frekans modüleli ara frekans sinyalinin frekans değişimlerini doğrusal ses frekanslı gerilim değişimine çeviren demodülatör katı."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Bilgi sinyali neden doğrudan antene verilmez de yüksek frekanslı bir RF taşıyıcıya modüle edilir?",
+      "back": "Alçak frekanslı ses/veri sinyalleri atmosferde uzun mesafelere elektromanyetik dalga olarak etkin biçimde yayılamaz ve pratik anten boyutları gerektirir; yüksek frekanslı RF taşıyıcı üzerine bindirilerek uzak mesafelere iletilir."
+    },
+    {
+      "front": "Genlik modülasyonunda %m modülasyon faktörü formülü nedir ve kaliteli iletimde tipik değeri kaçtır?",
+      "back": "%m = [(emax − emin) / (emax + emin)] × 100. Ders kitabına göre gürültüsüz kaliteli haberleşme için tipik değer yaklaşık %30 civarındadır."
+    },
+    {
+      "front": "Frekans modülasyonunun (FM) üç temel üretim yöntemi nelerdir?",
+      "back": "1) Kapasitif mikrofon yöntemi, 2) Ters polarmalı varikap diyotlu yöntem, 3) Gerilim kontrollü osilatör (VCO) yöntemi."
+    },
+    {
+      "front": "Verici devrelerindeki Tampon (Buffer) katının temel işlevi nedir?",
+      "back": "Yüksek giriş ve düşük çıkış empedansı sunarak osilatör katını yüksek güçlü RF çıkış katından yalıtır; yüklenmeye bağlı frekans kaymalarını engeller ve empedans uyumu sağlar."
+    },
+    {
+      "front": "GM (AM) radyo yayıncılığının uluslararası üç frekans bandı ve aralıkları nelerdir?",
+      "back": "Uzun Dalga (LF): 150–350 kHz; Orta Dalga (MF): 535–1605 kHz; Kısa Dalga (HF): 6–18 MHz."
+    },
+    {
+      "front": "Süperheterodin alıcının mikser katı çıkışında hangi dört frekans bileşeni oluşur?",
+      "back": "Anten sinyali (FA), lokal osilatör sinyali (Fo), toplam frekans (Fo + FA) ve ara frekans olarak seçilen fark frekansı (IF = Fo − FA)."
+    },
+    {
+      "front": "FM alıcıda Limitör, Diskriminatör ve AFC katlarının görevleri sırasıyla nedir?",
+      "back": "Limitör genlik parazitlerini kırpar; Diskriminatör frekans değişimini ses sinyaline (demodülasyon) çevirir; AFC ise diskriminatörden aldığı DC gerilimle varikap diyot üzerinden lokal osilatörü kararlı tutar."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Genlik modülasyonunda (GM) bilgi sinyalinin negatif alternansında taşıyıcı sinyalin genliği küçülür, pozitif alternansında ise büyür.",
+      "isTrue": true,
+      "explanation": "Doğru. GM sinyali taşıyıcı ile bilgi sinyalinin genlik bileşimidir; bilgi pozitifken taşıyıcı zarfı genişler, negatifken daralır."
+    },
+    {
+      "statement": "Çift Yan Bant (DSB) ve Tek Yan Bant (SSB) modülasyonlarında güç verimini artırmak amacıyla taşıyıcı sinyal bastırılır.",
+      "isTrue": true,
+      "explanation": "Doğru. Taşıyıcı sinyal kendi başına bilgi taşımadığı ve en büyük gücü harcadığı için DSB'de taşıyıcı, SSB'de ise taşıyıcı ile birlikte bir yan bant daha bastırılır."
+    },
+    {
+      "statement": "Varikap diyotların eş değer kapasitesi, uçlarına uygulanan ters polarma gerilimi arttıkça doğru orantılı olarak artar.",
+      "isTrue": false,
+      "explanation": "Yanlış. Varikap diyotlarda ters polarma gerilimi arttıkça yalıtım (tükenme) bölgesi genişler ve kapasite TERS orantılı olarak azalır."
+    },
+    {
+      "statement": "Süperheterodin GM radyo alıcısında standart ara frekans (IF) 455 kHz, FM radyo alıcısında ise 10,7 MHz'dir.",
+      "isTrue": true,
+      "explanation": "Doğru. Tüm bant boyunca sabit seçicilik ve yüksek kazanç elde etmek için GM'de 455 kHz, FM'de 10,7 MHz ara frekans kullanılır."
+    },
+    {
+      "statement": "FM alıcılarda limitör katı, diskriminatörden sonra yerleştirilerek ses sinyalinin bas ve tiz dengesini ayarlar.",
+      "isTrue": false,
+      "explanation": "Yanlış. Limitör, IF yükselteci ile diskriminatör arasında yer alır ve demodülasyon öncesinde FM dalgadaki gürültü kaynaklı genlik bozulmalarını kırpar."
+    },
+    {
+      "statement": "Orta ve kısa dalga GM radyo yayınları, atmosferdeki iyonosfer tabakasının soğuması nedeniyle geceleri gündüzlere göre daha uzak mesafelerden dinlenebilir.",
+      "isTrue": true,
+      "explanation": "Doğru. İyonosfer sıcaklığa bağlı olarak yer yüzeyine yaklaşır veya uzaklaşır; geceleri sıcaklık düştüğünde orta ve kısa dalga yayınlarının yansıma mesafesi artar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Radyo frekans taşıyıcı sinyali üzerine bindirilmiş bilgi sinyalinin alıcı tarafta taşıyıcıdan ayrılması işlemine ____ denir.",
+      "answer": "demodülasyon",
+      "acceptableAnswers": [
+        "demodülasyon",
+        "algılama",
+        "dedeksiyon"
+      ],
+      "hint": "Modülasyonun tam tersi olan alıcı işlemi."
+    },
+    {
+      "prompt": "Frekans modülasyonunda bilgi sinyali yokken taşıyıcının bulunduğu frekansa merkez frekans (Fc), bilgi sinyaliyle oluşan frekans kaymasına ise ____ denir.",
+      "answer": "frekans sapması",
+      "acceptableAnswers": [
+        "frekans sapması",
+        "ΔF"
+      ],
+      "hint": "ΔF sembolü ile gösterilir."
+    },
+    {
+      "prompt": "Ticari müzik yayını yapan FM radyo vericileri ve alıcıları ____ MHz arasındaki VHF bandında çalışır.",
+      "answer": "88-108",
+      "acceptableAnswers": [
+        "88-108",
+        "88 - 108",
+        "88 MHz-108 MHz",
+        "88 ile 108"
+      ],
+      "hint": "Radyo kadranında gördüğümüz standart FM aralığı."
+    },
+    {
+      "prompt": "Süperheterodin alıcılarda RF yükselteçten gelen sinyal ile lokal osilatör sinyalini karıştırarak sabit ara frekansı oluşturan kata ____ katı denir.",
+      "answer": "mikser",
+      "acceptableAnswers": [
+        "mikser",
+        "karıştırıcı",
+        "frekans değiştirici"
+      ],
+      "hint": "İki frekansı karıştırıp Fo−FA farkını üretir."
+    },
+    {
+      "prompt": "GM süperheterodin alıcılarda güçlü istasyonlarda oluşan aşırı sinyalleri negatif geri beslemeyle dengeleyen devreye ____ adı verilir.",
+      "answer": "AVC",
+      "acceptableAnswers": [
+        "AVC",
+        "otomatik volüm kontrol",
+        "otomatik volüm kontrolü"
+      ],
+      "hint": "Automatic Volume Control kısaltması."
+    },
+    {
+      "prompt": "FM alıcılarda 10,7 MHz'lik ara frekans sinyalindeki frekans değişimlerini ses frekansına dönüştüren demodülatör katına ____ denir.",
+      "answer": "diskriminatör",
+      "acceptableAnswers": [
+        "diskriminatör",
+        "frekans diskriminatörü"
+      ],
+      "hint": "Limitör katından hemen sonra gelir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Genlik Modülasyonu (GM / AM)",
+      "right": "Taşıyıcı frekansı sabit kalırken genliğinin bilgi sinyaline göre değişmesi"
+    },
+    {
+      "left": "Frekans Modülasyonu (FM)",
+      "right": "Taşıyıcı genliği sabit kalırken frekansının bilgi sinyali genliğine göre sapması"
+    },
+    {
+      "left": "VCO (Gerilim Kontrollü Osilatör)",
+      "right": "Giriş gerilimi arttıkça çıkış frekansı artan, az elemanlı FM modülatör osilatörü"
+    },
+    {
+      "left": "Kısa Dalga (HF: 6–18 MHz)",
+      "right": "İyonosfer ile yer yüzeyi arasında zikzak yansımalar yaparak uzak mesafelere ulaşan bant"
+    },
+    {
+      "left": "Limitör Katı",
+      "right": "FM sinyal üzerindeki parazit kaynaklı genlik değişimlerini tepe noktalarından kırpan kat"
+    },
+    {
+      "left": "AFC (Otomatik Frekans Kontrolü)",
+      "right": "Diskriminatör DC çıkışıyla varikap diyot üzerinden lokal osilatör frekansını dengeleyen geri besleme"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir genlik modülasyonlu (GM) sinyalin osiloskop ölçümünde tepeden tepeye maksimum genliği emax = 16 Vpp, minimum genliği ise emin = 4 Vpp olarak okunuyor. Bu sinyalin modülasyon yüzdesi (%m) kaçtır?",
+      "options": [
+        "%25",
+        "%40",
+        "%60",
+        "%75"
+      ],
+      "correctIndex": 2,
+      "explanation": "Modülasyon faktörü %m = [(emax − emin) / (emax + emin)] × 100 = [(16 − 4) / (16 + 4)] × 100 = (12 / 20) × 100 = %60 olarak hesaplanır."
+    },
+    {
+      "question": "Süperheterodin bir GM (AM) radyo alıcısında 1120 kHz frekansında yayın yapan orta dalga istasyonu dinlenmektedir. Üstten karıştırma yapıldığına göre lokal osilatörün (Fo) ürettiği frekans kaç kHz'dir? (IF = 455 kHz)",
+      "options": [
+        "665 kHz",
+        "1120 kHz",
+        "1575 kHz",
+        "1585 kHz"
+      ],
+      "correctIndex": 2,
+      "explanation": "Üstten karıştırmada IF = Fo − FA olduğundan lokal osilatör frekansı Fo = FA + IF = 1120 kHz + 455 kHz = 1575 kHz olmalıdır."
+    },
+    {
+      "question": "FM süperheterodin radyo alıcısı 96,4 MHz frekansındaki istasyona ayarlandığında, üstten karıştırmalı lokal osilatörün çalışma frekansı (Fo) kaç MHz olur? (IF = 10,7 MHz)",
+      "options": [
+        "85,7 MHz",
+        "106,4 MHz",
+        "107,1 MHz",
+        "117,8 MHz"
+      ],
+      "correctIndex": 2,
+      "explanation": "FM alıcıda standart ara frekans IF = 10,7 MHz'dir. Üstten karıştırmada Fo = FA + IF = 96,4 MHz + 10,7 MHz = 107,1 MHz bulunur."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi bir süperheterodin radyo alıcısında en yüksek gerilim/akım kazancının elde edildiği ve ana seçiciliğin sağlandığı kattır?",
+      "options": [
+        "Mikser katı",
+        "Lokal osilatör katı",
+        "Ara frekans (IF) yükselteci",
+        "Dedektör katı"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mikser çıkışındaki ~15 µV'luk zayıf sabit ara frekans (455 kHz veya 10,7 MHz) sinyali ara frekans (IF) yükselteç katında büyütülür; sabit tek frekansa ayarlı olduğu için en yüksek kazanç ve kararlı seçicilik burada elde edilir."
+    },
+    {
+      "question": "FM yayınlarının yıldırım, elektrik motoru ve ateşleme sistemi kaynaklı parazitlerden GM yayınlarına göre çok daha az etkilenmesinin temel nedeni aşağıdakilerden hangisidir?",
+      "options": [
+        "FM sinyallerinin sadece gece saatlerinde yayınlanması",
+        "Bilginin genlikte değil frekans değişiminde taşınması ve alıcıdaki limitör katının parazit kaynaklı genlik bozulmalarını kırpması",
+        "FM vericilerinde hiç osilatör kullanılmaması",
+        "FM alıcılarında anten bağlantısına gerek olmaması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Elektriksel gürültüler sinyalin genliğine biner. FM'de bilgi frekans sapmasında saklı olduğundan, alıcıdaki limitör katı parazitli genlik tepelerini kırptığında bilgi sinyali bozulmadan korunur."
+    },
+    {
+      "question": "Temrin 74'te kurulan düşük güçlü FM verici devresinde osilatör-modülatör tank devresindeki L1 bobininin sarım sayısı artırılırsa vericinin yayın frekansı nasıl değişir?",
+      "options": [
+        "Endüktans artacağından yayın frekansı düşer.",
+        "Endüktans azalacağından yayın frekansı yükselir.",
+        "Yayın frekansı bobin sarım sayısından bağımsızdır, değişmez.",
+        "Yalnızca ses seviyesi artar, frekans sabit kalır."
+      ],
+      "correctIndex": 0,
+      "explanation": "Bobin sarım sayısı arttıkça endüktans (L) değeri büyür. Tank rezonans frekansı fo = 1 / (2·π·√(L·C)) bağıntısında L paydada yer aldığı için vericinin yayın frekansı düşer."
+    },
+    {
+      "question": "FM alıcıda diskriminatör çıkışından alınan DC geri besleme geriliminin lokal osilatördeki varikap diyoda uygulanmasıyla gerçekleştirilen işlem aşağıdakilerden hangisidir?",
+      "options": [
+        "Tek Yan Bant (SSB) modülasyonu",
+        "Otomatik Frekans Kontrolü (AFC)",
+        "Genlik sınırlama (Limitör)",
+        "Heterodin karıştırma"
+      ],
+      "correctIndex": 1,
+      "explanation": "AFC (Automatic Frequency Control) devresi, diskriminatör çıkışından aldığı DC geri beslemeyi lokal osilatördeki varikap diyoda uygulayarak osilatör frekansını ve IF dengesini kararlı tutar."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Genlik modülasyonlu (GM) bir vericide sinyalin kaynaktan antene kadar izlediği katları doğru sıraya diziniz:",
+      "items": [
+        "RF osilatör sabit taşıyıcıyı, alçak frekans yükselteci ise bilgi sinyalini hazırlar.",
+        "Modülatör katı, alçak frekanslı bilgi sinyalini RF taşıyıcı üzerine bindirir.",
+        "Sürücü (tampon) katı, modülatör ile çıkış katını yalıtarak empedans uyumu sağlar.",
+        "RF çıkış katı modüleli sinyali güçlendirerek elektromanyetik yayılım için antene aktarır."
+      ]
+    },
+    {
+      "prompt": "FM süperheterodin radyo alıcısında antenden hoparlöre kadar sinyal akış sırasını düzenleyiniz:",
+      "items": [
+        "Anten FM dalgasını yakalar ve RF yükselteci zayıf sinyali kuvvetlendirir.",
+        "Mikser katı, RF sinyali ile lokal osilatör sinyalini karıştırarak 10,7 MHz ara frekans (IF) üretir.",
+        "IF yükselteci 10,7 MHz sinyali büyütür ve limitör katı parazit kaynaklı genlik dalgalanmalarını kırpar.",
+        "Diskriminatör frekans değişimini ses sinyaline çevirir ve ses frekans yükselteci hoparlörü sürer."
+      ]
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Atölyede Kurulan FM Vericinin 108 MHz Üstüne Kayması",
+      "scenario": "Bir öğrenci Temrin 74'teki üç transistörlü FM verici devresini kuruyor ve 88–108 MHz standart FM radyo alıcısıyla kendi sesini arıyor ancak tüm bandı taramasına rağmen sinyali bulamıyor. Frekansmetre ile osilatör katını ölçtüğünde vericinin 114 MHz'de yayın yaptığını, yani standart FM bandının üzerine çıktığını görüyor. Tank bobini L1'in 5 mm çaplı ve 6 spir yerine yanlışlıkla 4 spir sarıldığı fark ediliyor.",
+      "question": "Vericinin yayın frekansını 88–108 MHz standart FM bandı içine çekmek için hangi işlem yapılmalıdır?",
+      "options": [
+        "L1 bobininin sarım sayısı azaltılarak 2 spire düşürülmelidir.",
+        "L1 bobini talimattaki gibi 6 spir sarılarak (veya spirleri birbirine yaklaştırarak) endüktans artırılmalı, böylece frekans aşağı çekilmelidir.",
+        "Mikrofonun besleme direnci R2 sökülmelidir.",
+        "Teleskopik anten çıkarılıp yerine 10 kΩ direnç bağlanmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "fo = 1 / (2·π·√(L·C)) formülüne göre 4 spirli bobinin endüktansı küçük kaldığı için frekans 114 MHz'e yükselmiştir. L1 bobininin sarım sayısını 6 spire çıkarmak (veya spir aralıklarını daraltmak) L değerini büyütür ve yayın frekansını 88–108 MHz FM bandı içine düşürür."
+    },
+    {
+      "title": "FM Radyo Alıcısında Elektrik Motoru Çalışınca Parazit Duyulması",
+      "scenario": "Bir atölyede test edilen analog FM süperheterodin alıcı, istasyonları doğru frekansta yakalayıp ses vermektedir. Ancak yakındaki bir matkap veya fırçalı elektrik motoru çalıştırıldığında hoparlörden yoğun cızırtı ve patırtı gelmektedir. Osiloskopla 10,7 MHz IF çıkışı incelendiğinde sinyal üzerinde ani genlik sıçramaları bulunduğu, diskriminatör girişinde de bu genlik bozulmalarının hiç kırpılmadan aynen ulaştığı tespit ediliyor.",
+      "question": "Bu arızanın en olası kaynağı FM alıcının hangi katındadır?",
+      "options": [
+        "Lokal osilatör katında",
+        "Limitör (genlik sınırlayıcı) katında",
+        "32 Ω kulaklık jack yuvasında",
+        "Ses yükselteci hoparlör bobininde"
+      ],
+      "correctIndex": 1,
+      "explanation": "FM alıcıda 10,7 MHz IF yükselteci ile diskriminatör arasında yer alan Limitör katı, motor ve ateşleme parazitlerinin oluşturduğu genlik sıçramalarını kırparak sabit genlikli FM sinyali üretir. Genlik sıçramaları kırpılmadan diskriminatöre ulaşıyorsa arıza limitör katındadır."
+    }
+  ]
+}

@@ -1,0 +1,540 @@
+{
+  "id": "11-elektrik-elektronik-otomasyon-atolyesi-u4",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Otomasyon Atölyesi",
+  "subjectSlug": "otomasyon-atolyesi",
+  "unitNumber": 4,
+  "title": "Operatör Panelleri (HMI)",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Otomasyon Atölyesi 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/OTOMASYON ATÖLYESİ-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "165-201",
+    "chapter": "4. Öğrenme Birimi: Operatör Panelleri (HMI)"
+  },
+  "summaryCards": [
+    {
+      "heading": "Operatör Paneli (HMI) Tanımı, İç Yapısı ve Çalışma Prensibi",
+      "coreIdea": "Operatör paneli (HMI — Human Machine Interface), otomasyon sistemleri ile insan arasındaki görsel ve dokunmatik etkileşimi sağlayan küçük bir endüstriyel bilgisayardır.",
+      "detailedExplanation": "Endüstriyel kumanda projeleri büyüdükçe panolar üzerindeki fiziksel buton, sinyal lambası, sayaç, analog ve dijital gösterge sayısı hızla artar. Bu karmaşayı, kablolama maliyetini ve arıza riskini azaltmak amacıyla PLC ve motor sürücülerle birlikte operatör panelleri (HMI) kullanılır. Operatör panelleri; bağlı bulundukları kontrol alanından alınan verilerin bir ekran üzerinden anlık olarak izlenmesini, proses parametrelerinin değiştirilmesini ve arıza/alarm durumlarının operatöre bildirilmesini sağlar.\n\nKullanım alanları yalnızca otomotiv, makine, endüstriyel robot, petrokimya, plastik, ahşap ve tekstil fabrikalarıyla sınırlı değildir; aynı zamanda bina ısıtma, soğutma, havalandırma (HVAC), aydınlatma ve tarımsal otomasyon sistemlerinde de yaygın olarak tercih edilir. İç donanımında dokunmatik LCD ekran, mikroişlemci (CPU), RAM ve ROM bellek elemanları, haberleşme yongaları ile bağlantı konnektörleri bulunur.\n\nOperatör panelinin işletim sistemi üretici tarafından ROM hafızaya yüklenmiştir ve kullanıcı işletim sistemine doğrudan müdahale edemez; yalnızca ekran parlaklığı, dokunma hassasiyeti, sistem tarihi/saati ve ekran koruyucu gibi temel sistem ayarlarını değiştirebilir. Bilgisayarda hazırlanan proje uygun haberleşme portundan (USB, Ethernet, COM vb.) panele yüklenir. Panele 24 VDC enerji verildiğinde cihaz sırasıyla şu adımları yürütür: (1) ROM'daki işletim sistemi başlar, (2) arabirim yazılımı (runtime) açılır ve (3) kullanıcının hazırladığı proje programı devreye alınarak PLC, sürücü ve giriş-çıkış modülleriyle haberleşmeye geçer.",
+      "bulletPoints": [
+        "HMI (Human Machine Interface), sistem ile operatör arasındaki çift yönlü veri izleme ve kumanda arayüzüdür.",
+        "İç donanımı LCD panel, mikroişlemci, RAM/ROM bellek, haberleşme yongaları ve bağlantı portlarından oluşur.",
+        "İşletim sistemi ROM bellekte sabit yüklüdür; kullanıcı işletim sistemine müdahale edemez.",
+        "Enerji verildiğinde çalışma sırası: İşletim Sistemi → Arabirim Yazılımı → Kullanıcı Programı şeklindedir.",
+        "Çok sayıda fiziksel buton, lamba ve gösterge yerine tek bir dokunmatik ekran üzerinden kontrol imkânı sunar."
+      ],
+      "examTip": "Sınavlarda 'Operatör panelinin işletim sistemine müdahale edilebilir mi?' ve 'Programlama editörü panelin iç donanımı mıdır?' soruları sık çıkar: İşletim sistemine müdahale edilemez ve programlama editörü bir donanım değil, bilgisayarda çalışan yazılımdır.",
+      "commonMistakes": [
+        "Programlama editörünü operatör panelinin içinde bulunan fiziksel bir donanım bileşeni sanmak.",
+        "Operatör panelinin PLC olmadan hiçbir cihazla haberleşemeyeceğini veya sadece fabrikalarda kullanıldığını düşünmek."
+      ],
+      "realWorldExample": "Bir plastik enjeksiyon makinesinde 25 ayrı fiziksel buton, sıcaklık göstergesi ve uyarı lambası kullanmak yerine tek bir 7 inç HMI paneli kullanılarak kalıp sıcaklığı, baskı basıncı ve çevrim sayacı tek ekrandan izlenir ve ayarlanır.",
+      "textDiagram": "+-----------------------------------------------------------+\n|              OPERATÖR PANELİ (HMI) İÇ YAPISI              |\n|                                                           |\n|  +-----------------+       +---------------------------+  |\n|  | Dokunmatik LCD  |<----->|   Mikroişlemci (CPU)      |  |\n|  | (Dirençli/Tuş)  |       +-------------+-------------+  |\n|  +-----------------+                     |                |\n|                           +--------------+-------------+  |\n|                           |                            |  |\n|                    +------+------+             +-------+------+ |\n|                    | ROM (OS)    |             | Haberleşme   | |\n|                    | RAM (Proje) |             | Yongaları    | |\n|                    +-------------+             +-------+------+ |\n+--------------------------------------------------------|--+\n                                                         v\n                       [24 VDC]  [Ethernet / RS485 / USB] --> PLC / Sürücü"
+    },
+    {
+      "heading": "Operatör Paneli Çeşitleri, Montaj Adımları ve Bağlantı Portları",
+      "coreIdea": "Operatör panelleri ekran boyutuna, dokunmatik/tuşlu yapılarına ve donanım özelliklerine göre sınıflandırılır; pano kapağına conta ile sabitlenip 24 VDC besleme ve haberleşme portlarıyla devreye alınır.",
+      "detailedExplanation": "Operatör panelleri en yaygın olarak ekran boyutuna göre çeşitlendirilir ve ekran boyutu büyüdükçe çözünürlük artar. Endüstride standart ekran ölçüleri ve çözünürlükleri şunlardır: 4.3\" (480×272), 7\" (800×480), 10.1\" (1024×600), 12.1\" (1024×768), 15.6\" (1366×768), 18.5\" (1920×1080) ve 21.5\" (1920×1080). Endüstriyel ortamlarda operatörlerin eldivenle veya kirli ellerle dokunabilmesi için kapasitif algılamadan ziyade dirençli (resistive) dokunmatik algılama tercih edilir; bu nedenle ekrana hafif bir baskı kuvveti uygulamak gerekir. Ayrıca CNC tezgâhları gibi hassas mekanik geri bildirim istenen yerlerde fiziksel tuşlu modeller, kompakt makinelerde ise çok çekirdekli işlemcisi sayesinde PLC görevlerini de yürütebilen tümleşik (HMI+PLC) paneller kullanılır.\n\nMobil paneller bulunsa da en yaygın kullanım pano kapağına sabit montajdır. Montaj işlem sırası: (1) Pano kapağı kesiti katalog ölçülerine göre açılır, (2) ön çerçevedeki sızdırmazlık contasının (IP koruma için) yerinde olduğu kontrol edilir, (3) cihaz kesite yerleştirilir, (4) montaj aparatları (klipsler) yuvalarına takılır ve (5) aparat vidaları dengeli şekilde sıkılarak sabitlenir.\n\nPanelin arka yüzeyinde 24 VDC besleme ve topraklama klemensi, PLC/sürücü haberleşmesi için RS232/RS485 portları, ağ ve internet için Ethernet portları, klavye/fare/barkod okuyucu/yazıcı bağlantısı için USB Host portu, bilgisayardan program yükleme için USB Aygıt (Device) portu ve bazı modellerde dijital/analog I/O klemensleri bulunur. Gelişmiş paneller Ethernet, Wi-Fi ve CANbus üzerinden MODBUS, MODBUS TCP, PROFINET, EtherCAT, CANbus, OPC UA, MQTT ve KNX gibi protokolleri destekler.",
+      "bulletPoints": [
+        "Standart HMI boyutları: 4.3\", 7\", 10.1\", 12.1\", 15.6\", 18.5\" ve 21.5\" (örneğin 11.5\" standart ölçü değildir).",
+        "Endüstriyel HMI'larda eldivenle kullanıma uygun olduğu için çoğunlukla dirençli (resistive) dokunmatik ekran seçilir.",
+        "Operatör panellerinin standart besleme gerilimi 24 VDC'dir ve topraklama bağlantısı mutlaka yapılmalıdır.",
+        "USB Host portu barkod okuyucu, yazıcı, klavye/fare gibi çevre birimleri içindir; USB Aygıt portu ise PC bağlantısı içindir.",
+        "Pano montajında ön paneldeki sızdırmazlık contası toz ve sıvı girişini önlemek için kontrol edilmelidir."
+      ],
+      "examTip": "Standart ekran ölçülerini (4.3\", 7\", 10.1\", 12.1\", 15.6\", 18.5\", 21.5\"), besleme gerilimini (24 VDC) ve internet/ağ bağlantısı sağlayan portu (Ethernet) mutlaka ezbere bil.",
+      "commonMistakes": [
+        "HMI besleme gerilimini şebeke gerilimi olan 220 VAC ile karıştırmak (doğrusu 24 VDC'dir).",
+        "USB Host portu ile USB Aygıt (Device) portunun görevlerini birbiriyle karıştırmak.",
+        "Pano kesitine montaj yaparken sızdırmazlık contasını takmayı unutmak veya vidaları dengesiz sıkarak kasayı çatlatmak."
+      ],
+      "realWorldExample": "Gıda paketleme hattında yıkanabilir paslanmaz pano kapağına 7 inç (800×480) dirençli dokunmatik HMI conta ile monte edilir; operatör eldivenle reçete seçerken USB Host portuna bağlı barkod okuyucu ürün parti numarasını sisteme aktarır.",
+      "textDiagram": "  [PANO KAPAĞI KESİTİ]         [HMI ARKA BAĞLANTI PORTLARI]\n  +-------------------+      +-------------------------------+\n  | +---------------+ |      | [1] 24 VDC (+ / - / PE)       |\n  | |  Conta (IP65) | |      | [2] RS232 / RS485 (Seri)      |\n  | |   HMI Ön Yüz  | |      | [3] Ethernet / PROFINET (LAN) |\n  | +---------------+ |      | [4] USB Host (Barkod/Yazıcı)  |\n  | [Klips & Vidalar] |      | [5] USB Device (PC Yükleme)   |\n  +-------------------+      +-------------------------------+"
+    },
+    {
+      "heading": "HMI Programlama Editörü, Proje Sihirbazı ve Program Yükleme",
+      "coreIdea": "Operatör paneli yazılımı bir programlama editöründe hazırlanır; cihaz sihirbazı ile PLC bağlantısı, ekran düzeni ve alarmlar yapılandırıldıktan sonra program simüle edilip USB veya Ethernet üzerinden panele yüklenir.",
+      "detailedExplanation": "Operatör panelini programlamak için öncelikle üreticinin programlama editörü bilgisayara kurulur. Genellikle önce bir PLC projesi oluşturulur ve ardından Project Tree (proje ağacı) üzerinden 'Add new device → HMI → Panel Tipi/Boyutu (örn. Basic Panel 7\" Display) → Version → OK' adımları izlenerek panel projeye eklenir. Cihaz sihirbazı (Device Wizard) şu adımları sırayla sunar:\n1. PLC Bağlantısı (Select PLC): Panelin haberleşeceği PLC ve ortak haberleşme portu/protokolü (örn. PROFINET/Ethernet) seçilir.\n2. Ekran Düzeni (Screen Layout): Ekran çözünürlüğü, arka plan rengi ve başlık (Header) alanında tarih, saat ve firma logosunun görünüp görünmeyeceği belirlenir.\n3. Alarm Ayarları (Alarms): Onaylanmamış alarmlar, bekleyen alarmlar ve aktif sistem olayları aktifleştirilir.\n4. Ekranlar ve Sistem Ekranları (Screens / System Screens): İhtiyaç kadar çalışma ekranı ile sistem tanıları, kullanıcı yönetimi, çalışma modu ve dil değiştirme gibi hazır sistem ekranları eklenir.\n5. Buton Ayarları (Buttons): Ekran kenarı/dış buton yerleşimi belirlenip Finish ile proje açılır.\n\nEditör içerisindeki temel menüler şunlardır: Device Configuration (aygıt görünümü, port ve ağ topolojisi), Online & Diagnostics (çevrim içi erişim, IP/bağlantı kontrolü — bağlantı kurulduğunda yeşil hat görünür), Runtime Settings (dil, yazı tipi, alarm ve çalışma zamanı ayarları), Screens / Screen Management (sayfa tasarımı ve şablonlar) ve Toolbox (Basic objects, Elements, Controls, Graphics).\n\nHazırlanan program panele yüklenmeden önce bilgisayarda simüle edilebilir. Derleme sırasında programda hata varsa yükleme gerçekleşmez. Yükleme genellikle USB (gerekirse üretici USB sürücüsü kurulur) veya Ethernet (IP adresi otomatik aratılır veya elle girilir) üzerinden yapılır. Aktarım boyuta bağlı olarak 2–30 saniye sürer; işlem sonunda panel kendini yeniden başlatır ve yeni programı çalıştırır.",
+      "bulletPoints": [
+        "Haberleşme için hem PLC'nin hem de HMI'ın aynı portu ve aynı protokolü (ör. PROFINET) desteklemesi şarttır.",
+        "Device Configuration menüsü ağ bağlantıları ve port yapısını, Online & Diagnostics ise çevrim içi erişim ve tanılama ayarlarını yönetir.",
+        "Toolbox menüsü 4 temel gruba ayrılır: Basic objects (çizgi, daire), Elements (buton, I/O field, bar), Controls (alarm, trend, reçete) ve Graphics (hazır semboller).",
+        "Programda derleme hatası varsa editör yazılımı programı panele yüklemez; yükleme öncesi simülasyonla test yapılabilir.",
+        "Yükleme tamamlandığında (2–30 sn.) HMI kendini otomatik yeniden başlatarak yeni uygulamayı çalıştırır."
+      ],
+      "examTip": "Proje sihirbazı sırasını (PLC seçimi → Ekran düzeni → Alarmlar → Çoklu/Sistem ekranları → Butonlar) ve Toolbox alt kategorilerinin hangi nesneleri içerdiğini unutma.",
+      "commonMistakes": [
+        "PLC ile HMI aynı IP alt ağında (subnet) olmadan Ethernet üzerinden program yüklemeye veya haberleşmeye çalışmak.",
+        "Programı derleyip simülasyonla kontrol etmeden doğrudan sahadaki panele yüklemek."
+      ],
+      "realWorldExample": "Atölye ortamında bir bilgisayar, 5 portlu Ethernet hub üzerinden hem S7-1200 PLC'ye hem de 7 inç Basic Panel HMI'ya Cat6 RJ45 kablolarla bağlanır; TIA Portal'da Online & Diagnostics menüsünden yeşil bağlantı hattı doğrulanarak her iki cihaza da program tek ağdan yüklenir.",
+      "textDiagram": "          [Programlama PC] (Editör + Simülasyon)\n                 | Cat6 RJ45\n                 v\n       +-------------------+       24 VDC Güç Kaynağı\n       | 5 Portlu Ethernet |         (+24V / 0V)\n       |    Hub / Switch   |          /       \\\n       +----+---------+----+         /         \\\n   Cat6     |         | Cat6        v           v\n            v         v          +-----+     +-----+\n          [PLC]     [HMI] <------| PLC |     | HMI |\n      192.168.0.1 192.168.0.2    +-----+     +-----+"
+    },
+    {
+      "heading": "Buton, Yazı ve Sinyal Lambası Oluşturma ve PLC Etiket Eşleştirme",
+      "coreIdea": "HMI ekranındaki butonlar Events (Press/Release) üzerinden PLC hafıza bitlerini tetiklerken, sinyal lambaları Animations üzerinden PLC çıkış bitlerinin (0/1) durumunu renk değişimiyle gösterir.",
+      "detailedExplanation": "Operatör paneli ekranında görsel kumanda elemanları Toolbox menüsünden sürükle-bırak veya çift tıklama yöntemiyle yerleştirilir:\n\n1. Yazı Alanı (Text Field): Toolbox → Text field (A simgesi) ile oluşturulur. Properties altındaki General sekmesinden metin içeriği, Layout sekmesinden ekran konumu ve kenar boşlukları, Appearance sekmesinden ise yazı rengi, kenarlık ve arka plan rengi ayarlanır.\n\n2. Buton Oluşturma ve PLC Eşleştirmesi: Toolbox → Elements → Button ile buton eklenir. Bir butonun PLC programına komut gönderebilmesi için Properties → Events sekmesinden Press (butona basıldığında) ve Release (buton bırakıldığında) olaylarına fonksiyon atanır (örneğin Press: SetBit, Release: ResetBit). Önemli bir otomasyon kuralı olarak HMI butonları doğrudan fiziksel giriş adreslerine (%I0.0) değil, PLC iç hafıza bitlerine (%M0.0, %M0.1) bağlanır; çünkü fiziksel girişler PLC tarama döngüsü başında saha klemenslerinden okunarak ezilir. Ladder diyagramında Start etiketi (%M0.1) açık kontak (NO) olarak kullanılırken Stop butonu (%M0.0) devreyi kesebilmek için kapalı kontak (NC) mantığıyla tasarlanır.\n\n3. Sinyal Lambası (Gösterge) Oluşturma: Toolbox → Basic objects → Circle (daire) veya dikdörtgen nesnesi yerleştirilir. PLC çıkışına göre renk değiştirmesi için Properties → Animations → Add new animation → Display → Dynamize colors and flashing seçilir. Tag kısmında PLC etiketi (örneğin Q0.0 MOTOR) seçilir ve Range (aralık) tablosunda değer 0 (pasif/duruyor) için kırmızı, değer 1 (aktif/çalışıyor) için yeşil renk tanımlanır.",
+      "bulletPoints": [
+        "Yazı alanlarında içerik General, konum Layout, renk ve kenarlık ise Appearance sekmesinden düzenlenir.",
+        "Butonların PLC'ye komut iletmesi için Events sekmesinde Press (basma) ve Release (bırakma) etkinlikleri ayrı ayrı tanımlanır.",
+        "HMI butonları PLC'nin fiziksel girişlerine (%I) değil, hafıza bitlerine (%M) bağlanır.",
+        "Sinyal lambası renk değişimi Animations → Display → Dynamize colors and flashing yoluyla ve Q çıkış etiketiyle ilişkilendirilir.",
+        "Üç fazlı asenkron motor uygulamasında Q0.0 = 0 iken kırmızı (duruyor), Q0.0 = 1 iken yeşil (çalışıyor) görünüm verilir."
+      ],
+      "examTip": "Buton için 'Events (Press/Release)' ve hafıza biti (%M), sinyal lambası için 'Animations → Display → Dynamize colors and flashing' ve çıkış biti (%Q) ayrımını karıştırma.",
+      "commonMistakes": [
+        "HMI Start butonunu Press olayında SetBit yapıp Release olayında ResetBit eklemeyi unutmak (buton basılı kalır ve motor durdurulamaz).",
+        "HMI butonunu %M0.1 yerine fiziksel giriş %I0.1 adresine bağlamaya çalışmak.",
+        "Sinyal lambasını Events sekmesinden programlamaya çalışmak (renk değişimi Animations sekmesinden yapılır)."
+      ],
+      "realWorldExample": "Bir pompa istasyonunda HMI ekranındaki START butonu %M0.1 bitini basılı tutulduğu sürece 1 yapar; PLC mühürleme devresi %Q0.0 kontaktörünü çektirir ve ekrandaki daire lamba Q0.0 = 1 bilgisiyle kırmızıdan yeşile döner.",
+      "codeExample": "// PLC Ladder Mantığı (Üç Fazlı Asenkron Motor Direkt Yol Verme)\n// Etiketler: Stop=%M0.0 (NC), Start=%M0.1 (NO), Motor=%Q0.0\n\nNetwork 1: Mühürlemeli Motor Kumandası\n|--[ / %M0.0 ]--+--[   %M0.1 ]--+--( %Q0.0 )--|\n|   (Stop)      |   (Start)     |   (Motor)   |\n|               +--[   %Q0.0 ]--+             |\n\n// HMI Nesne Eşleştirmesi:\n// START Butonu -> Events -> Press: SetBit(%M0.1), Release: ResetBit(%M0.1)\n// STOP  Butonu -> Events -> Press: SetBit(%M0.0), Release: ResetBit(%M0.0)\n// Lamba (Circle) -> Animations -> Appearance -> Tag: %Q0.0 (0=Kırmızı, 1=Yeşil)"
+    },
+    {
+      "heading": "Görsel Veri Alanları (I/O Field) ve Veri Edinme Döngüsü",
+      "coreIdea": "I/O Field (giriş-çıkış veri alanı), PLC içindeki zamanlayıcı, sayıcı ve sensör verilerinin sayısal olarak izlenmesini (Output) veya operatör tarafından değiştirilmesini (Input / Input-Output) sağlar.",
+      "detailedExplanation": "Endüstriyel süreçlerde yalnızca çalıştır/durdur komutları yeterli olmaz; üretilen parça adedi, geçen çalışma süresi, sıcaklık, hız ve basınç gibi sayısal verilerin anlık olarak takip edilmesi ve gerektiğinde operatör tarafından hedef değer (setpoint) girilmesi gerekir. Bu amaçla Toolbox → Elements → I/O field nesnesi ekrana eklenir.\n\nI/O Field yapılandırmasında Properties → General sekmesinde şu ayarlar yapılır:\n- Process Tag: Veri alanının bağlanacağı PLC etiketi (örneğin zamanlayıcı geçen süresi için MD0, istenen sayma değeri için MW50, anlık sayaç değeri için MW52).\n- Type / Mode (Kullanım Şekli): Üç farklı mod bulunur: (1) Input: Sadece operatörün PLC'ye sayısal değer göndermesi (veri girişi), (2) Output: Sadece PLC'den gelen anlık verinin ekranda takip edilmesi, (3) Input/Output: Aynı alandan hem mevcut değerin izlenmesi hem de yeni değer girilebilmesi.\n- Display Format: Verinin sayı sistemini ve biçimini belirler (Decimal, Hexadecimal, Binary, String vb.).\n- Decimal Places: Ondalıklı sayıların virgülden sonraki hassasiyetini (onda, yüzde, binde) ayarlar.\n- Format Pattern: Ekranda görünecek toplam basamak sayısını (örneğin 9999 veya s99.9) belirler.\n\nÖnemli bir performans ayarı da HMI etiket tablosundaki 'Acquisition cycle' (veri edinme döngüsü) süresidir. Varsayılan okuma süresi 1 saniye veya 200 ms olabilir; ancak zamanlayıcı ve hızlı sayaç değerlerinin akıcı izlenebilmesi için bu süre 100 ms gibi daha kısa bir değere indirilir.",
+      "bulletPoints": [
+        "I/O Field (Input/Output Field) nesnesi Toolbox → Elements altından ekrana eklenir.",
+        "Input modu yalnızca veri gönderir, Output modu yalnızca veri okur, Input/Output modu her iki işi aynı alanda yapar.",
+        "Display format sayı sistemini, Decimal places ondalık hassasiyetini, Format pattern ise basamak sayısını belirler.",
+        "Acquisition cycle (veri edinme döngüsü) 100 ms'ye düşürülerek HMI'ın PLC'den daha hızlı veri güncellemesi sağlanır.",
+        "Parça istifleme uygulamasında MW50 hedef sayaç değeri (Input), MW52 ise anlık sayaç değeri (Output) olarak eşleştirilir."
+      ],
+      "examTip": "Aynı veri alanından hem veri göndermek hem de anlık veri takibi yapmak için hangi I/O Field modunun seçileceği sorulursa cevap kesinlikle 'Input/Output' modudur.",
+      "commonMistakes": [
+        "Operatörün değer girmesi gereken hedef sayaç kutusunu (MW50) yanlışlıkla 'Output' modunda bırakmak (ekrandan sayı girilemez).",
+        "Acquisition cycle süresini çok uzun (ör. 2 s) bırakıp zamanlayıcı değerinin ekranda kesik kesik atlamasına yol açmak.",
+        "PLC'de Double Word (%MD0) olan bir zaman değerini 16 bitlik Word (%MW0) olarak yanlış eşleştirmek."
+      ],
+      "realWorldExample": "Hareketli bantta paketleme yapan bir hatta operatör, farklı kutu siparişleri için HMI'daki Input I/O alanına (MW50) 24 adet hedefini yazar; sensör her parçayı saydıkça anlık adet Output I/O alanında (MW52) 100 ms'de bir güncellenir ve 24'e ulaşınca bant otomatik durur.",
+      "codeExample": "// Temrin 3: Bant Parça Sayma ve Hedef Veri Gönderme (ST Benzeri Özet)\n// PLC Etiketleri:\n//   %M0.0 : Start_HMI (Bool)       %M0.1 : Stop_HMI (Bool)\n//   %I0.0 : Parca_Sensoru (Bool)   %Q0.0 : Bant_Motoru (Bool)\n//   %MW50 : Hedef_Adet (Int)   <-- HMI I/O Field (Mode: Input)\n//   %MW52 : Anlik_Adet (Int)   --> HMI I/O Field (Mode: Output, 100 ms)\n\nCTU_Parca(\n    CU := %I0.0 AND %Q0.0,\n    R  := %M0.1 OR (%MW52 >= %MW50),\n    PV := %MW50,\n    CV => %MW52\n);"
+    },
+    {
+      "heading": "Çubuk Grafik (Bar Graph) ve Hareketli Animasyon Oluşturma",
+      "coreIdea": "Çubuk grafikler (Bar Graph) analog seviye ve doluluk verilerini ölçekli sütun olarak gösterirken, animasyonlar (Movement) sabit grafik nesnelerine PLC etiketlerine bağlı gerçek zamanlı hareket kazandırır.",
+      "detailedExplanation": "Sayısal değerleri operatörün tek bakışta kavramasını kolaylaştırmak için çubuk grafikler ve hareketli animasyonlar kullanılır.\n\n1. Çubuk Grafik (Bar Graph): Toolbox → Elements → Bar sembolü ile ekrana yerleştirilir. Properties → General sekmesinden grafiğin alt sınır (minimum) ve üst sınır (maksimum) değerleri girilir ve ilgili PLC analog/hesaplanmış veri etiketiyle (örneğin depo doluluk oranı MD14) eşleştirilir. Scales (ölçekler) menüsünden grafik yanındaki değer aralıkları ve bölüntü çizgisi sayısı ayarlanır. Depo seviye takip uygulamasında analog sensörün maksimum ham sayısal değeri 26.000, %95 doluluk sınırı ise 24.700 olarak belirlenir; seviye %95'in altına düştüğünde Q0.0 pompası çalışır (yeşil) ve %95'e ulaşınca durur (kırmızı). Doluluk hem çubuk grafikte hem de Output I/O Field alanında 100 ms yenileme döngüsüyle izlenir.\n\n2. Hareketli Animasyon (Movement): Sabit görsellere hareket kazandırarak sürecin canlı izlenmesini sağlar. Animations menüsünde iki ana başlık bulunur: Display (görünürlük ve renk değişimi) ve Movement (doğrusal, çapraz, yatay ve düşey hareket). Hareketli konveyör uygulamasında grafik kütüphanesinden alınan kutu nesnesine Horizontal Movement (yatay hareket) atanır. Her hareketli obje mutlaka sayısal bir PLC/HMI etiketiyle eşleştirilmelidir. Bu uygulamada PLC'deki hafızalı zamanlayıcının (TONR) çalışma süresini tutan MD10 etiketi 0 ile 5.000 ms (5 sn.) arasında değişir. MD10 = 0 iken kutu yatayda 143 piksel başlangıç konumunda, MD10 = 5.000 iken 517 piksel hedef konumunda (S1 sensörü hizasında) yer alır. Ön ayarlı veri okuma süresi 200 ms olup akıcı hareket için 100 ms'ye çekilebilir.",
+      "bulletPoints": [
+        "Bar grafiği Toolbox → Elements → Bar altından eklenir; alt/üst sınırlar General, bölüntü çizgileri Scales sekmesinden ayarlanır.",
+        "Depo seviye uygulamasında sensör üst sınırı 26.000, %95 doluluk sınırı 24.700 olup pompa bu sınırın altında devreye girer.",
+        "Animasyonlarda Display görünüm/renk, Movement ise yatay, düşey, çapraz veya doğrusal yer değiştirme sağlar.",
+        "Hareket animasyonu verebilmek için nesne mutlaka sayısal değer üreten bir etiketle (ör. TONR zamanlayıcı MD10) eşleştirilmelidir.",
+        "Konveyör animasyonunda 0–5.000 ms arası zaman değişimi, kutunun 143 pikselden 517 piksele doğrusal kaymasını sağlar."
+      ],
+      "examTip": "Sabit görsellere hareket özelliği kazandıran yapının 'Animasyon' olduğunu, hareketin mutlaka sayısal bir etiket (ör. MD10) gerektirdiğini ve çubuk grafik ölçek bölüntülerinin 'Scales' menüsünden yapıldığını hatırla.",
+      "commonMistakes": [
+        "Movement animasyonuna sayısal (Int/DInt/Real/Time) etiket yerine 0/1 değer alan Bool etiketi bağlamaya çalışmak.",
+        "Çubuk grafiğin alt ve üst limitlerini PLC etiketinin gerçek aralığıyla (ör. 0–100 veya 0–26.000) uyumlu girmemek."
+      ],
+      "realWorldExample": "Bir su arıtma tesisinde 4 ayrı kimyasal tankın ultrasonik seviye sensörleri HMI ekranında 4 yan yana Bar Graph olarak gösterilir; konveyör hattındaki şişelerin dolum istasyonuna gidişi ise enkoder/zamanlayıcı değerine bağlı yatay animasyonla canlı izlenir.",
+      "textDiagram": "  [DEPO SEVİYE BAR GRAFİĞİ]         [HAREKETLİ KONVEYÖR ANİMASYONU]\n  100% |---|                        MD10 = 0 ms          MD10 = 5000 ms\n   95% |###| <- 24700 (Pompa DUR)   (x = 143 px)          (x = 517 px)\n   75% |###|                        +------+              +------+\n   50% |###|  Tag: MD14             | KUTU |  --------->  | KUTU | [S1]\n   25% |###|  Yenileme: 100 ms      +------+              +------+\n    0% +---+  [POMPA: Q0.0]         ===================================="
+    },
+    {
+      "heading": "Çoklu Sayfa Oluşturma ve Sayfalar Arası Geçiş İşlemleri",
+      "coreIdea": "Büyük tesislerde tüm görsellerin tek ekrana sığdırılması zorlaştığından çoklu sayfalar (Screens) oluşturulur; sayfalar arası geçiş ActivateScreen komutuyla veya sürükle-bırak yöntemiyle yapılır.",
+      "detailedExplanation": "Operatör paneli ile birden fazla üretim ünitesi (örneğin depolar, kazanlar ve üretim hattı) kontrol edildiğinde tek bir sayfada görsel yoğunluk artar ve operatörün aradığı bilgiyi bulması zorlaşır. Bu sorunun çözümü, her alt sistem için ayrı ekranlar oluşturarak çoklu sayfa (multi-screen) mimarisi kurmaktır.\n\nÇoklu sayfa iki farklı aşamada oluşturulabilir:\n1. Cihaz kurulum sihirbazı sırasında: Screens adımında 'Add screen' seçeneği veya ekran üzerindeki '+' simgesi tıklanarak yeni sayfalar eklenir; 'Rename screen' ile anlamlı isimler verilir.\n2. Proje oluşturulduktan sonra: Proje ağacında (Project tree) HMI_1 → Screens → Add new screen adımlarıyla istenen sayıda sayfa eklenir ve sayfa adına sağ tıklanıp Rename ile yeniden adlandırılır.\n\nSayfalar arası geçiş iki farklı yöntemle yapılandırılır:\n- Yöntem 1 (Events üzerinden elle atama): Ekrana yerleştirilen buton seçilir → Properties → Events sekmesine girilir → Press (basıldığı anda geçiş) veya Release (basılıp bırakıldığı anda geçiş) seçilir → System functions → Screens → ActivateScreen komutu eklenir → açılacak hedef sayfa (örn. Anlık Değerler) seçilir.\n- Yöntem 2 (Sürükle-Bırak yöntemi): Proje ağacındaki Screens listesinden hedef sayfa fare ile tutulup mevcut sayfa üzerine sürüklenip bırakılır. Editör otomatik olarak bir geçiş butonu oluşturur ve geçiş etkinliğini varsayılan olarak 'Click' (dokunulduğu anda) olarak atar.",
+      "bulletPoints": [
+        "Çoklu sayfa yapısı görsel karmaşayı azaltır, operatörün arızaları ve proses verilerini ünite bazında hızlı izlemesini sağlar.",
+        "Yeni sayfa hem cihaz sihirbazında (Add screen / '+') hem de proje ağacında (Screens → Add new screen) eklenebilir.",
+        "Elle sayfa geçişinde Events → Press/Release → System functions → Screens → ActivateScreen adımları izlenir.",
+        "Press olayı butona basıldığı anda, Release olayı ise parmak butondan çekildiği anda sayfa geçişini tetikler.",
+        "Sürükle-bırak ile oluşturulan geçiş butonlarında etkinlik türü yazılım tarafından otomatik olarak 'Click' seçilir."
+      ],
+      "examTip": "Sayfa geçiş komutunun adı 'ActivateScreen'dir; sürükle-bırak yönteminde ise etkinlik özelliği 'Click' olarak otomatik atanır.",
+      "commonMistakes": [
+        "Alt sayfalara (Depolar, Kazanlar vb.) ana sayfaya dönüş butonu koymayı unutarak operatörün alt ekranda sıkışıp kalmasına neden olmak.",
+        "Press, Release ve Click etkinliklerinin tetiklenme anlarını birbirine karıştırmak."
+      ],
+      "realWorldExample": "Bir fabrikanın SCADA/HMI arayüzünde Ana Ekran'dan 'Depolar', 'Kazanlar' ve 'Üretim Hattı' sayfalarına geçiş butonları bulunur; Kazanlar sayfasının içinde de 'Basınç', 'Seviye' ve 'Sıcaklık' alt sayfalarına yönlendirmeler yer alır.",
+      "textDiagram": "                     +---------------------+\n                     |      ANA EKRAN      |\n                     +--+-------+-------+--+\n                        |       |       |\n          +-------------+       |       +-------------+\n          v                     v                     v\n   +------------+       +---------------+      +-------------+\n   |   DEPO     |       |   KAZANLAR    |      | ÜRETİM HATTI|\n   +------------+       +--+----+----+--+      +-------------+\n                           |    |    |\n              +------------+    |    +------------+\n              v                 v                 v\n       +------------+    +------------+    +------------+\n       |   BASINÇ   |    |   SEVİYE   |    |  SICAKLIK  |\n       +------------+    +------------+    +------------+"
+    },
+    {
+      "heading": "Fonksiyon Tuşları (F1–Fn) ve Global / Lokal Görev Ataması",
+      "coreIdea": "Fiziksel fonksiyon tuşlarına (F1–Fn) tüm ekranlarda geçerli olan global görevler (yeşil işaret) veya yalnızca açık olan ekrana özel lokal görevler (sarı işaret) atanabilir.",
+      "detailedExplanation": "Bazı operatör paneli modellerinde dokunmatik ekranın alt veya yan kenarlarında fiziksel temaslı sistem ve fonksiyon tuşları (F1, F2, …, Fn) yer alır. Normalde pasif olan bu tuşlara ekranlar arası geçiş, acil ana ekrana dönüş veya bir PLC komutunu çalıştırma gibi işlevler atanabilir. Özellikle operatörün dokunmatik ekrana bakmadan hızlı komut vermesi gereken uygulamalarda fiziksel fonksiyon tuşları büyük ergonomi sağlar.\n\nFonksiyon tuşlarına iki tür görev ataması yapılabilir:\n1. Global Görev Ataması: Panelde o an hangi ekran açık olursa olsun tuşa basıldığında her zaman aynı işlev yerine getirilir. Örneğin F1 tuşuna tüm ekranlardan 'Ana Ekran'a dönüş görevi verilmek istenirse F1 seçilir, Events → Press key → ActivateScreen (Ana Ekran) adımları uygulanır. Global atama yapıldığında editörde tuşun üzerinde YEŞİL işaret görünür.\n2. Lokal Görev Ataması: Atanan görev yalnızca ilgili ekran açıkken geçerlidir; başka bir ekrana geçildiğinde aynı fiziksel tuşa tamamen farklı bir görev verilebilir. Örneğin F2 tuşuna lokal görev atamak için ilgili ekran açılır, F2 seçilir ve Properties → General sekmesindeki 'Use global assignment' kutucuğunun işareti kaldırılır. Ardından yeni etkinlik (örneğin Kazanlar ekranında Basınç Kontrol ekranına geçiş, alt ekranlarda ise Kazanlar ekranına geri dönüş) atanır. Lokal atama yapıldığında editörde tuşun üzerinde SARI işaret görünür.",
+      "bulletPoints": [
+        "Fiziksel fonksiyon tuşları F1, F2, …, Fn ile gösterilir ve başlangıçta pasiftir; görev atandığında aktifleşir.",
+        "Global görev ataması paneldeki tüm ekranlarda aynı işlevi çalıştırır ve editörde YEŞİL işaretle gösterilir.",
+        "Lokal görev ataması yalnızca tanımlandığı ekranda geçerlidir ve editörde SARI işaretle gösterilir.",
+        "Lokal görev atayabilmek için Properties → General altındaki 'Use global assignment' seçeneğinin işareti kaldırılmalıdır.",
+        "Etkinlik ataması dokunmatik butonlardaki 'Press' yerine fiziksel tuşlarda 'Events → Press key' üzerinden yapılır."
+      ],
+      "examTip": "Renk kodlarını mutlaka hatırla: Global görev ataması = YEŞİL işaret (her ekranda aynı görev), Lokal görev ataması = SARI işaret ('Use global assignment' kaldırılır, sadece o ekranda geçerli).",
+      "commonMistakes": [
+        "'Use global assignment' kutucuğunu kaldırmadan bir tuşu düzenleyip istemeden tüm projedeki ekranların tuş görevini değiştirmek.",
+        "Global ve lokal işaret renklerini (yeşil vs sarı) ters hatırlamak."
+      ],
+      "realWorldExample": "Bir kazan dairesi HMI panelinde F1 tuşu global olarak (yeşil) her ekrandan Ana Ekran'a döner; Kazanlar ekranında F2 lokal olarak (sarı) Basınç Kontrol ekranını açarken, Basınç Kontrol ekranında aynı F2 tuşu bir üst menü olan Kazanlar ekranına geri dönmek için atanır.",
+      "codeExample": "// Fonksiyon Tuşu Görev Planı (Temrin 7: Depo, Kazanlar, Üretim Hattı)\n// F1 (GLOBAL - Yeşil İşaret):\n//   Tüm Ekranlarda -> Events -> Press key -> ActivateScreen(ANA_EKRAN)\n//\n// F2 (LOKAL - Sarı İşaret, 'Use global assignment' = KAPALI):\n//   Kazanlar Ekranında         -> Press key -> ActivateScreen(BASINC_KONTROL)\n//   Basınç/Seviye/Sıcaklık'ta  -> Press key -> ActivateScreen(KAZANLAR)\n//\n// F3 (LOKAL - Sarı): Kazanlar -> ActivateScreen(SEVIYE_KONTROL)\n// F4 (LOKAL - Sarı): Kazanlar -> ActivateScreen(SICAKLIK_KONTROL)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "HMI (Operatör Paneli)",
+      "definition": "İnsan Makine Arayüzü (Human Machine Interface); kontrol sistemleri ile operatör arasında ekran üzerinden veri takibi ve kumanda iletişimi sağlayan endüstriyel bilgisayar.",
+      "note": "Standart besleme gerilimi 24 VDC'dir."
+    },
+    {
+      "term": "Dirençli (Resistive) Dokunmatik Ekran",
+      "definition": "Ekrana uygulanan hafif mekanik basınçla dokunma noktasını algılayan ve eldivenle kullanıma izin veren endüstriyel ekran teknolojisi.",
+      "note": "Kapasitif ekranlara göre fabrika koşullarında daha çok tercih edilir."
+    },
+    {
+      "term": "I/O Field (Giriş-Çıkış Veri Alanı)",
+      "definition": "HMI ekranında PLC değişkenlerini sayısal olarak izlemeye (Output), değer göndermeye (Input) veya her ikisini birden yapmaya (Input/Output) yarayan nesne.",
+      "note": "Toolbox → Elements altında yer alır."
+    },
+    {
+      "term": "Acquisition Cycle (Veri Edinme Döngüsü)",
+      "definition": "Operatör panelinin bağlı olduğu PLC etiketlerinin değerini kaç milisaniyede bir güncelleyip okuyacağını belirleyen periyot ayarı.",
+      "note": "Hızlı izleme için 100 ms gibi düşük değerler seçilir."
+    },
+    {
+      "term": "Bar Graph (Çubuk Grafik)",
+      "definition": "Sıvı seviyesi, basınç veya sıcaklık gibi sayısal/analog proses verilerini alt-üst limitler ve ölçek bölüntüleriyle çubuk biçiminde gösteren görsel eleman.",
+      "note": "Ölçek aralıkları Scales sekmesinden ayarlanır."
+    },
+    {
+      "term": "Animasyon (Display / Movement)",
+      "definition": "Ekrandaki sabit nesnelere PLC etiketlerinin değerine bağlı olarak renk değişimi, yanıp sönme (Display) veya yatay/düşey/çapraz hareket (Movement) kazandıran özellik.",
+      "note": "Hareket animasyonu için sayısal bir etiket gerekir."
+    },
+    {
+      "term": "ActivateScreen",
+      "definition": "Çoklu sayfa projelerinde bir butona veya fonksiyon tuşuna basıldığında belirtilen hedef ekranı açan sistem fonksiyonu.",
+      "note": "System functions → Screens altında yer alır."
+    },
+    {
+      "term": "Global Görev Ataması",
+      "definition": "Bir fiziksel fonksiyon tuşuna (F1–Fn) panelde açık olan ekrandan bağımsız olarak tüm sayfalarda aynı işlevi yerine getirecek şekilde görev tanımlanması.",
+      "note": "Editörde tuş üzerinde yeşil işaretle gösterilir."
+    },
+    {
+      "term": "Lokal Görev Ataması",
+      "definition": "'Use global assignment' seçeneği kapatılarak bir fonksiyon tuşuna yalnızca bulunduğu ekrana özel görev tanımlanması.",
+      "note": "Editörde tuş üzerinde sarı işaretle gösterilir."
+    },
+    {
+      "term": "USB Host / USB Aygıt Portu",
+      "definition": "HMI arka yüzünde klavye, fare, barkod okuyucu ve yazıcı için kullanılan USB Host portu ile bilgisayardan program yüklemek için kullanılan USB Aygıt (Device) portu.",
+      "note": "İki portun fiziksel soketi ve kullanım amacı farklıdır."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Operatör paneline enerji verildiğinde yazılım katmanları hangi sırayla çalışır?",
+      "back": "1) ROM'daki İşletim Sistemi → 2) Arabirim Yazılımı (Runtime) → 3) Kullanıcı Programı.",
+      "hint": "İşletim sistemi ROM'da saklıdır.",
+      "tag": "Çalışma Prensibi"
+    },
+    {
+      "front": "Operatör panellerinin standart besleme gerilimi nedir ve internete hangi porttan bağlanır?",
+      "back": "Besleme gerilimi 24 VDC'dir; ağ ve internet bağlantısı Ethernet portuyla yapılır.",
+      "hint": "Endüstriyel kumanda beslemesi ve RJ45 portu.",
+      "tag": "Donanım"
+    },
+    {
+      "front": "Endüstriyel HMI ekranlarında neden kapasitif yerine dirençli dokunmatik algılama tercih edilir?",
+      "back": "Dirençli ekran hafif baskı kuvvetiyle çalıştığı için operatörler iş eldiveniyle, kalemle veya ıslak/yağlı ortamda ekranı güvenle kullanabilir.",
+      "hint": "Atölye ve fabrika şartları.",
+      "tag": "Ekran Teknolojisi"
+    },
+    {
+      "front": "HMI'daki bir I/O Field nesnesinde Input, Output ve Input/Output modları arasındaki fark nedir?",
+      "back": "Input yalnızca veri girişi sağlar, Output yalnızca veri takibi yapar, Input/Output ise aynı alanda hem veri girişine hem de anlık takibe izin verir.",
+      "hint": "Üç kullanım tipi vardır.",
+      "tag": "Görsel Veri"
+    },
+    {
+      "front": "Sinyal lambası (Circle) nesnesinin Q0.0 çıkışına göre kırmızı/yeşil renk değiştirmesi hangi menüden ayarlanır?",
+      "back": "Properties → Animations → Add new animation → Display → Dynamize colors and flashing (Tag: Q0.0, 0=Kırmızı, 1=Yeşil).",
+      "hint": "Events değil, Animations sekmesi kullanılır.",
+      "tag": "Editör"
+    },
+    {
+      "front": "Proje ağacından bir sayfa mevcut ekrana sürükle-bırak yapıldığında oluşan geçiş butonunun etkinlik (event) türü nedir?",
+      "back": "Click (dokunulduğu anda sayfa geçişi gerçekleşir).",
+      "hint": "Press veya Release değil, otomatik atanan etkinliktir.",
+      "tag": "Çoklu Sayfa"
+    },
+    {
+      "front": "Fonksiyon tuşlarında (F1–Fn) global ve lokal görev atamasını gösteren işaret renkleri nelerdir?",
+      "back": "Global görev ataması YEŞİL işaret, lokal görev ataması SARI işaretle gösterilir.",
+      "hint": "Lokal için 'Use global assignment' işareti kaldırılır.",
+      "tag": "Fonksiyon Tuşları"
+    },
+    {
+      "front": "Online & Diagnostics menüsünde PC ile operatör paneli arasında bağlantı kurulduğu nasıl anlaşılır?",
+      "back": "İki cihaz arasında ilgili bağlantı alanında YEŞİL renkli bir hat oluşur.",
+      "hint": "Görsel bağlantı göstergesi.",
+      "tag": "Bağlantı"
+    },
+    {
+      "front": "Hareketli konveyör animasyonunda kutu nesnesinin hareket edebilmesi için neye bağlanması zorunludur?",
+      "back": "Sayısal değer üreten bir PLC veya HMI etiketine (örneğin TONR zamanlayıcısının 0–5.000 ms tutan MD10 adresine).",
+      "hint": "Bool değil, değişen sayısal değer gerekir.",
+      "tag": "Animasyon"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Operatör panelleri bina ısıtma, soğutma, havalandırma ve aydınlatma sistemlerinde de kullanılabilir.",
+      "isTrue": true,
+      "explanation": "HMI panelleri endüstriyel fabrikaların yanı sıra bina otomasyonu (HVAC, aydınlatma) ve tarımsal otomasyonda da yaygın kullanılır."
+    },
+    {
+      "statement": "Operatör paneli, içinde mikroişlemci, bellek ve haberleşme yongaları barındıran küçük bir endüstriyel bilgisayardır.",
+      "isTrue": true,
+      "explanation": "HMI; LCD ekran, CPU, RAM/ROM bellek, haberleşme yongaları ve bağlantı portlarından oluşan özel amaçlı bir endüstriyel bilgisayardır."
+    },
+    {
+      "statement": "Operatör panellerinin ROM hafızasındaki işletim sistemine kullanıcı doğrudan müdahale edip kaynak kodunu değiştirebilir.",
+      "isTrue": false,
+      "explanation": "İşletim sistemi ROM hafızada sabit yüklüdür ve kullanıcı müdahale edemez; yalnızca parlaklık, tarih/saat ve dokunma hassasiyeti gibi ayarlar yapılabilir."
+    },
+    {
+      "statement": "Operatör paneli programında derleme hatası olsa bile program panele yüklenip kısmen çalıştırılabilir.",
+      "isTrue": false,
+      "explanation": "Editör yükleme öncesi derleme yapar; programda hata varsa program operatör paneline kesinlikle yüklenmez."
+    },
+    {
+      "statement": "USB Host portu operatör panelini programlama bilgisayarına bağlamak için kullanılır.",
+      "isTrue": false,
+      "explanation": "Bilgisayar bağlantısı için USB Aygıt (Device) portu kullanılır; USB Host portu klavye, fare, barkod okuyucu ve yazıcı içindir."
+    },
+    {
+      "statement": "Bir fonksiyon tuşuna lokal görev atamak için Properties → General sekmesindeki 'Use global assignment' kutucuğundaki işaret kaldırılmalıdır.",
+      "isTrue": true,
+      "explanation": "Bu işaret kaldırılmadan yapılan atamalar global olur; kaldırıldığında yalnızca ilgili ekran için geçerli lokal görev (sarı işaret) tanımlanır."
+    },
+    {
+      "statement": "Operatör paneli etiket tablosunda veri edinme döngüsü (Acquisition cycle) 100 ms yapıldığında veriler 1 saniyelik döngüye göre çok daha hızlı güncellenir.",
+      "isTrue": true,
+      "explanation": "Veri edinme döngüsü kısaldıkça HMI, PLC etiketlerini daha sık okuyarak zamanlayıcı ve animasyonları daha akıcı gösterir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Operatör panellerinin uluslararası kısaltması olan ve 'İnsan Makine Arayüzü' anlamına gelen ifade ____ şeklindedir.",
+      "answer": "HMI",
+      "acceptableAnswers": ["hmi", "Human Machine Interface"],
+      "hint": "Üç harfli İngilizce kısaltma.",
+      "explanation": "HMI (Human Machine Interface), operatör panellerinin teknik adıdır."
+    },
+    {
+      "prompt": "Operatör panelleri ağ ve internet bağlantısını arka yüzlerinde bulunan ____ portu üzerinden gerçekleştirir.",
+      "answer": "Ethernet",
+      "acceptableAnswers": ["ethernet", "ETHERNET", "LAN"],
+      "hint": "RJ45 konnektörlü ağ portu.",
+      "explanation": "Ethernet portu hem PLC/PC haberleşmesi (PROFINET, Modbus TCP) hem de internet bağlantısı için kullanılır."
+    },
+    {
+      "prompt": "Operatör paneli besleme klemensine standart olarak ____ gerilimi ve toprak hattı bağlanır.",
+      "answer": "24 VDC",
+      "acceptableAnswers": ["24 V DC", "24V DC", "24VDC", "24 volt DC"],
+      "hint": "Endüstriyel otomasyon kontrol gerilimi.",
+      "explanation": "Operatör panelleri standart olarak 24 VDC doğru akım kaynağı ile beslenir."
+    },
+    {
+      "prompt": "Sabit görsellere PLC etiketlerine bağlı olarak hareket veya renk değişimi özelliği kazandırmaya ____ denir.",
+      "answer": "animasyon",
+      "acceptableAnswers": ["Animasyon", "animation"],
+      "hint": "Display ve Movement alt başlıklarını içerir.",
+      "explanation": "Animasyon, operatör panelindeki sabit nesnelerin çalışma durumuna göre hareket etmesini veya renk değiştirmesini sağlar."
+    },
+    {
+      "prompt": "Farklı ünitelerin kontrolünde ekran yoğunluğunu azaltmak için projede ____ sayfa oluşturulur.",
+      "answer": "çoklu",
+      "acceptableAnswers": ["Çoklu", "birden fazla"],
+      "hint": "Tek sayfa yerine birden fazla ekran.",
+      "explanation": "Çoklu sayfa yapısı her ünitenin (depo, kazan, üretim hattı) kendi ekranında düzenli izlenmesini sağlar."
+    },
+    {
+      "prompt": "Çoklu sayfalarda bir butona basıldığında hedef ekranı açmak için Events sekmesinde ____ sistem fonksiyonu seçilir.",
+      "answer": "ActivateScreen",
+      "acceptableAnswers": ["Activate Screen", "activatescreen"],
+      "hint": "System functions → Screens altındaki komut.",
+      "explanation": "ActivateScreen komutu seçilen hedef ekranı operatör panelinde aktif hâle getirir."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "Device Configuration", "right": "Cihaz donanımı, katalog, port ve ağ topolojisi ayarları", "hint": "Donanım yapılandırma menüsü" },
+    { "left": "Online & Diagnostics", "right": "Çevrim içi erişim, bağlantı testi (yeşil hat) ve fabrika ayarları", "hint": "Tanılama menüsü" },
+    { "left": "Toolbox → Elements", "right": "Buton, anahtar, I/O Field ve Bar grafik kontrolleri", "hint": "Temel operatör kontrolleri" },
+    { "left": "I/O Field (Input/Output)", "right": "Aynı alandan hem veri gönderme hem anlık veri takibi", "hint": "Çift yönlü sayısal alan" },
+    { "left": "Bar Graph → Scales", "right": "Çubuk grafiğin değer aralıkları ve bölüntü çizgisi ayarları", "hint": "Ölçeklendirme sekmesi" },
+    { "left": "Global Fonksiyon Tuşu", "right": "Tüm ekranlarda aynı işlevi yapar; editörde yeşil işaretlidir", "hint": "Örn. F1 = Ana Ekran" },
+    { "left": "Lokal Fonksiyon Tuşu", "right": "Yalnızca tanımlandığı ekranda geçerlidir; sarı işaretlidir", "hint": "Use global assignment kapalı" }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi operatör panelinin (HMI) fiziksel iç yapısında bulunan donanımlardan biri DEĞİLDİR?",
+      "options": [
+        "Mikroişlemci",
+        "Hafıza elemanları (RAM/ROM)",
+        "Haberleşme yongaları",
+        "Programlama editörü"
+      ],
+      "correctIndex": 3,
+      "explanation": "Programlama editörü panelin iç donanımı değil, projeyi hazırlamak için bilgisayara kurulan bir yazılımdır."
+    },
+    {
+      "question": "Aşağıdaki ekran boyutlarından hangisi endüstriyel operatör panellerinde yaygın kullanılan standart ölçülerden biri DEĞİLDİR?",
+      "options": [
+        "4.3\"",
+        "7\"",
+        "11.5\"",
+        "15.6\""
+      ],
+      "correctIndex": 2,
+      "explanation": "Standart HMI ekran ölçüleri 4.3\", 7\", 10.1\", 12.1\", 15.6\", 18.5\" ve 21.5\" şeklindedir; 11.5\" standart ölçü değildir."
+    },
+    {
+      "question": "Bir operatör paneli ekranında aynı sayısal alandan hem hedef parça sayısını PLC'ye göndermek hem de anlık değeri takip etmek için I/O Field nesnesinin Type-Mode ayarı ne seçilmelidir?",
+      "options": [
+        "Input",
+        "Output",
+        "Input/Output",
+        "Display format"
+      ],
+      "correctIndex": 2,
+      "explanation": "Input yalnızca veri girişi, Output yalnızca veri takibi yapar; her iki işlemi aynı alandan yapmak için Input/Output seçilir."
+    },
+    {
+      "question": "Motor çalışırken yeşil, dururken kırmızı yanacak şekilde tasarlanan bir sinyal lambasında PLC etiketi (Q0.0) hangi sekme üzerinden ilişkilendirilir?",
+      "options": [
+        "Animations → Display → Dynamize colors and flashing",
+        "Events → Press → SetBit",
+        "Layout → Margins",
+        "Runtime Settings → Language"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sinyal lambalarının 0 ve 1 durumlarına göre renk değiştirmesi Animations altındaki Display → Dynamize colors and flashing özelliğinden ayarlanır."
+    },
+    {
+      "question": "Depo seviye takip uygulamasında analog sensörün maksimum sayısal değeri 26.000'dir. Deponun %95 doluluk oranına karşılık gelen sayısal sınır değeri kaçtır?",
+      "options": [
+        "22.500",
+        "24.700",
+        "25.200",
+        "26.000"
+      ],
+      "correctIndex": 1,
+      "explanation": "26.000 × 0,95 = 24.700 olarak hesaplanır; seviye 24.700 altına düştüğünde pompa çalışır, bu değere ulaşınca durur."
+    },
+    {
+      "question": "Hareketli konveyör animasyonunda 0–5.000 ms arasında sayan TONR zamanlayıcısının (MD10) 0 değerinde kutu 143 px, 5.000 ms değerinde 517 px konumundadır. Zamanlayıcı 2.500 ms değerindeyken kutu yatayda kaçıncı pikselde bulunur?",
+      "options": [
+        "250 px",
+        "300 px",
+        "330 px",
+        "374 px"
+      ],
+      "correctIndex": 2,
+      "explanation": "Doğrusal interpolasyonla yolun tam yarısında (2.500 / 5.000 = 0,5): 143 + (517 − 143) × 0,5 = 143 + 187 = 330 px bulunur."
+    },
+    {
+      "question": "Çoklu sayfa geçiş butonu, proje ağacındaki Screens menüsünden hedef sayfanın mevcut ekrana sürüklenip bırakılmasıyla oluşturulduğunda yazılım hangi etkinlik özelliğini otomatik atar?",
+      "options": [
+        "Click",
+        "Release",
+        "Press key",
+        "Change"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sürükle-bırak yöntemiyle oluşturulan sayfa geçiş butonlarında etkinlik özelliği otomatik olarak Click atanır."
+    },
+    {
+      "question": "Operatör panelindeki F2 fonksiyon tuşunun üzerinde editörde SARI işaret görünmesi neyi ifade eder?",
+      "options": [
+        "Tuşun arızalı veya pasif olduğunu",
+        "Tuşa tüm ekranlarda geçerli global görev atandığını",
+        "Tuşa yalnızca o ekran için geçerli lokal görev atandığını",
+        "Tuşun PLC ile haberleşmesinin kesildiğini"
+      ],
+      "correctIndex": 2,
+      "explanation": "Editörde yeşil işaret global görev atamasını, sarı işaret ise 'Use global assignment' kapatılarak yapılan lokal görev atamasını gösterir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Sabit bir operatör panelinin pano kapağına montaj işlem basamaklarını doğru sıraya diziniz.",
+      "items": [
+        "Montajın yapılacağı pano kapağı kesitini katalog ölçülerine göre hazırla.",
+        "Cihazın ön paneli üzerindeki sızdırmazlık contasının takılı olduğundan emin ol.",
+        "Operatör panelini pano kapağındaki kesite yerleştir.",
+        "Montaj aparatlarını (klipsleri) cihaz üzerindeki yuvalarına tak.",
+        "Aparat vidalarını dengeli şekilde sıkarak cihazı panoya sabitle."
+      ],
+      "explanation": "Sızdırmazlık contasının kontrolü cihaz kesite yerleştirilmeden önce yapılmalı, sabitleme klipsleri ve vidaları en son sıkılmalıdır."
+    },
+    {
+      "prompt": "Programlama editöründe mevcut bir PLC projesine yeni operatör paneli ekleme ve haberleşme adımlarını sıraya diziniz.",
+      "items": [
+        "Project tree üzerinden 'Add new device' seçeneğini tıkla.",
+        "HMI kategorisinden panel serisini, ekran boyutunu ve versiyonunu seçerek onayla.",
+        "Proje sihirbazında Select PLC adımından projedeki PLC'yi seçip bağlantıyı kur.",
+        "Ekran düzeni (Screen layout), alarmlar, çoklu/sistem ekranları ve buton ayarlarını yapıp Finish'e tıkla.",
+        "Hazırlanan programı simüle edip Ethernet/USB portu üzerinden panele yükle."
+      ],
+      "explanation": "Önce donanım modeli projeye eklenir, sihirbazla PLC eşleştirilir, ekranlar tasarlanır ve son aşamada derlenip panele aktarılır."
+    },
+    {
+      "prompt": "Çoklu sayfa projesinde bir butona elle sayfa geçiş (ActivateScreen) görevi atama adımlarını sıraya diziniz.",
+      "items": [
+        "Toolbox → Elements altından ekrana bir buton yerleştir ve metnini düzenle.",
+        "Butonu seçip Properties → Events sekmesini aç.",
+        "Geçişin tetikleneceği Press veya Release olayını seç.",
+        "System functions → Screens → ActivateScreen komutunu ekle.",
+        "Açılması istenen hedef sayfa adını seçerek atamayı tamamla."
+      ],
+      "explanation": "Sayfa geçişi için önce buton oluşturulur, ardından Events sekmesinde tetikleme olayı ve ActivateScreen hedef sayfası tanımlanır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Basılı Kalan Start Butonu ve Durmayan Motor",
+      "scenario": "Bir öğrenci atölyede 7 inç HMI üzerinden üç fazlı asenkron motora direkt yol verme temrinini hazırlamıştır. PLC'de %M0.1 Start (NO) ve %M0.0 Stop (NC) ile mühürleme devresi kurmuştur. HMI ekranındaki START butonunun Events → Press olayına 'SetBit (%M0.1)' atamış, ancak Release olayını boş bırakmıştır. STOP butonuna basıldığında motor bir an durmakta, STOP bırakılınca kendiliğinden tekrar çalışmaktadır.",
+      "question": "Motorun STOP bırakıldığında tekrar çalışmasının temel sebebi nedir?",
+      "options": [
+        "Sinyal lambasının kırmızı ve yeşil renkleri ters tanımlanmıştır.",
+        "START butonunun Release olayında ResetBit (%M0.1) tanımlanmadığı için %M0.1 hafıza biti sürekli 1 kalmaktadır.",
+        "HMI besleme gerilimi 24 VDC yerine 12 VDC bağlanmıştır.",
+        "Acquisition cycle süresi 100 ms yapıldığı için PLC hafızası taşmıştır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Press olayında SetBit ile 1 yapılan %M0.1 biti, Release olayında ResetBit ile sıfırlanmazsa kalıcı olarak 1'de kalır; bu nedenle STOP bırakılır bırakılmaz devre tekrar enerjilenir."
+    },
+    {
+      "title": "Değiştirilemeyen Hedef Sayaç Değeri",
+      "scenario": "Bir paketleme bandında operatörler farklı ürün partileri için HMI ekranından hedef parça sayısını (%MW50) girmek istemektedir. Ancak ekrandaki hedef sayaç kutusuna dokunduklarında sanal klavye açılmamakta ve yeni değer girilememektedir; yalnızca önceki değer okunabilmektedir.",
+      "question": "Bu sorunun giderilmesi için ilgili I/O Field nesnesinde hangi ayar değiştirilmelidir?",
+      "options": [
+        "Display format alanı Binary yapılmalıdır.",
+        "Type-Mode seçeneği 'Output' yerine 'Input' veya 'Input/Output' yapılmalıdır.",
+        "Decimal places değeri 3 olarak artırılmalıdır.",
+        "Acquisition cycle süresi 5 saniyeye çıkarılmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Output modu yalnızca PLC'den veri okumaya izin verir ve operatör girişine kapalıdır. Operatörün değer girebilmesi için Input veya Input/Output seçilmelidir."
+    },
+    {
+      "title": "Tüm Ekranlarda Değişen F2 Fonksiyon Tuşu",
+      "scenario": "Depo, Kazanlar ve Üretim Hattı ekranlarına sahip bir tesiste teknisyen, Kazanlar ekranında F2 tuşunun 'Basınç Kontrol' ekranını, Basınç Kontrol ekranında ise aynı F2 tuşunun 'Kazanlar' ekranını açmasını istemektedir. Ancak Basınç Kontrol ekranında F2'yi ayarladığında, Kazanlar ekranındaki F2 atamasının da aynı hedefe döndüğünü fark etmiştir.",
+      "question": "Teknisyenin atladığı ve F2 tuşunun tüm ekranlarda aynı kalmasına neden olan ayar hangisidir?",
+      "options": [
+        "Properties → General altındaki 'Use global assignment' kutucuğunun işaretini kaldırmamıştır.",
+        "F2 tuşunu USB Host portuna bağlamamıştır.",
+        "Ekran çözünürlüğünü 800×480 yerine 480×272 seçmiştir.",
+        "System screens menüsünden dil ayarını aktifleştirmemiştir."
+      ],
+      "correctIndex": 0,
+      "explanation": "'Use global assignment' işaretli kaldığı sürece tuş global (yeşil işaret) davranır ve bir ekranda yapılan değişiklik tüm ekranları etkiler. Ekrana özel lokal (sarı işaret) görev için bu işaret kaldırılmalıdır."
+    }
+  ]
+}

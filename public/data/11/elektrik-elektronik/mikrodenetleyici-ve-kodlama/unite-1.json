@@ -1,0 +1,352 @@
+{
+  "id": "11-elektrik-elektronik-mikrodenetleyici-ve-kodlama-u1",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Mikrodenetleyici ve Kodlama",
+  "subjectSlug": "mikrodenetleyici-ve-kodlama",
+  "branches": [
+    "otomasyon-sistemleri",
+    "guvenlik-sistemleri",
+    "savunma-elektronik"
+  ],
+  "unitNumber": 1,
+  "title": "Sayı Sistemleri ve Lojik Kapılar",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Mikrodenetleyici Ve Kodlama 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/MİKRODENETLEYİCİ VE KODLAMA-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "16-66",
+    "chapter": "1. Öğrenme Birimi: Sayı Sistemleri ve Lojik Kapılar"
+  },
+  "summaryCards": [
+    {
+      "heading": "Sayı Sistemleri ve Taban Dönüşümleri",
+      "coreIdea": "Sayısal elektronikte veriler İkili (Binary, taban 2), Sekizli (Octal, taban 8), Onlu (Decimal, taban 10) ve Onaltılı (Hexadecimal, taban 16) sayı sistemleriyle ifade edilir.",
+      "detailedExplanation": "Mikrodenetleyiciler ve dijital entegreler yalnızca iki gerilim seviyesini (Lojik 0 = 0 V, Lojik 1 = 5 V / 3,3 V) işleyebildiği için tüm sayısal bilgiler İkili (Binary) sistemde tutulur. Her bir ikili basamağa 'Bit', 8 bite ise 'Bayt (Byte)' denir. Uzun 0-1 dizilerini insanların kolay okuyabilmesi için Onaltılı (Hexadecimal, 0–9 ve A–F) sistem kullanılır; her 1 Hex basamağı tam 4 ikili bite (nibble) karşılık gelir (ör. 1111_2 = F_16, 1010_2 = A_16). Onlu (Decimal) bir sayıyı ikiliye çevirmek için sayı sürekli 2'ye bölünerek kalanlar tersten yazılır; ikiliden onluya geçmek için ise her basamak 2ⁿ ağırlığıyla çarpılıp toplanır.",
+      "bulletPoints": [
+        "Binary (2): 0 ve 1 | Octal (8): 0–7 | Decimal (10): 0–9 | Hexadecimal (16): 0–9 ve A(10), B(11), C(12), D(13), E(14), F(15).",
+        "1 Bayt = 8 Bit; 2⁸ = 256 farklı değer (0–255 arası) temsil edilebilir.",
+        "İkili <-> Onaltılı dönüşümünde bitler sağdan sola 4'erli gruplanır (ör. 1011 0101_2 = B5_16).",
+        "BCD (Binary Coded Decimal) kodunda her ondalık basamak ayrı ayrı 4 bitlik ikili kodla yazılır."
+      ],
+      "examTip": "Hexadecimal dönüşümde A=10, B=11, C=12, D=13, E=14, F=15'tir. 4 bitlik gruplamada 8-4-2-1 ağırlıklarını kullanmak en hızlı yoldur!",
+      "commonMistakes": [
+        "Sürekli 2'ye bölme yöntemiyle ikili sayı bulurken kalanları baştan sona yazmak (kalanlar sondan başa / aşağıdan yukarı yazılmalıdır).",
+        "BCD kodunu normal ikili sayı dönüşümüyle karıştırmak (ör. 25_10 normal ikilide 11001_2 iken BCD'de 0010 0101'dir)."
+      ],
+      "realWorldExample": "Mikrodenetleyici C kodunda bir 8-bit portu tek seferde ayarlamak için `PORTB = 0b11110000;` yerine kısaca `PORTB = 0xF0;` hexadecimal gösterimi yazılır.",
+      "textDiagram": "1010 1100 (Binary) ──► [1010 = 10 = A] [1100 = 12 = C] ──► 0xAC (Hex)  |  128+32+8+4 = 172 (Decimal)"
+    },
+    {
+      "heading": "Lojik Entegre Aileleri (TTL ve CMOS) ve Gerilim Seviyeleri",
+      "coreIdea": "Sayısal entegreler TTL (74xx serisi, sabit +5 V besleme) ve CMOS (40xx/74HC serisi, 3–15 V geniş besleme, çok düşük güç tüketimi) ailelerine ayrılır.",
+      "detailedExplanation": "Lojik kapılar tekil transistörler yerine entegre devre (IC) paketleri içinde üretilir. İki ana entegre ailesi vardır: 1) TTL (Transistor-Transistor Logic, ör. 7400, 7404, 7408, 7432): Bipolar BJT transistörlerden oluşur, mutlaka kararlı +5 V (±%5) besleme gerektirir, hızlıdır ancak güç tüketimi yüksektir. 2) CMOS (Complementary MOS, ör. CD4011, 74HC00): MOSFET transistörlerden oluşur, +3 V ile +15 V (74HC için 2–6 V) geniş gerilim aralığında çalışır, statik güç tüketimi neredeyse sıfırdır ancak statik elektriğe (ESD) karşı çok hassastır. CMOS entegrelerde kullanılmayan boş giriş bacakları parazit kapıp osilasyon yapmaması için mutlaka Vcc veya GND'ye bağlanmalıdır.",
+      "bulletPoints": [
+        "TTL (74xx): +5 V besleme, yüksek hız, görece yüksek akım tüketimi.",
+        "CMOS (40xx / 74HCxx): Geniş besleme aralığı, çok düşük güç tüketimi, yüksek giriş empedansı, ESD hassasiyeti.",
+        "Boşta bırakılan (floating) CMOS girişleri hatalı tetiklemeye yol açar; pull-up/pull-down ile sabitlenmelidir.",
+        "7400 = 4x NAND, 7402 = 4x NOR, 7404 = 6x NOT, 7408 = 4x AND, 7432 = 4x OR, 7486 = 4x XOR."
+      ],
+      "examTip": "74xx serisi TTL entegreler kesinlikle +5 V ile beslenir; 40xx CMOS entegreler ise 3–15 V arası çalışabilir ve boş giriş pinleri havada bırakılmaz.",
+      "commonMistakes": [
+        "7408 TTL entegresine 12 V bağlayıp entegreyi yakmak.",
+        "CMOS entegrenin kullanılmayan giriş pinlerini boşta bırakıp devrenin kararsız çalışmasına neden olmak."
+      ],
+      "realWorldExample": "Pille çalışan taşınabilir bir sensör devresinde pil ömrünü uzatmak için TTL yerine çok az akım çeken CMOS (74HC veya CD40xx) entegreler seçilir.",
+      "textDiagram": "TTL (74xx): +5V Sabit, BJT, Hızlı | CMOS (40xx): 3-15V, MOSFET, Düşük Güç & ESD Hassas"
+    },
+    {
+      "heading": "Temel ve Türetilmiş Lojik Kapılar (AND, OR, NOT, NAND, NOR, XOR)",
+      "coreIdea": "Lojik kapılar girişlerindeki 0 ve 1 sinyallerini Boole cebrine göre işler; NAND ve NOR kapıları tek başlarına diğer tüm kapıları oluşturabildikleri için 'Evrensel Kapı' sayılır.",
+      "detailedExplanation": "Sayısal devrelerin temel yapı taşları lojik kapılardır: DEĞİL (NOT, Y = A') girişi tersler. VE (AND, Y = A·B) yalnızca tüm girişler 1 iken 1 verir. VEYA (OR, Y = A+B) girişlerden en az biri 1 iken 1 verir. VEDEĞİL (NAND, Y = (A·B)') tüm girişler 1 iken 0, diğer durumlarda 1 verir. VEYADEĞİL (NOR, Y = (A+B)') yalnızca tüm girişler 0 iken 1 verir. ÖZEL VEYA (XOR, Y = A⊕B) girişler birbirinden farklı iken (0-1 veya 1-0) 1, aynı iken 0 verir (karşılaştırıcı ve yarı toplayıcılarda kullanılır). NAND ve NOR kapıları tek başlarına AND, OR ve NOT elde edebildikleri için Evrensel Kapılar olarak adlandırılır.",
+      "bulletPoints": [
+        "AND (Y = A·B): Çarpma işlemi gibidir; bir giriş bile 0 ise çıkış 0'dır.",
+        "OR (Y = A+B): Toplama mantığıdır; bir giriş bile 1 ise çıkış 1'dir.",
+        "XOR (Y = A⊕B): İki giriş farklıysa çıkış 1, aynıysa çıkış 0'dır.",
+        "De Morgan Kuralları: (A·B)' = A' + B' (NAND = Negatif girişli OR) ve (A+B)' = A' · B' (NOR = Negatif girişli AND)."
+      ],
+      "examTip": "Evrensel kapılar NAND ve NOR'dur; XOR kapısı ise iki giriş birbirinden FARKLI olduğunda çıkış 1 verir.",
+      "commonMistakes": [
+        "XOR kapısında 1⊕1 çıkışını 1 sanmak (1⊕1 = 0'dır; yalnızca 0⊕1 ve 1⊕0 çıkış 1 verir).",
+        "De Morgan kuralında parantez açarken ortadaki AND/OR işaretini değiştirmeyi unutmak."
+      ],
+      "realWorldExample": "Bir asansör emniyet devresinde kapı kontağı (A) ve stop butonu (B) seri bağlıyken ikisi de 1 olmadan motorun çalışmaması AND kapısı mantığıdır.",
+      "textDiagram": "Doğruluk (A,B -> AND / OR / NAND / NOR / XOR):\n0,0 -> 0 / 0 / 1 / 1 / 0 | 0,1 -> 0 / 1 / 1 / 0 / 1 | 1,1 -> 1 / 1 / 0 / 0 / 0"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Bit ve Bayt",
+      "definition": "Bit en küçük ikili veri birimi (0 veya 1); Bayt (Byte) ise 8 bitlik veri grubudur."
+    },
+    {
+      "term": "Hexadecimal (Onaltılı Sistem)",
+      "definition": "0–9 rakamları ve A–F harfleriyle 16 tabanında ifade edilen, her basamağı 4 ikili bite denk gelen sayı sistemi."
+    },
+    {
+      "term": "TTL / CMOS",
+      "definition": "TTL: +5 V ile çalışan BJT tabanlı 74xx lojik entegre ailesi; CMOS: Düşük güç tüketimli MOSFET tabanlı 40xx/74HC ailesi."
+    },
+    {
+      "term": "Evrensel Kapılar (NAND / NOR)",
+      "definition": "Tek başlarına uygun bağlantılarla AND, OR ve NOT dahil tüm temel lojik fonksiyonları üretebilen kapılar."
+    },
+    {
+      "term": "De Morgan Kuralları",
+      "definition": "Boole cebrinde çarpımın tümleyenini tümleyenlerin toplamına, toplamın tümleyenini tümleyenlerin çarpımına çeviren temel kurallar."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "101101_2 ikili sayısının onlu (Decimal) karşılığı nedir?",
+      "back": "32 + 0 + 8 + 4 + 0 + 1 = 45_10."
+    },
+    {
+      "front": "11011010_2 ikili sayısının onaltılı (Hexadecimal) karşılığı nedir?",
+      "back": "1101 = D (13), 1010 = A (10) -> 0xDA."
+    },
+    {
+      "front": "TTL (74xx) ile CMOS (40xx) entegre aileleri arasındaki temel farklar nelerdir?",
+      "back": "TTL sabit +5 V gerektirir ve daha çok akım çeker; CMOS 3–15 V arası çalışır, çok az güç tüketir ancak ESD'ye hassastır."
+    },
+    {
+      "front": "XOR (Özel VEYA) kapısının çıkışının 1 olması için girişler nasıl olmalıdır?",
+      "back": "İki giriş birbirinden farklı olmalıdır (A=0, B=1 veya A=1, B=0)."
+    },
+    {
+      "front": "7404, 7408 ve 7432 entegreleri sırasıyla hangi lojik kapıları içerir?",
+      "back": "7404: NOT (Değil), 7408: AND (Ve), 7432: OR (Veya)."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Onaltılı (Hexadecimal) sayı sisteminde 'C' harfi onlu sistemde 12 sayısına karşılık gelir.",
+      "isTrue": true,
+      "explanation": "A=10, B=11, C=12, D=13, E=14, F=15'tir."
+    },
+    {
+      "statement": "74xx serisi TTL entegreler +12 V DC gerilimle güvenle beslenebilir.",
+      "isTrue": false,
+      "explanation": "Standart TTL entegreler yalnızca +5 V (±%5) gerilimle çalışır; +12 V entegreyi yakar."
+    },
+    {
+      "statement": "NAND ve NOR kapıları evrensel kapılar olarak adlandırılır.",
+      "isTrue": true,
+      "explanation": "Yalnızca NAND veya yalnızca NOR kullanılarak tüm diğer lojik kapılar elde edilebilir."
+    },
+    {
+      "statement": "XOR kapısının iki girişine de Lojik 1 uygulanırsa çıkışı Lojik 1 olur.",
+      "isTrue": false,
+      "explanation": "XOR girişler aynı iken (0-0 veya 1-1) çıkışı 0 verir."
+    },
+    {
+      "statement": "8 bitlik bir ikili sayı ile en fazla 255'e kadar (0–255 arası 256 değer) işaretsiz tam sayı gösterilebilir.",
+      "isTrue": true,
+      "explanation": "2⁸ - 1 = 255."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "İkili (Binary) sistemdeki her 4 bitlik grup, onaltılı (____) sistemde tek bir basamağa karşılık gelir.",
+      "answer": "Hexadecimal",
+      "acceptableAnswers": [
+        "Hexadecimal",
+        "hexadecimal",
+        "onaltılı",
+        "Hex"
+      ],
+      "hint": "16 tabanlı sayı sistemi.",
+      "explanation": "2⁴ = 16 olduğu için 4 bit tam 1 Hex karakteri eder."
+    },
+    {
+      "prompt": "Sabit +5 V besleme gerektiren 74xx serisi lojik entegre ailesine ____ ailesi denir.",
+      "answer": "TTL",
+      "acceptableAnswers": [
+        "TTL",
+        "ttl"
+      ],
+      "hint": "Transistor-Transistor Logic.",
+      "explanation": "TTL entegreler +5 V ile çalışır."
+    },
+    {
+      "prompt": "Yalnızca tüm girişleri 1 olduğunda çıkışı 0 veren evrensel kapı ____ kapısıdır.",
+      "answer": "NAND",
+      "acceptableAnswers": [
+        "NAND",
+        "nand",
+        "VEDEĞİL"
+      ],
+      "hint": "AND kapısının tersi.",
+      "explanation": "NAND = (A·B)' olduğundan sadece 1-1 girişinde 0 verir."
+    },
+    {
+      "prompt": "İki giriş birbirinden farklı olduğunda çıkışı 1, aynı olduğunda 0 veren kapı ____ kapısıdır.",
+      "answer": "XOR",
+      "acceptableAnswers": [
+        "XOR",
+        "xor",
+        "ÖZEL VEYA"
+      ],
+      "hint": "Exclusive OR.",
+      "explanation": "XOR eşitsizlik dedektörü gibi çalışır."
+    },
+    {
+      "prompt": "De Morgan kuralına göre (A · B)' ifadesi ____ ifadesine eşittir.",
+      "answer": "A' + B'",
+      "acceptableAnswers": [
+        "A' + B'",
+        "A'+B'"
+      ],
+      "hint": "Çarpımın değili, değillerin toplamıdır.",
+      "explanation": "De Morgan: (A·B)' = A' + B'."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "7404",
+      "right": "6 adet NOT (Değil) kapısı içerir",
+      "hint": "Evirici entegre"
+    },
+    {
+      "left": "7408",
+      "right": "4 adet AND (Ve) kapısı içerir",
+      "hint": "Çarpma mantığı"
+    },
+    {
+      "left": "7432",
+      "right": "4 adet OR (Veya) kapısı içerir",
+      "hint": "Toplama mantığı"
+    },
+    {
+      "left": "7400",
+      "right": "4 adet NAND (Vedeğil) kapısı içerir",
+      "hint": "Evrensel kapı"
+    },
+    {
+      "left": "7486",
+      "right": "4 adet XOR (Özel Veya) kapısı içerir",
+      "hint": "Farklıysa 1"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Onlu sistemdeki 29 sayısının ikili (Binary) karşılığı aşağıdakilerden hangisidir?",
+      "options": [
+        "10111",
+        "11101",
+        "11011",
+        "10101"
+      ],
+      "correctIndex": 1,
+      "explanation": "16 + 8 + 4 + 0 + 1 = 29 -> 11101_2."
+    },
+    {
+      "question": "Onaltılı (Hex) sistemdeki 0x3F sayısının onlu (Decimal) karşılığı kaçtır?",
+      "options": [
+        "45",
+        "53",
+        "63",
+        "75"
+      ],
+      "correctIndex": 2,
+      "explanation": "(3 × 16) + (15 × 1) = 48 + 15 = 63."
+    },
+    {
+      "question": "Aşağıdaki kapılardan hangisi tüm girişleri 0 iken çıkışı 1 verir?",
+      "options": [
+        "AND",
+        "OR",
+        "NOR",
+        "XOR"
+      ],
+      "correctIndex": 2,
+      "explanation": "NOR kapısı OR'un tersidir; 0+0=0 olduğundan tersi 1 olur."
+    },
+    {
+      "question": "CMOS entegrelerle devre tasarlanırken kullanılmayan boş giriş bacakları neden Vcc veya GND'ye bağlanmalıdır?",
+      "options": [
+        "Entegreyi hızlandırmak için",
+        "Yüksek giriş empedansı nedeniyle boş pinin ortam gürültüsüyle kararsız osilasyon yapmasını önlemek için",
+        "5 V'u 12 V'a çıkarmak için",
+        "Lehim tasarrufu için"
+      ],
+      "correctIndex": 1,
+      "explanation": "Açıkta kalan CMOS girişi statik yük ve parazit toplayarak entegrenin aşırı akım çekmesine veya hatalı tetiklenmesine yol açar."
+    },
+    {
+      "question": "Y = (A · B) + C' lojik ifadesinde A=1, B=0, C=0 iken çıkış Y ne olur?",
+      "options": [
+        "0",
+        "1",
+        "Belirsiz",
+        "2"
+      ],
+      "correctIndex": 1,
+      "explanation": "A·B = 1·0 = 0; C' = 0' = 1; Y = 0 + 1 = 1."
+    },
+    {
+      "question": "De Morgan teoremine göre (A + B)' ifadesinin eşiti hangisidir?",
+      "options": [
+        "A' + B'",
+        "A' · B'",
+        "A · B",
+        "A + B"
+      ],
+      "correctIndex": 1,
+      "explanation": "Toplamın değili, değillerin çarpımına eşittir: (A+B)' = A' · B'."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Onlu bir sayıyı (ör. 42) sürekli 2'ye bölerek ikiliye (Binary) çevirme adımlarını sıraya diziniz.",
+      "items": [
+        "Onlu sayıyı 2'ye bölüp bölümü ve kalanı (0 veya 1) yanına yazmak",
+        "Elde edilen bölümü tekrar 2'ye bölerek bölüm 0 olana kadar işlemi sürdürmek",
+        "Son kalandan ilk kalana doğru (aşağıdan yukarıya) bitleri yan yana yazmak",
+        "Basamak ağırlıklarıyla (2ⁿ) çarparak sonucu doğrulamak"
+      ],
+      "explanation": "Sürekli 2'ye bölme ve kalanların tersten yazılması ikili dönüşümü verir."
+    },
+    {
+      "prompt": "Breadboard üzerinde 7408 AND kapısı test devresi kurma adımlarını sıraya koyunuz.",
+      "items": [
+        "ESD önlemi alıp 7408 entegresini breadboard orta kanalına yerleştirmek",
+        "14 nolu Vcc pinini +5 V'a, 7 nolu GND pinini 0 V'a bağlamak",
+        "Giriş pinlerine pull-down dirençli butonları, çıkış pinine ise dirençli LED'i bağlamak",
+        "Enerji verip (00, 01, 10, 11) doğruluk tablosunu test etmek"
+      ],
+      "explanation": "Yerleşim -> Besleme (+5V/GND) -> Giriş/Çıkış -> Doğruluk tablosu testi."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Yanlış Beslemeyle Isınan 7408 Entegresi",
+      "scenario": "Bir öğrenci breadboard üzerinde 7408 AND kapısı devresini kurduktan sonra güç kaynağını +5 V yerine +12 V'a ayarlayıp enerji veriyor. Entegre aşırı ısınıyor ve çıkış sürekli hatalı kalıyor.",
+      "question": "Bu hatanın sebebi nedir?",
+      "options": [
+        "74xx serisi TTL entegreler yalnızca +5 V ile çalışır; +12 V entegreyi yakmıştır (12 V için CMOS 40xx kullanılmalıydı)",
+        "7 nolu pin GND'dir",
+        "LED ters bağlanmıştır",
+        "Hexadecimal kod yazılmamıştır"
+      ],
+      "correctIndex": 0,
+      "explanation": "TTL 74xx ailesi +5 V ±%5 sınırında çalışır; yüksek voltajda bozulur."
+    },
+    {
+      "title": "Kendi Kendine Yanıp Sönen CMOS Çıkışı",
+      "scenario": "CD4011 CMOS entegresiyle kurulan kapı devresinde giriş butonuna basılmadığı hâlde el devreye yaklaştırıldığında çıkış LED'inin titreyerek yanıp söndüğü görülüyor.",
+      "question": "Devrede eksik bırakılan bağlantı nedir?",
+      "options": [
+        "Giriş pinleri boşta (floating) bırakılmıştır; girişlere 10 kΩ pull-down direnci ve boş kapı girişlerine GND/Vcc bağlanmalıdır",
+        "Besleme 5 V yerine 3 V yapılmalıdır",
+        "XOR yerine NOT takılmalıdır",
+        "İkili sayı 8 bite çıkarılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "CMOS girişleri çok yüksek empedanslıdır; pull-up/pull-down direnci olmadan eldeki statik alanı algılar."
+    }
+  ]
+}

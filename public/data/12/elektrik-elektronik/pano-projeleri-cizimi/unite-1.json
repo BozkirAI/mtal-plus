@@ -1,0 +1,315 @@
+{
+  "id": "12-elektrik-elektronik-pano-projeleri-cizimi-u1",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Pano Projeleri Çizimi",
+  "subjectSlug": "pano-projeleri-cizimi",
+  "branches": [
+    "elektrik-tesisatlari-ve-dagitim",
+    "endustriyel-bakim-onarim"
+  ],
+  "unitNumber": 1,
+  "title": "Kumanda Çizim Programı Menü ve Ayarları",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Pano Projeleri Çizimi 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/PANO PROJELERİ ÇİZİMİ_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "18-53",
+    "chapter": "1. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Elektrik CAE/Kumanda Çizim Programlarının Amacı ve Çalışma Alanı",
+      "coreIdea": "Elektrik pano ve kumanda projeleri çizim programları (EPLAN vb. CAE yazılımları), şema çizimiyle birlikte malzeme, klemens ve kablo listelerini otomatik üreten mühendislik yazılımlarıdır.",
+      "detailedExplanation": "Geleneksel genel amaçlı 2D CAD programlarının aksine Elektrik CAE (Bilgisayar Destekli Mühendislik) ve pano kumanda çizim yazılımları (ör. EPLAN Electric P8, SEE Electrical vb.) elektriksel mantığı anlar. Çalışma alanında sol tarafta Sayfa Gezgini (Page Navigator — projedeki tüm kapak, tek hat, güç, kumanda, klemens ve pano yerleşim sayfalarını ağaç yapısında listeler), ortada ızgara (grid) ve yakalama (snap) destekli grafik çizim alanı, üstte ise menüler ve hızlı erişim araç çubukları yer alır. Program çalıştırıldığında proje veri tabanı üzerinden çalışır; bu sayede bir kontaktör bobini (K1) ile yardımcı kontakları (13-14, 21-22) arasında otomatik çapraz referans (cross-reference) kurar, tel numaralandırmasını yapar ve hatasız proje dokümantasyonu üretir.",
+      "bulletPoints": [
+        "Elektrik CAE yazılımları yalnızca çizgi değil, elektriksel bağlantı ve cihaz mantığıyla çalışır.",
+        "Sayfa Gezgini (Navigator) projenin tüm sayfalarını ve yapısal hiyerarşisini yönetir.",
+        "Izgara (Grid) ve nesne yakalama (Snap) sembollerin ve hatların milimetrik hizalanmasını sağlar.",
+        "Çapraz referans (Cross-reference) sayesinde bir kontaktör bobininin hangi sayfa ve sütundaki kontakları sürdüğü otomatik görünür.",
+        "Veri tabanı tabanlı yapı, şemadaki tek bir değişikliğin tüm raporlara otomatik yansımasını sağlar."
+      ],
+      "examTip": "Elektrik kumanda çizim (CAE) programlarının genel 2D CAD programlarından temel farkının 'çapraz referans, otomatik raporlama (malzeme/klemens/kablo listesi) ve elektriksel hata denetimi' olduğunu unutma.",
+      "commonMistakes": [
+        "Kumanda sembollerini birbirine yaklaştırıp gerçek bağlantı noktalarını (pinlerini) birleştirmeden görsel olarak temas etmiş gibi bırakmak.",
+        "Sayfa Gezgini ve proje klasör yapısını yedeklemeden proje dosyalarını taşımak."
+      ],
+      "realWorldExample": "Bir fabrika otomasyon panosu çizilirken 3. sayfaya yerleştirilen K1 kontaktör bobininin altına, 5. sayfadaki 13-14 NO kontağının adresi (/5.4) program tarafından otomatik olarak yazılır.",
+      "textDiagram": "+----------------------------------------------------------+\n|        KUMANDA CIZIM PROGRAMI CALISMA ALANI              |\n+------------------+---------------------------------------+\n| SAYFA GEZGINI    |  [Sutunlar: 0  1  2  3  4  5  6 ...]  |\n| + Proje Adi      |   +-------------------------------+   |\n|   - Kapak        |   |  Sema Cizim Alani (Grid/Snap) |   |\n|   - Guc Semasi   |   |  [K1 Bobin] --> (Ref: /5.2)   |   |\n|   - Kumanda      |   +-------------------------------+   |\n|   - Klemens Lis. |                                       |\n+------------------+---------------------------------------+"
+    },
+    {
+      "heading": "Sayfa Ayarları ve IEC Sembol Standartları",
+      "coreIdea": "Pano projelerinde sayfa boyutları, sütun/satır koordinatları ve elektriksel cihaz sembolleri uluslararası IEC (IEC 60617 / IEC 81346) standartlarına göre ayarlanır.",
+      "detailedExplanation": "Kumanda çizim programında yeni bir sayfa oluşturulurken Sayfa Tipi (Çok hatlı şema, Tek hat şeması, Genel bakış, Pano montaj yerleşimi vb.) ve Sayfa Ölçeği seçilir. Sayfa çerçevesinde yatay eksen genellikle 0–9 veya 1–8 arası Sütunlara (Paths), dikey eksen ise A–F arası Satırlara bölünür; bu koordinat sistemi yüzlerce sayfalık pano projelerinde kontakların ve tel geçişlerinin kolayca bulunmasını sağlar. Sembol Kütüphanesinde ise uluslararası IEC standartları (IEC_symbol kütüphanesi) esas alınır: örneğin cihaz harf kodlamasında Q güç anahtarları/sigortalar, K kontaktörler ve röleler, S butonlar ve sınır anahtarları, M motorlar, H ikaz lambaları, X klemensler ve F koruma elemanları/sigortalar için kullanılır. Ayrıca çizim sırasında elemanların birbirine göre ızgara adımı (genellikle 4 mm veya 2 mm IEC ızgarası) sabit tutularak şema okunaklılığı korunur.",
+      "bulletPoints": [
+        "Çok hatlı şema (Multi-line schematic) güç ve kumanda devrelerinin ayrıntılı çiziminde kullanılır.",
+        "Sayfa çerçevesindeki sütun numaraları (Path) çapraz referans adreslerinin temelini oluşturur.",
+        "IEC standardına göre harf kodları: K (Kontaktör/Röle), Q (Ana şalter/Devre kesici), S (Buton), M (Motor), F (Sigorta/Termik), X (Klemens), H (Lamba).",
+        "Standart IEC sembol kütüphanesi 4 mm ızgara (grid) adımıyla tam uyumlu çalışır.",
+        "Her sayfa tipine uygun özel fonksiyonlar (ör. şema sayfasında bağlantı oto-çizimi) aktif olur."
+      ],
+      "examTip": "IEC cihaz harf kodlarını mutlaka bil: K = Kontaktör/Röle, M = Motor, S = Buton/Anahtar, F = Sigorta/Termik Röle, H = Sinyal Lambası, X = Klemens.",
+      "commonMistakes": [
+        "Sayfa tipini 'Grafik' veya 'Tek hat' seçip çok hatlı otomatik tel bağlantısı ve klemens raporlaması beklemek.",
+        "IEC 4 mm ızgarayı bozup 0,1 mm serbest çizimle sembol pinlerinin hizasını kaçırmak."
+      ],
+      "realWorldExample": "Yeni bir kumanda sayfası açılırken Sayfa Tipi 'Çok hatlı şema', Ölçek '1:1', Izgara '4 mm' ve Çerçeve 'FN1_001 (A3 yatay 10 sütunlu)' seçilerek standartlara tam uygun çizim ortamı hazırlanır.",
+      "textDiagram": "+----------------------------------------------------------+\n|           IEC TEMEL CIHAZ HARF KODLARI                   |\n+-------+------------------------+-------+-----------------+\n| K     | Kontaktor / Zaman Role | F     | Sigorta / Termik|\n| S     | Start / Stop Buton     | M     | Elektrik Motoru |\n| Q     | Guc Salteri / Kesici   | X     | Klemens Grubu   |\n| H     | Ikaz Lambasi / Korna   | T     | Trafo / PSU     |\n+-------+------------------------+-------+-----------------+"
+    },
+    {
+      "heading": "Dosya Aktarma (DWG/DXF/PDF), Yazdırma, Rapor ve Makro İşlemleri",
+      "coreIdea": "Kumanda çizim programları projeleri PDF/DWG olarak dışa aktarabilir, malzeme/klemens raporlarını otomatik üretebilir ve sık kullanılan devre bloklarını Makro olarak kaydedebilir.",
+      "detailedExplanation": "Pano projeleri çizildikten sonra sahadaki montaj teknisyenleriyle veya müşterilerle paylaşmak için Dosya Aktarma ve Yazdırma işlemleri kullanılır: Proje tek tıkla arama yapılabilir/tıklanabilir akıllı PDF'e (çapraz referanslara tıklayarak sayfalar arası atlama yapılabilen PDF) dönüştürülebilir ya da AutoCAD kullanıcıları için DWG/DXF formatında dışa aktarılabilir; aynı şekilde üretici kütüphanelerinden gelen DWG/DXF pano ölçülerinin içeri alınması (Import) da mümkündür. Rapor Oluşturma işlemlerinde ise şemadaki tüm verilerden otomatik olarak Malzeme Listesi (BOM), İçindekiler, Klemens Bağlantı Şeması ve Kablo Çizelgesi üretilir. Sık tekrarlanan devre grupları (örneğin bir Yıldız-Üçgen yol verme devresi veya 3 fazlı motor çıkış grubu) ise 'Sayfa Makrosu' veya 'Pencere Makrosu' olarak kaydedilir; böylece yeni projelerde aynı devreyi baştan çizmek yerine makro tek tıkla sayfaya yerleştirilir ve cihaz adları otomatik güncellenir.",
+      "bulletPoints": [
+        "Akıllı PDF çıktısı sahadaki teknisyenin tablet/PC üzerinden çapraz referanslara tıklayarak arıza bulmasını kolaylaştırır.",
+        "DWG/DXF içe ve dışa aktarma (Import/Export) diğer CAD yazılımlarıyla veri alışverişi sağlar.",
+        "Otomatik raporlama; şemada eklenen veya silinen her elemanı malzeme ve klemens listesinde anında günceller.",
+        "Pencere/Sembol Makrosu, sık kullanılan devre bloklarını (ör. motor yol verme) kaydedip tekrar kullanmayı sağlar.",
+        "Sayfa Makrosu ise standartlaşmış tam bir şema sayfasını şablon olarak başka projelere aktarır."
+      ],
+      "examTip": "Makro işleminin amacını unutma: Tekrarlayan standart devre bloklarını (ör. direkt/yıldız-üçgen motor kumanda) bir kez çizip makro olarak kaydetmek ve sonraki projelerde saniyeler içinde çağırmak!",
+      "commonMistakes": [
+        "Şemada değişiklik yaptıktan sonra rapor sayfalarını 'Güncelle' komutunu çalıştırmadan projeyi yazdırmak.",
+        "Proje yedeğini sadece tek bir .elk dosyası sanıp proje klasörünü/veritabanını almadan yedeklemek (programın kendi Backup/Yedekle aracı kullanılmalıdır)."
+      ],
+      "realWorldExample": "Bir pano imalatçısı her projede kullandığı '3 Fazlı Acil Stop ve 24 V DC Güç Kaynağı' sayfasını Sayfa Makrosu olarak kaydeder; yeni müşteri projesinde bu makroyu çağırarak 30 dakikalık çizimi 5 saniyede tamamlar.",
+      "textDiagram": "  [Sema Cizimi] ---> [Otomatik Raporlar (BOM, Klemens, Kablo)]\n        |                                    |\n  [Makro Kaydi]                       [PDF / DWG Ciktisi]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Sayfa Gezgini (Navigator)",
+      "definition": "Kumanda çizim programında projenin tüm sayfalarını, cihazlarını ve yapısını ağaç hiyerarşisinde yöneten panel."
+    },
+    {
+      "term": "Çapraz Referans (Cross-Reference)",
+      "definition": "Bir ana cihazın (ör. kontaktör bobini) yardımcı kontaklarının projenin hangi sayfa ve sütununda bulunduğunu otomatik gösteren adresleme."
+    },
+    {
+      "term": "Çok Hatlı Şema",
+      "definition": "Güç ve kumanda devrelerindeki tüm iletkenlerin, fazların ve kontak numaralarının ayrıntılı çizildiği şema sayfası türü."
+    },
+    {
+      "term": "Makro (Pencere / Sayfa Makrosu)",
+      "definition": "Sık kullanılan devre bloklarının veya tam şema sayfalarının başka projelerde tekrar kullanılmak üzere kaydedilmiş şablon dosyası."
+    },
+    {
+      "term": "IEC Sembol Standardı",
+      "definition": "Elektrik-elektronik proje çizimlerinde cihaz sembollerini ve harf kodlarını (K, Q, S, M, F, X) standartlaştıran uluslararası norm."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Elektrik kumanda çizim (CAE) programlarında K, Q, S, F, M ve X harfleri hangi elemanları temsil eder?",
+      "back": "K: Kontaktör/Röle, Q: Güç şalteri/Kesici, S: Buton/Anahtar, F: Sigorta/Termik, M: Motor, X: Klemens.",
+      "hint": "IEC cihaz kodları",
+      "tag": "IEC"
+    },
+    {
+      "front": "Bir kontaktör bobininin (K1) altındaki '/5.3' çapraz referans ifadesi ne anlama gelir?",
+      "back": "K1 kontaktörüne ait bir kontağın projenin 5. sayfasının 3. sütununda kullanıldığını gösterir.",
+      "hint": "Sayfa.Sütun adresi",
+      "tag": "Referans"
+    },
+    {
+      "front": "Standart bir IEC elektrik şemasında çizim ızgara (grid) adımı genellikle kaç milimetredir?",
+      "back": "4 mm (veya ince hizalama için 2 mm / 1 mm).",
+      "hint": "IEC 4 mm grid",
+      "tag": "Ayar"
+    },
+    {
+      "front": "Her projede tekrar eden bir motor yol verme devresini yeniden çizmemek için programın hangi özelliğinden yararlanılır?",
+      "back": "Pencere veya Sayfa Makrosu oluşturma ve ekleme özelliği.",
+      "hint": "Tekrar kullanılabilir şablon",
+      "tag": "Makro"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Elektrik CAE çizim programlarında bir kontaktör bobini ile yardımcı kontakları arasında çapraz referanslar otomatik olarak güncellenir.",
+      "isTrue": true,
+      "explanation": "Aynı cihaz etiketi (ör. K1) verildiğinde program sayfa ve sütun adreslerini otomatik bağlar."
+    },
+    {
+      "statement": "IEC standardına göre elektrik motorları 'K' harfi ile, kontaktörler ise 'M' harfi ile kodlanır.",
+      "isTrue": false,
+      "explanation": "Tam tersidir: M motorları, K ise kontaktör ve röleleri temsil eder."
+    },
+    {
+      "statement": "Sayfa Makrosu özelliği, sık kullanılan standart devre bloklarının başka projelerde tek tıkla yeniden kullanılmasını sağlar.",
+      "isTrue": true,
+      "explanation": "Makrolar çizim hızını artırır ve standart kaliteyi korur."
+    },
+    {
+      "statement": "Kumanda çizim programlarından alınan akıllı PDF çıktılarında çapraz referanslara tıklayarak ilgili sayfaya geçmek mümkün değildir.",
+      "isTrue": false,
+      "explanation": "CAE programlarının PDF çıktıları bağlantılı (hyperlinked) olup referanslara tıklanarak sayfalar arası geçiş yapılabilir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Bir kontaktör bobininin diğer sayfalardaki kontaklarının yerini otomatik gösteren adresleme sistemine ____ referans denir.",
+      "answer": "çapraz",
+      "acceptableAnswers": [
+        "Çapraz",
+        "cross"
+      ],
+      "hint": "Sayfa ve sütun koordinatı verir.",
+      "explanation": "Çapraz referans büyük pano projelerinde arıza takibini çok kolaylaştırır."
+    },
+    {
+      "prompt": "IEC standardına göre kumanda şemalarında kontaktör ve röleler ____ harfi ile, butonlar ise ____ harfi ile gösterilir.",
+      "answer": "K",
+      "acceptableAnswers": [
+        "k"
+      ],
+      "hint": "Kontaktör için K, buton için S kullanılır.",
+      "explanation": "IEC 81346/61346 harf kodları tüm dünyada ortaktır."
+    },
+    {
+      "prompt": "Sık kullanılan bir kumanda devresi bloğunu başka projelerde de tek tıkla kullanabilmek için ____ olarak kaydedilir.",
+      "answer": "makro",
+      "acceptableAnswers": [
+        "Makro"
+      ],
+      "hint": "Pencere veya sayfa şablonudur.",
+      "explanation": "Makrolar projelendirme süresini ciddi oranda kısaltır."
+    },
+    {
+      "prompt": "Projedeki tüm şema, kapak ve rapor sayfalarını ağaç yapısında listeleyen sol taraftaki panele Sayfa ____ denir.",
+      "answer": "Gezgini",
+      "acceptableAnswers": [
+        "gezgini",
+        "Navigator"
+      ],
+      "hint": "İngilizcesi Page Navigator'dır.",
+      "explanation": "Sayfa Gezgini tüm proje sayfaları arasında hızlı geçiş sağlar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "K (IEC Kodu)",
+      "right": "Kontaktör ve yardımcı/zaman röleleri",
+      "hint": "Kumanda elemanı"
+    },
+    {
+      "left": "Q (IEC Kodu)",
+      "right": "Ana şalter ve güç devre kesiciler",
+      "hint": "Güç kesme"
+    },
+    {
+      "left": "S (IEC Kodu)",
+      "right": "Start, Stop butonları ve sınır anahtarları",
+      "hint": "Kumanda girişi"
+    },
+    {
+      "left": "F (IEC Kodu)",
+      "right": "Sigorta ve aşırı akım (termik) rölesi",
+      "hint": "Koruma"
+    },
+    {
+      "left": "X (IEC Kodu)",
+      "right": "Klemens ve bağlantı terminalleri",
+      "hint": "Pano çıkışı"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Pano projeleri çizim programında bir kontaktörün bobini 2. sayfada, normalde açık kontağı ise 4. sayfanın 6. sütununda çizilmiştir. Bobinin altında görülen '/4.6' ifadesi neyi gösterir?",
+      "options": [
+        "Çapraz referansı (ilgili kontağın 4. sayfa 6. sütunda olduğunu)",
+        "Bobin geriliminin 4,6 V olduğunu",
+        "Kablo kesitinin 4,6 mm² olduğunu",
+        "Sayfa ölçeğini"
+      ],
+      "correctIndex": 0,
+      "explanation": "Çapraz referans sistemi kontakların bulunduğu sayfa ve sütun adresini otomatik olarak bobin altında listeler."
+    },
+    {
+      "question": "IEC sembol kodlamasına göre aşağıdakilerden hangisi yanlış eşleştirilmiştir?",
+      "options": [
+        "K - Kontaktör / Röle",
+        "M - Elektrik Motoru",
+        "S - Start / Stop Butonu",
+        "X - Üç Fazlı Asenkron Motor"
+      ],
+      "correctIndex": 3,
+      "explanation": "X harfi klemensleri (terminal bloklarını) temsil eder; motorlar M harfiyle gösterilir."
+    },
+    {
+      "question": "Aynı standart yıldız-üçgen yol verme devresini 10 farklı projede tekrar tekrar çizmek istemeyen bir tasarımcı hangi özelliği kullanmalıdır?",
+      "options": [
+        "Pencere/Sayfa Makrosu oluşturma ve ekleme",
+        "Izgarayı kapatma",
+        "Sayfayı yalnızca PDF'e aktarma",
+        "Klemens numaralarını silme"
+      ],
+      "correctIndex": 0,
+      "explanation": "Makro özelliği devreyi şablon olarak kaydedip her yeni projede otomatik numaralandırmayla eklemeyi sağlar."
+    },
+    {
+      "question": "Kumanda çizim programında güç ve kumanda şemalarının tüm faz ve tel numaralarıyla ayrıntılı çizildiği sayfa tipi hangisidir?",
+      "options": [
+        "Çok hatlı şema (Multi-line schematic)",
+        "İçindekiler tablosu",
+        "Kapak sayfası",
+        "Grafik resim sayfası"
+      ],
+      "correctIndex": 0,
+      "explanation": "Çok hatlı şema sayfası elektriksel bağlantıların ve otomatik raporlamanın temelini oluşturur."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Kumanda çizim programında yeni bir sayfa oluşturup çizime hazırlanma adımlarını sıralayınız.",
+      "items": [
+        "Programı açıp Sayfa Gezgini üzerinden proje klasörünü seç.",
+        "Yeni sayfa ekle penceresinden Sayfa Tipini 'Çok hatlı şema' ve uygun antet/çerçeveyi seç.",
+        "IEC ızgara (4 mm) ve nesne yakalama (Snap) ayarlarını doğrula.",
+        "IEC sembol kütüphanesini açarak çizime başla."
+      ],
+      "explanation": "Proje seçimi -> Çok hatlı sayfa ayarı -> Izgara/Snap kontrolü -> Sembol kütüphanesi sırası izlenir."
+    },
+    {
+      "prompt": "Sık kullanılan bir motor devresini makro hâline getirip yeni projede kullanma adımlarını diziniz.",
+      "items": [
+        "Çok hatlı şema sayfasında standart motor devresini eksiksiz çiz.",
+        "Devre elemanlarını seçerek 'Pencere Makrosu Oluştur' komutuyla kaydet.",
+        "Yeni projede 'Makro Ekle' komutuyla kaydedilen makroyu sayfaya yerleştir.",
+        "Otomatik cihaz numaralandırma seçeneğini onaylayıp raporları güncelle."
+      ],
+      "explanation": "Çizim -> Makro kaydetme -> Yeni projeye ekleme -> Numaralandırma sırası izlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Çapraz Referansı Çalışmayan Kontaktör Sembolü",
+      "scenario": "Bir öğrenci şemada 1. sayfaya K1 kontaktör bobini koymuş, 2. sayfaya da bir açık kontak yerleştirmiştir. Ancak bobinin altında kontağın sayfa/sütun adresi görünmemektedir. İncelemede öğrencinin kontağa 'K1' yerine '-S1' cihaz etiketi verdiği fark edilmiştir.",
+      "question": "Çapraz referansın oluşmama nedeni nedir?",
+      "options": [
+        "Bobin ve kontağın aynı cihaza ait olduğunu programın anlaması için ikisinin de görünen cihaz etiketi (ör. -K1) birebir aynı olmalıdır",
+        "Sayfa A3 seçilmiştir",
+        "Izgara 4 mm'dir",
+        "PDF çıktısı alınmamıştır"
+      ],
+      "correctIndex": 0,
+      "explanation": "CAE yazılımlarında bobin ile kontaklar aynı cihaz etiketi (DT - Device Tag) üzerinden eşleştirilir."
+    },
+    {
+      "title": "Pinleri Birleşmediği İçin Raporlarda Çıkmayan Kablo",
+      "scenario": "Öğrenci ızgara yakalamayı (Snap) kapatarak iki sembolü göz kararı yan yana getirmiş ve araya manuel çizgi çekmiştir. Ekranda birleşik görünmesine rağmen klemens ve bağlantı raporunda bu telin görünmediği fark edilmiştir.",
+      "question": "Bu hatanın sebebi nedir?",
+      "options": [
+        "Snap kapalıyken sembol pinleri tam bağlantı noktasına oturmadığı için program elektriksel bağlantı (otomatik hat) algılamamıştır",
+        "IEC kütüphanesi bozuktur",
+        "Proje adı Türkçe karakterlidir",
+        "Makro kullanılmıştır"
+      ],
+      "correctIndex": 0,
+      "explanation": "CAE yazılımlarında bağlantı yalnızca sembollerin tam pin koordinatlarında otomatik çizilen elektriksel hatlarla kurulur; ızgara ve snap açık tutulmalıdır."
+    }
+  ]
+}

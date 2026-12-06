@@ -1,0 +1,392 @@
+{
+  "id": "11-elektrik-elektronik-otomasyon-atolyesi-u3",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Otomasyon Atölyesi",
+  "subjectSlug": "otomasyon-atolyesi",
+  "unitNumber": 3,
+  "title": "PLC Programlama",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Otomasyon Atölyesi 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/OTOMASYON ATÖLYESİ-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "81-164",
+    "chapter": "3. Öğrenme Birimi: PLC Programlama"
+  },
+  "summaryCards": [
+    {
+      "heading": "IEC 61131-3 PLC Programlama Dilleri, Sayı Sistemleri ve Bellek Veri Tipleri",
+      "coreIdea": "IEC 61131-3 beş standart PLC dili (LD, FBD, SFC, ST, IL) tanımlar; PLC verileri ikilik/on altılık tabanlarda, bit'ten (BOOL) 64-bit uzun kelimelere (LWORD/REAL) kadar tanımlı hafıza alanlarında (`I`, `Q`, `M`, `DB`) işlenir.",
+      "detailedExplanation": "Kumanda kurallarının standart bir dille yazılıp PLC'ye aktarılmasına programlama denir. IEC 61131-3 standardı beş programlama dili belirler: (1) **LD/LAD (Ladder Diyagram)**: ANSI kumanda şemasına benzeyen grafiksel dildir; her yatay satıra 'network' denir ve CPU networkleri soldan sağa, yukarıdan aşağı birkaç milisaniyede tarar (klasik röle devrelerinde her röle 2–20 ms gecikme ekler; Ladder'da bir çıkış bobini yalnızca bir kez tanımlanır fakat giriş kontakları yazılımda sınırsız kez kullanılabilir). (2) **FBD (Fonksiyon Blok Diyagramı)**: Mantık kapıları ve hazır bloklarla (solda girişler, sağda çıkışlar) grafiksel programlamadır. (3) **SFC (Sıralı Fonksiyon Dizisi)**: Akış diyagramı benzeri ardışık adım dilidir. (4) **ST (Yapısal Metin)**: Matematik ve karşılaştırmalar için güçlü, az bellek tüketen metin dilidir. (5) **IL (Komut Dizisi)**: Makine diline yakın, hızlı ama yazımı zor metin dilidir. PLC'lerde dört sayı sistemi kullanılır: **Binary** (taban 2: 0–1), **Oktal** (taban 8: 0–7), **Desimal** (taban 10: 0–9) ve ikilik sayıları kısa göstermek için **Heksadesimal** (taban 16: 0–9, A–F). En küçük bellek birimi 1 bit'tir (`BOOL`: 0/1); bitlerin birleşimiyle `BYTE` (8 bit: 0–255), `WORD` (16 bit = 2 bayt: 0–65535), `DWORD` (32 bit = 4 bayt), işaretli tam sayılar (`SINT` –128..+127, `INT` –32768..+32767, `DINT`), kayan noktalı `REAL` (32 bit) ve `TIME` (`T#5m10s15ms`) tipleri oluşur. Adresleme örnekleri: `I0.2` (giriş 0. bayt 2. bit), `IB3` (3. giriş baytı), `MW2` (hafıza 2. word = MB2+MB3), `MD0` (hafıza 0. double word = MB0..MB3). Önemli uyarı: PLC değişken (etiket) isimlerinde Türkçe karakter kullanılması bazı PLC'lerde hata oluşturabilir.",
+      "bulletPoints": [
+        "IEC 61131-3 beş dili: LD (Merdiven), FBD (Fonksiyon Blok), SFC (Sıralı Fonksiyon), ST (Yapısal Metin), IL (Komut Dizisi).",
+        "Sayı sistemleri: Binary (taban 2), Oktal (taban 8), Desimal (taban 10) ve Heksadesimal (taban 16: 0–9, A–F).",
+        "Temel veri tipleri: BOOL (1 bit), BYTE (8 bit), WORD/INT (16 bit; INT: –32768..+32767), DWORD/DINT/REAL (32 bit).",
+        "Adres örneği: `I0.2` (bit), `IB3` (8 bit bayt), `MW2` (16 bit kelime), `MD0` (32 bit çift kelime — bellek çakışması olmaması için MD0, MD4, MD8 şeklinde 4'er artar!).",
+        "Ethernet bağlantısında PC ve PLC aynı alt ağda (ör. `192.168.0.xxx`, maske `255.255.255.0`), farklı son oktette olmalıdır."
+      ],
+      "examTip": "Bellek çakışmasını önlemek için Word (`MW0, MW2, MW4`) adreslerinin 2'şer, Double Word (`MD0, MD4, MD8`) adreslerinin 4'er bayt aralıkla verilmesini ve `INT` (16-bit işaretli: –32768..+32767) aralığını iyi bil.",
+      "commonMistakes": [
+        "32-bit `REAL` verileri `MD0` ve `MD2` şeklinde 2 bayt arayla tanımlamak (`MD0` = MB0–MB3 kapladığından `MD2` ile üst üste biner ve veriler bozulur; doğrusu `MD0`, `MD4`, `MD8`'dir).",
+        "PLC etiket (Tag) isimlerinde `ş, ğ, ü, ö, ı, ç` gibi Türkçe karakterler veya boşluk kullanmak."
+      ],
+      "realWorldExample": "Bir motor kumandasının aynı mantığı Ladder'da kontak/bobinle, FBD'de AND/OR kutularıyla ve ST'de `Q0.0 := (I0.2 OR Q0.0) AND I0.1 AND I0.0;` tek satırıyla ifade edilip simülatörde test edilir.",
+      "textDiagram": "PLC HAFIZA YERLEŞİMİ (MD0 = 32 BİT = 2 WORD = 4 BYTE)\n+---------------------------------------------------------------+\n|                         MD0 (32 bit)                          |\n+-------------------------------+-------------------------------+\n|          MW0 (16 bit)         |          MW2 (16 bit)         |\n+---------------+---------------+---------------+---------------+\n|  MB0 (8 bit)  |  MB1 (8 bit)  |  MB2 (8 bit)  |  MB3 (8 bit)  |\n+---------------+---------------+---------------+---------------+\n| M0.7 ... M0.0 | M1.7 ... M1.0 | M2.7 ... M2.0 | M3.7 ... M3.0 |"
+    },
+    {
+      "heading": "Temel Mantık, Mühürleme, SET/RESET (S/R, SR/RS, SET_BF) ve Kenar Tetikleme (P/N)",
+      "coreIdea": "PLC dijital kontrolü VE/VEYA/DEĞİL mantığına dayanır; sürekli çalışma mühürleme veya SET/RESET (`S`/`R`, `SET_BF`/`RESET_BF`, `SR`/`RS`) ile kurulur, yükselen/düşen kenar (`|P|` / `|N|`) ise tek tarama çevrimlik darbe üretir.",
+      "detailedExplanation": "Bit mantık komutları PLC programlamanın temelidir: **VE (AND)** seri bağlı açık kontaklarla (tüm kontaklar 1 olmadan çıkış 1 olmaz), **VEYA (OR)** paralel bağlı kontaklarla (herhangi biri 1 ise çıkış 1 olur) ve **DEĞİL (NOT)** kapalı kontak `|/|` ile (girişi tersler) kurulur. Üç fazlı asenkron motorun direkt çalıştırılmasında fiziksel NC stop butonu ve termik röle (95–96) sahada normalde kapalı olduğu için Ladder'da açık `| |` kontak olarak yazılır ve çıkışın açık kontağı start butonuna paralel bağlanarak **mühürleme** yapılır. Devir yönü değiştirmede (ileri–geri) iki kontaktörün aynı anda çekmesini önlemek için hem yazılımda hem sahada birbirinin NC kontağıyla **elektriksel kilitleme** konur. Mühürleme yerine **SET (`S`)** ve **RESET (`R`)** bobinleri de kullanılır: `S` bobinine bir anlık darbe gelmesi çıkışı kalıcı olarak `1` yapar; çıkış ancak `R` bobini tetiklenince `0` olur (bu yüzden ayrıca paralel mühürleme kontağı gerekmez). Çoklu çıkış grubunu tek hamlede kontrol etmek için **SET_BF** (Set Bit Field) ve **RESET_BF** kullanılır (ör. başlangıç `Q0.0`, sayı `5` verilirse `Q0.0..Q0.4` aynı anda set edilir). Kompakt hafıza bloklarından **SR (Reset baskın / R1)** bloğunda S ve R aynı anda `1` olursa çıkış `0` olur (güvenlik gerektiren motorlarda tercih edilir); **RS (Set baskın / S1)** bloğunda ise her ikisi `1` iken çıkış `1` olur. **Kenar Tetikleme**: `|P|` (pozitif/yükselen kenar) giriş `0→1` geçişinde yalnızca 1 tarama çevrimi boyunca çıkış verir; `|N|` (negatif/düşen kenar) ise giriş `1→0` geçişinde (butondan el çekildiğinde) 1 tarama darbesi üretir.",
+      "bulletPoints": [
+        "Temel kapılar: VE (seri bağlantı), VEYA (paralel bağlantı), DEĞİL (`|/|`, girişi tersler).",
+        "SET (`S`) anlık darbeyle çıkışı kalıcı 1 yapar, RESET (`R`) 0 yapar; paralel mühürleme kontağına gerek kalmaz.",
+        "SET_BF / RESET_BF, verilen başlangıç adresinden itibaren belirtilen sayıda ardışık biti (ör. 6 ısıtıcıyı) tek komutla açıp kapatır.",
+        "SR (R1 öncelikli / Reset baskın): S=1 ve R=1 iken çıkış 0 olur. RS (S1 öncelikli / Set baskın): S=1 ve R=1 iken çıkış 1 olur.",
+        "Pozitif kenar `|P|` butona basıldığı anda (0→1), negatif kenar `|N|` butondan el çekildiği anda (1→0) tek taramalık darbe üretir."
+      ],
+      "examTip": "SR (Reset baskın — motor/makine güvenliğinde tercih edilir) ile RS (Set baskın) farkını, SET_BF/RESET_BF'nin çoklu bit görevini ve `|P|` (0→1) vs. `|N|` (1→0) kenar tetiklemeyi mutlaka ayırt et.",
+      "commonMistakes": [
+        "SR bloğunu 'S önce yazıldığı için Set baskın' sanmak (Siemens/IEC gösteriminde alt girişteki `R1` baskındır; SR = Reset öncelikli, RS = Set önceliklidir!).",
+        "Aynı çıkış bobinini (`( ) Q0.0`) iki farklı network'te tekrar tekrar kullanmak (son network önceki network'ü ezer; çoklu koşul için SET/RESET veya yardımcı röle `M` kullanılmalıdır)."
+      ],
+      "realWorldExample": "Kitaptaki Temrin 12'de başlatma butonuna (`I0.1`) basıldığı anda `|P|` yükselen kenarla 1. motor devreye girer; operatör elini butondan çektiğinde `|N|` düşen kenarla 2. motor devreye alınır.",
+      "codeExample": "// Temrin 12: Kenar Tetikleme (|P| ve |N|) + SET/RESET Motor Kontrolü\n// Network 1: I0.1'e basıldığında (0->1 yükselen kenar) Motor 1 SET\n//  +--- I0.1 ---| P |(M10.0)-----------------------------( S ) Q0.0 (Motor1)\n//\n// Network 2: I0.1 bırakıldığında (1->0 düşen kenar) Motor 2 SET\n//  +--- I0.1 ---| N |(M10.1)-----------------------------( S ) Q0.1 (Motor2)\n//\n// Network 3: Stop (I0.0) ile her iki motoru RESET_BF (Q0.0'dan 2 bit) durdur\n//  +--- I0.0 ---| |--------------------------------[RESET_BF: Q0.0, N=2]"
+    },
+    {
+      "heading": "PLC Zamanlayıcıları: TP, TON, TOF ve TONR",
+      "coreIdea": "PLC zamanlayıcıları (`TP`, `TON`, `TOF`, `TONR`) kendi Data Block'unda `IN`, `PT` (T# formatı), `Q` ve `ET` (geçen süre) parametrelerini tutar; her biri gecikme veya darbe üretiminde farklı davranış gösterir.",
+      "detailedExplanation": "Zamanlayıcılar (Timers), otomasyon proseslerinde hassas zaman gecikmeleri ve periyodik döngüler oluşturur. Her zamanlayıcı için otomatik bir Data Block (DB) oluşturulur ve şu standart uçlar kullanılır: `IN` (başlatma girişi), `PT` (Preset Time — ayarlanan hedef süre), `Q` (zamanlayıcı çıkışı), `ET` (Elapsed Time — o ana kadar geçen süre) ve `TONR`'da ek olarak `R` (Reset). Süreler `T#..d..h..m..s..ms` formatında yazılır (ör. `T#5s`, `T#1m30s`, maksimum `T#24d20h31m23s647ms`). Dört standart zamanlayıcı türü şunlardır: (1) **TP (Timer Pulse — Darbe Zamanlayıcı)**: `IN` girişine gelen yükselen kenar ile `Q` hemen `1` olur ve tam `PT` süresi boyunca `1` kalıp sonra `0`'a döner; süre dolmadan `IN` kesilse bile darbe bozulmadan `PT` süresini tamamlar. (2) **TON (Timer On-Delay — Çekmede Gecikmeli / Düz)**: Klasik düz zaman rölesi gibidir; `IN = 1` kaldığı sürece sayar, `ET = PT` olunca `Q = 1` olur. Süre dolmadan `IN = 0` olursa `ET` hemen sıfırlanır ve `Q` aktif olmaz. (3) **TOF (Timer Off-Delay — Bırakmada Gecikmeli / Ters)**: `IN = 1` olduğu anda `Q` hemen `1` olur; gecikme sayımı ancak `IN` sinyali `1→0` düştüğünde başlar ve `Q`, `PT` süresi boyunca `1` kalıp süre bitince `0` olur. (4) **TONR (Retentive On-Delay — Kalıcı / Toplamalı)**: `IN = 1` iken sayar; `IN` kesildiğinde `ET` sıfırlanmaz, kaldığı süreyi hafızada saklar. `IN` tekrar gelince kaldığı yerden toplamaya devam eder, toplam süre `PT`'ye ulaşınca `Q = 1` olur ve yalnızca `R` (Reset) girişiyle sıfırlanır.",
+      "bulletPoints": [
+        "Zamanlayıcı uçları: `IN` (giriş), `PT` (hedef süre: `T#5s`), `Q` (çıkış), `ET` (geçen süre) ve `TONR`'da `R` (sıfırlama).",
+        "TP (Darbe): `IN` tetiklenince `IN` hemen bırakılsa bile tam `PT` süresi kadar `Q = 1` darbe üretir.",
+        "TON (Düz / Çekmede Gecikmeli): `IN` sürekli `1` kalıp `PT` dolunca `Q = 1` olur; `IN = 0` olunca `ET` sıfırlanır.",
+        "TOF (Ters / Bırakmada Gecikmeli): `IN = 1` iken `Q = 1` olur; `IN` kesilince `PT` kadar daha `Q = 1` kalıp sonra durur.",
+        "TONR (Kalıcı / Toplamalı): `IN` kesilse de `ET` süresini saklar, kaldığı yerden devam eder; sadece `R` girişi ile sıfırlanır."
+      ],
+      "examTip": "Dört zamanlayıcının (`TP`, `TON`, `TOF`, `TONR`) `IN` sinyali erken kesildiğindeki davranış farklarını (özellikle `TON` sıfırlar, `TONR` saklar, `TP` süreyi tamamlar) mutlaka karşılaştırmalı bil.",
+      "commonMistakes": [
+        "TON zamanlayıcının `IN` girişine mühürleme yapmadan ani temaslı (yay geri dönüşlü) buton bağlamak (buton bırakılınca `ET` sıfırlanır ve çıkış hiç aktif olmaz).",
+        "TONR zamanlayıcısına `R` (Reset) koşulu bağlamayı unutmak (bir kez dolduktan sonra bir daha sıfırlanmaz)."
+      ],
+      "realWorldExample": "Kitaptaki Temrin 16'da iki adet 5 saniyelik `TON` zamanlayıcısı çapraz bağlanarak üç fazlı bir asenkron motorun durdurma butonuna basılana kadar 5 saniye çalışıp 5 saniye durması (periyodik çalışma) sağlanır.",
+      "textDiagram": "TP, TON, TOF VE TONR ZAMAN DİYAGRAMI (PT = 5 sn)\nIN   : ___|======(7s)======|______|==(2s)==|____\nTP   : ___|====(5s)====|__________|====(5s)====|\nTON  : _________|==(2s)==|______________________ (2s yetmedi, ET=0)\nTOF  : ___|==========(7+5=12s)==========|_______\nTONR : _________|==(2s)==|________|==(2s)==|____ (R gelene kadar ET saklar)"
+    },
+    {
+      "heading": "PLC Sayıcıları (CTU, CTD, CTUD) ve Karşılaştırma Komutları",
+      "coreIdea": "Sayıcılar (`CTU`, `CTD`, `CTUD`) 15-bit (+ işaret biti = maks. 32767) sınırında olay sayar; karşılaştırma komutları (`==`, `<>`, `>=`, `<=`, `>`, `<`, `IN_RANGE`, `OUT_RANGE`) sayıcı veya zaman değerlerine göre akıllı karar verir.",
+      "detailedExplanation": "Sayıcılar (Counters), sensörlerden veya butonlardan gelen darbeleri sayarak üretim adedi, paketleme ve otopark doluluğu gibi süreçleri yönetir. Her sayıcı 16-bit (1 word) işaretli alanda saklanır; 15 bit büyüklük, 16. bit işaret için kullanıldığından maksimum pozitif sayma değeri **32.767**'dir. Üç temel sayıcı vardır: (1) **CTU (Count Up — Yukarı Sayıcı)**: `CU` girişindeki her yükselen kenarda `CV` (anlık değer) sıfırdan 1'er artar; `CV >= PV` (kurma değeri) olduğunda `Q` (`QU`) çıkışı `1` olur; `R` (Reset) ile `CV = 0` ve `Q = 0` yapılır. (2) **CTD (Count Down — Aşağı Sayıcı)**: `LD` (Load) girişi tetiklendiğinde `PV` değeri `CV`'ye yüklenir (dikkat: `LD` sürekli `1` bırakılırsa sayıcı saymaz!). `CD` girişindeki her darbede `CV` 1 azalır ve `CV <= 0` olduğunda `Q` (`QD`) çıkışı `1` olur. (3) **CTUD (Count Up/Down — Yukarı/Aşağı Sayıcı)**: Hem `CU` (artır) hem `CD` (azalt), hem `R` (sıfırla) hem `LD` (`PV` yükle) uçlarını ve iki çıkışı (`QU`: `CV >= PV`, `QD`: `CV <= 0`) birlikte barındırır. **Karşılaştırma Komutları**: İki sayısal veriyi (`CV`, `ET`, analog değer vb.) karşılaştırarak doğruysa enerji akışına izin veren kontak bloklarıdır: Eşit (`==`), Eşit değil (`<>`), Büyük eşit (`>=`), Küçük eşit (`<=`), Büyük (`>`), Küçük (`<`), Aralık içinde (`IN_RANGE`: `MIN <= VAL <= MAX`) ve Aralık dışında (`OUT_RANGE`). Örneğin kitapta Temrin 20 otopark uygulamasında giriş sensörü `CU`'yu artırır, çıkış sensörü `CD`'yi azaltır; `CV >= 90` iken kırmızı 'DOLU' tabela, `CV < 90` iken yeşil 'BOŞ' tabela yanar.",
+      "bulletPoints": [
+        "Sayıcı uçları: `CU` (yukarı), `CD` (aşağı), `R` (sıfırla), `LD` (PV yükle), `PV` (kurma değeri), `CV` (anlık değer), `QU`/`QD` (çıkışlar).",
+        "16-bit işaretli (`INT`) sayıcının maksimum pozitif sayma kapasitesi 2¹⁵ − 1 = 32.767'dir.",
+        "CTD (aşağı sayıcıda) saymaya başlamak için `LD` darbesiyle `PV` yüklenmelidir; `LD` sürekli aktif kalırsa sayma gerçekleşmez.",
+        "Karşılaştırma komutları: `==`, `<>`, `>=`, `<=`, `>`, `<` ile aralık denetleyen `IN_RANGE` ve `OUT_RANGE`.",
+        "`IN_RANGE` (ör. 7–10 arası) komutu, `>= 7` ve `<= 10` karşılaştırmalarının seri (VE) bağlanmasına eşdeğerdir."
+      ],
+      "examTip": "Sayıcının maks. değerinin neden 32.767 olduğunu (15 bit sayı + 1 işaret biti), CTD'de `LD` girişinin görevini ve `IN_RANGE` komutunun hangi iki karşılaştırmanın (seri `>=` ve `<=`) yerine geçtiğini bil.",
+      "commonMistakes": [
+        "CTD aşağı sayıcısında `LD` (Load) girişini sürekli `1` tutmak (sayıcı sürekli `PV` değerinde kilitli kalır, `CD` darbeleriyle geri saymaz).",
+        "Otopark giriş-çıkış sayımında sadece `CTU` kullanmaya çalışmak (hem giriş hem çıkış sayımı için `CTUD` yukarı-aşağı sayıcı gerekir)."
+      ],
+      "realWorldExample": "100 araçlık akıllı otoparkta `CTUD` sayıcısı giriş bariyeri sensörüyle (`I0.1` → `CU`) aracı artırır, çıkış sensörüyle (`I0.2` → `CD`) azaltır; `CMP >= 90` bloğu kırmızı 'DOLU' tabelasını, `CMP < 90` bloğu yeşil 'BOŞ' tabelasını yakar."
+    },
+    {
+      "heading": "Matematik, Taşıma (MOVE), Kaydırma/Döndürme (SHL/SHR/ROL/ROR) ve Program Kontrol (JMP/RET)",
+      "coreIdea": "PLC'ler `ADD/SUB/MUL/DIV/MOD/INC/DEC` ile hesaplama, `MOVE` ile veri/süre aktarma, `SHL/SHR` ve `ROL/ROR` ile bit kaydırma/döndürme, `JMP/LABEL/RET` ile de şartlı program akışı denetimi yapar.",
+      "detailedExplanation": "Endüstriyel otomasyonda yalnızca kontak mantığı yetmediği için veri işleme komutları yoğun kullanılır: (1) **Matematiksel İşlemler (Math Operations)**: `ADD` (`IN1 + IN2`), `SUB` (`IN1 - IN2`), `MUL` (`IN1 * IN2`), `DIV` (`IN1 / IN2`), `MOD` (bölümden kalan), `NEG` (işaret tersleme), `INC` (değeri 1 artırma), `DEC` (değeri 1 azaltma) ve çoklu formüller için `CALCULATE` kutusu kullanılır (ör. kitapta Temrin 23'te seri-paralel direnç eşdeğeri ve Ohm Kanunu akımı `REAL` tipli `MD8`, `MD12`, `MD16` alanlarında hesaplanır). (2) **Taşıma (`MOVE`) Komutu**: `EN` girişi aktif olduğunda `IN`'deki sabit sayı veya değişkeni `OUT` adresine kopyalar. Temrin 25'te farklı butonlara basıldığında `T#5s`, `T#10s`, `T#15s` süreleri `MOVE` ile tek bir zamanlayıcının `PT` değişkenine aktarılarak çoklu zaman seçimi yapılır. (3) **Kaydırma (`SHL`, `SHR`) ve Döndürme (`ROL`, `ROR`) Komutları**: `SHL` (Shift Left) ve `SHR` (Shift Right) verideki bitleri `N` basamak sola/sağa kaydırır; taşan bitler kaybolur ve boşalan taraftan **`0`** girer (ör. 8-bit `1011 0010` iki bit sola `SHL` kaydırılırsa `1100 1000` olur). `ROL` (Rotate Left) ve `ROR` (Rotate Right) komutlarında ise bit kaybı olmaz; bir uçtan çıkan `N` adet bit diğer uca dairesel olarak yerleşir (ör. önce 2 bit `ROL`, ardından 2 bit `ROR` yapılırsa ilk sayı aynen geri elde edilir). (4) **Program Kontrol Komutları**: `JMP` (Jump) girişi `1` olduğunda aradaki networkleri atlayıp aynı isimli `LABEL` (etiket) satırına geçer; `RET` (Return) ise koşul sağlandığında alt programdan (FC/FB) ana programa erken dönüş yapar.",
+      "bulletPoints": [
+        "Matematik komutları: `ADD`, `SUB`, `MUL`, `DIV`, `MOD` (kalan), `NEG` (negatif), `INC` (+1), `DEC` (−1) ve `CALCULATE`.",
+        "`MOVE` komutu sabit veya değişken veriyi hedef adrese kopyalar (ör. tek zamanlayıcıya farklı `PT` süreleri yüklemek için).",
+        "`SHL`/`SHR` (Kaydırma): Bitleri `N` kadar kaydırır, taşan bitler silinir ve boşalan uçlara `0` yazılır.",
+        "`ROL`/`ROR` (Döndürme): Bit kaybı olmadan bir uçtan çıkan `N` bit dairesel olarak diğer uca aktarılır.",
+        "`JMP` + `LABEL` belirli şartta aradaki networkleri atlar; `RET` alt programdan ana programa dönüş sağlar."
+      ],
+      "examTip": "Kaydırma (`SHL`/`SHR` — boşalan bitler `0` olur, taşanlar kaybolur) ile Döndürme (`ROL`/`ROR` — taşan bitler diğer uca dairesel geçer, veri kaybı olmaz) arasındaki farkı ikili sayı örneğiyle mutlaka bil!",
+      "commonMistakes": [
+        "Ondalıklı bölme veya Ohm Kanunu hesabında `INT` veri tipi kullanıp virgülden sonraki hassasiyeti kaybetmek (ondalıklı hesaplarda `REAL` ve 4'er bayt aralıklı `MD` adresleri kullanılmalıdır).",
+        "`SHL` ve `ROL` komutlarını aynı sanmak (`SHL` sağdan 0 doldurur, `ROL` soldan çıkan bitleri sağa taşır)."
+      ],
+      "realWorldExample": "Bir yürüyen ışık bandında veya döner tabla istasyon takibinde `MW0` içindeki `0000 0000 0000 0001` biti her sensör darbesinde `ROL (N=1)` ile sola döndürülerek parçanın hangi istasyonda olduğu bit kaybı olmadan izlenir."
+    },
+    {
+      "heading": "PLC Analog İşlemleri: ADC/DAC Çözünürlük, NORM_X, SCALE_X ve Elektropnömatik",
+      "coreIdea": "PLC analog girişleri (0–10 V, 4–20 mA) 16-bit Word (`%IW64` → `0–27648`) olarak okur; `NORM_X` ham değeri `0.0–1.0`'a normalize eder, `SCALE_X` ise bunu gerçek fiziksel birime (°C, Hz, bar) ölçekler.",
+      "detailedExplanation": "Sıcaklık, basınç ve hız gibi sürekli büyüklükler analog girişlerde **ADC** (Analog-Dijital Dönüştürücü) ile sayısal değere çevrilir, CPU'da işlenir ve analog çıkışlarda **DAC** (Dijital-Analog Dönüştürücü) ile 0–10 V veya 0–20/4–20 mA sinyaline dönüştürülür. Her analog kanal PLC belleğinde **1 Word (16 bit = 2 bayt)** yer kapladığından adresler 2'şer artar (ör. `%IW64`, `%IW66`; çıkışta `%QW80`, `%QW82`). **Çözünürlük**, dönüşümdeki bit sayısına (`2ⁿ`) bağlıdır: Örneğin 0–10 V sinyali 2 bit ile dönüştürülürse `2² = 4` kademe ve `10 / 4 = 2,5 V` adım hassasiyeti oluşur; bit sayısı (ör. 12–16 bit) arttıkça ölçüm hassasiyeti artar. Standart S7-1200 mimarisinde 0–10 V veya 4–20 mA aralığının tam ölçek ham sayısal karşılığı **0 – 27.648**'dir. Bu ham değeri gerçek mühendislik birimine çevirmek için iki blok art arda kullanılır: (1) **`NORM_X` (Normalleştirme)**: `OUT = (VALUE - MIN) / (MAX - MIN)` formülüyle `0–27648` ham girişini `0.0 – 1.0` arası `REAL` orana indirger. (2) **`SCALE_X` (Ölçeklendirme)**: `OUT = VALUE × (MAX - MIN) + MIN` formülüyle `0.0 – 1.0` değerini hedef fiziksel aralığa (ör. `0–200 °C` veya `0–50 Hz`) dönüştürür. Örneğin 0–200 °C / 0–10 V sıcaklık sensöründe `100 °C → 13.824`, `50 °C → 6.912`; 0–50 Hz AC sürücü hız kontrolünde `50 Hz → 27.648`, `25 Hz → 13.824`, `10 Hz → 5.530` değerlerine karşılık gelir. Ünitenin sonundaki elektropnömatik uygulamada ise PLC, 5/2 çift selenoidli valfleri (Y1–Y4) ve silindir uç sensörlerini (A0, A1, B0, B1) kullanarak çift etkili silindirlerde `A+ B+ A− B−` ardışık hareketini tam otomatik yürütür.",
+      "bulletPoints": [
+        "Analog kanallar bellekte 1 Word (16 bit = 2 bayt) kaplar; adresler 2'şer artar (`%IW64`, `%IW66`; `%QW80`, `%QW82`).",
+        "Standart 0–10 V / 4–20 mA tam ölçek ham sayısal aralığı `0 – 27.648`'dir (yarısı `%50 = 13.824`).",
+        "`NORM_X` formülü: `OUT = (VALUE - MIN) / (MAX - MIN)` → `0–27648` ham verisini `0.0–1.0` (`REAL`) yapar.",
+        "`SCALE_X` formülü: `OUT = VALUE × (MAX - MIN) + MIN` → `0.0–1.0` verisini `0–200 °C` veya `0–50 Hz` yapar.",
+        "Analog çıkışta (ör. AC sürücüye 10 Hz göndermek için) ters sıra uygulanır: `NORM_X (0..50 Hz)` → `SCALE_X (0..27648)` → `%QW80`."
+      ],
+      "examTip": "0–27648 tam ölçek sayısını (50% = 13.824, 25% = 6.912, 20% = 5.530), `NORM_X` + `SCALE_X` formüllerini ve analog adreslerin 1 Word (2 bayt) olduğu için 2'şer arttığını (`IW64 → IW66`) kesin bil!",
+      "commonMistakes": [
+        "Analog giriş adreslerini `IW64`, `IW65` diye 1'er artırmak (1 Word = 2 bayt olduğu için `IW64` = IB64+IB65'tir; sonraki kanal `IW66`'dır).",
+        "`NORM_X` çıkışını `INT` değişkenine yazmak (`0.0–1.0` arası ondalıklı değer olduğu için `NORM_X` çıkışı mutlaka `REAL` tipli ör. `%MD10` olmalıdır!)."
+      ],
+      "realWorldExample": "Kitaptaki Temrin 26 soğutma ünitesinde 0–200 °C / 0–10 V sensör `%IW64`'ten okunur; `NORM_X (0..27648)` ve `SCALE_X (0.0..200.0)` ile sıcaklık hesaplanarak 100 °C'de 3. fan, 50 °C'de 2. fan ve 30 °C'de 1. fan otomatik durdurulur.",
+      "codeExample": "// Analog Sıcaklık Okuma (0-200 °C -> 0-27648) ve Sürücü Hız Yazma (0-50 Hz)\n// 1) OKUMA: %IW64 (Int) -> NORM_X -> %MD10 (Real 0.0..1.0) -> SCALE_X -> %MD14 (Real °C)\n//    Örnek: %IW64 = 13824 -> NORM_X = (13824-0)/(27648-0) = 0.5\n//                            SCALE_X = 0.5 * (200.0 - 0.0) + 0.0 = 100.0 °C\n//\n// 2) YAZMA (Konveyör 10 Hz = %20): 10.0 Hz -> NORM_X(0..50) = 0.2\n//                                  SCALE_X(0..27648) = 0.2 * 27648 = 5530 -> %QW80"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Network (Ağ / Satır)",
+      "definition": "Ladder (LD) diyagramında giriş kontakları, fonksiyon blokları ve çıkış bobinlerinin soldan sağa yerleştirildiği her bir mantıksal program basamağıdır."
+    },
+    {
+      "term": "SR / RS Flip-Flop",
+      "definition": "Tek blokta SET ve RESET işlevi sunan kompakt hafıza komutlarıdır; SR bloğunda Reset (R1), RS bloğunda ise Set (S1) girişi baskındır."
+    },
+    {
+      "term": "Kenar Tetikleme (|P| / |N|)",
+      "definition": "Bir girişin yalnızca `0→1` yükselen (`|P|`) veya `1→0` düşen (`|N|`) geçiş anında tek tarama çevrimi süresince darbe üreten bit komutudur."
+    },
+    {
+      "term": "TONR (Kalıcı / Toplamalı Zamanlayıcı)",
+      "definition": "`IN` girişi kesildiğinde geçen süreyi (`ET`) sıfırlamayıp hafızada saklayan, tekrar gelince kaldığı yerden toplamaya devam eden ve sadece `R` ile sıfırlanan zamanlayıcıdır."
+    },
+    {
+      "term": "CTUD (Yukarı–Aşağı Sayıcı)",
+      "definition": "`CU` girişiyle sayma değerini (`CV`) artıran, `CD` girişiyle azaltan ve otopark/stok takibi gibi çift yönlü sayma işlerinde kullanılan sayıcıdır."
+    },
+    {
+      "term": "SHL / SHR ve ROL / ROR",
+      "definition": "`SHL/SHR` bitleri sola/sağa kaydırıp boşalan yerlere `0` doldururken, `ROL/ROR` taşan bitleri kaybetmeden diğer uca dairesel olarak döndürür."
+    },
+    {
+      "term": "NORM_X (Normalleştirme)",
+      "definition": "Ham analog giriş değerini (genellikle `0–27648`) `OUT = (VALUE - MIN) / (MAX - MIN)` formülüyle `0.0–1.0` arası `REAL` orana çeviren komuttur."
+    },
+    {
+      "term": "SCALE_X (Ölçeklendirme)",
+      "definition": "`0.0–1.0` aralığındaki normalize değeri `OUT = VALUE × (MAX - MIN) + MIN` formülüyle gerçek mühendislik birimine (°C, bar, Hz) dönüştüren komuttur."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "PLC'de `SR` ve `RS` kompakt hafıza blokları arasındaki öncelik (baskınlık) farkı nedir?",
+      "back": "Hem S hem R aynı anda `1` olursa `SR` (Reset baskın / R1) çıkışı `0` yapar; `RS` (Set baskın / S1) ise çıkışı `1` yapar."
+    },
+    {
+      "front": "`TON` ile `TONR` zamanlayıcıları arasında `IN` girişi erken kesildiğinde ne fark oluşur?",
+      "back": "`TON`'da `IN` kesilince `ET` hemen sıfırlanır; `TONR` (toplamalı/kalıcı) ise geçen süreyi saklar, `IN` tekrar gelince kaldığı yerden devam eder ve yalnızca `R` ile sıfırlanır."
+    },
+    {
+      "front": "16-bit işaretli bir PLC sayıcısının (`CTU/CTD/CTUD`) sayabileceği maksimum pozitif değer kaçtır?",
+      "back": "32.767'dir (16 bitin 15 biti sayı büyüklüğü 2¹⁵ − 1 = 32.767, 16. biti ise işaret bitidir)."
+    },
+    {
+      "front": "`SHL` (sola kaydırma) ile `ROL` (sola döndürme) komutları arasındaki fark nedir?",
+      "back": "`SHL`'de soldan taşan bitler kaybolur ve sağdan `0` girer; `ROL`'de ise soldan çıkan bitler kaybolmaz, dairesel olarak sağ uca yerleşir."
+    },
+    {
+      "front": "PLC'de analog kanallar bellekte kaç bayt kaplar ve `%IW64`'ten sonraki analog giriş adresi nedir?",
+      "back": "Her analog kanal 1 Word (16 bit = 2 bayt) kaplar; dolayısıyla `%IW64`'ten sonraki adres `%IW66`'dır."
+    },
+    {
+      "front": "`NORM_X` ve `SCALE_X` komutlarının formülleri nelerdir?",
+      "back": "`NORM_X`: `OUT = (VALUE - MIN) / (MAX - MIN)` (0.0–1.0 üretir). `SCALE_X`: `OUT = VALUE × (MAX - MIN) + MIN` (gerçek birim üretir)."
+    },
+    {
+      "front": "8-bitlik `1011 0010` sayısına `N = 2` bit sola kaydırma (`SHL`) ve sola döndürme (`ROL`) uygulanırsa sonuçlar ne olur?",
+      "back": "`SHL (N=2)`: `1100 1000` (sağa iki `0` eklenir). `ROL (N=2)`: `1100 1010` (soldan çıkan `10` sağa taşınır)."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Analog sinyaller PLC hafızasında 1 byte (8 bit) yer kapladığından `%IW64` adresinden sonraki analog kanal `%IW65` olur.",
+      "isTrue": false,
+      "explanation": "Yanlış. Analog sinyaller 1 Word (16 bit = 2 bayt) kaplar; bu yüzden `%IW64`'ten sonraki kanal `%IW66`'dır."
+    },
+    {
+      "statement": "Ladder programlamada CPU network satırlarını yukarıdan aşağıya ve soldan sağa doğru sırayla işler.",
+      "isTrue": true,
+      "explanation": "Doğru. PLC CPU'su her tarama çevriminde Network 1'den başlayarak yukarıdan aşağıya ve soldan sağa tarama yapar."
+    },
+    {
+      "statement": "TP (Darbe) zamanlayıcısında `IN` girişi ayarlanan `PT` süresi dolmadan kesilse bile `Q` çıkışı `PT` süresi bitene kadar aktif kalır.",
+      "isTrue": true,
+      "explanation": "Doğru. TP zamanlayıcısı yükselen kenarla tetiklendikten sonra `IN` kesilse dahi tam `PT` süresi kadar darbe üretip durur."
+    },
+    {
+      "statement": "CTD (Aşağı Sayıcı) bloğunda `LD` (Load) girişi sürekli `1` tutulduğunda sayıcı her `CD` darbesinde geriye doğru sayar.",
+      "isTrue": false,
+      "explanation": "Yanlış. `LD` sürekli aktif bırakılırsa sayıcı her taramada `PV` değerini yeniden yükler ve geri sayma işlemi gerçekleşmez."
+    },
+    {
+      "statement": "`NORM_X` komutunun `OUT` çıkışı `0.0` ile `1.0` arasında ondalıklı sayı ürettiği için `REAL` (ör. `%MD10`) veri tipinde tanımlanmalıdır.",
+      "isTrue": true,
+      "explanation": "Doğru. `INT` seçilirse ondalıklı oran 0 veya 1'e yuvarlanıp tüm ara değerler kaybolur; mutlaka `REAL` kullanılmalıdır."
+    },
+    {
+      "statement": "`SET_BF` komutu belirli bir adresten başlayarak belirtilen sayıda ardışık çıkışı tek darbeyle kalıcı olarak aktif (`1`) yapar.",
+      "isTrue": true,
+      "explanation": "Doğru. `SET_BF` (Set Bit Field), örneğin `Q0.0` adresinden itibaren 6 ısıtıcıyı tek komutla `1` yapabilir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Ladder (merdiven) diyagramındaki her bir yatay program satırına ____ denir.",
+      "answer": "network",
+      "acceptableAnswers": ["network", "Network", "ağ"],
+      "hint": "İngilizce 'ağ' anlamına gelen Ladder satır terimi.",
+      "explanation": "Ladder diyagramında her mantıksal satır bir 'network' olarak adlandırılır ve yukarıdan aşağıya yürütülür."
+    },
+    {
+      "prompt": "Giriş sinyali kesilse bile geçen süreyi (`ET`) hafızasında saklayıp tekrar tetiklendiğinde kaldığı yerden toplamaya devam eden zamanlayıcı tipi ____'dir.",
+      "answer": "TONR",
+      "acceptableAnswers": ["TONR", "tonr"],
+      "hint": "Timer On-Delay Retentive kısaltması.",
+      "explanation": "TONR (kalıcı/toplamalı zamanlayıcı) `IN` kesilince `ET`'yi sıfırlamaz; yalnızca `R` girişiyle sıfırlanır."
+    },
+    {
+      "prompt": "Bir `CTU` veya `CTUD` sayıcısında 16 bitlik işaretli alanın 15 biti sayma için kullanıldığından maksimum pozitif sayma değeri ____ olur.",
+      "answer": "32767",
+      "acceptableAnswers": ["32767", "32.767"],
+      "hint": "2 üzeri 15 eksi 1 (INT üst sınırı).",
+      "explanation": "16. bit işaret biti olduğu için 15 bitin tamamı 1 olduğunda 32.767 sayma değerine ulaşılır."
+    },
+    {
+      "prompt": "İkili bir verideki bitleri kayıp olmadan bir uçtan alıp dairesel olarak diğer uca yerleştiren sola/sağa döndürme komutları `ROL` ve ____'dir.",
+      "answer": "ROR",
+      "acceptableAnswers": ["ROR", "ror"],
+      "hint": "Rotate Right kısaltması.",
+      "explanation": "`ROL` sola döndürme, `ROR` ise sağa döndürme komutudur."
+    },
+    {
+      "prompt": "PLC analog girişinde `0–27648` aralığındaki ham değeri `0.0–1.0` aralığına çeviren komut `NORM_X`, bu oranı gerçek fiziksel birime (°C, Hz vb.) dönüştüren komut ise ____'tir.",
+      "answer": "SCALE_X",
+      "acceptableAnswers": ["SCALE_X", "scale_x", "SCALE"],
+      "hint": "Ölçeklendirme anlamındaki TIA/IEC komutu.",
+      "explanation": "`NORM_X` normalleştirme, `SCALE_X` ise hedef fiziksel aralığa ölçeklendirme yapar."
+    },
+    {
+      "prompt": "Şartlı olarak aradaki networkleri atlayıp `LABEL` ile işaretlenmiş hedef satıra geçmeyi sağlayan program kontrol komutu ____'dir.",
+      "answer": "JMP",
+      "acceptableAnswers": ["JMP", "jmp", "Jump", "JUMP"],
+      "hint": "Jump (atlama) komutunun 3 harfli kısaltması.",
+      "explanation": "`JMP` girişi 1 olduğunda program akışı doğrudan hedef `LABEL` etiketine atlar."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "TON", "right": "Çekmede gecikmeli; `IN` kesilirse geçen süre (`ET`) sıfırlanır", "hint": "Düz zaman rölesi" },
+    { "left": "TOF", "right": "Bırakmada gecikmeli; `IN` kesildikten sonra `PT` kadar `Q=1` kalır", "hint": "Ters zaman rölesi" },
+    { "left": "TONR", "right": "Toplamalı/kalıcı; `ET`'yi saklar, sadece `R` girişiyle sıfırlanır", "hint": "Retentive timer" },
+    { "left": "CTUD", "right": "Hem yukarı (`CU`) hem aşağı (`CD`) sayabilen çift yönlü sayıcı", "hint": "Otopark uygulaması" },
+    { "left": "MOVE", "right": "`IN` girişindeki sabit/değişken veriyi `OUT` adresine kopyalar", "hint": "Zaman seçimi" },
+    { "left": "NORM_X + SCALE_X", "right": "0–27648 analog ham veriyi 0–200 °C veya 0–50 Hz'e dönüştürür", "hint": "Analog işleme" }
+  ],
+  "quickCheck": [
+    {
+      "question": "0–200 °C aralığında ölçüm yapan 0–10 V sıcaklık sensörü PLC'nin `%IW64` (0–27648) analog girişine bağlıdır. `%IW64` değeri `6.912` okunduğunda `NORM_X` (0–27648) ve `SCALE_X` (0–200 °C) sonunda hesaplanan sıcaklık kaç °C olur?",
+      "options": ["25 °C", "50 °C", "100 °C", "150 °C"],
+      "correctIndex": 1,
+      "explanation": "`NORM_X = 6912 / 27648 = 0,25`. `SCALE_X = 0,25 × (200 − 0) + 0 = 50 °C`."
+    },
+    {
+      "question": "Bir AC motor sürücüsü 0–10 V (0–27648 → 0–50 Hz) analog çıkış (`%QW80`) ile sürülüyor. Motorun tam 25 Hz'de dönmesi için `%QW80` adresine gönderilmesi gereken ham sayısal değer kaçtır?",
+      "options": ["5.530", "6.912", "13.824", "27.648"],
+      "correctIndex": 2,
+      "explanation": "25 Hz, 50 Hz'in tam yarısıdır (%50): `0,5 × 27.648 = 13.824`."
+    },
+    {
+      "question": "8-bitlik `1101 0100` ikili verisine `N = 2` bit sola kaydırma (`SHL`) uygulandığında elde edilecek yeni ikili değer hangisidir?",
+      "options": ["0101 0000", "0101 0011", "0011 0101", "1101 0100"],
+      "correctIndex": 0,
+      "explanation": "`SHL (N=2)` soldaki iki biti (`11`) atar, kalan bitleri 2 basamak sola kaydırır ve sağdaki iki boş bite `00` yazar: `0101 0000`."
+    },
+    {
+      "question": "8-bitlik `1101 0100` ikili verisine `N = 2` bit sola döndürme (`ROL`) uygulandığında elde edilecek yeni ikili değer hangisidir?",
+      "options": ["0101 0000", "0101 0011", "0011 0101", "1111 0100"],
+      "correctIndex": 1,
+      "explanation": "`ROL (N=2)` soldan çıkan `11` bitlerini kaybetmeden sağ uca yerleştirir: `0101 0011`."
+    },
+    {
+      "question": "Bir `TONR` (toplamalı) zamanlayıcısında `PT = T#10s` ayarlanmıştır. `IN` girişi önce 4 saniye aktif olup kesiliyor, 3 saniye bekledikten sonra tekrar 6 saniye aktif oluyor. İkinci aktifliğin sonunda `Q` çıkışı ve `ET` ne olur?",
+      "options": [
+        "Q = 0, ET = 6 s (önceki 4 s silindi)",
+        "Q = 1, ET = 10 s (4 s + 6 s toplandı)",
+        "Q = 0, ET = 0 s",
+        "Q = 1, ET = 13 s"
+      ],
+      "correctIndex": 1,
+      "explanation": "`TONR` ilk 4 saniyeyi hafızasında saklar; ikinci seferde 6 saniye daha sayarak toplam `4 + 6 = 10 s = PT` değerine ulaşır ve `Q = 1` olur."
+    },
+    {
+      "question": "Bir karşılaştırma uygulamasında sayıcı değeri (`CV`) 7 ile 10 (7 ve 10 dâhil) aralığındayken çıkışın aktif olması istenmektedir. `IN_RANGE` komutu kullanılmadan aynı koşul hangi iki karşılaştırma bloğuyla elde edilir?",
+      "options": [
+        "`CV >= 7` ve `CV <= 10` seri (VE) bağlanarak",
+        "`CV >= 7` ve `CV <= 10` paralel (VEYA) bağlanarak",
+        "`CV == 7` ve `CV == 10` seri bağlanarak",
+        "`CV < 7` ve `CV > 10` seri bağlanarak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bir sayının `[7, 10]` kapalı aralığında olması, hem 7'den büyük-eşit (`>= 7`) HEM DE 10'dan küçük-eşit (`<= 10`) olması demektir; yani iki koşul seri (VE) bağlanır."
+    },
+    {
+      "question": "PLC'de `REAL` (32 bit) tipinde üç ayrı matematiksel sonuç saklamak için doğru hafıza adres dizilimi aşağıdakilerden hangisidir?",
+      "options": [
+        "MD0, MD1, MD2",
+        "MD0, MD2, MD4",
+        "MD0, MD4, MD8",
+        "MW0, MW1, MW2"
+      ],
+      "correctIndex": 2,
+      "explanation": "Her `REAL` / `DWORD` değişkeni 32 bit = 4 bayt kaplar (`MD0` = MB0–MB3); bellek çakışması olmaması için adresler 4'er artmalıdır (`MD0`, `MD4`, `MD8`)."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "0–200 °C / 0–10 V analog sıcaklık sensörüyle çalışan bir PLC soğutma programının veri işleme adımlarını sıraya diziniz.",
+      "items": [
+        "Analog sensörün ürettiği 0–10 V gerilim PLC analog girişinde ADC tarafından `0–27648` arası 16-bit sayıya (`%IW64`) çevrilir",
+        "`NORM_X` bloğu (`MIN=0`, `MAX=27648`) ham değeri `0.0–1.0` aralığında `REAL` tipe (`%MD10`) normalize eder",
+        "`SCALE_X` bloğu (`MIN=0.0`, `MAX=200.0`) normalize değeri gerçek sıcaklık birimine (`%MD14`, °C) ölçekler",
+        "Karşılaştırma komutları (`>= 100`, `>= 50`, `>= 30`) hesaplanan sıcaklığı eşik değerlerle kıyaslar",
+        "Sıcaklık eşiklerine göre 1., 2. ve 3. soğutma fanı çıkışları ile durum lambaları (`%Q0.0..%Q0.3`) kontrol edilir"
+      ],
+      "explanation": "Analog PLC işleme zinciri her zaman ADC ham okuma → `NORM_X` → `SCALE_X` → karşılaştırma → dijital/analog çıkış kontrolü sırasını izler."
+    },
+    {
+      "prompt": "Bir çift etkili pnömatik iki silindir sisteminde (Temrin 28) PLC ile `A+ B+ A− B−` çevriminin çalışma sırasını diziniz.",
+      "items": [
+        "Start (`S1`) butonuna basıldığında başlangıç sensörleri (A0, B0) aktifse `Y1` bobini tetiklenir ve A silindiri ileri çıkar (`A+`)",
+        "A silindiri ileri uç sensörüne (`A1`) ulaştığında `Y3` bobini tetiklenir ve B silindiri ileri çıkar (`B+`)",
+        "B silindiri ileri uç sensörüne (`B1`) ulaştığında `Y2` bobini tetiklenir ve A silindiri geri döner (`A−`)",
+        "A silindiri geri uç sensörüne (`A0`) ulaştığında `Y4` bobini tetiklenir ve B silindiri geri döner (`B−`)",
+        "B silindiri geri uç sensörüne (`B0`) ulaşınca çevrim tamamlanır; kalıcı modda tekrar başlar veya tek çevrimde (`S2`) durur"
+      ],
+      "explanation": "Ardışık elektropnömatik kontrol, her adımın bitiş sınır sensörünün (`A1`, `B1`, `A0`, `B0`) bir sonraki selenoid valfi (`Y3`, `Y2`, `Y4`) tetiklemesi prensibiyle işler."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Matematik Hesaplamasında MD Adres Çakışması Yüzünden Anlamsız Sayılar",
+      "scenario": "Bir öğrenci Temrin 23 (Ohm Kanunu) uygulamasında paralel direnç sonucunu `MD8` (`REAL`), toplam direnci `MD10` (`REAL`) ve akımı `MD12` (`REAL`) adreslerine kaydetmiştir. Program çevrim içi izlendiğinde dirençler 10 Ω ve 20 Ω olmasına rağmen `MD8`'de `1.4e-38` gibi anlamsız ve sürekli değişen sayılar görülmektedir.",
+      "question": "Bu yazılım hatasının sebebi nedir ve adresler nasıl düzeltilmelidir?",
+      "options": [
+        "`REAL` veri tipi 32 bit (4 bayt) kaplar; `MD8` (MB8–MB11) ile `MD10` (MB10–MB13) baytları üst üste çakışmaktadır. Adresler 4'er artırılarak `MD8`, `MD12`, `MD16` yapılmalıdır",
+        "Ohm Kanunu PLC'de yalnızca `BOOL` veri tipiyle hesaplanabilir",
+        "`DIV` komutu yerine `SHL` kaydırma komutu kullanılmalıdır",
+        "PLC'nin IP adresi `192.168.0.100` yerine `192.168.1.1` yapılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Her `MD` (Double Word) 4 bayt kaplar (`MD8` = MB8, MB9, MB10, MB11). `MD10` yazıldığında MB10 ve MB11 baytları üzerine yeni veri yazıldığı için `MD8`'in IEEE-754 kayan noktalı bit yapısı bozulur. 4'er bayt aralıkla (`MD8`, `MD12`, `MD16`) sorun tamamen çözülür."
+    },
+    {
+      "title": "NORM_X Çıkışının Sürekli 0 Kalıp 200 °C'de Birden 200'e Sıçraması",
+      "scenario": "Soğutma fanı kontrolünde 0–200 °C analog sıcaklık sensörü `%IW64`'e bağlanmış; ancak sıcaklık 20 °C'den 190 °C'ye kadar çıkarken ekrandaki ölçeklenmiş sıcaklık değeri sürekli `0 °C` göstermekte, yalnızca 200 °C'ye tam ulaştığında bir anda `200 °C` olmaktadır. Etiket tablosuna bakıldığında `NORM_X` bloğunun `OUT` çıkışına `MW10` (`INT`) değişkeninin bağlandığı görülmüştür.",
+      "question": "Ara sıcaklıkların hiç okunamamasının sebebi nedir ve nasıl düzeltilmelidir?",
+      "options": [
+        "`NORM_X` çıkışı `0.0` ile `1.0` arası ondalıklı sayıdır; `INT` (`MW10`) veri tipi ondalık kısmı attığı için 0–199 °C arası hep `0` (veya yuvarlanmış 0/1) okunur. `NORM_X` çıkışı `REAL` tipinde (ör. `%MD10`) tanımlanmalıdır",
+        "Sensör 0–10 V yerine 220 VAC ile beslenmelidir",
+        "`SCALE_X` bloğu kaldırılıp yerine `TON` zamanlayıcı bağlanmalıdır",
+        "`%IW64` yerine `%I64.0` bit adresi yazılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "`NORM_X` çıktısı `[0.0, 1.0]` aralığında gerçek sayıdır. `INT` tam sayı tipine bağlandığında 0,25 veya 0,49 gibi değerler tam sayıya kesilir ve ara değerler tamamen kaybolur. `REAL` (`%MD10`) seçildiğinde tüm sıcaklıklar hassasça ölçülür."
+    }
+  ]
+}

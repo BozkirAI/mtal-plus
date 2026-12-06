@@ -1,0 +1,316 @@
+{
+  "id": "12-elektrik-elektronik-pano-projeleri-cizimi-u2",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Pano Projeleri Çizimi",
+  "subjectSlug": "pano-projeleri-cizimi",
+  "branches": [
+    "elektrik-tesisatlari-ve-dagitim",
+    "endustriyel-bakim-onarim"
+  ],
+  "unitNumber": 2,
+  "title": "Kumanda Çizim Programında Temel İşlemler",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Pano Projeleri Çizimi 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/PANO PROJELERİ ÇİZİMİ_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "54-97",
+    "chapter": "2. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Proje Oluşturma, Sayfa Ekleme ve Antet Şablonu Düzenleme",
+      "coreIdea": "Pano projeleri standart bir temel proje şablonuyla başlatılır; proje özellikleri tanımlanır, yeni sayfalar eklenir ve alt bilgilerin yer aldığı Antet (Başlık Bloğu) düzenlenir.",
+      "detailedExplanation": "Kumanda çizim programında yeni bir proje başlatılırken öncelikle 'Proje -> Yeni' komutuyla uygun temel şablon (ör. IEC_tpl001) seçilir ve proje özelliklerine firma adı, proje adı, çizen/onaylayan kişi, tarih ve gerilim bilgileri girilir. Bu veriler tüm sayfalardaki Antet (Başlık Bloğu / Title Block) alanlarına otomatik olarak yansır. Antet şablonu düzenlenirken çizim çerçevesinin alt kısmında yer alan proje adı, sayfa numarası, toplam sayfa sayısı, revizyon tarihi ve çizim ölçeği gibi dinamik metin alanları (Özel Metinler / Properties) tanımlanır; böylece projeye yeni sayfa eklendiğinde sayfa numaraları (ör. 3/12) elle yazmaya gerek kalmadan otomatik güncellenir.",
+      "bulletPoints": [
+        "Yeni proje oluşturulurken IEC standartlarına uygun şablon (template) seçilir.",
+        "Proje özelliklerine girilen bilgiler tüm sayfa antetlerine otomatik aktarılır.",
+        "Antet şablonunda sayfa no, proje adı, revizyon ve çizen bilgileri yer alır.",
+        "Sayfa ekleme işleminde kapak, içindekiler, güç/kumanda şeması ve rapor sayfaları sırayla düzenlenir.",
+        "Antet içindeki dinamik özellik alanları sayesinde sayfa sayısı değiştikçe numaralandırma otomatik güncellenir."
+      ],
+      "examTip": "Proje Antet şablonunda sayfa numaralarının ve proje adının her sayfaya tek tek elle yazılmadığını, proje/sayfa özelliklerinden otomatik çekildiğini unutma!",
+      "commonMistakes": [
+        "Antet içine sayfa numarasını sabit metin olarak yazıp araya sayfa eklenince tüm numaraların bozulmasına yol açmak.",
+        "Proje şablonu seçmeden boş sayfa açıp standart sütun/satır koordinatlarından mahrum kalmak."
+      ],
+      "realWorldExample": "Bir otomasyon firması kendi logosunu ve onay alanlarını içeren özel bir Antet Şablonu (.fn1) hazırlar; tüm pano projelerinde bu şablonu kullanarak kurumsal standart yakalar.",
+      "textDiagram": "+----------------------------------------------------------+\n|                    ORNEK PROJE ANTETI                    |\n+-------------------+------------------+-------------------+\n| Firma: MTAL Pano  | Proje: Konveyor  | Tarih: 2026       |\n| Cizen: Ogrenci    | Sayfa: 3 / 10    | Revizyon: R01     |\n+-------------------+------------------+-------------------+"
+    },
+    {
+      "heading": "Kara Kutu (Black Box) ve Otomatik Rapor Tabloları",
+      "coreIdea": "Kütüphanede sembolü bulunmayan PLC, sürücü veya özel elektronik modüller Kara Kutu (Black Box) ile tanımlanır; proje sonunda Malzeme, İçindekiler, Klemens ve Kablo çizelgeleri otomatik üretilir.",
+      "detailedExplanation": "Endüstriyel pano projelerinde bazen kütüphanede hazır sembolü olmayan özel bir cihaz (ör. özel bir frekans konvertörü, zaman sayacı, PLC genişleme modülü veya akıllı röle) çizilmesi gerekir. Bu durumda programın Kara Kutu (Black Box / Device Box) aracı kullanılır: dikdörtgen bir cihaz kutusu çizilir, üzerine cihaz bağlantı noktaları (pinler/terminaller) yerleştirilir ve cihaz etiketi (ör. -A1 veya -U1) atanır; böylece program bu özel modülü de malzeme listesine ve kablo bağlantılarına dâhil eder. Çizimler ilerledikçe 'Yardımcı Programlar -> Raporlar -> Oluştur' menüsünden dört temel otomatik rapor sayfası üretilir: 1) İçindekiler Tablosu (tüm sayfaların numara ve başlık listesi), 2) Malzeme Listesi (BOM — üretici kodu, sipariş numarası, adet ve cihaz etiketi), 3) Klemens Çizelgesi (X1, X2 klemens gruplarının iç-dış bağlantı uçları) ve 4) Kablo Çizelgesi (kablo adı, tipi, kesiti, damar sayısı, kaynak ve hedef cihazlar).",
+      "bulletPoints": [
+        "Kara Kutu (Black Box), kütüphanede hazır sembolü olmayan özel cihaz/modülleri pinleriyle tanımlamayı sağlar.",
+        "İçindekiler tablosu projenin tüm sayfalarını sayfa numarasıyla otomatik listeler.",
+        "Malzeme listesi (BOM) satın alma ve pano montajı için cihaz adet ve kodlarını çıkarır.",
+        "Klemens çizelgesi pano içi ve saha kablolarının hangi klemens numarasına bağlanacağını gösterir.",
+        "Kablo çizelgesi sahadaki kabloların tipini, kesitini (ör. 4×2,5 mm²) ve uç bağlantılarını belgeler."
+      ],
+      "examTip": "Kütüphanede bulunmayan özel bir elektronik cihaz/modül çizilirken kullanılan aracın 'Kara Kutu (Black Box)' olduğunu ve dört otomatik raporun (İçindekiler, Malzeme, Klemens, Kablo) görevlerini bil!",
+      "commonMistakes": [
+        "Kütüphanede olmayan bir cihazı basit grafik dikdörtgenle çizip bağlantı noktası (pin) eklemeyerek raporlarda çıkmasını engellemek.",
+        "Şemada yeni bir klemens veya kontaktör ekledikten sonra raporları yeniden üretmeyi (güncellemeyi) unutmak."
+      ],
+      "realWorldExample": "Panoya özel bir hız kontrol cihazı (VFD) eklendiğinde Kara Kutu ile dikdörtgen çizilip L1-L2-L3, U-V-W ve 24 V/Start/Analog giriş pinleri tanımlanır; cihaz otomatik olarak Malzeme ve Kablo listelerine girer.",
+      "textDiagram": "+----------------------------------------------------------+\n|           KARA KUTU & OTOMATIK RAPORLAR                  |\n+----------------------------------------------------------+\n|  [Kara Kutu -A1] (Pinler: X1:1, X1:2, 24V, GND, DO1)     |\n|         |                                                |\n|         +--> Icindekiler Tablosu                         |\n|         +--> Malzeme Listesi (BOM)                       |\n|         +--> Klemens Cizelgesi (X1, X2...)               |\n|         +--> Kablo Cizelgesi (Kesit & Damar)             |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Grafik Şekil Oluşturma ve Ölçülendirme Tipleri",
+      "coreIdea": "Pano montaj yerleşim sayfalarında ray, kablo kanalı ve pano kapağı kesim ölçülerini göstermek için grafik çizim araçları ve çeşitli ölçülendirme tipleri kullanılır.",
+      "detailedExplanation": "Şematik devre çizimlerinin yanı sıra panonun fiziksel montaj düzenini (2D Montaj Plakası ve Kapak Yerleşimi) çizmek için grafik şekil araçları (Çizgi, Çoklu çizgi/Polyline, Dikdörtgen, Daire, Yay, Metin) kullanılır. Montaj plakasındaki DIN rayların, kablo kanallarının ve kapak üzerindeki buton/ampermetre deliklerinin atölyede hatasız kesilebilmesi için Ölçülendirme (Dimensioning) yapılır. Kumanda çizim programlarında başlıca ölçülendirme tipleri şunlardır: Doğrusal (yatay/dikey) ölçülendirme, Hizalı (eğik kenara paralel) ölçülendirme, Zincirleme (ardışık) ölçülendirme, Artımlı (sıfır referanslı) ölçülendirme, Açısal ölçülendirme ve Çap/Yarıçap ölçülendirmesi. Ölçülendirme birimi genellikle milimetre (mm) olup ölçekli montaj sayfasında gerçek pano boyutlarını yansıtır.",
+      "bulletPoints": [
+        "Grafik çizim araçları (çizgi, dikdörtgen, daire) pano montaj plakası ve kapak delik planlarında kullanılır.",
+        "Doğrusal ölçülendirme yatay ve dikey mesafeleri milimetre cinsinden gösterir.",
+        "Zincirleme ölçülendirme yan yana sıralanan delik/ray aralıklarını ardışık olarak ölçer.",
+        "Çap (Ø) ve Yarıçap (R) ölçülendirmeleri pano kapağındaki buton (Ø22,5 mm) ve gösterge delikleri için kullanılır.",
+        "Artımlı (referanslı) ölçülendirme tüm ölçüleri tek bir köşe sıfır noktasından başlatarak birikimli hatayı önler."
+      ],
+      "examTip": "Pano kapağındaki buton deliklerini gösterirken Çap (Ø) ölçülendirmesi, yan yana dizilmiş eleman aralıklarında Zincirleme veya Artımlı ölçülendirme kullanıldığını unutma.",
+      "commonMistakes": [
+        "Pano montaj plakası çiziminde gerçek ölçeği (ör. 1:5 veya 1:10) dikkate almadan ölçülendirme yapmak.",
+        "Ölçü çizgilerini cihaz sembollerinin tam üstünden geçirip yazıları okunmaz hâle getirmek."
+      ],
+      "realWorldExample": "Pano ön kapağına 3 adet 22,5 mm çaplı buton ve 96×96 mm dijital analizör kesimi çizilirken daireler için Çap (Ø22,5 mm), kapak kenarından mesafeler için ise Doğrusal ölçülendirme uygulanır.",
+      "textDiagram": "   |<-- 120 mm -->|<-- 80 mm -->|   (Zincirleme Olculendirme)\n   +----------------------------+\n   |    (O)             (O)     |   (O): Ø 22,5 mm Buton Deligi\n   +----------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Antet (Başlık Bloğu)",
+      "definition": "Proje sayfalarının alt kısmında yer alan ve proje adı, firma, çizen, tarih, revizyon ile sayfa numarasını gösteren bilgi tablosu."
+    },
+    {
+      "term": "Kara Kutu (Black Box)",
+      "definition": "Sembol kütüphanesinde hazır bulunmayan özel cihaz veya modülleri bağlantı pinleriyle birlikte projeye tanımlama aracı."
+    },
+    {
+      "term": "Klemens Çizelgesi",
+      "definition": "Panodaki tüm klemens gruplarının numara, köprü ve iç-dış kablo bağlantı bilgilerini özetleyen otomatik rapor."
+    },
+    {
+      "term": "Kablo Çizelgesi",
+      "definition": "Projede kullanılan kabloların adını, tipini, kesitini, damar sayısını ve başlangıç-bitiş noktalarını gösteren tablo."
+    },
+    {
+      "term": "Artımlı Ölçülendirme",
+      "definition": "Tüm delik ve eleman mesafelerini ortak bir sıfır referans noktasından ölçerek montajda birikimli hata oluşmasını önleyen yöntem."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Sembol kütüphanesinde hazır olarak bulunmayan özel bir cihazı (ör. özel bir sürücü veya modülü) şemaya eklemek için hangi araç kullanılır?",
+      "back": "Kara Kutu (Black Box) aracı; dikdörtgen gövde çizilip bağlantı pinleri tanımlanır.",
+      "hint": "Cihaz kutusu",
+      "tag": "Çizim"
+    },
+    {
+      "front": "Proje antetindeki sayfa numarası ve proje adı gibi bilgiler neden sabit metin yerine dinamik özellik alanlarıyla yazılır?",
+      "back": "Projeye yeni sayfa eklendiğinde veya isim değiştiğinde tüm sayfa antetlerinin otomatik güncellenmesi için.",
+      "hint": "Otomatik güncelleme",
+      "tag": "Antet"
+    },
+    {
+      "front": "Kumanda çizim programının şemadan otomatik olarak ürettiği dört temel rapor tablosu nelerdir?",
+      "back": "İçindekiler Tablosu, Malzeme Listesi (BOM), Klemens Çizelgesi ve Kablo Çizelgesi.",
+      "hint": "4 temel rapor",
+      "tag": "Raporlama"
+    },
+    {
+      "front": "Pano kapağındaki Ø22,5 mm'lik buton deliklerini ölçülendirmek için hangi ölçülendirme tipi kullanılır?",
+      "back": "Çap (Ø) ölçülendirmesi.",
+      "hint": "Dairesel delik",
+      "tag": "Ölçülendirme"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Kütüphanede bulunmayan özel bir modülü şemaya eklemek için Kara Kutu (Black Box) aracı ve cihaz bağlantı noktaları kullanılır.",
+      "isTrue": true,
+      "explanation": "Kara Kutu tanımlanan özel cihazın malzeme ve kablo raporlarına da girmesini sağlar."
+    },
+    {
+      "statement": "Malzeme listesi ve klemens çizelgesi her zaman elle Excel'de tek tek yazılmalıdır; program bunları üretemez.",
+      "isTrue": false,
+      "explanation": "CAE programları şema veritabanından malzeme, içindekiler, klemens ve kablo çizelgelerini otomatik üretir."
+    },
+    {
+      "statement": "Antet şablonunda sayfa numaraları dinamik alan olarak tanımlanırsa araya yeni sayfa eklendiğinde numaralar otomatik güncellenir.",
+      "isTrue": true,
+      "explanation": "Özel metin (Property) alanları sayfa sırası değiştiğinde otomatik yeniden numaralandırılır."
+    },
+    {
+      "statement": "Artımlı ölçülendirme, pano deliklerinin her birini yalnızca bir önceki deliğe göre ölçtüğü için hata birikimine yol açar.",
+      "isTrue": false,
+      "explanation": "Hata birikimini önleyen artımlı (referanslı) ölçülendirmedir; tüm ölçüler aynı sıfır köşesinden alınır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Sembol kütüphanesinde yer almayan özel elektronik cihaz veya modülleri bağlantı pinleriyle şemada tanımlamak için ____ (Black Box) kullanılır.",
+      "answer": "Kara Kutu",
+      "acceptableAnswers": [
+        "kara kutu",
+        "Black Box"
+      ],
+      "hint": "Özel cihaz kutusudur.",
+      "explanation": "Kara Kutu özel modüllerin hem şemada hem raporlarda görünmesini sağlar."
+    },
+    {
+      "prompt": "Proje sayfalarının alt kısmında proje adı, çizen, tarih ve sayfa numarasını gösteren bilgi alanına ____ denir.",
+      "answer": "antet",
+      "acceptableAnswers": [
+        "Antet",
+        "başlık bloğu"
+      ],
+      "hint": "Şablonun alt köşesindedir.",
+      "explanation": "Antet projenin kimlik kartıdır."
+    },
+    {
+      "prompt": "Panoda kullanılan kabloların tipini, kesitini ve başlangıç-bitiş adreslerini listeleyen otomatik rapora ____ çizelgesi denir.",
+      "answer": "kablo",
+      "acceptableAnswers": [
+        "Kablo"
+      ],
+      "hint": "İletken kesit ve damar sayısını gösterir.",
+      "explanation": "Kablo çizelgesi saha kablolaması için temel rehberdir."
+    },
+    {
+      "prompt": "Pano kapağındaki dairesel buton ve gösterge deliklerinin ölçüsünü vermek için ____ ölçülendirme tipi kullanılır.",
+      "answer": "çap",
+      "acceptableAnswers": [
+        "Çap",
+        "yarıçap"
+      ],
+      "hint": "Ø sembolüyle gösterilir.",
+      "explanation": "Dairesel delikler Ø çap ölçülendirmesiyle belirtilir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Antet Şablonu",
+      "right": "Proje adı, sayfa no, tarih ve onay bilgisi",
+      "hint": "Sayfa altlığı"
+    },
+    {
+      "left": "Kara Kutu (Black Box)",
+      "right": "Kütüphanesiz özel cihaz ve pin tanımlama",
+      "hint": "Özel modül"
+    },
+    {
+      "left": "Klemens Çizelgesi",
+      "right": "Pano içi/dışı terminal bağlantı raporu",
+      "hint": "X1, X2 grupları"
+    },
+    {
+      "left": "Malzeme Listesi (BOM)",
+      "right": "Cihaz kodu, üretici ve adet raporu",
+      "hint": "Satın alma"
+    },
+    {
+      "left": "Çap Ölçülendirme (Ø)",
+      "right": "Pano kapağı buton deliği ölçüsü",
+      "hint": "Dairesel"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Kumanda çizim programında sembol kütüphanesinde hazır şablonu bulunmayan özel bir cihazı (ör. özel bir sensör veya modül) pinleriyle birlikte projeye eklemek için hangi araç kullanılır?",
+      "options": [
+        "Kara Kutu (Black Box)",
+        "İçindekiler tablosu",
+        "Ölçülendirme aracı",
+        "Yazdırma önizleme"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kara Kutu özel cihazların bağlantı noktalarıyla birlikte şemaya ve raporlara dâhil edilmesini sağlar."
+    },
+    {
+      "question": "Pano projesinde sahadaki teknisyenin hangi kablonun hangi klemense gireceğini ve kablo kesitini görebilmesi için hangi iki otomatik rapor oluşturulmalıdır?",
+      "options": [
+        "Klemens Çizelgesi ve Kablo Çizelgesi",
+        "Yalnızca Kapak Sayfası",
+        "Sadece Antet Şablonu",
+        "Grafik Şekil Sayfası"
+      ],
+      "correctIndex": 0,
+      "explanation": "Klemens ve Kablo çizelgeleri montaj teknisyeninin sahadaki kablolamayı hatasız yapmasını sağlar."
+    },
+    {
+      "question": "Proje sayfalarının altındaki Antet alanında sayfa numaralarının araya yeni sayfa eklendiğinde kendiliğinden güncellenmesi nasıl sağlanır?",
+      "options": [
+        "Sayfa numarası yerine özel metin (dinamik özellik) alanı kullanılarak",
+        "Her sayfaya elle kurşun kalemle yazarak",
+        "Anteti tamamen silerek",
+        "Ölçülendirme aracıyla"
+      ],
+      "correctIndex": 0,
+      "explanation": "Antet şablonundaki dinamik özellik alanları proje/sayfa verilerini otomatik okur."
+    },
+    {
+      "question": "Pano montaj plakası ve kapak çiziminde yan yana açılacak 5 adet delik için her birinin tek bir sıfır köşesine göre ölçülendirilmesi hangi ölçülendirme tipidir?",
+      "options": [
+        "Artımlı (referanslı) ölçülendirme",
+        "Açısal ölçülendirme",
+        "Yarıçap ölçülendirmesi",
+        "Kara kutu ölçülendirmesi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Artımlı ölçülendirme ortak bir başlangıç noktasından ölçüm alarak delik kaymalarını önler."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Kumanda çizim programında yeni bir proje başlatıp otomatik rapor alma sürecini sıraya diziniz.",
+      "items": [
+        "Uygun proje şablonunu seçip proje özelliklerini (proje adı, firma, çizen) gir.",
+        "Gerekli sayfa tiplerini (güç, kumanda) ekleyip şema çizimlerini tamamla.",
+        "Özel cihazlar varsa Kara Kutu ile pinlerini tanımla.",
+        "İçindekiler, Malzeme, Klemens ve Kablo çizelgesi raporlarını otomatik oluştur."
+      ],
+      "explanation": "Proje şablonu -> Sayfa/şema çizimi -> Kara Kutu -> Otomatik raporlar sırası izlenir."
+    },
+    {
+      "prompt": "Pano kapağı yerleşim çiziminde ölçülendirme adımlarını sıralayınız.",
+      "items": [
+        "Pano kapağının dış sınırlarını gerçek ölçekte dikdörtgen olarak çiz.",
+        "Buton, ikaz lambası ve dijital ölçü aleti kesim şekillerini yerleştir.",
+        "Daireler için Çap (Ø), kenar mesafeleri için Doğrusal/Artımlı ölçülendirme uygula.",
+        "Ölçü çizgilerinin çakışmadığını kontrol edip PDF/DWG çıktısı al."
+      ],
+      "explanation": "Kapak sınırı -> Kesim şekilleri -> Ölçülendirme -> Çıktı kontrolü sırası izlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Malzeme Listesinde Görünmeyen Özel Sürücü",
+      "scenario": "Bir öğrenci panoya ekleyeceği özel bir DC hız kontrol kartını kütüphanede bulamayınca basit grafik dikdörtgen ve çizgi aracıyla çizmiştir. Ancak proje sonunda Malzeme Listesi (BOM) raporunu oluşturduğunda bu sürücünün listede yer almadığını görmüştür.",
+      "question": "Sürücünün şemada ve raporlarda doğru görünmesi için hangi araç kullanılmalıydı?",
+      "options": [
+        "Kara Kutu (Black Box) aracı ile cihaz kutusu çizilmeli, bağlantı noktaları eklenip parça numarası atanmalıydı",
+        "Ölçülendirme aracı kullanılmalıydı",
+        "Antet şablonu silinmeliydi",
+        "Kablo çizelgesi elle değiştirilmeliydi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Basit grafik dikdörtgenler elektriksel cihaz sayılmaz; Kara Kutu elektriksel veri tabanına cihaz olarak kaydedilir."
+    },
+    {
+      "title": "Güncellenmeyen İçindekiler ve Klemens Raporu",
+      "scenario": "Tasarımcı pano şemasına sonradan 2 adet yeni kontaktör ve 4 adet klemens eklemiş, ancak İçindekiler ve Malzeme Listesi sayfalarını incelediğinde yeni elemanların listede görünmediğini fark etmiştir.",
+      "question": "Rapor sayfalarının güncel şemayı yansıtması için ne yapılmalıdır?",
+      "options": [
+        "Raporlar menüsünden 'Raporları Güncelle' komutu çalıştırılmalıdır",
+        "Program kapatılıp bilgisayar yeniden başlatılmalıdır",
+        "Yeni eklenen elemanlar silinmelidir",
+        "Antet boyutu küçültülmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Rapor sayfaları şema değiştikten sonra 'Güncelle' komutuyla veritabanından yeniden derlenir."
+    }
+  ]
+}

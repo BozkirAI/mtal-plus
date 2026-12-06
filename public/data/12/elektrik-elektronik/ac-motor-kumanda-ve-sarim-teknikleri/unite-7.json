@@ -1,0 +1,420 @@
+{
+  "id": "12-elektrik-elektronik-ac-motor-kumanda-ve-sarim-teknikleri-u7",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "AC Motor Kumanda ve Sarım Teknikleri",
+  "subjectSlug": "ac-motor-kumanda-ve-sarim-teknikleri",
+  "unitNumber": 7,
+  "title": "El Tipi Sarım",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "AC Motor Kumanda ve Sarım Teknikleri 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/AC MOTOR KUMANDA VE SARIM TEKNİKLERİ_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "197-218",
+    "chapter": "7. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "El Tipi Sarımın Yapısı ve Ayırt Edici Özellikleri",
+      "coreIdea": "El tipi sarım, bobin gruplarının yalnızca değişken (kademeli) adımlı hazırlanıp stator oluklarına katlı biçimde yerleştirildiği ve bobinaj yenilemede sıkça tercih edilen sarım yöntemidir.",
+      "detailedExplanation": "Elektrik makinelerinin bobinlerinin tasarlanması, sarılması ve stator oluklarına yerleştirilmesi işlemleri bütününe bobinaj denir. Üç fazlı asenkron motorlarda temel olarak üç stator sarım tekniği kullanılır: el tipi sarım, yarım kalıp sarım ve tam kalıp sarım. El tipi sarımı diğer iki yöntemden ayıran en belirgin özellik, bobin gruplarının stator alın (bobin başı) kısımlarında birbirinin üzerine binen ayrı katlar hâlinde yerleştirilmesidir; yarım kalıp sarımda bobinler tek katta dağılırken, el tipi sarımda önce alt (1.) kat bobin grupları, ardından bunların üzerine üst (2.) kat bobin grupları oturtulur. Ayrıca el tipi sarımda eşit adımlı bobin grupları kullanılamaz; her bobin grubu mutlaka içten dışa doğru kademeli büyüyen (değişken adımlı) iç içe bobinlerden oluşur. Bir diğer pratik avantajı, farklı bobin gruplarının alın kısmında birbirinden çok net biçimde ayrılabilmesidir. Bu görsel seçilebilirlik sayesinde yanan veya arızalanan motorların sargı verilerini okumak ve elle yeniden sarmak kolaylaştığı için tamir/bobinaj atölyelerinde el tipi sarım sıkça tercih edilir.",
+      "bulletPoints": [
+        "AC motor bobinajında üç ana sarım yöntemi bulunur: el tipi, yarım kalıp ve tam kalıp sarım.",
+        "El tipi sarımda bobin grupları statora tek kat yerine katlı (1. kat, 2. kat vb.) olarak yerleştirilir.",
+        "Yalnızca değişken (kademeli) adımlı bobin grupları kullanılabilir; eşit adımlı bobinler el tipi sarımda uygulanamaz.",
+        "Bobin grupları dışarıdan bakıldığında kolayca ayırt edilebildiğinden arızalı motor yenileme işlerinde tercih edilir.",
+        "Her olukta tek bobin kenarı bulunur; farklılık oluk içindeki kat sayısında değil, bobin başlarının katlı dizilimindedir."
+      ],
+      "examTip": "El tipi sarımda bobinler ASLA eşit büyüklükte (sabit adımlı) hazırlanmaz; eşit büyüklükte hazırlanabilen yöntemler yalnızca yarım kalıp ve tam kalıp sarımlardır.",
+      "commonMistakes": [
+        "El tipi sarımda bobin başlarının katlı olmasını, tam kalıp sarımdaki gibi bir olukta iki bobin kenarı bulunmasıyla karıştırmak.",
+        "El tipi sarımın da eşit adımlı bobinlerle yapılabileceğini düşünmek."
+      ],
+      "realWorldExample": "Bir tarım işletmesinden bobinaj atölyesine gelen 4 kutuplu yanık su pompası motorunun kapakları açıldığında, stator başlarında iç içe geçmiş kademeli bobinlerin iki ayrı katman hâlinde dizildiği görülerek sarımın el tipi olduğu hemen tespit edilir.",
+      "textDiagram": "EL TİPİ SARIM KADEMELİ BOBİN GRUBU VE KATLI DİZİLİM\n\n  [1. KAT GRUPLARI]  -->  (İç bobin küçük, dış bobin büyük adımlı)\n     +-------(Dış Bobin)-------+\n     |   +---(İç Bobin)----+   |\n     |   |                 |   |\n   [ 1] [ 2]  3  4  5  6  [ 7] [ 8]   <-- Stator Olukları\n\n  [2. KAT GRUPLARI]  -->  1. kat gruplarının alın kısımlarının üzerine yerleşir."
+    },
+    {
+      "heading": "Arızalı Stator Sargısının Sökülmesi ve Bilgi Kaydı",
+      "coreIdea": "Hasarlı sargı sökülmeden önce etiket değerleri, adım, tel çapı, paralel tel sayısı ve sipir sayısı eksiksiz kaydedilmeli; sac pakete ısıl ve mekanik zarar verilmeden tek yüzden kesilip sökülmelidir.",
+      "detailedExplanation": "Arızalı bir motorun sağlıklı biçimde yeniden sarılabilmesi, söküm öncesi yapılan titiz veri kaydına bağlıdır. Söküme geçmeden önce motorun etiketindeki marka, güç, çalışma gerilimi, akım, frekans, devir ve bağlantı şekli bir kayıt formuna yazılır. Kapaklar ve rotor çıkarıldıktan sonra sargı incelenerek bobin grubundaki bobin sayısı (C) ve her bobinin iki kenarı arasındaki oluk sayısı (adım) kaydedilir. Sargıların birbirine bağlandığı noktalardaki makaronlar açılarak bobinin tek telle mi yoksa paralel birden fazla telle mi sarıldığı tespit edilir. Tel çapını mikrometre ile doğru ölçebilmek için iletkenin üzerindeki emaye verniği yakılarak temizlenmeli, kesinlikle bıçakla kazınmamalıdır; çünkü kazıma bakır kesitini küçültür ve yanlış çap okunmasına yol açar. Söküm sırasında stator oluklarının dışında kalan bobin başları her iki taraftan değil, yalnızca BİR yüzünden keski veya makasla kesilir ve diğer yüzünden çekilerek çıkarılır. En az bir oluktaki tüm iletkenler eksiksiz sayılıp sipir (tur) sayısı not edilir. Statora ısıl işlem uygulamamak esastır; vernik çok sertse yalnızca yüksek güçlü özel bir transformatörle düşük gerilim uygulanarak sargı ısıtılabilir, ancak pürmüz alevi kesinlikle kullanılmaz (silisli saclar arası yalıtkanı yakarak demir kayıplarını artırır ve verimi düşürür).",
+      "bulletPoints": [
+        "Söküm öncesi etiket bilgileri, oluk sayısı (X), adım (Yx), grup bobin sayısı (C), paralel tel sayısı ve tel çapı kaydedilir.",
+        "İletkenin emaye verniği mikrometre ölçümünden önce yakılarak temizlenir; bıçakla kazımak bakır çapını inceltir.",
+        "Stator sargıları her iki yüzden değil, yalnızca bir yüzünden kesilip diğer yüzünden çekilerek sökülür.",
+        "Sipir sayısı, en az bir oluktaki tüm iletkenlerin eksiksiz çıkarılıp tek tek sayılmasıyla belirlenir.",
+        "Sökümü kolaylaştırmak için pürmüz alevi kesinlikle kullanılmaz; saclar arası yalıtkan bozulur ve motor verimi düşer."
+      ],
+      "examTip": "MEB değerlendirme sorularında sıkça çıkan tuzak: 'Sargılar statorun her iki tarafından kesilir' ifadesi YANLIŞTIR; sargı yalnızca bir taraftan kesilir ve diğer taraftan çekilir.",
+      "commonMistakes": [
+        "Verniklenmiş sert sargıyı çıkarmak için statora pürmüz tutup silisli sacların yalıtımını bozmak.",
+        "Paralel iki telle sarılmış bobinde makaronları açmadan tek tel zannedip sipir sayısını iki kat fazla kaydetmek."
+      ],
+      "realWorldExample": "Yanık 3 kW motoru söken teknisyen, makaronu açtığında her ekte 2 paralel bakır tel olduğunu görür; bir oluktan 96 tel çıkardığı için gerçek sipir sayısının 96 / 2 = 48 sipir olduğunu ve emaye tabakasını çakmakla yakıp temizledikten sonra mikrometre ile tel çapının 0,75 mm olduğunu kaydeder.",
+      "textDiagram": "SÖKÜMDE DOĞRU VE YANLIŞ UYGULAMALAR\n\n  [DOĞRU]                                 [YANLIŞ - YASAK]\n  * Tek yüzden kes, diğer yüzden çek      * İki yüzden birden kesmek\n  * Emayeyi yakarak temizle + mikrometre  * Emayeyi bıçakla kazımak\n  * Makaronu aç, paralel tel say          * Pürmüz aleviyle statoru ısıtmak\n  * En az 1 oluktaki tüm telleri say      * Etiket bilgisini kaydetmeden sökmek"
+    },
+    {
+      "heading": "El Tipi Sarım Hesaplamaları (C, Yx ve α)",
+      "coreIdea": "Sarım şemasını çizebilmek için stator oluk sayısı (X), kutup sayısı (2p) ve faz sayısı (m) bilinmeli; bunlardan C, Yx ve elektriksel açı (α) hesaplanmalıdır.",
+      "detailedExplanation": "El tipi stator sarım şemasının hatasız çizilmesi üç temel giriş parametresine dayanır: stator oluk sayısı (X), motor kutup sayısı (2p) ve faz sayısı (m). Üç fazlı asenkron motorlarda stator oluk sayısı hem 2'ye hem 3'e tam bölünebilen sayılardan (12, 18, 24, 36, 48 vb.) seçilir. Şema çizimi için çalışma gerilimi veya şebeke frekansı gerekmez; ancak fiilî sarım yapımı için adım, sipir sayısı ve iletken çapı da mutlaka bilinmelidir. İlk olarak bir fazın bir kutup altındaki bobin (renk) sayısı C = X / (2p · m) formülüyle hesaplanır. İkinci olarak bir kutup bölgesine düşen oluk sayısını ve ortalama bobin genişliğini veren adım sayısı Yx = X / 2p formülüyle bulunur; kutup sayısı arttıkça adım kısalır (Yx · 2p = X). Üçüncü olarak ardışık iki oluk arasındaki elektriksel açı α = (360 · p) / X bağıntısıyla hesaplanır. Burada her bir N–S kutup çifti tam 360° elektriksel açı oluşturur; bu nedenle p kutup çifti için toplam elektriksel açı 360° · p olur. Üç fazlı sistemde döner alanın oluşması için ardışık faz girişleri arasında 120° elektriksel açı (120° / α oluk farkı) bırakılır.",
+      "bulletPoints": [
+        "Şema çizimi için bilinenler: X (oluk sayısı), 2p (kutup sayısı) ve m (faz sayısı); frekans ve gerilim şemayı değiştirmez.",
+        "Gruptaki bobin sayısı (renk sayısı): C = X / (2p · m).",
+        "Bobin adımı (kutup başına oluk): Yx = X / 2p; kutup sayısı büyüdükçe adım küçülür.",
+        "Ardışık iki oluk arası elektriksel açı: α = (360 · p) / X (her bir N ve S kutup çiftinde 360° tamamlanır).",
+        "Faz girişleri arası oluk sayısı = 120° / α olarak hesaplanır; örneğin X=24, 2p=4, m=3 için C=2, Yx=6, α=30° ve faz farkı 4 oluktur."
+      ],
+      "examTip": "Her bir N ve S kutup çifti (yani bir N + bir S) 360° elektriksel açı tamamlar; dolayısıyla tek bir kutup 180°, p kutup çifti ise 360·p derece eder.",
+      "commonMistakes": [
+        "Şema çizimi için gereken veriler arasında çalışma frekansını (Hz) veya çalışma gerilimini (V) saymak.",
+        "α = (360 · p) / X formülünde p (kutup çifti) yerine 2p (toplam kutup sayısı) koyarak açıyı iki kat yanlış hesaplamak."
+      ],
+      "realWorldExample": "X = 24 oluklu, 4 kutuplu (2p = 4, p = 2) ve 3 fazlı (m = 3) motorun hesabında C = 24 / (4·3) = 2 bobin, Yx = 24 / 4 = 6 oluk ve α = (360·2) / 24 = 30° bulunur. 120° / 30° = 4 oluk farkıyla U1 = 1., V1 = 5., W1 = 9. oluktan girer.",
+      "textDiagram": "EL TİPİ SARIM TEMEL FORMÜL TABLOSU\n\n  +---------------------+--------------------+---------------------------+\n  | Parametre           | Formül             | X=24, 2p=4 (p=2), m=3     |\n  +---------------------+--------------------+---------------------------+\n  | Bobin/Grup (C)      | X / (2p * m)       | 24 / (4 * 3) = 2 bobin    |\n  | Adım Sayısı (Yx)    | X / 2p             | 24 / 4       = 6 oluk     |\n  | Elektriksel Açı (α) | (360 * p) / X      | (360 * 2)/24 = 30 derece  |\n  | Faz Giriş Farkı     | 120 / α            | 120 / 30     = 4 oluk     |\n  +---------------------+--------------------+---------------------------+"
+    },
+    {
+      "heading": "El Tipi Sarım Şeması Çizimi ve Akım Yönü Kontrolü",
+      "coreIdea": "El tipi şemada her faz grubu iç içe kademeli bobinlerle çizilir; giriş büyük bobindense çıkış küçük bobinden yapılır ve akım yönü testinde 3. fazda W2 giriş alınarak N–S kutupları doğrulanır.",
+      "detailedExplanation": "X = 24, 2p = 4, m = 3 el tipi sarım şeması çizilirken önce 24 oluk dikey çizgiler hâlinde sıralanır ve C = 2 olduğundan oluklar ikişerli bloklar şeklinde üç faz rengiyle (L1, L2, L3) boyanır. El tipi sarımda her bobin grubu değişken (kademeli) adımlı olduğu için bobinler iç içe çizilir: örneğin U fazının 1. bobin grubunda dıştaki büyük bobin 1. oluktan 8. oluğa (adım 7), içteki küçük bobin 2. oluktan 7. oluğa (adım 5) birleştirilir; böylece ortalama adım (7 + 5) / 2 = 6 = Yx olur. Grup içi bağlantıda temel kural, giriş büyük bobinden yapılıyorsa çıkışın küçük bobinden, giriş küçük bobinden yapılıyorsa çıkışın büyük bobinden alınmasıdır. 4 kutuplu bir motorda el tipi sarımda her faz için 2 adet kademeli bobin grubu oluşur ve bu iki grup birbiriyle seri bağlanır. Faz girişleri 120° elektriksel açı farkına (4 oluk) göre U1 = 1. oluk, V1 = 5. oluk ve W1 = 9. oluk olarak etiketlenir. Çizimin elektriksel doğruluğunu denetlemek için üç fazlı alternatif akımın bir t anındaki yönleri oklarla işaretlenir: iki faz pozitif yönde akarken üçüncü faz negatif yönde aktığından U1 ve V1 giriş, W2 ise giriş (W1 çıkış) kabul edilir. Oklar oluklar üzerinde takip edildiğinde her 6 olukta bir (Yx = 6) tamamı yukarı (N) ve tamamı aşağı (S) olan 4 simetrik kutup bölgesi elde edilir.",
+      "bulletPoints": [
+        "Kademeli el tipi bobin grubunda dış bobin (1–8, adım 7) ve iç bobin (2–7, adım 5) iç içe oturur; ortalama adım Yx = 6 olur.",
+        "Grup içi bağlantıda giriş büyük bobinden yapılmışsa çıkış küçük bobinden alınır (veya tersi).",
+        "Faz girişleri 120° arayla (α = 30° iken 4 oluk farkla) U1 = 1, V1 = 5 ve W1 = 9 oluklarına atanır.",
+        "Akım yönü testinde bir t anında 2 faz (+), 1 faz (–) olduğundan U1 ve V1 giriş, W2 giriş (W1 çıkış) seçilir.",
+        "Doğru çizilmiş 4 kutuplu şemada 6 yukarı (N), 6 aşağı (S), 6 yukarı (N), 6 aşağı (S) şeklinde 4 temiz kutup bloğu görülür."
+      ],
+      "examTip": "El tipi kademeli bobinde grup içi akım yönünün her iki kenarda aynı kalması için, büyük bobinden girip (1→8) iç bobine geçerken aynı yönü koruyacak şekilde (8→2→7) bağlanır ve küçük bobinden (7) çıkılır.",
+      "commonMistakes": [
+        "Grup içi bağlantıda büyük bobinin bitişini küçük bobinin çıkışına (8→7) bağlayıp iki bobinin manyetik alanlarını birbirini yok edecek şekilde terslemek.",
+        "3. fazda (W) akım yönünü W1'den başlatıp kutup bloklarında ters oklar elde etmek."
+      ],
+      "realWorldExample": "X = 24, 2p = 4 el tipi sarım şemasında U1 = 1. oluktan giren akım 1→8→2→7 yolunu izleyip 1. grubu tamamlar, 7. oluktan 2. grubun girişi olan 13. oluğa geçerek 13→20→14→19 yolunu izler ve 19. oluktan U2 çıkışı olarak klemense ulaşır.",
+      "textDiagram": "EL TİPİ KADEMELİ GRUP VE AKIM YOLU (X=24, C=2, Yx_ort=6)\n\n     +-----------------(Dış: 1->8, Adım 7)-----------------+\n     |    +------------(İç: 2->7, Adım 5)-------------+    |\n     |    |                                           |    |\n    [1]  [2]   3    4    5    6                      [7]  [8]\n     ^    ^                                           v    v\n     |    +-------------------(8 -> 2)----------------|----+\n    U1                                                |\n                                                 (2. Gruba: Oluk 13)"
+    },
+    {
+      "heading": "Dağıtılmış El Tipi Sarım ve Avantajları",
+      "coreIdea": "Kutup sayısı az ve oluk sayısı yüksek motorlarda (ör. X=36, 2p=2) C değeri büyüdüğünde bobin grubu ikiye bölünerek dağıtılmış el tipi sarım uygulanır; böylece kat sayısı yarıya iner ve bobin başları küçülür.",
+      "detailedExplanation": "İki kutuplu (2p = 2) ve çok oluklu (örneğin X = 36) üç fazlı asenkron motorlarda standart el tipi sarım yapıldığında her bobin grubundaki bobin sayısı C = 36 / (2 · 3) = 6 bobin ve ortalama adım Yx = 36 / 2 = 18 oluk gibi oldukça büyük bir değere ulaşır. Tek bir grupta 6 bobinin üst üste kademelenmesi hem bobin başlarının stator gövdesinden aşırı taşmasına hem de bakır sarfiyatının ve kat sayısının artmasına neden olur. Bu sorunu çözmek için dağıtılmış el tipi sarım tekniği kullanılır. Dağıtılmış el tipi sarımda C = 6 bobinlik tek bir grup ortadan ikiye (3 + 3 bobin şeklinde) bölünür ve statorun iki yarısına simetrik olarak dağıtılır. Böylece bobin grubunun toplam kat yüksekliği ve alın çıkıntısı belirgin biçimde azalır, ortalama bobin uzunluğu kısaldığı için bakır tasarrufu sağlanır ve kapak montajı rahatlar. X = 36, 2p = 2 (p = 1), m = 3 örneğinde iki oluk arası elektriksel açı α = (360 · 1) / 36 = 10° olur. Faz girişleri arasında 120° elektriksel açı bulunması gerektiğinden 120° / 10° = 12 oluk arayla faz girişleri 1. oluk (U1), 13. oluk (V1) ve 25. oluk (W1) olarak yerleştirilir; ikiye bölünmüş 3'er bobinlik alt gruplar kendi içinde seri bağlanarak 2 kutuplu (18 oluk N, 18 oluk S) döner manyetik alan oluşturulur.",
+      "bulletPoints": [
+        "Az kutuplu (2p = 2) ve yüksek oluklu (X = 36) motorlarda C = 6 bobinlik grup tek parça sarılırsa bobin başları çok büyür.",
+        "Dağıtılmış el tipi sarımda her 6 bobinlik grup 3 + 3 şeklinde ikiye bölünerek stator çevresine simetrik dağıtılır.",
+        "Bu yöntem kat sayısını ve alın (bobin başı) hacmini azaltır, bakır tel tüketimini düşürür ve soğumayı iyileştirir.",
+        "X = 36, 2p = 2 (p = 1), m = 3 için C = 6, Yx = 36 / 2 = 18 oluk ve α = (360 · 1) / 36 = 10° hesaplanır.",
+        "120° faz farkı 120° / 10° = 12 oluk olduğundan faz girişleri U1 = 1, V1 = 13 ve W1 = 25 numaralı oluklara bağlanır."
+      ],
+      "examTip": "Dağıtılmış el tipi sarımın temel amacı, 2 kutuplu ve yüksek oluklu motorlarda C değerini iki eşit alt gruba (ör. 6 → 3 + 3) bölerek alın çıkıntısını ve kat sayısını azaltmaktır.",
+      "commonMistakes": [
+        "X = 36, 2p = 2 motorunda adım sayısını Yx = 36 / 2 = 18 yerine 12 almak.",
+        "3 + 3 dağıtılmış iki yarım grubu birbirine ters polaritede bağlayarak 2 kutuplu manyetik alanı bozmak."
+      ],
+      "realWorldExample": "3000 devir/dk (2 kutuplu) 36 oluklu bir fan motoru sarılırken 6 bobinlik dev kalıp yerine 3 + 3 dağıtılmış el tipi sarım seçilir; böylece bobin başları stator kapağına değmeden kompakt biçimde oturur.",
+      "textDiagram": "DAĞITILMIŞ EL TİPİ SARIM MANTIĞI (X=36, 2p=2, m=3)\n\n  Normal Grup   : [1..6] ===================> [19..24]  (Tek parça 6 bobin, çok kaba alın)\n\n  Dağıtılmış    : [1..3] ====> sola/sağa 3'er bobin şeklinde 2 simetrik alt gruba bölünür\n  (3 + 3)         Kat yüksekliği ve alın çıkıntısı azalır, 18 oluk N + 18 oluk S korunur.\n  Faz Girişleri : α = 10° -> 120°/10° = 12 oluk -> U1=1, V1=13, W1=25"
+    },
+    {
+      "heading": "El Tipi Sarımın Statora Uygulanması, İzolasyon ve Vernikleme",
+      "coreIdea": "Temizlenen oluklara kenarları 3 mm katlanmış presbantlar yerleştirilir; kademeli kalıpta sarılan bobinler 1. kat ve 2. kat sırasıyla oturtulup makaron, faz arası presbant, bandaj, test ve vernikleme ile tamamlanır.",
+      "detailedExplanation": "El tipi sarımın pratik uygulanması, olukların tamamen temizlenmesi ve uygun kalınlıktaki yalıtkan presbantların kesilmesiyle başlar. Presbant şeritleri, bobin yerleştirme sırasında oluktan kaymaması ve sac kenarlarının tel emayesini kesmemesi için her iki kısa kenarından yaklaşık 3 mm dışa katlanarak oluklara yerleştirilir. Ardından kademeli sarım kalıbının ölçüsü hassas biçimde alınır: kalıp ölçüsü gerekenden küçük alınırsa bobin oluklara sığmaz ve teller zedelenir; gerekenden büyük alınırsa bobin başları stator gövdesinden dışarı taşarak motor kapaklarının kapanmasını engeller. Doğru çap ve sipir sayısında sarılan bobin grupları, şemaya uygun olarak önce 1. kat, ardından 2. kat sırasıyla oluklara yerleştirilir ve oluk ağızları presbant kamalarla kapatılır. Aynı faza ait grup bağlantıları sıyrılıp birleştirildikten sonra ek yerleri makaronla yalıtılır, klemens uçları çıkarılır ve farklı fazların bobin başları arasına fazlar arası kısa devreyi önlemek amacıyla şekillendirilmiş presbant parçaları konur. Bobin başlarına ahşap/plastik tokmakla form verilip tiret (bandaj ipi) ile sıkıca bağlanır. Verniklemeden önce rotor ve kapaklar takılarak motorun elektriksel ve mekanik testi yapılır; test başarılıysa motor tekrar sökülür, sargılara mekanik mukavemet ve yalıtım dayanımı kazandırmak için vernik uygulanır, fırınlanır ve fazla vernikler temizlenerek nihai montaj tamamlanır.",
+      "bulletPoints": [
+        "Oluk presbantları iki kısa kenarından ~3 mm katlanarak oluğun içine kaymayı önleyecek biçimde oturtulur.",
+        "Kalıp küçükse bobin oluğa yerleşmez; büyükse bobin başları gövdeden taşar ve motor kapağı kapanmaz.",
+        "Bobin grupları önce 1. kat, ardından 2. kat olacak şekilde yerleştirilir ve oluk ağızları kamayla kapatılır.",
+        "Ek yerleri makaronla, farklı fazların alın kısımları presbantla izole edilir ve bobin başları tiret ipiyle bandajlanır.",
+        "Vernikleme mutlaka elektriksel testten SONRA yapılır; aksi hâlde olası bağlantı hatası vernik kuruyunca onarılamaz."
+      ],
+      "examTip": "Verniklemenin iki temel görevi vardır: (1) sargıların elektromanyetik titreşim altında hareket etmesini önleyen mekanik mukavemet sağlamak, (2) nem, toz ve kısa devreye karşı elektriksel yalıtım dayanımını artırmak.",
+      "commonMistakes": [
+        "Presbantların kısa kenarlarını 3 mm katlamadan yerleştirip bobinleri iterken kâğıdın oluktan çıkmasına neden olmak.",
+        "Farklı fazların alın kısımları arasına faz arası presbant koymayı unutarak çalışma sırasında fazlar arası delinmeye yol açmak."
+      ],
+      "realWorldExample": "Atölyede el tipi sarımı bitiren öğrenci, vernik dökmeden önce rotor ve kapakları takıp meggerle gövde-sargı yalıtımını (>10 MΩ) ve üç fazın yüksüz akım dengesini kontrol eder; akımlar eşit çıkınca motoru açıp vernikler ve fırınlar.",
+      "textDiagram": "EL TİPİ PRATİK SARIM VE TAMAMLAMA AKIŞI\n\n  [Oluk Temizliği] -> [3 mm Katlı Presbant] -> [Kademeli Kalıp & Sarım]\n                                                        |\n                                                        v\n  [Tiret Bandajı]  <- [Makaron & Faz Arası  <- [1. Kat + 2. Kat Yerleşim\n         |             Presbant + Klemens]       & Oluk Kaması]\n         v\n  [Geçici Montaj & Elektriksel Test] -> [Söküm & Vernikleme/Fırın] -> [Son Montaj]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Bobinaj",
+      "definition": "Elektrik makinelerinin stator veya rotor sargı bobinlerinin hesaplanması, tasarlanması, sarılması, yerleştirilmesi ve yalıtılması işlemlerinin bütünüdür."
+    },
+    {
+      "term": "El Tipi Sarım",
+      "definition": "Kademeli (değişken adımlı) olarak sarılmış bobin gruplarının stator alın kısımlarında birbirinin üzerine binen katlar hâlinde yerleştirildiği AC motor sarım tekniğidir."
+    },
+    {
+      "term": "Dağıtılmış El Tipi Sarım",
+      "definition": "Özellikle 2 kutuplu ve yüksek oluklu motorlarda C bobinlik grubun iki eşit alt gruba (ör. 3+3) bölünerek kat sayısının ve alın çıkıntısının azaltıldığı el tipi sarım şeklidir."
+    },
+    {
+      "term": "Bobin Adımı (Yx)",
+      "definition": "Bir bobinin iki kenarı arasında kalan oluk sayısıdır; kutup başına oluk sayısını verir ve Yx = X / 2p formülüyle hesaplanır."
+    },
+    {
+      "term": "Sipir (Tur) Sayısı",
+      "definition": "Bir bobinin kalıp üzerine sarılan iletken sarım adedidir; söküm sırasında en az bir oluktaki tüm iletkenler sayılarak (paralel tel sayısına bölünerek) belirlenir."
+    },
+    {
+      "term": "Elektriksel Açı (α)",
+      "definition": "Stator çevresinde yan yana iki oluk arasındaki elektriksel faz açısıdır; her N–S kutup çifti 360° olduğundan α = (360 · p) / X ile hesaplanır."
+    },
+    {
+      "term": "Presbant",
+      "definition": "Stator oluk içlerini, oluk ağızlarını (kama) ve farklı fazların bobin başlarını elektriksel olarak yalıtmak için kullanılan ısıya dayanıklı yalıtkan kâğıt/film malzemedir."
+    },
+    {
+      "term": "Makaron",
+      "definition": "Bobin gruplarının lehimli/bükümlü ek noktalarını ve klemens çıkış kablolarını izole etmek için kullanılan esnek yalıtkan borudur."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "El tipi sarımda bobinler hangi adım tipinde hazırlanır ve statora nasıl yerleştirilir?",
+      "back": "Yalnızca değişken (kademeli) adımlı hazırlanır ve bobin başları statora katlı (1. kat, 2. kat vb.) olarak yerleştirilir."
+    },
+    {
+      "front": "Söküm sırasında stator sargıları neden her iki taraftan birden kesilmez?",
+      "back": "Yalnızca bir yüzündeki bobin başları kesilir ve diğer yüzündeki başlıklardan tutularak çekilir; iki yüzden kesilirse oluk içinde kalan kısa teller çekilemez ve sac pakete zarar verme riski artar."
+    },
+    {
+      "front": "İletken çapı ölçülmeden önce emaye vernik neden bıçakla kazınmamalıdır?",
+      "back": "Kazıma bakır telin çapını küçültür ve mikrometre ölçümünü hatalı kılar. Emaye vernik yakılarak temizlenmelidir."
+    },
+    {
+      "front": "Sökümde pürmüz alevi kullanmak neden yasaktır?",
+      "back": "Alevin aşırı ısısı stator silisli sacları arasındaki ince yalıtkan tabakayı bozar; bu durum fuko (girdap) kayıplarını artırır ve motor verimini kalıcı olarak düşürür."
+    },
+    {
+      "front": "Stator oluklarına yerleştirilen presbantların iki kısa kenarı neden 3 mm katlanır?",
+      "back": "Bobin telleri oluklara itilirken presbantın oluk içinde kaymasını önlemek ve keskin sac kenarlarının tel emayesini zedelemesini engellemek için."
+    },
+    {
+      "front": "Kalıp ölçüsü gerekenden küçük veya büyük alınırsa ne sorun oluşur?",
+      "back": "Küçük alınırsa bobin oluklara yerleşmez; büyük alınırsa bobin başları stator gövdesinden dışarı taşar ve motor kapakları kapanmaz."
+    },
+    {
+      "front": "X = 36, 2p = 2, m = 3 bir motorda dağıtılmış el tipi sarım neden tercih edilir?",
+      "back": "C = 6 bobinlik büyük bir grup 3 + 3 şeklinde ikiye bölünerek simetrik dağıtılır; böylece kat sayısı yarıya iner, bobin başları küçülür ve bakır tasarrufu sağlanır."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Hasarlı bir stator sargısı sökülmeden önce motorun etiket bilgileri ve sargı verileri mutlaka kaydedilmelidir.",
+      "isTrue": true,
+      "explanation": "Doğrudur; etiket değerleri, adım, tel çapı, paralel tel sayısı ve sipir sayısı kayıt altına alınmadan söküm yapılırsa motor özgün değerleriyle yeniden sarılamaz."
+    },
+    {
+      "statement": "Stator sargıları sökülürken olukların dışında kalan bobin başları statorun her iki tarafından da kesilir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; sargı yalnızca statorun bir yüzünden kesilir ve diğer yüzündeki bobin başlarından çekilerek oluklardan çıkarılır."
+    },
+    {
+      "statement": "El tipi sarım tekniğinde bobin grupları eşit adımlı (tüm bobinler aynı büyüklükte) olarak hazırlanabilir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; el tipi sarımda bobin grupları yalnızca kademeli (değişken adımlı) hazırlanır. Eşit adımlı bobinler yarım kalıp ve tam kalıpta kullanılır."
+    },
+    {
+      "statement": "Statorda döner manyetik alanın oluşması için her bir N–S kutup çiftinde 360 derecelik elektriksel açının tamamlanması gerekir.",
+      "isTrue": true,
+      "explanation": "Doğrudur; tek bir kutup 180°, her bir N ve S kutup çifti ise 360° elektriksel açıya karşılık gelir (α = 360·p / X)."
+    },
+    {
+      "statement": "Sargılar tamamlandıktan sonra motorun elektriksel testi yapılmadan önce stator sargıları verniklenmelidir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; önce geçici montajla elektriksel test yapılır, motorun sorunsuz çalıştığı doğrulandıktan sonra sökülüp verniklenir."
+    },
+    {
+      "statement": "Paralel tel sayısını doğru tespit edebilmek için sargı ek noktalarındaki makaronlar açılarak inceleme yapılır.",
+      "isTrue": true,
+      "explanation": "Doğrudur; bir bobin birden fazla paralel telle sarılmış olabilir, bu durum ek noktalarındaki makaronlar açılarak kesinleştirilir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Bir bobinin iki kenarı arasında kalan oluk sayısına ____ adı verilir ve Yx sembolü ile gösterilir.",
+      "answer": "adım",
+      "acceptableAnswers": ["adım", "Adım", "bobin adımı", "adım sayısı"],
+      "explanation": "Adım (Yx = X / 2p), bir bobinin başlangıç oluğu ile bitiş oluğu arasındaki oluk farkıdır."
+    },
+    {
+      "prompt": "Ardışık iki stator oluğu arasındaki elektriksel açı ____ sembolü ile gösterilir.",
+      "answer": "α",
+      "acceptableAnswers": ["α", "alfa", "Alfa"],
+      "explanation": "Elektriksel açı α (alfa) sembolü ile gösterilir ve α = (360 · p) / X formülüyle bulunur."
+    },
+    {
+      "prompt": "Statorda döner manyetik alanın oluşması için her bir N ve S kutup çiftinde ____ derecelik elektriksel açının tamamlanması gerekir.",
+      "answer": "360",
+      "acceptableAnswers": ["360", "360°", "360 derece"],
+      "explanation": "Bir N ve bir S kutbundan oluşan her kutup çifti 360° elektriksel açıya karşılık gelir; p kutup çifti için toplam elektriksel açı 360·p olur."
+    },
+    {
+      "prompt": "Stator oluklarına yerleştirilen presbantların oluk içinde kaymaması için her iki kısa kenarı yaklaşık ____ mm dışa katlanır.",
+      "answer": "3",
+      "acceptableAnswers": ["3", "3 mm"],
+      "explanation": "Kısa kenarların yaklaşık 3 mm katlanması, bobin yerleştirme sırasında presbantın oluktan kaymasını engeller."
+    },
+    {
+      "prompt": "El tipi sarımda bir bobin grubunun girişi büyük bobinden yapılıyorsa çıkışı ____ bobinden yapılır.",
+      "answer": "küçük",
+      "acceptableAnswers": ["küçük", "iç", "en küçük"],
+      "explanation": "Kademeli bobin grubunda manyetik alan yönünün korunması için giriş dıştaki büyük bobindense çıkış içteki küçük bobinden alınır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "C = X / (2p · m)",
+      "right": "Bir bobin grubundaki bobin (renk) sayısı"
+    },
+    {
+      "left": "Yx = X / 2p",
+      "right": "Bobin adımı (kutup başına oluk sayısı)"
+    },
+    {
+      "left": "α = (360 · p) / X",
+      "right": "Ardışık iki oluk arası elektriksel açı"
+    },
+    {
+      "left": "Dağıtılmış el tipi sarım",
+      "right": "Büyük C grubunu ikiye bölerek kat sayısını azaltma"
+    },
+    {
+      "left": "Emaye verniğini yakma",
+      "right": "Mikrometre ile bakır çapını inceltmeden ölçme hazırlığı"
+    },
+    {
+      "left": "Vernikleme ve fırınlama",
+      "right": "Test sonrası mekanik mukavemet ve yalıtım artırma"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Stator sarım şemasının çizilebilmesi için aşağıdaki verilerden hangilerinin bilinmesi gerekir?\nI. Çalışma frekansı   II. Stator oluk sayısı   III. Faz sayısı   IV. Kutup sayısı",
+      "options": [
+        "Yalnız I",
+        "I ve II",
+        "III ve IV",
+        "II, III ve IV"
+      ],
+      "correctIndex": 3,
+      "explanation": "Sarım şemasının çizilebilmesi için yalnızca oluk sayısı (X), faz sayısı (m) ve kutup sayısı (2p) bilinmelidir. Çalışma frekansı şema çizimini değiştirmez."
+    },
+    {
+      "question": "Stator sarım şemasının çizilebilmesi için aşağıdakilerden hangilerinin hesaplanması gerekir?\nI. Adım sayısı (Yx)   II. Sipir sayısı   III. Oluklar arası elektriksel açı (α)   IV. İletken çapı",
+      "options": [
+        "I ve II",
+        "I ve III",
+        "II ve III",
+        "III ve IV"
+      ],
+      "correctIndex": 1,
+      "explanation": "Şema çizimi için adım sayısı (Yx), gruptaki bobin sayısı (C) ve elektriksel açı (α) hesaplanır. Sipir sayısı ve iletken çapı fiilî sarım yapımında gereklidir."
+    },
+    {
+      "question": "Stator sarımının fiilen yapılabilmesi için aşağıdakilerden hangilerinin bilinmesi gerekir?\nI. Adım sayısı   II. Sipir sayısı   III. Çalışma gerilimi   IV. İletken çapı",
+      "options": [
+        "I ve II",
+        "I ve III",
+        "I, II ve IV",
+        "I, II, III ve IV"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sökülen motorun kayıtlarından elde edilen adım sayısı (Yx), sipir sayısı ve iletken çapı (ve C) bilindiğinde fiziksel sarım yapılır; çalışma gerilimi bu parametrelerin içinde zaten belirlenmiştir."
+    },
+    {
+      "question": "Aşağıdaki sarım tekniklerinin hangilerinde bobinler eşit büyüklükte (sabit adımlı) hazırlanabilir?\nI. El tipi sarım   II. Yarım kalıp sarım   III. Tam kalıp sarım",
+      "options": [
+        "Yalnız I",
+        "Yalnız II",
+        "I ve II",
+        "II ve III"
+      ],
+      "correctIndex": 3,
+      "explanation": "El tipi sarımda yalnızca kademeli (değişken adımlı) bobinler kullanılır; yarım kalıp ve tam kalıp sarımlarda ise bobinler eşit büyüklükte hazırlanabilir."
+    },
+    {
+      "question": "X = 36 oluklu, 2 kutuplu (2p = 2), 3 fazlı bir asenkron motorun dağıtılmış el tipi sarımında C, Yx ve α değerleri kaçtır?",
+      "options": [
+        "C = 6, Yx = 18, α = 10°",
+        "C = 3, Yx = 9, α = 20°",
+        "C = 6, Yx = 12, α = 30°",
+        "C = 2, Yx = 18, α = 15°"
+      ],
+      "correctIndex": 0,
+      "explanation": "2p = 2 (p = 1) için C = 36 / (2·3) = 6 bobin (dağıtımda 3+3 bölünür), Yx = 36 / 2 = 18 oluk ve α = (360·1) / 36 = 10° olur."
+    },
+    {
+      "question": "X = 24 oluklu, 4 kutuplu, 3 fazlı bir el tipi sarımda 1. bobin grubunun (C = 2, Yx_ort = 6) kademeli oluk eşleşmesi nasıldır?",
+      "options": [
+        "1–7 ve 2–8",
+        "1–8 ve 2–7",
+        "1–6 ve 2–5",
+        "1–13 ve 2–14"
+      ],
+      "correctIndex": 1,
+      "explanation": "El tipi kademeli bobin grubunda dıştaki büyük bobin 1–8 (adım 7), içteki küçük bobin 2–7 (adım 5) olur ve ortalama adım (7+5)/2 = 6 olarak Yx'e eşitlenir."
+    },
+    {
+      "question": "El tipi sarım kalıbının ölçüsü gerekenden büyük alınırsa hangi sorun ortaya çıkar?",
+      "options": [
+        "Bobin telleri oluklara hiç girmez",
+        "Motorun kutup sayısı yarıya düşer",
+        "Bobin başları stator gövdesinden taşar ve motor kapakları kapanmaz",
+        "Oluklar arasındaki elektriksel açı büyür"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kalıp büyük alındığında bobin alınları aşırı uzun kalır, gövdeden taşar, kapakların kapanmasını engeller ve gereksiz bakır harcanır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Arızalı bir statorun el tipi sarım sökümü ve kayıt sürecini doğru sıraya diziniz:",
+      "items": [
+        "Motor etiket bilgilerini ve stator oluk sayısını kayıt formuna yazmak",
+        "Bobin adımı (Yx), gruptaki bobin sayısı (C) ve makaronları açarak paralel tel sayısını tespit etmek",
+        "İletkenin emaye verniğini yakarak temizleyip mikrometre ile tel çapını ölçmek",
+        "Statorun bir yüzünden bobin başlarını kesip diğer yüzünden çekerek sökmek ve en az bir oluktaki telleri saymak",
+        "Oluklardaki eski presbant ve vernik artıklarını temizleyerek statoru sarıma hazır hâle getirmek"
+      ],
+      "explanation": "Söküme geçmeden önce tüm geometrik ve elektriksel veriler kaydedilir; ardından tek yüzden kesme ile söküm ve oluk temizliği yapılır."
+    },
+    {
+      "prompt": "Temizlenmiş bir statora el tipi sarım uygulama ve tamamlama adımlarını doğru sıraya diziniz:",
+      "items": [
+        "Kısa kenarları 3 mm katlanmış presbantları stator oluklarına yerleştirmek",
+        "Kademeli kalıp ölçüsünü alıp bobin gruplarını uygun çap ve sipir sayısında sarmak",
+        "Bobin gruplarını şemaya göre önce 1. kat, ardından 2. kat olarak oluklara yerleştirip kamalamak",
+        "Grup eklerini makaronla, faz aralarını presbantla yalıtıp uçları klemense çıkarmak ve tiretle bandajlamak",
+        "Geçici montajla elektriksel testleri yapmak, ardından söküp sargıları vernikleyip fırınlamak"
+      ],
+      "explanation": "Oluk yalıtımı, kademeli sarım, katlı yerleştirme, faz yalıtımı/bandajlama ve son olarak testten sonra vernikleme sırası izlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Pürmüzle Isıtılan Statorun Aşırı Isınma ve Verim Kaybı",
+      "scenario": "Bir bobinaj atölyesinde verniği çok sertleşmiş yanık bir 4 kW asenkron motoru hızlıca sökmek isteyen teknisyen, stator sac paketini dışarıdan pürmüz aleviyle kızdırarak bobinleri çekip çıkarır. Ardından tüm sarım hesaplarını, tel çapını ve sipir sayısını birebir orijinaline uygun biçimde el tipi olarak sarıp vernikler. Ancak motor devreye alındığında yüksüz akımın normalin çok üzerinde olduğu ve stator gövdesinin dakikalar içinde aşırı ısındığı gözlenir.",
+      "question": "Sarım verileri birebir doğru olmasına rağmen motorda yüksek yüksüz akım ve aşırı ısınma görülmesinin temel nedeni nedir?",
+      "options": [
+        "El tipi sarımın 4 kW motorlarda kullanılamaması",
+        "Pürmüz alevinin stator silisli sacları arasındaki ince yalıtkan tabakayı yakarak fuko (girdap akımı) demir kayıplarını aşırı artırması",
+        "Presbantların kısa kenarlarının 3 mm katlanmış olması",
+        "Bobinlerin önce 1. kat, sonra 2. kat yerleştirilmesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Stator çekirdeği, girdap akımlarını sınırlamak için birbirinden yalıtılmış ince silisli saclardan oluşur. Pürmüz alevi bu sac yalıtımını kalıcı olarak bozar, demir kayıplarını ve yüksüz akımı fırlatır."
+    },
+    {
+      "title": "İki Kutuplu 36 Oluklu Motorda Kapağın Kapanmaması",
+      "scenario": "3000 devir/dk (2p = 2) çalışan 36 oluklu bir motoru el tipi sarımla yenileyen usta, C = 6 bobinlik her grubu tek parça kademeli büyük bir kalıpla sararak statora yerleştirir. Bağlantı ve bandaj işlemini bitirip motor kapaklarını takmaya çalıştığında, bobin başlarının aşırı kalın ve uzun kalması nedeniyle kapakların stator gövdesine oturmadığını ve rotor soğutma kanatlarına sürttüğünü fark eder.",
+      "question": "Bu motorun elektriksel kutup sayısını (2p = 2) koruyarak bobin başlarının taşmasını önlemek için hangi yöntem uygulanmalıydı?",
+      "options": [
+        "C = 6 bobinlik her grubu 3 + 3 şeklinde iki eşit alt gruba bölen dağıtılmış el tipi sarım uygulanmalıydı",
+        "Motor 2 kutuplu yerine 6 kutuplu sarılmalıydı",
+        "Sipir sayısı yarıya düşürülerek aynı gerilimde çalıştırılmalıydı",
+        "Presbant kullanılmadan teller doğrudan çıplak oluklara yerleştirilmeliydi"
+      ],
+      "correctIndex": 0,
+      "explanation": "2 kutuplu ve 36 oluklu motorlarda C = 6 büyük bir grup oluşturur. Dağıtılmış el tipi sarımda grup 3 + 3 ikiye bölünüp simetrik dağıtılır; böylece kat sayısı ve alın çıkıntısı ciddi oranda azalır, kapak rahatça kapanır."
+    }
+  ]
+}

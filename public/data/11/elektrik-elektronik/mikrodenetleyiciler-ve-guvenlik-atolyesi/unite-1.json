@@ -1,0 +1,340 @@
+{
+  "id": "11-elektrik-elektronik-mikrodenetleyiciler-ve-guvenlik-atolyesi-u1",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Mikrodenetleyiciler ve Güvenlik Atölyesi",
+  "subjectSlug": "mikrodenetleyiciler-ve-guvenlik-atolyesi",
+  "branches": [
+    "guvenlik-sistemleri"
+  ],
+  "unitNumber": 1,
+  "title": "Sayı Sistemleri ve Lojik Kapılar",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Mikrodenetleyiciler Ve Güvenlik Atölyesi 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/MİKRODENETLEYİCİLER VE GÜVENLİK ATÖLYESİ-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "16-66",
+    "chapter": "1. Öğrenme Birimi: Sayı Sistemleri ve Lojik Kapılar"
+  },
+  "summaryCards": [
+    {
+      "heading": "Sayı Sistemleri ve Güvenlik Sistemlerinde Bit Mantığı",
+      "coreIdea": "Güvenlik ve mikrodenetleyici sistemleri verileri İkili (Binary), Sekizli (Octal), Onlu (Decimal) ve Onaltılı (Hexadecimal) sayı sistemleriyle işler.",
+      "detailedExplanation": "Elektronik güvenlik panelleri, kart okuyucular ve mikrodenetleyiciler sensör durumlarını (alarm var = 1, normal = 0) ve RFID kart numaralarını sayısal bit dizileri olarak saklar. İkili (Binary, taban 2) sistemde yalnızca 0 ve 1 rakamları bulunur; 8 bitlik bir gruba Bayt (Byte) denir. Uzun ikili sayıları ve RFID kart ID'lerini daha okunaklı yazmak için Onaltılı (Hexadecimal, taban 16: 0–9 ve A–F) sistem kullanılır. İkiliden onluya çevirmede her basamak 2ⁿ ağırlığıyla çarpılır; ikiliden onaltılıya çevirmede ise sağdan sola 4'erli bit grupları alınır (ör. 1100 1010_2 = CA_16).",
+      "bulletPoints": [
+        "Binary (2): 0–1 | Octal (8): 0–7 | Decimal (10): 0–9 | Hexadecimal (16): 0–9, A–F.",
+        "1 Bayt = 8 Bit; 8 bit ile 2⁸ = 256 farklı durum (0–255) kodlanabilir.",
+        "Hexadecimal basamaklar: A=10, B=11, C=12, D=13, E=14, F=15.",
+        "Güvenlik panellerinde bölge (zone) durumları bir baytın ayrı bitleri içinde (bitmask) tutulabilir."
+      ],
+      "examTip": "4 bitlik ikili gruplamayı (8-4-2-1 ağırlıkları) kullanarak Binary <-> Hexadecimal dönüşümünü saniyeler içinde yapabilirsiniz.",
+      "commonMistakes": [
+        "Onludan ikiliye çevirirken bölme kalanlarını baştan sona yazmak (tersten yazılmalıdır).",
+        "Hexadecimal F harfini 16 sanmak (0'dan başladığı için F = 15'tir)."
+      ],
+      "realWorldExample": "Bir RFID geçiş kartının UID numarası okuyucudan `4A 9F 12 C0` şeklinde 4 baytlık Hexadecimal kod olarak okunur.",
+      "textDiagram": "1110 0101 (Binary) ──► [1110 = 14 = E] [0101 = 5] ──► 0xE5 (Hex)  |  128+64+32+4+1 = 229 (Decimal)"
+    },
+    {
+      "heading": "Lojik Entegre Aileleri (TTL ve CMOS) ve Koruma",
+      "coreIdea": "Lojik devrelerde +5 V beslemeli TTL (74xx) ve geniş gerilimli düşük güç tüketimli CMOS (40xx) entegreler kullanılır; CMOS entegreler ESD'ye hassastır.",
+      "detailedExplanation": "Güvenlik devrelerinde kullanılan lojik entegreler iki ana aileye ayrılır: TTL (74xx serisi) sabit +5 V (±%5) regüleli besleme gerektirir, yüksek anahtarlama hızına sahiptir ve çıkışından daha yüksek akım sürebilir; CMOS (CD40xx, 74HC) ise 3–15 V gibi geniş bir besleme aralığında çalışır ve bekleme durumunda neredeyse sıfır statik akım tükettiği için akü veya pille beslenen alarm ve sensör devrelerinde tercih edilir. CMOS entegrelerin giriş empedansı çok yüksek olduğundan boşta kalan giriş bacakları gürültü kapıp hatalı tetikleme üretmemesi için mutlaka Vcc veya GND'ye bağlanmalı, montaj sırasında da statik deşarja (ESD) karşı topraklı bileklik kullanılmalıdır.",
+      "bulletPoints": [
+        "TTL (74xx): +5 V sabit besleme; 7400 (NAND), 7404 (NOT), 7408 (AND), 7432 (OR), 7486 (XOR).",
+        "CMOS (40xx): 3–15 V besleme, çok düşük statik güç tüketimi (akü/pil destekli güvenlik sistemlerine uygun).",
+        "Kullanılmayan CMOS giriş pinleri boşta bırakılırsa gürültüden hatalı alarm üretebilir.",
+        "Entegre bacak sayımında çentik/nokta üste alındığında sol alttan saat yönünün tersine 1'den başlanır."
+      ],
+      "examTip": "Pille veya aküyle uzun süre beklemede kalması gereken güvenlik sensörü devrelerinde düşük güç tüketimi nedeniyle TTL yerine CMOS entegreler tercih edilir.",
+      "commonMistakes": [
+        "74xx TTL entegreye 12 V alarm aküsü bağlayıp entegreyi yakmak.",
+        "Entegre pinlerini saat yönünde sayıp besleme ve şase uçlarını ters bağlamak."
+      ],
+      "realWorldExample": "12 V akülü bir hırsız alarm yardımcı devresinde regülatörsüz doğrudan 12 V ile çalışabilen CD4011 CMOS NAND entegresi kullanılabilir.",
+      "textDiagram": "DIP Entegre Pin Sayımı (Üstten Görünüm, Çentik Solda):\nAlt Sıra Soldan Sağa: 1..7 (7=GND)  |  Üst Sıra Sağdan Sola: 8..14 (14=Vcc)"
+    },
+    {
+      "heading": "Lojik Kapılar ve Güvenlik Devresi Uygulamaları",
+      "coreIdea": "AND, OR, NOT, NAND, NOR ve XOR kapılarıyla birden fazla sensörün aynı anda veya ayrı ayrı alarm üretmesi mantıksal olarak tasarlanır.",
+      "detailedExplanation": "Temel lojik kapılar güvenlik otomasyonunun mantıksal karar yapısını oluşturur: AND (VE) kapısı iki şartın aynı anda gerçekleşmesini ister (örneğin şifre doğru VE kart okutuldu ise kapıyı aç). OR (VEYA) kapısı birden fazla sensörden herhangi biri tetiklendiğinde alarm verir (örneğin kapı kontağı VEYA cam kırılma sensörü tetiklenirse sireni çal). NOT (DEĞİL) kapısı giriş sinyalini tersler. NAND ve NOR evrensel kapıları De Morgan kurallarıyla her türlü kombinezon devresini kurarken, XOR (Özel VEYA) kapısı iki sinyalin birbirinden farklı olup olmadığını denetleyerek şifre ve bit karşılaştırma devrelerinde kullanılır.",
+      "bulletPoints": [
+        "AND (Y = A·B): Her iki giriş 1 iken çıkış 1 -> Çift doğrulamalı güvenlik kilidi.",
+        "OR (Y = A+B): En az bir giriş 1 iken çıkış 1 -> Çoklu sensör alarm tetikleme.",
+        "NAND (Y = (A·B)') ve NOR (Y = (A+B)'): Evrensel kapılardır.",
+        "XOR (Y = A⊕B): Girişler farklıyken 1, aynıyken 0 -> Şifre/bit karşılaştırma."
+      ],
+      "examTip": "Bir alarm sisteminde 3 farklı pencere sensöründen herhangi biri açıldığında sirenin çalması isteniyorsa 3 girişli OR (VEYA) kapısı mantığı kullanılır.",
+      "commonMistakes": [
+        "Birden fazla alarm sensörünü AND kapısına bağlayıp aynı anda tüm pencereler açılmadan alarm çalmamasına yol açmak.",
+        "De Morgan kuralını yanlış uygulamak."
+      ],
+      "realWorldExample": "Kasa dairesi kapısında kart okuyucu (A) VE parmak izi (B) doğrulaması birlikte istendiğinde AND kapısı mantığı uygulanır.",
+      "textDiagram": "[Kart Okuyucu (A)] ──┐\n                      ├──► [AND Kapısı] ──► [Kapı Kilidi Aç]\n[Parmak İzi (B)] ─────┘"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "İkili (Binary) Sistem",
+      "definition": "Yalnızca 0 ve 1 basamaklarından oluşan ve sayısal elektronikte gerilim var/yok durumlarını temsil eden 2 tabanlı sayı sistemi."
+    },
+    {
+      "term": "Hexadecimal (Onaltılı) Sistem",
+      "definition": "0–9 ve A–F karakterleriyle 16 tabanında ifade edilen sayı sistemi; her basamağı 4 bite eşittir."
+    },
+    {
+      "term": "CMOS Entegre",
+      "definition": "3–15 V arası geniş gerilimle çalışabilen, çok düşük güç tüketen ve statik elektriğe duyarlı lojik entegre ailesi."
+    },
+    {
+      "term": "Evrensel Kapılar",
+      "definition": "Tek başına tüm temel lojik işlemleri (AND, OR, NOT) gerçekleştirebilen NAND ve NOR kapıları."
+    },
+    {
+      "term": "XOR (Özel VEYA)",
+      "definition": "Girişleri birbirinden farklı olduğunda 1, aynı olduğunda 0 çıkışı veren karşılaştırıcı lojik kapı."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "100110_2 ikili sayısının onlu (Decimal) karşılığı nedir?",
+      "back": "32 + 0 + 0 + 4 + 2 + 0 = 38_10."
+    },
+    {
+      "front": "12 V akü ile çalışan bir güvenlik devresinde +5 V regülatör olmadan hangi entegre ailesi doğrudan kullanılabilir?",
+      "back": "CMOS (CD40xx serisi, 3–15 V besleme aralığında çalışır)."
+    },
+    {
+      "front": "Birden fazla hırsız alarm sensöründen herhangi biri tetiklendiğinde siren çalması için hangi kapı mantığı gerekir?",
+      "back": "OR (VEYA) kapısı mantığı."
+    },
+    {
+      "front": "Hem kartlı geçiş hem de şifre doğrulandıktan sonra kapının açılması için hangi kapı mantığı gerekir?",
+      "back": "AND (VE) kapısı mantığı."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "74xx serisi TTL entegreler 12 V DC güç kaynağıyla doğrudan beslenebilir.",
+      "isTrue": false,
+      "explanation": "TTL entegreler yalnızca +5 V ile çalışır; 12 V için CMOS 40xx ailesi kullanılır."
+    },
+    {
+      "statement": "Hexadecimal sistemde 0xFF sayısı onlu sistemde 255'e eşittir.",
+      "isTrue": true,
+      "explanation": "15×16 + 15 = 240 + 15 = 255."
+    },
+    {
+      "statement": "CMOS entegrelerde kullanılmayan giriş pinlerinin boşta bırakılması gürültü ve hatalı tetiklemeye yol açar.",
+      "isTrue": true,
+      "explanation": "Boş girişler mutlaka Vcc veya GND'ye bağlanmalıdır."
+    },
+    {
+      "statement": "XOR kapısı her iki girişi de 1 olduğunda çıkışı 1 verir.",
+      "isTrue": false,
+      "explanation": "XOR kapısı girişler farklıyken 1, aynıyken (1-1 veya 0-0) 0 verir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Pille çalışan güvenlik devrelerinde düşük akım tüketimi ve 3–15 V çalışma aralığı nedeniyle ____ entegre ailesi tercih edilir.",
+      "answer": "CMOS",
+      "acceptableAnswers": [
+        "CMOS",
+        "cmos"
+      ],
+      "hint": "CD40xx serisi entegre ailesi.",
+      "explanation": "CMOS entegreler düşük güç tüketimiyle pil ömrünü uzatır."
+    },
+    {
+      "prompt": "İki şartın aynı anda gerçekleşmesini isteyen çift doğrulamalı kilit devresinde ____ (VE) kapısı kullanılır.",
+      "answer": "AND",
+      "acceptableAnswers": [
+        "AND",
+        "and",
+        "VE"
+      ],
+      "hint": "Çarpma mantığı kapısı.",
+      "explanation": "AND kapısı tüm girişler 1 olmadan çıkış vermez."
+    },
+    {
+      "prompt": "Çoklu sensörlerden herhangi biri aktif olduğunda alarm üretmek için ____ (VEYA) kapısı kullanılır.",
+      "answer": "OR",
+      "acceptableAnswers": [
+        "OR",
+        "or",
+        "VEYA"
+      ],
+      "hint": "En az bir giriş 1 ise çıkış 1.",
+      "explanation": "OR kapısı sensörlerden biri bile tetiklense alarm verir."
+    },
+    {
+      "prompt": "RFID kart numaralarını kısaltmak için kullanılan 16 tabanlı sayı sistemine ____ denir.",
+      "answer": "Hexadecimal",
+      "acceptableAnswers": [
+        "Hexadecimal",
+        "hexadecimal",
+        "onaltılı"
+      ],
+      "hint": "0–9 ve A–F karakterli sistem.",
+      "explanation": "Hexadecimal sistem 4 biti tek karakterde gösterir."
+    },
+    {
+      "prompt": "14 pinli DIP kılıf bir lojik entegrede çentik soldayken ____ numaralı pin GND, 14 numaralı pin Vcc'dir.",
+      "answer": "7",
+      "acceptableAnswers": [
+        "7",
+        "yedi"
+      ],
+      "hint": "Alt sıranın en sağındaki pin.",
+      "explanation": "Standart 14 pinli 74xx/40xx entegrelerde 7 GND, 14 Vcc'dir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "AND Kapısı",
+      "right": "Kart + Şifre birlikte doğruysa kapıyı açar",
+      "hint": "Tüm girişler 1 olmalı"
+    },
+    {
+      "left": "OR Kapısı",
+      "right": "Sensörlerden biri bile tetiklense alarm çalar",
+      "hint": "En az bir giriş 1"
+    },
+    {
+      "left": "NAND / NOR",
+      "right": "Tüm diğer kapıları üretebilen evrensel kapılar",
+      "hint": "De Morgan ile dönüşür"
+    },
+    {
+      "left": "TTL (74xx)",
+      "right": "+5 V sabit gerilimle çalışır",
+      "hint": "BJT tabanlı aile"
+    },
+    {
+      "left": "CMOS (40xx)",
+      "right": "3–15 V arası az güçle çalışır",
+      "hint": "MOSFET tabanlı aile"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Onlu sistemdeki 45 sayısının ikili (Binary) karşılığı nedir?",
+      "options": [
+        "101101",
+        "110101",
+        "100111",
+        "111001"
+      ],
+      "correctIndex": 0,
+      "explanation": "32 + 8 + 4 + 1 = 45 -> 101101_2."
+    },
+    {
+      "question": "0x2B onaltılı (Hex) sayısının onlu sistemdeki değeri kaçtır?",
+      "options": [
+        "33",
+        "43",
+        "53",
+        "211"
+      ],
+      "correctIndex": 1,
+      "explanation": "(2 × 16) + 11 = 32 + 11 = 43."
+    },
+    {
+      "question": "Bir kapının açılması için hem şifrenin doğru girilmesi (A=1) hem de güvenlik anahtarının açık olması (B=1) gerekiyorsa hangi kapı kullanılır?",
+      "options": [
+        "OR",
+        "AND",
+        "NOR",
+        "XOR"
+      ],
+      "correctIndex": 1,
+      "explanation": "İki koşulun birlikte sağlanması AND (VE) mantığıdır."
+    },
+    {
+      "question": "12 V DC alarm paneli aküsüyle doğrudan beslenecek bir lojik devrede hangi entegre ailesi seçilmelidir?",
+      "options": [
+        "74xx TTL",
+        "CD40xx CMOS",
+        "Sadece 7408",
+        "Hepsi"
+      ],
+      "correctIndex": 1,
+      "explanation": "CD40xx CMOS entegreler 3–15 V beslemeyle çalışabilir; 74xx yalnızca 5 V'ta çalışır."
+    },
+    {
+      "question": "Aşağıdaki ifadelerden hangisi De Morgan kuralına göre doğrudur?",
+      "options": [
+        "(A·B)' = A' · B'",
+        "(A·B)' = A' + B'",
+        "(A+B)' = A' + B'",
+        "A'' = A'"
+      ],
+      "correctIndex": 1,
+      "explanation": "Çarpımın değili değillerin toplamına eşittir."
+    },
+    {
+      "question": "XOR kapısının çıkışı hangi giriş durumunda 1 olur?",
+      "options": [
+        "A=0, B=0",
+        "A=1, B=1",
+        "A=1, B=0",
+        "Hiçbir zaman"
+      ],
+      "correctIndex": 2,
+      "explanation": "Girişler farklı olduğunda (1-0 veya 0-1) XOR çıkışı 1'dir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Breadboard üzerinde lojik kapı entegresiyle güvenlik devresi kurma adımlarını sıraya diziniz.",
+      "items": [
+        "Devrenin doğruluk tablosunu ve Boole ifadesini çıkarmak",
+        "Entegreyi breadboard'a yerleştirip Vcc ve GND pinlerini bağlamak",
+        "Giriş sensör/butonlarını (pull-down/up ile) ve boş CMOS girişlerini bağlamak",
+        "Çıkışa dirençli LED bağlayıp tüm giriş kombinasyonlarını test etmek"
+      ],
+      "explanation": "Tasarım -> Besleme -> Giriş/Boş pinler -> Çıkış ve test."
+    },
+    {
+      "prompt": "11010111 ikili sayısını Hexadecimal'e çevirme adımlarını sıraya koyunuz.",
+      "items": [
+        "İkili sayıyı sağdan sola 4'erli iki gruba ayırmak: [1101] ve [0111]",
+        "İlk grubu 8-4-2-1 ağırlığıyla hesaplamak: 8+4+0+1 = 13 (D)",
+        "İkinci grubu hesaplamak: 0+4+2+1 = 7",
+        "Karakterleri yan yana yazarak 0xD7 sonucunu elde etmek"
+      ],
+      "explanation": "4'erli gruplama -> Her grubun ağırlık toplamı -> Hex karakter birleştirme."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Yanlış Kapı Seçilen Güvenlik Alarmı",
+      "scenario": "Bir öğrenci ön kapı manyetik kontağı (A) ve arka pencere kontağından (B) gelen sinyalleri 7408 AND kapısına bağlayıp çıkışa siren takıyor. Hırsız sadece ön kapıyı açtığında sirenin hiç çalmadığı görülüyor.",
+      "question": "Bu mantık hatası nasıl düzeltilmelidir?",
+      "options": [
+        "AND kapısı yerine OR (VEYA) kapısı (7432) kullanılmalıdır ki sensörlerden herhangi biri tetiklendiğinde siren çalsın",
+        "XOR kapısı takılmalıdır",
+        "Besleme 12 V yapılmalıdır",
+        "GND sökülmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Çoklu alarm bölgelerinde herhangi bir bölgenin ihlali alarm üretmelidir; bu OR mantığıdır."
+    },
+    {
+      "title": "12 V Beslemede Boşta Kalan CMOS Girişi",
+      "scenario": "CD4081 CMOS AND entegresiyle kurulan devrede kullanılmayan 2. kapının giriş pinleri boşta bırakılıyor. Devre çalışırken entegrenin ısındığı ve diğer kapı çıkışlarının titrediği görülüyor.",
+      "question": "Sorunun çözümü nedir?",
+      "options": [
+        "Kullanılmayan CMOS giriş pinleri doğrudan GND veya Vcc hattına bağlanmalıdır",
+        "Entegreye 24 V verilmelidir",
+        "7408 TTL takılmalıdır",
+        "LED çıkarılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Boşta kalan CMOS girişleri parazit toplayarak kararsız osilasyon yaratır."
+    }
+  ]
+}

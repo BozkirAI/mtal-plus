@@ -1,0 +1,474 @@
+{
+  "id": "11-elektrik-elektronik-pano-atolyesi-u1",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Pano Atölyesi",
+  "subjectSlug": "pano-atolyesi",
+  "unitNumber": 1,
+  "title": "Panoyu Montaja Hazırlama",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Pano Atölyesi 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/PANO ATÖLYESİ-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "17-39",
+    "chapter": "1. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Pano Krokisi Çizimi ve TS EN 61439 Yerleşim Kuralları",
+      "coreIdea": "Elektrik panosunun ölçüleri, elektrik tesisat projesindeki şalt cihazlarının en-boy-derinlik değerlerine, enerji giriş-çıkış yönüne ve en az %15 genişleme payına göre TS EN 61439 standardı esas alınarak belirlenir.",
+      "detailedExplanation": "Elektrik enerjisinin binalara ve endüstriyel tesislere güvenli biçimde dağıtılması ve kontrol edilmesi amacıyla DKP sac veya PVC malzemeden üretilen kabinlere elektrik panosu denir. Pano montajına başlanmadan önce binanın elektrik tesisat projesi, yük listesi ve varsa özel teknik şartnameler incelenir. Kullanılacak sayaç, termik manyetik şalter, kaçak akım koruma rölesi, sigorta, kontaktör ve klemens gibi tüm şalt malzemelerin katalog ölçüleri çıkarılır ve pano iç yerleşim krokisi çizilir.\n\nStandartlara uygun bir pano yerleşim krokisinde hem dış görünüş ve boyutlar (örneğin 600x1000x125 mm) hem de kapak üzeri ve taban sacı yerleşimi net biçimde gösterilir. TS EN 61439 standardı doğrultusunda ileride yapılabilecek devre ilaveleri ve sağlıklı hava dolaşımı için pano içinde en az %15 boş alan bırakılır. Ergonomi ve işletme güvenliği gereği ölçü aletleri (ampermetre, voltmetre, multimetre) kolay okunabilecek şekilde ön kapağın üst bölümüne, faz sinyal lambaları ise ölçü aletlerinin üzerine yerleştirilir. Tesiste reaktif güç kompanzasyonu yapılacaksa kondansatör ve reaktif güç rölesi için ısı ve bakım güvenliği nedeniyle ayrı bir pano bölümü tasarlanır. Enerji giriş ve çıkış yönü (üstten veya alttan) baştan belirlenerek baralar ve ray klemensleri bu akışa uygun konumlandırılır.",
+      "bulletPoints": [
+        "Panolar kullanım ortamı ve mekanik dayanım ihtiyacına göre DKP sac veya PVC gövdeli üretilir.",
+        "Tasarım TS EN 61439 standardına göre yapılır ve ilerideki ilaveler için en az %15 boş alan bırakılır.",
+        "Ön kapakta faz sinyal lambaları en üstte, ölçü aletleri ise hemen altında göz hizasında yer alır.",
+        "Kompanzasyon ekipmanları için ısı dağılımı ve güvenlik amacıyla ayrı bir bölme ayrılır.",
+        "Kroki çiziminde dış ölçüler, kapak elemanları ve taban sacındaki şalt yerleşimi ölçekli gösterilir."
+      ],
+      "examTip": "Sınavlarda pano tasarım standardı sorulduğunda TS EN 61439, zorunlu yedek boşluk oranı sorulduğunda en az %15 ifadesini arayın.",
+      "commonMistakes": [
+        "Pano boyutunu sadece mevcut elemanların toplam genişliğine göre seçip %15 genişleme ve kablo dönüş payını unutmak.",
+        "Ölçü aletlerini kapağın alt kısmına yerleştirip faz sinyal lambalarını ölçü aletlerinin altına koymak.",
+        "Enerji giriş-çıkış yönünü kroki aşamasında belirlemeden klemens ve bara yerleşimi yapmak."
+      ],
+      "realWorldExample": "Kurulu gücü 20 kW olan üç fazlı bir atölye panosunda 600x1000x125 mm ölçülerindeki DKP sac gövdenin üst kapağına L1-L2-L3 faz lambaları ve analizör yerleştirilir; alt sıraya giriş-çıkış ray klemensleri, orta sıralara ana şalter, kaçak akım rölesi ve linye sigortaları dizilir, sağ alt köşede %15 yedek ray boşluğu bırakılır.",
+      "textDiagram": "+---------- PANO KAPAĞI (600x1000x125 mm) ----------+\n|   (o) L1     (o) L2     (o) L3   <-- Sinyal Lamb. |\n|   [  Voltmetre  ]  [ Ampermetre ] <-- Ölçü Aleti  |\n+---------------------------------------------------+\n|  [=== Kablo Kanalı ===]                           |\n|  [Ana Şalter][KAR][F1][F2][F3][F4][ %15 Boş Alan] |\n|  [=== Kablo Kanalı ===]                           |\n|  [Klemens Grubu: L1 L2 L3 N PE | Çıkış Linyeleri] |\n+---------------------------------------------------+"
+    },
+    {
+      "heading": "Pano İçi Kablo Kanalları ve DIN Raylarının Özellikleri",
+      "coreIdea": "Yarıklı PVC kablo kanalları iletkenleri düzenleyip havalandırırken, TS35x7,5 başta olmak üzere standart DIN rayları şalt cihazlarının taban sacına hızlı ve modüler biçimde monte edilmesini sağlar.",
+      "detailedExplanation": "Pano içi kablolamanın düzenli, izlenebilir ve güvenli olması için kenarları aralıklı yarıklarla üretilmiş PVC pano tipi kablo kanalları kullanılır. Kanal kenarlarındaki bu yarıklar kabloların klemenslere, sigortalara ve kontaktörlere düzgün biçimde dallanmasına olanak tanır; aynı zamanda iletken demeti içinde hava dolaşımı sağlayarak ısınmayı önler. Pano kanalları hafiftir, korozyona uğramaz, esnek yapısı sayesinde kapağı defalarca açılıp kapanabilir ve yangın sırasında zehirli gaz salgılamayan (alev geciktirici) özellikte üretilir. Kanal kesiti (genişlik x yükseklik, örneğin 25x40 mm veya 40x60 mm) içerisinden geçecek kablo yoğunluğuna göre seçilir.\n\nŞalt malzemelerini (sigorta, kaçak akım rölesi, kontaktör, ray klemensi) taşıyan profillere ray (DIN rayı) denir. Çinko kaplı galvaniz çelik, paslanmaz çelik veya alüminyumdan delikli ya da deliksiz üretilen rayların ölçüleri uluslararası standartlara sahiptir. Endüstride en yaygın tip genişliği 35 mm, yüksekliği 7,5 mm olan TS35x7,5 (şapka tipi) raydır. Ağır cihazlarda TS35x15, eski veya özel klemenslerde TS32 (G tipi) ve küçük yardımcı röle/klemenslerde TS15x5 ray tercih edilir. Kablo bağlantısını kolaylaştırmak için rayları taban sacından açılı biçimde yükselten parçalara ray taşıyıcı denir.",
+      "bulletPoints": [
+        "Kablo kanallarındaki yan yarıklar hem kablo çıkışını kolaylaştırır hem de havalandırma ile ısınmayı azaltır.",
+        "Kanal seçimi içerisinden geçecek toplam kablo yoğunluğuna göre genişlik (A) ve yükseklik (B) esas alınarak yapılır.",
+        "TS35x7,5 en yaygın ray tipidir; diğer standart tipler TS35x15, TS32 ve TS15x5'tir.",
+        "Raylar galvaniz çelik, paslanmaz çelik veya alüminyumdan delikli ya da deliksiz olarak üretilir.",
+        "Ray taşıyıcıları, rayı taban sacından açılı yükselterek alt klemens bağlantılarında erişim kolaylığı sağlar."
+      ],
+      "examTip": "TS35x7,5 kodunda ilk sayı (35 mm) ray genişliğini, ikinci sayı (7,5 mm) ray yüksekliğini gösterir; bu standart tip en sık sorulan ray ölçüsüdür.",
+      "commonMistakes": [
+        "Kablo yoğunluğu yüksek bir panoda dar kesitli kanal seçerek kapağın kapanmamasına ve kablo ısınmasına yol açmak.",
+        "Kullanılacak klemens veya sigorta ayağına uygun olmayan ray profili (örneğin TS35 yerine TS15) takmak."
+      ],
+      "realWorldExample": "Bir kumanda panosunda 24 adet 2,5 mm² NYAF iletkenin geçeceği yatay hatta 40x60 mm yarıklı PVC kanal seçilir; linye sigortaları TS35x7,5 galvaniz delikli raya dizilirken, alt taraftaki klemens rayı kablolama kolaylığı için 45° açılı ray taşıyıcı ile yükseltilir.",
+      "textDiagram": "  Yarıklı PVC Kanal          TS35x7,5 DIN Rayı Kesiti\n  | | | | | | | |            ___                ___\n  |_|_|_|_|_|_|_| B          |  |______________|  | 7,5 mm\n  |_____________|            |<----- 35 mm ------>|\n        A"
+    },
+    {
+      "heading": "Kanal ve Rayların Ölçülendirilmesi, Kesilmesi ve Montajı",
+      "coreIdea": "Kanal ve raylar yerleşim krokisine göre hassas ölçülüp uygun kesicilerle çapaksız kesilir, taban sacında işaretlendikten sonra sac vida veya matkap uçlu vida ile sabitlenir.",
+      "detailedExplanation": "Fabrikadan standart boylarda (genellikle 2 metre) gelen kablo kanalları ve DIN rayları, pano taban sacı ölçülerine göre kesilerek hazırlanır. Seri üretimde yüksek hız ve düzgün kesim için üzerinde ölçü cetveli bulunan kollu kanal kesiciler ve ray kesme aparatları kullanılır; küçük atölyelerde ise kanal kesme makası veya mengenede sıkıştırılarak kullanılan demir testeresi tercih edilir. Kesim sonrasında kanal veya ray kenarında kalan metal/plastik çapaklar mutlaka kontrol edilip temizlenmelidir; aksi hâlde keskin kenarlar kablo yalıtımını zedeleyebilir.\n\nMontaj aşamasında kesilen kanal ve raylar krokiye uygun şekilde taban sacına geçici olarak oturtulur ve montaj deliklerinden işaretleme yapılır. Klasik sac vida kullanılacaksa işaretli noktalar uygun çaplı matkap ucuyla delinir. Günümüzde zaman tasarrufu sağlayan matkap uçlu vidalar kendi deliğini açıp aynı anda vidalama yapabildiği için ön delme gerektirmez; şarjlı sıkma aleti ile dik ve kontrollü biçimde sıkılır. Hafif kablolama uygulamalarında arkasındaki koruyucu bandı açılarak doğrudan yapıştırılan kendinden yapışkanlı kablo kanalları da kullanılabilir, ancak yüksek titreşimli veya sıcak ortamlarda mekanik vidalama şarttır.",
+      "bulletPoints": [
+        "Kanal kesiminde kanal kesme makası veya kollu kanal kesici; ray kesiminde ray kesici veya demir testeresi kullanılır.",
+        "Demir testeresiyle kesim yapılırken kanal veya ray mutlaka mengene ile güvenli biçimde sabitlenmelidir.",
+        "Kesim sonrası oluşan çapaklar kablo izolasyonunu kesmemesi için eğe ile temizlenir.",
+        "Matkap uçlu vida, taban sacında ön delik açmadan delme ve vidalama işlemini tek adımda gerçekleştirir.",
+        "Montajda iş eldiveni ve koruyucu gözlük takılarak delme-kesme güvenliği sağlanır."
+      ],
+      "examTip": "Kollu ray/kanal kesicilerin kendi ölçü cetveli vardır; küçük atölyelerde ray kesimi için kullanılan temel el aleti ise demir testeresidir.",
+      "commonMistakes": [
+        "Rayı mengenede sabitlemeden kesmeye çalışarak eğri kesim ve iş kazası riski oluşturmak.",
+        "Kesilen metal rayın keskin çapaklarını almadan montaja geçip kablo yalıtımını çizmek.",
+        "Matkap uçlu vidayı tornavida ile zorlayarak sıkmaya çalışmak (şarjlı sıkma aleti gerekir)."
+      ],
+      "realWorldExample": "500 mm genişliğindeki bir montaj plakasına 440 mm boyunda TS35x7,5 ray monte edilirken kollu ray kesicinin cetveli 440 mm'ye sabitlenir, tek hamlede çapaksız kesilir, su terazisiyle yatay hizalanır ve şarjlı tornavida ile 4,2x13 mm matkap uçlu vidalarla sabitlenir.",
+      "textDiagram": "Ölçü Al (Kroki) -> İşaretle -> Mengene / Kesici -> Çapak Temizle\n       |\n       v\nTaban Sacına Oturt -> Delik İşaretle -> Matkap Uçlu Vida ile Sabitle"
+    },
+    {
+      "heading": "Ray Klemensleri, Besleme Dağıtım Baraları ve Bağlantı Elemanları",
+      "coreIdea": "Ray klemensleri cihazlar ile saha alıcıları arasında güvenli geçiş sağlar; nötr barası gövdeden izolatörle ayrılırken topraklama barası doğrudan pano gövdesine bağlanır.",
+      "detailedExplanation": "Pano içindeki kontaktör, sigorta ve şalterlerin kendi aralarındaki veya pano dışındaki alıcılarla bağlantısını düzenli kılan yalıtkan gövdeli elemanlara ray klemensi denir. Klemens kesiti bağlanacak iletkenin kesitine (örneğin 2,5 mm², 4 mm², 6 mm²) ve ray ayağına göre seçilir. Bağlantı tekniğine göre vidalı ve yaylı olmak üzere ikiye ayrılır: Vidalı klemenslerde iletken tornavida ile sıkılırken, yaylı klemenslerde yay mekanizması tornavida ile açılarak iletken kıstırılır ve titreşime karşı gevşeme önlenip işçilikten tasarruf edilir.\n\nBesleme dağıtım baraları bakır veya alüminyumdan imal edilir ve kutup sayısı, kablo adedi ile anma akımına göre seçilir. Çok önemli bir güvenlik kuralı olarak metal panolar iletken olduğundan nötr barası (mavi başlıklı) gövdeye mutlaka mesnet izolatörleri ile yalıtılarak bağlanır. Topraklama barası (sarı veya yeşil başlıklı) ise pano gövdesinin de topraklanması için doğrudan gövdeye bağlanır; eğer izoleli topraklama barası kullanılmışsa baradan pano gövdesine ayrıca topraklama iletkeni çekilmelidir. Mekanik sabitlemede metrik/sac/matkap uçlu vidalar, somunla (altı köşe, flanşlı, kelebek, taçlı vb.) kullanılan cıvatalar ve yüzey basıncını yayıp gevşemeyi önleyen rondelalar (düz, tırtıklı, yaylı, ondüle) DIN/EN/TS normlarına uygun seçilir.",
+      "bulletPoints": [
+        "Vidalı klemenslerde sıkma vida ile, yaylı klemenslerde ise yay baskısıyla yapılır; klemens dışına açık iletken taşmamalıdır.",
+        "Nötr barası mavi başlıklı olup metal gövdeye mutlaka izolatör üzerinden bağlanır.",
+        "Topraklama barası sarı/yeşil başlıklıdır ve doğrudan gövdeye bağlanır; izoleliyse gövdeye köprü iletkeni atılır.",
+        "Cıvataları vidalardan ayıran temel özellik somunla birlikte kullanılmaları ve anahtarla daha yüksek sıkma sağlamalarıdır.",
+        "Pullar (rondela: düz, tırtıklı, yaylı, ondüle) sıkma basıncını dağıtır ve titreşimle gevşemeyi engeller."
+      ],
+      "examTip": "Nötr barası = mavi başlık + izolatörlü montaj; Topraklama barası = sarı/yeşil başlık + gövdeye direkt irtibat ayrımı klasik sınav sorusudur.",
+      "commonMistakes": [
+        "Nötr barasını izolatör kullanmadan doğrudan sac gövdeye vidalayarak kaçak akım rölesinin sürekli açmasına neden olmak.",
+        "Klemens kesitinden kalın kablo takıp tellerin bir kısmını keserek kesit düşürmek veya açık bakırı dışarıda bırakmak.",
+        "Titreşimli pano bağlantılarında yaylı veya tırtıklı rondela kullanmadan yalnızca düz cıvata-somun sıkmak."
+      ],
+      "realWorldExample": "Bir dağıtım panosunda 3 faz + nötr + toprak girişinde 4 kutuplu 125 A modüler besleme dağıtım barası raya takılır; 12 adet mavi nötr iletkeni izolatörlü nötr barasında, 12 adet sarı-yeşil PE iletkeni ise doğrudan taban sacına cıvatalanan topraklama barasında toplanır.",
+      "textDiagram": "  [Nötr Barası (Mavi)] ===[İzolatör]===| PANO GÖVDESİ (Sac)\n                                       |\n  [Toprak Barası (Sarı/Yeşil)] ========| (Doğrudan Elektriksel Temas)"
+    },
+    {
+      "heading": "Pano Kapağı Üzerine Sinyal Lambalarının Montajı",
+      "coreIdea": "Sinyal lambaları devrelerin enerjili, devrede veya arıza durumunu ışıkla bildirir; kapağa uygun çapta delik açılarak monte edilir ve birer uçları nötre, diğer uçları sigorta çıkışlarından fazlara bağlanır.",
+      "detailedExplanation": "Sinyal lambaları elektrik panolarında fazların varlığını veya motorların çalışıyor/duruyor/arıza durumlarını operatöre görsel olarak bildiren elemanlardır. Kırmızı, sarı, yeşil, mavi ve beyaz renklerde üretilen lambaların ışık kaynağı LED, neon veya akkor telli olabilir; besleme gerilimleri ise devrenin yapısına göre 220 V AC veya 24 V AC/DC seçilir. Mekanik montajda renkli lens kısmı pano kapağının ön yüzünde, kablo bağlantı klemenslerini taşıyan gövde ve tespit somunu ise kapağın arka yüzünde kalır.\n\nMontaj öncesi sinyal lambasının montaj çapı (genellikle Ø22 mm) kumpas veya cetvelle ölçülür ve pano kapağı üzerinde hizalı biçimde işaretlenir. Sac delme işlemi matkap (kademeli matkap ucu), hidrolik/mekanik panç veya üretim aşamasında CNC tezgâhı ile yapılır; delik kenarındaki çapaklar mutlaka eğe ile temizlenir. Ardından lambanın arka somunu sökülür, gövde delikten geçirilir ve somun tekrar sıkılarak sabitlenir. Elektriksel bağlantıda faz lambalarının birer ucu köprülenerek nötr (N) hattına, diğer uçları ise koruma sigortalarının çıkışından L1, L2 ve L3 fazlarına bağlanır. Kapak ön yüzüne lambanın görevi, iç yüzüne ise projedeki kodu (örneğin H1, H2, H3) yazılır.",
+      "bulletPoints": [
+        "Pano kapağı delinirken matkap, panç veya seri üretimde CNC tezgâhı kullanılır; demir testeresi kullanılmaz.",
+        "Delme sonrası sac kenarındaki çapaklar eğe ile alınır, ardından lamba gövdesi arka somunla sabitlenir.",
+        "Sinyal lambalarının birer ucu kendi arasında köprülenerek nötre, diğer uçları sigorta üzerinden fazlara bağlanır.",
+        "Sinyal lambaları 220 V AC veya 24 V AC/DC besleme seçenekleriyle LED, neon ya da akkor tipte üretilir.",
+        "Ön kapakta lambanın işlevi (L1, Çalışıyor, Arıza), iç kapakta ise projedeki sembol kodu belirtilir."
+      ],
+      "examTip": "Faz sinyal lambaları doğrudan faz barasına değil, mutlaka sigorta çıkışına bağlanır ve diğer uçları nötr hattında birleştirilir.",
+      "commonMistakes": [
+        "Faz sinyal lambalarını sigortasız doğrudan ana baradan besleyerek kısa devre hâlinde yangın riski oluşturmak.",
+        "24 V AC/DC beslemeli bir sinyal lambasını yanlışlıkla 220 V AC faz-nötr hattına bağlayıp yakmak.",
+        "Delik açıldıktan sonra çapakları eğelemeden montaj yapmak ve kapağa giden kabloları keskin sac kenarına sürttürmek."
+      ],
+      "realWorldExample": "Üç fazlı bir pano kapağına Ø22 mm panç ile eşit aralıklı 3 delik açılıp eğelenir; kırmızı, sarı ve yeşil LED faz lambaları yerleştirilir. Her lamba 2 A'lik koruma sigortası üzerinden L1, L2 ve L3 fazlarından beslenir ve X2 uçları köprülenerek mavi nötr barasına bağlanır.",
+      "textDiagram": "  L1 ---[Sigorta F1]---(X1)(H1)(X2)---+\n  L2 ---[Sigorta F2]---(X1)(H2)(X2)---+---> N (Nötr Barası)\n  L3 ---[Sigorta F3]---(X1)(H3)(X2)---+"
+    },
+    {
+      "heading": "Kaçak Akım Rölesi, Giriş ve Linye Sigortaları ile Sigorta Barası Montajı",
+      "coreIdea": "Kaçak akım rölesi kaçak akımlara karşı insan hayatını ve tesisi korurken, giriş ve linye sigortaları aşırı akım ile kısa devrelere karşı devreyi açar; çoklu sigorta beslemesi sigorta barası ve ray klemensleriyle tamamlanır.",
+      "detailedExplanation": "Kaçak akım koruma rölesi (KAR), faz ve nötr iletkenlerinden geçen akımların vektörel toplamındaki dengesizliği (toprağa kaçak akımı) algılayarak devreyi açan koruma elemanıdır. Sigortalar ise devrede meydana gelen aşırı yük akımlarına ve kısa devrelere karşı devreyi keser. Panolarda enerjinin ilk girdiği ve alt devreleri besleyen sigortaya giriş (ana) sigortası, doğrudan aydınlatma veya priz gibi alıcı hatlarını besleyen sigortalara ise linye sigortası denir. Hem kaçak akım röleleri hem de otomatik sigortalar TS35x7,5 DIN rayına geçmeli olarak takılır; raydan sökülmek istendiğinde alt kısmındaki kilitleme klipsi düz tornavida ile aşağı çekilerek çıkarılır.\n\nYan yana dizilen çok sayıda sigortanın giriş uçlarını kablo köprüleriyle uğraşmadan hızlı, düşük temas dirençli ve düzenli beslemek için sigorta baraları (tarak bara) kullanılır. Sigorta baraları 1, 2, 3 veya 4 fazlı üretilir ve kataloglarda akım kapasitesi, uzunluğu ve modül sayısıyla tanımlanır (örneğin 100 A, 53 cm, trifaze, 10 modül). Gereken sigorta adedine göre demir testeresi ile kesilip sigorta giriş terminallerine oturtularak sıkılır. Panodaki tüm giriş kaçak akım rölesi ve çıkış linye sigortaları dış devreye mutlaka ray klemensleri (giriş L1-L2-L3 ve alıcı besleme klemensleri) üzerinden bağlanır; kablo soyma boyu klemens dışına çıplak bakır taşmayacak şekilde ayarlanır.",
+      "bulletPoints": [
+        "Kaçak akım rölesi toprak kaçağını algılayarak devreyi açar; sigortalar aşırı akım ve kısa devre koruması yapar.",
+        "Giriş (ana) sigortası linye sigortalarını, linye sigortaları ise doğrudan alıcı hatlarını besler.",
+        "Sigorta ve KAR raydan sökülürken zorlanmaz; altındaki klips tornavida ile gevşetilerek çıkarılır.",
+        "Sigorta baraları 1, 2, 3 veya 4 fazlı olup gereken modül sayısı kadar demir testeresi ile kesilerek takılır.",
+        "Sigorta ve KAR çıkışları dış alıcılarla doğrudan değil, etiketlenmiş ray klemensleri aracılığıyla irtibatlandırılır."
+      ],
+      "examTip": "Sigorta barası katalog bilgisindeki 'modül sayısı', baraya kaç adet sigorta kutbunun bağlanabileceğini gösterir.",
+      "commonMistakes": [
+        "Raya takılı otomatik sigortayı alt klipsini tornavida ile açmadan zorlayarak tırnağını kırmak.",
+        "Sigorta barasını kestikten sonra kesim ucundaki yalıtım kapağını takmayı unutup çıplak bakır uç bırakmak.",
+        "Alıcı kablolarını ray klemensi yerine doğrudan linye sigortasına bağlayarak pano bakım ve ölçüm standardını bozmak."
+      ],
+      "realWorldExample": "Bir atölye panosunda 4x40 A 30 mA kaçak akım rölesinin çıkışı 3 fazlı 63 A sigorta barasıyla 6 adet tek fazlı 16 A linye sigortasına dengeli dağıtılır; her linye sigortasının çıkışı 2,5 mm² kabloyla sırasıyla X1..X6 alıcı besleme ray klemenslerine taşınır.",
+      "textDiagram": "[Giriş Klemensi L1,L2,L3,N] -> [Ana Sigorta] -> [Kaçak Akım Rölesi]\n                                                      |\n                          +====[Sigorta Barası (Tarak)]====+\n                          |            |            |      |\n                        [F1]         [F2]         [F3]   [F4]\n                          |            |            |      |\n                   [Alıcı Besleme Ray Klemensleri: X1..X4]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Elektrik Panosu",
+      "definition": "Elektrik enerjisinin binalara veya tesislere güvenli biçimde dağıtılması ve kontrol edilmesi amacıyla şalt malzemelerinin toplandığı DKP sac veya PVC kabin.",
+      "note": "TS EN 61439 standardına uygun olarak tasarlanır."
+    },
+    {
+      "term": "Pano İç Yerleşim Krokisi",
+      "definition": "Panonun dış boyutlarını, kapak üzeri elemanlarını ve taban sacı içindeki tüm şalt malzemelerinin yerleşimini ölçekli olarak gösteren teknik çizim.",
+      "note": "En az %15 yedek boş alan içermelidir."
+    },
+    {
+      "term": "Kablo Kanalı",
+      "definition": "Pano içindeki kabloları düzenli biçimde bir arada tutan, koruyan, yan yarıklarıyla çıkış ve havalandırma sağlayan PVC eleman.",
+      "note": "Korozyona dayanıklı ve alev geciktirici özellikte üretilir."
+    },
+    {
+      "term": "DIN Rayı (TS35x7,5)",
+      "definition": "Sigorta, kontaktör, kaçak akım rölesi ve ray klemensi gibi şalt cihazlarının geçmeli olarak monte edildiği 35 mm genişlik ve 7,5 mm yükseklikteki standart metal profil.",
+      "note": "Diğer yaygın tipler TS35x15, TS32 ve TS15x5'tir."
+    },
+    {
+      "term": "Ray Taşıyıcı",
+      "definition": "DIN raylarını taban sacından belirli bir açıyla veya yükseklikle ayırarak kablolama erişimini kolaylaştıran montaj aparatı.",
+      "note": "Özellikle alt sıradaki klemens raylarında sık kullanılır."
+    },
+    {
+      "term": "Ray Klemensi",
+      "definition": "Pano içi şalt cihazlarının kendi aralarında veya pano dışındaki alıcılarla güvenli bağlantısını sağlayan, raya monte edilen yalıtkan gövdeli bağlantı elemanı.",
+      "note": "Vidalı ve yaylı olmak üzere iki bağlantı tipine sahiptir."
+    },
+    {
+      "term": "Besleme Dağıtım Barası",
+      "definition": "Panolarda faz, nötr veya topraklama hatlarını birden fazla çıkışa düzenli ve yüksek akım kapasitesiyle dağıtan bakır veya alüminyum iletken blok.",
+      "note": "Nötr barası izolatörlü (mavi), topraklama barası gövdeye bağlı (sarı/yeşil) olur."
+    },
+    {
+      "term": "Rondela (Pul)",
+      "definition": "Cıvata veya somun ile bağlanan yüzey arasına konularak sıkma basıncını yayan, yüzey hasarını ve titreşim kaynaklı gevşemeyi önleyen halka biçimli parça.",
+      "note": "Düz, tırtıklı, yaylı ve ondüle çeşitleri bulunur."
+    },
+    {
+      "term": "Sigorta Barası",
+      "definition": "Giriş sigortasından alınan enerjiyi kablo köprüsüne gerek kalmadan yan yana dizili linye sigortalarına dağıtan modüler tarak tipi bara.",
+      "note": "1, 2, 3 ve 4 fazlı olarak üretilir; gereken modül sayısına göre kesilebilir."
+    },
+    {
+      "term": "Linye Sigortası",
+      "definition": "Giriş (ana) sigortasından aldığı enerjiyi doğrudan aydınlatma, priz veya makine gibi alıcı hatlarına aktaran ve hattı aşırı akım/kısa devreden koruyan sigorta.",
+      "note": "Çıkışları ray klemensleri üzerinden sahaya verilir."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Pano iç yerleşim planı hazırlanırken ileride yapılacak ilaveler için en az yüzde kaç boş alan bırakılmalıdır?",
+      "back": "En az %15 boş alan bırakılmalıdır.",
+      "hint": "TS EN 61439 pano tasarım kuralları",
+      "tag": "Standart"
+    },
+    {
+      "front": "Endüstride en yaygın kullanılan DIN rayı kodu nedir ve bu sayılar neyi ifade eder?",
+      "back": "TS35x7,5 rayıdır; 35 mm genişliği, 7,5 mm yüksekliği ifade eder.",
+      "hint": "Şapka tipi standart ray",
+      "tag": "Malzeme"
+    },
+    {
+      "front": "Pano tipi PVC kablo kanallarının kenarlarındaki yarıkların iki temel görevi nedir?",
+      "back": "1) Kabloların cihazlara ve klemenslere kolayca çıkıp bağlanmasını sağlamak, 2) Kabloları havalandırarak ısınmayı önlemek.",
+      "hint": "Bağlantı kolaylığı ve termal yönetim",
+      "tag": "Kablo Kanalı"
+    },
+    {
+      "front": "Nötr barası ile topraklama barasının metal pano gövdesine montaj farkı nedir?",
+      "back": "Nötr barası (mavi) gövdeden izolatörle yalıtılarak bağlanır; topraklama barası (sarı/yeşil) doğrudan pano gövdesine bağlanır.",
+      "hint": "Gövdenin iletken olması",
+      "tag": "Güvenlik"
+    },
+    {
+      "front": "Cıvatayı vidadan ayıran en belirgin yapısal ve montaj özelliği nedir?",
+      "back": "Cıvata, üzerine delik açılan parçaları sökülebilir şekilde birleştirmek için genellikle somun ile birlikte kullanılır ve anahtarla daha sağlam sıkılır.",
+      "hint": "Yardımcı bağlantı elemanları",
+      "tag": "Mekanik"
+    },
+    {
+      "front": "Pano kapağında sinyal lambaları ile ölçü aletlerinin konumu nasıl olmalıdır?",
+      "back": "Ölçü aletleri kolay okunması için ön kapağın üst bölümüne, faz sinyal lambaları ise ölçü aletlerinin üzerine yerleştirilir.",
+      "hint": "Ergonomi ve görünürlük",
+      "tag": "Yerleşim"
+    },
+    {
+      "front": "Sinyal lambaları için pano kapağı hangi araçlarla delinir ve delme sonrası ne yapılır?",
+      "back": "Matkap, panç veya CNC tezgâhı ile delinir; delme sonrası oluşan çapaklar eğe ile temizlenir.",
+      "hint": "Sac işleme",
+      "tag": "Montaj"
+    },
+    {
+      "front": "Raya takılı bir sigorta veya kaçak akım rölesi raydan nasıl çıkarılır?",
+      "back": "Malzemenin alt kısmında bulunan kilitleme klipsi düz tornavida yardımıyla gevşetilerek raydan çıkarılır.",
+      "hint": "Zorlamadan söküm",
+      "tag": "Montaj"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Pano iç yerleşim krokisinde panoya konulacak malzemelerin yerleşimi, dış boyutlar ve kapak elemanları gösterilir.",
+      "isTrue": true,
+      "explanation": "Yerleşim krokisi hem dış ölçüleri hem kapak üzeri elemanları hem de iç şalt malzemelerinin yerleşimini gösterir."
+    },
+    {
+      "statement": "Kablo kanallarındaki yan yarıklar kabloların havalandırılmasını sağlayarak oluşabilecek ısınmaları önler.",
+      "isTrue": true,
+      "explanation": "Yarıklı yapı hem kablo dallanmasını kolaylaştırır hem de hava sirkülasyonu ile ısınmayı azaltır."
+    },
+    {
+      "statement": "Yaylı ray klemenslerinde kablo bağlantısı tornavida ile vida sıkılarak yapılır.",
+      "isTrue": false,
+      "explanation": "Yaylı klemenslerde vida bulunmaz; yay mekanizması tornavida ile esnetilerek kablo sıkıştırılır."
+    },
+    {
+      "statement": "Sinyal lambaları için pano kapağını delme işleminde demir testeresi kullanılır.",
+      "isTrue": false,
+      "explanation": "Dairesel delik açmak için matkap, panç veya CNC tezgâhı kullanılır; demir testeresi düz kesim (ray/bara) içindir."
+    },
+    {
+      "statement": "Metal panolarda nötr barası doğrudan pano gövdesine temas edecek şekilde monte edilmelidir.",
+      "isTrue": false,
+      "explanation": "Nötr barası gövdeden izolatörlerle yalıtılmalıdır; doğrudan gövdeye bağlanan bara topraklama barasıdır."
+    },
+    {
+      "statement": "Matkap uçlu vidalar taban sacında ön delik açmaya gerek kalmadan hem delme hem vidalama işlemini aynı anda yapar.",
+      "isTrue": true,
+      "explanation": "Sivri matkap ucu sacı delerken vida dişleri aynı anda sabitleme işlemini gerçekleştirir."
+    },
+    {
+      "statement": "Pano tasarımında ilerideki ilaveler için en az %15 boş alan bırakılması gerekir.",
+      "isTrue": true,
+      "explanation": "TS EN 61439 esaslarına göre genişleme ve soğutma payı için en az %15 boş alan zorunludur."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Silindirik veya konik bir düz yüzeye helis biçiminde açılmış dişlerden oluşan bağlantı elemanına ____ denir.",
+      "answer": "vida",
+      "acceptableAnswers": ["vida", "Vida"],
+      "hint": "Metrik, sac ve matkap uçlu çeşitleri vardır.",
+      "explanation": "Vida, helisel dişli yapısı sayesinde parçaları birbirine sabitleyen temel bağlantı elemanıdır."
+    },
+    {
+      "prompt": "Sigortalar pano yerleşim krokisinde gösterildiği şekilde standart ____ üzerine geçmeli olarak monte edilir.",
+      "answer": "raylara",
+      "acceptableAnswers": ["raylara", "ray", "DIN rayı", "DIN rayına"],
+      "hint": "En yaygın tipi TS35x7,5'tir.",
+      "explanation": "Sigortalar ve kaçak akım röleleri TS35x7,5 gibi DIN raylarına geçmeli olarak takılır."
+    },
+    {
+      "prompt": "Seri imalatın olmadığı küçük atölyelerde DIN raylarının ve sigorta baralarının kesilmesinde ____ kullanılır.",
+      "answer": "demir testeresi",
+      "acceptableAnswers": ["demir testeresi", "Demir testeresi", "demir testere"],
+      "hint": "Mengene ile birlikte kullanılan manuel kesici alet.",
+      "explanation": "Kollu ray kesicinin bulunmadığı atölyelerde raylar mengenede sıkıştırılıp demir testeresi ile kesilir."
+    },
+    {
+      "prompt": "Somun ve cıvata ile makine parçası arasında basıncı yayıp gevşemeyi önleyen halka biçimli elemana ____ denir.",
+      "answer": "rondela",
+      "acceptableAnswers": ["rondela", "pul", "Rondela", "Pul"],
+      "hint": "Düz, tırtıklı, yaylı ve ondüle tipleri vardır.",
+      "explanation": "Rondela (pul), sıkma kuvvetini geniş yüzeye dağıtır ve titreşimle gevşemeyi engeller."
+    },
+    {
+      "prompt": "Pano tasarımında kablo ve şalt cihazı ilaveleri için en az ____ oranında boş alan bırakılmalıdır.",
+      "answer": "%15",
+      "acceptableAnswers": ["%15", "yüzde 15", "15"],
+      "hint": "On beş yüzdelik pay.",
+      "explanation": "TS EN 61439 kurallarına göre pano içi yerleşimde en az %15 yedek alan ayrılır."
+    },
+    {
+      "prompt": "Panolarda mavi izolasyon başlıklı bara ____ barası olarak, sarı veya yeşil başlıklı bara ise topraklama barası olarak kullanılır.",
+      "answer": "nötr",
+      "acceptableAnswers": ["nötr", "Nötr"],
+      "hint": "N harfi ile gösterilen dönüş hattı.",
+      "explanation": "Renk kodlamasına göre nötr barası mavi, topraklama barası sarı/yeşil başlıklıdır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "TS35x7,5",
+      "right": "Endüstride en yaygın kullanılan 35 mm genişlikli DIN rayı",
+      "hint": "Şapka tipi ray"
+    },
+    {
+      "left": "Sigorta Barası",
+      "right": "Giriş enerjisini kablosuz olarak yan yana sigortalara dağıtan modüler eleman",
+      "hint": "Tarak bara"
+    },
+    {
+      "left": "Ray Taşıyıcı",
+      "right": "Rayı taban sacından açılı yükselterek kablolamayı kolaylaştıran parça",
+      "hint": "Eğimli yükseltici"
+    },
+    {
+      "left": "Nötr Barası",
+      "right": "Mavi başlıklı ve metal gövdeye izolatörle bağlanan bara",
+      "hint": "Gövdeden yalıtılır"
+    },
+    {
+      "left": "Topraklama Barası",
+      "right": "Sarı/yeşil başlıklı ve doğrudan pano gövdesine bağlanan bara",
+      "hint": "Gövde eşpotansiyeli"
+    },
+    {
+      "left": "Yaylı Rondela",
+      "right": "Titreşim altında cıvata-somun bağlantısının gevşemesini önleyen pul",
+      "hint": "Mekanik kilitleme"
+    },
+    {
+      "left": "Panç",
+      "right": "Pano kapağında sinyal lambası için dairesel delik açan alet",
+      "hint": "Sac delme"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Giriş sigortasından alınan enerjinin kablo köprüsüne ihtiyaç duymadan hızlı bir şekilde diğer sigortalara dağıtılmasını sağlayan malzemeye ne ad verilir?",
+      "options": ["Kablo kanalı", "Sigorta barası", "Ray klemensi", "Topraklama barası"],
+      "correctIndex": 1,
+      "explanation": "Sigorta barası (tarak bara), girişten alınan fazları kablo köprüsü olmadan modüler biçimde yan yana sigortalara dağıtır."
+    },
+    {
+      "question": "Cıvataları vidalardan ayıran ve genellikle cıvatalar ile birlikte kullanılan pano içi yardımcı bağlantı elemanı aşağıdakilerden hangisidir?",
+      "options": ["Rondela", "Klemens", "Somun", "Ray taşıyıcı"],
+      "correctIndex": 2,
+      "explanation": "Cıvatalar, üzerine diş açılmış delikli somunlarla birlikte kullanılmaları yönüyle vidalardan ayrılır."
+    },
+    {
+      "question": "Pano içindeki kabloları düzenli bir şekilde bir arada tutan, korunmasını, havalandırılmasını ve takip edilmesini sağlayan malzeme aşağıdakilerden hangisidir?",
+      "options": ["DIN rayı", "Kablo kanalı", "Sigorta barası", "Mesnet izolatörü"],
+      "correctIndex": 1,
+      "explanation": "Yarıklı PVC kablo kanalı kabloları bir arada tutar, korur, takip edilmesini kolaylaştırır ve havalandırır."
+    },
+    {
+      "question": "TS EN 61439 standardına uygun pano iç yerleşim krokisinde aşağıdakilerden hangisi YANLIŞTIR?",
+      "options": [
+        "İlerideki ilaveler için en az %15 boş alan bırakılır.",
+        "Ölçü aletleri ön kapağın üst bölümüne yerleştirilir.",
+        "Faz sinyal lambaları ölçü aletlerinin altına yerleştirilir.",
+        "Kompanzasyon malzemeleri için ayrı bir bölüm tasarlanır."
+      ],
+      "correctIndex": 2,
+      "explanation": "Standart yerleşimde faz sinyal lambaları ölçü aletlerinin altında değil, üzerinde yer almalıdır."
+    },
+    {
+      "question": "İzoleli bir topraklama barası metal gövdeli bir panoya monte edildiğinde güvenlik açısından yapılması zorunlu işlem nedir?",
+      "options": [
+        "Baranın nötr barasıyla köprülenmesi",
+        "Baradan pano gövdesine topraklama iletkeni ile bağlantı yapılması",
+        "Baranın sadece plastik kablo kanalına vidalanması",
+        "Baranın faz giriş klemensine paralel bağlanması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Topraklama barası gövdeden izoleli ise pano sac gövdesinin koruma topraklamasını sağlamak için baradan gövdeye ayrı bir topraklama iletkeni çekilmelidir."
+    },
+    {
+      "question": "100 A, 53 cm, trifaze, 10 modüllük bir sigorta barası katalog bilgisinde '10 modül' ifadesi neyi belirtir?",
+      "options": [
+        "Baranın maksimum 10 V gerilime dayanıklı olduğunu",
+        "Baranın 10 adet sigorta kutbuna bağlanabileceğini",
+        "Baranın 10 mm kalınlığında bakırdan yapıldığını",
+        "Baranın sadece 10 A'lik sigortalarla çalışabileceğini"
+      ],
+      "correctIndex": 1,
+      "explanation": "Modül sayısı, sigorta barasına kaç adet sigorta kutbunun (modülünün) bağlanabileceğini gösterir."
+    },
+    {
+      "question": "Üç fazlı bir panoda faz sinyal lambalarının doğru elektriksel bağlantısı nasıldır?",
+      "options": [
+        "Lambalar birbirine seri bağlanıp L1 ile L3 arasına verilir.",
+        "Birer uçları köprülenip nötre, diğer uçları sigorta çıkışlarından ayrı fazlara bağlanır.",
+        "Her lamba sigortasız olarak doğrudan topraklama barası ile faz arasına bağlanır.",
+        "Lambaların tüm uçları nötr barasına paralel bağlanır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Her fazın sinyal lambası ayrı sigorta çıkışından beslenir ve dönüş uçları köprülenerek nötr hattına bağlanır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Pano içi kablo kanalı ve DIN rayının manuel kesim ve taban sacına montaj adımlarını doğru sıraya diziniz.",
+      "items": [
+        "İş eldiveni ve gözlüğü takarak yerleşim krokisine göre şerit metre ile ölçü al ve işaretle.",
+        "Kanal ve rayı mengenede sıkıştırıp demir testeresi ile kes ve çapakları temizle.",
+        "Kesilen kanal ve rayı taban sacına geçici yerleştirip montaj deliklerini işaretle.",
+        "İşaretli noktaları del veya matkap uçlu vida kullanarak şarjlı sıkma aletiyle sabitle."
+      ],
+      "explanation": "Önce KKD giyilip ölçü alınır, ardından güvenli kesim ve çapak alma yapılır, son olarak sac üzerinde markalama ve vidalama gerçekleştirilir."
+    },
+    {
+      "prompt": "Pano kapağına sinyal lambası montajının işlem basamaklarını doğru sıraya diziniz.",
+      "items": [
+        "Sinyal lambasının gövde çapını ölç ve pano kapağı üzerinde hizalı olarak işaretle.",
+        "Ölçüye uygun matkap veya panç ucuyla pano kapağını del.",
+        "Açılan deliğin kenarındaki metal çapakları eğe ile temizle.",
+        "Lambanın arka tespit somununu sök, gövdeyi delikten geçir ve somunu sıkarak sabitle."
+      ],
+      "explanation": "Doğru ölçülendirme ve delme sonrası çapak temizliği yapılmadan lamba takılırsa hem montaj düzgün oturmaz hem de kablolar keskin kenardan zarar görür."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Nötr Barası Montaj Hatası Kaynaklı Kaçak Akım Açması",
+      "scenario": "Yeni hazırlanan bir daire dağıtım panosuna enerji verildiğinde yük bağlı olmasa dahi girişteki 30 mA kaçak akım rölesi anında açmaktadır. Yapılan incelemede teknisyenin mavi başlıklı nötr barasını izolatör takmadan doğrudan DKP sac taban plakasına vidaladığı görülmüştür.",
+      "question": "Bu arızanın temel nedeni ve kalıcı çözümü aşağıdakilerden hangisidir?",
+      "options": [
+        "Sigorta barası yanlış kesilmiştir; barayı değiştirmek gerekir.",
+        "Nötr barası sac gövde üzerinden toprağa temas ederek kaçak akım oluşturmuştur; nötr barası izolatör üzerine alınmalıdır.",
+        "Sinyal lambaları 24 V seçilmiştir; lambalar 220 V ile değiştirilmelidir.",
+        "DIN rayı TS35x15 yerine TS35x7,5 seçilmiştir; ray değiştirilmelidir."
+      ],
+      "correctIndex": 1,
+      "explanation": "Metal panolarda nötr hattı gövdeden mutlaka yalıtılmalıdır. Nötr barasının doğrudan sac gövdeye temas etmesi nötr akımının bir kısmını toprağa sızdırarak kaçak akım rölesini açtırır."
+    },
+    {
+      "title": "Yetersiz Pano Hacmi ve Çapak Hasarı Vakası",
+      "scenario": "Bir atölyede kurulu gücü 20 kW olan panonun krokisinde genişleme payı bırakılmadan küçük sac kabin seçilmiş, ayrıca kesilen TS35x7,5 ray ve kablo kanallarının çapakları alınmadan montaj yapılmıştır. Üç ay sonra tesise 2 yeni linye sigortası eklenmek istendiğinde rayda yer bulunamamış ve kanal kenarında bir kablonun izolasyonunun soyulduğu tespit edilmiştir.",
+      "question": "Bu iki sorunun önüne geçmek için tasarım ve hazırlık aşamasında hangi kurallara uyulmalıydı?",
+      "options": [
+        "En az %15 boş alan bırakılmalı ve kesilen kanal/rayların çapakları montaj öncesi temizlenmelidir.",
+        "Kablo kanalı kullanılmadan tüm kablolar serbest bırakılmalı ve raylar kaynakla tutturulmalıdır.",
+        "Sigortalar pano kapağına monte edilmeli ve sadece kendinden yapışkanlı kanal kullanılmalıdır.",
+        "Ölçü aletleri panonun içine alınarak kapakta yer açılmalıdır."
+      ],
+      "correctIndex": 0,
+      "explanation": "TS EN 61439 gereği panoda en az %15 yedek boşluk bırakılmalı; kesilen her metal ray ve PVC kanalın keskin çapakları izolasyon hasarını önlemek için mutlaka temizlenmelidir."
+    }
+  ]
+}

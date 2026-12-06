@@ -1,0 +1,351 @@
+{
+  "id": "10-elektrik-elektronik-kumanda-ve-kontrol-atolyesi-u10",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Kumanda ve Kontrol Atölyesi",
+  "subjectSlug": "kumanda-ve-kontrol-atolyesi",
+  "branches": [
+    "endustriyel-bakim-onarim",
+    "otomasyon-sistemleri"
+  ],
+  "unitNumber": 10,
+  "title": "Dağıtım Panoları",
+  "estimatedMinutes": 30,
+  "sourceBook": {
+    "title": "Kumanda Ve Kontrol Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KUMANDA VE KONTROL ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "295-316",
+    "chapter": "10. Öğrenme Birimi: Dağıtım Panoları"
+  },
+  "summaryCards": [
+    {
+      "heading": "Dağıtım Panosu Yerleşimi, Bara ve Mesnet İzolatörleri",
+      "coreIdea": "Ana dağıtım panoları yüksek akımları bakır baralar ve porselen/epoksi mesnet izolatörleri üzerinden güvenli şekilde alt linyelere ve şalterlere dağıtır.",
+      "detailedExplanation": "Dağıtım panoları trafodan veya ana şebekeden gelen elektrik enerjisini işletmenin alt panolarına, makinelerine ve aydınlatma linyelerine dağıtan merkezlerdir. Yüksek akım taşıyan ana hatlarda kablo yerine dikdörtgen kesitli elektrolitik bakır baralar (L1, L2, L3, N ve PE) kullanılır. Faz ve nötr baraları metal pano gövdesinden yalıtmak için belirli aralıklarla mesnet izolatörleri üzerine cıvatalanır; sarı-yeşil topraklama (PE) barası ise doğrudan metal gövdeye bağlanır. Bara yüzeylerine el temasını önlemek için şeffaf polikarbon bara örtü plakaları takılır. Faz baraları standart renk kodlarıyla (L1 Kahverengi/Sarı, L2 Siyah/Yeşil, L3 Gri/Mor, Nötr Mavi) veya etiketle ayırt edilir.",
+      "bulletPoints": [
+        "Bakır baralar akım taşıma kapasitesine göre kesit (ör. 30x5 mm, 40x10 mm) seçilerek kullanılır.",
+        "Faz ve nötr baraları mesnet izolatörleriyle gövdeden yalıtılır; PE (toprak) barası gövdeye doğrudan bağlanır.",
+        "Bara bağlantılarında cıvata gevşemesini önlemek için yaylı rondela (fiberli somun/pul) ve tork anahtarı kullanılır.",
+        "Bakım sırasında canlı baralara kazara teması önlemek için şeffaf bara örtü plakası (pleksiglas) monte edilir."
+      ],
+      "examTip": "Dağıtım panosunda faz ve nötr baraları mesnet izolatörü üzerine monte edilirken, PE (topraklama) barası izolatörsüz doğrudan pano metal gövdesine bağlanır.",
+      "commonMistakes": [
+        "Bara cıvatalarını yaylı rondela ve tork kontrolü olmadan gevşek bırakmak (yüksek akımda ısınır ve ark yapar).",
+        "Nötr (N) barasını izolatörsüz gövdeye vidalamak (kaçak akım rölesinin sürekli atmasına yol açar)."
+      ],
+      "realWorldExample": "Bir fabrika ana dağıtım panosunda 400 A ana şalter çıkışı 30x10 mm bakır baralara bağlanarak 5 adet alt makine şalterine eşit dağılım yapılır.",
+      "textDiagram": "[Ana TMŞ] ──► [Mesnet İzolatörlü L1, L2, L3, N Bakır Baralar + Pleksiglas Örtü] ──► [Alt Şalterler]"
+    },
+    {
+      "heading": "Termik Manyetik Şalter (TMŞ), KAR ve Parafudr Montajı",
+      "coreIdea": "Dağıtım panoları; yüksek kesme kapasiteli TMŞ, yangın korumalı 300 mA KAR ve yıldırım/şebeke aşırı gerilimlerine karşı Parafudr (SPD) ile korunur.",
+      "detailedExplanation": "Dağıtım panosunun girişinde yüksek akımları kesebilen Kompakt Termik Manyetik Şalter (TMŞ / MCCB) bulunur; TMŞ aşırı yükte termik, kısa devrede manyetik olarak devreyi açar ve açma akımı ayarlanabilir. Ana dağıtım panosunda yangın koruma eşiği olarak 300 mA Kaçak Akım Rölesi (veya toroidli kaçak akım rölesi) kullanılır; son kullanıcı priz linyelerinde ise 30 mA seçilir (selektivite / seçicilik). Yıldırım düşmesi ve şebeke anahtarlama darbelerinden kaynaklanan ani yüksek gerilim piklerini toprağa deşarj etmek için pano girişine paralel Parafudr (SPD - Surge Protection Device) bağlanır ve önüne üreticinin belirttiği değerde yedek koruma sigortası konur.",
+      "bulletPoints": [
+        "TMŞ (Kompakt şalter) yüksek kısa devre kesme kapasitesine (ör. 25–50 kA) sahiptir.",
+        "Seçicilik (selektivite) gereği ana panoda 300 mA gecikmeli, tali panoda 30 mA ani KAR kullanılır.",
+        "Parafudr (Tip 1 / Tip 2) faz-nötr-toprak arasına paralel bağlanır; üzerindeki pencere yeşilken sağlam, kırmızıya dönünce kartuşu ölmüştür.",
+        "Parafudr topraklama kablosu mümkün olduğunca kısa ve kalın (en az 6–16 mm²) tutulmalıdır."
+      ],
+      "examTip": "Parafudr (aşırı gerilim koruyucu) devreye seri değil PARALEL bağlanır; üzerindeki gösterge penceresi kırmızıya döndüğünde kartuşu değiştirilmelidir.",
+      "commonMistakes": [
+        "Parafudru yük akımı üzerinden geçecek şekilde devreye seri bağlamak.",
+        "Ana panoda ve tali panoda aynı 30 mA KAR kullanarak en küçük kaçakta tüm fabrikanın enerjisini kesmek (seçicilik hatası)."
+      ],
+      "realWorldExample": "Fırtınalı bir günde şebekeden gelen 4 kV darbe gerilimi pano girişindeki Tip 2 parafudr üzerinden toprağa akıtılır; parafudr penceresi kırmızıya döner ama içerdeki PLC ve makineler yanmaktan kurtulur.",
+      "textDiagram": "[Giriş] ──► [Ana TMŞ] ──┬─► [Parafudr Sigortası] ──► [Parafudr (L1,L2,L3,N -> PE)]\n                       └─► [300 mA KAR] ──► [Dağıtım Baraları] ──► [Alt Linyeler (30 mA)]"
+    },
+    {
+      "heading": "Dağıtım Panosu Kablolaması ve Faz Sinyal Lambaları",
+      "coreIdea": "Dağıtım panosunda kesit hesabına uygun kablolar pabuçlanarak bağlanır; pano kapağında fazların varlığını gösteren sinyal lambaları ve ölçü aletleri bulunur.",
+      "detailedExplanation": "Dağıtım panosunun iç kablolamasında her şalterin çekeceği akıma göre kablo kesiti (örneğin 16 A -> 2,5 mm², 32 A -> 6 mm², 63 A -> 16 mm²) seçilir ve yüksek akımlı uçlara hidrolik sıkmalı bakır kablo pabuçları basılır. Pano ön kapağına L1, L2, L3 fazlarının her birinde gerilim olup olmadığını dışarıdan görmek için üç adet faz sinyal lambası (veya dijital voltmetre/multimetre) yerleştirilir. Sinyal lambalarının ince kablolarını korumak için mutlaka ana baradan/şalter çıkışından hemen sonra düşük amperli (ör. 2 A veya 6 A) koruma sigortaları üzerinden besleme alınır; aksi hâlde lamba duyundaki bir kısa devre ana barada büyük arka yol açar.",
+      "bulletPoints": [
+        "Faz sinyal lambaları ve voltmetre/analizör gerilim uçları mutlaka düşük amperli koruma sigortasından geçirilmelidir.",
+        "Pabuç sıkılan kablo uçları baralara bağlanırken temas yüzeyleri temiz ve oksitsiz olmalıdır.",
+        "Sinyal lambası renkleri veya etiketleri L1, L2, L3 fazlarını açıkça göstermelidir.",
+        "Panonun iç kapağında tek hat şeması ve linyelerin nereyi beslediğini gösteren etiketleme tablosu yer almalıdır."
+      ],
+      "examTip": "Ana baradan sinyal lambası veya voltmetreye giden ince kabloların önüne mutlaka düşük amperli (2–6 A) koruma sigortası konur.",
+      "commonMistakes": [
+        "400 A ana baradan 1,5 mm² sinyal lambası kablosunu sigortasız doğrudan çekmek (kısa devrede kablo buharlaşır).",
+        "Linyeleri etiketlemeden panoyu teslim etmek."
+      ],
+      "realWorldExample": "Dağıtım panosunun kapağındaki L2 faz lambası sönükse ya L2 fazı kesilmiştir ya da lamba koruma sigortası/lambanın kendisi arızalanmıştır.",
+      "textDiagram": "[L1, L2, L3 Baralar] ──► [3x2A/6A Sigorta] ──► [L1, L2, L3 Sinyal Lambaları] ──► [Nötr Barası]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Mesnet İzolatörü",
+      "definition": "Dağıtım panolarında yüksek akımlı bakır baraları metal pano gövdesinden mekanik ve elektriksel olarak yalıtan yalıtkan destek."
+    },
+    {
+      "term": "Termik Manyetik Şalter (TMŞ)",
+      "definition": "Aşırı yük akımlarında termik, kısa devre akımlarında manyetik olarak devreyi kesen yüksek kesme kapasiteli kompakt şalter."
+    },
+    {
+      "term": "Parafudr (SPD)",
+      "definition": "Yıldırım veya şebeke kaynaklı ani yüksek gerilim darbelerini toprağa deşarj ederek panodaki cihazları koruyan eleman."
+    },
+    {
+      "term": "Bara Örtü Plakası",
+      "definition": "Pano kapağı açıldığında canlı bakır baralara kazara el veya alet temasını önleyen şeffaf yalıtkan koruma kapağı."
+    },
+    {
+      "term": "Selektivite (Seçicilik)",
+      "definition": "Bir arıza veya kaçakta yalnızca arızaya en yakın alt sigorta/KAR'ın açıp ana panonun enerjisinin kesilmemesi prensibi."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Dağıtım panosunda faz/nötr baraları ile topraklama (PE) barasının montaj farkı nedir?",
+      "back": "Faz ve nötr baraları mesnet izolatörleri üzerine bağlanır; topraklama (PE) barası ise izolatörsüz doğrudan pano gövdesine bağlanır."
+    },
+    {
+      "front": "Parafudr (SPD) elektrik devresine nasıl bağlanır ve üzerindeki pencere kırmızı olursa ne anlama gelir?",
+      "back": "Devreye paralel (faz/nötr ile toprak arasına) bağlanır; pencerenin kırmızı olması koruma kartuşunun ömrünü tamamladığını ve değişmesi gerektiğini gösterir."
+    },
+    {
+      "front": "Ana baradan pano kapağındaki sinyal lambalarına kablo çekilirken neden araya küçük amperli sigorta konur?",
+      "back": "İnce sinyal kablosu veya lamba duyunda kısa devre olursa ana baranın yüksek kısa devre akımının yangın/ark çıkarmasını önlemek için."
+    },
+    {
+      "front": "Kompakt Termik Manyetik Şalter (TMŞ) hangi iki korumayı sağlar?",
+      "back": "Aşırı yük koruması (termik) ve kısa devre koruması (manyetik)."
+    },
+    {
+      "front": "Dağıtım panosunda şeffaf pleksiglas bara örtü plakası neden takılır?",
+      "back": "Bakım sırasında teknisyenin canlı bakır baralara kazara temas etmesini önlemek için."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Dağıtım panosunda Nötr (N) barası da tıpkı PE (Toprak) barası gibi izolatörsüz olarak doğrudan metal gövdeye vidalanmalıdır.",
+      "isTrue": false,
+      "explanation": "Nötr barası mutlaka mesnet izolatörü üzerine monte edilmelidir; gövdeye bağlanırsa kaçak akım rölesi atar."
+    },
+    {
+      "statement": "Parafudrlar aşırı gerilim darbelerine karşı korumak amacıyla devreye seri bağlanır.",
+      "isTrue": false,
+      "explanation": "Parafudrlar hat ile toprak arasına PARALEL bağlanır."
+    },
+    {
+      "statement": "Parafudr üzerindeki durum göstergesi yeşil iken sağlam, kırmızıya döndüğünde kartuş arızalıdır.",
+      "isTrue": true,
+      "explanation": "Darbe deşarjı sonrası ömrü biten parafudr modülü kırmızı uyarı verir."
+    },
+    {
+      "statement": "Sinyal lambası ve voltmetre gibi ölçü/gösterge devreleri ana baradan düşük amperli bir koruma sigortası üzerinden beslenmelidir.",
+      "isTrue": true,
+      "explanation": "İnce kesitli sinyal kabloları ancak önündeki küçük sigortayla kısa devreye karşı korunur."
+    },
+    {
+      "statement": "Seçicilik (selektivite) için ana dağıtım panosunda 300 mA, priz tali panosunda 30 mA kaçak akım rölesi kullanılması uygundur.",
+      "isTrue": true,
+      "explanation": "Böylece alt bir prizdeki kaçakta sadece 30 mA röle atar, tüm tesisin enerjisi kesilmez."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Dağıtım panolarında bakır baraları metal gövdeden yalıtmak için ____ izolatörü kullanılır.",
+      "answer": "mesnet",
+      "acceptableAnswers": [
+        "mesnet",
+        "Mesnet"
+      ],
+      "hint": "Porselen veya epoksi bara taşıyıcısı.",
+      "explanation": "Mesnet izolatörleri baraları mekanik olarak taşır ve gövdeden yalıtır."
+    },
+    {
+      "prompt": "Yıldırım ve şebeke darbe gerilimlerini toprağa aktararak panoyu koruyan elemana ____ denir.",
+      "answer": "parafudr",
+      "acceptableAnswers": [
+        "parafudr",
+        "Parafudr",
+        "SPD"
+      ],
+      "hint": "Aşırı gerilim koruyucu (SPD).",
+      "explanation": "Parafudr ani gerilim yükselmelerinde iletime geçerek darbeyi toprağa boşaltır."
+    },
+    {
+      "prompt": "Aşırı yükte termik, kısa devrede manyetik açma yapan yüksek kesme kapasiteli ana şaltere ____ denir.",
+      "answer": "TMŞ",
+      "acceptableAnswers": [
+        "TMŞ",
+        "termik manyetik şalter",
+        "kompakt şalter"
+      ],
+      "hint": "Termik Manyetik Şalter kısaltması.",
+      "explanation": "TMŞ ana dağıtım panolarında yüksek akım ve kısa devre koruması sağlar."
+    },
+    {
+      "prompt": "Dağıtım panosunda canlı bakır baralara kazara el değmesini önlemek için şeffaf ____ plakası takılır.",
+      "answer": "bara örtü",
+      "acceptableAnswers": [
+        "bara örtü",
+        "koruma",
+        "pleksiglas"
+      ],
+      "hint": "Baraların önünü kapatan şeffaf yalıtkan.",
+      "explanation": "Bara örtü plakası iş güvenliği açısından baralara teması engeller."
+    },
+    {
+      "prompt": "Dağıtım panosunun ____ (PE) barası izolatör kullanılmadan doğrudan metal pano gövdesine bağlanır.",
+      "answer": "topraklama",
+      "acceptableAnswers": [
+        "topraklama",
+        "toprak",
+        "PE"
+      ],
+      "hint": "Sarı-yeşil koruma barası.",
+      "explanation": "Topraklama barası pano gövdesiyle eşpotansiyel olmalıdır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Mesnet İzolatörü",
+      "right": "Faz ve nötr baralarını gövdeden yalıtır",
+      "hint": "Bara taşıyıcı yalıtkan"
+    },
+    {
+      "left": "Parafudr (SPD)",
+      "right": "Ani yüksek gerilim darbelerini toprağa aktarır",
+      "hint": "Paralel bağlanır"
+    },
+    {
+      "left": "TMŞ (Kompakt Şalter)",
+      "right": "Yüksek akımlı aşırı yük ve kısa devre koruması",
+      "hint": "Ana kesici şalter"
+    },
+    {
+      "left": "Bara Örtü Plakası",
+      "right": "Canlı baralara teması önleyen şeffaf kapak",
+      "hint": "Güvenlik plakası"
+    },
+    {
+      "left": "PE Barası",
+      "right": "İzolatörsüz doğrudan gövdeye vidalanır",
+      "hint": "Topraklama barası"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir dağıtım panosunda hangi bara mesnet izolatörü kullanılmadan doğrudan metal pano gövdesine monte edilir?",
+      "options": [
+        "L1 faz barası",
+        "L2 faz barası",
+        "Nötr (N) barası",
+        "Topraklama (PE) barası"
+      ],
+      "correctIndex": 3,
+      "explanation": "Yalnızca koruma topraklama barası (PE) gövdeyle birleştirilir; faz ve nötr baraları izoleli olmalıdır."
+    },
+    {
+      "question": "Pano kapağına takılı üç faz sinyal lambasının arızalanıp kısa devre yapması durumunda ana baranın zarar görmemesi için ne yapılmalıdır?",
+      "options": [
+        "Lambalar doğrudan baraya lehimlenmelidir",
+        "Her sinyal lambası hattının önüne düşük amperli (2-6 A) koruma sigortası konmalıdır",
+        "Lambalar toprak barasına bağlanmalıdır",
+        "Lamba kablosu 35 mm² seçilmelidir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Düşük amperli sigortalar ince sinyal kablolarını kısa devreden korur."
+    },
+    {
+      "question": "Dağıtım panosundaki Parafudr (SPD) modülünün kontrol penceresi yeşilden kırmızıya dönmüşse ne yapılmalıdır?",
+      "options": [
+        "Hiçbir şey yapılmaz, normaldir",
+        "Parafudr görevini yapıp ömrünü tamamlamıştır; koruma kartuşu yenisiyle değiştirilmelidir",
+        "Parafudr seri bağlanmalıdır",
+        "TMŞ kapatılıp açılmalıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kırmızı gösterge parafudr varistör/kartuşunun hasar gördüğünü ve artık koruma sağlamadığını bildirir."
+    },
+    {
+      "question": "Bir dağıtım panosunda 32 A linyenin besleme kablosu olarak minimum hangi kesitte bakır kablo kullanılması uygundur?",
+      "options": [
+        "0,75 mm²",
+        "1,5 mm²",
+        "6 mm²",
+        "0,5 mm²"
+      ],
+      "correctIndex": 2,
+      "explanation": "32 A akım taşıma kapasitesi için 6 mm² kesitli bakır iletken standart ve güvenlidir."
+    },
+    {
+      "question": "Ana dağıtım panosunda yangın koruması ve alt tali panolarla seçicilik sağlamak için hangi kaçak akım rölesi tercih edilir?",
+      "options": [
+        "10 mA",
+        "300 mA (tercihen gecikmeli S tipi)",
+        "1 mA",
+        "Kaçak akım rölesi takılmaz"
+      ],
+      "correctIndex": 1,
+      "explanation": "300 mA yangın koruma eşiği ana panoda kullanılırken alt prizlerde 30 mA kullanılır."
+    },
+    {
+      "question": "Bakır bara bağlantılarında cıvataların zamanla ısınma-soğuma nedeniyle gevşemesini önlemek için ne kullanılır?",
+      "options": [
+        "Plastik kelepçe",
+        "Yaylı rondela ve uygun torkla sıkma",
+        "Elektrik bandı",
+        "Silikon"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yaylı rondela/pul cıvatanın titreşim ve termal genleşmeyle gevşemesini önler."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Dağıtım panosunda bara ve şalter montaj sırasını doğru diziniz.",
+      "items": [
+        "Pano içi yerleşim krokisine göre mesnet izolatörlerini montaj tavasına sabitlemek",
+        "L1, L2, L3 ve N bakır baralarını izolatörlere, PE barasını gövdeye bağlamak",
+        "Ana TMŞ, 300 mA KAR, Parafudr ve alt sigortaları raylara/tavaya monte etmek",
+        "Bara pabuç bağlantılarını sıkıp şeffaf bara örtü plakasını takmak"
+      ],
+      "explanation": "İzolatör ve bara yerleşimi sonrası şalterler bağlanır ve güvenlik kapağı kapatılır."
+    },
+    {
+      "prompt": "Dağıtım panosu enerji akış sırasını girişten çıkışa doğru sıralayınız.",
+      "items": [
+        "Ana Termik Manyetik Şalter (TMŞ)",
+        "Parafudr (paralel bağlantı) ve 300 mA Kaçak Akım Rölesi",
+        "Mesnet izolatörlü L1, L2, L3, N dağıtım baraları",
+        "Alt tali linye sigortaları ve çıkış klemensleri"
+      ],
+      "explanation": "Giriş kesicisi -> Koruma (SPD/KAR) -> Ana baralar -> Alt linyeler sırası izlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Fırtına Sonrası Kırmızı Yanan Parafudr",
+      "scenario": "Bölgede yaşanan şiddetli yıldırım fırtınasının ardından fabrika elektrikçisi dağıtım panosunu kontrol ettiğinde tesisin normal çalıştığını ancak ana girişteki Tip 2 parafudrun 3 penceresinin de kırmızıya döndüğünü görüyor.",
+      "question": "Bu durum neyi ifade eder ve teknisyen ne yapmalıdır?",
+      "options": [
+        "Parafudr yüksek gerilim darbesini toprağa boşaltarak panoyu korumuş fakat kartuşları bozulmuştur; yeni parafudr kartuşları takılmalıdır",
+        "Faz sırası bozulmuştur",
+        "Ana TMŞ yanmıştır",
+        "Sinyal lambaları patlamıştır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kırmızı pencere parafudrun işlevini tamamlayıp devreden çıktığını gösterir; sonraki darbelere karşı kartuşlar yenilenmelidir."
+    },
+    {
+      "title": "Isınan Bakır Bara Bağlantısı",
+      "scenario": "Termal kamera kontrolünde dağıtım panosundaki L2 faz barasının ana şalter pabuç birleşim noktasının 95 °C'ye çıktığı ve bakır renginin morardığı görülüyor.",
+      "question": "Bu bölgesel aşırı ısınmanın en muhtemel sebebi nedir?",
+      "options": [
+        "Pabuç sıkma veya bara cıvatası gevşek kalmış ve yüksek temas direnci oluşmuştur",
+        "Bara örtü plakası şeffaftır",
+        "Mesnet izolatörü sağlamdır",
+        "Sinyal lambası 2 A sigortalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gevşek bara cıvatası veya kötü sıkılmış pabuç I²·R kaybıyla ciddi ısınma ve yangın riski oluşturur."
+    }
+  ]
+}

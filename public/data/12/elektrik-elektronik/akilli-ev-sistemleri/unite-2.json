@@ -1,0 +1,425 @@
+{
+  "id": "12-elektrik-elektronik-akilli-ev-sistemleri-u2",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Akıllı Ev Sistemleri",
+  "subjectSlug": "akilli-ev-sistemleri",
+  "unitNumber": 2,
+  "title": "Akıllı Ev Sistemlerinde Konfor",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Akıllı Ev Sistemleri 12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/AKILLI EV SİSTEMLERİ 12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "92-130",
+    "chapter": "2. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Akıllı Ev Aydınlatma Anahtarları, Dimmer ve DALI Protokolü",
+      "coreIdea": "Akıllı aydınlatmada klasik anahtarlar kasa arkası aktüatör modülleriyle akıllandırılabilir veya doğrudan BUS/RF entegreli akıllı anahtarlar, dimmer modülleri ve DALI balastları kullanılarak ışık şiddeti hassas biçimde yönetilir.",
+      "detailedExplanation": "Akıllı ev aydınlatma sistemleri tüm lambaların tek merkezden, zamana ve senaryoya bağlı olarak yönetilmesini sağlar. Klasik tesisatlardaki anahtarlar iki yolla sisteme katılır: Anahtar kasası içine (arkasına) gizlenen mikro röle/dimmer aktüatör modülü eklenerek veya doğrudan dahili haberleşme modülüne sahip akıllı anahtarlar kullanılarak. Tekli anahtar grubunda; 'Adi anahtar' bir lamba veya lamba grubunu açıp kapatır, 'Light (ani temaslı/yaylı) anahtar' basılı tutulduğu sürece temas verir ve akıllı röle/dimmer kontrolünde en sık tercih edilen tiptir. İki noktadan kontrol sağlayan klasik 'Vaviyen anahtar'ın ise akıllı evlerde kullanım alanı kalmamıştır; onun yerine her noktada adi veya light anahtar yazılım üzerinden aynı lambaya bağlanır. 'Komütatör (ikili) anahtar' iki lamba grubunu birlikte veya ayrı ayrı yönetir. 'Dimmer' ise AC devrelerde yükün gücünü ayarlayarak özellikle lambaların ışık şiddetini kısma/artırma (dimleme) işlemi yapan güç kontrol elemanıdır. Kablolu profesyonel binalarda dimleme işlemi 'Dijital Adreslenebilir Aydınlatma Arayüzü' anlamına gelen DALI (Digital Addressable Lighting Interface) protokolü ve DALI balastları/sürücüleri ile üst düzey doğrulukla gerçekleştirilir. Ayrıca sigorta panosuna monte edilen pano tipi çok amaçlı modüller (4/8/12 kanallı röle veya dim aktüatörler) ve tek tuşla birden fazla işlemi tetikleyen sembollü 'senaryo anahtarları' sistemin temel elemanlarıdır.",
+      "bulletPoints": [
+        "Vaviyen anahtarın akıllı ev sistemlerinde kullanım alanı kalmamıştır; yerine yazılım kontrollü adi veya light anahtarlar kullanılır.",
+        "Komütatör anahtar iki lamba veya lamba grubunu birlikte ya da ayrı ayrı açıp kapatmaya yarar.",
+        "Dimmer, AC devrelerde ışık şiddetini (dimleme), ısıtıcı gücünü veya motor hızını ayarlayan güç kontrol elemanıdır.",
+        "Kablolu akıllı evlerde profesyonel dimleme DALI (Digital Addressable Lighting Interface) protokolü ile yapılır.",
+        "Senaryo anahtarları tek tuşla tüm ışıkları kapatma, panjurları indirme veya alarmı kurma gibi toplu görevleri çalıştırır.",
+        "Standart anahtarlar kasa arkası aktüatör veya pano tipi çok amaçlı aktüatör modülleri üzerinden sisteme entegre edilir."
+      ],
+      "examTip": "Üç kritik sınav sorusu: (1) Akıllı evlerde vaviyen yerine hangi anahtarlar kullanılır? -> Adi veya light anahtar. (2) AC devrelerde ışık şiddetini ayarlayan güç kontrol anahtarı? -> Dimmer. (3) Kablolu akıllı evlerde üst seviye dimleme protokolü? -> DALI.",
+      "commonMistakes": [
+        "Akıllı ev tesisatında koridor lambasını iki yerden yakmak için hâlâ fiziksel vaviyen kablosu çekmeye çalışmak.",
+        "Dimmer modülünün yalnızca özel döner potansiyometreli anahtarla çalıştığını sanmak (light veya adi anahtar da dim modülüne bağlanabilir)."
+      ],
+      "realWorldExample": "Oturma odasında 24 V CCT şerit LED aydınlatma, 24 V/5 A SMPS besleme ve 12–24 V DIM LED sürücü üzerinden KNX 4 kanallı dim aktüatörün A kanalına bağlanır; ETS'de 'dim relatively', 'dim absolutely' ve 'state ON/OFF' nesneleri tanımlanarak parlaklık %0–%100 arası yumuşakça ayarlanır.",
+      "textDiagram": "  [230V AC L/N] ---> [KNX PSU 320mA] ---(30V DC BUS)---> [KNX Dim Anahtar]\n        |                                                        |\n        +---> [4CH Dim Aktüatör] <-----------(BUS)---------------+\n                   | (Kanal A: DALI / Faz Kesmeli Çıkış)\n                   v\n             [LED Sürücü / Lamba (Parlaklık %0-%100)]"
+    },
+    {
+      "heading": "Hareket Dedektörleri: AIR ve PIR Sensör Çalışma Prensibi",
+      "coreIdea": "Hareket dedektörleri kızılötesi, mikrodalga, ultrasonik veya titreşim yöntemleriyle canlı hareketini algılar; AIR sensörler ortama sürekli enerji yayarken PIR sensörler yalnızca canlıların yaydığı kızılötesi ısı değişimini yakalar.",
+      "detailedExplanation": "Akıllı aydınlatma ve güvenlikte enerji tasarrufu sağlayan hareket dedektörleri, algılama prensibine göre Aktif (AIR) ve Pasif (PIR) olmak üzere iki ana gruba ayrılır. Aktif Kızılötesi Sensör (AIR - Active Infrared), belirli bir bölgeye sürekli olarak kızılötesi ışık veya elektromanyetik alan yayar; sıcaklığa sahip bir cisim bu alandan geçtiğinde yayılan alanda oluşan değişim algılanarak çıkış tetiklenir. Pasif Kızılötesi Sensör (PIR - Passive Infrared / Pyroelectric) ise ortama hiçbir radyasyon yaymaz; yalnızca sıcaklığa sahip tüm canlı ve nesnelerin doğal olarak yaydığı kızılötesi ışınımlardaki hızlı değişimleri (Fresnel mercek aracılığıyla) algılar. Bu nedenle PIR sensörler tamamen hareketsiz duran veya çok yavaş hareket eden nesneleri algılayamaz. Modern KNX, ZigBee veya Z-Wave tabanlı çoklu sensörler yalnızca hareket değil; aynı gövde içinde ortam sıcaklığı (ısı), aydınlık düzeyi (lux/ışık) ve titreşimi de ölçebilir. Böylece gündüz yeterli gün ışığı varken koridordan geçildiğinde lambanın gereksiz yere yanması engellenir.",
+      "bulletPoints": [
+        "Hareket dedektörleri kızılötesi, mikrodalga, ultrasonik veya titreşim yöntemleriyle algılama yapabilir.",
+        "AIR (Aktif Kızılötesi) sensör sürekli enerji yayar ve bu alandaki bozulmayı algılar.",
+        "PIR (Pasif Kızılötesi) sensör herhangi bir radyasyon yaymaz; canlı/nesnelerin yaydığı hızlı değişimli kızılötesi ışınları yakalar.",
+        "PIR sensörler durağan veya çok yavaş hareket eden nesneleri algılayamaz.",
+        "Çok işlevli akıllı dedektörler hareketle birlikte ısı, ortam ışığı ve titreşim bilgisini de kontrolcüye iletebilir."
+      ],
+      "examTip": "Doğru-Yanlış sorularında çok sık çıkan tuzak: 'PIR sensörlerin durağan veya çok yavaş hareket eden nesneleri algılaması mümkündür' ifadesi YANLIŞTIR. Ayrıca PIR sensör radyasyon yaymaz, sadece yayılan kızılötesi radyasyonu algılar.",
+      "commonMistakes": [
+        "PIR sensörün lazer veya kızılötesi ışın fırlattığını zannetmek (ışın yayan AIR'dir; PIR tamamen pasiftir).",
+        "PIR dedektörünü doğrudan kalorifer peteği veya klima üfleme ağzı karşısına monte ederek yanlış tetiklenmeye yol açmak."
+      ],
+      "realWorldExample": "Bir apartman koridorunda tavan tipi KNX PIR+Lux dedektörü, yalnızca ortam aydınlığı 50 lux'ün altındayken ve koridorda yürüyen bir kişi algılandığında merdiven LED'lerini 90 saniyeliğine yakacak şekilde programlanır.",
+      "textDiagram": "  [AIR - Aktif Sensör] : Sensör ))) Kızılötesi Enerji Yayımı ))) [Cisim] ---> Alan Değişimi\n  [PIR - Pasif Sensör] : Sensör (Radyasyon Yaymaz) <--- ((( Isıl IR Değişimi ((( [İnsan Hareketi]\n                                       |\n                        [Durağan Cisim -> Algılanmaz]"
+    },
+    {
+      "heading": "Akıllı Prizler ve Akıllı Isıtma-Soğutma (Termostat ve Selenoid Valf)",
+      "coreIdea": "Akıllı prizler elektrikli cihazların uzaktan açılıp kapatılmasını ve enerji tüketiminin izlenmesini sağlarken, akıllı termostatlar oda sıcaklığını sürekli ölçerek röle veya selenoid valf üzerinden iklimlendirmeyi sabit tutar.",
+      "detailedExplanation": "Akıllı ev priz sistemleri, standart prizlerin arkasına yerleştirilen bir röle modülüyle veya dahili modüllü sabit/taşınabilir (KNX, ZigBee, Z-Wave ya da doğrudan Wi-Fi) prizlerle kurulur. İnternet üzerinden mesafe sınırı olmaksızın enerji kesme-verme, takvim/zamanlayıcı programlama, anlık güç (W) ve enerji (kWh) tüketimi izleme, sesli asistan kontrolü ve unutulan yüksek güçlü cihazların (ütü, su ısıtıcı) güvenle kapatılması gibi işlevler sunar. Akıllı ısıtma ve soğutma sistemlerinde ise temel mantık kapalı çevrim sıcaklık kontrolüdür: Oda duvarına veya doğrudan radyatör/ısıtıcı üzerine monte edilen 'Termostat', içindeki sıcaklık sensörü ile ortam ısısını sürekli ölçüp merkezi kontrol ünitesine gönderir. Kontrolcü ölçülen değeri kullanıcının belirlediği hedef (set) sıcaklıkla karşılaştırır. Elektrikli ısıtma (yerden ısıtma, klima) sistemlerinde termostat bir 'röle kontağını' açıp kapatarak enerjiyi yönetirken, sulu ısıtma (kombi, merkezi kazan, radyatör) sistemlerinde sıcak su akışını kesip açan elektrikli bir vana olan 'selenoid valf'e (termostatik vana) kumanda eder. Selenoid valf; gövde, orifis, yay, baskı çubuğu ve sargı bobininden oluşur; bobine enerji geldiğinde oluşan manyetik alan baskı çubuğunu hareket ettirerek akışkan yolunu açar veya kapatır.",
+      "bulletPoints": [
+        "Akıllı prizler sabit kasa içi modüllü veya taşınabilir fiş tipi (KNX, ZigBee, Z-Wave, Wi-Fi) olabilir.",
+        "Akıllı prizlerle uzaktan açma-kapama, zamanlama, senaryo bağlantısı ve anlık enerji tüketimi takibi yapılır.",
+        "Oda termostatı ortam sıcaklığını sürekli ölçerek belirlenen hedef değerde sabit tutan kontrol cihazıdır.",
+        "Elektrikli ısıtmada termostat röle kontağını sürerken, sulu sistemlerde elektrikli vana olan selenoid valfe kumanda eder.",
+        "Evde kimse yokken ısıtma otomatik kısılır; konuma dayalı senaryoyla eve yaklaşırken oda tekrar konfor sıcaklığına getirilir."
+      ],
+      "examTip": "İki net eşleştirme: Ortam sıcaklığını hedef değerde sabit tutan cihaz = Termostat; sulu ısıtma sisteminde sıcak su yolunu elektrikle açıp kapatan vana = Selenoid Valf.",
+      "commonMistakes": [
+        "Selenoid valf ile oda termostatının görevini karıştırmak (termostat ölçen/karar veren, selenoid valf ise suyu fiziksel olarak açıp kapatan aktüatördür).",
+        "Yüksek akım çeken bir ütü veya elektrikli sobayı maksimum akım kapasitesi (ör. 10 A / 16 A) kontrol edilmeden düşük güçlü bir priz modülüne bağlamak."
+      ],
+      "realWorldExample": "Kullanıcı evden çıktıktan sonra ütüyü prizde unuttuğunu fark ettiğinde mobil uygulamadan akıllı prizin anlık 1800 W çektiğini görür ve tek dokunuşla prizin enerjisini keser; akşam eve 2 km yaklaştığında ise termostat selenoid valfi açarak salonu 22 °C'ye ısıtır.",
+      "textDiagram": "  [Oda Sıcaklık Sensörü] ---> [Termostat / Kontrolcü (Hedef: 22°C)]\n                                     |                     |\n                     (Elektrikli Sistem)             (Sulu Sistem)\n                             |                             |\n                             v                             v\n                      [Röle Kontağı]            [Selenoid Valf Bobini]\n                             |                             |\n                      [Isıtıcı / Klima]         [Sıcak Su Orifisi Aç/Kapa]"
+    },
+    {
+      "heading": "Akıllı Panjur, Stor Perde ve Rüzgâr-Güneşlik Güvenlik Kumandaları",
+      "coreIdea": "Panjur, stor perde ve kepenkler bir sarma borusunu sağa-sola döndüren AC/DC motorlarla çalışır; akıllı modüller son konumda motor enerjisini keserek güvenliği sağlar ve güneş/rüzgâr sensörleriyle otomatik korunma sunar.",
+      "detailedExplanation": "Panjurlar pencere dışını güneş, rüzgâr, yağmur ve kardan korurken; stor perdeler bir boruya sarılı kumaşın aşağı-yukarı hareketiyle ışık ve mahremiyet kontrolü sağlar. İş yeri kepenkleri de aynı mekanik mantıkla çalışır. Akıllı evlerde bu boru hareketi, boru ucuna veya içine (tüp motor) yerleştirilen AC ya da DC motorlarla üretilir. Motoru süren panjur modülü, perde tam açıldığında veya tam kapandığında motorun zorlanıp yanmaması için (yazılımsal çalışma süresi kalibrasyonu veya son konum sensörleriyle) elektriği mutlaka kesmelidir. Kumanda iki yöntemle yapılır: Duvara monte edilen yukarı-aşağı sabit anahtarlar ve tuşlarına yazılım üzerinden görev atanabilen uzaktan kumandalar (görev atanmamış bir akıllı kumanda tuşu tek başına çalışmaz). Kablosuz sistemde bir panjur modülünü programa tanıtmak için yazılımda 'Devices/Cihazlar' menüsünden 'Add or remove device -> Add' seçilir; cihaz kontrolcüye uzaksa arama süresi 30 yerine 100 gibi daha büyük bir değere yükseltilir ve geri sayım sırasında modül arkasındaki uyandırma tuşuna art arda 3 kez basılarak modül eşleştirilir. Ayrıca 'Rüzgâr ve Güneşlik Güvenlik Kumanda Anahtarı' aşırı güneş ışığında storları kısmen kapatarak iç mekânı serin tutar veya şiddetli rüzgârda dış tenteleri otomatik toplayarak hasarı önler.",
+      "bulletPoints": [
+        "Panjur, stor perde ve kepenkler sarma borusunu sağa-sola döndüren AC veya DC tüp motorlarla hareket ettirilir.",
+        "Panjur modülü tam açılma ve tam kapanma konumlarında motor enerjisini yazılım veya limit sensörüyle kesmek zorundadır.",
+        "Uzaktan kumanda tuşları fabrikasyon olarak boş gelir; çalışması için akıllı ev yazılımından görev ataması yapılmalıdır.",
+        "Kablosuz programlamada cihaz ekleme 'Devices/Cihazlar' menüsünden yapılır ve modülü uyandırmak için uyandırma tuşuna art arda 3 defa basılır.",
+        "Rüzgâr ve güneş sensörlü güvenlik senaryoları aşırı rüzgârda tenteyi kapatır, yüksek güneş ışığında güneşlikleri otomatik indirir."
+      ],
+      "examTip": "Sınavlarda doğrudan sorulan pratik ayrıntılar: (1) Cihaz ekleme menüsü = Devices/Cihazlar. (2) Kablosuz modülü uyandırmak için tuşa kaç kez basılır? = 3 kez. (3) Borunun dönmesini sağlayan eleman = AC veya DC motor.",
+      "commonMistakes": [
+        "Panjur motorunun yukarı ve aşağı yön fazlarına elektriksel/yazılımsal kilitleme olmadan aynı anda enerji verilerek motor sargısının yakılması.",
+        "Yeni alınan akıllı uzaktan kumandanın pilini takar takmaz yazılımdan görev atamadan perdeyi çalıştırmasını beklemek."
+      ],
+      "realWorldExample": "Salonun güney cephesindeki stor perdeler, ışık sensörü 40.000 lux üzerine çıktığında otomatik %70 kapanacak ve 'Film İzleme' tuşuna basıldığında tam kapanıp tavan ışıklarını %10'a kısacak şekilde programlanır.",
+      "textDiagram": "  [Yukarı/Aşağı Anahtar veya Senaryo]\n                  |\n                  v\n     [Akıllı Panjur/Stor Modülü] <---(Limit/Zaman Koruması)\n           |             |\n      (Yukarı L1)   (Aşağı L2)   [Aynı anda enerjilenmez!]\n           |             |\n           +------+------+\n                  v\n      [AC / DC Tüp Motor + Sarma Borusu]"
+    },
+    {
+      "heading": "Akıllı Ev Ses Sistemleri, Ev Asistanları ve Akıllı Kumandalar",
+      "coreIdea": "Akıllı ses sistemleri elektrik sinyallerini hoparlörler aracılığıyla mono (1), stereo (2) veya quadrofonik (4) kanallı sese çevirir; ev asistanları ve IR/RF/IR+RF kumandalar çoklu cihaz kontrolünü tek noktada toplar.",
+      "detailedExplanation": "Akıllı evlerde müzik ve ses sistemleri her odada farklı müzik çalabilme, farklı ses seviyeleri ayarlayabilme, sabah yumuşak müzikle uyanma ve alarm anında tavan/duvar hoparlörlerinden sesli uyarı verme gibi görevler üstlenir. Elektrik sinyallerini ses sinyaline dönüştüren devre elemanı 'hoparlör'dür. Kablolu veya kablosuz ses yayınında üç temel kanal yapısı bulunur: (1) Mono Ses: Tek mikrofonla kaydedilir ve tek kanallı iletilir; tüm hoparlörlerden birebir aynı ses çıktığı için seste derinlik yoktur. (2) Stereo Ses: İki mikrofonla kaydedilir ve iki kanallı (sağ/sol) iletilir; hoparlörlerden farklı sesler duyulduğu için seste derinlik ve mekân hissi oluşur. (3) Quadrofonik Ses: Dört mikrofonla kaydedilip dört kanallı işlenir; yüksek kaliteli ve pahalı sistemlerde gerçeğe en yakın çevresel ses deneyimi verir. Ev sinemasında ise projektör, 5+1 hoparlör, perde ve ışıklar tek senaryo tuşuyla eş zamanlı yönetilir. 'Ev asistanları' ise internet üzerinden sesli komutla arama yapar, müzik açar ve akıllı ev cihazlarına sesle komut gönderir. Akıllı kumandalar ise evdeki TV, uydu, perde, klima gibi onlarca kumandayı tek gövdede birleştirir; çalışma teknolojisine göre IR (kızılötesi), RF (radyo frekansı) veya IR+RF hibrit tiptedir. IR kumandalar görüş hattı gerektirir ve duvar arkasından çalışmazken, RF kumandalar duvar ve engellerin arkasındaki cihazları da kontrol edebilir.",
+      "bulletPoints": [
+        "Hoparlör, elektrik sinyallerini ses sinyaline dönüştüren çıkış elemanıdır; stant, duvar veya tavan tipi olabilir.",
+        "Mono = 1 kanallı (derinlik yok), Stereo = 2 kanallı (derinlik var), Quadrofonik = 4 kanallı (gerçeğe çok yakın çevresel ses).",
+        "Ev asistanları internet üzerinden sesli komutla arama yapar, müzik çalar ve akıllı ev cihazlarını sesle yönetir.",
+        "Akıllı kumandalar IR, RF veya IR+RF prensibiyle çalışır; tek tuşa birden fazla cihazı kapsayan senaryo atanabilir.",
+        "IR kumanda ile duvar arkasındaki cihaza erişilemezken, RF kumandalarda duvar engel teşkil etmez."
+      ],
+      "examTip": "Ses kanallarını sayısal eşleştir: Mono = 1 kanal, Stereo = 2 kanal, Quadrofonik = 4 kanal. Kumanda ayrımı: Duvar arkasından geçemeyen = IR (Infrared), duvar arkasından kontrol edebilen = RF (Radyo Frekans).",
+      "commonMistakes": [
+        "Stereo sesin tek kanallı, mono sesin iki kanallı olduğunu karıştırmak.",
+        "ZigBee, KNX veya Bluetooth'u uzaktan kumanda optik/RF çalışma tipi (IR, RF, IR+RF) ile karıştırmak."
+      ],
+      "realWorldExample": "Kullanıcı ev asistanına 'Sinema modunu aç' dediğinde IR+RF kumanda köprüsü TV/projektörü ve 5+1 ses sistemini açar, RF sinyali duvar arkasındaki koridor lambasını kapatır ve salon stor perdelerini indirir.",
+      "textDiagram": "  [Ses Kanal Türleri]                 [Kumanda Sinyal Türleri]\n  Mono        : 1 Kanal (Derinlik -)  IR    : [Kumanda] ---> |Duvar|  X (Geçmez)\n  Stereo      : 2 Kanal (Sağ / Sol)   RF    : [Kumanda] ~~~~ |Duvar| ~~~> [Alıcı]\n  Quadrofonik : 4 Kanal (Çevresel)    IR+RF : Görüş hattında IR + Odalar arası RF"
+    },
+    {
+      "heading": "Akıllı Ev Proje Tesisatı Çizimi ve Kablolu Özgün Daire Otomasyonu",
+      "coreIdea": "Bir akıllı ev projesi mimari plan üzerinde ayrı tesisat katmanları (aydınlatma, priz, güvenlik, iklimlendirme, zayıf akım) ve kolon şemasıyla çizilir; özgün kablolu daire otomasyonunda OK-4 veri kablosu modüllere girdi-çıktı bağlanır.",
+      "detailedExplanation": "Sahada hatasız montaj yapabilmek için öncelikle ölçekli mimari plan (A3) ve semboller tablosu (A4) hazırlanır. MEB uygulama standartlarına göre mimari plan çoğaltılarak beş ayrı proje paftası çizilir: (1) Aydınlatma tesisatı, (2) Priz tesisatı, (3) Güvenlik ve alarm tesisatı, (4) Soğutma/iklimlendirme tesisatı, (5) Diğer zayıf akım tesisatları ve ek olarak tüm yapının düşey bağlantısını gösteren 'Kolon Şeması'. Özgün kablolu daire otomasyonunda (örneğin 24 V DC / 2,5 A ve 12 V DC / 1 A güç kaynaklı 4 kanallı otomasyon beyniyle) mevcut 230 V elektrik tesisatını bozmadan otomasyon beyninden çıkan 4x0,22 mm² (OK-4) haberleşme kablosu salon, hol, yatak odası ve mutfaktaki tüm modüllere sırayla 'Girdi-Çıktı' (daisy-chain) şeklinde dolaştırılır. Her anahtarın arkasındaki DIP switch'ler ile oda numarası ve cihaz numarası (ör. Salon – Cihaz 1) ayarlanır. Sisteme enerji verildiğinde kontrol paneli bağlı ürünleri adres ve cihaz numarasına göre otomatik tarayıp tanır; böylece ana menüden 'Akıllı Ev -> Ev Kontrol -> Salon' seçilerek tüm lambalar, dimmer, priz ve kombi kontrol edilebilir.",
+      "bulletPoints": [
+        "Mimari plan üzerinde aydınlatma, priz, güvenlik-alarm, soğutma/iklimlendirme ve zayıf akım projeleri ayrı paftalarda çizilir.",
+        "Semboller tablosu ve kolon şeması proje dosyasının zorunlu teknik parçalarıdır.",
+        "Kablolu özgün daire otomasyonunda 4x0,22 mm² (OK-4) kablo modüller arasında girdi-çıktı olarak dolaştırılır.",
+        "Özgün sistem anahtarlarının arkasındaki DIP switch anahtarları ile oda numarası ve cihaz numarası donanımsal olarak ayarlanır.",
+        "Atölye güvenliği için eğitim seti yoksa kurulum 50x50 cm MDF plaka üzerinde ve enerjisiz ortamda yapılır."
+      ],
+      "examTip": "Kablolu özgün daire otomasyonu uygulamalarında kullanılan 4 damarlı ince veri kablosu '4x0,22 mm² (OK-4)' olarak geçer; modül adreslemesi ise anahtar arkasındaki DIP switch'lerle yapılır.",
+      "commonMistakes": [
+        "Aynı mimari plan üzerine aydınlatma, priz, güvenlik ve zayıf akım hatlarının hepsini üst üste çizip projeyi okunaksız hâle getirmek.",
+        "İki farklı anahtar modülünde aynı oda ve aynı cihaz DIP switch adresini bırakarak veri çakışmasına neden olmak."
+      ],
+      "realWorldExample": "Örnek bir 2+1 daire otomasyonunda salonda 2 lamba (komütatör), holde 1 lamba (adi anahtar), yatak odasında 1 dimmer ve mutfakta kombi + akıllı priz modülü, otomasyon beyninden çıkan tek bir OK-4 kablosuyla girdi-çıktı bağlanarak kontrol paneline tanıtılır.",
+      "textDiagram": "  [24V/12V PSU] ---> [Otomasyon Beyni] --(OK-4: 4x0,22mm²)--> [Salon Komütatör (DIP:1-1)]\n                                                                     | (Girdi-Çıktı)\n                                                                     v\n  [Mutfak Priz/Kombi (DIP:4-1)] <--(OK-4)-- [Y.Odası Dimmer (DIP:3-1)] <-- [Hol Anahtar (DIP:2-1)]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Dimmer Anahtar",
+      "definition": "Alternatif akım (AC) devrelerinde lambaların ışık şiddetini, ısıtıcıların sıcaklığını veya motorların hızını ayarlamaya yarayan güç kontrol anahtarı.",
+      "note": "Işık seviyesinin ayarlanması işlemine dimleme denir."
+    },
+    {
+      "term": "DALI (Digital Addressable Lighting Interface)",
+      "definition": "Kablolu akıllı bina sistemlerinde aydınlatma armatürlerinin ve balastlarının dijital adresleme ile üst seviyede dimlenmesini sağlayan uluslararası protokol.",
+      "note": "Türkçesi 'Dijital Adreslenebilir Aydınlatma Arayüzü'dür."
+    },
+    {
+      "term": "PIR (Pasif Kızılötesi) Sensör",
+      "definition": "Ortama herhangi bir radyasyon yaymadan, canlı ve sıcak nesnelerin yaydığı hızlı değişimli kızılötesi ışınları algılayan hareket dedektörü.",
+      "note": "Durağan veya çok yavaş hareket eden nesneleri algılayamaz."
+    },
+    {
+      "term": "AIR (Aktif Kızılötesi) Sensör",
+      "definition": "Belirli bir bölgeye sürekli kızılötesi ışık veya alan yayarak bu alandan geçen sıcak cisimlerin oluşturduğu değişimi algılayan hareket sensörü.",
+      "note": "PIR sensörden farkı kendisinin sürekli enerji yaymasıdır."
+    },
+    {
+      "term": "Termostat",
+      "definition": "İçindeki sıcaklık sensörüyle ortam ısısını sürekli ölçerek kullanıcı hedef değerinde sabit tutmak için röleye veya selenoid valfe komut veren kontrol cihazı.",
+      "note": "Duvar tipi veya radyatör vanasına entegre olabilir."
+    },
+    {
+      "term": "Selenoid Valf",
+      "definition": "Bobinine elektrik enerjisi uygulandığında manyetik alanla baskı çubuğunu hareket ettirerek su veya akışkan geçişini açıp kapatan elektrikli vana.",
+      "note": "Sulu ısıtma sistemlerinde termostat tarafından sürülür."
+    },
+    {
+      "term": "Senaryo Anahtarı",
+      "definition": "Üzerindeki tek veya çoklu sembollü tuşlara basıldığında önceden tanımlanmış birden fazla cihaz işlemini eş zamanlı başlatan akıllı ev anahtarı.",
+      "note": "Örneğin 'Evden Çıkış' veya 'Sinema' senaryosunu tek tuşla tetikler."
+    },
+    {
+      "term": "Quadrofonik Ses",
+      "definition": "Dört mikrofonla kaydedilip dört ayrı kanaldan işlenerek gerçeğe çok yakın çevresel dinleme deneyimi sunan yüksek kaliteli ses iletim sistemi.",
+      "note": "Mono 1 kanallı, Stereo 2 kanallıdır."
+    },
+    {
+      "term": "Ev Asistanı",
+      "definition": "İnternet üzerinden sesli komutlarla arama yapan, müzik çalan ve akıllı ev sistemindeki diğer cihazlara sesle komut gönderebilen cihaz/yazılım.",
+      "note": "Eller serbest konfor kontrolü sağlar."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Akıllı ev sistemlerinde klasik vaviyen anahtar yerine hangi anahtar tipleri kullanılır?",
+      "back": "Adi anahtar veya light (ani temaslı) anahtar kullanılır; çok noktadan kontrol yazılım/modül üzerinden yapılır.",
+      "hint": "Vaviyenin fiziksel kablolamasına artık gerek yoktur.",
+      "tag": "Aydınlatma"
+    },
+    {
+      "front": "Kablolu akıllı ev sistemlerinde üst seviyede dimleme sağlayan protokol hangisidir ve açılımı nedir?",
+      "back": "DALI — Digital Addressable Lighting Interface (Dijital Adreslenebilir Aydınlatma Arayüzü).",
+      "hint": "DALI balastlarıyla birlikte çalışır.",
+      "tag": "Aydınlatma"
+    },
+    {
+      "front": "AIR (Aktif) ve PIR (Pasif) kızılötesi hareket dedektörleri arasındaki temel fark nedir?",
+      "back": "AIR sensör sürekli kızılötesi enerji yayar ve alandaki değişimi izler; PIR sensör ise hiçbir radyasyon yaymaz, canlıların yaydığı hızlı değişimli kızılötesi ışınları algılar.",
+      "hint": "Aktif yayar, pasif sadece dinler.",
+      "tag": "Sensörler"
+    },
+    {
+      "front": "Sulu ısıtma sistemlerinde oda termostatı sıcak su akışını hangi elemanla kontrol eder?",
+      "back": "Selenoid valf (elektrikli vana) ile kontrol eder. Elektrikli ısıtma sistemlerinde ise röle kontağı kullanılır.",
+      "hint": "Bobin, yay ve orifisten oluşan elektrikli vana.",
+      "tag": "İklimlendirme"
+    },
+    {
+      "front": "Kablosuz akıllı ev yazılımında panjur/stor modülünü eklerken hangi menüye girilir ve modülü uyandırmak için tuşa kaç kez basılır?",
+      "back": "'Devices/Cihazlar' menüsünden 'Add' seçilir; modülü uyandırmak için arkasındaki tuşa art arda 3 defa basılır.",
+      "hint": "Cihaz uzaksa arama süresi 30'dan 100'e çıkarılır.",
+      "tag": "Panjur Programlama"
+    },
+    {
+      "front": "Mono, Stereo ve Quadrofonik ses sistemleri kaç kanallıdır?",
+      "back": "Mono 1 kanallı (derinlik yok), Stereo 2 kanallı (derinlik var), Quadrofonik ise 4 kanallıdır.",
+      "hint": "Mono = 1, Stereo = 2, Quad = 4.",
+      "tag": "Ses Sistemleri"
+    },
+    {
+      "front": "Duvar arkasındaki bir cihaza IR kumanda ile neden kumanda edilemez, hangi kumanda tipi tercih edilmelidir?",
+      "back": "IR (kızılötesi) ışık doğrudan görüş hattı gerektirir ve duvardan geçemez; duvar arkasındaki cihazlar için RF (radyo frekansı) veya IR+RF kumanda kullanılmalıdır.",
+      "hint": "Işık duvarı geçmez, radyo dalgası geçer.",
+      "tag": "Kumandalar"
+    },
+    {
+      "front": "Kablolu özgün daire otomasyonunda modüllere girdi-çıktı bağlanan kablo ve adresleme elemanı nedir?",
+      "back": "4x0,22 mm² (OK-4) kablo kullanılır ve her modülün oda/cihaz numarası arkasındaki DIP switch'lerle ayarlanır.",
+      "hint": "Mevcut 230 V tesisat bozulmadan çekilen 4 damarlı veri kablosu.",
+      "tag": "Uygulama"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "PIR (Pasif Kızılötesi) sensörler durağan veya çok yavaş hareket eden nesneleri kolaylıkla algılayabilir.",
+      "isTrue": false,
+      "explanation": "PIR sensörler yalnızca hızlı değişimli kızılötesi ışınları yakalayabildiği için tamamen durağan veya çok yavaş hareket eden nesneleri algılayamaz."
+    },
+    {
+      "statement": "Akıllı ev sistemlerinde vaviyen anahtar ile yapılacak tesisatlarda adi anahtar veya light anahtar kullanılır.",
+      "isTrue": true,
+      "explanation": "Klasik vaviyen kablolaması yerine akıllı evlerde adi veya light anahtarlar modüller üzerinden yazılımla ilişkilendirilerek çok noktadan kontrol sağlanır."
+    },
+    {
+      "statement": "Stereo ses sisteminde ses tek kanal olarak iletilir ve seste derinlik bulunmaz.",
+      "isTrue": false,
+      "explanation": "Tek kanallı ve derinliksiz olan sistem Mono sestir; Stereo ses iki mikrofonla kaydedilen iki kanallı ve derinlikli ses sistemidir."
+    },
+    {
+      "statement": "Akıllı ev sistemlerinde kullanılan kumandalar IR, RF veya IR+RF mantığı ile çalışabilir.",
+      "isTrue": true,
+      "explanation": "Görüş hattı içinde IR, duvar arkasındaki cihazlar için RF ve her iki ihtiyacı karşılamak için IR+RF kumandalar kullanılır."
+    },
+    {
+      "statement": "Panjur ve stor perde modülleri tam açılma veya tam kapanma konumunda motorun enerjisini mutlaka kesmelidir.",
+      "isTrue": true,
+      "explanation": "Son konumda motor enerjisinin yazılım zamanlaması veya sensörle kesilmemesi motor sargılarının aşırı ısınıp yanmasına yol açar."
+    },
+    {
+      "statement": "Akıllı ev prizleri yalnızca açma-kapama yapabilir; bağlı cihazın enerji tüketimini izleyemez.",
+      "isTrue": false,
+      "explanation": "Akıllı prizler uzaktan açma-kapamanın yanı sıra anlık güç/enerji tüketimi takibi, takvimli çalışma ve anlık bildirim özellikleri sunar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "İki lamba veya lamba grubunun birlikte veya ayrı ayrı açılıp kapatılmasını sağlayan anahtara ____ denir.",
+      "answer": "komütatör anahtar",
+      "acceptableAnswers": ["Komütatör anahtar", "komütatör", "Komütatör", "ikili anahtar"],
+      "hint": "İkili aydınlatma anahtarı.",
+      "explanation": "Komütatör anahtar iki ayrı kontak çıkışıyla iki farklı lamba grubunu bağımsız veya birlikte kontrol eder."
+    },
+    {
+      "prompt": "Kablolu akıllı ev sistemlerinde 'Dijital Adreslenebilir Aydınlatma Arayüzü' olarak adlandırılan ____ protokolü ile üst seviyede dimleme yapılır.",
+      "answer": "DALI",
+      "acceptableAnswers": ["dali", "Dali"],
+      "hint": "Dört harfli aydınlatma protokolü kısaltması.",
+      "explanation": "DALI (Digital Addressable Lighting Interface), profesyonel kablolu binalarda hassas dijital dimleme sağlar."
+    },
+    {
+      "prompt": "Ortam sıcaklığını sürekli ölçerek istenilen hedef değerde sabit tutmak amacıyla kullanılan kontrol cihazına ____ denir.",
+      "answer": "termostat",
+      "acceptableAnswers": ["Termostat", "oda termostatı", "Oda termostatı"],
+      "hint": "Duvara veya radyatöre monte edilen sıcaklık kontrol cihazı.",
+      "explanation": "Termostat ölçtüğü ortam sıcaklığını hedef değerle karşılaştırarak röle veya selenoid valfe komut gönderir."
+    },
+    {
+      "prompt": "Sesin dört mikrofonla kaydedilip dört kanallı olarak iletildiği yüksek kaliteli ses sistemine ____ ses denir.",
+      "answer": "quadrofonik",
+      "acceptableAnswers": ["Quadrofonik", "kuadrofonik", "Kuadrofonik"],
+      "hint": "Latince 'dört' kökünden gelir.",
+      "explanation": "Quadrofonik ses 4 kanallı iletimle gerçeğe en yakın çevresel ses derinliğini sunar."
+    },
+    {
+      "prompt": "IR kumanda ile duvar arkasındaki bir cihaza kumanda etmek mümkün değilken ____ kumandalarda aradaki duvar engel teşkil etmez.",
+      "answer": "RF",
+      "acceptableAnswers": ["rf", "Radyo frekans", "radyo frekans"],
+      "hint": "Radyo Frekans kısaltması.",
+      "explanation": "RF radyo dalgaları duvar gibi fiziksel engellerden geçebildiği için görüş hattı gerektirmez."
+    },
+    {
+      "prompt": "Elektrik sinyallerini ses sinyallerine dönüştüren çıkış devre elemanına ____ denir.",
+      "answer": "hoparlör",
+      "acceptableAnswers": ["Hoparlör"],
+      "hint": "Tavan, duvar veya stant tipi olabilir.",
+      "explanation": "Hoparlörler amplifikatörden gelen elektriksel ses işaretlerini akustik ses dalgalarına çevirir."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "Dimmer Anahtar", "right": "AC devrelerde lambanın ışık şiddetini ayarlayan güç kontrol anahtarı", "hint": "Dimleme işlemi" },
+    { "left": "PIR Sensör", "right": "Radyasyon yaymadan canlıların kızılötesi ısı değişimini algılar", "hint": "Pasif kızılötesi" },
+    { "left": "Selenoid Valf", "right": "Sulu ısıtma sistemlerinde sıcak su akışını elektrikle açıp kapatan vana", "hint": "Termostat tarafından sürülür" },
+    { "left": "Ev Asistanı", "right": "İnternet üzerinden sesli komutla arama yapan ve cihazları yöneten birim", "hint": "Sesle kontrol" },
+    { "left": "Stereo Ses", "right": "İki mikrofonla kaydedilen, derinlikli iki kanallı ses sistemi", "hint": "Sağ ve sol kanal" },
+    { "left": "Senaryo Anahtarı", "right": "Önceden belirlenmiş toplu işlemleri tek tuşla çalıştıran anahtar", "hint": "Sembollü çoklu tuş" },
+    { "left": "DALI", "right": "Kablolu sistemlerde dijital adreslenebilir dimleme protokolü", "hint": "Balast kontrolü" }
+  ],
+  "quickCheck": [
+    {
+      "question": "Alternatif akım (AC) ile çalışan devrelerde özellikle lambaların ışık miktarını ayarlamak için kullanılan güç kontrol anahtarı aşağıdakilerden hangisidir?",
+      "options": ["Adi anahtar", "Komütatör anahtar", "Dimmer anahtar", "Vaviyen anahtar"],
+      "correctIndex": 2,
+      "explanation": "Dimmer, AC devrelerde güç kontrolü yaparak lambaların parlaklığını (dimleme) veya ısıtıcı/motor gücünü ayarlar."
+    },
+    {
+      "question": "Herhangi bir radyasyon yaymadan, sıcaklığa sahip canlı veya nesnelerin yaydığı hızlı değişimli kızılötesi ışınları algılayan sensör hangisidir?",
+      "options": ["PIR sensör", "AIR sensör", "LDR sensör", "NTC sensör"],
+      "correctIndex": 0,
+      "explanation": "PIR (Passive Infrared) sensörler dışarı radyasyon yaymaz; yalnızca hareketli sıcak cisimlerin yaydığı kızılötesi ışınım değişimlerini algılar."
+    },
+    {
+      "question": "Sulu ısıtma sistemlerinde oda termostatının kontrol ünitesi üzerinden sıcak su geçişini açıp kapatmak için kumanda ettiği elektrikli vana hangisidir?",
+      "options": ["Dimmer modülü", "Selenoid valf", "DALI balast", "Pano otomatı"],
+      "correctIndex": 1,
+      "explanation": "Elektrikli ısıtmada röle kontağı kullanılırken, sulu ısıtma sistemlerinde sıcak su akışı selenoid valf (elektrikli vana) ile kontrol edilir."
+    },
+    {
+      "question": "Kablosuz akıllı ev sistemlerinde panjur/stor perde modülünü yazılıma eklerken modülü uyandırmak için uyandırma tuşuna art arda kaç defa basılır?",
+      "options": ["1 defa", "2 defa", "3 defa", "5 defa"],
+      "correctIndex": 2,
+      "explanation": "Devices/Cihazlar menüsünden Add başlatıldıktan sonra geri sayım süresinde modül arkasındaki uyandırma tuşuna art arda 3 defa basılarak modül kontrolcüye tanıtılır."
+    },
+    {
+      "question": "İki mikrofonla kaydedilerek iki kanallı iletilen ve seste derinlik oluşturan ses sistemi aşağıdakilerden hangisidir?",
+      "options": ["Mono ses", "Stereo ses", "Quadrofonik ses", "DALI ses"],
+      "correctIndex": 1,
+      "explanation": "Mono tek kanallı (derinliksiz), Stereo iki kanallı (derinlikli), Quadrofonik ise dört kanallı çevresel ses sistemidir."
+    },
+    {
+      "question": "Akıllı ev sistemlerinde farklı cihazları tek merkezden kontrol eden ve aradaki duvar engelinden etkilenmeden çalışabilen kumanda teknolojisi hangisidir?",
+      "options": ["Yalnızca IR (Kızılötesi)", "RF (Radyo Frekans)", "Optik fiber kumanda", "Lazer kumanda"],
+      "correctIndex": 1,
+      "explanation": "IR kumandalar görüş hattı gerektirir ve duvar arkasından çalışmaz; RF (veya IR+RF) kumandalar radyo dalgalarıyla duvar engelini aşabilir."
+    },
+    {
+      "question": "KNX sisteminde 2 tuşlu komütatör anahtar ile L1 ve L2 lambalarının ayrı ayrı kontrol edilmesi için ETS yazılımında hangi işlem zorunludur?",
+      "options": [
+        "Aktüatörün yalnızca A kanalını aktifleştirmek",
+        "Komütatörün 1. tuşu ile aktüatör A kanalını 1. grup adresinde, 2. tuşu ile B kanalını 2. grup adresinde ilişkilendirmek",
+        "İki lambayı doğrudan seri bağlamak",
+        "BUS kablosunu 230 V şebekeye bağlamak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bağımsız kontrol için aktüatörün hem A hem B kanalı aktifleştirilmeli ve her anahtar tuşu kendi lambasına ait ayrı grup adresiyle ilişkilendirilmelidir."
+    },
+    {
+      "question": "Akıllı ev sistemindeki diğer cihazlara sesli komut gönderebilen ve internet üzerinden sesli arama yapabilen donanım/sistem aşağıdakilerden hangisidir?",
+      "options": ["Ev asistanı", "Akıllı priz", "Oda termostatı", "Selenoid valf"],
+      "correctIndex": 0,
+      "explanation": "Ev asistanları sesli komutları işleyerek internet araması yapabilir, müzik açabilir ve akıllı ev cihazlarına sesle komut gönderebilir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Kablosuz bir akıllı ev sisteminde panjur/stor perde modülünün yazılım üzerinden tanıtılma (programlanma) adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Panjur/stor otomasyon modülünün elektriksel motor ve besleme bağlantılarını güvenli şekilde tamamla.",
+        "Akıllı ev yazılımını açıp 'Devices/Cihazlar' menüsünden 'Add or remove device -> Add' seçeneğine tıkla.",
+        "Modül kontrolcüye uzaksa varsayılan 30 saniyelik arama süresini 100 gibi daha büyük bir değere yükseltip aramayı başlat.",
+        "Geri sayım devam ederken modül arkasındaki uyandırma tuşuna art arda 3 defa basarak modülü uyandır.",
+        "Kontrolcü modülü bulup parametreleri otomatik yüklediğinde ayarları gözden geçirip kaydet."
+      ],
+      "explanation": "Önce donanım enerjilendirilir, yazılımda eşleştirme penceresi açılır, gerekirse süre artırılır, 3 kez uyandırma tuşuna basılır ve yüklenen parametreler doğrulanır."
+    },
+    {
+      "prompt": "Mimari planı verilen bir konut için akıllı ev tesisat projesinin çizim aşamalarını doğru sıraya diziniz.",
+      "items": [
+        "Ölçekli mimari planı A3 kâğıdına teknik resim kurallarına göre çiz ve A4 kâğıdına Semboller Tablosu hazırla.",
+        "Çizilen mimari planı fotokopi ile 5 kopya olacak şekilde çoğalt.",
+        "İlk iki kopya üzerine sırasıyla Aydınlatma Tesisatı ve Priz Tesisatı proje şemalarını sembolleriyle çiz.",
+        "Diğer üç kopya üzerine Güvenlik-Alarm, Soğutma/İklimlendirme ve Zayıf Akım tesisat projelerini ayrı ayrı çiz.",
+        "Tüm yapının düşey bağlantısını gösteren Kolon Şemasını çizip tüm paftaları proje dosyasına düzenli katlayarak yerleştir."
+      ],
+      "explanation": "Her tesisat türünün ayrı mimari plan paftasına çizilmesi karmaşayı önler; semboller tablosu ve kolon şeması proje bütünlüğünü tamamlar."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Toplantı Odasında Hareketsiz Otururken Sönen Işıklar",
+      "scenario": "Bir ofisin toplantı odasında enerji tasarrufu amacıyla tavan tipi tek bir PIR hareket dedektörü monte edilmiştir. Odaya girildiğinde ışıklar sorunsuz yanmakta; ancak katılımcılar masa başında sessiz ve hareketsiz otururken 5 dakika sonra ışıklar aniden sönmekte, birisi elini sallayınca tekrar yanmaktadır.",
+      "question": "Bu problemin teknik nedeni ve doğru mühendislik çözümü aşağıdakilerden hangisidir?",
+      "options": [
+        "PIR sensörün radyasyon yayım gücü azalmıştır; pilini değiştirmek gerekir.",
+        "PIR sensörler durağan veya çok yavaş hareket eden kişileri algılayamaz; gecikme süresi artırılmalı veya mikrodalga/varlık sensörü (yüksek hassasiyetli aktif/kombine dedektör) kullanılmalıdır.",
+        "Lambalar LED olduğu için PIR sensörle çalışmaz; akkor flamanlı lamba takılmalıdır.",
+        "Odaya stereo yerine mono hoparlör bağlanmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "PIR sensörler yalnızca hızlı değişimli kızılötesi hareketi algılar; masa başında hareketsiz oturan kişileri göremez. Ofis/toplantı odalarında mikrodalga destekli varlık dedektörleri ve uygun zaman gecikmesi kullanılır."
+    },
+    {
+      "title": "KNX Komütatör Uygulamasında İkinci Lambanın Yanmaması",
+      "scenario": "Atölyede KNX 4 kanallı dim aktüatör ve komütatör anahtar ile iki lambanın bağımsız kontrolü yapılmaktadır. 1 numaralı tuşa basıldığında L1 lambası sorunsuz açılıp kapanmakta; ancak 2 numaralı tuşa basıldığında L2 lambası hiçbir tepki vermemektedir. Ölçü aletiyle L2 lambasının sağlam olduğu ve faz-nötr bağlantısının doğru yapıldığı doğrulanmıştır.",
+      "question": "ETS yazılımı kontrol edildiğinde en olası programlama eksikliği hangisidir?",
+      "options": [
+        "KNX güç kaynağının 320 mA yerine 640 mA seçilmemiş olması",
+        "Aktüatörün B kanalının aktifleştirilmemiş veya 2. anahtar ile aynı grup adresine ilişkilendirilmemiş olması",
+        "Anahtarın arkasına vaviyen köprü kablosu atılmamış olması",
+        "Projedeki daire adının 'Oturma Odası' yerine 'Salon' yazılması"
+      ],
+      "correctIndex": 1,
+      "explanation": "KNX aktüatörlerinde kullanılmayan kanallar varsayılan olarak pasiftir. B kanalı ETS'de aktifleştirilip ON/OFF tanımlanmaz ve 2. tuşla aynı grup adresine bağlanıp cihaza indirilmezse L2 lambası çalışmaz."
+    }
+  ]
+}

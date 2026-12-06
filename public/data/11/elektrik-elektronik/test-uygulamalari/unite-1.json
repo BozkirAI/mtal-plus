@@ -1,0 +1,351 @@
+{
+  "id": "11-elektrik-elektronik-test-uygulamalari-u1",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Test Uygulamaları",
+  "subjectSlug": "test-uygulamalari",
+  "branches": [
+    "savunma-elektronik",
+    "haberlesme-sistemleri",
+    "endustriyel-bakim-onarim"
+  ],
+  "unitNumber": 1,
+  "title": "Elektronik Donanım Testleri",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Test Uygulamaları 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TEST UYGULAMALARI_11 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "15-83",
+    "chapter": "1. Öğrenme Birimi: Elektronik Donanım Testleri"
+  },
+  "summaryCards": [
+    {
+      "heading": "Test Hazırlığı, Masaüstü Test Cihazları ve Kalibrasyon",
+      "coreIdea": "Elektronik donanım testleri öncesi test prosedürü (ATP) incelenir, kalibrasyon süresi geçmemiş masaüstü veya otomatik test cihazları (ATE) ESD güvenli ortamda hazırlanır.",
+      "detailedExplanation": "Üretilen veya onarılan elektronik cihazların tasarım isterlerini karşıladığını doğrulamak için donanım testleri uygulanır. Teste başlamadan önce cihazın test prosedürü (ATP - Acceptance Test Procedure) ve şeması incelenir. Kullanılacak masaüstü test cihazlarının (DC güç kaynağı, dijital multimetre, osiloskop, sinyal jeneratörü, elektronik yük, LCR metre) kalibrasyon etiketlerinin güncel tarihli olduğu doğrulanır; kalibrasyonu geçmiş cihazla yapılan ölçümler geçersizdir. Cihaz ve test düzeneği ESD korumalı masada kurulur, güç kaynağı gerilim ve akım sınırlama (current limit) ayarları cihazı yakmayacak şekilde önceden ayarlanır ve probların sağlamlığı kontrol edilir.",
+      "bulletPoints": [
+        "Temel masaüstü test cihazları: Programlanabilir DC Güç Kaynağı, Dijital Multimetre (DMM), Osiloskop, Sinyal Jeneratörü, Elektronik Yük.",
+        "Ölçüm güvenilirliği için tüm test cihazlarının kalibrasyon tarihi geçerli olmalıdır.",
+        "DC güç kaynağına cihaz bağlanmadan önce gerilim seviyesi ve akım sınırı (OCP) ayarlanır.",
+        "Otomatik Test Sistemleri (ATE), seri üretimde PXI/GPIB/LAN üzerinden cihazları bilgisayarla hızlı ve hatasız test eder."
+      ],
+      "examTip": "Bir test cihazının kalibrasyon etiketi süresi dolmuşsa ölçüm sonucu doğru görünse bile kalite standartlarına göre test geçersiz sayılır!",
+      "commonMistakes": [
+        "DC güç kaynağının akım sınırlamasını açmadan yeni üretilmiş kartı bağlayıp olası kısa devrede kartı yakmak.",
+        "Osiloskop toprak krokodili ile yüksek voltajlı veya topraktan izole olmayan bir noktaya dokunup kısa devre yapmak."
+      ],
+      "realWorldExample": "Yeni dizilmiş bir kontrol kartına ilk kez 24 V DC verilirken güç kaynağının akım sınırı 0,5 A olarak ayarlanır; kartta kısa devre varsa voltaj düşer ama bakır yollar yanmaz.",
+      "textDiagram": "Test Hazırlığı: [ATP Prosedürü] ─► [Kalibrasyon Kontrolü] ─► [ESD Masa & Bağlantı] ─► [Akım Sınırlı Güç Ayarı]"
+    },
+    {
+      "heading": "Elektriksel Güvenlik Testleri (Hipot, Yalıtım, Toprak Sürekliliği)",
+      "coreIdea": "Fonksiyonel testlerden önce cihazın kullanıcıya elektrik çarpması riski taşımadığını kanıtlamak için toprak sürekliliği, yalıtım direnci (Megger) ve yüksek gerilim (Hipot) testleri yapılır.",
+      "detailedExplanation": "Şebeke gerilimiyle (230 V AC) çalışan veya metal gövdeli tüm cihazlarda elektriksel güvenlik testleri fonksiyonel testlerden önce uygulanır: 1) Toprak Sürekliliği Testi (Earth Bond): Fişin toprak ucu ile cihazın erişilebilir metal gövdesi arasındaki direnç yüksek test akımıyla (ör. 10–25 A) ölçülür ve genellikle ≤ 0,1 Ω olmalıdır. 2) Yalıtım Direnci Testi (Insulation Resistance): Faz/nötr girişleri ile metal gövde arasına 500 V DC uygulanarak megaohm (genellikle > 2–10 MΩ) seviyesinde yalıtım doğrulanır. 3) Dielektrik Dayanım / Yüksek Gerilim Testi (Hipot): Giriş ile gövde arasına kısa süreli yüksek AC/DC gerilim (ör. 1500 V AC) uygulanarak izolasyon delinmesi ve ark olmadığı test edilir.",
+      "bulletPoints": [
+        "Toprak sürekliliği (Earth Bond) direnci çok düşük (≤ 0,1 Ω) olmalıdır ki kaçak durumunda sigorta/KAR hemen atsın.",
+        "Yalıtım direnci (Megger) 500 V DC altında megaohm mertebesinde yüksek olmalıdır.",
+        "Hipot (yüksek gerilim) testinde kaçak akım eşiği aşılırsa veya ark atlarsa cihaz testten kalır.",
+        "Hipot ve yalıtım testi sırasında güvenlik bariyeri ve uyarı lambası kullanılır; test alanına dokunulmaz."
+      ],
+      "examTip": "Elektriksel güvenlik testlerinde toprak süreklilik direnci ÇOK DÜŞÜK (≤ 0,1 Ω), yalıtım direnci ise ÇOK YÜKSEK (MΩ seviyesinde) olmalıdır!",
+      "commonMistakes": [
+        "Hipot testi sırasında cihazın güç anahtarını açık bırakmayı unutup sadece kablo fişini test etmek.",
+        "Parafudr/varistör gibi aşırı gerilim koruyucularını ayırmadan yüksek voltajlı Hipot uygulayıp varistörü patlatmak."
+      ],
+      "realWorldExample": "230 V AC beslemeli bir endüstriyel güç ünitesi sevkiyat öncesi 1500 V AC Hipot testinden geçirilerek izolasyon atlaması olmadığı belgelenir.",
+      "textDiagram": "Güvenlik Testleri: [Toprak Sürekliliği (≤0,1 Ω)] ─► [Yalıtım Direnci (500V DC, MΩ)] ─► [Hipot Dayanım (1500V AC)]"
+    },
+    {
+      "heading": "Fonksiyonel Testler ve Test Sonrası Raporlama",
+      "coreIdea": "Fonksiyonel testlerde cihazın gerçek çalışma senaryoları (giriş-çıkış, yük altında regülasyon, haberleşme, koruma) denenir ve sonuçlar Test Raporuna kaydedilir.",
+      "detailedExplanation": "Güvenlik testlerini geçen cihaz Fonksiyonel Testlere alınır. Bu aşamada cihaz normal çalışma gerilimiyle beslenir; soğuk/sıcak açılış, giriş sinyallerine tepki, çıkış gerilimi/frekansı/dalga şekli (osiloskop ile gürültü ve ripple ölçümü), elektronik yük altında akım çekimi ve aşırı akım/kısa devre korumalarının devreye girip girmediği test edilir. Otomatik Test Sistemleri (ATE) tüm bu adımları yazılım üzerinden koşturup PASS/FAIL sonucu üretir. Test sonunda sonuçlar cihaz seri numarasıyla eşleştirilerek Test Raporuna kaydedilir; başarılı ürüne 'TEST EDİLDİ / ONAYLANDI' etiketi yapıştırılır, başarısız ürüne ise arıza detayını içeren 'RED / ARIZALI' etiketi takılarak onarım (rework) alanına ayrılır.",
+      "bulletPoints": [
+        "Osiloskop ile DC çıkışlardaki dalgalanma (ripple) ve saat sinyallerinin (clock) frekans/genliği ölçülür.",
+        "Elektronik yük (E-Load) cihazı ile güç kaynakları tam yük ve dinamik yük adımlarında test edilir.",
+        "Testten kalan ürünler sağlam ürünlerle karışmaması için karantina/red etiketli ayrı kutuya alınır.",
+        "Tüm ölçülen sayısal değerler seri numarasıyla arşivlenir (izlenebilirlik)."
+      ],
+      "examTip": "Test sonunda yalnızca 'Geçti/Kaldı' yazmak yetmez; savunma ve endüstri standartlarında ölçülen gerçek sayısal değerler seri numarasıyla kayıt altına alınmalıdır (izlenebilirlik).",
+      "commonMistakes": [
+        "Testten kalan arızalı kartı etiketlemeden sağlam kartların yanına koymak.",
+        "Güç kaynağını yalnızca yüksüz (boşta) ölçüp tam yük altında gerilim çökmesi olup olmadığını test etmemek."
+      ],
+      "realWorldExample": "24 V DC güç kartı elektronik yükle 5 A çekilerek test edildiğinde çıkışın 23,95 V'ta sabit kaldığı ve ripple değerinin 40 mVpp olduğu raporlanır.",
+      "textDiagram": "[Soğuk Kontrol] ─► [Güvenlik Testleri] ─► [Fonksiyonel & Yük Testi] ─► [Rapor & PASS/FAIL Etiketleme]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Kalibrasyon",
+      "definition": "Ölçü aletlerinin doğruluğunun belirli aralıklarla referans standartlarla karşılaştırılarak belgelenmesi işlemi."
+    },
+    {
+      "term": "Hipot Testi",
+      "definition": "Cihazın canlı uçları ile gövdesi arasındaki yalıtkanlığın yüksek gerilim altında delinmeden dayanıp dayanmadığını ölçen dielektrik dayanım testi."
+    },
+    {
+      "term": "Toprak Sürekliliği Testi",
+      "definition": "Cihazın koruma toprağı pini ile erişilebilir metal gövdesi arasındaki direncin düşük (≤ 0,1 Ω) olduğunu doğrulayan güvenlik testi."
+    },
+    {
+      "term": "ATE (Otomatik Test Sistemi)",
+      "definition": "Bilgisayar kontrollü ölçüm cihazları ve test fikstürleriyle elektronik donanımları otomatik test edip raporlayan sistem."
+    },
+    {
+      "term": "Elektronik Yük",
+      "definition": "Güç kaynaklarını sabit akım, sabit direnç veya dinamik yük profillerinde test etmek için kullanılan programlanabilir yük cihazı."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Test laboratuvarında kullanılacak bir multimetre veya osiloskopun kalibrasyon tarihi geçmişse ne yapılmalıdır?",
+      "back": "O cihazla ölçüm yapılmaz; kalibrasyonu güncel olan başka bir cihaz kullanılır ve tarihi geçmiş cihaz kalibrasyona gönderilir."
+    },
+    {
+      "front": "Toprak sürekliliği testi ile yalıtım direnci testinde beklenen direnç değerleri nasıldır?",
+      "back": "Toprak sürekliliği çok düşük (≤ 0,1 Ω), yalıtım direnci ise çok yüksek (MΩ seviyesinde) olmalıdır."
+    },
+    {
+      "front": "Hipot (yüksek gerilim) testi neyi kontrol eder?",
+      "back": "Cihazın şebeke/yüksek gerilim girişleri ile gövde/çıkışları arasındaki yalıtkanlığın yüksek voltaj altında delinme ve ark yapmadan dayandığını."
+    },
+    {
+      "front": "Yeni üretilmiş bir elektronik karta ilk kez DC güç verirken güç kaynağında hangi önlem alınır?",
+      "back": "Gerilim seviyesinin yanında güvenli bir akım sınırı (current limit) ayarlanır ki kısa devre varsa kart yanmasın."
+    },
+    {
+      "front": "Testten başarısız olan (FAIL) ürünler test sonrası nasıl yönetilir?",
+      "back": "Arıza notunu içeren kırmızı/RED etiketiyle işaretlenir ve sağlam ürünlerle karışmaması için ayrı karantina/onarım alanına alınır."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Kalibrasyon süresi dolmuş bir test cihazı ekranda düzgün değer gösteriyorsa resmi kabul testlerinde kullanılabilir.",
+      "isTrue": false,
+      "explanation": "Kalibrasyonu geçmiş cihazın ölçüm doğruluğu garanti edilemez; resmi testlerde kullanılamaz."
+    },
+    {
+      "statement": "Elektriksel güvenlik testlerinde toprak süreklilik direnci mümkün olduğunca küçük (≤ 0,1 Ω) olmalıdır.",
+      "isTrue": true,
+      "explanation": "Düşük toprak direnci gövdeye kaçak olduğunda koruma elemanının hızla açmasını sağlar."
+    },
+    {
+      "statement": "Yalıtım direnci testinde faz-nötr ile gövde arasında 0 Ω okunması cihazın mükemmel yalıtımlı olduğunu gösterir.",
+      "isTrue": false,
+      "explanation": "0 Ω tam kısa devre/kaçak demektir; yalıtım direnci megaohm (MΩ) mertebesinde olmalıdır."
+    },
+    {
+      "statement": "Otomatik Test Sistemleri (ATE) tekrarlanabilirliği artırır ve operatör kaynaklı ölçüm hatalarını azaltır.",
+      "isTrue": true,
+      "explanation": "Yazılım kontrollü test adımları hızlı, standart ve kayıtlı ölçüm sağlar."
+    },
+    {
+      "statement": "Hipot testi cihazın fonksiyonel olarak tüm yazılımlarının çalışıp çalışmadığını test etmek için yapılır.",
+      "isTrue": false,
+      "explanation": "Hipot bir elektriksel yalıtım/güvenlik testidir; yazılım ve çalışma fonksiyonları fonksiyonel testte kontrol edilir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Ölçü aletlerinin doğruluğunun yetkili laboratuvarlarca belirli periyotlarla doğrulanmasına ____ denir.",
+      "answer": "kalibrasyon",
+      "acceptableAnswers": [
+        "kalibrasyon",
+        "Kalibrasyon"
+      ],
+      "hint": "Doğruluk belgelendirme işlemi.",
+      "explanation": "Kalibrasyon ölçüm güvenilirliğinin temelidir."
+    },
+    {
+      "prompt": "Cihaz girişi ile metal gövde arasındaki yalıtkanlığın yüksek gerilim altında delinmeden dayandığını ölçen teste ____ testi denir.",
+      "answer": "Hipot",
+      "acceptableAnswers": [
+        "Hipot",
+        "hipot",
+        "dielektrik dayanım"
+      ],
+      "hint": "High Potential kısaltması.",
+      "explanation": "Hipot testi elektrik çarpmasına karşı yalıtım dayanımını doğrular."
+    },
+    {
+      "prompt": "Fişin toprak ucu ile metal gövde arasındaki direncin ≤ 0,1 Ω olduğunu doğrulayan test ____ sürekliliği testidir.",
+      "answer": "toprak",
+      "acceptableAnswers": [
+        "toprak",
+        "topraklama",
+        "Toprak"
+      ],
+      "hint": "PE hattı bağlantı testi.",
+      "explanation": "Toprak sürekliliği koruma hattının sağlamlığını kanıtlar."
+    },
+    {
+      "prompt": "Güç kaynaklarını farklı akım ve direnç değerlerinde yükleyerek test etmek için programlanabilir ____ yük cihazı kullanılır.",
+      "answer": "elektronik",
+      "acceptableAnswers": [
+        "elektronik",
+        "Elektronik"
+      ],
+      "hint": "E-Load.",
+      "explanation": "Elektronik yük tam yük ve aşırı akım testlerini sağlar."
+    },
+    {
+      "prompt": "Bilgisayar kontrollü olarak cihazları otomatik test edip PASS/FAIL raporu üreten sistemlere ____ (ATE) denir.",
+      "answer": "Otomatik Test Sistemleri",
+      "acceptableAnswers": [
+        "Otomatik Test Sistemleri",
+        "otomatik test sistemleri",
+        "ATE"
+      ],
+      "hint": "Automated Test Equipment.",
+      "explanation": "ATE sistemleri seri üretim testlerini hızlandırır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Toprak Sürekliliği Testi",
+      "right": "Gövde ile PE ucu arası ≤ 0,1 Ω olmalıdır",
+      "hint": "Yüksek akımlı düşük direnç testi"
+    },
+    {
+      "left": "Yalıtım Direnci Testi",
+      "right": "500 V DC ile MΩ seviyesinde izolasyon ölçer",
+      "hint": "Megger testi"
+    },
+    {
+      "left": "Hipot Testi",
+      "right": "Yüksek gerilimde izolasyon delinmesini denetler",
+      "hint": "Dielektrik dayanım"
+    },
+    {
+      "left": "Elektronik Yük",
+      "right": "Güç kaynağını yük altında ve akım sınırında test eder",
+      "hint": "E-Load"
+    },
+    {
+      "left": "ATE Sistemi",
+      "right": "Bilgisayar kontrollü otomatik test ve raporlama yapar",
+      "hint": "Seri üretim testi"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir elektronik donanımın kabul testinde yapılacak ölçümlerin geçerli olabilmesi için test cihazlarında ilk kontrol edilmesi gereken etiket hangisidir?",
+      "options": [
+        "Fiyat etiketi",
+        "Geçerli tarihli kalibrasyon etiketi",
+        "Renk etiketi",
+        "Kargo etiketi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kalibrasyon tarihi geçmiş cihazlarla yapılan testler geçersizdir."
+    },
+    {
+      "question": "230 V AC ile çalışan metal gövdeli bir cihazın elektriksel güvenlik testinde toprak sürekliliği ve yalıtım direnci değerleri nasıl olmalıdır?",
+      "options": [
+        "Toprak sürekliliği MΩ seviyesinde, yalıtım direnci 0,1 Ω",
+        "Toprak sürekliliği ≤ 0,1 Ω, yalıtım direnci MΩ seviyesinde",
+        "İkisi de 0 Ω",
+        "İkisi de sonsuz"
+      ],
+      "correctIndex": 1,
+      "explanation": "Toprak hattı çok iyi iletmeli (≤ 0,1 Ω), faz/nötr ile gövde arası ise çok iyi yalıtılmalıdır (MΩ)."
+    },
+    {
+      "question": "Yeni lehimlenmiş bir DC güç kartını ilk kez masaüstü DC güç kaynağına bağlarken olası kısa devrede kartın yanmasını önlemek için ne yapılmalıdır?",
+      "options": [
+        "Akım sınırlama (current limit) ayarı güvenli düşük bir değere ayarlanmalıdır",
+        "Güç kaynağı en yüksek volta açılmalıdır",
+        "Sigortalar çıkarılmalıdır",
+        "Osiloskop kısa devre edilmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Akım sınırlama kısa devre durumunda akımı keserek PCB yollarının yanmasını önler."
+    },
+    {
+      "question": "Hipot (yüksek gerilim) testi sırasında cihazın güç anahtarı kapalı bırakılırsa ne sorun yaşanır?",
+      "options": [
+        "Test daha hızlı biter",
+        "Yüksek gerilim anahtarın arkasındaki devrelere ulaşamaz ve test eksik yapılmış olur",
+        "Toprak direnci düşer",
+        "Elektronik yük yanar"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ana güç anahtarı açık (ON) konumda olmalıdır ki tüm iç primer hatlar test edilebilsin."
+    },
+    {
+      "question": "Fonksiyonel testlerden kalan (FAIL) bir elektronik kart test sonrasında ne yapılmalıdır?",
+      "options": [
+        "Sağlam kartlarla aynı kutuya konmalıdır",
+        "Arıza bilgisi içeren RED/ARIZALI etiketi yapıştırılıp karantina/onarım alanına ayrılmalıdır",
+        "Hemen çöpe atılmalıdır",
+        "Kalibrasyon etiketi sökülmelidir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sağlam ve arızalı ürünlerin karışmaması kalite yönetiminin temel kuralıdır."
+    },
+    {
+      "question": "Bir DC güç kaynağının çıkışındaki yüksek frekanslı anahtarlama gürültüsü (ripple) hangi test cihazıyla görüntülenip ölçülür?",
+      "options": [
+        "Toprak megeri",
+        "Osiloskop (AC kuplaj modunda)",
+        "Hipot cihazı",
+        "Tork tornavidası"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ripple dalga şekli ve tepe-tepe (Vpp) değeri osiloskopla ölçülür."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir elektronik cihazın üretim sonrası test sürecini doğru sıraya diziniz.",
+      "items": [
+        "Test prosedürünü (ATP) inceleyip kalibreli cihazları ESD güvenli masada hazırlamak",
+        "Göz muayenesi ve enerjisiz kısa devre kontrolü yapmak",
+        "Toprak sürekliliği, yalıtım direnci ve Hipot elektriksel güvenlik testlerini uygulamak",
+        "Fonksiyonel/yük testlerini çalıştırıp sonuçları seri numarasıyla raporlayarak etiketlemek"
+      ],
+      "explanation": "Hazırlık -> Soğuk kontrol -> Güvenlik testleri -> Fonksiyonel test ve raporlama."
+    },
+    {
+      "prompt": "Masaüstü DC güç kaynağıyla bir karta ilk kez enerji verme adımlarını sıraya koyunuz.",
+      "items": [
+        "Kart bağlı değilken DC güç kaynağında hedef gerilimi ve güvenli akım sınırını ayarlamak",
+        "Güç kaynağı çıkışını (Output) kapatıp polariteye dikkat ederek kabloları karta bağlamak",
+        "Çıkışı açıp çekilen akımı ve gerilimin çökmediğini gözlemlemek",
+        "Multimetre/osiloskopla kart üzerindeki regülatör voltajlarını doğrulamak"
+      ],
+      "explanation": "Ayar -> Bağlantı -> Enerji verme ve akım izleme -> Ölçüm."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Kalibrasyonu Geçmiş Osiloskopla Yapılan Test",
+      "scenario": "Test teknisyeni bir radar kartının saat sinyallerini ölçüp kabul raporunu hazırlıyor. Kalite denetçisi rapordaki osiloskop seri numarasını kontrol ettiğinde cihazın kalibrasyon tarihinin 2 ay önce dolduğunu görüyor.",
+      "question": "Bu durumda kalite standardı gereği ne yapılmalıdır?",
+      "options": [
+        "Rapor geçerli sayılır",
+        "Ölçüm geçersiz sayılır; kalibrasyonu güncel bir osiloskopla test tekrarlanmalı ve süresi dolan cihaz kalibrasyona gönderilmelidir",
+        "Sadece tarih elle değiştirilir",
+        "Hipot testi iptal edilir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kalibrasyonu güncel olmayan cihazlarla yapılan hiçbir ölçüm resmi kabul testinde geçerli değildir."
+    },
+    {
+      "title": "Hipot Testinde Atan Cihaz",
+      "scenario": "230 V AC girişli bir güç ünitesi 1500 V AC Hipot testine alındığında cihaz saniyeler içinde kaçak akım uyarısı vererek testten kalıyor. İç aksam incelendiğinde primer devredeki bir kablonun keskin metal şase kenarına sıkışıp izolasyonunun ezildiği görülüyor.",
+      "question": "Hipot testi bu cihazda hangi kritik tehlikeyi yakalamıştır?",
+      "options": [
+        "Kullanıcı için ölümcül elektrik çarpma riski oluşturacak izolasyon zayıflığını",
+        "Yazılım hatasını",
+        "Ripple yüksekliğini",
+        "Toprak direncinin düşük olduğunu"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hipot testi normal voltajda hemen fark edilmeyebilecek izolasyon zedelenmelerini yüksek gerilimle ortaya çıkarır."
+    }
+  ]
+}

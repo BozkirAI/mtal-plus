@@ -1,0 +1,319 @@
+{
+  "id": "11-elektrik-elektronik-mikrodenetleyiciler-ve-guvenlik-atolyesi-u4",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Mikrodenetleyiciler ve Güvenlik Atölyesi",
+  "subjectSlug": "mikrodenetleyiciler-ve-guvenlik-atolyesi",
+  "branches": [
+    "guvenlik-sistemleri"
+  ],
+  "unitNumber": 4,
+  "title": "Yangın Alarm Sistemleri",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Mikrodenetleyiciler Ve Güvenlik Atölyesi 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/MİKRODENETLEYİCİLER VE GÜVENLİK ATÖLYESİ-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "290-351",
+    "chapter": "4. Öğrenme Birimi: Yangın Alarm Sistemleri"
+  },
+  "summaryCards": [
+    {
+      "heading": "Konvansiyonel ve Adresli Yangın Alarm Santralleri",
+      "coreIdea": "Konvansiyonel sistemler bölge (zone) bazlı alarm verir ve hat sonu direnci (EOL, ör. 4,7 kΩ) ile hattı denetler; adresli sistemler ise tek çevrim (loop) hattında her dedektörün nokta adresini bildirir.",
+      "detailedExplanation": "Yangın algılama ve uyarı sistemleri iki ana mimaride kurulur: 1) Konvansiyonel Yangın Alarm Sistemi: Her bölge (Zone 1, Zone 2...) ayrı bir hat olarak santralden çıkar ve bölgedeki dedektörler/butonlar birbirine paralel bağlanır. Hattın en sonundaki dedektörün tabanına hat sonu direnci (EOL — genellikle 4,7 kΩ) takılır; santral bu dirençten geçen sürekli akımı izleyerek kablo kopmasını (açık devre -> Hata/Fault) ve paralel kısa devreyi (direnç 0 Ω -> Yangın/Hata) ayırt eder. Yangın durumunda yalnızca hangi bölgede (ör. 2. Kat) yangın olduğu görünür. 2) Adresli (Analog Adreslenebilir) Sistem: Tüm dedektör, buton ve modüller santralden çıkıp santrale geri dönen kapalı bir 'Loop (Çevrim)' hattına bağlanır. Her elemanın benzersiz bir adresi vardır; santral yangının tam olarak hangi oda ve hangi dedektörden geldiğini ekranda gösterir. Her iki sistemde de şebeke kesilmesine karşı 2x12 V = 24 V DC yedek akü grubu bulunur.",
+      "bulletPoints": [
+        "Konvansiyonel sistemde bölge sonuna mutlaka Hat Sonu Direnci (EOL, ör. 4,7 kΩ) bağlanır.",
+        "Konvansiyonel sistem bölge (zone) bilgisi verirken, adresli sistem noktasal dedektör adresi ve kirlilik uyarısı verir.",
+        "Adresli çevrim (Loop) hattı iki uçtan da santrale döndüğü için tek noktadan kablo kopsa bile tüm cihazlar çalışmaya devam eder.",
+        "Yangın alarm santralleri 24 V DC çalışır ve elektrik kesintisine karşı iki adet 12 V seri bağlı aküyle yedeklenir."
+      ],
+      "examTip": "Konvansiyonel yangın alarm santralinde bir bölge (zone) hattının en sonundaki dedektöre takılan 4,7 kΩ hat sonu direnci çıkarılırsa santral 'Hat Kopuk / Bölge Arızası (Fault)' uyarısı verir.",
+      "commonMistakes": [
+        "Hat sonu direncini (4,7 kΩ) bölgenin en son dedektörü yerine doğrudan santral içindeki klemense takmak (kablo kopsa bile santral arıza vermez!).",
+        "Yangın ihbar kabloları yerine yanıcı normal PVC kablo kullanmak (yangına dayanıklı halojensiz J-H(St)H kablo gerekir)."
+      ],
+      "realWorldExample": "Büyük bir hastane veya otelde yangının tam olarak 412 numaralı odadan çıktığını anında görebilmek için Adresli Yangın Alarm Santrali kurulur.",
+      "textDiagram": "Konvansiyonel: [Santral Zone 1] ─► [Dedektör 1] ─► [Dedektör 2 + 4,7kΩ EOL]\nAdresli Loop:   [Santral Loop Out] ─► [Adres 1] ─► [Adres 2] ─► [Adres N] ─► [Santral Loop In]"
+    },
+    {
+      "heading": "Yangın Dedektörleri, İhbar Butonları ve Sirenler",
+      "coreIdea": "Ortam koşullarına göre Optik Duman, Sabit/Artış Hızlı Sıcaklık, Multi (Kombine) veya Alev dedektörleri seçilir; acil manuel uyarı için yangın ihbar butonu ve 24 V siren/flaşör bağlanır.",
+      "detailedExplanation": "Doğru dedektör seçimi yanlış alarmları (false alarm) önler. Optik Duman Dedektörü içindeki fotoelektrik odacıkta duman partiküllerinin ışığı saçmasıyla erken algılama yapar (koridor, ofis, oda). Isı (Sıcaklık) Dedektörü ise duman ve buharın yoğun olduğu mutfak, kazan dairesi veya otoparklarda tercih edilir; sabit sıcaklık (ör. 58 °C) veya sıcaklık artış hızı (Rate of Rise) prensibiyle çalışır. Multi (Kombine) Dedektör hem duman hem ısıyı birlikte değerlendirir. Alev Dedektörü yüksek tavanlı depo/hangarlarda IR/UV ışımayı algılar. Kırmızı renkli Yangın İhbar Butonları kaçış yollarına (~1,4 m yüksekliğe) takılır. Siren ve flaşörler ise santralin 24 V DC siren çıkışına diyot/hat sonu direnciyle bağlanır.",
+      "bulletPoints": [
+        "Optik Duman Dedektörü: Erken uyarı için ofis, koridor, yatak odası gibi alanlarda kullanılır.",
+        "Isı (Sıcaklık) Dedektörü: Mutfak, banyo önü, kazan dairesi ve garaj gibi duman/buharlı ortamlarda yanlış alarmı önler.",
+        "Dedektör taban ayağında (+) ve (-) polariteye ve iki uçlu giriş/çıkış klemenslerine dikkat edilir (taban sökülürse hat kopuk uyarısı vermesi için köprü kontak yapısı).",
+        "Yangın sirenleri de hat sonu direnciyle denetlenir; yangın anında sesli ve görsel (flaşör) uyarı verir."
+      ],
+      "examTip": "Mutfak ve kazan dairesi gibi normalde de buhar/duman oluşabilen yerlerde duman dedektörü değil, Sıcaklık (Isı) Dedektörü kullanılır.",
+      "commonMistakes": [
+        "Mutfağa optik duman dedektörü takıp her yemek pişirmede yangın alarmının çalmasına yol açmak.",
+        "Siren çıkışına paralel diyot veya hat sonu direncini yanlış yönde bağlayıp santralde siren arızası görmek."
+      ],
+      "realWorldExample": "Bir okul binasında sınıflara ve koridorlara optik duman dedektörü, yemekhane mutfağına ise sıcaklık artış hızlı ısı dedektörü monte edilir.",
+      "textDiagram": "Dedektör Seçimi: [Ofis/Koridor -> Optik Duman] | [Mutfak/Garaj -> Isı] | [Hangar -> Alev] | [Kaçış Yolu -> Kırmızı Buton]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Konvansiyonel Yangın Sistemi",
+      "definition": "Dedektör ve butonların bölge (zone) hatlarına paralel bağlandığı ve hat sonu direnciyle izlendiği yangın alarm sistemi."
+    },
+    {
+      "term": "Adresli Yangın Sistemi",
+      "definition": "Her dedektör ve modülün benzersiz adrese sahip olduğu, kapalı çevrim (loop) hattı üzerinden noktasal yer tespiti yapan sistem."
+    },
+    {
+      "term": "Hat Sonu Direnci (EOL)",
+      "definition": "Konvansiyonel bölgenin en sonundaki cihaza bağlanarak hattın kopma veya kısa devre durumunu sürekli denetleyen direnç (ör. 4,7 kΩ)."
+    },
+    {
+      "term": "Optik Duman / Isı Dedektörü",
+      "definition": "Duman dedektörü ışık saçılımıyla dumanı; ısı dedektörü ise sabit sıcaklık veya hızlı sıcaklık artışını algılar."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Konvansiyonel yangın alarm sisteminde bölge (zone) hattının en sonuna neden 4,7 kΩ hat sonu direnci (EOL) takılır?",
+      "back": "Santralin sürekli akım geçirerek kablo kopması (açık devre) veya kısa devre arızalarını anında algılayabilmesi için."
+    },
+    {
+      "front": "Konvansiyonel sistem ile Adresli yangın alarm sistemi arasındaki en temel fark nedir?",
+      "back": "Konvansiyonel sistem sadece bölgeyi (zone) bildirir; adresli sistem ise yangının tam olarak hangi adresteki dedektörden geldiğini noktasal gösterir."
+    },
+    {
+      "front": "Mutfak, kazan dairesi veya kapalı garaj gibi ortamlarda neden duman yerine ısı (sıcaklık) dedektörü kullanılır?",
+      "back": "Yemek buharı, toz veya egzoz dumanının duman dedektöründe sürekli yanlış alarmlara yol açmasını önlemek için."
+    },
+    {
+      "front": "Yangın alarm santralleri elektrik kesintisinde çalışmaya devam edebilmek için kaç voltluk akü grubuyla yedeklenir?",
+      "back": "Seri bağlı 2 adet 12 V akü ile toplam 24 V DC yedek besleme."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Konvansiyonel yangın alarm sisteminde hat sonu direnci (EOL) bölgenin en son dedektörü yerine santral içindeki klemense takılmalıdır.",
+      "isTrue": false,
+      "explanation": "Santral içine takılırsa sahadaki kablo kopsa bile santral bunu fark edemez; mutlaka hattın en sonuna takılmalıdır."
+    },
+    {
+      "statement": "Adresli yangın alarm sisteminde tüm cihazlar kapalı bir çevrim (Loop) hattı üzerine bağlanır.",
+      "isTrue": true,
+      "explanation": "Loop iki uçtan da santrale bağlandığı için tek nokta kopukluğunda sistem çalışmayı sürdürür."
+    },
+    {
+      "statement": "Mutfak ve kazan dairelerinde erken algılama için optik duman dedektörü takılması en doğru tercihtir.",
+      "isTrue": false,
+      "explanation": "Buhar ve duman nedeniyle yanlış alarm vermemesi için ısı (sıcaklık) dedektörü kullanılır."
+    },
+    {
+      "statement": "Yangın ihbar kabloları yangın anında eriyip kısa devre olmaması için yangına dayanıklı halojensiz (J-H(St)H) kablodan çekilmelidir.",
+      "isTrue": true,
+      "explanation": "Standart PVC kablolar yangında zehirli gaz çıkarır ve hızla kısa devre olur."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Konvansiyonel yangın bölgesinin en sonundaki dedektöre hattı denetlemek için takılan dirence ____ (EOL) direnci denir.",
+      "answer": "hat sonu",
+      "acceptableAnswers": [
+        "hat sonu",
+        "EOL",
+        "Hat sonu"
+      ],
+      "hint": "End Of Line (genellikle 4,7 kΩ).",
+      "explanation": "Hat sonu direnci kablo kopukluğu ve kısa devreyi ayırt eder."
+    },
+    {
+      "prompt": "Yangının tam olarak hangi oda veya cihazdan geldiğini noktasal olarak bildiren sisteme ____ yangın alarm sistemi denir.",
+      "answer": "adresli",
+      "acceptableAnswers": [
+        "adresli",
+        "Adresli",
+        "adreslenebilir"
+      ],
+      "hint": "Loop hattı kullanan sistem.",
+      "explanation": "Adresli sistemlerde her dedektörün tekil kimlik adresi vardır."
+    },
+    {
+      "prompt": "Mutfak ve garaj gibi buharlı/tozlu yerlerde yanlış alarmı önlemek için duman yerine ____ dedektörü kullanılır.",
+      "answer": "ısı",
+      "acceptableAnswers": [
+        "ısı",
+        "sıcaklık",
+        "Isı"
+      ],
+      "hint": "Sabit veya artış hızlı sıcaklık algılayıcı.",
+      "explanation": "Isı dedektörleri buhar ve tozdan etkilenmez."
+    },
+    {
+      "prompt": "Yangın alarm santralleri elektrik kesintisinde ____ V DC (iki adet 12 V seri) akü grubuyla beslenir.",
+      "answer": "24",
+      "acceptableAnswers": [
+        "24",
+        "24 V"
+      ],
+      "hint": "12 V + 12 V.",
+      "explanation": "Standart yangın alarm sistemleri 24 V DC ile çalışır."
+    },
+    {
+      "prompt": "Adresli sistemlerde dedektörlerin santralden çıkıp tekrar santrale döndüğü kapalı hatta ____ (Çevrim) hattı denir.",
+      "answer": "Loop",
+      "acceptableAnswers": [
+        "Loop",
+        "loop",
+        "çevrim"
+      ],
+      "hint": "İngilizce döngü/çevrim kelimesi.",
+      "explanation": "Loop hattı iki taraftan beslenerek yüksek güvenilirlik sağlar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Hat Sonu Direnci (4,7 kΩ)",
+      "right": "Konvansiyonel bölgede hat kopukluğunu denetler",
+      "hint": "Bölgenin en son cihazına takılır"
+    },
+    {
+      "left": "Adresli Santral",
+      "right": "Loop üzerinden noktasal dedektör adresi verir",
+      "hint": "Büyük binalar/oteller"
+    },
+    {
+      "left": "Optik Duman Dedektörü",
+      "right": "Ofis ve koridorlarda dumanı erken algılar",
+      "hint": "Fotoelektrik odacık"
+    },
+    {
+      "left": "Isı (Sıcaklık) Dedektörü",
+      "right": "Mutfak ve kazan dairesinde kullanılır",
+      "hint": "Buhardan etkilenmez"
+    },
+    {
+      "left": "2x12 V Akü (24 V)",
+      "right": "Şebeke kesilince yangın santralini ayakta tutar",
+      "hint": "Yedek güç kaynağı"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Konvansiyonel yangın alarm santralinde Zone 1 ekranında 'HATA / AÇIK DEVRE (FAULT)' ışığı yanıyorsa en olası sebep nedir?",
+      "options": [
+        "Yangın çıkmıştır",
+        "Zone 1 kablosunda kopukluk vardır veya 4,7 kΩ hat sonu direnci sökülmüştür",
+        "Siren çok yüksektir",
+        "Aküler tam doludur"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hat sonu direnci üzerinden geçen denetim akımı kesildiğinde santral hat arızası verir."
+    },
+    {
+      "question": "500 odalı bir otelde yangının hangi odadan başladığını anında görmek için hangi yangın alarm sistemi kurulmalıdır?",
+      "options": [
+        "Tek bölgeli konvansiyonel sistem",
+        "Adresli (Analog Adreslenebilir) yangın alarm sistemi",
+        "Sadece kapı zili",
+        "PIR dedektör"
+      ],
+      "correctIndex": 1,
+      "explanation": "Adresli sistem her oda dedektörünü tek tek adresleyerek noktasal konum bildirir."
+    },
+    {
+      "question": "Bir restoran mutfağının tavanına hangi yangın dedektörü monte edilmelidir?",
+      "options": [
+        "Optik duman dedektörü",
+        "Isı (Sıcaklık) dedektörü",
+        "Su basma dedektörü",
+        "Cam kırılma dedektörü"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mutfaklarda yemek dumanı ve buharı nedeniyle yalnızca ısı dedektörü kullanılır."
+    },
+    {
+      "question": "Konvansiyonel yangın alarm sisteminde 4,7 kΩ'luk hat sonu direnci nereye bağlanır?",
+      "options": [
+        "Santralin kendi içindeki klemense",
+        "İlgili bölgenin (zone) en sonundaki dedektörün/butonun çıkış ucuna",
+        "230 V şebeke prizine",
+        "Akünün artı kutbuna"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hattın tamamını denetleyebilmek için mutlaka en son cihaza bağlanmalıdır."
+    },
+    {
+      "question": "Adresli yangın sisteminde çevrim (Loop) hattının tek bir noktadan kopması durumunda ne olur?",
+      "options": [
+        "Tüm sistem tamamen susar",
+        "Santral kopma hatası verir ancak Loop iki uçtan da beslendiği için tüm dedektörler çalışmaya devam eder",
+        "Aküler patlar",
+        "Sirenler sürekli çalar"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kapalı çevrim (Class A Loop) mimarisi tek kesintiye karşı yedeklidir."
+    },
+    {
+      "question": "Yangın ihbar butonları (kırmızı kutulu) bina içinde nereye monte edilmelidir?",
+      "options": [
+        "Tavanın en yüksek köşesine",
+        "Acil çıkış ve kaçış yolları üzerine, kolay ulaşılabilir (~1,4 m) yüksekliğe",
+        "Asansör kuyu dibine",
+        "Kilitli dolap içine"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tahliye sırasında herkesin kolayca görüp basabileceği kaçış güzergahına konur."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Konvansiyonel yangın alarm santralini devreye alma ve test adımlarını sıraya diziniz.",
+      "items": [
+        "Bölgeleri yangına dayanıklı kabloyla çekip en son dedektöre 4,7 kΩ hat sonu direncini bağlamak",
+        "Siren hattını bağlayıp santralin 230 V AC ve 24 V (2x12 V) akü bağlantılarını yapmak",
+        "Santrali açıp tüm bölgelerin 'Normal / Devrede' olduğunu (hata ışığı yanmadığını) görmek",
+        "Test spreyi veya ihbar butonuyla alarmı tetikleyip sirenlerin çaldığını doğruladıktan sonra RESETlemek"
+      ],
+      "explanation": "Kablolama/EOL -> Güç & Akü -> Normal durum kontrolü -> Alarm & Reset testi."
+    },
+    {
+      "prompt": "Yangın alarm sisteminde bir dedektörün yangını algılayıp binayı uyarma sürecini sıraya koyunuz.",
+      "items": [
+        "Duman veya ısının dedektör algılama eşiğine ulaşması",
+        "Dedektörün santrale alarm akımı/sinyali göndermesi",
+        "Santralin ön panelde bölge/adres bilgisini gösterip siren ve flaşörleri çalıştırması",
+        "Varsa asansörleri acil kata indirme ve havalandırmayı durdurma rölelerini tetiklemesi"
+      ],
+      "explanation": "Algılama -> Santrale sinyal -> Sesli/ışıklı uyarı -> Acil senaryo röleleri."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Santral İçine Takılan Hat Sonu Direnci",
+      "scenario": "Bir teknisyen konvansiyonel yangın santralinin Zone 2 hattında arıza ışığını söndürmek için 4,7 kΩ hat sonu direncini 2. kattaki son dedektöre değil, doğrudan santralin içindeki Zone 2 klemensine bağlıyor.",
+      "question": "Bu hatalı bağlantının oluşturacağı kritik güvenlik açığı nedir?",
+      "options": [
+        "2. kattaki dedektör kablosu kopsa veya dedektörler sökülse bile santral hat sonu direncini görmeye devam edeceği için arıza bildirmez ve o kat korumasız kalır",
+        "Siren daha yüksek çalar",
+        "Aküler şarj olmaz",
+        "Santral adresli moda geçer"
+      ],
+      "correctIndex": 0,
+      "explanation": "EOL direnci mutlaka hattın en son cihazına bağlanmalıdır ki kablo sürekliliği denetlenebilsin."
+    },
+    {
+      "title": "Mutfakta Sürekli Çalan Yangın Alarmı",
+      "scenario": "Bir yemekhane binasında montaj sonrası öğle yemeği hazırlığı başlar başlamaz her gün yangın alarmı çalıyor. Kontrol edildiğinde mutfak ocağının üzerine optik duman dedektörü takıldığı görülüyor.",
+      "question": "Sorunu kalıcı çözmek için ne yapılmalıdır?",
+      "options": [
+        "Optik duman dedektörü sökülüp yerine ortam koşullarına uygun sabit/artış hızlı Isı (Sıcaklık) Dedektörü takılmalıdır",
+        "Siren kabloları kesilmelidir",
+        "4,7 kΩ direnç çıkarılmalıdır",
+        "Santral kapatılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Buhar ve yemek dumanı olan mahallerde ısı dedektörü kullanılır."
+    }
+  ]
+}

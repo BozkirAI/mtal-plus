@@ -1,0 +1,376 @@
+{
+  "id": "10-elektrik-elektronik-kucuk-ev-aletleri-atolyesi-u9",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Küçük Ev Aletleri Atölyesi",
+  "subjectSlug": "kucuk-ev-aletleri-atolyesi",
+  "branches": [
+    "elektrikli-ev-aletleri"
+  ],
+  "unitNumber": 9,
+  "title": "Elektrikli Ev Aletleri Motorları",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Küçük Ev Aletleri Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KÜÇÜK EV ALETLERİ ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "224-261",
+    "chapter": "9. Öğrenme Birimi: Elektrikli Ev Aletleri Motorları"
+  },
+  "summaryCards": [
+    {
+      "heading": "Bir Fazlı AC Motorlar: Yardımcı Sargılı ve Kondansatörlü Motorlar",
+      "coreIdea": "Bir fazlı asenkron motorlar tek başına döner alan oluşturamadığı için ana sargıya elektriksel faz farkı yaratan yardımcı sargı ve kondansatör eklenerek kalkış yapar.",
+      "detailedExplanation": "Ev aletlerinde (buzdolabı, çamaşır makinesi, vantilatör, aspiratör) yaygın olarak bir fazlı AC motorlar kullanılır. Ana sargı kalın kesitli ve az sipirli olduğundan omik direnci düşüktür; yardımcı sargı ise ince kesitli ve çok sipirli olduğundan omik direnci yüksektir. İki sargı stator oyuklarına 90° elektriksel açıyla yerleştirilir. Yardımcı sargılı motorlarda kalkıştan sonra merkezkaç anahtarı veya akım/PTC rölesi yardımcı sargıyı devreden çıkarır. Kondansatörlü motorlarda ise yardımcı sargıya seri bağlanan kalkış kondansatörü (yüksek µF, kısa süreli) veya daimi kondansatör (düşük µF, sürekli devrede) faz farkını ~90°'ye yaklaştırarak yüksek kalkış momenti ve sessiz çalışma sağlar.",
+      "bulletPoints": [
+        "Yardımcı sargının direnci her zaman ana sargının direncinden daha büyüktür (R_yardımcı > R_ana).",
+        "Dönüş yönünü değiştirmek için ana sargının veya yardımcı sargının (ikisi birden değil!) uçları ters çevrilir.",
+        "Sargılar ile motor gövdesi arasındaki yalıtım direnci sonsuz (megaohm mertebesinde) olmalıdır.",
+        "Kondansatör kapasitesini kaybederse motor uğultu yapar, kalkış yapamaz veya aşırı akım çekip ısınır."
+      ],
+      "examTip": "Uçları etiketsiz 3 veya 4 uçlu bir fazlı motorda ortak uç (C) bulunduktan sonra direnci küçük olan ana sargı (R), direnci büyük olan yardımcı sargıdır (S).",
+      "commonMistakes": [
+        "Yön değiştirmek için şebeke fişini ters çevirmek (AC motorda yön değişmez; sargılardan yalnızca birinin uçları terslenmelidir).",
+        "Sürekli devrede kalacak motorlarda daimi kondansatör yerine kısa süreli elektrolitik kalkış kondansatörü takmak (patlar)."
+      ],
+      "realWorldExample": "Buzdolabı kompresöründe PTC röle veya kondansatör arızalandığında motor ilk kalkışı yapamaz, yüksek akım çeker ve birkaç saniye sonra termik koruyucu 'tık' sesiyle atar.",
+      "textDiagram": "L ──┬──► [Ana Sargı (Düşük Direnç)] ───────────────┬──► N\n    └──► [Kondansatör / Röle] ──► [Yardımcı Sargı (Yüksek Direnç)] ──┘"
+    },
+    {
+      "heading": "Üniversal (Evrensel) ve Gölge Kutuplu Motorlar",
+      "coreIdea": "Üniversal motorlar yüksek devir-tork gereken el aletlerinde, gölge kutuplu motorlar ise düşük güçlü fan ve pompalarda kullanılır.",
+      "detailedExplanation": "Üniversal motorlar seri uyartımlı DC motor yapısındadır; stator (uyartım) sargıları ile rotor (endüvi) sargıları fırça-kollektör üzerinden birbirine seri bağlıdır. Hem AC hem DC gerilimle çalışabilir ve 10.000–25.000 d/dk gibi çok yüksek devirlere ulaşabildiği için elektrik süpürgesi, mikser ve blenderlarda tercih edilir. Yön değiştirmek için endüvi (fırça) veya stator uçlarından yalnızca birinin bağlantısı terslenir. Gölge kutuplu motorlarda ise çıkık stator kutuplarının bir köşesine kısa devre bakır halkası (gölgeleme halkası) geçirilir; bu halkada indüklenen akım manyetik akıyı geciktirerek zayıf bir döner alan oluşturur. Bakım gerektirmez ancak verimi ve kalkış torku düşüktür; mikrodalga fanı ve küçük aspiratörlerde kullanılır.",
+      "bulletPoints": [
+        "Üniversal motorlarda endüvi lamelleri arası direnç ölçümünde eşit ve düşük değerler okunmalıdır; büyük fark kopuk/kısa devreli bobini gösterir.",
+        "Üniversal motorun hızı besleme gerilimi değiştirilerek (triyaklı dimmer veya kademeli sargı) kolayca ayarlanır.",
+        "Gölge kutuplu motorda kondansatör veya fırça yoktur; dönüş yönü gölgeleme halkasının bulunduğu tarafa doğrudur ve elektriksel olarak değiştirilemez.",
+        "Üniversal motor bakımında kömür boyu, yay baskısı, kollektör temizliği ve rulman boşluğu kontrol edilir."
+      ],
+      "examTip": "Gölge kutuplu motorun dönüş yönü kısa devre bakır halkasının bulunduğu kutup ucuna doğrudur ve dışarıdan kablo değiştirilerek ters çevrilemez.",
+      "commonMistakes": [
+        "Üniversal motoru yüksüz olarak tam gerilimde uzun süre çalıştırmak (devri aşırı yükselip mekanik dağılma yapabilir).",
+        "Gölge kutuplu motorun fişini ters takıp yönünün değişmesini beklemek."
+      ],
+      "realWorldExample": "Mikrodalga fırın soğutma fanı ve eski tip kasetli aspiratörlerde basitliği, sessizliği ve ucuzluğu nedeniyle fırçasız-kondansatörsüz gölge kutuplu motor kullanılır.",
+      "textDiagram": "Üniversal Motor: L ──► [Stator Sargısı] ──► [Fırça 1] ──► (Endüvi) ──► [Fırça 2] ──► [Stator 2] ──► N"
+    },
+    {
+      "heading": "Doğru Akım (DC) Motorları ve Zıt EMK",
+      "coreIdea": "DC motorlar kalıcı mıknatıslı veya sargılı statorun manyetik alanı içinde akım taşıyan endüviye kuvvet etki etmesiyle döner; yük arttıkça zıt EMK düşer ve akım artar.",
+      "detailedExplanation": "Doğru akım motorları şarjlı süpürgeler, saç kurutma makineleri, tıraş makineleri ve robot süpürge tekerleklerinde kullanılır. Sabit mıknatıslı DC motorlarda gerilim uygulandığında endüvi sargılarından akım geçer ve Lorentz kuvvetiyle rotor döner. Rotor döndükçe endüvi iletkenleri manyetik alanı kestiğinden uygulanan gerilime zıt yönde bir Zıt EMK (E_zıt) indüklenir. Motorun çektiği endüvi akımı I_a = (U - E_zıt) / R_a formülüyle belirlenir. Motor ilk kalkış anında henüz dönmediği için E_zıt = 0'dır ve başlangıç akımı yüksek olur; yük arttığında devir ve zıt EMK düştüğünden motor otomatik olarak daha fazla akım çekerek tork üretir. DC motorun dönüş yönü besleme kutuplarının (+ ve -) terslenmesiyle, hızı ise gerilim veya PWM darbe genişliğiyle ayarlanır.",
+      "bulletPoints": [
+        "Sabit mıknatıslı DC motorlarda dönüş yönü (+) ve (-) besleme uçları yer değiştirilerek kolayca terslenir.",
+        "Hız kontrolü PWM (Darbe Genişlik Modülasyonu) ile güç kaybı olmadan verimli şekilde yapılır.",
+        "Zıt EMK (E_zıt) motorun yüküne göre çekilen akımı otomatik dengeleyen doğal bir mekanizmadır.",
+        "Motor mili kilitlenirse E_zıt sıfırda kalır ve yüksek akım kısa sürede endüviyi yakar."
+      ],
+      "examTip": "DC motor hızını verimli ayarlamak için seri direnç yerine PWM (Darbe Genişlik Modülasyonu) yöntemi kullanılır.",
+      "commonMistakes": [
+        "DC motor endüvisi sıkıştığı hâlde enerjiyi kesmemek (zıt EMK sıfır olduğu için akım katlanır).",
+        "Sargı-kollektör arası kısa devre testini yapmadan sadece fırça değiştirmek."
+      ],
+      "realWorldExample": "Robot süpürge tekerleğine ip dolanıp motor kilitlendiğinde zıt EMK düştüğü için akım yükselir ve akım algılama direnci üzerinden anakart motoru korumaya alır.",
+      "textDiagram": "[PWM Sürücü / H-Köprüsü] ──(+ / -)──► [Fırçalar] ──► [Endüvi]  (I_a = (U - E_zıt) / R_a)"
+    },
+    {
+      "heading": "Fırçasız Doğru Akım (BLDC), Step ve Servo Motorlar",
+      "coreIdea": "BLDC motorlar elektronik komütasyonla uzun ömür ve yüksek verim sağlarken, step ve servo motorlar hassas açısal konum ve hız kontrolü sunar.",
+      "detailedExplanation": "Fırçasız Doğru Akım (BLDC) motorlarda kalıcı mıknatıs rotorda, üç fazlı sargılar ise statordadır; fırça ve kollektör olmadığı için sürtünme, ark ve kömür aşınması yaşanmaz. Rotorun konumu Hall etkisi sensörleri veya zıt EMK algılamasıyla (sensörsüz) belirlenir ve elektronik sürücü (ESC/inverter) stator bobinlerini sırayla enerjilendirir; modern inverter çamaşır makineleri, klimalar ve şarjlı süpürgelerde yaygın kullanılır. Step (adım) motorlar ise dijital pals sinyalleriyle belirli adım açılarında (örneğin 1,8°/adım) döner; klima kanatçıkları ve yazıcılarda kullanılır. Servo motorlar dahili enkoder veya potansiyometre geri beslemesiyle kapalı çevrimde yüksek hassasiyetli konum/hız kontrolü sağlar.",
+      "bulletPoints": [
+        "BLDC motorlar mutlaka bir elektronik sürücü devresiyle çalışır; doğrudan DC pile bağlanırsa dönmez.",
+        "BLDC motorun 3 faz sargı ucu arasında ohmmetre ile eşit ve düşük direnç değerleri okunmalıdır.",
+        "Step motorlarda (unipolar veya bipolar) bobin grupları ikili (full-step) veya yarım adımlı (half-step) sürülerek tork/çözünürlük artırılır.",
+        "Servo motorlarda kontrol sinyali genellikle 50 Hz frekanslı PWM pals genişliğiyle (1–2 ms) açı belirler."
+      ],
+      "examTip": "BLDC motorların fırçalı DC motorlara göre en büyük avantajı mekanik fırça-kollektör aşınması ve kıvılcım olmaması, daha yüksek verim ve uzun ömür sunmasıdır.",
+      "commonMistakes": [
+        "3 kablolu BLDC motoru doğrudan 12 V aküye bağlayıp dönmesini beklemek.",
+        "Step motorun ortak ucunu ve bobin uçlarını ohmmetre ile ayırmadan sürücüye rastgele bağlamak."
+      ],
+      "realWorldExample": "Split klima iç ünitesindeki yatay/dikey hava yönlendirme kanatçıkları küçük bir step motor tarafından hassas adımlarla açılıp kapanır.",
+      "textDiagram": "BLDC Sistem: [DC Besleme] ──► [3 Fazlı İnverter Sürücü] ──(U, V, W)──► [BLDC Stator] ◄──(Hall Sensör)── [Mıknatıslı Rotor]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Yardımcı Sargı",
+      "definition": "Bir fazlı AC motorlarda ana sargıyla faz farkı oluşturarak ilk kalkış döndürme momentini sağlayan yüksek dirençli sargı."
+    },
+    {
+      "term": "Gölge Kutuplu Motor",
+      "definition": "Stator kutbunun bir kısmına geçirilen kısa devre bakır halkası sayesinde kondansatörsüz döner alan üreten düşük güçlü motor."
+    },
+    {
+      "term": "Zıt EMK",
+      "definition": "Motor rotoru manyetik alan içinde döndükçe sargılarda indüklenen ve uygulanan besleme gerilimine karşı koyarak akımı dengeleyen gerilim."
+    },
+    {
+      "term": "BLDC Motor",
+      "definition": "Fırça ve kollektör yerine elektronik sürücü devresiyle komütasyon yapılan yüksek verimli fırçasız doğru akım motoru."
+    },
+    {
+      "term": "Step (Adım) Motor",
+      "definition": "Girişine uygulanan her dijital darbe (pals) için sabit bir açı kadar dönen açık çevrim konumlama motoru."
+    },
+    {
+      "term": "Servo Motor",
+      "definition": "İçindeki geri besleme elemanı (enkoder/potansiyometre) sayesinde hedef açı veya hızı kapalı çevrimde hassas koruyan motor."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Bir fazlı AC motorda ana sargı ile yardımcı sargı ohmmetre ile nasıl ayırt edilir?",
+      "back": "Ana sargı kalın telli ve düşük dirençli, yardımcı sargı ise ince telli ve daha yüksek dirençlidir."
+    },
+    {
+      "front": "Bir fazlı kondansatörlü motorda dönüş yönü nasıl değiştirilir?",
+      "back": "Ana sargı veya yardımcı sargıdan yalnızca birinin bağlantı uçları ters çevrilir."
+    },
+    {
+      "front": "Üniversal motoru DC motor ve gölge kutuplu motordan ayıran temel özellik nedir?",
+      "back": "Fırçalı-kollektörlü seri yapıda olup hem AC hem DC ile çok yüksek devirlerde çalışabilmesidir."
+    },
+    {
+      "front": "DC motorda mil kilitlendiğinde akımın aşırı yükselmesinin nedeni nedir?",
+      "back": "Rotor dönmediği için Zıt EMK sıfıra düşer ve akımı yalnızca küçük endüvi direnci sınırlar."
+    },
+    {
+      "front": "BLDC motor neden doğrudan bataryaya bağlanınca çalışmaz?",
+      "back": "Fırça-kollektörü olmadığı için bobinleri sırayla enerjilendirecek elektronik sürücü (inverter) devresine ihtiyaç duyar."
+    },
+    {
+      "front": "Step motorlarda daha düzgün hareket ve yüksek tork için bobinler nasıl sürülebilir?",
+      "back": "İkili uyartım (full-step) veya yarım adım (half-step) tekniğiyle."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Bir fazlı asenkron motorlarda yardımcı sargının omik direnci ana sargıya göre daha yüksektir.",
+      "isTrue": true,
+      "explanation": "Yardımcı sargı daha ince kesitli ve fazla sipirli sarıldığı için direnci ana sargıdan büyüktür."
+    },
+    {
+      "statement": "Gölge kutuplu motorların dönüş yönü besleme fişini ters çevirerek kolayca değiştirilebilir.",
+      "isTrue": false,
+      "explanation": "Dönüş yönü kısa devre bakır halkasının fiziksel konumuna bağlıdır; kablo/fiş terslenmesiyle değişmez."
+    },
+    {
+      "statement": "Üniversal motorlar hem alternatif akımda (AC) hem de doğru akımda (DC) çalışabilir.",
+      "isTrue": true,
+      "explanation": "Stator ve endüvi seri bağlı olduğundan akım yönü değişse bile her iki manyetik alan aynı anda terslenir ve tork yönü korunur."
+    },
+    {
+      "statement": "Fırçasız doğru akım (BLDC) motorlarda düzenli olarak karbon fırça (kömür) değişimi gerekir.",
+      "isTrue": false,
+      "explanation": "BLDC motorlarda fırça ve kollektör bulunmadığı için kömür değişimi gerekmez."
+    },
+    {
+      "statement": "Sabit mıknatıslı DC motorun dönüş yönü besleme uçlarının (+ ve -) yer değiştirilmesiyle terslenir.",
+      "isTrue": true,
+      "explanation": "Endüvi akımının yönü değiştiğinde rotor üzerindeki manyetik kuvvet ters yöne döner."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Bir fazlı motorlarda ölçüm yapıldığında direnci yüksek olan sargı ____ sargısıdır.",
+      "answer": "yardımcı",
+      "acceptableAnswers": [
+        "yardımcı",
+        "Yardımcı",
+        "kalkış"
+      ],
+      "hint": "İnce telli sargı.",
+      "explanation": "Yardımcı sargı daha ince kesitli iletkenden yapıldığı için direnci ana sargıdan yüksektir."
+    },
+    {
+      "prompt": "DC motorlarda devir arttıkça endüvide indüklenen ve akımı sınırlayan gerilime ____ denir.",
+      "answer": "zıt EMK",
+      "acceptableAnswers": [
+        "zıt EMK",
+        "Zıt EMK",
+        "zıt emk"
+      ],
+      "hint": "Uygulanan gerilime karşı yöndeki elektromotor kuvvet.",
+      "explanation": "I_a = (U - E_zıt) / R_a bağıntısıyla motor akımını yük durumuna göre ayarlar."
+    },
+    {
+      "prompt": "Stator kutbunda kısa devre bakır halkası bulunan ve kondansatörsüz çalışan bir fazlı motor ____ kutuplu motordur.",
+      "answer": "gölge",
+      "acceptableAnswers": [
+        "gölge",
+        "Gölge"
+      ],
+      "hint": "Bakır halka akıyı geciktirerek gölgeleme yapar.",
+      "explanation": "Gölge kutuplu motorlar düşük güçlü fanlarda yaygın kullanılır."
+    },
+    {
+      "prompt": "Fırça ve kollektör yerine elektronik sürücü kullanan uzun ömürlü motor tipine ____ motor denir.",
+      "answer": "BLDC",
+      "acceptableAnswers": [
+        "BLDC",
+        "fırçasız doğru akım",
+        "fırçasız DC"
+      ],
+      "hint": "Brushless DC kısaltması.",
+      "explanation": "BLDC motorlar elektronik komütasyonla yüksek verim sağlar."
+    },
+    {
+      "prompt": "Dijital pals sinyalleriyle belirli açılarda adım adım dönen motor tipine ____ motor denir.",
+      "answer": "step",
+      "acceptableAnswers": [
+        "step",
+        "adım",
+        "Step"
+      ],
+      "hint": "Hassas açık çevrim konumlama motoru.",
+      "explanation": "Step motorlar klima kanatçıkları gibi konum kontrollü yerlerde kullanılır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Yardımcı Sargılı Motor",
+      "right": "Kalkıştan sonra merkezkaç/röle ile sargıyı ayırır",
+      "hint": "Buzdolabı kompresöründe de görülür"
+    },
+    {
+      "left": "Üniversal Motor",
+      "right": "Fırçalı-kollektörlü, AC ve DC ile yüksek devirli",
+      "hint": "Süpürge ve mikser motoru"
+    },
+    {
+      "left": "Gölge Kutuplu Motor",
+      "right": "Kısa devre bakır halkalı, düşük torklu AC motor",
+      "hint": "Küçük fan motoru"
+    },
+    {
+      "left": "BLDC Motor",
+      "right": "Hall sensörlü elektronik sürücüyle çalışır",
+      "hint": "Fırçasız DC motor"
+    },
+    {
+      "left": "Step Motor",
+      "right": "Uygulanan her pals ile sabit açı döner",
+      "hint": "Adım motoru"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir fazlı üç uçlu bir motorun A-B arası 12 Ω, A-C arası 28 Ω ve B-C arası 40 Ω ölçülüyor. Buna göre ortak uç ve yardımcı sargı ucu hangisidir?",
+      "options": [
+        "Ortak uç A, yardımcı sargı ucu C",
+        "Ortak uç B, yardımcı sargı ucu A",
+        "Ortak uç C, yardımcı sargı ucu B",
+        "Motor tamamen kısa devredir"
+      ],
+      "correctIndex": 0,
+      "explanation": "En büyük değer (40 Ω = 12 + 28) ana+yardımcı toplamıdır; dolayısıyla ortak uç A'dır. A-C (28 Ω) büyük dirençli yardımcı sargı, A-B (12 Ω) ana sargıdır."
+    },
+    {
+      "question": "Bir fazlı kondansatörlü bir motor enerjilendiğinde uğultu yapıyor fakat dönmüyorsa en olası sebep nedir?",
+      "options": [
+        "Şebeke frekansı 50 Hz'dir",
+        "Kondansatör kapasitesini yitirmiş veya yardımcı sargı kopmuştur",
+        "Ana sargı direnci küçüktür",
+        "Topraklama bağlıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yardımcı sargı devresi akım çekip faz farkı oluşturamazsa döner alan oluşmaz ve motor sadece titreşip uğultu yapar."
+    },
+    {
+      "question": "Aşağıdaki motorlardan hangisinde fırça (kömür) ve kollektör bulunur ve yüksek devirde çalışır?",
+      "options": [
+        "Gölge kutuplu motor",
+        "BLDC motor",
+        "Üniversal motor",
+        "Sincap kafesli asenkron motor"
+      ],
+      "correctIndex": 2,
+      "explanation": "Üniversal motorlar seri sargılı, fırçalı-kollektörlü ve yüksek devirli motorlardır."
+    },
+    {
+      "question": "DC motorun dönüş yönünü değiştirmek için ne yapılmalıdır?",
+      "options": [
+        "Besleme geriliminin frekansı artırılmalıdır",
+        "Motor besleme kutupları (+ ve -) ters çevrilmelidir",
+        "Sadece kablo kesiti artırılmalıdır",
+        "Kondansatör eklenmelidir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sabit mıknatıslı DC motorlarda gerilim polaritesi terslenince akım yönü ve dönüş yönü terslenir."
+    },
+    {
+      "question": "BLDC motorların elektrikli ev aletlerinde (yeni nesil süpürge, çamaşır makinesi) tercih edilmesinin başlıca nedeni nedir?",
+      "options": [
+        "Doğrudan prize sürücüsüz takılabilmesi",
+        "Fırça aşınması olmaması, yüksek verim, sessizlik ve uzun ömür sunması",
+        "Sadece düşük devirde dönebilmesi",
+        "Kısa devre bakır halkasına sahip olması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Elektronik komütasyon mekanik sürtünme ve fırça aşınmasını ortadan kaldırır."
+    },
+    {
+      "question": "Bir fazlı motor sargısı ile metal gövde arasında ohmmetre ile yapılan yalıtım testinde 15 Ω okunursa ne anlaşılır?",
+      "options": [
+        "Motor mükemmel durumdadır",
+        "Sargıdan gövdeye kaçak (yalıtım arızası) vardır",
+        "Kondansatör sağlamdır",
+        "Motor yardımcı sargısı kopuktur"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sargı-gövde arası direnç sonsuz (açık devre) olmalıdır; 15 Ω ciddi gövde kaçağı demektir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Üç uçlu bir fazlı motorun sargı uçlarını tespit etme adımlarını sıraya diziniz.",
+      "items": [
+        "Motorun enerjisini kesip kondansatörü boşaltarak uçları ayırmak",
+        "Üç uç arasındaki tüm ikili dirençleri (AB, AC, BC) ohmmetre ile ölçmek",
+        "En yüksek direncin ölçüldüğü iki ucun dışında kalan ucu Ortak (C) olarak belirlemek",
+        "Ortak uca göre düşük dirençli ucu Ana Sargı (R), yüksek dirençli ucu Yardımcı Sargı (S) olarak işaretlemek"
+      ],
+      "explanation": "En büyük direnç seri toplamı verdiğinden karşı uç ortak uçtur; kalan iki ölçüm ana ve yardımcı sargıyı ayırır."
+    },
+    {
+      "prompt": "Bir üniversal motorun bakım ve test sürecini sıraya koyunuz.",
+      "items": [
+        "Fırça kapaklarını açıp kömür boylarını ve yay baskılarını kontrol etmek",
+        "Kollektör lamellerini temizleyip lamel aralarındaki yalıtım kanallarını kontrol etmek",
+        "Stator sargısı, endüvi lamelleri ve gövde arası yalıtkanlık direncini ölçmek",
+        "Yeni fırçaları takıp düşük/normal gerilimde ark ve devir testi yapmak"
+      ],
+      "explanation": "Mekanik fırça-kollektör kontrolünün ardından elektriksel sargı testleri ve çalışma denemesi yapılır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Etiketsiz Çamaşır/Aspiratör Motoru Uç Tespiti",
+      "scenario": "Atölyede bir aspiratörden sökülen 3 uçlu (kırmızı, mavi, siyah) bir fazlı AC motorun bağlantı şeması silinmiştir. Teknisyen ölçü aletiyle Mavi-Siyah arasını 45 Ω, Kırmızı-Mavi arasını 110 Ω ve Kırmızı-Siyah arasını 155 Ω ölçüyor.",
+      "question": "Ortak uç, ana sargı ve yardımcı sargı uçları hangileridir?",
+      "options": [
+        "Ortak: Kırmızı, Ana: Mavi, Yardımcı: Siyah",
+        "Ortak: Siyah, Ana: Mavi (45 Ω), Yardımcı: Kırmızı (110 Ω)",
+        "Ortak: Mavi, Ana: Siyah (45 Ω), Yardımcı: Kırmızı (110 Ω)",
+        "Motor arızalıdır"
+      ],
+      "correctIndex": 2,
+      "explanation": "45 + 110 = 155 Ω olduğundan en büyük direnç Kırmızı-Siyah arasındadır; dolayısıyla ortak uç Mavi'dir. Mavi-Siyah (45 Ω) ana sargı, Mavi-Kırmızı (110 Ω) yardımcı sargıdır."
+    },
+    {
+      "title": "Kıvılcım Çıkaran Mikser Motoru",
+      "scenario": "Bir üniversal motorlu mutfak cihazında çalışma sırasında fırça yuvalarından yoğun dairesel ateş (ring fire) çıkıyor ve motor devri hızla düşüyor.",
+      "question": "Bu belirtinin en olası teknik açıklaması nedir?",
+      "options": [
+        "Motor gölge kutupludur",
+        "Fırçalar bitmiş, kollektör yüzeyi yanmış veya endüvi sargılarından birinde kısa devre vardır",
+        "Kondansatör patlamıştır",
+        "Zıt EMK aşırı yükselmiştir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dairesel ark genellikle aşınmış fırça, kirli/bozuk kollektör veya endüvi bobini kısa devresinden kaynaklanır."
+    }
+  ]
+}

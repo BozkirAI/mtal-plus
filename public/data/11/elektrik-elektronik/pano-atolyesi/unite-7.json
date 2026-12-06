@@ -1,0 +1,360 @@
+{
+  "id": "11-elektrik-elektronik-pano-atolyesi-u7",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Pano Atölyesi",
+  "subjectSlug": "pano-atolyesi",
+  "unitNumber": 7,
+  "title": "Endüstriyel Sayaçlar ve Montajı",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Pano Atölyesi 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/PANO ATÖLYESİ-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "155-178",
+    "chapter": "7. Öğrenme Birimi: Endüstriyel Sayaçlar ve Montajı"
+  },
+  "summaryCards": [
+    {
+      "heading": "Sayaç Endeksleri, OBİS Kodları, Optik Port ve Çok Zamanlı Tarifeler",
+      "coreIdea": "Elektronik elektrik sayaçları aktif (`kWh`) ve reaktif (`kVArh`) enerjiyi OBİS kodlarıyla kaydeder; çok zamanlı tarifede gün T1 (gündüz 06–17), T2 (puant 17–22, en pahalı) ve T3 (gece 22–06, en ucuz) dilimlerine ayrılır.",
+      "detailedExplanation": "Elektrik sayaçları alıcıların tükettiği aktif enerjiyi **kWh**, endüstriyel kombine sayaçlar ise ayrıca reaktif enerjiyi **kVArh** cinsinden ölçüp kaydeder. Sayacın hafızasında biriken tüketim verilerine **sayaç endeksi** denir; okuma yapılırken noktadan sonraki küsurat kısmı değil tam sayı değeri kaydedilir. Elektronik sayaçlarda TEDAŞ teknik şartnamesine uygun standart **OBİS kodları** kullanılır: **`1.8.0` (`T`)** toplam aktif enerji (kWh), **`1.8.1` (`T1`)** gündüz, **`1.8.2` (`T2`)** puant, **`1.8.3` (`T3`)** gece aktif enerjisi, **`5.8.0` (`Ri`)** endüktif reaktif enerji (kVArh) ve **`8.8.0` (`Rc`)** kapasitif reaktif enerji (kVArh). **Optik Port ile Uzaktan/Mobil Okuma**: Mıknatıslı optik port sensörü sayacın okuma yuvasına oturtularak veriler kablolu (USB) veya kablosuz (Bluetooth) olarak el terminaline/mobil cihaza aktarılır; ayrıca çoklu sayaçlar konsantratör sunucusuyla internet üzerinden merkezden okunabilir. **Çok Zamanlı (Üç Zamanlı) Tarife Dilimleri**: Şebeke yükünü gün içine dengeli yaymak için gün üç dilime ayrılır — **`T1` Gündüz (`06.00–17.00`)**: ortalama fiyat; **`T2` Puant (`17.00–22.00`)**: tüketimin en yoğun olduğu, birim fiyatın **en pahalı** olduğu dilim; **`T3` Gece (`22.00–06.00`)**: tüketimin en az, birim fiyatın **en ucuz** olduğu dilim (tek zamanlı/tarifesiz sistemde toplam `T` tek fiyattan faturalanır). **Tüketim Hesabı**: Aylık tüketim = `Son Endeks − İlk Endeks` (ör. `T1 = 52.360 − 52.042 = 318 kWh`, `Ri = 558.854 − 558.839 = 15 kVArh`, `Rc = 51.308 − 51.300 = 8 kVArh`).",
+      "bulletPoints": [
+        "Temel OBİS kodları: `1.8.0` (`T` toplam kWh), `1.8.1–1.8.3` (`T1–T2–T3`), `5.8.0` (`Ri` endüktif kVArh), `8.8.0` (`Rc` kapasitif kVArh).",
+        "Zaman dilimleri: `T1` Gündüz (`06.00–17.00`), `T2` Puant (`17.00–22.00`, en pahalı), `T3` Gece (`22.00–06.00`, en ucuz).",
+        "Optik port okuma: Mıknatıslı sensörle kablolu (USB), kablosuz (Bluetooth) veya konsantratör üzerinden internetle uzaktan okuma.",
+        "Dönemlik tüketim hesabı: `Tüketim = Son Endeks − Önceki Endeks` (tam sayı kısmı okunur).",
+        "Elektronik sayaçlarda tarih ve saat bilgisini enerji kesintisinde koruyan en az 10 yıl ömürlü dahili gerçek zaman saati pili bulunur."
+      ],
+      "examTip": "OBİS kodlarını (`1.8.0` = T, `5.8.0` = Ri, `8.8.0` = Rc) ve T1 (`06–17`), T2 (`17–22`, en pahalı puant), T3 (`22–06`, en ucuz gece) saat aralıklarını mutlaka ezberle!",
+      "commonMistakes": [
+        "Puant (`T2`, 17.00–22.00) ile gece (`T3`, 22.00–06.00) tarifesinin fiyatını karıştırmak (`T2` en pahalı, `T3` en ucuzdur).",
+        "Optik portun akım/gerilim ölçü transformatörünün bir parçası olduğunu sanmak (optik port elektronik sayaç üzerinde veri okuma arayüzüdür)."
+      ],
+      "realWorldExample": "Üç zamanlı tarifedeki bir plastik enjeksiyon fabrikası yüksek güç çeken fırın ve kırma makinelerini birim fiyatın en düşük olduğu T3 (22.00–06.00) gece vardiyasına kaydırarak elektrik faturasını ciddi oranda düşürür."
+    },
+    {
+      "heading": "Üç Fazlı Aktif Sayaç ve Üç Fazlı Direkt Kombine (Kombi) Sayaç Bağlantısı",
+      "coreIdea": "EPDK kararına göre bağlantı gücü 9 kW üzerindeki sanayi/ticarethane abonelerinde hem aktif hem endüktif/kapasitif reaktif ölçen kombine sayaç zorunludur; aktif sayaçta faz giriş-çıkışı 1-3-5 / 2-4-6, direkt kombine sayaçta 1-4-7 / 3-6-9'dur.",
+      "detailedExplanation": "Endüstriyel panolarda sayaç bağlantılarında klemens sırasına ve faz renk standardına birebir uyulmazsa sayaç yanlış ölçer veya hiç çalışmaz; kablo uçları uygun uzunlukta soyulup her klemens iki vidayla sıkıca sabitlenir. (1) **Üç Fazlı Elektronik Aktif Sayaç (3 Faz 4 Telli)**: Yalnızca aktif enerji (`kWh`) ölçer. Akım bobinleri hatta seri, gerilim bobinleri paralel yapıdadır (içsel köprüler hazırdır). Klemens bağlantısı: **Faz girişleri (`L1, L2, L3`) → `1 – 3 – 5`**, **Faz çıkışları (yüke) → `2 – 4 – 6`**, **Nötr giriş ve çıkışı → `7` ve `8`**. (2) **Üç Fazlı Direkt Bağlanan Kombine (Kombi) Sayaç**: Tek cihazda aktif enerji (`T`, `T1–T3`), bobinlerin çektiği **endüktif reaktif enerji (`Ri`)** ve kondansatörlerin çektiği **kapasitif reaktif enerji (`Rc`)** değerlerini ayrı ayrı ölçer. EPDK kararlarına göre mesken, aydınlatma ve tek fazlı aboneler dışında **bağlantı gücü `9 kW`'ın üzerinde olan** abonelerin reaktif/kombine sayaç kullanması zorunludur. Direkt kombine sayacın klemens bağlantısı: **Faz girişleri (`L1, L2, L3`) → `1 – 4 – 7`**, **Faz çıkışları (yüke) → `3 – 6 – 9`**, **Nötr giriş ve çıkışı → `10` ve `11`** (klemens numaralarının 1-4-7 / 3-6-9 şeklinde olmasının sebebi, `2 – 5 – 8` uçlarının gerilim girişi konumuna ayrılmış olması ve direkt sayaçta dahili/köprülü olmasıdır). Büyük akımlı (genellikle >100 A) tesislerde direkt sayaç yerine akım ölçü transformatörlü **X/5 kombine sayaç** kullanılır.",
+      "bulletPoints": [
+        "EPDK kuralı: Mesken/aydınlatma/tek faz hariç bağlantı gücü **`> 9 kW`** olan abonelerde kombine (aktif + reaktif) sayaç zorunludur.",
+        "3 fazlı aktif sayaç klemensleri: Faz giriş `1–3–5`, Faz çıkış `2–4–6`, Nötr `7–8`.",
+        "3 fazlı direkt kombine sayaç klemensleri: Faz giriş `1–4–7`, Faz çıkış `3–6–9`, Nötr `10–11`.",
+        "Kombine sayaç tek gövdede aktif (`kWh`), endüktif reaktif (`Ri`, kVArh) ve kapasitif reaktif (`Rc`, kVArh) enerjileri ayrı ayrı ölçer.",
+        "Sayaç klemens vidaları ikişer vidayla sıkıca bağlanarak ısınma ve temas kaybı önlenir."
+      ],
+      "examTip": "Kombine sayaç zorunluluk sınırını (**9 kW üstü**) ve iki klemens düzenini — Aktif sayaç (`1-3-5` / `2-4-6` / `7-8`) vs. Direkt Kombine (`1-4-7` / `3-6-9` / `10-11`) — karşılaştırmalı olarak aklında tut.",
+      "commonMistakes": [
+        "Direkt kombine sayaçta faz girişlerini aktif sayaç gibi `1–3–5`'e bağlamak (`3` numaralı uç `L1` fazının çıkışıdır; kısa devre ve hatalı bağlantı oluşur!).",
+        "Kombine sayacın yalnızca reaktif enerjiyi ölçtüğünü sanmak (hem aktif hem endüktif hem kapasitif reaktif enerjiyi birlikte ölçer)."
+      ],
+      "realWorldExample": "18 kW bağlantı gücüne sahip bir tekstil atölyesi 9 kW sınırını aştığı için 3 fazlı direkt kombine sayaç takılır; `L1–L2–L3` fazları `1–4–7`'den girip `3–6–9`'dan dağıtım şalterine çıkar, nötr `10–11`'den geçirilir."
+    },
+    {
+      "heading": "Akım ve Gerilim Ölçü Transformatörlerinin Yapısı, Güvenlik Kuralları ve Çeşitleri",
+      "coreIdea": "Ölçü transformatörleri yüksek akımları 5 A'e, yüksek gerilimleri 100 V'a indirerek ölçü aletlerini yalıtır; akım trafosunun sekonderi ASLA boş bırakılmaz (kısa devre edilir), gerilim trafosunun sekonderi ise ASLA kısa devre edilmez (sigortalanır)!",
+      "detailedExplanation": "Yüksek akımlı ve yüksek gerilimli tesislerde büyük ölçü aletleri üretmek pahalı ve güvensiz olduğundan **ölçü transformatörleri** kullanılır (hem ölçme hem yalıtım/güvenlik sağlar). (1) **Akım Ölçü Transformatörü (AT)**: Primeri kalın kesitli az spirli (veya ortasından bara/kablo geçen baralı tip), sekonderi ince kesitli çok spirlidir; uçları TSE'ye göre primer **`P1–P2`**, sekonder **`S1–S2`** olarak işaretlenir. Primer akımı `5 A – 7.500 A` aralığında, standart sekonder akımı çoğunlukla **`5 A`** (1, 2, 5, 10 A) olur. **Primeri hatta SERİ bağlanır**, sekonder **`S2`** uçları birleştirilip **topraklanır**. **HAYATİ KURAL**: Akım trafosunun sekonder uçları enerjili iken **HİÇBİR ZAMAN BOŞ (AÇIK DEVRE) BIRAKILMAZ**; ölçü aleti söküldüğünde `S1–S2` derhal **kısa devre** edilmelidir! Boş bırakılırsa nüvede manyetik akı aşırı artar, sekonder uçlarında ölümcül yüksek gerilim indüklenir ve trafo ısınıp patlar/yanar. (2) **Gerilim Ölçü Transformatörü (GT)**: Primeri ince kesitli çok spirli, sekonderi az spirlidir. `0,1 kV – 380 kV` aralığındaki gerilimleri genellikle **`100 V`** (100/110/120 V) sekonder gerilimine indirir (145 kV üstünde kapasitif tip kullanılır). **Primeri hatta PARALEL** bağlanır (faz–toprak tipinde 3 adet, faz–faz tipinde 2 adet kullanılır; faz–toprakta `P2` ve `S2` birleştirilip topraklanır). **HAYATİ KURAL**: Gerilim trafosunun sekonderi akım trafosu gibi **KESİNLİKLE KISA DEVRE EDİLMEZ**; ölçü aleti yoksa boş bırakılır ve **hem primer hem sekonder devresine mutlaka sigorta** bağlanır!",
+      "bulletPoints": [
+        "Akım Trafosu (AT): Primer (`P1–P2`) hatta **SERİ**, sekonder (`S1–S2`) standart **5 A**; **`S2` topraklanır**; boşta **MUTLAKA KISA DEVRE** edilir (asla açık bırakılmaz!).",
+        "Gerilim Trafosu (GT): Primer hatta **PARALEL**, sekonder standart **100 V**; **`P2` ve `S2` topraklanır**; boşta açık bırakılır, **ASLA KISA DEVRE EDİLMEZ**; primer + sekonder **SİGORTALI** olur!",
+        "AT sınıfları: Gerilime göre (AG, OG/YG), soğutma/izolasyona göre (kuru epoksi/reçine, yağlı), primere göre (sargılı, baralı), yere göre (bina içi/dışı).",
+        "GT bağlantısı: Faz–toprak tipinde 3 adet GT, faz–faz tipinde 2 adet GT kullanılır; >145 kV'ta kapasitif GT tercih edilir.",
+        "Sağlamlık kontrolü (Multimetre ohm): Kısa devre, kopukluk ve sargı–gövde kaçak kontrolleri yapılır."
+      ],
+      "examTip": "Akım Trafosu (sekonder ASLA açık bırakılmaz → kısa devre edilir, sigorta konmaz) ile Gerilim Trafosu (sekonder ASLA kısa devre edilmez → boş bırakılır, primer+sekonder sigorta konur) arasındaki zıt güvenlik kuralı elektrik mühendisliğinin en kritik sınav sorusudur!",
+      "commonMistakes": [
+        "Enerjili baradaki akım trafosunun sekonder kablolarını kısa devre köprüsü atmadan ampermetreden sökmek (klemens uçlarında binlerce volt tehlikeli gerilim oluşur ve trafo yanar!).",
+        "Gerilim trafosunun sekonder uçlarını akım trafosu sanıp kısa devre etmek (ağır kısa devre arızası ve trafo yanması)."
+      ],
+      "realWorldExample": "Bir OG ölçü hücresinde 34,5 kV şebeke 3 adet faz–toprak gerilim trafosuyla 100 V'a (primer ve sekonder sigortalı), 400 A hat akımı ise 3 adet 400/5 A akım trafosuyla 5 A'e indirilir; sayaç değişimi sırasında kısa devre klemensiyle yalnızca akım trafosu sekonderleri köprülenir.",
+      "textDiagram": "AKIM TRAFOSU (AT) vs. GERİLİM TRAFOSU (GT) KRİTİK GÜVENLİK KARŞILAŞTIRMASI\n+---------------------+-------------------------------+-------------------------------+\n| Özellik             | Akım Ölçü Trafosu (AT)        | Gerilim Ölçü Trafosu (GT)     |\n+---------------------+-------------------------------+-------------------------------+\n| Devreye Bağlantı    | Primer (P1-P2) Hatta SERİ     | Primer (P1-P2) Hatta PARALEL  |\n| Standart Sekonder   | 5 A (örn. 200/5 A)            | 100 V (örn. 1200/100 V)       |\n| Ölçü Aleti Yokken   | MUTLAKA KISA DEVRE EDİLİR!    | BOŞ (AÇIK) BIRAKILIR!         |\n| Sigorta             | Sekondere sigorta KONMAZ!     | Primer + Sekonder SİGORTALI!  |\n| Topraklama          | Sekonder S2 uçları topraklanır| P2 ve S2 uçları topraklanır   |\n+---------------------+-------------------------------+-------------------------------+"
+    },
+    {
+      "heading": "Ölçü Transformatörü Dönüştürme Oranı, Sekonder Güç (VA) Hesabı ve Seçim Kriterleri",
+      "coreIdea": "Dönüştürme oranı `k = Ip / Is` veya `k = U1 / U2` ile bulunur; akım trafosu gücü (`S = S_Alıcı + S_Kablo + S_Kayıp`) kablo direnci (`Rkablo = 2·L / (Kcu·s)`) ve `PKablo = Is²·Rkablo` üzerinden VA cinsinden hesaplanır.",
+      "detailedExplanation": "Ölçü transformatörlerinin panoya monte edilmeden önce elektriksel olarak doğru hesaplanıp seçilmesi gerekir. (1) **Dönüştürme Oranı (`k`)**: Akım trafosunda **`k = Ip / Is`** (ör. `500/5 A` için `k = 500 / 5 = 100`; `2000/5 A` için `k = 400`), gerilim trafosunda **`k = U1 / U2`** (ör. `1000/100 V` için `k = 10`; `k = 6` ve `U2 = 100 V` ise `U1 = 600 V`). Gerçek hat akımı veya enerjisi, sayaçta/ampermetrede okunan değerin dönüştürme oranı `k` ile çarpılmasıyla bulunur! (2) **Akım Trafosu Sekonder Gücü (`S`, VA) Hesabı**: Transformatör sekonderi, üzerine bağlı ölçü aletlerinin gücünü (`S_Alıcı`), gidiş-dönüş kablo kaybını (`S_Kablo`) ve klemens temas kaybını (`S_Kayıp ≈ 0,5 VA`) karşılamalıdır:\n- Kablo direnci (gidiş-dönüş `2·L`): **`Rkablo = (2 × L) / (Kcu × s_kesit)`** (`Kcu = 56 m / Ω·mm²`).\n- Kablo gücü: **`PKablo = SKablo = Is² × Rkablo`**.\n- Toplam sekonder gücü: **`S = S_Alıcı + S_Kablo + S_Kayıp`**.\n**Kitaptaki Çözümlü Örnek**: `100/5 A` (`Is = 5 A`), `S_Alıcı = 6 VA`, `s_kesit = 1,5 mm²`, `L = 15 m`, `S_Kayıp = 0,5 VA`:\n`Rkablo = (2 × 15) / (56 × 1,5) = 30 / 84 ≈ 0,35 Ω` → `SKablo = 5² × 0,35 = 25 × 0,35 = 8,75 VA` → `S = 6 + 8,75 + 0,5 = 15,75 VA` → İleride eklenecek alıcılar düşünülerek bir üst standart olan **`20 VA`** seçilir! (3) **Doğruluk Sınıfı ve Diğer Seçim Kriterleri**: Doğruluk sınıfları `0,2 – 0,5 – 1 – 3 – 5` olup TSE koruma/doyma sınıfları `5P` ve `10P`'dir (**ölçü aletlerinde `< 5P`**, **koruma rölelerinde `< 10P`** istenir). Ayrıca işletme anma gerilimi, doyma katsayısı (`n`), termik anma akımı (1 saniye dayanım) ve dinamik anma akımı (kısa devre manyetik itme-çekme dayanımı) dikkate alınır.",
+      "bulletPoints": [
+        "Dönüştürme oranları: Akım trafosu `k = Ip / Is`, Gerilim trafosu `k = U1 / U2` (gerçek tüketim = okunan değer × çarpan `k`).",
+        "Kablo direnci (gidiş-dönüş): `Rkablo = (2 × L) / (56 × s_kesit)`; kablo gücü `SKablo = Is² × Rkablo`.",
+        "Sekonder güç hesabı: `S = S_Alıcı + S_Kablo + S_Kayıp` (temas kaybı ~0,5 VA) ve sonuç bir üst standart VA değerine yuvarlanır.",
+        "Doğruluk sınıfları: `0,2 / 0,5 / 1 / 3 / 5`; ölçü devrelerinde akım hatası `5P`'den, koruma rölelerinde `10P`'den küçük seçilir.",
+        "Termik anma akımı 1 saniyelik ısıl dayanımı, dinamik anma akımı ise ani kısa devre elektromanyetik darbe dayanımını ifade eder."
+      ],
+      "examTip": "Kablo direncinde gidiş-dönüş nedeniyle **`2 × L`** çarpanını, `Is² × Rkablo` hesabında `5² = 25` katsayısını ve `S = S_Alıcı + S_Kablo + S_Kayıp` toplamını adım adım yapabilmeyi garantiye al!",
+      "commonMistakes": [
+        "Akım trafosu kablo direnci hesabında yalnızca tek yön uzunluk `L` kullanmak (akım gidip döndüğü için `2 × L` alınmalıdır!).",
+        "5 A sekonder akımıyla çok uzun mesafeye ince (`1 mm²`) kablo çekip akım trafosunu aşırı yükleyerek ölçüm doğruluğunu bozmak (uzun mesafede `2,5–4 mm²` kablo veya `X/1 A` sekonder seçilir)."
+      ],
+      "realWorldExample": "Kitaptaki 3. Uygulamada `50/5 A`, `S_Alıcı = 7 VA`, `L = 10 m`, `s = 1,5 mm²` için `Rkablo = 20 / 84 = 0,238 Ω`, `SKablo = 25 × 0,238 = 5,95 VA` ve `S = 7 + 5,95 + 0,5 = 13,45 VA` hesaplanarak `15 VA` akım trafosu seçilir."
+    },
+    {
+      "heading": "X/5 Kombine Sayaç Bağlantısı (AT'li ve AT+GT'li) ve Devreye Alma Kontrolleri",
+      "coreIdea": "Yüksek akımlı (veya OG) tesislerde kullanılan X/5 kombine sayacın akım bobinlerinden maksimum 5 A geçer; gerilim uçları 2–5–8, akım uçları 1–3, 4–6, 7–9 klemenslerine bağlanır ve tüm S2 uçları ile 10 numaralı uç topraklanır.",
+      "detailedExplanation": "Direkt bağlanan sayaçların akım kapasitesini (tipik 60–100 A) aşan fabrika ve işletmelerde **X/5 kombine sayaç** kullanılır (`X`: primer hat akımı, ör. 50/5, 200/5, 500/5 A; `5`: sayaç akım bobininden geçen maksimum 5 A sekonder akımı). X/5 kombine sayaçlar iki tipte bağlanır: (1) **Yalnızca Akım Ölçü Transformatörlü X/5 Kombine Sayaç** (AG panoları — çalışma gerilimi `230–400 V`, akım `5 A`): `L1, L2, L3` faz gerilimleri sigorta üzerinden doğrudan sayacın **`2 – 5 – 8`** numaralı gerilim bobini uçlarına girer. Üç fazın akım trafosu sekonder uçları (`S1–S2`) sırasıyla sayacın **`1–3` (L1), `4–6` (L2) ve `7–9` (L3)** akım bobini uçlarına bağlanır (polarite yönü `P1→P2` enerji akış yönünde olmalıdır!). Sayacın **`10`** numaralı nötr/referans ucu ve akım trafolarının **`S2`** uçları birleştirilerek topraklama barasına bağlanır. (2) **Akım ve Gerilim Ölçü Transformatörlü X/5 Kombine Sayaç** (OG/YG tesisleri — çalışma gerilimi `40–100 V`, akım `5 A`): `L1, L2, L3` fazları primer sigortalar üzerinden gerilim trafolarının `P1` uçlarına bağlanır; gerilim trafolarının `S1` (100 V) sekonder çıkışları sekonder sigortalar üzerinden sayacın `2 – 5 – 8` gerilim uçlarına girer. Gerilim trafolarının `P2` ve `S2` uçları birleştirilip sayacın `10` numaralı ucuna ve topraklama barasına bağlanır; akım trafoları yine `1–3`, `4–6`, `7–9` uçlarına bağlanır. **Devreye Alma Kontrolleri**: Enerji verilmeden önce tüm klemens vidaları sıkılık açısından kontrol edilir, AT/GT polarite yönleri ve `S2` topraklamaları doğrulanır; enerji verildikten sonra sekonder gerilimleri ölçülür, yük devreye alınır ve sayaç ekranında aktif/reaktif endekslerin doğru ilerlediği gözlenir.",
+      "bulletPoints": [
+        "X/5 kombine sayaçta 'X' tesisin primer akımını, '5' ise akım trafosu üzerinden sayaca giren **5 A** sekonder akımını belirtir.",
+        "Klemens düzeni: Gerilim bobini girişleri **`2 – 5 – 8`**; akım bobini giriş-çıkışları **`1–3`**, **`4–6`**, **`7–9`**; nötr/toprak referansı **`10`**.",
+        "AG (sadece AT'li) X/5 sayaç `230–400 V / 5 A`, OG (AT + GT'li) X/5 sayaç ise `40–100 V / 5 A` aralığında çalışır.",
+        "Akım trafolarının `S2` uçları (ve GT'li sistemde `P2 + S2`) birleştirilerek topraklama barasına bağlanır.",
+        "Gerçek enerji tüketimi hesaplanırken X/5 sayaçtan okunan endeks farkı **çarpan (`k_akım × k_gerilim`)** ile çarpılır!"
+      ],
+      "examTip": "X/5 kombine sayaçta sekonder akımının **5 A** olduğunu, gerilim uçlarının **`2–5–8`**, akım uçlarının **`1–3`, `4–6`, `7–9`** olduğunu ve topraklanan ucun **`S2`** (GT'de `P2+S2`) olduğunu mutlaka bil!",
+      "commonMistakes": [
+        "Akım trafolarından birinin (`P1–P2` veya `S1–S2`) polaritesini ters bağlamak (o fazın gücü negatif okunur ve sayaç gerçek tüketimden çok daha az/hatalı yazar!).",
+        "X/5 sayaçta okunan kWh farkını akım trafosu dönüştürme oranı (`k`) ile çarpmayı unutmak."
+      ],
+      "realWorldExample": "250/5 A (`k = 50`) akım trafolarıyla bağlı bir fabrikanın AG X/5 kombine sayacında ay sonunda `T` endeksi `400 kWh` artmışsa, fabrikanın gerçek aylık aktif enerji tüketimi `400 × 50 = 20.000 kWh` olarak faturalandırılır.",
+      "textDiagram": "X/5 KOMBİNE SAYAÇ KLEMENS BAĞLANTI ÖZETİ (AG - AKIM TRAFOLU)\n  Klemens:  [1]  [2]  [3] | [4]  [5]  [6] | [7]  [8]  [9] | [10]\n            S1   L1   S2  | S1   L2   S2  | S1   L3   S2  | N/PE\n            <-AT1(L1)->   | <-AT2(L2)->   | <-AT3(L3)->   |\n                 ^               ^               ^        |\n          Gerilim Uçları (2, 5, 8)   Tüm S2 Uçları + 10 --+--> TOPRAK (PE)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "OBİS Kodu",
+      "definition": "Elektronik elektrik sayaçlarında toplam aktif (`1.8.0`), zaman dilimleri (`1.8.1–1.8.3`), endüktif (`5.8.0`) ve kapasitif (`8.8.0`) reaktif değerlerini tanımlayan standart komut kodudur."
+    },
+    {
+      "term": "Puant Zaman Dilimi (T2)",
+      "definition": "Çok zamanlı tarifede enerji tüketiminin en yoğun ve kWh birim fiyatının en pahalı olduğu 17.00–22.00 saat aralığıdır."
+    },
+    {
+      "term": "Kombine (Kombi) Sayaç",
+      "definition": "Tek gövdede aktif (`kWh`), endüktif reaktif (`Ri`, kVArh) ve kapasitif reaktif (`Rc`, kVArh) enerjileri ayrı ayrı ölçen üç fazlı endüstriyel sayaçtır."
+    },
+    {
+      "term": "Akım Ölçü Transformatörü (AT)",
+      "definition": "Yüksek hat akımlarını genellikle 5 A seviyesine indirgeyerek ölçme ve koruma cihazlarına güvenli biçimde aktaran, primeri hatta seri bağlanan trafodur."
+    },
+    {
+      "term": "Gerilim Ölçü Transformatörü (GT)",
+      "definition": "Yüksek şebeke gerilimlerini genellikle 100 V seviyesine indirgeyen, primeri hatta paralel bağlanan ve primer-sekonderi sigortalı ölçü trafosudur."
+    },
+    {
+      "term": "Dönüştürme Oranı (k)",
+      "definition": "Ölçü transformatöründe primer büyüklüğün sekonder büyüklüğe oranıdır (`k = Ip / Is` veya `k = U1 / U2`); sayaç endeks çarpanını belirler."
+    },
+    {
+      "term": "Doğruluk Sınıfı (5P / 10P)",
+      "definition": "Ölçü transformatörünün nominal yükte veya doyma sınırında yapabileceği maksimum yüzde akım/gerilim sapma sınıfıdır."
+    },
+    {
+      "term": "X/5 Kombine Sayaç",
+      "definition": "Akım bobinlerinden akım trafosu aracılığıyla en fazla 5 A geçen ve yüksek akımlı tesislerde aktif/reaktif enerji ölçen endüstriyel sayaçtır."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Elektronik kombine sayaçta `1.8.0`, `5.8.0` ve `8.8.0` OBİS kodları hangi büyüklükleri gösterir?",
+      "back": "`1.8.0` (`T`): Toplam aktif enerji (kWh); `5.8.0` (`Ri`): Endüktif reaktif enerji (kVArh); `8.8.0` (`Rc`): Kapasitif reaktif enerji (kVArh)."
+    },
+    {
+      "front": "Çok zamanlı tarifede `T1`, `T2` ve `T3` saat dilimleri hangileridir? En pahalı ve en ucuz dilim hangisidir?",
+      "back": "`T1` Gündüz (06.00–17.00, orta), `T2` Puant (17.00–22.00, **en pahalı**), `T3` Gece (22.00–06.00, **en ucuz**)."
+    },
+    {
+      "front": "Hangi abonelerde kombine (reaktif) elektrik sayacı kullanmak zorunludur?",
+      "back": "EPDK kararına göre mesken, aydınlatma ve tek fazlı aboneler dışında **bağlantı gücü `9 kW`'ın üzerinde olan** abonelerde kombine sayaç zorunludur."
+    },
+    {
+      "front": "Akım ölçü transformatörünün sekonder uçları ölçü aleti söküldüğünde neden mutlaka kısa devre edilmelidir?",
+      "back": "Sekonder açık bırakılırsa nüvede manyetik akı aşırı yükselir, sekonder uçlarında ölümcül yüksek gerilim oluşur ve trafo ısınıp yanar."
+    },
+    {
+      "front": "Gerilim ölçü transformatörünün sekonder uçları neden ASLA kısa devre edilmez ve hangi koruma zorunludur?",
+      "back": "Kısa devre edilirse aşırı kısa devre akımı trafoyu yakar; boşta açık bırakılmalı ve **hem primer hem sekonder devresine mutlaka sigorta** bağlanmalıdır."
+    },
+    {
+      "front": "Akım ve gerilim ölçü transformatörlerinde hangi uçlar birleştirilip topraklanır?",
+      "back": "Akım trafolarında sekonder **`S2`** uçları; faz–toprak gerilim trafolarında ise primer **`P2`** ve sekonder **`S2`** uçları birleştirilip topraklanır."
+    },
+    {
+      "front": "Etiketinde `2000/5 A` yazan akım trafosunun ve `1000/100 V` yazan gerilim trafosunun dönüştürme oranları kaçtır?",
+      "back": "Akım trafosu: `k = 2000 / 5 = 400`. Gerilim trafosu: `k = 1000 / 100 = 10`."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Optik port, akım ve gerilim ölçü transformatörlerinin üzerine monte edilen bir parçadır.",
+      "isTrue": false,
+      "explanation": "Yanlış. Optik port, elektronik elektrik sayaçlarının ön yüzünde bulunan ve el terminaliyle veri okumaya yarayan haberleşme yuvasıdır."
+    },
+    {
+      "statement": "Üç fazlı kombine elektrik sayacı bir tesiste tüketilen hem aktif hem de endüktif ve kapasitif reaktif enerjiyi ölçer.",
+      "isTrue": true,
+      "explanation": "Doğru. Kombine sayaç tek gövdede aktif (`kWh`), endüktif reaktif (`Ri`) ve kapasitif reaktif (`Rc`) enerjiyi ayrı ayrı kaydeder."
+    },
+    {
+      "statement": "Akım ölçü transformatöründe ölçü aleti bağlı değilken sekonder `S1–S2` uçları açık (boşta) bırakılmalıdır.",
+      "isTrue": false,
+      "explanation": "Yanlış. Akım trafosunun sekonderi ASLA boş bırakılmaz; yüksek gerilim ve yanma tehlikesine karşı mutlaka kısa devre edilmelidir."
+    },
+    {
+      "statement": "Gerilim ölçü transformatörünün hem primer hem de sekonder devresine koruma amaçlı sigorta bağlanır.",
+      "isTrue": true,
+      "explanation": "Doğru. Primer veya sekonder kısa devrelerinde trafoyu korumak için her iki tarafta sigorta zorunludur."
+    },
+    {
+      "statement": "Çok zamanlı tarifede `T2` (17.00–22.00 puant) dilimi kWh birim fiyatı en ucuz olan zaman dilimidir.",
+      "isTrue": false,
+      "explanation": "Yanlış. `T2` puant dilimi tüketimin en yoğun ve fiyatın EN PAHALI olduğu dilimdir; en ucuz dilim `T3` (22.00–06.00) gecedir."
+    },
+    {
+      "statement": "X/5 kombine sayaçta akım ölçü transformatörünün sekonderinden sayaç akım bobinine gelen nominal maksimum akım 5 amperdir.",
+      "isTrue": true,
+      "explanation": "Doğru. X/5 ifadesindeki '5', sayaç akım bobininden geçen nominal 5 A sekonder akımını gösterir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Elektronik elektrik sayaçlarında `T1`, `T2` ve `T3` endeks değerleri çok zamanlı (____) sistemde okunup ücretlendirilir.",
+      "answer": "tarifeli",
+      "acceptableAnswers": ["tarifeli", "Tarifeli", "üç zamanlı"],
+      "hint": "Tarifesiz (tek zamanlı) sistemin karşıtı.",
+      "explanation": "Tarifeli (üç zamanlı) sistemde gündüz (`T1`), puant (`T2`) ve gece (`T3`) ayrı birim fiyatlarla faturalanır."
+    },
+    {
+      "prompt": "Etiketinde `2000/5 A` yazan bir akım ölçü transformatörünün akım dönüştürme oranı (`k = Ip / Is`) ____'dür.",
+      "answer": "400",
+      "acceptableAnswers": ["400"],
+      "hint": "2000 bölü 5.",
+      "explanation": "`k = 2000 / 5 = 400`."
+    },
+    {
+      "prompt": "Etiketinde `1000/100 V` yazan bir gerilim ölçü transformatörünün gerilim dönüştürme oranı (`k = U1 / U2`) ____'dur.",
+      "answer": "10",
+      "acceptableAnswers": ["10", "on"],
+      "hint": "1000 bölü 100.",
+      "explanation": "`k = 1000 / 100 = 10`."
+    },
+    {
+      "prompt": "Üç fazlı akım ölçü transformatörlerinin bağlantısında sekonderin ____ uçları birleştirilerek topraklama barasına bağlanır.",
+      "answer": "S2",
+      "acceptableAnswers": ["S2", "s2"],
+      "hint": "Sekonderin ikinci ucu (`S1` mi `S2` mi?).",
+      "explanation": "Akım trafolarında güvenlik ve referans için tüm sekonder `S2` uçları köprülenip topraklanır."
+    },
+    {
+      "prompt": "Elektronik sayaç ekranındaki parametreleri standart biçimde çağırmaya yarayan `1.8.0`, `5.8.0`, `8.8.0` gibi kod dizilerine ____ kodu denir.",
+      "answer": "OBİS",
+      "acceptableAnswers": ["OBİS", "OBIS", "obis", "obıs"],
+      "hint": "TEDAŞ elektronik sayaç şartnamesindeki 4 harfli kod standardı.",
+      "explanation": "OBİS (Object Identification System) kodları tüm elektronik sayaçlarda standart parametre erişimi sağlar."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "OBİS 1.8.0 (T)", "right": "Toplam tüketilen aktif elektrik enerjisi (kWh)", "hint": "Ana aktif endeks" },
+    { "left": "OBİS 5.8.0 (Ri)", "right": "Bobin/motorların çektiği endüktif reaktif enerji (kVArh)", "hint": "Endüktif reaktif" },
+    { "left": "OBİS 8.8.0 (Rc)", "right": "Kondansatörlerin çektiği kapasitif reaktif enerji (kVArh)", "hint": "Kapasitif reaktif" },
+    { "left": "T2 Puant (17.00–22.00)", "right": "Günün en yoğun ve kWh birim fiyatı en pahalı tarife dilimi", "hint": "Akşam zirve saati" },
+    { "left": "Akım Trafosu (AT)", "right": "Primer seri, sekonder 5 A; boşta kısa devre edilir, S2 topraklı", "hint": "Asla açık bırakılmaz" },
+    { "left": "Gerilim Trafosu (GT)", "right": "Primer paralel, sekonder 100 V; primer+sekonder sigortalı", "hint": "Asla kısa devre edilmez" }
+  ],
+  "quickCheck": [
+    {
+      "question": "Sekonder gerilimi `100 V` ve gerilim dönüştürme oranı `k = 6` olan bir gerilim ölçü transformatörünün primer gerilimi kaç volttur?",
+      "options": ["60 V", "600 V", "6.000 V", "60.000 V"],
+      "correctIndex": 1,
+      "explanation": "`k = U1 / U2` formülünden `U1 = k × U2 = 6 × 100 V = 600 V`."
+    },
+    {
+      "question": "X/5 kombine sayaçta akım ölçü transformatöründen geçerek sayacın akım bobinine uygulanan nominal maksimum akım değeri kaç amperdir?",
+      "options": ["1 A", "5 A", "10 A", "100 A"],
+      "correctIndex": 1,
+      "explanation": "X/5 kombine sayacın sekonder nominal çalışma akımı `5 A`'dir."
+    },
+    {
+      "question": "Üç fazlı bir sistemde akım ölçü transformatörlerinin hangi uçları birleştirilerek topraklama hattına bağlanır?",
+      "options": ["P1", "P2", "S1", "S2"],
+      "correctIndex": 3,
+      "explanation": "Akım trafolarında primer `P1–P2` faza seri bağlanır, sekonder `S2` uçları ise birleştirilip topraklanır."
+    },
+    {
+      "question": "`50/5 A` (`Is = 5 A`) akım ölçü transformatörünün sekonderine `7 VA` gücünde ölçü aleti, `1,5 mm²` kesitli ve `10 m` uzunluğunda bakır kablo (`Kcu = 56 m/Ω·mm²`) bağlanmıştır. Temas kaybı `0,5 VA` olduğuna göre akım trafosunun minimum sekonder gücü yaklaşık kaç VA olmalıdır?",
+      "options": ["7,5 VA", "10,5 VA", "13,45 VA (15 VA seçilir)", "28,5 VA"],
+      "correctIndex": 2,
+      "explanation": "`Rkablo = (2 × 10) / (56 × 1,5) = 20 / 84 ≈ 0,238 Ω`; `SKablo = 5² × 0,238 ≈ 5,95 VA`; `S = 7 + 5,95 + 0,5 = 13,45 VA` (bir üst standart 15 VA seçilir)."
+    },
+    {
+      "question": "Bir üç fazlı direkt bağlanan kombine sayacın klemensinde `L1, L2, L3` faz girişleri ve faz çıkışları sırasıyla hangi numaralı uçlara bağlanır?",
+      "options": [
+        "Giriş 1–3–5, Çıkış 2–4–6",
+        "Giriş 1–4–7, Çıkış 3–6–9",
+        "Giriş 2–5–8, Çıkış 1–4–7",
+        "Giriş 10–11–12, Çıkış 1–2–3"
+      ],
+      "correctIndex": 1,
+      "explanation": "Direkt üç fazlı kombine sayaçta faz girişleri `1–4–7`, faz çıkışları `3–6–9` ve nötr `10–11` klemenslerindedir (`1–3–5 / 2–4–6` üç fazlı aktif sayaç içindir)."
+    },
+    {
+      "question": "Bir işletmenin çok zamanlı sayacında ay başı ve ay sonu endeksleri şöyle okunmuştur: `T1: 52.042 → 52.360`, `T2: 57.018 → 57.421`, `T3: 18.392 → 18.469`. Bu işletmenin aylık toplam aktif enerji tüketimi kaç kWh'tir?",
+      "options": ["318 kWh", "403 kWh", "721 kWh", "798 kWh"],
+      "correctIndex": 3,
+      "explanation": "`ΔT1 = 318 kWh`, `ΔT2 = 403 kWh`, `ΔT3 = 77 kWh`. Toplam = `318 + 403 + 77 = 798 kWh`."
+    },
+    {
+      "question": "145 kV'tan daha yüksek gerilim seviyelerindeki iletim şebekelerinde hangi tip gerilim ölçü transformatörü tercih edilir?",
+      "options": [
+        "Kapasitif gerilim ölçü transformatörü",
+        "Primeri baralı kuru tip akım trafosu",
+        "Direkt kombine sayaç",
+        "Mekanik buşonlu transformatör"
+      ],
+      "correctIndex": 0,
+      "explanation": "145 kV üzeri yüksek gerilimlerde yalıtım maliyeti ve boyut avantajı nedeniyle kapasitif gerilim ölçü transformatörleri kullanılır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Panoda akım ölçü transformatörlü (AG) bir X/5 kombine sayacın güvenli montaj ve devreye alma adımlarını sıraya diziniz.",
+      "items": [
+        "Devre akımına, kablo uzunluğuna ve alıcı VA gücüne göre uygun dönüştürme oranlı (`X/5 A`) ve doğruluk sınıflı (`<5P`) 3 adet akım trafosu seç",
+        "Enerjisiz ortamda akım trafolarının primerlerini (`P1→P2` enerji akış yönünde) L1–L2–L3 fazlarına seri monte et",
+        "Akım trafosu sekonder uçlarını (`S1–S2`) sayacın `1–3`, `4–6`, `7–9` akım klemenslerine bağla ve tüm `S2` uçları ile `10` numaralı ucu toprakla",
+        "L1–L2–L3 faz gerilimlerini sigorta üzerinden sayacın `2–5–8` gerilim klemenslerine bağlayıp tüm klemens vidalarını sık",
+        "Enerji verip sekonder gerilimlerini ölç, yükü devreye al ve sayaç ekranında aktif (`1.8.0`) ve reaktif (`5.8.0`, `8.8.0`) endeks artışını doğrula"
+      ],
+      "explanation": "X/5 kombine sayaç kurulumunda doğru AT seçimi → polariteli seri montaj → sekonder + `S2` topraklama → gerilim bağlantısı → enerjili doğrulama sırası izlenir."
+    },
+    {
+      "prompt": "Akım ölçü transformatörünün sekonder anma gücünü (`S`, VA) hesaplama adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Sekondere bağlanacak ölçü aletlerinin toplam görünür gücünü (`S_Alıcı`), kablo kesitini (`s`), uzunluğunu (`L`) ve sekonder akımını (`Is = 5 A`) belirle",
+        "Gidiş-dönüş kablo direncini `Rkablo = (2 × L) / (56 × s)` formülüyle hesapla",
+        "Kablo üzerinde harcanan gücü `SKablo = Is² × Rkablo` formülüyle bul",
+        "Temas kayıp gücünü (`S_Kayıp ≈ 0,5 VA`) ekleyerek toplam gücü `S = S_Alıcı + SKablo + S_Kayıp` olarak topla",
+        "İleride eklenebilecek alıcıları da gözeterek hesaplanan değerin bir üst standart VA gücünde akım trafosu seç"
+      ],
+      "explanation": "Sekonder VA hesabı veri toplama → `Rkablo` → `SKablo` → toplam `S` → bir üst standart seçim sırasıyla yapılır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Enerjili Panoda Ampermetre Değişimi Sırasında Akım Trafosu Arızası",
+      "scenario": "Bir fabrikada bakım teknisyeni 400/5 A akım trafosuna bağlı arızalı bir pano ampermetresini değiştirmek için ana yükü kesmeden doğrudan ampermetrenin arka klemenslerinden `S1` ve `S2` kablolarını sökmüştür. Kablo ucu ayrıldığı anda klemensler arasında şiddetli kıvılcım çakmış, akım trafosu kısa sürede yoğun koku çıkarıp yanmıştır.",
+      "question": "Bu tehlikeli arızanın sebebi nedir ve doğru bakım prosedürü nasıl olmalıdır?",
+      "options": [
+        "Akım trafosu enerjili iken sekonder uçları açık (boş) bırakılmıştır; nüve doyuma girip tehlikeli yüksek gerilim üreterek trafoyu yakmıştır. Ampermetre sökülmeden önce `S1–S2` uçları mutlaka kısa devre edilmelidir (veya enerji tamamen kesilmelidir)",
+        "Akım trafosunun sekonderine 2 A sigorta takılmadığı için trafo yanmıştır",
+        "Akım trafosu fazlara seri değil paralel bağlanmalıydı",
+        "Ampermetre yerine gerilim trafosu takılmalıydı"
+      ],
+      "correctIndex": 0,
+      "explanation": "Akım trafosunda primer akımı akarken sekonder açık devre edilirse ters dengeleyici manyetik alan yok olur, nüvede aşırı akı ve binlerce voltluk tehlikeli gerilim doğar. Sekonder ölçü aleti sökülmeden önce kesinlikle kısa devre klemensiyle köprülenmelidir."
+    },
+    {
+      "title": "X/5 Kombine Sayacın Gerçek Tüketimin Yaklaşık Üçte Birini Yazması",
+      "scenario": "Yeni kurulan bir fabrika panosunda üç fazı dengeli yüklenen `100/5 A` X/5 kombine sayaç devreye alınmıştır. Ay sonunda işletmenin gerçek elektrik tüketimi bilinen motor güçleriyle kıyaslandığında sayacın olması gerekenin yaklaşık üçte biri kadar aktif enerji yazdığı görülmüştür. Bağlantı incelendiğinde `L2` fazındaki akım trafosunun baraya ters yönde (`P2` giriş, `P1` çıkış) takıldığı tespit edilmiştir.",
+      "question": "`L2` akım trafosunun ters takılması ölçümü neden üçte bire düşürmüştür ve nasıl düzeltilir?",
+      "options": [
+        "Ters polariteli `L2` fazı gücü negatif (`−P`) olarak hesaplandığı için üç fazın toplamı `P + (−P) + P = 1·P` (gerçek `3·P`'nin üçte biri) çıkmıştır; enerji kesilip `L2` akım trafosunun yönü (`P1` şebeke, `P2` yük) veya `S1–S2` uçları düzeltilmelidir",
+        "Sayacın OBİS kodu `1.8.0` yerine `5.8.0` okunmaktadır",
+        "Üç fazlı sistemde yalnızca 1 adet akım trafosu kullanılmalıdır",
+        "Sayacın 10 numaralı ucu topraklanmadığı için akım üçte bire düşmüştür"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dengeli 3 fazlı yükte her faz `P` gücü taşır (`Toplam = 3P`). Bir fazın akım trafosu ters polariteli bağlandığında o fazın gücü `−P` toplanır ve `P − P + P = P` (gerçeğin 1/3'ü) ölçülür. `P1→P2` polaritesi enerji akış yönüne göre düzeltilmelidir."
+    }
+  ]
+}

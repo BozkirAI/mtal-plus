@@ -1,0 +1,332 @@
+{
+  "id": "12-elektrik-elektronik-pano-projeleri-cizimi-u4",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Pano Projeleri Çizimi",
+  "subjectSlug": "pano-projeleri-cizimi",
+  "branches": [
+    "elektrik-tesisatlari-ve-dagitim",
+    "endustriyel-bakim-onarim"
+  ],
+  "unitNumber": 4,
+  "title": "Kumanda Çizim Programında Temel Kumanda Devre Çizimleri",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Pano Projeleri Çizimi 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/PANO PROJELERİ ÇİZİMİ_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "136-166",
+    "chapter": "4. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Kesik ve Sürekli Çalıştırma (Mühürleme) Devrelerinin Çizimi",
+      "coreIdea": "Kesik çalıştırmada motor yalnızca Start butonuna basılıyken döner; sürekli çalıştırmada ise Start butonuna paralel bağlanan kontaktör NO (13-14) kontağıyla mühürleme yapılır.",
+      "detailedExplanation": "Kumanda çizim programında temel asenkron motor devreleri güç ve kumanda şeması birlikte çizilir. Kesik (JOG / İmpuls) Çalıştırma devresinde kumanda hattı sigortadan (-F3) çıktıktan sonra Termik 95-96 NC kontağından, Stop butonundan (-S1 NC) ve Start butonundan (-S2 NO) geçerek doğrudan -K1 kontaktör bobinine (A1) ulaşır; el butondan çekilince motor durur. Sürekli Çalıştırma devresinde ise -S2 Start butonuna paralel olarak -K1 kontaktörünün 13-14 NO yardımcı kontağı bağlanır (Mühürleme). Butona basılıp bırakıldığında akım kapalı olan 13-14 kontağı üzerinden akmaya devam ederek devreyi kilitler; durdurmak için Stop (-S1) butonuna basılır veya termik (-F2) açar. Şemada -K1 bobininin altında güç kontaklarının ve 13-14 mühürleme kontağının sayfa/sütun referansları otomatik görünür.",
+      "bulletPoints": [
+        "Sürekli çalıştırmada Start butonuna (-S2) paralel -K1 (13-14) NO kontağı bağlanarak mühürleme yapılır.",
+        "Stop butonu (-S1) ve Termik röle kontağı (-F2: 95-96) kumanda devresine seri (NC) bağlanır.",
+        "Acil durumlarda kesme sağlamak için Stop butonunun önüne mantar başlı kilitli Acil Stop (-S0) konur.",
+        "Motor çalışırken yeşil/kırmızı ikaz lambaları bobine paralel bağlanarak durum izlenir.",
+        "Programda güç ve kumanda devreleri aynı sayfada (sol taraf güç, sağ taraf kumanda) veya ayrı sayfalarda çizilebilir."
+      ],
+      "examTip": "Mühürleme kontağının (13-14 NO) kesinlikle Start butonuna PARALEL, Stop butonunun ise devreye SERİ (NC) bağlandığını asla unutma!",
+      "commonMistakes": [
+        "Mühürleme kontağını (13-14) Stop butonuna paralel bağlayıp Stop'a basılsa bile motorun durmamasına yol açmak.",
+        "Kontaktör ikaz lambasını bobinle seri bağlamak (lamba ve bobin gerilimi bölüşür, ikisi de düzgün çalışmaz; paralel bağlanmalıdır)."
+      ],
+      "realWorldExample": "Kumanda çizim programında sürekli çalıştırma devresi çizilirken 1. sütuna güç devresi, 3. sütuna kumanda hattı, 4. sütuna ise 13-14 mühürleme dalı ve ikaz lambası yerleştirilir.",
+      "textDiagram": "  L1 --[F3]--[F2:95-96]--[S1 Stop]--+--[S2 Start]--+--[K1 A1]-- N\n                                    |              |\n                                    +--[K1: 13-14]-+\n                                                   +--[H1 Lamba]-+"
+    },
+    {
+      "heading": "İleri-Geri (Devir Yönü Değiştirme) ve Elektriksel Kilitleme Çizimi",
+      "coreIdea": "Üç fazlı motorun yönünü değiştirmek için güç devresinde iki fazın yeri değiştirilir; iki kontaktörün aynı anda çekip faz-faz kısa devresi yapmasını önlemek için elektriksel kilitleme (NC) çizilir.",
+      "detailedExplanation": "Bir asenkron motoru hem ileri hem geri yönde döndürmek için iki adet güç kontaktörü (-K1 İleri, -K2 Geri) kullanılır. Güç devresinde -K1 kontaktörü L1-L2-L3 fazlarını doğrudan U1-V1-W1'e aktarırken, -K2 kontaktörü giriş veya çıkışında L1 ile L3 (iki faz) yer değiştirilir. Eğer -K1 ve -K2 aynı anda çekerse şebeke fazları doğrudan kısa devre olur ve büyük patlama meydana gelir. Bunu engellemek için kumanda devresinde Elektriksel Kilitleme uygulanır: -K1 bobininin önüne -K2'nin 21-22 NC kontağı, -K2 bobininin önüne ise -K1'in 21-22 NC kontağı seri bağlanır (ayrıca mekanik kilitlemeli kontaktör çifti tercih edilir). Çizimde ayrıca tek bir aşırı akım rölesinin (-F2) her iki yön için motoru koruması amacıyla termik röle kontaktör çıkışlarının birleştiği ortak motor hattına konur.",
+      "bulletPoints": [
+        "Güç devresinde ileri-geri dönüş için 3 fazdan herhangi ikisinin (ör. L1 ve L3) yeri değiştirilir.",
+        "Elektriksel kilitlemede -K1 bobini önüne -K2 (21-22 NC), -K2 bobini önüne -K1 (21-22 NC) konur.",
+        "Güvenliği artırmak için şemada elektriksel kilitlemenin yanında mekanik kilitleme sembolü de gösterilir.",
+        "Aşırı akım rölesi (-F2) güç devresinde -K1 ve -K2 çıkışlarının birleştiği ortak motor hattına yerleştirilir.",
+        "Kumanda devresinde çapraz referanslar kilitleme kontaklarının yerini anında gösterir."
+      ],
+      "examTip": "İleri-geri devresinde neden her kontaktörün önüne diğerinin 21-22 NC kontağının konulduğunu (iki kontaktör aynı anda çekerse faz-faz kısa devresi olur!) kesinlikle unutma!",
+      "commonMistakes": [
+        "Güç devresinde üç fazın hepsini birden kaydırıp (L1->V1, L2->W1, L3->U1) faz sırasını koruyarak motoru yine aynı yönde döndürmek.",
+        "Kumanda devresinde kilitleme kontaklarını NC (21-22) yerine NO (13-14) çizmek (motor hiç çalışmaz)."
+      ],
+      "realWorldExample": "Pano çiziminde -K1 ve -K2 kontaktörleri yan yana çizilir; altlarına kesik çizgiyle mekanik kilit sembolü konur ve kumanda sütunlarında birbirlerinin 21-22 NC kontaklarıyla çapraz kilitlenir.",
+      "textDiagram": "  [S1 Stop]--+--[S2 Ileri]--+--[K2: 21-22 NC]--[K1 A1]-- N\n             |  [K1: 13-14]-+\n             |\n             +--[S3 Geri]---+--[K1: 21-22 NC]--[K2 A1]-- N\n                [K2: 13-14]-+"
+    },
+    {
+      "heading": "Yıldız-Üçgen (Y-Δ) Yol Verme Devresinin Çizimi",
+      "coreIdea": "Yüksek güçlü asenkron motorların kalkış akımını 1/3 oranında düşürmek için Ana (-K1), Yıldız (-K2) ve Üçgen (-K3) kontaktörleri ile zaman rölesi (-K4) içeren Y-Δ devresi çizilir.",
+      "detailedExplanation": "Büyük güçlü üç fazlı asenkron motorlar doğrudan yol verildiğinde anma akımının 5–7 katı kalkış akımı çeker. Bunu sınırlamak için Yıldız-Üçgen (Y-Δ) yol verme devresi çizilir (yalnızca normal çalışmada üçgen bağlanan, ör. 400/690 V etiketli motorlarda!). Güç devresinde motorun 6 ucu da (U1-V1-W1 ve U2-V2-W2) panodaki klemenslere getirilir; -K1 (Ana) kontaktörü U1-V1-W1 uçlarını besler, -K2 (Yıldız) kontaktörü U2-V2-W2 uçlarını kısa devre ederek yıldız noktası oluşturur, -K3 (Üçgen) kontaktörü ise fazları U2-V2-W2'ye çapraz (U1-W2, V1-U2, W1-V2) bağlar. Kumanda devresinde Start'a basılınca -K1 (Ana), -K2 (Yıldız) ve -K4 (Zaman Rölesi) enerjilenir; ayarlanan t süresi (ör. 5 sn) dolunca -K4 zaman rölesi -K2'yi devreden çıkarır ve -K3 (Üçgen) kontaktörünü çektirir. Yıldız (-K2) ile Üçgen (-K3) arasında mutlaka elektriksel kilitleme çizilir.",
+      "bulletPoints": [
+        "Yıldız-üçgen yol vermede 3 kontaktör (Ana -K1, Yıldız -K2, Üçgen -K3) ve 1 zaman rölesi (-K4) kullanılır.",
+        "Motorun 6 ucu da (U1-V1-W1, W2-U2-V2) klemens üzerinden panoya çekilir.",
+        "Kalkışta motor yıldız (-K1 + -K2) çalışır; kalkış akımı ve momenti 1/3 oranında azalır.",
+        "Zaman rölesi süresi dolunca -K2 açılır, -K3 kapanır ve motor tam güçte üçgen (-K1 + -K3) çalışmaya geçer.",
+        "-K2 (Yıldız) ve -K3 (Üçgen) kontaktörleri birbirine NC kontaklarla kilitlenmelidir."
+      ],
+      "examTip": "Yıldız-üçgen devresinde panoya motorun 6 ucunun da (U1-V1-W1 ve U2-V2-W2) klemensle getirildiğini ve Yıldız (-K2) ile Üçgen (-K3) arasında mutlaka kilitleme bulunduğunu unutma!",
+      "commonMistakes": [
+        "Güç devresinde Üçgen kontaktörü (-K3) çıkışında fazları U1-U2 şeklinde aynı faza bağlayıp bobinleri sıradan kısa devre etmek (U1-W2, V1-U2, W1-V2 eşleşmesi yapılmalıdır).",
+        "Yıldız-üçgen kontaktörlerini kilitlemeden aynı anda çekmeye açık bırakmak (faz-faz kısa devresi!)."
+      ],
+      "realWorldExample": "22 kW'lık bir pompa motoru için çizilen Y-Δ şemasında -K1 ve -K2 ile 6 saniye yıldız kalkış sağlanır, ardından -K4 zaman rölesinin 50 ms geçiş gecikmeli kontağıyla -K3 üçgen devresine geçilir.",
+      "textDiagram": "  GUC:  [K1 Ana -> U1,V1,W1]  |  [K2 Yildiz: W2-U2-V2 koprulu]\n                               |  [K3 Ucgen : L1-W2, L2-U2, L3-V2]\n  KUMANDA: Start -> K1 + K2 + K4(Zaman) --(t sn)--> K2 Acar, K3 Ceker"
+    },
+    {
+      "heading": "PLC Kumanda ve Güç Devrelerinin Çizimi",
+      "coreIdea": "PLC projelerinde girişler (buton, sensör) PLC Input kartına, çıkışlar (kontaktör bobini, valf, lamba) ise PLC Output kartına bağlanır; güç devresi haricî kontaktörlerle çizilir.",
+      "detailedExplanation": "Klasik röleli-kontaktörlü kumandanın karmaşıklaştığı otomasyon panolarında PLC (Programlanabilir Lojik Kontrolör) kullanılır. Kumanda çizim programında PLC projeleri çizilirken PLC modülü Kara Kutu veya hazır PLC kütüphane makroları ile sayfaya yerleştirilir ve Giriş (I0.0, I0.1...) / Çıkış (Q0.0, Q0.1...) adresleri ile açıklayıcı metinleri (ör. 'Start Butonu', 'İleri Kontaktörü') pinlerin yanına yazılır. PLC Giriş Sayfasında 24 V DC güç kaynağından gelen hat Start, Stop (yazılıma göre NC veya NO), termik hata ve saha sensörleri üzerinden PLC dijital girişlerine bağlanır. PLC Çıkış Sayfasında ise Q0.0, Q0.1 gibi çıkışlar -K1, -K2 kontaktör bobinlerini ve ikaz lambalarını sürer (24 V DC bobinli kontaktörlerde bobine paralel ters koruma diyotu çizilir). Güç devresinde ise fiziksel güvenlik gereği kontaktörler arası elektriksel/mekanik kilitleme ve Acil Stop kesmesi yine donanımsal olarak korunur.",
+      "bulletPoints": [
+        "PLC giriş/çıkış adresleri (I0.0, Q0.0 vb.) ve fonksiyon metinleri şemada açıkça belirtilir.",
+        "PLC giriş ve çıkışları genellikle 24 V DC ile beslenir; 24 V DC kontaktör bobinleri diyotla korunur.",
+        "Acil Stop (-S0) güvenlik gereği yalnızca PLC girişine değil, kontaktör beslemesini kesen donanımsal hatta da bağlanır.",
+        "PLC çıkışları doğrudan motor fazını süremez; yüksek akımlı yükler için ara röle/kontaktör kullanılır.",
+        "PLC giriş/çıkış uçları pano dışına klemens (-X2, -X3) üzerinden çıkarılır."
+      ],
+      "examTip": "PLC şemalarında hayati iş güvenliği kuralı: Acil Stop ve kontaktör kilitlemeleri yalnızca PLC yazılımına bırakılmaz, mutlaka donanımsal (fiziksel) olarak da devreye bağlanır!",
+      "commonMistakes": [
+        "3 fazlı motoru doğrudan PLC Q0.0 çıkışına bağlamaya çalışmak (PLC çıkışı kontaktörü sürer, motoru kontaktör sürer).",
+        "PLC giriş ve çıkış ortak uçlarını (1M / 1L+) 24 V DC güç kaynağına bağlamayı unutmak."
+      ],
+      "realWorldExample": "Bir konveyör PLC şemasında I0.0 Start, I0.1 Stop, I0.2 Optik Sensör olarak çizilir; Q0.0 çıkışı 24 V DC bobinli -K1 kontaktörünü sürer ve güç devresindeki -K1 kontakları 3 fazlı motoru çalıştırır.",
+      "textDiagram": "  [+24V] -> [I0.0 Start] [I0.1 Stop] -> [ PLC GIRIS ]\n                                             |\n                                        (Program)\n                                             v\n  [0V] <--- [K1 Bobin] <--- [Q0.0] <--- [ PLC CIKIS ] ---> [Guc: K1 -> M1]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Mühürleme Devresi",
+      "definition": "Start butonuna paralel bağlanan kontaktör açık kontağı (13-14 NO) sayesinde el butondan çekildikten sonra da bobinin enerjili kalması."
+    },
+    {
+      "term": "Elektriksel Kilitleme",
+      "definition": "İleri-geri veya yıldız-üçgen gibi zıt kontaktörlerin aynı anda çekip kısa devre yapmasını önlemek için bobinlerin birbirinin NC kontağıyla kesilmesi."
+    },
+    {
+      "term": "Yıldız-Üçgen Yol Verme",
+      "definition": "Büyük güçlü asenkron motorların kalkış akımını düşürmek için önce yıldız, zaman rölesi sonrası üçgen bağlantıyla çalıştırılması."
+    },
+    {
+      "term": "PLC (Programlanabilir Lojik Kontrolör)",
+      "definition": "Sensör ve butonlardan aldığı giriş bilgilerini programa göre işleyerek kontaktör, valf ve motorları yöneten endüstriyel kontrol cihazı."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Sürekli çalıştırma kumanda devresinde mühürleme kontağı (13-14 NO) hangi elemana nasıl bağlanır?",
+      "back": "Start butonuna PARALEL olarak bağlanır.",
+      "hint": "Stop butonuna seri değildir",
+      "tag": "Kumanda"
+    },
+    {
+      "front": "İleri-geri devir yönü değiştirme devresinde elektriksel kilitleme neden zorunludur?",
+      "back": "İleri (-K1) ve Geri (-K2) kontaktörleri aynı anda çekerse iki faz doğrudan kısa devre olur; bunu önlemek için birbirlerinin 21-22 NC kontaklarıyla kilitlenirler.",
+      "hint": "Faz-faz kısa devresi",
+      "tag": "Kilitleme"
+    },
+    {
+      "front": "Yıldız-üçgen yol verme devresinde kaç kontaktör ve kaç zaman rölesi kullanılır?",
+      "back": "3 adet kontaktör (Ana -K1, Yıldız -K2, Üçgen -K3) ve 1 adet zaman rölesi (-K4).",
+      "hint": "3 kontaktör + 1 zaman",
+      "tag": "Y-Δ"
+    },
+    {
+      "front": "PLC kumanda şeması çizilirken Acil Stop butonu neden yalnızca PLC girişine bağlanmakla bırakılmaz?",
+      "back": "PLC yazılımı donabilir veya gecikebilir; can güvenliği için Acil Stop kontaktör beslemesini doğrudan donanımsal olarak da kesmelidir.",
+      "hint": "Donanımsal güvenlik",
+      "tag": "PLC"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Sürekli çalıştırma devresinde mühürleme için kullanılan kontaktör açık kontağı (13-14) Stop butonuna paralel bağlanır.",
+      "isTrue": false,
+      "explanation": "Mühürleme kontağı Start butonuna paralel bağlanır; Stop butonuna paralel bağlanırsa motor durdurulamaz."
+    },
+    {
+      "statement": "İleri-geri kumanda devresinde -K1 bobininin önüne -K2'nin kapalı (21-22 NC) kontağı bağlanarak elektriksel kilitleme yapılır.",
+      "isTrue": true,
+      "explanation": "Bu sayede -K2 çekiliyken -K1'in enerjilenmesi elektriksel olarak engellenir."
+    },
+    {
+      "statement": "Yıldız-üçgen yol vermede motor kalkış anında yüksek moment ve yüksek akım çeksin diye önce Üçgen, sonra Yıldız bağlanır.",
+      "isTrue": false,
+      "explanation": "Tam tersidir: Kalkış akımını düşürmek için önce Yıldız, hızlandıktan sonra normal çalışma için Üçgen bağlanır."
+    },
+    {
+      "statement": "PLC kumanda şemalarında motor gücü yüksekse PLC çıkışı doğrudan motoru değil, kontaktör bobinini sürer.",
+      "isTrue": true,
+      "explanation": "PLC çıkış kontakları düşük akımlıdır; güç devresini kontaktörler anahtarlar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Start butonuna basılıp bırakıldığında kontaktörün enerjili kalmasını sağlamak için Start butonuna paralel bağlanan 13-14 kontağıyla ____ yapılır.",
+      "answer": "mühürleme",
+      "acceptableAnswers": [
+        "Mühürleme"
+      ],
+      "hint": "Devreyi kilitli tutar.",
+      "explanation": "Mühürleme sürekli çalıştırma devrelerinin temelidir."
+    },
+    {
+      "prompt": "İleri ve geri kontaktörlerinin aynı anda çekip kısa devre yapmasını önlemek için bobinlerin önüne birbirlerinin ____ (21-22) kontakları seri bağlanır.",
+      "answer": "NC",
+      "acceptableAnswers": [
+        "nc",
+        "kapalı",
+        "normalde kapalı"
+      ],
+      "hint": "Normalde Kapalı kontaktır.",
+      "explanation": "NC kontaklarla yapılan bu korumaya elektriksel kilitleme denir."
+    },
+    {
+      "prompt": "Büyük güçlü asenkron motorlarda kalkış akımını düşürmek için önce ____, süre dolunca ____ bağlantıya geçilen yol verme devresi çizilir.",
+      "answer": "yıldız",
+      "acceptableAnswers": [
+        "Yıldız"
+      ],
+      "hint": "İlk kalkış bağlantısıdır.",
+      "explanation": "Yıldız-üçgen yol vermede motor önce yıldız kalkar, sonra üçgene geçer."
+    },
+    {
+      "prompt": "PLC kumanda devrelerinde sahadaki sensör ve butonlar PLC ____ kartına, kontaktör bobinleri ise PLC ____ kartına bağlanır.",
+      "answer": "giriş",
+      "acceptableAnswers": [
+        "Giriş",
+        "Input",
+        "input"
+      ],
+      "hint": "Sensörlerin bağlandığı taraftır.",
+      "explanation": "Girişler (I) bilgi alır, çıkışlar (Q) kumanda elemanlarını sürer."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "13-14 NO (Start'a Paralel)",
+      "right": "Mühürleme (Sürekli çalıştırma)",
+      "hint": "Kendini tutma"
+    },
+    {
+      "left": "21-22 NC (Çapraz Seri)",
+      "right": "Elektriksel kilitleme",
+      "hint": "Kısa devre önleme"
+    },
+    {
+      "left": "95-96 NC",
+      "right": "Aşırı akım (termik) rölesi koruması",
+      "hint": "Aşırı yük"
+    },
+    {
+      "left": "Yıldız-Üçgen (Y-Δ)",
+      "right": "3 kontaktör + 1 zaman rölesi ile yol verme",
+      "hint": "6 uçlu motor"
+    },
+    {
+      "left": "PLC Q0.0 Çıkışı",
+      "right": "Kontaktör bobini / lamba sürme",
+      "hint": "Dijital çıkış"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Sürekli çalıştırma devresinde Stop butonuna basıldığı hâlde motor durmuyorsa ve kontaktör çekili kalıyorsa şemada hangi bağlantı hatası yapılmış olabilir?",
+      "options": [
+        "Mühürleme kontağı (13-14) yanlışlıkla Stop butonuna da paralel bağlanmıştır",
+        "Termik röle 95-96 kontağı seri bağlanmıştır",
+        "Motor PE ucu topraklanmıştır",
+        "İkaz lambası bobine paralel bağlanmıştır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mühürleme kontağı yalnızca Start butonuna paralel olmalıdır; Stop butonunu da atlarsa akım Stop üzerinden kesilemez."
+    },
+    {
+      "question": "Üç fazlı ileri-geri motor devresinde -K1 bobini önüne -K2'nin 21-22 NC kontağı, -K2 bobini önüne ise -K1'in 21-22 NC kontağı bağlanmasının amacı nedir?",
+      "options": [
+        "İki kontaktörün aynı anda çekip güç devresinde faz-faz kısa devresi yapmasını önlemek",
+        "Motorun hızını iki katına çıkarmak",
+        "Zaman rölesini devre dışı bırakmak",
+        "Klemens sayısını azaltmak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Güç devresinde iki faz terslendiği için iki kontaktör aynı anda kapanırsa doğrudan kısa devre oluşur; NC kilitleme bunu engeller."
+    },
+    {
+      "question": "Yıldız-üçgen yol verme devresi çizilirken kalkış anında hangi elemanlar enerjilenir?",
+      "options": [
+        "Ana kontaktör (-K1), Yıldız kontaktörü (-K2) ve Zaman rölesi (-K4)",
+        "Yalnızca Üçgen kontaktörü (-K3)",
+        "Yıldız (-K2) ve Üçgen (-K3) aynı anda",
+        "Yalnızca Stop butonu"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kalkışta -K1 fazları verir, -K2 yıldız noktasını birleştirir ve -K4 süreyi sayar."
+    },
+    {
+      "question": "Bir PLC kumanda panosu şemasında 24 V DC bobinli kontaktörleri PLC çıkışından sürerken bobin uçlarına paralel ters diyot bağlanmasının sebebi nedir?",
+      "options": [
+        "Bobin enerjisi kesildiğinde oluşan ters EMK geriliminin PLC çıkışını bozmasını önlemek",
+        "Kontaktörün AC ile çalışmasını sağlamak",
+        "PLC giriş sayısını artırmak",
+        "Motor devir yönünü değiştirmek"
+      ],
+      "correctIndex": 0,
+      "explanation": "Endüktif DC bobinler kesim anında yüksek ters gerilim üretir; paralel diyot bu darbeyi sönümler."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Yıldız-üçgen yol verme devresinin çalışma sırasını diziniz.",
+      "items": [
+        "Start butonuna (-S2) basılır; Ana (-K1), Yıldız (-K2) ve Zaman rölesi (-K4) enerjilenir.",
+        "Motor düşük kalkış akımıyla yıldız bağlı olarak hızlanmaya başlar.",
+        "Ayarlanan süre (t) dolduğunda -K4 zaman rölesi -K2 Yıldız kontaktörünü düşürür.",
+        "-K2'nin NC kilitleme kontağı kapanınca -K3 Üçgen kontaktörü çeker ve motor tam güçte çalışır."
+      ],
+      "explanation": "Yıldız kalkış -> Hızlanma -> Zaman rölesi geçişi -> Üçgen çalışma sırası gerçekleşir."
+    },
+    {
+      "prompt": "Kumanda çizim programında bir PLC kumanda projesi çizim sırasını diziniz.",
+      "items": [
+        "Güç devresini (sigorta, kontaktörler, termik röle, klemens, motor) çiz.",
+        "24 V DC güç kaynağını ve PLC modülünü (Kara Kutu/Makro) sayfaya yerleştir.",
+        "Giriş elemanlarını (Acil Stop, Stop, Start, Sensör) PLC I0.x pinlerine bağla.",
+        "PLC Q0.x çıkışlarını kontaktör bobinlerine bağlayıp raporları oluştur."
+      ],
+      "explanation": "Güç şeması -> PLC yerleşimi -> Girişler -> Çıkışlar ve raporlama sırası izlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "İleri-Geri Devrede Sigorta Attıran Kilitleme Eksikliği",
+      "scenario": "Bir öğrenci çizdiği ve montajını yaptığı ileri-geri kumanda devresinde elektriksel kilitleme kontaklarını (21-22 NC) eklemeyi unutmuştur. Motor ileri yönde dönerken yanlışlıkla Geri Start butonuna basıldığında panodan büyük bir ark sesi gelmiş ve ana sigorta atmıştır.",
+      "question": "Sigortanın atma nedeni nedir?",
+      "options": [
+        "İleri ve Geri kontaktörleri aynı anda çektiği için güç devresinde L1 ve L3 fazları birbirine doğrudan kısa devre olmuştur",
+        "Termik röle aşırı ısınmıştır",
+        "Mühürleme kontağı kopmuştur",
+        "Motor tek fazlıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kilitleme olmadan her iki kontaktör aynı anda kapanırsa terslenen fazlar doğrudan kısa devre olur."
+    },
+    {
+      "title": "Start'a Basılı Tutunca Çalışıp Bırakınca Duran Motor",
+      "scenario": "Sürekli çalıştırma devresini çizen ve kuran bir teknisyen, Start butonuna bastığında motorun döndüğünü ancak elini butondan çektiği anda motorun durduğunu görmüştür.",
+      "question": "Kumanda şemasında unutulan veya hatalı bağlanan kısım neresidir?",
+      "options": [
+        "Start butonuna paralel bağlanması gereken -K1 kontaktörünün 13-14 NO mühürleme kontağı bağlanmamıştır veya temassızdır",
+        "Termik röle 95-96 kontağı kapalıdır",
+        "Stop butonu NC seçilmiştir",
+        "Motor klemensleri sıkıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "El butondan çekilince bobin enerjisini devam ettiren eleman Start'a paralel bağlı 13-14 NO mühürleme kontağıdır."
+    }
+  ]
+}

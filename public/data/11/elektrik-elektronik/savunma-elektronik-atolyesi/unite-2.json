@@ -1,0 +1,349 @@
+{
+  "id": "11-elektrik-elektronik-savunma-elektronik-atolyesi-u2",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Savunma Elektronik Atölyesi",
+  "subjectSlug": "savunma-elektronik-atolyesi",
+  "branches": [
+    "savunma-elektronik"
+  ],
+  "unitNumber": 2,
+  "title": "Elektronik",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Savunma Elektronik Atölyesi 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/SAVUNMA ELEKTRONİK ATÖLYESİ_11 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "174-285",
+    "chapter": "2. Öğrenme Birimi: Elektronik"
+  },
+  "summaryCards": [
+    {
+      "heading": "ESD Güvenliği ve Manuel Elektronik Kart (THT) Lehimleme",
+      "coreIdea": "Savunma elektroniğinde kart montajı ESD (Elektrostatik Deşarj) korumalı alanda, IPC-A-610 Sınıf 3 kriterlerine uygun sıcaklık kontrollü havya ile yapılır.",
+      "detailedExplanation": "Elektronik kart montajına başlamadan önce hassas yarı iletken bileşenleri (MOSFET, CMOS entegreler) statik elektrikten korumak için ESD önlemleri alınır: ESD bileklik (topraklı), ESD önlük, ESD masa örtüsü ve iyonizer kullanılır. Delik içi montajlı (THT - Through Hole Technology) elemanların elle lehimlenmesinde sıcaklık kontrollü ESD güvenli havya (kurşunlu lehim Sn63/Pb37 için ~315–350 °C, kurşunsuz SAC305 için ~350–380 °C) seçilir. Lehimleme sırasında havya ucu aynı anda hem PCB pad'ine hem de komponent bacağına değdirilir, lehim teli ısıtılan birleşim noktasına sürülerek içbükey (konkav) parlak bir lehim dolgusu oluşturulur ve soğumadan hareket ettirilmez. Lehimleme sonrası flux (pasta) artıkları izopropil alkol (IPA) ve ESD fırçasıyla temizlenir.",
+      "bulletPoints": [
+        "ESD koruma ekipmanları: Topraklı ESD bileklik, ESD masa örtüsü, ESD önlük ve antistatik taşıma poşetleri.",
+        "İyi bir lehim bağlantısı parlak (kurşunluysa), pürüzsüz ve içbükey (volkan/konkav) yapıda olmalıdır.",
+        "Soğuk lehim (mat, pütürlü ve topaklanmış lehim) yetersiz ısı veya soğurken hareket ettirmeden kaynaklanır ve arıza sebebidir.",
+        "Savunma sanayi kartlarında IPC-A-610 Sınıf 3 (yüksek güvenilirlik) kriterleri esas alınır."
+      ],
+      "examTip": "Kaliteli bir lehim bağlantısı dışbükey (topak) değil, pad ve komponent bacağını ıslatan İÇBÜKEY (konkav) formda olmalıdır.",
+      "commonMistakes": [
+        "Lehim telini doğrudan havya ucunun üzerine eritip karta damlatmaya çalışmak (flux yanar ve soğuk lehim oluşur).",
+        "ESD bilekliği takmadan CMOS/FPGA entegrelere çıplak elle dokunmak."
+      ],
+      "realWorldExample": "Savunma atölyesinde operatör her sabah bileklik test cihazında ESD bilekliğinin 1 MΩ direnç aralığında topraklı olduğunu doğruladıktan sonra kart montajına başlar.",
+      "textDiagram": "ESD Alan: [ESD Önlük + Bileklik (1MΩ)] + [ESD Mat]  |  İyi Lehim = İçbükey (Konkav) + Temiz Flux (IPA)"
+    },
+    {
+      "heading": "PCB Seri Üretim Yöntemleri: THT (Dalga) ve SMT (Reflow)",
+      "coreIdea": "THT komponentler dalga lehimleme ile, yüzey montajlı SMT komponentler ise krem lehim baskısı, dizgi makinesi (Pick & Place) ve Reflow fırını ile seri üretilir.",
+      "detailedExplanation": "Baskı devre kartlarının (PCB) seri montajında iki temel teknoloji vardır: THT (Through-Hole Technology) ve SMT (Surface Mount Technology). THT üretiminde bacaklı elemanlar PCB deliklerine yerleştirilir, kart alt yüzeyi fluxlandıktan sonra ön ısıtmadan geçirilip erimiş lehim dalgası üzerinden (Dalga Lehimleme / Wave Soldering) geçirilerek tüm alt bacaklar tek seferde lehimlenir. SMT üretiminde ise paslanmaz çelik şablon (stencil) üzerinden PCB pad'lerine krem lehim (solder paste) basılır, ardından yüksek hızlı Pick & Place (dizgi) makinesi SMD direnç, kondansatör ve entegreleri (SOIC, QFP, BGA) krem lehimin üzerine yerleştirir ve kart sıcaklık profilli Reflow (yeniden akış) fırınından geçirilerek lehimlenir.",
+      "bulletPoints": [
+        "SMT üretim sırası: Krem lehim baskısı (Stencil) -> Dizgi (Pick & Place) -> Reflow fırını -> Optik kontrol (AOI).",
+        "THT üretim sırası: Eleman dizgisi -> Fluxlama -> Ön ısıtma -> Dalga lehimleme.",
+        "BGA (Ball Grid Array) entegrelerin altındaki lehim topları gözle görülmediği için X-Ray cihazıyla kontrol edilir.",
+        "Reflow fırınında ön ısıtma (preheat), ıslatma (soak), pik (reflow) ve soğutma bölgeleri bulunur."
+      ],
+      "examTip": "SMT seri üretim hattının temel üç aşaması: 1) Krem lehim baskısı (Stencil), 2) Dizgi (Pick & Place), 3) Reflow fırınıdır; BGA lehimleri ise X-Ray ile denetlenir.",
+      "commonMistakes": [
+        "Krem lehim baskısında şablon hizasını kaydırıp komşu pad'ler arasında lehim köprüsü (kısa devre) oluşturmak.",
+        "Reflow fırınında sıcaklık profilini hızlı yükseltip 'mezar taşı (tombstoning)' hatasına (SMD parçanın tek ucunun havaya kalkması) yol açmak."
+      ],
+      "realWorldExample": "Çift taraflı karma bir savunma kartında önce her iki yüzdeki SMD parçalar Reflow fırınıyla, ardından büyük konnektörler seçici dalga lehimleme (selective soldering) ile lehimlenir.",
+      "textDiagram": "SMT Hattı: [PCB] ─► [Krem Lehim (Stencil)] ─► [Pick & Place Dizgi] ─► [Reflow Fırını] ─► [AOI / X-Ray]"
+    },
+    {
+      "heading": "Elektronik Kartlarda Yeniden İşlem (Rework) ve Onarım",
+      "coreIdea": "Hatalı veya arızalı komponentlerin sökülüp yenisinin takılması (Rework) işleminde PCB pad'lerinin kalkmaması için ön ısıtıcı, lehim emme teli/pompası ve sıcak hava Rework istasyonu kullanılır.",
+      "detailedExplanation": "Kart üzerinde yanlış takılmış veya bozulmuş bir parçanın değiştirilmesi işlemine Yeniden İşlem (Rework) denir. THT parça sökerken lehim emme pompası veya bakır lehim emme fitili (wick) ile delik içi lehim temizlenir; asla komponent bacağı lehim tam erimeden çekilmez, aksi hâlde PCB bakır pad'i veya delik içi kaplama (via/barrel) kopar. Çok bacaklı SMD ve BGA entegrelerin değişiminde ise kart altından ön ısıtıcı (preheater) ile PCB ısıtılır, üstten sıcak hava nozulu (Rework istasyonu) ve jel flux uygulanarak entegre cımbız veya vakum kalemiyle kaldırılır. Yeni BGA takılacaksa pad'ler temizlenip yeni lehim topları dizilir (reballing) veya hazır toplu entegre hizalanıp reflow profiliyle yerine oturtulur.",
+      "bulletPoints": [
+        "Lehim emme fitili (solder wick) kılcal etkiyle fazla lehimi ve lehim köprülerini temizler.",
+        "SMD ve BGA rework işleminde mutlaka alt ön ısıtıcı (preheater) kullanılmalıdır; yoksa PCB termal şoktan eğilir (delaminasyon/patlamış mısır etkisi).",
+        "Nem kapmış SMD entegreler yüksek ısıda çatlayabileceği için rework öncesi nem alma fırınında (baking) kurutulur.",
+        "Onarım sonrası kart mutlaka temizlenir, AOI/mikroskop ile incelenir ve gerekirse koruyucu vernik (conformal coating) yenilenir."
+      ],
+      "examTip": "Rework sırasında lehim tam erimeden komponenti çekmek veya havyayı çok yüksek sıcaklıkta uzun süre tutmak PCB bakır yollarının ve pad'lerinin kalkmasına (delaminasyon) neden olur.",
+      "commonMistakes": [
+        "BGA veya QFP entegreyi ön ısıtma yapmadan aşırı sıcak havayla söküp kartta kabarma/yanma oluşturmak.",
+        "Lehim köprüsünü gidermek için flux kullanmadan kuru havyayla sürtüp pad'leri koparmak."
+      ],
+      "realWorldExample": "Bir kartta 64 pinli QFP mikrodenetleyici pinleri arasında lehim köprüsü oluştuğunda, pinlere jel flux sürülüp lehim emme fitili veya temiz havya ucuyla fazla lehim çekilir.",
+      "textDiagram": "SMD/BGA Rework: [Nem Alma] ─► [Alt Ön Isıtıcı] ─► [Flux + Sıcak Hava / Vakum] ─► [Pad Temizliği] ─► [Yeni Parça & Kontrol]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "ESD (Elektrostatik Deşarj)",
+      "definition": "Statik elektrik yükünün hassas yarı iletken komponentlere ani boşalarak kalıcı veya gizli hasar vermesi olayı."
+    },
+    {
+      "term": "SMT / THT",
+      "definition": "SMT: Yüzey montajlı (Surface Mount) teknoloji; THT: Baskı devre deliklerinden bacak geçirerek montaj (Through-Hole) teknolojisi."
+    },
+    {
+      "term": "Reflow Fırını",
+      "definition": "SMT kartlarda krem lehim üzerine dizilen komponentlerin kontrollü sıcaklık profiliyle eritilip lehimlendiği fırın."
+    },
+    {
+      "term": "Rework (Yeniden İşlem)",
+      "definition": "Baskı devre kartındaki hatalı veya arızalı komponentin PCB'ye zarar vermeden sökülüp yenisiyle değiştirilmesi süreci."
+    },
+    {
+      "term": "Soğuk Lehim",
+      "definition": "Yetersiz ısı, kirli yüzey veya soğuma sırasında hareket nedeniyle oluşan mat, pütürlü ve yüksek dirençli hatalı lehim bağlantısı."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "ESD korumalı çalışma istasyonunda teknisyenin kullandığı temel ekipmanlar nelerdir?",
+      "back": "Topraklı ESD bileklik (1 MΩ dirençli), ESD masa örtüsü, ESD önlük/ayakkabı ve iyonizer."
+    },
+    {
+      "front": "SMT seri kart üretiminde krem lehim baskısından sonra sırasıyla hangi iki aşama gelir?",
+      "back": "1) Pick & Place (otomatik dizgi makinesi), 2) Reflow fırını (yeniden akış lehimleme)."
+    },
+    {
+      "front": "İyi bir lehim bağlantısının şekli ve yüzeyi nasıl olmalıdır?",
+      "back": "Parlak/pürüzsüz yüzeyli ve pad ile bacağı tam ıslatan içbükey (konkav) formda olmalıdır."
+    },
+    {
+      "front": "BGA entegrelerin altındaki lehim toplarının kısa devre veya kopukluk kontrolü hangi cihazla yapılır?",
+      "back": "X-Ray (röntgen) kontrol cihazı ile (gözle veya standart AOI kamerayla altı görülmez)."
+    },
+    {
+      "front": "Rework (yeniden işlem) sırasında PCB pad'lerinin kalkmasını önlemek için nelere dikkat edilir?",
+      "back": "Alt ön ısıtıcı (preheater) kullanılır, yeterli flux uygulanır ve lehim tam erimeden parçaya çekme kuvveti uygulanmaz."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "İdeal bir lehim bağlantısı yüksek ve yuvarlak bir topak (dışbükey) şeklinde olmalıdır.",
+      "isTrue": false,
+      "explanation": "İdeal lehim bağlantısı pad ve komponent bacağını ıslatan içbükey (konkav) yapıda olmalıdır; topak lehim soğuk lehim veya aşırı lehim hatasıdır."
+    },
+    {
+      "statement": "SMT seri üretimde elemanlar deliklere yerleştirilip dalga lehimleme potasından geçirilir.",
+      "isTrue": false,
+      "explanation": "Dalga lehimleme THT üretim yöntemidir; SMT üretimde krem lehim baskısı, Pick & Place dizgi ve Reflow fırını kullanılır."
+    },
+    {
+      "statement": "ESD bilekliği statik elektriği toprağa boşaltırken şebeke kaçağına karşı insanı korumak için içinde 1 MΩ güvenlik direnci barındırır.",
+      "isTrue": true,
+      "explanation": "1 MΩ direnç hem statik yükü güvenle boşaltır hem de kullanıcının doğrudan toprağa kısa devre olmasını önler."
+    },
+    {
+      "statement": "BGA entegrelerin altındaki lehim bağlantıları normal optik göz muayenesiyle kolayca kontrol edilebilir.",
+      "isTrue": false,
+      "explanation": "BGA lehim topları entegre gövdesinin altında kaldığı için X-Ray cihazı gerekir."
+    },
+    {
+      "statement": "Lehim emme fitili (solder wick) flux ile birlikte kullanılarak fazla lehim ve kısa devre köprülerini temizler.",
+      "isTrue": true,
+      "explanation": "İnce bakır örgü eriyen lehimi kılcal çekimle emer."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Yüzey montajlı (SMT) kartların seri üretiminde krem lehimi eriterek lehimlemeyi sağlayan fırına ____ fırını denir.",
+      "answer": "Reflow",
+      "acceptableAnswers": [
+        "Reflow",
+        "reflow",
+        "yeniden akış"
+      ],
+      "hint": "Kontrollü sıcaklık profilli fırın.",
+      "explanation": "Reflow fırını krem lehimi belirli ısı profiliyle eritir."
+    },
+    {
+      "prompt": "Statik elektriğin elektronik komponentlere zarar vermesini önlemek için çalışma masasında ____ bileklik ve masa örtüsü kullanılır.",
+      "answer": "ESD",
+      "acceptableAnswers": [
+        "ESD",
+        "esd",
+        "antistatik"
+      ],
+      "hint": "Electrostatic Discharge kısaltması.",
+      "explanation": "ESD önlemleri yarı iletken arızalarını engeller."
+    },
+    {
+      "prompt": "Yetersiz ısı veya soğuma sırasında hareket nedeniyle oluşan mat, pütürlü ve zayıf lehim hatasına ____ lehim denir.",
+      "answer": "soğuk",
+      "acceptableAnswers": [
+        "soğuk",
+        "Soğuk"
+      ],
+      "hint": "Başarısız lehim bağlantısı.",
+      "explanation": "Soğuk lehim titreşimde çatlayıp devreyi keser."
+    },
+    {
+      "prompt": "Kart üzerindeki arızalı bir elemanın sökülüp yenisinin takılması işlemine ____ (yeniden işlem) denir.",
+      "answer": "Rework",
+      "acceptableAnswers": [
+        "Rework",
+        "rework"
+      ],
+      "hint": "İngilizce yeniden işleme terimi.",
+      "explanation": "Rework istasyonları sıcak hava ve ön ısıtıcıyla güvenli değişim yapar."
+    },
+    {
+      "prompt": "Krem lehimi PCB pad'leri üzerine eşit kalınlıkta sürmek için paslanmaz çelik ____ (elek) kullanılır.",
+      "answer": "şablon",
+      "acceptableAnswers": [
+        "şablon",
+        "stencil",
+        "elek"
+      ],
+      "hint": "Stencil.",
+      "explanation": "Şablon (stencil) yalnızca lehimlenecek pad'lere krem lehim bırakır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "ESD Bileklik",
+      "right": "Vücuttaki statik yükü güvenli şekilde toprağa aktarır",
+      "hint": "1 MΩ dirençli"
+    },
+    {
+      "left": "Reflow Fırını",
+      "right": "SMT kartlarda krem lehimi eritir",
+      "hint": "Sıcaklık profilli fırın"
+    },
+    {
+      "left": "Dalga Lehimleme",
+      "right": "THT bacaklı elemanların seri lehimlenmesinde kullanılır",
+      "hint": "Erimiş lehim dalgası"
+    },
+    {
+      "left": "Lehim Emme Fitili",
+      "right": "Pad üzerindeki fazla lehimi ve köprüleri temizler",
+      "hint": "Bakır örgü şerit"
+    },
+    {
+      "left": "X-Ray Kontrolü",
+      "right": "BGA entegre altındaki lehim toplarını inceler",
+      "hint": "Görünmeyen lehim muayenesi"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Elle lehimleme yaparken havya ucu, lehim teli ve komponent bacağı arasındaki doğru uygulama sırası hangisidir?",
+      "options": [
+        "Lehim telini havya ucunda eritip karta damlatmak",
+        "Havya ucunu hem pad'e hem bacağa değdirip ısıtmak, ardından lehim telini birleşim noktasına vermek",
+        "Önce bacağa yapıştırıcı sürmek",
+        "Havyayı sadece komponentin plastik gövdesine değdirmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pad ve bacak birlikte ısındığında lehim her iki yüzeyi ıslatarak sağlam alaşım kurar."
+    },
+    {
+      "question": "SMT seri üretim hattında işlemlerin doğru sırası aşağıdakilerden hangisidir?",
+      "options": [
+        "Reflow fırını -> Dizgi -> Krem lehim baskısı",
+        "Krem lehim baskısı (Stencil) -> Pick & Place Dizgi -> Reflow Fırını",
+        "Dalga lehim -> Krem lehim -> Dizgi",
+        "Dizgi -> X-Ray -> Krem lehim"
+      ],
+      "correctIndex": 1,
+      "explanation": "Önce şablonla krem lehim basılır, üzerine parçalar dizilir ve fırında eritilir."
+    },
+    {
+      "question": "Lehimleme sonrasında kart üzerinde kalan flux (pasta) artıklarının izopropil alkol (IPA) ile temizlenmesinin nedeni nedir?",
+      "options": [
+        "Kartı ağırlaştırmak",
+        "Flux artıklarının zamanla nem çekip korozyon ve kaçak akım oluşturmasını önlemek",
+        "Lehimleri eritmek",
+        "Komponentleri sökmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Savunma elektroniğinde temizlik (IPC-A-610) korozyonu ve yüksek gerilim atlamalarını önler."
+    },
+    {
+      "question": "Rework istasyonunda büyük bir SMD entegre sökülürken kartın altından ön ısıtıcı (preheater) kullanılmasının amacı nedir?",
+      "options": [
+        "Kartı dondurmak",
+        "Kartın tamamını kontrollü ısıtarak yerel termal şoktan dolayı PCB'nin eğilmesini ve pad kalkmasını önlemek",
+        "Krem lehimi kurutmak",
+        "ESD bilekliğini ısıtmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Alt ön ısıtma üstten gereken sıcaklığı ve süreyi azaltarak PCB'yi korur."
+    },
+    {
+      "question": "Aşağıdaki lehim hatalarından hangisi küçük SMD direnç veya kondansatörün reflow sırasında bir ucunun havaya kalkmasıyla oluşur?",
+      "options": [
+        "Soğuk lehim",
+        "Mezar taşı (Tombstoning) hatası",
+        "Çentik (Nicking)",
+        "Krimp hatası"
+      ],
+      "correctIndex": 1,
+      "explanation": "İki pad'in eşit olmayan ısınması veya dengesiz krem lehim yüzey gerilimiyle parçayı diker (tombstoning)."
+    },
+    {
+      "question": "Delik içi (THT) bir komponenti sökerken lehim tam erimeden penseyle çekmenin sonucu nedir?",
+      "options": [
+        "Daha hızlı onarım",
+        "PCB bakır pad'inin ve delik içi bakır kaplamanın (barrel) kopması",
+        "Parçanın yenilenmesi",
+        "ESD'nin sıfırlanması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Çok katmanlı savunma kartlarında delik içi bakır kaplama koparsa iç katman bağlantısı kesilir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Elde THT komponent lehimleme adımlarını doğru sıraya diziniz.",
+      "items": [
+        "ESD bilekliği takıp komponent bacaklarını şekillendirerek PCB deliklerine yerleştirmek",
+        "Sıcaklık kontrollü havyanın temiz ucunu aynı anda pad ve bacağa temas ettirmek",
+        "Lehim telini ısınan birleşim noktasına verip içbükey dolgu oluşunca teli ve havyayı çekmek",
+        "Lehim soğuyunca fazla bacak boyunu kesip flux artıklarını izopropil alkolle temizlemek"
+      ],
+      "explanation": "ESD/yerleşim -> Isıtma -> Lehim verme -> Kesme ve temizlik."
+    },
+    {
+      "prompt": "Sıcak hava Rework istasyonunda arızalı bir SMD entegreyi değiştirme adımlarını sıraya koyunuz.",
+      "items": [
+        "Kartı ön ısıtıcı (preheater) üzerine yerleştirip komşu plastik parçaları kapton bantla korumak",
+        "Entegre bacaklarına flux sürüp sıcak havayla lehimler eriyince vakum kalemiyle parçayı almak",
+        "Pad'leri lehim emme fitili ve IPA ile temizleyip yeni entegreyi hizalayarak lehimlemek",
+        "Kartı temizleyip mikroskop/AOI altında lehim köprüsü ve soğuk lehim kontrolü yapmak"
+      ],
+      "explanation": "Ön ısıtma/koruma -> Sökme -> Temizlik/montaj -> Muayene."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Reflow Sonrası Havaya Kalkan SMD Dirençler",
+      "scenario": "SMT hattında üretilen bir kontrol kartının AOI optik kontrolünde 0603 boyutundaki bazı SMD dirençlerin bir ucunun lehimli, diğer ucunun ise dik bir şekilde havaya kalkmış olduğu görülüyor.",
+      "question": "Bu hatanın adı ve en muhtemel sebebi nedir?",
+      "options": [
+        "Mezar taşı (Tombstoning) hatasıdır; iki pad'deki krem lehim miktarının eşitsizliği veya fırın ön ısıtma dengesizliğinden kaynaklanır",
+        "Soğuk lehimdir; dalga lehim potası soğuktur",
+        "Krimp hatasıdır; pense kalibresizdir",
+        "BGA hatasıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bir pad'deki lehim diğerinden önce erirse yüzey gerilimi küçük SMD parçayı diker."
+    },
+    {
+      "title": "Onarım Sırasında Kalkan PCB Pad'i",
+      "scenario": "Bir teknisyen arızalı bir 16 bacaklı THT entegreyi sökerken lehim emme pompası kullanmadan bacakları tek tek ısıtıp tornavida ile kanırtarak çıkarmaya çalışıyor ve PCB'nin iki bakır pad'i yerinden kopuyor.",
+      "question": "Bu hasarı önlemek için doğru yöntem ne olmalıydı?",
+      "options": [
+        "Lehim emme pompası veya bakır lehim emme fitili ile her bacağın lehimi tamamen çekilmeli ve bacaklar serbest kaldıktan sonra entegre çıkarılmalıydı",
+        "Daha büyük çekiç kullanılmalıydı",
+        "Havya 500 °C'ye çıkarılmalıydı",
+        "ESD bilekliği çıkarılmalıydı"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zorlayarak söküm çok katmanlı PCB pad'lerini ve iç yolları tahrip eder."
+    }
+  ]
+}

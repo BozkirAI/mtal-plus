@@ -1,0 +1,371 @@
+{
+  "id": "11-elektrik-elektronik-kontrol-panolari-u2",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Kontrol Panoları",
+  "subjectSlug": "kontrol-panolari",
+  "unitNumber": 2,
+  "title": "Proses Kontrollü Panolar",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Kontrol Panoları 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KONTROL PANOLARI-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "60-109",
+    "chapter": "2. Öğrenme Birimi: Proses Kontrollü Panolar"
+  },
+  "summaryCards": [
+    {
+      "heading": "Fotosel Röleli Aydınlatma Panoları ve Pano Eleman Boyutlandırması",
+      "coreIdea": "Fotosel rölesi, LDR gözüyle ortam ışığını (1–10 lx) izleyerek hava kararınca aydınlatmayı otomatik açar; bulut/far parazitlerine karşı 5–45 saniye gecikme içerir ve yüksek akımlı yüklerde mutlaka kontaktör üzerinden sürülür.",
+      "detailedExplanation": "Fotosel (alacakaranlık) rölesi, gün ışığının azalmasıyla sokak, bahçe, tabela ve fabrika dış aydınlatmalarını otomatik devreye alıp gün doğunca kapatan kontrol elemanıdır. Sistem, pano içine monte edilen elektronik röle ve doğrudan güneş görmeyecek, kendi aydınlattığı lambanın ışığından etkilenmeyecek biçimde dış cepheye yerleştirilen LDR (ışığa duyarlı direnç) algılayıcı gözden oluşur. Üzerindeki ayar potansiyometresiyle devreye girme ışık eşiği (tipik 1–10 lüks) belirlenir; ayrıca geçici gölgelenme, bulut geçişi veya araç farlarından kaynaklanan yanlış açma-kapamaları önlemek için 5–45 saniye aralığında zaman gecikmesi bulunur (kışın ~5 dk, yazın ~20 dk alacakaranlık geçişine göre kararlı anahtarlama sağlar). Fotosel rölesinin iç kontakları yüksek yük akımına veya deşarj lambalarının kalkış akımına doğrudan dayanmayabileceğinden, büyük aydınlatma panolarında fotosel rölesi yalnızca kumanda elemanı olarak bir kontaktörün bobinini (A1–A2) enerjilendirir; lamba yükü kontaktör güç kontaklarından geçirilir. Ders kitabındaki pano boyutlandırma örneğinde 950 W, 220 V bir aydınlatma yükü için akım `I = P / U = 950 / 220 ≈ 4,3 A` hesaplanır; buna göre 10 A paket şalter, 6 A üç fazlı veya yük sigortası, fotosel röle kumanda devresi için 2 A sigorta, 9 A kontaktör, güç devresinde 2,5 mm² ve kumanda devresinde 1 mm² NYAF kablo seçilir. Pano montajı bittikten sonra enerji vermeden önce mutlaka ölçü aletiyle faz–nötr ve faz–toprak kısa devre testi yapılır.",
+      "bulletPoints": [
+        "Fotosel rölesi elektronik kontrol gövdesi + dış ortama takılan LDR algılayıcı gözden oluşur (eşik ayarı 1–10 lx).",
+        "5–45 saniyelik zaman gecikmesi, geçici bulut gölgesi veya araç farlarının lambayı açıp kapatmasını engeller.",
+        "LDR gözü kesinlikle kendi kontrol ettiği lambanın ışığını görmeyecek şekilde konumlandırılmalıdır (aksi hâlde sürekli yan-sön osilasyon olur).",
+        "Yüksek güçlü aydınlatma gruplarında fotosel çıkışı doğrudan yüke değil, güç kontaktörünün bobinine bağlanır.",
+        "Örnek hesap (950 W / 220 V = 4,3 A): 10 A paket şalter, 6 A yük sigortası, 2 A kumanda sigortası, 9 A kontaktör, 2,5 mm² (güç) / 1 mm² (kumanda) NYAF."
+      ],
+      "examTip": "LDR algılayıcının kendi lambasının ışığını görürse ne olacağını (sürekli aç-kapa döngüsü / fliker) ve 950 W / 220 V = 4,3 A için pano eleman seçimini (2 A kumanda sigortası, kontaktör, 2,5/1 mm² NYAF) bil.",
+      "commonMistakes": [
+        "LDR sensör gözünü kontrol ettiği projektörün altına takmak (lamba yanınca sensör gündüz sanıp söndürür, sönünce karanlık sanıp tekrar yakar).",
+        "Enerji vermeden önce faz–nötr kısa devre kontrolü yapmadan sigortayı kaldırmak."
+      ],
+      "realWorldExample": "Bir fabrika çevre aydınlatmasında 12 adet 100 W LED projektör (1200 W, ~5,5 A) tek bir fotosel rölesinin 9 A kontaktörü sürmesiyle yönetilir; LDR gözü kuzey cepheye ve projektörlerin arkasına monte edilerek kararlı gece-gündüz geçişi sağlanır.",
+      "textDiagram": "FOTOSEL RÖLELİ KONTAKTÖRLÜ AYDINLATMA PANO AKIŞI\nL1 --[Paket Şalter]--+--[2A Sigorta]--[Fotosel Röle (LDR Göz)]--(K1 Bobin A1-A2)-- N\n                     |\n                     +--[6A Sigorta]--[K1 Güç Kontağı]--[950W Aydınlatma Yükü]-- N"
+    },
+    {
+      "heading": "Programlanabilir Dijital ve Astronomik Zaman Saatleri",
+      "coreIdea": "Zaman saatleri günlük/haftalık programa göre yükleri otomatik anahtarlar; dijital modellerde ~5 yıl hafıza pili ve çift röle (P01/P02), astronomik modellerde ise coğrafi koordinata göre otomatik gün doğumu–batımı hesabı bulunur.",
+      "detailedExplanation": "Zaman saatleri; okul zili, tarımsal sulama, sera havalandırması, vitrin ve sokak aydınlatması gibi zamana bağlı prosesleri insan müdahalesi olmadan yönetir. Üç ana türü vardır: (1) Analog (Mekanik) Zaman Saati: 24 saatlik kadranı genellikle 15 dakikalık dilim tırnaklarına bölünmüştür; kurulumu kolaydır ancak haftalık esnek programlama ve hassas saniye/dakika ayarı sınırlıdır. (2) Programlanabilir Dijital Zaman Saati: İçinde elektrik kesintilerinde saat ve program hafızasını koruyan yaklaşık 5 yıl ömürlü pil bulunur. Şifre koruması, günlük/haftalık çoklu programlama (ör. P01, P02), tek veya çift bağımsız röle çıkışı (C1/C2) sunar. Ön paneldeki ESC (çıkış/geri), SET-PRG (ayar/onay), UP/C1 (yukarı ve 1. kanal manuel aç-kapa) ve DOWN/C2 (aşağı ve 2. kanal manuel aç-kapa) tuşlarıyla programlanır; manüel/otomatik seçiciyle test ve bakım kolayca yapılır. (3) Astronomik Zaman Saati: Dışarıdan LDR fotosel gözü bağlamaya gerek kalmadan, içine girilen şehir/enlem-boylam coğrafi konumu ve tarih bilgisiyle yılın 365 günü gün doğumu ve gün batımı saatlerini otomatik hesaplar; yaz/kış saati geçişlerini destekler ve gerektiğinde RS485 Modbus haberleşmesiyle uzaktan izlenebilir. Tarımsal sulama ve havalandırma panolarında zaman saati çıkışı, motor koruma termik rölesi üzerinden güç kontaktörünü sürer ve pano kapağında 'Otomatik – 0 – Manuel' seçici anahtar ile acil stop bulunur.",
+      "bulletPoints": [
+        "Analog zaman saati 24 saatlik çark üzerinde 15 dakikalık tırnaklarla basit günlük anahtarlama yapar.",
+        "Dijital zaman saatleri ~5 yıl hafıza pili, şifre koruması, çoklu program (P01/P02) ve çift kanal (C1/C2) manuel kontrol sunar.",
+        "Astronomik zaman saati dış LDR sensörü olmadan enlem-boylama göre günlük gün doğumu/batımı saatlerini otomatik hesaplar.",
+        "Astronomik modeller yaz-kış saati ayarına ve merkezi otomasyon için RS485 Modbus haberleşmesine sahip olabilir.",
+        "Sulama/havalandırma panolarında zaman saati, motor kontaktörünü termik aşırı akım rölesi NC kontağı üzerinden sürer."
+      ],
+      "examTip": "Astronomik zaman saatinin fotosel rölesinden temel farkını (dış LDR gözüne ihtiyaç duymadan coğrafi koordinatla gün doğumu-batımı hesaplaması) ve analog zaman saatindeki 15 dk tırnak dilimini bil.",
+      "commonMistakes": [
+        "Dijital zaman saatinde gün/saat bilgisini ayarlamadan sadece açma-kapama programını girmek (cihaz yanlış vakitte anahtarlama yapar).",
+        "Motorlu sulama pompasını doğrudan zaman saatinin dahili 16 A rezistif kontağına bağlamak (endüktif kalkış akımı röle kontağını yapıştırır; kontaktör + termik şarttır)."
+      ],
+      "realWorldExample": "Bir belediye parkı aydınlatma panosunda dışarıdaki LDR sensörünün kirlenmesi ve sabotaj riskini ortadan kaldırmak için astronomik zaman saati kullanılır; cihaz bulunduğu ilin koordinatına göre her akşam güneş batınca kontaktörü çeker, gece 01:00'de ikinci kanal dekoratif lambaları kapatır."
+    },
+    {
+      "heading": "Çok Fonksiyonlu Zaman Röleleri: Çalışma Modları, Sağ–Sol ve Yıldız–Üçgen Uygulamaları",
+      "coreIdea": "Çok fonksiyonlu zaman röleleri tek gövdede çekmede/düşmede gecikme, flaşör, asimetrik sağ–sol motor çevrimi ve yıldız–üçgen geçiş beklemesi gibi kumanda senaryolarını kuru kontak (4-5-6) ve hafıza desteğiyle yürütür.",
+      "detailedExplanation": "Endüstriyel kumanda panolarında her zamanlama fonksiyonu için ayrı röle stoklamak yerine çok fonksiyonlu zaman röleleri kullanılır. Ön paneldeki mod seçici ve süre potansiyometreleri (veya dijital menü) ile başlıca şu fonksiyonlar seçilir: (1) Çekmede (Düz) Gecikmeli (TON): Bobin enerjilendikten ayarlanan t süresi sonra kontak konum değiştirir. (2) Düşmede / Bırakmada Gecikmeli (TOF): Tetikleme veya enerji kesildikten sonra kontak t süresi boyunca konumunu korur, süre bitince eski hâline döner. (3) Flaşör (Simetrik / Asimetrik): Ayarlanan t1 (ON) ve t2 (OFF) süreleriyle periyodik açma-kapama yapar. (4) Sağ–Sol (İleri–Geri) Kontrol Modu: Çamaşır/karıştırıcı kazanı gibi makinelerde motoru t1 süresi (ör. 5 s) sağa döndürür, t2 (ör. 2 s) bekler, t3 (ör. 5 s) sola döndürür ve t4 (ör. 2 s) bekleyerek döngüyü tekrarlar; iki yön arasındaki durma beklemesi (t2, t4) mekanik darbe ve faz-faz kısa devreyi önler. (5) Yıldız–Üçgen Zamanlama Modu: Motor ilk kalkışta yıldız kontaktörüyle (ör. 3,5 s) hızlanır, ardından yıldız kontaktörünün arkının sönmesi için kısa bir geçiş beklemesi (ör. 0,5 s veya 50–100 ms) verildikten sonra üçgen kontaktörü devreye girer. Dijital çok fonksiyonlu rölelerde 4–5–6 numaralı kuru kontak girişleri üzerinden harici start/stop/reset kontrolü yapılabilir ve dahili hafıza pili elektrik kesintisinde kalan süreyi veya ayarları korur.",
+      "bulletPoints": [
+        "Başlıca modlar: Çekmede gecikmeli, düşmede/bırakmada gecikmeli, simetrik/asimetrik flaşör, sağ–sol ve yıldız–üçgen.",
+        "Sağ–sol çevrim örneği: t1 = 5 s sağa, t2 = 2 s durma, t3 = 5 s sola, t4 = 2 s durma (bekleme süresi motoru ve mekaniği korur).",
+        "Yıldız–üçgen modunda yıldızdan (ör. 3,5 s) üçgene geçerken mutlaka geçiş bekleme süresi (ör. 0,5 s) bırakılır.",
+        "4–5–6 kuru kontak terminalleri harici gerilim vermeden start/stop/pause kumandası sağlar (bu uçlara şebeke fazı verilmez!).",
+        "Elektrik kilitleme: Sağ–sol ve yıldız–üçgen devrelerinde iki kontaktörün aynı anda çekmemesi için birbirinin NC kontaklarıyla seri kilitleme yapılır."
+      ],
+      "examTip": "Sağ–sol zaman rölesinde yön değişimi arasındaki bekleme süresinin (t2, t4) ve yıldız–üçgen geçişindeki bekleme süresinin (ark sönme / faz kısa devresi önleme) amacını mutlaka açıkla.",
+      "commonMistakes": [
+        "Zaman rölesinin 4–5–6 kuru kontak tetikleme girişlerine harici 220 V faz bağlayarak cihazın iç elektroniğini yakmak.",
+        "Yıldız–üçgen veya sağ–sol devresinde yalnızca zaman rölesine güvenip kontaktörler arası elektriksel NC kilitleme koymamak."
+      ],
+      "realWorldExample": "Endüstriyel bir hamur yoğurma makinesinde çok fonksiyonlu zaman rölesi asimetrik sağ–sol moduna alınarak kazan 5 saniye saat yönünde, 2 saniye duruş, 5 saniye ters yönde çalıştırılır; böylece motor aşırı akım çekmeden hamuru homojen yoğurur.",
+      "textDiagram": "SAĞ-SOL ÇOK FONKSİYONLU ZAMAN RÖLESİ ÇALIŞMA DİYAGRAMI\nSağ (K1): |=== t1 (5s) ===|              |=== t1 (5s) ===|\nDurma   :                 |-- t2 (2s) --|                 |-- t4 (2s) --|\nSol (K2):                               |=== t3 (5s) ===|"
+    },
+    {
+      "heading": "Sıvı Seviye Rölesi ile Kuyu ve Depo Kontrol Panoları",
+      "coreIdea": "Sıvı seviye rölesi, U (üst), L (orta) ve B (alt) elektrotları arasındaki elektriksel iletkenliği ölçerek su kuyusu ve depolarında pompayı otomatik çalıştırır; yanıcı veya iletken olmayan sıvılarda kesinlikle kullanılmaz.",
+      "detailedExplanation": "Sıvı seviye kontrol rölesi, hidrofor depoları, atık su çukurları ve derin kuyularda su seviyesini denetleyerek pompanın susuz çalışıp yanmasını veya deponun taşmasını önleyen prosese özel röledir. Çalışma prensibi sıvının elektriksel iletkenliğine dayanır: Depo veya kuyuya üç adet paslanmaz çelik elektrot (prob) sarkıtılır: B (Alt / Ortak referans elektrot — tabana en yakın), L (Orta / Alt seviye elektrodu) ve U (Üst seviye elektrodu). Rölenin beslemesi tipik olarak A1 ve ortak kontak C ucuna faz, A2 ucuna nötr verilerek sağlanır; röle çıkış kontağı pompa kontaktörünün bobinini sürer. Boşaltma (drenaj / taşma önleme) uygulamasında su seviyesi yükselip en üstteki U elektroduna temas ettiğinde B–U üzerinden iletkenlik tamamlanır, röle çekerek tahliye pompasını çalıştırır; su seviyesi U'nun altına düşse bile L/B üzerinden mühürlü kalarak pompalamaya devam eder ve su en alttaki seviye elektrodunun altına indiğinde pompa durur (histerezis bölgesi sayesinde pompa saniyeler içinde sık sık aç-kapa yapmaz). Doldurma (kuyu susuz kalma koruması) uygulamasında ise bunun tersi çalışır. Ön paneldeki direnç hassasiyet ayar potansiyometresi (kΩ), suyun tuzluluk/iletkenlik derecesine göre ayarlanır. Kritik güvenlik kuralı: Elektrot uçlarında düşük de olsa gerilim ve akım dolaştığı için sıvı seviye röleleri benzin, mazot, tiner gibi yanıcı/patlayıcı sıvılarda ve saf su/yağ gibi elektrik iletmeyen sıvılarda kesinlikle kullanılmaz.",
+      "bulletPoints": [
+        "Çalışma prensibi: U (üst), L (orta) ve B (alt/ortak) elektrotları arasında sıvının elektrik iletkenliğini algılamaya dayanır.",
+        "Boşaltma çevrimi: Su U (üst) elektroduna ulaşınca pompa başlar, alt elektrodun altına inince pompa durur (histerezis koruma).",
+        "Ön paneldeki direnç (kΩ) hassasiyet potansiyometresi, farklı iletkenlikteki sulara (kuyu suyu, şebeke suyu) uyum sağlar.",
+        "Besleme bağlantısı: A1–C faz, A2 nötr; çıkış kontağı (NO/NC) üzerinden pompa kontaktörü ve termik röle sürülür.",
+        "KRİTİK YASAK: Yanıcı/patlayıcı (benzin, mazot, alkol) ve iletken olmayan (yağ, saf su) sıvılarda KESİNLİKLE kullanılmaz!"
+      ],
+      "examTip": "U–L–B elektrotlarının görevini, pompanın neden üst seviyede çalışıp alt seviyede durduğunu (sık dur-kalk / şalt sayısını önlemek için) ve yanıcı/iletken olmayan sıvılarda neden kullanılamayacağını kesin bil.",
+      "commonMistakes": [
+        "Benzin veya yağ tankına elektrotlu sıvı seviye rölesi takmaya çalışmak (hem yağ iletken değildir hem yanıcı sıvıda kıvılcım/patlama riski oluşturur).",
+        "B (alt/referans) elektrodunu deponun tabanından yukarıda veya U elektrodunun üstünde bırakmak (devre hiç tamamlanmaz)."
+      ],
+      "realWorldExample": "Bir apartmanın bodrumundaki drenaj çukurunda su U (üst) elektroduna ulaştığında seviye rölesi kontaktörü çekerek dalgıç pompayı çalıştırır; su seviyesi B (alt) elektrodunun altına inince pompa durur, böylece su yüzeyindeki küçük dalgalanmalarda motor sürekli dur-kalk yapmaz.",
+      "textDiagram": "SIVI SEVİYE RÖLESİ ELEKTROT YERLEŞİMİ (BOŞALTMA MODU)\n   +------------------+\n   |   |    |    |    |\n   |  (U)   |    |    |  <-- Üst Seviye: Su buraya gelince POMPA BAŞLAR\n   |        |    |    |\n   |       (L)   |    |  <-- Orta Seviye (Mühürleme / Referans)\n   |             |    |\n   |            (B)   |  <-- Alt Seviye: Su bunun altına inince POMPA DURUR\n   +------------------+"
+    },
+    {
+      "heading": "Sıcaklık Kontrol Cihazları, SSR Çıkışı, PID ve Menü Parametreleri",
+      "coreIdea": "Dijital sıcaklık kontrol cihazları, termokupl/PT100 sensöründen okuduğu proses sıcaklığını ayarlanan Set değerine göre ON-OFF veya hassas PID algoritmasıyla SSR/röle üzerinden kontrol eder.",
+      "detailedExplanation": "Endüstriyel fırın, plastik enjeksiyon, kurutma tüneli ve soğutma depolarında mekanik termostatların (bimetal, cıvalı, gaz/sıvı genleşmeli) yetersiz kaldığı hassas proseslerde mikroişlemcili dijital sıcaklık kontrol cihazları kullanılır. Cihazın arka klemensinde şu temel bağlantılar yer alır: Besleme (ör. 6–7 klemensleri, 230 VAC veya 24 V), proses girişi (12–13 klemensleri — J/K termokupl, PT100 veya ısı-nem sensörü), proses çıkışı (hızlı ve sessiz anahtarlama için 3–32 VDC SSR sürücü çıkışı veya mekanik röle/kontaktör çıkışı) ve alarm çıkışları AL1/AL2 (ör. 8–9 klemensleri). ON-OFF kontrol modunda cihaz set değerinin etrafında belirlenen histerezis (HYS) bandında ısıtıcıyı tamamen açıp kapatır; mekanik röle ömrü için HYS çok dar seçilmez ancak sıcaklık salınımı oluşur. PID (Oransal–İntegral–Türevsel) modunda ise özellikle yarı iletken SSR (Solid State Relay) çıkışı kullanılarak saniyeler içinde darbe genişlik modülasyonuyla ısıtıcı gücü hassasça dengelenir ve aşım (overshoot) en aza indirilir (otomatik ayar için `tun` Auto-Tune çalıştırılır). Kitapta incelenen dijital sıcaklık kontrol cihazının başlıca menü grupları şunlardır: `PPS` (şifre girişi), `PrS` (proses girişi: `Pin` sensör tipi — ör. J tipi termokupl kodu `0`, `Uni` °C/°F, `PLo`/`PuP` alt-üst ölçek, `SUL`/`SUo` set limitleri, `PoF` sensör ofset düzeltmesi, `iFt` filtre), `Cnt` (kontrol: `out` çıkış, `HEAT`/`COOL` ısıtma-soğutma, `on-off`/PID, `HYS` histerezis, `Sbo`/`Sbd` sensör kopma davranışı, soft start), `Pid` (`tun` auto-tune, `Prb` oransal bant, `tin` integral, `tdE` türev, `tCo` periyot, `SoF`), `AL1`/`AL2` (sapma/alt-üst alarmlar, ör. `dLoR`), `Con` (RS485 Modbus RTU haberleşme: `Adr` adres, `bAu` baud hızı, `PAr` eşlik, `Sbt` stop biti) ve `Prt` (koruma: `PPS`, `udF`, `FdF`).",
+      "bulletPoints": [
+        "Mekanik termostatlar (bimetal, sıvı/gaz genleşmeli) basit ON-OFF yapar; dijital cihazlar ON-OFF ve PID ile yüksek hassasiyet sunar.",
+        "SSR (Katı Hal Rölesi, 3–32 VDC kontrol): Mekanik kontaksız, sessiz ve çok hızlı anahtarlama yaptığı için PID ısıtma kontrolünde tercih edilir.",
+        "Klemens düzeni örneği: Besleme (6–7), Alarm AL1/AL2 (8–9), Termokupl girişi (12–13), Proses çıkışı (SSR / Röle).",
+        "Temel menüler: PrS (sensör tipi `Pin`: J tipi = 0, °C/°F, ofset), Cnt (HEAT/COOL, ON-OFF/PID, HYS), Pid (tun, Prb, tin, tdE), Con (Modbus RTU).",
+        "Histerezis (HYS), ON-OFF kontrolünde set noktası etrafında röle veya kontaktörün sürekli titreyip (zıngırdayıp) yanmasını önler."
+      ],
+      "examTip": "PID ısıtmada neden mekanik kontaktör yerine SSR tercih edildiğini (hızlı anahtarlama, mekanik aşınma olmaması), HYS (histerezis) görevini ve `PrS` / `Cnt` / `Pid` / `Con` menü içeriklerini bil.",
+      "commonMistakes": [
+        "Termokupl uçlarının (+ ve –) kutbunu cihaza ters bağlamak (sıcaklık arttıkça ekrandaki değerin düşmesine neden olur).",
+        "PID kontrolünde mekanik kontaktör kullanıp çevrim süresini (`tCo`) 1–2 saniye ayarlamak (kontaktör dakikalar içinde mekanik ömrünü tüketip yanar; SSR kullanılmalıdır)."
+      ],
+      "realWorldExample": "Bir plastik ekstrüzyon makinesinin 210 °C kovan ısıtmasında J tipi termokupl (`Pin=0`), dijital PID kontrol cihazı (`HEAT` modu, Auto-Tune aktif) ve 40 A soğutuculu SSR kullanılır; sıcaklık ±0,5 °C toleransla sabit tutulur ve 225 °C'de AL1 aşırı sıcaklık alarmı devreye girer."
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Fotosel (Alacakaranlık) Rölesi",
+      "definition": "LDR sensör gözüyle ortam aydınlık düzeyini (1–10 lx) algılayıp hava kararınca aydınlatmayı otomatik açan, gündüz kapatan kontrol rölesidir."
+    },
+    {
+      "term": "Astronomik Zaman Saati",
+      "definition": "Dış ışık sensörüne gerek duymadan girilen coğrafi konum (enlem–boylam) ve tarihe göre her gün gün doğumu/batımı saatlerini hesaplayıp çıkış veren zaman saatidir."
+    },
+    {
+      "term": "Çok Fonksiyonlu Zaman Rölesi",
+      "definition": "Tek cihaz gövdesinde çekmede/düşmede gecikme, flaşör, sağ–sol çevrimi ve yıldız–üçgen geçişi gibi farklı zamanlama modlarını sunan röledir."
+    },
+    {
+      "term": "Sıvı Seviye Rölesi",
+      "definition": "U, L ve B elektrotları üzerinden iletken sıvıların seviyesini ölçerek kuyu veya depo pompalarını otomatik çalıştırıp durduran kontrol rölesidir."
+    },
+    {
+      "term": "Histerezis (HYS)",
+      "definition": "ON-OFF kontrol sisteminde çıkışın açma ve kapama eşik değerleri arasında bırakılan ölü banttır; kontakların sürekli titreşmesini (zıngırdama) engeller."
+    },
+    {
+      "term": "SSR (Solid State Relay / Katı Hal Rölesi)",
+      "definition": "Mekanik hareketli kontağı bulunmayan, 3–32 VDC düşük kontrol sinyaliyle triyak/SCR üzerinden yüksek AC ısıtıcı yüklerini hızlı ve sessiz anahtarlayan yarı iletken röledir."
+    },
+    {
+      "term": "PID Kontrol",
+      "definition": "Oransal (P), İntegral (I) ve Türevsel (D) terimleri birleştirerek proses sıcaklığını aşım yapmadan set değerinde hassasça sabitleyen kapalı çevrim kontrol yöntemidir."
+    },
+    {
+      "term": "Kuru Kontak",
+      "definition": "Üzerinde harici bir gerilim kaynağı barındırmayan, yalnızca mekanik veya elektronik olarak açılıp kapanan yalıtımlı anahtarlama giriş/çıkışıdır."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Fotosel rölesinde 5–45 saniyelik zaman gecikmesi neden bulunur?",
+      "back": "Geçici bulut gölgesi, kuş geçişi veya araba farı gibi anlık ışık değişimlerinde aydınlatmanın yanlışlıkla açılıp kapanmasını engellemek için bulunur."
+    },
+    {
+      "front": "950 W, 220 V bir aydınlatma panosunda yük akımı kaç amperdir ve kumanda/güç kabloları kaç mm² seçilir?",
+      "back": "I = 950 / 220 ≈ 4,3 A. Güç devresinde 2,5 mm² NYAF, kumanda devresinde 1 mm² NYAF kablo (ve 9 A kontaktör, 6 A yük / 2 A kumanda sigortası) seçilir."
+    },
+    {
+      "front": "Astronomik zaman saati ile dijital zaman saati arasındaki fark nedir?",
+      "back": "Astronomik zaman saati, girilen şehir/coğrafi koordinata göre yıl boyu gün doğumu ve gün batımı saatlerini otomatik hesaplayarak her gün açma-kapama saatini günceller."
+    },
+    {
+      "front": "Sıvı seviye rölesinin elektrotları (U, L, B) boşaltma modunda nasıl çalışır?",
+      "back": "Su yükselip U (üst) elektroduna değdiğinde pompa çalışır; su seviyesi alçalıp B (alt) elektrodunun altına indiğinde pompa durur."
+    },
+    {
+      "front": "Elektrotlu sıvı seviye rölesi hangi tür sıvılarda kesinlikle kullanılmaz?",
+      "back": "Benzin, mazot, tiner gibi yanıcı/patlayıcı sıvılarda (kıvılcım/patlama riski) ve yağ, saf su gibi elektrik iletmeyen sıvılarda kesinlikle kullanılmaz."
+    },
+    {
+      "front": "Sıcaklık kontrol cihazlarında PID çıkışında mekanik kontaktör yerine neden SSR (Katı Hal Rölesi) tercih edilir?",
+      "back": "PID çıkışı çok sık ve hızlı anahtarlama yapar; SSR'de mekanik kontak olmadığı için aşınma, ark ve gürültü olmadan uzun ömürlü ve hassas kontrol sağlar."
+    },
+    {
+      "front": "Sağ–sol çalışan bir zaman rölesinde iki dönüş yönü arasında neden bekleme süresi (t2, t4) bırakılır?",
+      "back": "Motorun ters yöne dönmeden önce mekanik olarak durmasına ve ilk kontaktörün arkının sönmesine zaman tanıyarak mekanik darbe ile faz-faz kısa devresini önlemek için."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Fotosel rölesinin LDR algılayıcı gözü, kontrol ettiği sokak lambasının doğrudan ışığını görecek şekilde monte edilmelidir.",
+      "isTrue": false,
+      "explanation": "Yanlış. LDR kendi lambasının ışığını görürse lamba yandığında ortamı gündüz sanıp söndürür, sönünce karanlık sanıp tekrar yakar ve sürekli yan-sön döngüsüne girer."
+    },
+    {
+      "statement": "Astronomik zaman saatleri dış ortama LDR sensörü takmadan coğrafi konuma göre gün doğumu ve gün batımında anahtarlama yapabilir.",
+      "isTrue": true,
+      "explanation": "Doğru. İçindeki astronomik takvim ve girilen enlem-boylam/şehir kodu sayesinde yıl boyu gün doğumu-batımı saatlerini kendisi hesaplar."
+    },
+    {
+      "statement": "Çok fonksiyonlu zaman rölesinde yıldızdan üçgene geçerken arada kısa bir geçiş bekleme süresi bırakılır.",
+      "isTrue": true,
+      "explanation": "Doğru. Yıldız kontaktörü açılırken oluşan arkın tamamen sönmesi için (ör. 0,5 s veya 50–100 ms) geçiş beklemesi verilerek fazlar arası kısa devre önlenir."
+    },
+    {
+      "statement": "Elektrotlu sıvı seviye rölesi, bir akaryakıt istasyonundaki dizel (mazot) deposunun seviyesini ölçmek için güvenli ve uygundur.",
+      "isTrue": false,
+      "explanation": "Yanlış. Elektrotlu seviye röleleri yalnızca iletken ve yanıcı olmayan (su vb.) sıvılarda kullanılır; yanıcı ve yalıtkan akaryakıtlarda kesinlikle kullanılmaz."
+    },
+    {
+      "statement": "Sıcaklık kontrol cihazında ON-OFF modunda histerezis (HYS) değeri, set noktası civarında rölenin aşırı sık aç-kapa yapmasını önler.",
+      "isTrue": true,
+      "explanation": "Doğru. Histerezis, açma ve kapama sıcaklıkları arasında küçük bir bant oluşturarak röle/kontaktör kontaklarının titreşip yanmasını engeller."
+    },
+    {
+      "statement": "Dijital sıcaklık kontrol cihazlarında RS485 Modbus RTU haberleşme ayarları (Adr, bAu, PAr, Sbt) genellikle Con menüsünden yapılır.",
+      "isTrue": true,
+      "explanation": "Doğru. İncelenen cihazda `Con` menüsü adres (`Adr`), baud hızı (`bAu`), eşlik (`PAr`) ve stop biti (`Sbt`) parametrelerini barındırır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Fotosel rölesinin dış ortama bağlanan ve ortam ışığına göre direnci değişen algılayıcı gözünde ____ elemanı bulunur.",
+      "answer": "LDR",
+      "acceptableAnswers": ["LDR", "ldr", "foto direnç", "fotodirenç"],
+      "hint": "Light Dependent Resistor kısaltması.",
+      "explanation": "LDR (ışığa bağımlı direnç), ortam karardıkça direnci yükselerek fotosel rölesini tetikler."
+    },
+    {
+      "prompt": "Coğrafi koordinat ve tarih bilgisine göre gün doğumu ve gün batımı saatlerini kendiliğinden hesaplayan zaman saatine ____ zaman saati denir.",
+      "answer": "astronomik",
+      "acceptableAnswers": ["astronomik", "Astronomik"],
+      "hint": "Güneş hareketlerinin takvim hesabına dayanan tür.",
+      "explanation": "Astronomik zaman saatleri dış LDR sensörü gerektirmeden yıl boyunca alacakaranlık saatlerini otomatik günceller."
+    },
+    {
+      "prompt": "Sıvı seviye rölesi ile kontrol edilen bir su deposunda üst elektrot U, orta elektrot L ve en tabandaki ortak alt elektrot ____ harfiyle gösterilir.",
+      "answer": "B",
+      "acceptableAnswers": ["B", "b"],
+      "hint": "İngilizce 'Bottom' (alt) kelimesinin baş harfi.",
+      "explanation": "Elektrotlar yukarıdan aşağıya U (Upper), L (Lower/orta) ve B (Bottom/taban ortak) olarak kodlanır."
+    },
+    {
+      "prompt": "PID sıcaklık kontrolünde hızlı, sessiz ve mekanik aşınmasız ısıtıcı anahtarlaması için 3–32 VDC çıkışla sürülen katı hal rölesinin kısaltması ____ şeklindedir.",
+      "answer": "SSR",
+      "acceptableAnswers": ["SSR", "ssr", "Solid State Relay"],
+      "hint": "Solid State Relay baş harfleri.",
+      "explanation": "SSR yarı iletken anahtarlama yaptığı için PID darbe genişliğiyle saniyeler içinde defalarca aç-kapa yapabilir."
+    },
+    {
+      "prompt": "ON-OFF sıcaklık kontrolünde rölenin set değeri etrafında sürekli açılıp kapanmasını önlemek için bırakılan ölü banda ____ denir.",
+      "answer": "histerezis",
+      "acceptableAnswers": ["histerezis", "Histerezis", "HYS", "hys"],
+      "hint": "Menüde HYS koduyla gösterilen parametre.",
+      "explanation": "Histerezis (HYS), açma ve kapama eşiklerini birbirinden ayırarak kontakların titreşip erken yıpranmasını önler."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "Fotosel Rölesi", "right": "1–10 lx ışık eşiği ve 5–45 sn gecikmeyle aydınlatma kontrolü", "hint": "LDR sensör gözlü" },
+    { "left": "Astronomik Zaman Saati", "right": "Coğrafi konuma göre gün doğumu/batımı hesabı ve RS485", "hint": "Dış sensörsüz" },
+    { "left": "Çok Fonksiyonlu Zaman Rölesi", "right": "Sağ–sol, yıldız–üçgen, flaşör ve gecikmeli zamanlama", "hint": "4-5-6 kuru kontak" },
+    { "left": "Sıvı Seviye Rölesi", "right": "U–L–B elektrotlarıyla iletken su deposu/kuyu pompa kontrolü", "hint": "Yanıcı sıvıda yasak" },
+    { "left": "PID + SSR Kontrol", "right": "Aşımsız, sessiz ve yüksek hassasiyetli fırın sıcaklık kontrolü", "hint": "3–32 VDC sürücü" },
+    { "left": "PrS / Cnt / Con Menüleri", "right": "Sensör tipi (Pin), ısıtma-soğutma (HEAT/COOL) ve Modbus ayarları", "hint": "Dijital sıcaklık cihazı" }
+  ],
+  "quickCheck": [
+    {
+      "question": "220 V şebekeden beslenen 1320 W gücündeki bir bahçe aydınlatma grubunu fotosel rölesiyle kontrol etmek için çekilecek akım kaç amperdir?",
+      "options": ["3 A", "4,3 A", "6 A", "12 A"],
+      "correctIndex": 2,
+      "explanation": "I = P / U = 1320 W / 220 V = 6 A. (Bu yük için 10 A sigorta ve en az 9–12 A kontaktör seçilir)."
+    },
+    {
+      "question": "Bir dijital zaman saatinde elektrikler kesildiğinde saatin ve kayıtlı P01/P02 programlarının silinmemesini sağlayan donanım özelliği nedir?",
+      "options": [
+        "Yaklaşık 5 yıl ömürlü dahili hafıza pili",
+        "Üzerindeki 15 dakikalık mekanik tırnak çarkı",
+        "Harici 24 V kontaktör bobini",
+        "Dış cephedeki LDR fotosel gözü"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dijital zaman saatlerinde enerji kesintilerinde gerçek zamanlı saati ve program belleğini koruyan ~5 yıl ömürlü dahili pil bulunur."
+    },
+    {
+      "question": "Çok fonksiyonlu bir zaman rölesiyle sağ–sol çalışan mikser motorunda t1 = 5 s (sağ), t2 = 2 s (dur), t3 = 5 s (sol), t4 = 2 s (dur) ayarlanmıştır. 1 tam çalışma periyodu kaç saniye sürer?",
+      "options": ["7 s", "10 s", "12 s", "14 s"],
+      "correctIndex": 3,
+      "explanation": "Bir tam periyot tüm fazların toplamıdır: T = t1 + t2 + t3 + t4 = 5 + 2 + 5 + 2 = 14 saniye."
+    },
+    {
+      "question": "Aşağıdaki sıvılardan hangisinin seviye kontrolünde elektrotlu sıvı seviye rölesi güvenle kullanılabilir?",
+      "options": [
+        "Benzin",
+        "Motor yağı",
+        "Kuyu / şebeke suyu",
+        "Tiner"
+      ],
+      "correctIndex": 2,
+      "explanation": "Elektrotlu sıvı seviye rölesi yalnızca elektrik ileten ve yanıcı olmayan (kuyu suyu, şebeke suyu, atık su gibi) sıvılarda kullanılabilir."
+    },
+    {
+      "question": "Boşaltma modundaki bir sıvı seviye rölesi panosunda su seviyesi U (üst) elektroduna ulaşıp pompayı çalıştırdıktan hemen sonra U elektrodunun 5 cm altına düşmüştür. Bu anda pompanın durumu ne olur?",
+      "options": [
+        "Pompa anında durur",
+        "Pompa alt (L/B) seviye elektrodunun altına inene kadar çalışmaya devam eder",
+        "Pompa ters yönde dönmeye başlar",
+        "Sigorta kısa devreden atar"
+      ],
+      "correctIndex": 1,
+      "explanation": "Üst ve alt elektrotlar arasında histerezis (mühürleme) bölgesi vardır; su U'nun altına inse de alt elektrot kuru kalana kadar pompa boşaltmayı sürdürür."
+    },
+    {
+      "question": "Dijital sıcaklık kontrol cihazı `HEAT` (ısıtma) ve `ON-OFF` modunda, Set = 100 °C, Histerezis (HYS) = 4 °C olarak ayarlanmıştır (simetrik/alt histerezis 96–100 °C). Sıcaklık 100 °C'ye ulaşıp ısıtıcı kapandıktan sonra ısıtıcının tekrar devreye girmesi için sıcaklık kaç °C'ye düşmelidir?",
+      "options": ["104 °C", "100 °C", "96 °C", "92 °C"],
+      "correctIndex": 2,
+      "explanation": "Isıtma modunda Set (100 °C) değerinde çıkış kesilir; histerezis bandı kadar (100 − 4 = 96 °C) düştüğünde ısıtıcı yeniden devreye girer."
+    },
+    {
+      "question": "Dijital sıcaklık kontrol cihazına J tipi termokupl bağlandıktan sonra `PrS` menüsünden hangi parametrenin doğru koda (ör. 0) ayarlanması gerekir?",
+      "options": [
+        "Pin (Proses giriş / sensör tipi)",
+        "bAu (Modbus baud hızı)",
+        "Adr (Cihaz haberleşme adresi)",
+        "HYS (Alarm susturma süresi)"
+      ],
+      "correctIndex": 0,
+      "explanation": "`PrS` (Proses giriş) menüsündeki `Pin` parametresi cihaza hangi sensörün (J tipi termokupl, K tipi, PT100 vb.) bağlı olduğunu tanımlar; yanlış seçilirse sıcaklık tamamen hatalı okunur."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Fotosel röleli ve kontaktörlü bir aydınlatma panosunun montaj ve devreye alma adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Yük gücüne göre (I = P / U) paket şalter, yük/kumanda sigortaları, kontaktör ve kablo kesitlerini belirle",
+        "Pano raylarına elemanları yerleştirip güç (2,5 mm²) ve kumanda (1 mm²) NYAF kablolamasını enerjisiz hâlde tamamla",
+        "LDR algılayıcı gözü kendi lambasının ışığını ve doğrudan güneşi görmeyecek şekilde dış cepheye monte et",
+        "Enerji vermeden önce multimetre ile faz–nötr ve faz–toprak kısa devre kontrolünü gerçekleştir",
+        "Enerjiyi verip LDR gözünün üzerini karartarak 5–45 sn gecikme sonunda kontaktörün ve lambaların çalıştığını doğrula"
+      ],
+      "explanation": "Güvenli pano uygulamasında boyutlandırma, enerjisiz montaj, doğru LDR yerleşimi, enerjisiz kısa devre testi ve ardından enerjili fonksiyon testi sırası izlenir."
+    },
+    {
+      "prompt": "PID ve SSR çıkışlı bir fırın sıcaklık kontrol cihazını ilk kez devreye alma adımlarını sıraya diziniz.",
+      "items": [
+        "Cihaz besleme (6–7), J tipi termokupl (12–13, kutba dikkat) ve 3–32 VDC SSR çıkış bağlantılarını yap",
+        "PrS menüsünden sensör tipini (Pin = J tipi kodu 0) ve sıcaklık birimini (°C) ayarla",
+        "Cnt menüsünden çalışma yönünü HEAT (ısıtma) ve kontrol yöntemini PID olarak seç",
+        "Ana ekrandan hedef proses sıcaklığını (Set değerini) gir",
+        "Pid menüsünden Auto-Tune (tun) başlatarak fırının ısıl karakteristiğine göre P, I, D katsayılarını otomatik hesaplat"
+      ],
+      "explanation": "Doğru sensör bağlantısı ve `Pin` tanımlaması yapılmadan kontrol ve Auto-Tune çalıştırılamaz; ayarlar donanım → giriş → kontrol modu → set → PID tuning sırasıyla yapılır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Gece Boyunca Sürekli Yanıp Sönen Bahçe Projektörleri",
+      "scenario": "Yeni monte edilen fotosel röleli bahçe aydınlatma panosu akşam hava karardığında devreye girmiş; ancak projektörler yandıktan yaklaşık 15 saniye sonra sönmekte, 15 saniye sonra tekrar yanmakta ve gece boyunca bu döngü hiç durmamaktadır. Kontaktör bobin gerilimi ve yük akımı normal değerlerdedir.",
+      "question": "Bu periyodik açılıp kapanma arızasının kök nedeni nedir ve nasıl giderilir?",
+      "options": [
+        "LDR algılayıcı gözü, kontrol ettiği projektörlerin doğrudan ışık huzmesi içine monte edilmiştir; göz lambaların arkasında ve kendi ışığını görmeyen bir noktaya taşınmalıdır",
+        "Fotosel rölesinin 2 A kumanda sigortası çok küçüktür; 32 A sigorta ile değiştirilmelidir",
+        "Kontaktör bobinine DC gerilim verilmiştir; akü bağlanmalıdır",
+        "NYAF kablo kesiti 1 mm² yerine 16 mm² yapılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Lamba yanınca LDR gözü aydınlanmayı gündüz sanıp 15 sn gecikme sonunda kontaktörü bırakır; lamba sönünce ortam tekrar kararır ve 15 sn sonra tekrar çeker. Çözüm, LDR gözünü kendi lambasının ışığını görmeyecek bir konuma almaktır."
+    },
+    {
+      "title": "Fırın Isındıkça Sıcaklık Göstergesinin Eksiye Doğru Düşmesi",
+      "scenario": "Bir kurutma fırınında arızalanan J tipi termokupl yenisiyle değiştirilmiş ve dijital sıcaklık kontrol cihazı çalıştırılmıştır. Fırın rezistansları kızarmasına rağmen cihaz ekranındaki sıcaklık değeri 24 °C'den 18 °C'ye, ardından 5 °C'ye doğru düşmekte ve ısıtıcı hiç durmadan çalışmaya devam etmektedir.",
+      "question": "Bu tehlikeli durumun sebebi nedir ve ne yapılmalıdır?",
+      "options": [
+        "Termokuplun (+) ve (–) uçları cihazın 12–13 klemenslerine ters bağlanmıştır; fırın kapatılıp termokupl kutupları düzeltilmelidir",
+        "Fırın yanlışlıkla COOL (soğutma) moduna alınmıştır; ısıtıcı rezistanslar soğutma yapmaktadır",
+        "SSR rölesi ters akım üreterek fırını soğutmaktadır",
+        "Cihazın Modbus adresi (Adr) 1 yerine 2 yapılmıştır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Termokupl kutupları ters bağlandığında sıcaklık arttıkça üretilen mV gerilimi negatif yönde büyür; cihaz sıcaklığın düştüğünü sanarak ısıtıcıyı sürekli açık tutar ve aşırı ısınma tehlikesi doğar. Kutupların düzeltilmesi sorunu çözer."
+    }
+  ]
+}

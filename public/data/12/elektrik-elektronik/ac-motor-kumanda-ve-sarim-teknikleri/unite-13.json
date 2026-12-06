@@ -1,0 +1,420 @@
+{
+  "id": "12-elektrik-elektronik-ac-motor-kumanda-ve-sarim-teknikleri-u13",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "AC Motor Kumanda ve Sarım Teknikleri",
+  "subjectSlug": "ac-motor-kumanda-ve-sarim-teknikleri",
+  "unitNumber": 13,
+  "title": "Step-Servo Motorlar",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "AC Motor Kumanda ve Sarım Teknikleri 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/AC MOTOR KUMANDA VE SARIM TEKNİKLERİ_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "307-326",
+    "chapter": "13. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Step (Adım) Motorların Yapısı ve Çalışma Prensibi",
+      "coreIdea": "Step motorlar, sürücüden gelen her elektriksel darbede (pals) sabit bir adım açısı kadar dönen elektromanyetik makinelerdir; hızları darbe frekansıyla, konumları ise toplam darbe sayısıyla belirlenir.",
+      "detailedExplanation": "Step (adım) motorlar, elektrik enerjisini mekanik hareket enerjisine dönüştürürken diğer motorlardan farklı olarak sürekli serbest dönmek yerine açısal konumunu belirgin adımlar hâlinde değiştiren elektromanyetik makinelerdir. Temel parçaları stator, rotor, gövde, rulman ve mildir (yapısında enkoder bulunmaz). Stator motorun sabit kısmıdır ve genellikle 8 adet sargılı kutba sahiptir; rotor hareketli kısımdır ve hibrit yapıda iki rotor bölümü arasında N–S sabit mıknatısı barındırır; metal gövde koruma ve soğutma sağlar; rulman sürtünmeyi en aza indirir ve mil hareketi dışarı aktarır. Sürücü devresi stator sargılarına sırayla enerji verdiğinde oluşan elektromanyetik alan, rotor manyetik alanına itme ve çekme kuvveti uygular. Örneğin 4 fazlı yapıda +A fazının tam karşısında –A fazı bulunur; biri çekme diğeri itme uygulayarak step motorun torkunu iki katına çıkarır. Sürücüden gelen her darbe motoru bir adım açısı kadar döndürür; step açıları 0,9°, 1,8°, 7,5°, 18°, 45° veya 90° olabilir. Günümüzde en yaygın kullanılan 1,8° adım açılı bir step motorun 360° tam bir tur atması için 360° / 1,8° = 200 adım gereklidir. Adım açısı küçüldükçe hassasiyet ve maliyet artar. Yüksek konum performansı ve ekonomik hassas adım kontrolü (CNC, 3B yazıcı, yazıcı, tıbbi cihaz) için step motorlar, yüksek devir (rpm) ve dinamik tepki içinse servo motorlar tercih edilir.",
+      "bulletPoints": [
+        "Temel parçaları: stator (sabit, genelde 8 kutup), rotor (hareketli), gövde (koruma/soğutma), rulman ve mil.",
+        "Sürücüden gelen her pals (darbe) motoru 1 adım döndürür; pals frekansı hızı, pals sayısı açısal konumu belirler.",
+        "En yaygın adım açısı 1,8° olup tam 1 tur (360°) için 200 adım gerekir (1,8° × 200 = 360°).",
+        "Karşılıklı kutuplarda (+A çekme, –A itme) birlikte kuvvet uygulanarak motorun çekiş torku iki katına çıkarılır.",
+        "Yüksek konum performansı için step motorlar, yüksek devir (rpm) ve hızlı ivmelenme için servo motorlar tercih edilir."
+      ],
+      "examTip": "Step motorun hareketli parçası ROTOR, sabit parçası STATOR'dur ve standart bir step motorun yapısında ENKODER bulunmaz!",
+      "commonMistakes": [
+        "Step motorun hızını besleme gerilimini artırarak ayarlamaya çalışmak; hızı belirleyen temel parametre pals (darbe) frekansıdır.",
+        "Statoru step motorun dönen parçası sanmak veya enkoderi step motorun standart iç parçası saymak."
+      ],
+      "realWorldExample": "Masaüstü CNC router ve 3B yazıcılarda kullanılan 1,8° adım açılı NEMA 23 hibrit step motora sürücü tarafından saniyede 400 pals gönderildiğinde motor saniyede 400 / 200 = 2 tur (120 devir/dk) döner.",
+      "textDiagram": "STEP MOTOR BLOK YAPISI VE ADIM HESABI\n\n  [Kontrol Devresi] --(Pals + Yön)--> [Sürücü Devresi] --(Faz Akımları)--> [Step Motor]\n  (Arduino/PLC/MCU)                   (ULN2003 / TB6600)                   (Stator+Rotor)\n\n  Tam Tur Adım Sayısı = 360° / Adım Açısı\n  Örnek (1,8°): 360° / 1,8° = 200 adım/tur  |  Hız (rpm) = (f_pals * 60) / 200"
+    },
+    {
+      "heading": "Step Motor Çeşitleri (PM, VR ve Hibrit) ve Uç Tespiti",
+      "coreIdea": "Step motorlar yapısına göre sabit mıknatıslı (PM), değişken relüktanslı (VR) ve en yaygın kullanılan hibrit tip olarak üçe ayrılır; sargı uçları avometrenin direnç kademesiyle tespit edilir.",
+      "detailedExplanation": "Step motorlar rotor ve stator tasarımlarına göre üç ana gruba ayrılır. Sabit Mıknatıslı (PM) step motorların rotoru sabit mıknatıstan oluşur ve dişli yapıda değildir; 4 fazlıda 90°, 8 fazlıda 45° adım açısı verir. Stator diş/faz sayısını artırmanın fiziksel sınırı olduğundan çok küçük adım açılarına ulaşmak zordur. Değişken Relüktanslı (VR) step motorlarda rotor sabit mıknatıs yerine mıknatıslanabilen yumuşak demirden ve dişli yapıda üretilir; rotor ve stator diş sayıları farklıdır (ör. 6 rotor dişi, 8 stator dişi). Yüksek tork için rotor–stator arasındaki hava aralığı 30–100 µm kadar küçük tutulur; başlama ve durma hızları PM tipe göre daha yüksektir. Hibrit step motorlar ise PM ve VR tiplerinin birleşimidir: rotoru sabit mıknatıs içerir, statoru ve rotoru dişli yapıdadır. Sabit mıknatıstan dolayı enerjisizken bile kalıntı torku (tutma eğilimi) vardır ve en yaygın kullanılan tiptir. Sargı bağlantılarına göre step motorlar 4 uçlu bipolar ve 5, 6 veya 8 uçlu unipolar olabilir. Uçları bulmak için multimetrenin direnç kademesi kullanılır: 4 uçlu bipolarda yalnızca aynı bobin çiftleri (A–B ve C–D) direnç gösterir. 6 uçlu unipolarda A–O1–B ve C–O2–D grupları vardır ve uçtan uca direnç (R_AB), orta uç direncinin (R_AO1 veya R_O1B) tam 2 katıdır. 5 uçluda iki ortak uç içeriden birleşik tek kablo olarak çıkar; 8 uçluda tüm sargı uçları ayrı ayrı dışarı çıkarılır.",
+      "bulletPoints": [
+        "Sabit Mıknatıslı (PM): Dişsiz sabit mıknatıslı rotor; büyük adım açısı (90°/45°), küçük adıma inmek zordur.",
+        "Değişken Relüktanslı (VR): Sabit mıknatıssız dişli rotor (ör. 6 rotor / 8 stator dişi); 30–100 µm hava aralığı, hızlı başlama/durma.",
+        "Hibrit: PM + VR birleşimi (dişli yapı + sabit mıknatıs); kalıntı torku vardır ve endüstride en yaygın tiptir.",
+        "4 uçlu bipolar: Multimetrede yalnızca A–B ve C–D bobin çiftleri direnç verir; 8 uçlu unipolarda tüm bobin uçları ayrıdır.",
+        "6 uçlu unipolar: R(A–B) = 2 · R(A–O1) = 2 · R(O1–B) bağıntısıyla ortak uçlar (O1, O2) kesin olarak bulunur."
+      ],
+      "examTip": "6 uçlu unipolar step motorda üç bağlantılı kablo arasında en büyük direnci veren iki uç bobinin uçları (A–B), her ikisine de yarı direnç veren uç ise ortak uçtur (O1)!",
+      "commonMistakes": [
+        "Değişken relüktanslı (VR) step motorun rotorunda sabit mıknatıs bulunduğunu sanmak (VR rotorunda sabit mıknatıs yoktur).",
+        "5 uçlu unipolar step motoru 4 uçlu bipolar sürücüyle doğrudan sürmeye çalışmak (5 uçluda ortak uçlar içeriden birleşiktir)."
+      ],
+      "realWorldExample": "Etiketi silinmiş 6 uçlu bir unipolar step motorun kablolarını avometreyle ölçen teknisyen, kırmızı–mavi arası 20 Ω, kırmızı–sarı 10 Ω ve mavi–sarı 10 Ω okuyarak sarı kablonun ortak uç (O1) olduğunu belirler.",
+      "textDiagram": "6 UÇLU UNİPOLAR STEP MOTOR DİRENÇ ÖLÇÜMÜ\n\n       A ----[ R ]---- O1 (Ortak) ----[ R ]---- B      R(A-B) = 2 * R\n       C ----[ R ]---- O2 (Ortak) ----[ R ]---- D      R(C-D) = 2 * R\n\n  5 Uçlu Unipolar : O1 ve O2 içeriden birleşik tek ortak uç çıkar.\n  4 Uçlu Bipolar  : Orta uç yoktur, yalnızca A-B ve C-D arası direnç okunur."
+    },
+    {
+      "heading": "Step Motor Kontrol ve Sürücü Devresi Bağlantıları",
+      "coreIdea": "Mikrodenetleyici, PLC veya Arduino çıkışları step motoru doğrudan sürmek için akımca yetersiz olduğundan araya ULN2003 veya TB6600 gibi güç kuvvetlendirici sürücü devresi bağlanır.",
+      "detailedExplanation": "Step motorun adım hareketini yapabilmesi için fazlara uygulanacak darbe dizileri bir kontrol devresi (mikrodenetleyici, PLC, Arduino veya lojik entegreler) tarafından üretilir. Ancak lojik kontrol çıkışları genellikle 5 V ve yaklaşık 18 mA gibi çok düşük akım verirken, bir step motorun sargıları örneğin 5 V – 24 V ve 3 A düzeyinde uyartım akımı talep eder. Bu güç açığını kapatmak için kontrol devresi ile motor arasına kuvvetlendirici bir sürücü devresi yerleştirilir. Ders kitabında üç tipik uygulama ele alınır: (1) 555 osilatör ve 4017 sayıcı entegresiyle kurulan donanımsal devrede, 555'ten gelen her pals 4017'nin çıkışlarını sırayla ilerleterek güç transistörlerini tetikler ve 5 uçlu unipolar motor tek yönde döner; devredeki potansiyometre pals frekansını ve dolayısıyla motor hızını ayarlar. (2) Mikrodenetleyici veya Arduino + ULN2003 / ULN2003A entegresi ile kurulan devrede, Arduino'nun 8, 9, 10, 11 numaralı dijital çıkışları sırayla HIGH yapılarak (ör. 300 ms aralıkla) hız, yön ve adım sayısı yazılım üzerinden hassas biçimde kontrol edilir. (3) Endüstriyel uygulamada 23HS5628 (NEMA 23) bipolar step motorun bobin çiftleri multimetreyle tespit edilip TB6600 step motor sürücü kartına (A+, A–, B+, B–) bağlanır ve sürücü 24 V DC güç kaynağıyla beslenir.",
+      "bulletPoints": [
+        "Kontrol devresi (5 V / ~18 mA) motoru doğrudan süremez; yüksek akım (ör. 3 A) için sürücü katı zorunludur.",
+        "555 osilatör + 4017 sayıcı devresinde potansiyometre ile pals frekansı değiştirilerek motor hızı ayarlanır.",
+        "ULN2003 / ULN2003A darlington sürücü entegresi, 5 uçlu unipolar step motorların MCU/Arduino ile sürülmesinde yaygın kullanılır.",
+        "Arduino örneğinde 8–11 pinlerine 300 ms aralıkla sırayla HIGH uygulanarak tek yönlü adım dönüşü sağlanır.",
+        "Endüstriyel TB6600 sürücü + NEMA 23 bağlantısında önce multimetreyle aynı bobin uçları tespit edilir, ardından 24 V DC besleme bağlanır."
+      ],
+      "examTip": "Arduino veya mikrodenetleyici çıkışına step motoru sürücü (ULN2003/TB6600) olmadan doğrudan bağlarsan hem motor dönmez hem de aşırı akım ve endüktif zıt EMK yüzünden kontrol kartı yanar!",
+      "commonMistakes": [
+        "TB6600 sürücüye NEMA 23 motoru bağlamadan önce multimetreyle bobin çiftlerini belirlememek ve A+/B+ fazlarını çapraz bağlamak.",
+        "555 + 4017 devresinde potansiyometrenin gerilimi değil, pals frekansını değiştirerek hızı ayarladığını karıştırmak."
+      ],
+      "realWorldExample": "Atölye uygulamasında 23HS5628 NEMA 23 motoru TB6600 sürücüye bağlayan öğrenci, önce multimetre ile direnç ölçerek A+–A– ve B+–B– çiftlerini ayırır, sonra 24 V DC güç kaynağını sürücünün VCC–GND girişine bağlayıp öğretmen kontrolünde test eder.",
+      "textDiagram": "ENDÜSTRİYEL STEP MOTOR SÜRÜCÜ BAĞLANTISI (TB6600 + NEMA 23)\n\n  [24V DC Güç Kaynağı] ===(+24V / GND)===> [  TB6600  ] ===(A+, A-)===> [Bobin A]\n                                           [  Sürücü  ] ===(B+, B-)===> [Bobin B]\n  [Kontrol: PUL, DIR, ENA] --------------->[   Kartı  ]                 (NEMA 23)"
+    },
+    {
+      "heading": "Servo Motorların Yapısı, Rotor Geometrisi ve Avantajları",
+      "coreIdea": "Servo motorlar, içerisindeki enkoder geri beslemesi ve düşük ataletli ince-uzun hafif rotoru sayesinde milisaniyeler içinde ivmelenip frenleyebilen hassas kapalı çevrim motorlardır.",
+      "detailedExplanation": "Modern otomasyon, robotik, CNC tezgâhları, savunma sanayi, tıbbi cihazlar ve otomatik kapı sistemleri; geniş hız aralığı, dinamik kalkış-duruş, yüksek verim ve hassas konum/moment kontrolü ister. Servo motorları geleneksel AC/DC motorlardan ve açık çevrim step motorlardan ayıran en temel özellik, bünyesinde milin açısal konum ve hız bilgisini anlık olarak algılayıp kontrol devresine gönderen bir geri besleme ünitesinin (enkoder) bulunmasıdır. Normal motorlarda ivmelenme ve frenleme saniyeler sürerken servo motorlarda bu süreler milisaniyeler mertebesindedir. Bu üstün dinamik tepkiyi elde etmek için servo motorların rotorları geleneksel motorlara göre daha küçük çaplı, daha uzun boylu ve hafif malzemeli olarak tasarlanır; böylece dönmeye karşı direnç oluşturan eylemsizlik (atalet) momenti en aza indirilir. Servo motor üzerinde iki ayrı konnektör bulunur: motorun çalışma enerjisini aldığı güç konnektörü (U–V–W fazları ve toprak/nötr) ile dönüş bilgilerini sürücüye (RS-232 veya RS-485 üzerinden) ileten enkoder konnektörü. Düşük devirlerde mil üstü fan yetersiz kalacağından bazı servo motorlarda haricî soğutma fanı kullanılır. Başlıca avantajları; yüksek hassasiyet, sessiz ve stabil çalışma, yüksek hız ve tork, yüksek verim, kompakt boyut ve zorlu şartlara dayanıklılıktır.",
+      "bulletPoints": [
+        "Servo motor = Motor (fırçalı/fırçasız DC, senkron veya asenkron) + Geri besleme ünitesi (enkoder).",
+        "Atalet (eylemsizlik) momentini düşürmek için rotor çapları küçük, boyları uzun ve yapıları hafiftir.",
+        "İvmelenme ve frenleme süreleri geleneksel motorlarda saniyelerken servo motorlarda milisaniyelerle ifade edilir.",
+        "Üzerinde iki bağlantı noktası vardır: enerji girişi için güç konnektörü ve geri besleme için enkoder konnektörü.",
+        "Başlıca avantajları: yüksek hassasiyet, sessiz çalışma, yüksek hız/tork, yüksek verim ve stabil performans."
+      ],
+      "examTip": "Servo motorların neden ince (küçük çaplı) ve uzun rotorlu üretildiği çok klasik bir sorudur: Cevap, atalet (eylemsizlik) momentini düşürerek milisaniyeler içinde hızlı ivmelenme ve frenleme sağlamaktır!",
+      "commonMistakes": [
+        "Servo motorların verimlerinin düşük olduğunu sanmak (servo motorlar yüksek verimlidir).",
+        "Servo motorların atalet momentini azaltmak için rotor çaplarının büyütüldüğünü düşünmek (tam tersi, çap küçültülüp boy uzatılır)."
+      ],
+      "realWorldExample": "Bir paketleme hattında dakikada 120 kesim yapan döner bıçak mekanizmasında kullanılan AC servo motor, düşük ataletli ince-uzun rotoru ve enkoder geri beslemesiyle her pakette 0,1 mm hassasiyetle milisaniyeler içinde durup kalkar.",
+      "textDiagram": "SERVO MOTOR İÇ YAPISI VE KONNEKTÖRLERİ\n\n            [Güç Konnektörü]         [Enkoder Konnektörü]\n                  |                           |\n         +--------+---------------------------+--------+\n  Şaft ==|===[ İnce-Uzun Hafif Rotor ]===[ Enkoder ]   |\n         |        [ Stator Sargıları ]                 |\n         +---------------------------------------------+\n  * Küçük çap + Uzun boy + Hafif rotor => Düşük atalet momenti => ms tepki!"
+    },
+    {
+      "heading": "AC ve DC Servo Motor Çeşitlerinin Karşılaştırılması",
+      "coreIdea": "Servo motorlar AC servo ve DC servo (fırçalı / fırçasız) olarak ayrılır; AC ve fırçasız DC servo motorlar fırça/kollektör içermedikleri için uzun ömürlü ve düşük bakım gereksinimlidir.",
+      "detailedExplanation": "Servo sistemlerde geleneksel motorlara sonradan enkoder eklemek yerine özel üretilmiş AC veya DC servo motorlar kullanılır. AC servo motorların yapısı basittir; fırça ve kollektör içermedikleri için arıza olasılıkları düşüktür ve bakımları kolaydır. Rotor devresi direnci yüksek olacak şekilde imal edilir; büyük güçlü olanları genellikle iki veya üç fazlıdır ve çalışma prensipleri senkron ya da asenkron motorlara benzer. 208/240 V, 460/480 V ve 575/600 V gibi gerilim sınıflarında, ayrıca su geçirmez ve radyasyona dayanıklı özel modelleri üretilir (robotlar, radarlar, CNC, kaynak, paketleme ve pres makineleri). Bununla birlikte aynı boyuttaki bir DC servoya kıyasla geleneksel iki fazlı AC servo motorların moment-hız karakteristiği daha az doğrusal ve ısı yayılımı daha yüksek olabilir. DC servo motorlarda ise geleneksel DC motorlardaki sargılı kutuplar yerine sabit mıknatıslı kutuplar kullanılır ve iki alt tipe ayrılır: Fırçalı DC servo motorlar ucuzdur ve kullanımı kolaydır, ancak endüviye enerji aktaran fırçalarda sürtünme kaynaklı ısınma, ark ve zamanla aşınma (bakım/değişim gereksinimi) oluşur. Fırçasız DC servo motorlarda ise fırça yoktur; gerilim sabit gövdedeki endüvi sargılarına uygulanır ve dönen kısım sabit mıknatıslı kutuplardır. Sürtünme, ark ve fırça aşınması olmadığı için günümüzde fırçalı tipe göre çok daha yaygın kullanılır.",
+      "bulletPoints": [
+        "AC servo motorlarda fırça ve kollektör bulunmadığından arıza ihtimali az, bakım kolaydır; su ve radyasyona dayanıklı çeşitleri vardır.",
+        "DC servo motorlarda kutuplar sargılı değil sabit mıknatıslıdır; fırçalı ve fırçasız olarak ikiye ayrılır.",
+        "Fırçalı DC servo: ucuz ve kullanımı kolay, ancak fırça sürtünmesi nedeniyle ısınma, ark ve aşınma/bakım sorunu vardır.",
+        "Fırçasız DC servo: gerilim gövdeye bağlı endüviye uygulanır, dönen kısım sabit mıknatıstır; sessiz, verimli ve bakımsızdır.",
+        "Günümüzde yüksek verim, sessizlik ve uzun ömür nedeniyle fırçasız DC ve üç fazlı AC servo motorlar baskındır."
+      ],
+      "examTip": "Fırçasız DC servo motorda hangi kısmın sabit, hangi kısmın hareketli olduğuna dikkat et: Sargılı endüvi gövdeye bağlı (SABİT), sabit mıknatıslı kutuplar ise DÖNEN kısımdır!",
+      "commonMistakes": [
+        "AC servo motorlarda fırça ve kollektör bulunduğunu sanmak (AC servolarda fırça-kollektör yoktur).",
+        "Fırçalı DC servoların fırçasız DC servolardan daha verimli ve daha sessiz olduğunu düşünmek (tam tersidir)."
+      ],
+      "realWorldExample": "Temiz oda koşullarında çalışan bir tıbbi laboratuvar robotunda, karbon fırça tozu ve kıvılcım (ark) riski olmaması için fırçasız DC veya AC servo motor tercih edilir.",
+      "textDiagram": "AC VE DC SERVO MOTOR KARŞILAŞTIRMA MATRİSİ\n\n  +---------------------+-------------------+-------------------+-------------------+\n  | Özellik             | Fırçalı DC Servo  | Fırçasız DC Servo | AC Servo Motor    |\n  +---------------------+-------------------+-------------------+-------------------+\n  | Fırça / Kollektör   | Var (aşınır, ark) | Yok               | Yok               |\n  | Bakım İhtiyacı      | Yüksek (fırça)    | Çok düşük         | Çok düşük         |\n  | Sessizlik & Verim   | Orta              | Yüksek            | Yüksek (3 fazlı)  |\n  | Maliyet / Kullanım  | Ucuz, kolay       | Orta/Yüksek       | Yüksek, uzmanlık  |\n  +---------------------+-------------------+-------------------+-------------------+"
+    },
+    {
+      "heading": "Servo Sürücü Döngüleri (Tork-Hız-Konum) ve AC/DC Sürücü Bağlantısı",
+      "coreIdea": "Tam bir servo sürücü iç içe akım (tork), hız ve pozisyon kontrol döngülerine sahiptir; AC servo sürücüler sinüzoidal PWM ile yüksek dinamik performans sunarken DC sürücüler PWM ile daha basit ve ekonomiktir.",
+      "detailedExplanation": "Servo sürücü, motor, aktarma organı ve yükten oluşan servo sistemin hassas denetimini sağlayan elektronik güç devresidir. Tam donanımlı bir servo sürücüde iç içe çalışan üç kapalı çevrim döngüsü bulunur: en içte akım (tork) döngüsü, ortada hız döngüsü ve en dışta pozisyon döngüsü. Sürücüler DC ve AC servo sürücü olarak ikiye ayrılır. DC servo sürücüler darbe genişlik/genlik modülasyonu (PWM) ile gerilimi değiştirerek hız kontrolü yapar; geri besleme olarak tako jeneratör, Hall sensör veya artırımlı enkoder kullanır. Yapıları basit, fiyatları uygun ve kullanımları kolaydır ancak dinamik performansları düşüktür. AC servo sürücüler ise sinüzoidal PWM ile çalışır; geri beslemede Hall sensör, çözümleyici (resolver), artırımlı enkoder veya mutlak enkoder kullanır. DC sürücülere göre daha pahalıdır ve kurulum/parametre ayarı teknik bilgi gerektirir (kullanımı basit değildir), ancak dinamik performansları çok yüksektir. Uygulama 13.2'deki ECMA-C20604RS AC servo motor ve ASDA-B2 sürücü bağlantısında: motorun enkoder kablosu sürücünün CN2 konnektörüne, motor güç kablosunun U–V–W faz ve toprak uçları sürücü motor çıkışına bağlanır; 220 V AC beslemenin faz ve nötrü kontrol devresi için L1C–L2C girişlerine, güç katı içinse R–S girişlerine bağlanarak sistem devreye alınır.",
+      "bulletPoints": [
+        "Tam bir servo sürücüde iç içe üç kontrol döngüsü vardır: Akım (tork) döngüsü, Hız döngüsü ve Pozisyon döngüsü.",
+        "DC servo sürücüler: PWM ile çalışır; tako/Hall/artırımlı enkoder; basit ve ekonomik, fakat dinamik performansı düşüktür.",
+        "AC servo sürücüler: Sinüzoidal PWM ile çalışır; Hall/resolver/artırımlı veya mutlak enkoder; pahalı ve uzmanlık gerektirir, dinamik performansı yüksektir.",
+        "Enkoder ile sürücü arasındaki haberleşme bağlantısı RS-232 veya RS-485 kablolarıyla yapılabilir.",
+        "ASDA-B2 + ECMA-C20604RS bağlantısı: Enkoder → CN2; Motor → U-V-W + Toprak; 220 V AC → L1C/L2C (kontrol) ve R/S (güç)."
+      ],
+      "examTip": "Sınavda en sık çıkan yanlış ifade tuzağı: 'AC servo sürücülerin kullanımı çok basittir' YANLIŞTIR! Kullanımı basit ve ucuz olan DC servo sürücüdür; AC servo sürücü pahalıdır, bilgi gerektirir ama dinamik performansı yüksektir.",
+      "commonMistakes": [
+        "ASDA-B2 tipi AC servo sürücüde yalnızca R–S güç girişini bağlayıp L1C–L2C kontrol beslemesini bağlamayı unutmak.",
+        "Motor güç kablosundaki toprak (PE) ucunu sürücü toprak klemensine bağlamadan enerji vermek."
+      ],
+      "realWorldExample": "Atölyede Delta ASDA-B2 sürücüye ECMA-C20604RS AC servo motoru bağlayan öğrenci, enkoder soketini CN2 portuna takar, motorun U–V–W ve toprak uçlarını güç klemensine bağlar, 220 V AC faz-nötrü hem L1C–L2C hem de R–S terminallerine girerek sürücü ekranının hatasız açılmasını sağlar.",
+      "textDiagram": "KAPALI ÇEVRİM SERVO SÜRÜCÜ DÖNGÜLERİ VE ASDA-B2 BAĞLANTISI\n\n  Pozisyon -->[Pozisyon]-->[  Hız   ]-->[ Akım/Tork ]-->[Motor]-->[Yük]\n  Komutu      [Döngüsü ]   [Döngüsü]    [  Döngüsü  ]      |\n                  ^            ^              ^            |\n                  +---(Enkoder)+--(Hız Sens.)-+--(Akım S.)-+ \n\n  ASDA-B2 Bağlantı Özeti: 220V AC -> L1C/L2C & R/S | Motor -> U,V,W,PE | Enkoder -> CN2"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Step (Adım) Motor",
+      "definition": "Sürücüden gelen her elektriksel darbede (pals) sabit bir adım açısı kadar dönerek hassas açısal konumlama sağlayan elektromanyetik motordur."
+    },
+    {
+      "term": "Adım (Step) Açısı",
+      "definition": "Step motorun sürücüden gelen tek bir darbe karşılığında milinin döndüğü açısal miktardır (ör. 1,8° adım açısı = 200 adım/tur)."
+    },
+    {
+      "term": "Hibrit Step Motor",
+      "definition": "Sabit mıknatıslı (PM) rotor ile değişken relüktanslı (VR) dişli yapıyı birleştiren, kalıntı torkuna sahip en yaygın step motor türüdür."
+    },
+    {
+      "term": "Unipolar / Bipolar Step Motor",
+      "definition": "Unipolar motorlar orta uçlu sargılara (5, 6 veya 8 uçlu) sahipken, bipolar motorlar orta uçsuz iki bağımsız sargıya (4 uçlu) sahiptir."
+    },
+    {
+      "term": "Servo Motor",
+      "definition": "Bünyesindeki enkoder geri beslemesi ve düşük ataletli ince-uzun hafif rotoruyla konum, hız ve torku milisaniyeler içinde hassas biçimde kontrol eden motordur."
+    },
+    {
+      "term": "Enkoder",
+      "definition": "Servo motor milinin açısal konum ve dönüş hızı bilgisini dijital sinyallere dönüştürerek sürücüye (geri besleme olarak) aktaran algılayıcı ünitedir."
+    },
+    {
+      "term": "Atalet (Eylemsizlik) Momenti",
+      "definition": "Dönen bir cismin hızlanma veya yavaşlamaya karşı gösterdiği dirençtir; servo motorlarda bunu düşürmek için rotor çapı küçük, boyu uzun ve hafif yapılır."
+    },
+    {
+      "term": "Servo Sürücü",
+      "definition": "Enkoder geri beslemesini işleyerek akım (tork), hız ve pozisyon döngüleriyle servo motorun hareketini yöneten elektronik güç devresidir."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "1,8° adım açılı bir step motorun 1 tam tur (360°) atması için kaç adım (pals) gerekir?",
+      "back": "360° / 1,8° = 200 adım gerekir."
+    },
+    {
+      "front": "Sabit mıknatıslı (PM), değişken relüktanslı (VR) ve hibrit step motorların rotor farkı nedir?",
+      "back": "PM'de dişsiz sabit mıknatıs; VR'de sabit mıknatıssız dişli demir rotor; Hibritte ise hem sabit mıknatıs hem dişli yapı bir aradadır (en yaygın tip)."
+    },
+    {
+      "front": "6 uçlu unipolar bir step motorda ortak uçlar (O1, O2) multimetreyle nasıl bulunur?",
+      "back": "Aynı gruptaki 3 uç arasında A–B direnci, A–O1 ve O1–B dirençlerinin tam 2 katıdır; diğer iki uca eşit ve yarı direnç gösteren uç ortak uçtur."
+    },
+    {
+      "front": "Step motor kontrol devresi (Arduino/MCU) ile motor arasına neden sürücü devresi konur?",
+      "back": "Kontrol çıkışları çok düşük akım verir (ör. 5 V / 18 mA), motor ise yüksek akım (ör. 3 A) ister; sürücü (ULN2003, TB6600) akım/güç kuvvetlendirmesi yapar."
+    },
+    {
+      "front": "Servo motorların rotorları neden küçük çaplı, uzun boylu ve hafif üretilir?",
+      "back": "Eylemsizlik (atalet) momentini düşürerek motorun milisaniyeler içinde çok hızlı ivmelenmesini ve frenlemesini sağlamak için."
+    },
+    {
+      "front": "Tam bir servo sürücüde bulunan üç iç içe kontrol döngüsü nelerdir?",
+      "back": "Akım (tork) döngüsü, Hız döngüsü ve Pozisyon döngüsü."
+    },
+    {
+      "front": "DC servo sürücü ile AC servo sürücü arasındaki temel farklar nelerdir?",
+      "back": "DC servo sürücü PWM ile çalışır, ucuz ve basittir ama dinamik performansı düşüktür. AC servo sürücü sinüzoidal PWM ile çalışır, pahalıdır ve bilgi gerektirir ama dinamik performansı yüksektir."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Step motorlar açısal konumunu sürücüden gelen her darbe ile adımlar hâlinde değiştirir.",
+      "isTrue": true,
+      "explanation": "Doğrudur; her pals motoru bir adım açısı kadar döndürür ve pals frekansı dönüş hızını belirler."
+    },
+    {
+      "statement": "Step motorun hareketli (dönen) parçasına stator, sabit parçasına ise rotor denir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; stator sabit parçadır, rotor ise hareketli (dönen) parçadır."
+    },
+    {
+      "statement": "Servo motorun içerisinde milin konum ve hız bilgisini sürücüye aktaran bir enkoder bulunur.",
+      "isTrue": true,
+      "explanation": "Doğrudur; enkoder geri beslemesi servo motoru geleneksel motorlardan ayıran en temel özelliktir."
+    },
+    {
+      "statement": "AC servo sürücülerin yapısı ve kullanımı DC servo sürücülere göre çok daha basit ve ucuzdur.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; AC servo sürücüler daha pahalıdır ve kullanımları teknik bilgi gerektirir, buna karşılık dinamik performansları çok daha yüksektir."
+    },
+    {
+      "statement": "Hibrit step motorun rotorundaki sabit mıknatıstan dolayı enerjisiz durumda bile kalıntı torku vardır.",
+      "isTrue": true,
+      "explanation": "Doğrudur; hibrit step motor PM ve VR yapılarını birleştirir ve sabit mıknatısı sayesinde kalıntı torku oluşturur."
+    },
+    {
+      "statement": "Servo motorlarda ivmelenme ve frenleme süreleri normal motorlardaki gibi saniyelerle değil, milisaniyelerle ifade edilir.",
+      "isTrue": true,
+      "explanation": "Doğrudur; küçük çaplı, uzun ve hafif rotor sayesinde atalet momenti çok düşüktür."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "İvmelenme ve frenleme performansını artırmak için rotor çapları küçük, boyları uzun ve hafif olarak üretilen geri beslemeli motorlara ____ motor denir.",
+      "answer": "servo",
+      "acceptableAnswers": ["servo", "Servo"],
+      "explanation": "Servo motorlar düşük atalet momenti için ince-uzun hafif rotor yapısıyla üretilir ve enkoder geri beslemesi içerir."
+    },
+    {
+      "prompt": "Rotoru sabit mıknatıstan oluşan ve dişli yapıda olmayan step motora ____ step motor denir.",
+      "answer": "sabit mıknatıslı",
+      "acceptableAnswers": ["sabit mıknatıslı", "Sabit mıknatıslı", "PM", "PM tip"],
+      "explanation": "Sabit mıknatıslı (PM) step motorlarda rotor dişsiz sabit mıknatıstır."
+    },
+    {
+      "prompt": "Sabit mıknatıslı step motor ile değişken relüktanslı step motorun birleşimi olan en yaygın step motor çeşidine ____ step motor denir.",
+      "answer": "hibrit",
+      "acceptableAnswers": ["hibrit", "Hibrit"],
+      "explanation": "Hibrit step motorlar sabit mıknatıslı rotor ile dişli stator/rotor yapısını bir araya getirir."
+    },
+    {
+      "prompt": "1,8° adım açısına sahip bir step motorun 360° tam bir turu tamamlayabilmesi için ____ adım dönmesi gerekir.",
+      "answer": "200",
+      "acceptableAnswers": ["200", "200 adım"],
+      "explanation": "360° / 1,8° = 200 adım olarak hesaplanır."
+    },
+    {
+      "prompt": "ASDA-B2 AC servo sürücü uygulamasında motorun geri besleme (enkoder) kablosu sürücü üzerindeki ____ konnektörüne bağlanır.",
+      "answer": "CN2",
+      "acceptableAnswers": ["CN2", "cn2"],
+      "explanation": "ASDA-B2 sürücüde enkoder geri besleme kablosu CN2 portuna, 220 V AC besleme ise L1C/L2C ve R/S girişlerine bağlanır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Değişken Relüktanslı (VR) Step",
+      "right": "Sabit mıknatıssız dişli rotor, 30–100 µm hava aralığı"
+    },
+    {
+      "left": "Hibrit Step Motor",
+      "right": "PM + VR birleşimi, kalıntı torklu, en yaygın step tip"
+    },
+    {
+      "left": "ULN2003 / TB6600",
+      "right": "Kontrol sinyallerini kuvvetlendiren step motor sürücüleri"
+    },
+    {
+      "left": "Enkoder",
+      "right": "Servo milinin konum ve hızını sürücüye bildiren ünite"
+    },
+    {
+      "left": "Fırçasız DC Servo",
+      "right": "Sabit gövde endüvisi, dönen sabit mıknatıs, arksız ve sessiz"
+    },
+    {
+      "left": "AC Servo Sürücü",
+      "right": "Sinüzoidal PWM, yüksek dinamik performans, uzmanlık gerekir"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi servo motorların özelliklerinden biri DEĞİLDİR?",
+      "options": [
+        "Son derece hassas ve stabil çalışır",
+        "Sessiz çalışır",
+        "Verimleri çok düşüktür",
+        "Yüksek hız ve torka sahiptir"
+      ],
+      "correctIndex": 2,
+      "explanation": "Servo motorların verimleri düşük değil, aksine yüksektir; hassas, sessiz, stabil ve yüksek dinamik performanslı çalışırlar."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi standart bir step motorun iç parçalarından biri DEĞİLDİR?",
+      "options": [
+        "Enkoder",
+        "Rotor",
+        "Stator",
+        "Rulman"
+      ],
+      "correctIndex": 0,
+      "explanation": "Step motor stator, rotor, gövde, rulman ve milden oluşur; enkoder servo motorların geri besleme parçasıdır."
+    },
+    {
+      "question": "Servo sürücülerin özellikleri ile ilgili aşağıdaki ifadelerden hangisi YANLIŞTIR?",
+      "options": [
+        "DC servo sürücünün yapısı ve kullanımı basittir",
+        "AC servo sürücülerin dinamik performansı yüksektir",
+        "AC servo sürücüler DC servo sürücülere göre daha pahalıdır",
+        "AC servo sürücülerin kullanımı çok basittir ve teknik bilgi gerektirmez"
+      ],
+      "correctIndex": 3,
+      "explanation": "AC servo sürücüleri kullanmak basit değildir ve teknik bilgi gerektirir; buna karşılık dinamik performansları çok yüksektir."
+    },
+    {
+      "question": "Servo motorların ivmelenme ve frenleme performansını artırmak (atalet momentini düşürmek) için rotor tasarımları nasıldır?",
+      "options": [
+        "Rotor çapları çok büyük ve ağır yapılır",
+        "Rotor çapları küçük, boyları uzun ve yapıları hafiftir",
+        "Rotor boyları çok kısa ve kalın yapılır",
+        "Rotorları sabit demir bloktan ağır döküm yapılır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Küçük çaplı, uzun boylu ve hafif rotor yapısı eylemsizlik (atalet) momentini en aza indirerek milisaniyeler içinde ivmelenme ve frenleme sağlar."
+    },
+    {
+      "question": "6 uçlu unipolar bir step motorun aynı bobin grubuna ait üç ucu (X, Y, Z) arasında multimetre ile yapılan ölçümde R(X–Y) = 24 Ω, R(X–Z) = 12 Ω ve R(Y–Z) = 12 Ω okunmuştur. Bu gruptaki ortak uç hangisidir?",
+      "options": [
+        "X ucu",
+        "Y ucu",
+        "Z ucu",
+        "Ortak uç yoktur"
+      ],
+      "correctIndex": 2,
+      "explanation": "6 uçlu unipolar bobinde uçtan uca direnç (X–Y = 24 Ω), ortak uçla yapılan ölçümlerin (X–Z = 12 Ω, Y–Z = 12 Ω) iki katıdır; dolayısıyla ortak uç Z'dir."
+    },
+    {
+      "question": "555 osilatör ve 4017 sayıcı entegresi ile sürülen 5 uçlu step motor devresinde potansiyometrenin görevi nedir?",
+      "options": [
+        "Motorun adım açısını 1,8°'den 90°'ye çıkarmak",
+        "555 osilatörünün ürettiği pals sinyalinin frekansını değiştirerek motor hızını ayarlamak",
+        "Motorun çalışma gerilimini 220 V AC'ye yükseltmek",
+        "Enkoder geri besleme sinyalini filtrelemek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Potansiyometre 555 osilatörünün çıkış frekansını değiştirir; pals frekansı değiştikçe step motorun dönüş hızı da değişir."
+    },
+    {
+      "question": "Yüksek konumlama hassasiyeti gerektiren ama orta/düşük hızlı bir masaüstü 3B yazıcı ile çok yüksek devir (rpm) ve milisaniye düzeyinde ivmelenme isteyen bir endüstriyel robot kolu için sırasıyla hangi motorlar daha uygundur?",
+      "options": [
+        "Her ikisi için de sincap kafesli asenkron motor",
+        "3B yazıcı için step motor, yüksek rpm robot kolu için servo motor",
+        "3B yazıcı için fırçalı DC servo, robot kolu için PM step motor",
+        "Her ikisi için de değişken relüktanslı step motor"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ekonomik yüksek konum performansı için step motor, yüksek rpm ve dinamik ivmelenme/frenleme performansı için servo motor daha iyi bir tercihtir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "NEMA 23 step motorun TB6600 sürücü kartına bağlantı adımlarını doğru sıraya diziniz:",
+      "items": [
+        "İSG önlemlerini alıp NEMA 23 motor ve TB6600 sürücü teknik dokümanlarını incelemek",
+        "Dijital multimetrenin direnç kademesiyle step motorun aynı bobine bağlı uç çiftlerini tespit etmek",
+        "Tespit edilen bobin çiftlerini şemaya uygun olarak TB6600 sürücü kartının faz çıkışlarına bağlamak",
+        "24 V DC güç kaynağının artı ve eksi uçlarını sürücü kartının güç girişine bağlamak",
+        "Öğretmen/yetkili kontrolünde bağlantıları doğruladıktan sonra sistemi test etmek"
+      ],
+      "explanation": "Önce güvenlik ve doküman kontrolü yapılır, ardından multimetreyle bobin eşleştirmesi, motor-sürücü bağlantısı, DC güç bağlantısı ve son kontrol gerçekleştirilir."
+    },
+    {
+      "prompt": "ECMA-C20604RS AC servo motorun ASDA-B2 sürücüye bağlantı sırasını diziniz:",
+      "items": [
+        "Teknik dokümanları inceleyip İSG kurallarına uygun olarak enerjisiz çalışma ortamı hazırlamak",
+        "Servo motorun enkoder geri besleme kablosunu sürücünün CN2 konnektörüne bağlamak",
+        "Servo motorun güç kablosundaki U, V, W fazlarını ve toprak ucunu sürücü motor çıkışına bağlamak",
+        "220 V AC güç kaynağından gelen faz ve nötrü L1C–L2C (kontrol) ile R–S (güç) girişlerine bağlamak",
+        "Bağlantıların doğruluğunu yetkili kontrolünde teyit ederek sistemi devreye almaya hazır hâle getirmek"
+      ],
+      "explanation": "Önce enkoder (CN2) ve motor güç (U-V-W-PE) bağlantıları yapılır, ardından 220 V AC kontrol (L1C/L2C) ve ana güç (R/S) girişleri bağlanarak son kontrol yapılır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Arduino Çıkışından Doğrudan Sürülmeye Çalışılan Step Motor",
+      "scenario": "Bir öğrenci projesi için 5 V, 2 A uyartım akımı gerektiren step motoru Arduino'nun 8, 9, 10 ve 11 numaralı dijital pinlerine doğrudan bağlar. Kodu yükleyip enerji verdiğinde step motor milinin hiç dönmediğini, Arduino kartının ise aşırı ısınarak resetlendiğini gözlemler.",
+      "question": "Motorun dönmemesinin ve Arduino kartının aşırı ısınmasının temel nedeni nedir ve nasıl çözülmelidir?",
+      "options": [
+        "Arduino kodundaki delay(300) süresi çok uzundur; 1 ms yapılmalıdır",
+        "Kontrol devresi (Arduino) çıkış akımı motor sargılarını sürmek için çok yetersizdir; araya ULN2003/TB6600 gibi haricî beslemeli bir sürücü devresi konulmalıdır",
+        "Step motorun içine haricî bir enkoder takılmadığı için dönmemektedir",
+        "Arduino'ya 220 V AC şebeke gerilimi doğrudan bağlanmalıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mikrodenetleyici/Arduino pinleri yalnızca ~18–40 mA akım verebilirken step motorlar amper düzeyinde akım çeker. Kontrol devresi ile motor arasına mutlaka uygun bir sürücü katı ve haricî güç kaynağı bağlanmalıdır."
+    },
+    {
+      "title": "Etiketsiz 6 Uçlu Step Motorun Yanlış Bağlanması",
+      "scenario": "Atölyede etiketi sökülmüş 6 uçlu bir unipolar step motoru sürücüye bağlamak isteyen teknisyen, kabloların renklerine güvenerek rastgele bağlantılar yapar. Enerji verildiğinde motor düzenli dönmek yerine yerinde titreşmekte ve ısınmaktadır.",
+      "question": "Teknisyenin bu 6 uçlu unipolar step motorun kablolarını hatasız biçimde tespit etmesi için hangi ölçümü yapması gerekir?",
+      "options": [
+        "Avometreyi AC gerilim kademesine alıp şebekeden direk enerji vermelidir",
+        "Multimetrenin direnç kademesiyle iki ayrı üçlü grup (A–O1–B ve C–O2–D) bulmalı; kendi içinde diğer iki uca eşit ve yarı direnç veren uçları ortak uç (O1, O2) olarak ayırmalıdır",
+        "6 kablonun tamamını birbirine kısa devre edip direnci sıfırlamalıdır",
+        "Yalnızca en uzun iki kabloyu besleyip diğer dört kabloyu kesmelidir"
+      ],
+      "correctIndex": 1,
+      "explanation": "6 uçlu unipolar step motorda iki bağımsız orta uçlu bobin vardır. Direnç ölçümünde uçtan uca direnç (R_AB), orta uç direncinin (R_AO1, R_O1B) 2 katıdır; bu kural kablo renginden bağımsız kesin tespit sağlar."
+    }
+  ]
+}

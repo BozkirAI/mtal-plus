@@ -1,0 +1,387 @@
+{
+  "id": "11-elektrik-elektronik-kontrol-panolari-u3",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Kontrol Panoları",
+  "subjectSlug": "kontrol-panolari",
+  "unitNumber": 3,
+  "title": "PLC Kontrollü Panolar",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Kontrol Panoları 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KONTROL PANOLARI-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "112-171",
+    "chapter": "3. Öğrenme Birimi: PLC Kontrollü Panolar"
+  },
+  "summaryCards": [
+    {
+      "heading": "PLC Donanım Yapısı, Giriş–Çıkış Türleri ve Tarama Çevrimi (Scan Cycle)",
+      "coreIdea": "PLC; CPU, besleme ve dijital/analog I/O ünitelerinden oluşur; her tarama çevriminde (saykıl) sırasıyla girişleri okur, kullanıcı programını işler ve çıkışları günceller.",
+      "detailedExplanation": "Programlanabilir Lojik Kontrolör (PLC), zorlu endüstriyel koşullarda (titreşim, sıcaklık, elektromanyetik gürültü) kesintisiz çalışmak üzere tasarlanmış mikroişlemci tabanlı kontrol cihazıdır. Dört temel donanım biriminden oluşur: (1) Merkezi İşlem Birimi (CPU) ve Bellek (RAM/ROM/EEPROM), (2) Güç Kaynağı (tipik olarak 24 VDC veya 220 VAC şebekeden beslenen kompakt/modüler yapı), (3) Giriş Birimi (dijital buton/sensörlerden 24 VDC; analog transmiterlerden 0–5 V, 0–10 V, 0–20 mA veya 4–20 mA sinyallerini opto-izole biçimde okur) ve (4) Çıkış Birimi. Dijital çıkışlar iki ana tiptedir: Transistör çıkışlar yarı iletkendir, çok hızlı anahtarlama yapar (step/PWM sürmeye uygundur) ve mekanik ömür sınırı yoktur ancak yalnızca DC yükleri ve tipik olarak ~0,5 A düşük akımları sürer (büyük yükler için harici arayüz rölesi gerekir). Röle çıkışlar ise mekanik kontaklıdır, hem AC hem DC yükleri ~2 A'e kadar doğrudan sürebilir ancak anahtarlama hızı düşüktür ve mekanik kontak ömrü sınırlıdır. PLC çalışma döngüsüne 'tarama çevrimi' (scan cycle / saykıl) denir ve milisaniyeler içinde sürekli tekrarlanan üç temel aşamadan oluşur: (1) Giriş Görüntü Belleğini Oku (fiziksel I terminallerinin anlık durumu kopyalanır), (2) Kullanıcı Programını İşle (Network 1'den son Network'e kadar mantıksal/matematiksel komutlar çalıştırılır), (3) Çıkış Görüntü Belleğini Fiziksel Çıkışlara Yaz (Q terminalleri güncellenir). Bu döngünün toplam süresine 'tarama süresi' (cycle time) denir.",
+      "bulletPoints": [
+        "Temel PLC birimleri: CPU + Bellek, Besleme (24 VDC / 220 VAC), Dijital/Analog Girişler ve Röle/Transistör Çıkışlar.",
+        "Analog I/O standartları: 0–5 V, 0–10 V gerilim ve 0–20 mA, 4–20 mA akım sinyalleri.",
+        "Transistör çıkış: Yalnızca DC, ~0,5 A, çok hızlı ve uzun ömürlü (büyük yüklerde harici ara röle gerekir).",
+        "Röle çıkış: AC veya DC, ~2 A, yavaş ve mekanik kontak ömrü sınırlı.",
+        "Tarama çevrimi (Scan Cycle): 1) Girişleri oku → 2) Programı soldan sağa, yukarıdan aşağı işle → 3) Çıkışları güncelle."
+      ],
+      "examTip": "Transistör çıkış (hızlı, ~0,5 A, sadece DC, uzun ömür) ile röle çıkış (yavaş, ~2 A, AC/DC, mekanik ömür) karşılaştırması ve tarama çevriminin 3 adımı sınavlarda sıkça çıkar.",
+      "commonMistakes": [
+        "Transistör çıkışlı bir PLC'nin çıkışına doğrudan 220 VAC kontaktör bobini bağlamak (transistör çıkış yalnızca 24 VDC sürer; araya 24 VDC ara röle konulmalıdır).",
+        "PLC'nin program satırlarını aynı anda paralel yürüttüğünü sanmak (CPU, networkleri sırayla yukarıdan aşağı ve soldan sağa tarar)."
+      ],
+      "realWorldExample": "Kompakt bir DC/DC/DC PLC (24 VDC besleme, 24 VDC giriş, 24 VDC transistör çıkış) ile 220 VAC bobinli 3 fazlı pompa kontaktörünü sürmek için PLC `%Q0.0` çıkışı önce 24 VDC ince ara röleye, ara rölenin NO kontağı ise 220 VAC kontaktör bobinine bağlanır.",
+      "textDiagram": "PLC TARAMA ÇEVRİMİ (SCAN CYCLE)\n     +--------------------------+\n+--->| 1. Fiziksel Girişleri Oku|  (%I0.0 .. %I1.7 -> Giriş Görüntüsü)\n|    +------------+-------------+\n|                 v\n|    +--------------------------+\n|    | 2. Kullanıcı Programını  |  (Network 1 -> Network N, soldan sağa)\n|    |    İşle (CPU)            |\n|    +------------+-------------+\n|                 v\n|    +--------------------------+\n+----| 3. Çıkışları Güncelle    |  (Çıkış Görüntüsü -> Fiziksel %Q0.0..)\n     +--------------------------+"
+    },
+    {
+      "heading": "IEC 61131-3 Programlama Dilleri, Adresleme ve Stop Butonu Güvenlik Kuralı",
+      "coreIdea": "IEC 61131-3 standardı beş PLC dilini (LD, FBD, SFC, ST, IL) tanımlar; adresleme bayt.bit (`%I0.0`, `%Q0.0`, `%IW64`) biçimindedir ve emniyetli durdurma için sahada NC stop butonu, Ladder yazılımında ise NO kontak kullanılır.",
+      "detailedExplanation": "Uluslararası IEC 61131-3 standardı tüm PLC üreticileri için beş standart programlama dili tanımlar: (1) LD / LAD (Ladder Diagram — Merdiven Diyagramı): Klasik röle-kontaktör kumanda şemalarına benzediği için elektrik-elektronik teknisyenlerinin en sık kullandığı grafiksel dildir; her satıra 'Network' denir ve soldan sağa, yukarıdan aşağı yürütülür. (2) FBD (Function Block Diagram — Fonksiyon Blok Diyagramı): VE/VEYA mantık kapıları ve zamanlayıcı/sayıcı bloklarının grafiksel bağlanmasıdır. (3) SFC (Sequential Function Chart — Ardışık Fonksiyon Akış Şeması): Adım–geçiş temelli sıralı proses akış dilidir. (4) ST (Structured Text — Yapısal Metin): Pascal/C benzeri (`IF..THEN..ELSE`, `FOR`) üst düzey metin tabanlı dildir. (5) IL (Instruction List — Komut Listesi): Assembly benzeri alt düzey metin dilidir. PLC bellek adreslemesinde (ör. Siemens S7-1200 stili) `bayt.bit` yapısı kullanılır: `%I0.0` sıfırıncı giriş baytının 0. bitini (dijital giriş), `%Q0.0` dijital çıkışı, `%M0.0` dahili yardımcı hafıza bitini, `%IW64` ise 16-bit (Word) analog giriş kanalını (ör. basınç transmiteri) ifade eder. Sahada en kritik pano güvenlik kuralı stop ve acil stop bağlantısıdır: Fiziksel stop butonu panoda **NC (Normalde Kapalı)** kontak olarak PLC girişine bağlanır; böylece normal durumda girişe sürekli +24 V gelir (lojik 1). Ladder programında bu giriş **NO (Normalde Açık) `| |` kontağı** olarak yazılır. Normalde lojik 1 geldiği için yazılımdaki NO kontak kapalı (iletimde) durur; stop butonuna basıldığında VEYA stop kablosu koptuğunda giriş 0'a düşer ve sistem anında güvenle durur (fail-safe).",
+      "bulletPoints": [
+        "IEC 61131-3 beş dili: LD (Merdiven), FBD (Fonksiyon Blok), SFC (Ardışık Akış), ST (Yapısal Metin) ve IL (Komut Listesi).",
+        "Adresleme (`bayt.bit`): `%I0.0` dijital giriş, `%Q0.0` dijital çıkış, `%M0.0` hafıza biti, `%IW64` analog giriş kelimesi (16-bit).",
+        "Ladder diyagramı (LD) network'lerden oluşur ve CPU tarafından yukarıdan aşağı, soldan sağa değerlendirilir.",
+        "Fail-safe Stop Kuralı: Fiziksel stop/acil stop sahada NC bağlanır, PLC Ladder programında NO `| |` kontak olarak kullanılır.",
+        "Sahada NC + Yazılımda NO yapısı, stop kablosu koptuğunda dahi makinenin kendiliğinden durmasını garanti eder."
+      ],
+      "examTip": "Sahada fiziksel olarak NC (kapalı) bağlanan stop butonunun Ladder programında neden NO (`| |`) kontak olarak yazıldığını ve kablo kopması senaryosundaki güvenlik etkisini çok iyi kavra!",
+      "commonMistakes": [
+        "Sahada NC bağlanan stop butonunu Ladder programında da NC (`|/|`) yazmak (bu durumda butona basılmadıkça lojik 1 gelir, yazılımdaki NC kontak açılır ve motor hiç çalışmaz!).",
+        "Analog giriş adresini `%I64.0` gibi tek bit olarak yazmak (analog kanallar 16-bit Word yapısında `%IW64` şeklinde adreslenir)."
+      ],
+      "realWorldExample": "Bir konveyör kumandasında fiziksel Start (`%I0.0`, NO) ve fiziksel Stop (`%I0.1`, NC) butonları PLC'ye bağlanır; Ladder'da Start ile mühürleme kontağı paralel, Stop (`%I0.1`) ise seri NO kontak olarak eklenerek kablo kopmasına karşı arıza-emniyetli mühürleme elde edilir.",
+      "codeExample": "// Ladder (LD) Mühürleme Devresi — Fiziksel Stop NC (%I0.1), Start NO (%I0.0)\n// Network 1: Motor Başlatma ve Mühürleme\n//\n//     Start(%I0.0)      Stop_NC(%I0.1)     Termik_NC(%I0.2)     Motor(%Q0.0)\n//  +------| |-------+--------| |------------------| |-----------------( )----+\n//  |                |                                                        |\n//  |  Motor(%Q0.0)  |  (Not: Fiziksel Stop ve Termik sahada NC olduğu için   |\n//  +------| |-------+   normalde 1 verir; yazılımda NO kontak kapanır!)      |\n//"
+    },
+    {
+      "heading": "Güç, Kumanda ve Yerleşim Şemaları ile Pano Montaj ve Gürültü Önleme Kuralları",
+      "coreIdea": "PLC panosu tasarımında sırasıyla güç şeması, kumanda şeması ve IEC sembollü pano yerleşim krokisi çizilir; elektromanyetik parazitlere karşı güç/sinyal kabloları ayrılır, ekranlı kablo topraklanır ve endüktif bobinlere sönümleyici eklenir.",
+      "detailedExplanation": "Standartlara uygun bir PLC kontrol panosu üç temel teknik dokümanla kurulur: (1) Güç Şeması: 3 fazlı şebeke girişi, ana şalter, güç sigortaları, kontaktör ana kontakları, aşırı akım termik rölesi ve motor bağlantılarını gösterir. (2) Kumanda (Kontrol) Şeması: 24 VDC güç kaynağı, PLC giriş/çıkış klemensleri, butonlar, sensörler, ara röleler ve kontaktör bobinlerini (A1–A2) tanımlar. (3) Pano Yerleşim Krokisi: Tüm şalt malzemelerinin, kablo kanallarının, DIN raylarının, PLC ve genişleme modüllerinin pano montaj plakası üzerindeki fiziksel konumlarını IEC sembolleriyle belirtir. PLC panolarında besleme iki şekilde yapılabilir: Dahili besleme (bazı 220 VAC beslemeli PLC'lerin kendi üzerindeki düşük akımlı 24 VDC sensör besleme çıkışını kullanmak) veya Harici besleme (çok sayıda sensör, röle ve genişleme modülü için ayrı bir 24 VDC SMPS güç kaynağı kullanmak — endüstride kararlılık için harici SMPS tercih edilir). Elektromanyetik uyumluluk (EMC) ve gürültü önleme kuralları kritik önem taşır: Yüksek akımlı AC güç kabloları ile 24 VDC dijital/analog sinyal kabloları kesinlikle aynı kanaldan geçirilmez, ayrı kanallarda tutulur ve kesişmeleri gerekirse 90° dik açıyla kesiştirilir. Uzun saha sensör ve analog kabloları ekranlı (blendajlı) seçilir ve ekran örgüsü uygun şekilde topraklanır. Kontaktör bobini, selenoid valf gibi endüktif yükler kesildiğinde oluşan yüksek gerilimli zıt EMK darbelerinin PLC çıkışlarını bozmaması ve parazit yaymaması için DC bobinlere paralel ters diyot (serbest geçiş diyodu), AC bobinlere ise RC filtre veya varistör (VDR) bağlanır.",
+      "bulletPoints": [
+        "Pano proje sırası: 1) Güç şeması → 2) Kumanda şeması → 3) IEC sembollü pano yerleşim krokisi.",
+        "Harici 24 VDC SMPS güç kaynağı, sensör ve röle sayısı fazla olan panolarda PLC dahili beslemesinin aşırı yüklenmesini önler.",
+        "Gürültü (EMC) kuralı: AC güç kabloları ile DC/analog sinyal kabloları farklı kablo kanallarından geçirilir.",
+        "Uzun saha ve analog kabloları ekranlı (blendajlı) seçilir ve ekran topraklaması yapılır.",
+        "Endüktif yük (bobin/valf) zıt EMK koruması: DC bobinlerde ters diyot, AC bobinlerde RC filtre veya varistör kullanılır."
+      ],
+      "examTip": "Endüktif bobinlerde zıt EMK'yı bastırmak için DC devrede ters diyot, AC devrede RC filtre veya varistör kullanıldığını ve güç ile sinyal kablolarının neden ayrı kanallardan çekildiğini kesin bil.",
+      "commonMistakes": [
+        "4–20 mA analog sensör kablosunu 3 fazlı motor sürücü çıkış kablosuyla aynı plastik kablo kanalından yan yana çekmek (şiddetli parazit ve yanlış ölçüm oluşur).",
+        "DC selenoid valf bobinine ters diyot takmadan doğrudan PLC transistör çıkışından sürmek (kesim anındaki zıt EMK gerilim darbesi PLC çıkış transistörünü yakabilir)."
+      ],
+      "realWorldExample": "Bir dolum makinesi panosunda sağ taraftaki kablo kanalından 380 VAC motor güç kabloları, sol taraftaki kanaldan ise 24 VDC PNP sensör ve ekranlı 4–20 mA analog kablolar geçirilerek hem PLC hatalı tetiklenmeleri hem de analog dalgalanmalar tamamen önlenir.",
+      "textDiagram": "ENDÜKTİF YÜK ZIT EMK KORUMA BAĞLANTILARI\n    DC Bobin (Ters Diyot)                  AC Bobin (RC Filtre / Varistör)\n  +24V ----+----[ Bobin ]----+---- 0V     L1 ----+----[ Bobin ]----+---- N\n           |                 |                   |                 |\n           +----|<|----------+                   +---[ R ]-[ C ]---+\n             (Katot +24V'a)                        (veya Varistör)"
+    },
+    {
+      "heading": "PLC Girişine Sensör Bağlantıları (PNP/NPN) ve Genişleme Modülleri",
+      "coreIdea": "PLC dijital girişlerinin ortak ucu (1M) 0 V'a bağlandığında PNP sensörlerle, +24 V'a bağlandığında NPN sensörlerle çalışır; giriş-çıkış veya haberleşme yetersiz kaldığında CPU yanına genişleme modülleri eklenir.",
+      "detailedExplanation": "PLC dijital giriş kartlarında her giriş kanalı dahili bir optokuplör üzerinden CPU'ya yalıtımlı bağlanır ve giriş grubunun bir ortak ucu (ör. `1M`) bulunur. Bu ortak uç, panoda hangi tip sensör kullanılacağını belirler: (1) PNP Sensör Bağlantısı (Sinking PLC Girişi — Avrupa/Türkiye standardı): PLC giriş ortak ucu `1M`, 24 VDC güç kaynağının negatif (`0 V / M`) ucuna bağlanır. PNP sensör algıladığında siyah (BK) ucundan `+24 V` gönderdiği için akım girişten `1M` yönüne akarak optokuplörü tetikler. (2) NPN Sensör Bağlantısı (Sourcing PLC Girişi): PLC giriş ortak ucu `1M`, `+24 V` ucuna bağlanır; NPN sensör algıladığında siyah (BK) ucunu `0 V`'a çekerek akımı tamamlar. Tek bir `1M` grubunda hem PNP hem NPN sensör karıştırılamaz. Bir otomasyon projesinde CPU üzerindeki yerleşik dijital/analog I/O sayısı veya haberleşme portu yetersiz kaldığında PLC'nin sağ/sol yan rayına **genişleme modülleri** takılır: Dijital giriş/çıkış modülleri (DI, DO, DI/DO), Analog giriş/çıkış modülleri (AI, AQ — ör. basınç transmiteri ve sürücü hız referansı için), termokupl/RTD özel sıcaklık modülleri ve haberleşme modülleri (CM/CP — RS485 Modbus RTU, Profibus, Profinet). Modül eklendikten sonra programlama yazılımında donanım konfigürasyonu (Hardware Configuration) güncellenip PLC'ye indirilmeden yeni giriş/çıkış adresleri çalışmaz.",
+      "bulletPoints": [
+        "PNP sensör bağlantısı: PLC `1M` ortak ucu `0 V`'a bağlanır; sensör siyah çıkışı algılamada `+24 V` verir.",
+        "NPN sensör bağlantısı: PLC `1M` ortak ucu `+24 V`'a bağlanır; sensör siyah çıkışı algılamada `0 V` çeker.",
+        "Aynı ortak ucu (`1M`) paylaşan giriş grubuna hem PNP hem NPN sensör aynı anda doğrudan bağlanamaz.",
+        "Genişleme modülü türleri: Dijital (DI/DO), Analog (AI/AQ), Sıcaklık (RTD/TC) ve Haberleşme (RS485/Profibus/Ethernet).",
+        "Fiziksel olarak takılan her genişleme modülü, yazılımda donanım konfigürasyonuna (HW Config) eklenip derlenmelidir."
+      ],
+      "examTip": "`1M` ortak ucunun PNP bağlantıda 0 V'a, NPN bağlantıda +24 V'a bağlandığını ve genişleme modülü eklendiğinde yazılım donanım konfigürasyonunun güncellenmesi gerektiğini unutma.",
+      "commonMistakes": [
+        "Genişleme modülünü DIN rayına takıp yan konnektörünü birleştirdikten sonra yazılımda donanım konfigürasyonuna eklemeden doğrudan adres kullanmaya çalışmak (CPU hata/ERROR LED'i yakar).",
+        "Aynı `1M` grubunda bir girişe PNP, yanındaki girişe NPN sensör bağlamak."
+      ],
+      "realWorldExample": "Başlangıçta 8 giriş / 6 çıkışlı kompakt bir PLC ile kurulan hidrofor panosuna 4 adet ek seviye sensörü ve 2 adet analog basınç transmiteri eklenmesi gerektiğinde CPU'nun sağına bir DI/DO modülü ve bir AI2 analog giriş modülü takılarak sistem yeni PLC almadan genişletilir."
+    },
+    {
+      "heading": "Ethernet TCP/IPv4 Ağ Yapılandırması, Simülasyon, Yükleme ve Çoklu Pompa Uygulaması",
+      "coreIdea": "Bilgisayar ile PLC Ethernet üzerinden haberleşmek için aynı alt ağda (ör. `192.168.0.xxx` / `255.255.255.0`) farklı son oktet IP adreslerine sahip olmalıdır; program önce simülatörde test edilir, ardından PLC'ye yüklenip yedeklenir.",
+      "detailedExplanation": "Modern PLC'ler program yükleme, çevrim içi (online) izleme ve SCADA/HMI haberleşmesi için standart Ethernet (RJ45) arayüzü kullanır. Bilgisayarın PLC'ye bağlanabilmesi için ağ bağdaştırıcısının TCP/IPv4 ayarları el ile yapılandırılır: Bilgisayar ve PLC aynı ağ grubunda (aynı ilk üç oktet, ör. `192.168.0.xxx`) ve aynı alt ağ maskesinde (`255.255.255.0`) olmalı, ancak son oktetleri kesinlikle birbirinden farklı olmalıdır (örneğin PLC IP: `192.168.0.1`, Bilgisayar IP: `192.168.0.10`; aynı IP verilirse IP çakışması oluşur ve haberleşme sağlanamaz). Program geliştirme sürecinde önce giriş/çıkışların anlamlı isimlendirildiği **PLC Etiket Tablosu (Tag Table)** oluşturulur (ör. `Basinc_Transmiteri -> %IW64`, `Pompa1 -> %Q0.0`, `Pompa2 -> %Q0.1`). Yazılan Ladder programı sahadaki makineye yüklenmeden önce yazılım içi **Simülatör (PLCSIM)** üzerinde tüm senaryolar ve emniyet koşulları denenerek doğrulanır. Ardından program PLC'ye indirilir (Download to device), çevrim içi izleme (Go Online / Monitoring) ile giriş-çıkış akışı gözlenir ve çalışan güncel projenin mutlaka bilgisayara/harici ortama **yedeklemesi (Upload / Archive)** alınır. Ders kitabındaki çoklu pompa uygulamasında `%IW64` analog girişinden okunan hat basıncı belirli eşiklerin altına düştüğünde sırayla 1., 2. ve 3. pompalar devreye girer; basınç hedef değere ulaştığında pompalar kademeli olarak devreden çıkar.",
+      "bulletPoints": [
+        "Ethernet TCP/IPv4 kuralı: Aynı alt ağ (`192.168.0.xxx`) ve aynı maske (`255.255.255.0`), fakat PLC ile PC için FARKLI son oktet.",
+        "PLC Etiket Tablosu (Tag Table), `%I0.0`, `%Q0.0`, `%IW64` gibi ham adresleri okunabilir isimlerle eşleştirir.",
+        "Simülatör testi, hatalı bir mantığın gerçek motorda veya makinede hasar oluşturmasını yükleme öncesinde önler.",
+        "Çalışan her PLC projesinin bakım ve arıza durumunda hızlı geri dönüş için mutlaka bilgisayara yedeklenmesi gerekir.",
+        "Çoklu pompa uygulamasında basınç transmiteri (`%IW64`) değerine göre pompalar kademeli olarak devreye alınıp çıkarılır."
+      ],
+      "examTip": "PLC (`192.168.0.1`) ile bilgisayarın (`192.168.0.10`) IP adresi ve alt ağ maskesi (`255.255.255.0`) kuralını — ilk üç oktet aynı, son oktet farklı — kesin bil.",
+      "commonMistakes": [
+        "Bilgisayarın IP adresini PLC'nin IP adresiyle birebir aynı (`192.168.0.1`) yazıp IP çakışması yüzünden PLC'ye bağlanamamak.",
+        "Sahada çalışan bir PLC'de revizyon yaptıktan sonra projenin güncel yedeğini almayı unutmak."
+      ],
+      "realWorldExample": "Bir tesisat hidrofor panosunda bakım teknisyeni dizüstü bilgisayarını `192.168.0.20 / 255.255.255.0` IP'sine ayarlayarak `192.168.0.1` IP'li PLC'ye Ethernet kablosuyla bağlanır, `%IW64` basınç okumasını çevrim içi izleyip 2. pompa devreye girme eşiğini revize eder ve projenin yedeğini arşivler.",
+      "codeExample": "// Çoklu Pompa PLC Etiket Tablosu (Tag Table) ve Ağ Ayarı Özeti\n// -------------------------------------------------------------\n// Ağ Yapılandırması (TCP/IPv4):\n//   PLC IP        : 192.168.0.1   | Alt Ağ Maskesi: 255.255.255.0\n//   Bilgisayar IP : 192.168.0.10  | Alt Ağ Maskesi: 255.255.255.0\n//\n// Etiket Adı            | Adres  | Veri Tipi | Açıklama\n// ----------------------|--------|-----------|---------------------------\n// Start_Oto             | %I0.0  | Bool      | Otomatik çalışma başlat\n// Stop_NC               | %I0.1  | Bool      | Fiziksel NC durdurma\n// Basinc_Transmiteri    | %IW64  | Int       | 0-10 bar analog basınç\n// Pompa_1               | %Q0.0  | Bool      | 1. Hidrofor pompası\n// Pompa_2               | %Q0.1  | Bool      | 2. Destek pompası"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "PLC (Programlanabilir Lojik Kontrolör)",
+      "definition": "Endüstriyel makineleri ve prosesleri sensör girişlerine göre programlanmış mantıkla gerçek zamanlı kontrol eden mikroişlemci tabanlı cihazdır."
+    },
+    {
+      "term": "Tarama Çevrimi (Scan Cycle)",
+      "definition": "PLC CPU'sunun sırasıyla girişleri okuduğu, kullanıcı programını yürüttüğü ve çıkışları güncellediği sürekli tekrarlanan çalışma döngüsüdür."
+    },
+    {
+      "term": "Ladder Diyagramı (LD / LAD)",
+      "definition": "IEC 61131-3 standardında yer alan, klasik elektrik kumanda şemalarına benzeyen kontak ve bobin tabanlı grafiksel PLC programlama dilidir."
+    },
+    {
+      "term": "Transistör Çıkışlı PLC",
+      "definition": "Yalnızca DC yükleri (tipik ~0,5 A) mekanik aşınma olmadan çok yüksek hızda anahtarlayabilen yarı iletken çıkışlı PLC tipidir."
+    },
+    {
+      "term": "Röle Çıkışlı PLC",
+      "definition": "Mekanik kontaklarıyla hem AC hem DC yükleri (tipik ~2 A) doğrudan sürebilen ancak anahtarlama hızı ve kontak ömrü sınırlı PLC tipidir."
+    },
+    {
+      "term": "Zıt EMK Koruması (Ters Diyot / RC Filtre)",
+      "definition": "Kontaktör veya valf bobinlerinin enerjisi kesildiğinde oluşan yüksek gerilim darbelerini bastırarak PLC çıkışlarını koruyan bastırma elemanıdır."
+    },
+    {
+      "term": "Genişleme Modülü",
+      "definition": "PLC CPU'sunun mevcut dijital/analog giriş-çıkış veya haberleşme kapasitesi yetmediğinde yanına eklenen ilave donanım birimidir."
+    },
+    {
+      "term": "PLC Etiket Tablosu (Tag Table)",
+      "definition": "`%I0.0`, `%Q0.0`, `%IW64` gibi fiziksel PLC bellek adreslerine anlamlı sembolik isimlerin ve veri tiplerinin atandığı tablodur."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "PLC'nin tarama çevrimi (scan cycle) hangi üç temel adımdan oluşur?",
+      "back": "1) Fiziksel girişleri oku → 2) Kullanıcı programını (Network 1'den sona) işle → 3) Fiziksel çıkışları güncelle."
+    },
+    {
+      "front": "Transistör çıkışlı ve röle çıkışlı PLC arasındaki temel farklar nelerdir?",
+      "back": "Transistör çıkış sadece DC (~0,5 A), çok hızlı ve uzun ömürlüdür (büyük yükte ara röle gerekir). Röle çıkış AC/DC (~2 A) doğrudan sürer ama yavaştır ve mekanik ömrü sınırlıdır."
+    },
+    {
+      "front": "IEC 61131-3 standardındaki 5 PLC programlama dili nelerdir?",
+      "back": "LD (Ladder/Merdiven), FBD (Fonksiyon Blok), SFC (Ardışık Fonksiyon Akışı), ST (Yapısal Metin) ve IL (Komut Listesi)."
+    },
+    {
+      "front": "Fiziksel olarak NC (Normalde Kapalı) bağlanan bir Stop butonu, PLC Ladder programında neden NO (`| |`) kontak olarak yazılır?",
+      "back": "Normalde NC butondan sürekli 1 gelir ve yazılımdaki NO kontak kapalı durur; butona basılınca veya kablo kopunca giriş 0'a düşer ve sistem arıza-emniyetli (fail-safe) olarak durur."
+    },
+    {
+      "front": "Pano içi gürültü ve zıt EMK'yı önlemek için DC ve AC endüktif bobinlere paralel ne bağlanır?",
+      "back": "DC bobinlere paralel ters diyot (serbest geçiş diyodu), AC bobinlere ise RC filtre veya varistör bağlanır."
+    },
+    {
+      "front": "PLC dijital giriş ortak ucu (`1M`) PNP sensör için nereye, NPN sensör için nereye bağlanır?",
+      "back": "PNP sensör için `1M` ucu `0 V` (–) hattına; NPN sensör için `1M` ucu `+24 V` (+) hattına bağlanır."
+    },
+    {
+      "front": "PLC'nin IP adresi `192.168.0.1` ve alt ağ maskesi `255.255.255.0` ise bilgisayara verilebilecek geçerli bir IP adresi ne olmalıdır?",
+      "back": "İlk üç oktet aynı, son oktet farklı olmalıdır; örneğin `192.168.0.10` (alt ağ maskesi yine `255.255.255.0`)."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Transistör çıkışlı bir PLC'nin çıkışı doğrudan 220 VAC kontaktör bobinine bağlanabilir.",
+      "isTrue": false,
+      "explanation": "Yanlış. Transistör çıkışlar yalnızca düşük akımlı (~0,5 A) DC yükler içindir; 220 VAC kontaktör bobini için 24 VDC arayüz (ara) rölesi kullanılmalıdır."
+    },
+    {
+      "statement": "Fiziksel stop butonu sahada NC bağlandığında, Ladder programında arıza-emniyetli çalışma için NO (`| |`) kontak olarak yazılır.",
+      "isTrue": true,
+      "explanation": "Doğru. Sahada NC butondan normalde lojik 1 geldiği için yazılımdaki NO kontak iletime geçer; butona basıldığında veya kablo koptuğunda 0 olup sistemi durdurur."
+    },
+    {
+      "statement": "PLC panolarında 380 VAC motor güç kabloları ile 24 VDC analog sensör kabloları yer kazanmak için aynı kablo kanalından çekilmelidir.",
+      "isTrue": false,
+      "explanation": "Yanlış. Elektromanyetik gürültüyü önlemek için güç kabloları ve sinyal kabloları kesinlikle ayrı kanallardan geçirilmeli, uzun sinyal kabloları ekranlı ve topraklı olmalıdır."
+    },
+    {
+      "statement": "Ethernet üzerinden PLC'ye bağlanacak bilgisayarın IP adresi, PLC ile aynı alt ağda ancak son okteti farklı olacak şekilde ayarlanmalıdır.",
+      "isTrue": true,
+      "explanation": "Doğru. Örneğin PLC `192.168.0.1` ise bilgisayar `192.168.0.10` (maske `255.255.255.0`) yapılmalıdır; aynı IP verilirse çakışma olur."
+    },
+    {
+      "statement": "PLC'nin yanına dijital veya analog genişleme modülü eklendiğinde yazılımda donanım konfigürasyonu yapmaya gerek yoktur.",
+      "isTrue": false,
+      "explanation": "Yanlış. Eklenen her genişleme modülü yazılımın donanım konfigürasyonuna (HW Config) tanımlanıp PLC'ye yüklenmelidir."
+    },
+    {
+      "statement": "Ladder (LD) programında CPU her tarama çevriminde networkleri yukarıdan aşağıya ve soldan sağa doğru sırayla işler.",
+      "isTrue": true,
+      "explanation": "Doğru. PLC CPU'su girişleri okuduktan sonra Ladder ağlarını sıralı olarak yukarıdan aşağı ve soldan sağa değerlendirir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "PLC CPU'sunun girişleri okuyup programı işlediği ve çıkışları güncellediği sürekli çalışma döngüsüne ____ çevrimi (saykıl) denir.",
+      "answer": "tarama",
+      "acceptableAnswers": ["tarama", "Tarama", "scan", "Scan"],
+      "hint": "İngilizcesi 'scan cycle' olan döngü.",
+      "explanation": "Tarama çevrimi (scan cycle), PLC'nin milisaniyeler içinde tekrarladığı Giriş → Program → Çıkış döngüsüdür."
+    },
+    {
+      "prompt": "IEC 61131-3 standardında klasik röle kumanda şemalarına benzeyen grafiksel merdiven programlama dilinin kısaltması ____ (veya LAD) şeklindedir.",
+      "answer": "LD",
+      "acceptableAnswers": ["LD", "ld", "LAD", "Ladder"],
+      "hint": "Ladder Diagram kelimelerinin baş harfleri.",
+      "explanation": "LD (Ladder Diagram), kontak ve bobin sembolleriyle yazılan en yaygın PLC programlama dilidir."
+    },
+    {
+      "prompt": "PNP tipi sensörleri PLC dijital girişlerine bağlarken giriş grubunun ortak ucu olan `1M` terminali güç kaynağının ____ (–) hattına bağlanır.",
+      "answer": "0 V",
+      "acceptableAnswers": ["0 V", "0V", "eksi", "negatif", "M"],
+      "hint": "24 VDC beslemenin negatif referans ucu.",
+      "explanation": "PNP sensör +24 V verdiğinden akımın optokuplörden geçip tamamlanması için `1M` ucu 0 V'a bağlanır."
+    },
+    {
+      "prompt": "DC kontaktör veya selenoid valf bobinlerinin enerjisi kesildiğinde oluşan zıt EMK gerilim darbesini bastırmak için bobine paralel ____ diyot bağlanır.",
+      "answer": "ters",
+      "acceptableAnswers": ["ters", "Ters", "serbest geçiş", "flyback", "koruma"],
+      "hint": "Katodu +24 V tarafına bakan bastırma diyodu.",
+      "explanation": "Ters (flyback) diyot, bobin enerjisi kesildiğinde endüklenen ters gerilimi kendi üzerinden kısa devre ederek PLC çıkışını korur."
+    },
+    {
+      "prompt": "PLC'de basınç transmiteri gibi 16-bit bir analog giriş kanalını adreslerken `%I0.0` yerine ____ (Word) formatında örneğin `%IW64` yazılır.",
+      "answer": "%IW",
+      "acceptableAnswers": ["%IW", "IW", "IW64", "%IW64", "Word"],
+      "hint": "Input Word kısaltması.",
+      "explanation": "Analog kanallar tek bit değil 16-bit tam sayı (Word) taşıdığı için `%IW` (Input Word) olarak adreslenir."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "Transistör Çıkış", "right": "Yalnızca DC (~0,5 A), çok hızlı ve mekanik aşınmasız çıkış", "hint": "Ara röle gerekebilir" },
+    { "left": "Röle Çıkış", "right": "Hem AC hem DC (~2 A) sürebilen mekanik kontaklı çıkış", "hint": "Yavaş anahtarlama" },
+    { "left": "LD (Ladder)", "right": "Network yapılı, klasik kumanda şemasına benzeyen grafiksel dil", "hint": "IEC 61131-3" },
+    { "left": "ST (Structured Text)", "right": "Üst düzey metin tabanlı (IF/FOR) IEC 61131-3 dili", "hint": "Pascal/C benzeri" },
+    { "left": "Ekranlı (Blendajlı) Kablo", "right": "Uzun saha ve analog hatları elektromanyetik parazitten korur", "hint": "Ekranı topraklanır" },
+    { "left": "Ters Diyot / RC Filtre", "right": "Endüktif bobin kesimindeki zıt EMK darbesini bastırır", "hint": "DC diyot, AC RC" }
+  ],
+  "quickCheck": [
+    {
+      "question": "Yüksek frekansta darbe (PTO/PWM) üreterek step motor sürmek isteyen bir mühendis hangi PLC çıkış tipini seçmelidir?",
+      "options": [
+        "Röle çıkışlı PLC",
+        "Transistör çıkışlı PLC",
+        "Termik röleli PLC",
+        "Mekanik zaman saatli çıkış"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mekanik röle kontakları kilohertz mertebesinde anahtarlama yapamaz ve kısa sürede bozulur; yüksek hızlı darbe üretimi için yalnızca transistör çıkışlı PLC uygundur."
+    },
+    {
+      "question": "Bir otomasyon panosunda acil stop butonu sahada NC (Normalde Kapalı) olarak `%I0.1` girişine bağlanmıştır. Butona basılmadığı normal çalışma hâlinde `%I0.1` girişinin lojik durumu ve Ladder'da yazılması gereken kontak tipi nedir?",
+      "options": [
+        "Lojik 0 — Ladder'da NC (`|/|`) kontak",
+        "Lojik 1 — Ladder'da NO (`| |`) kontak",
+        "Lojik 1 — Ladder'da NC (`|/|`) kontak",
+        "Lojik 0 — Ladder'da NO (`| |`) kontak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sahada NC butondan normalde sürekli +24 V (lojik 1) gelir. Yazılımda NO (`| |`) kontak yazılırsa normalde iletimde olur; butona basıldığında veya kablo koptuğunda lojik 0'a düşüp devreyi keser."
+    },
+    {
+      "question": "PLC'nin IP adresi `192.168.0.1` ve alt ağ maskesi `255.255.255.0` olarak ayarlıdır. Program yüklemek için bilgisayara verilen aşağıdaki IP adreslerinden hangisiyle PLC'ye sorunsuz bağlanılır?",
+      "options": [
+        "192.168.0.1",
+        "192.168.1.10",
+        "192.168.0.25",
+        "10.0.0.25"
+      ],
+      "correctIndex": 2,
+      "explanation": "`255.255.255.0` maskesinde ilk üç oktet aynı (`192.168.0`) ve son oktet PLC'den farklı (`25 ≠ 1`) olmalıdır. `192.168.0.1` IP çakışması yapar, diğerleri farklı alt ağdadır."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi uluslararası IEC 61131-3 standardında tanımlı 5 PLC programlama dilinden biri DEĞİLDİR?",
+      "options": [
+        "LD (Ladder Diagram)",
+        "FBD (Function Block Diagram)",
+        "ST (Structured Text)",
+        "HTML (HyperText Markup Language)"
+      ],
+      "correctIndex": 3,
+      "explanation": "IEC 61131-3 beş dili LD, FBD, SFC, ST ve IL'dir; HTML web sayfası işaretleme dilidir."
+    },
+    {
+      "question": "PLC panosunda 24 VDC beslemeli bir selenoid valf bobini PLC çıkışından kapatıldığı anda oluşan yüksek zıt EMK gerilim sıçramasını sönümlemek için bobine paralel ne bağlanır?",
+      "options": [
+        "Ters polarize edilmiş koruma diyodu (katot +24 V'a)",
+        "10 A bıçaklı sigorta",
+        "Düz polarize LED lamba",
+        "Kapasitif yakınlık sensörü"
+      ],
+      "correctIndex": 0,
+      "explanation": "DC endüktif bobinlerde enerji kesildiğinde zıt kutuplu yüksek gerilim endüklenir; paralel ters diyot (flyback diyodu) bu enerjiyi güvenle sönümler."
+    },
+    {
+      "question": "Bir PLC panosunda mevcut 24 VDC dahili sensör beslemesi 300 mA kapasitelidir; ancak sahada her biri 50 mA çeken 10 adet sensör ve 4 adet 24 VDC ara röle (toplam >600 mA) bağlanacaktır. Doğru pano tasarım kararı hangisidir?",
+      "options": [
+        "Tüm sensörleri yine de PLC dahili 300 mA çıkışına bağlamak",
+        "Yeterli akım kapasitesine sahip harici 24 VDC SMPS güç kaynağı eklemek",
+        "Sensörleri 220 VAC şebekeye bağlamak",
+        "Sensörlerin yarısını sökmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dahili sensör beslemesinin akım sınırı aşıldığında gerilim çöker veya PLC korumaya geçer; bu durumda harici bir 24 VDC SMPS güç kaynağı kullanılmalıdır."
+    },
+    {
+      "question": "PLC'nin tarama çevriminin (scan cycle) doğru işlem sırası aşağıdakilerden hangisidir?",
+      "options": [
+        "Çıkışları yaz → Programı işle → Girişleri oku",
+        "Programı işle → Çıkışları yaz → Girişleri oku",
+        "Girişleri oku → Programı işle → Çıkışları güncelle",
+        "Girişleri oku → Çıkışları güncelle → Programı işle"
+      ],
+      "correctIndex": 2,
+      "explanation": "PLC her çevrimde önce tüm fiziksel girişlerin anlık fotoğrafını okur, ardından kullanıcı programını işler ve en sonunda hesaplanan çıkış durumlarını fiziksel terminallere yazar."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir PLC kontrol panosunun projelendirme, montaj ve devreye alma sürecini doğru sıraya diziniz.",
+      "items": [
+        "Güç şemasını, kumanda şemasını ve IEC sembollü pano yerleşim krokisini hazırla",
+        "DIN rayları, ayrı güç/sinyal kablo kanalları, harici 24 VDC kaynak, PLC ve şalt elemanlarını panoya monte et",
+        "Güç ve kumanda kablolamasını yapıp endüktif bobinlere zıt EMK sönümleyici ve analog hatlara ekranlı topraklama uygula",
+        "Etiket tablosunu ve Ladder programını hazırlayıp önce yazılım içi simülatörde tüm emniyet senaryolarını test et",
+        "PC ve PLC TCP/IPv4 ayarlarını eşleştirip programı PLC'ye yükle, sahada çevrim içi doğrula ve projenin yedeğini al"
+      ],
+      "explanation": "Profesyonel pano akışı tasarım → mekanik montaj → EMC kurallı kablolama → simülasyon testi → Ethernet yükleme ve yedekleme sırasıyla ilerler."
+    },
+    {
+      "prompt": "Bilgisayarı Ethernet kablosuyla `192.168.0.1` IP'li PLC'ye bağlayıp programı yedekleme adımlarını sıraya diziniz.",
+      "items": [
+        "Bilgisayar ile PLC arasına Ethernet (RJ45) kablosunu bağla ve PLC'ye enerji ver",
+        "Windows Ağ Bağlantıları'ndan TCP/IPv4 özelliklerini açıp bilgisayara `192.168.0.10` IP ve `255.255.255.0` maske ata",
+        "PLC programlama yazılımında 'Accessible Devices' (Erişilebilir Cihazlar) taramasıyla `192.168.0.1` CPU'yu bul",
+        "Cihazla çevrim içi (Online) bağlantı kurarak donanım ve yazılım durumunun yeşil/uyumlu olduğunu gör",
+        "Çalışan projeyi 'Upload / Archive' işlemiyle bilgisayara ve yedekleme ortamına kaydet"
+      ],
+      "explanation": "Fiziksel bağlantı → aynı alt ağda farklı IP ayarı → cihaz tarama → çevrim içi doğrulama → yedek alma sırası izlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Fiziksel NC Stop Butonuna Basılmadan Motorun Hiç Çalışmaması",
+      "scenario": "Bir öğrenci, konveyör kumandası için fiziksel olarak NC (Normalde Kapalı) olan kırmızı stop butonunu PLC'nin `%I0.1` girişine bağlamış ve panoya enerji verdiğinde `%I0.1` giriş LED'inin sürekli yandığını görmüştür. Ancak Ladder programında start butonuna (`%I0.0`) bastığı hâlde motor çıkışı (`%Q0.0`) hiç aktif olmamaktadır. İncelendiğinde öğrencinin Ladder diyagramında `%I0.1` stop kontağını normalde kapalı `|/|` olarak çizdiği fark edilmiştir.",
+      "question": "Motorun hiç çalışmamasının sebebi nedir ve program nasıl düzeltilmelidir?",
+      "options": [
+        "Fiziksel NC butondan sürekli lojik 1 geldiği için Ladder'daki `|/|` (NC) kontak açılıp akışı kesmektedir; yazılımdaki `%I0.1` kontağı `| |` (NO) olarak değiştirilmelidir",
+        "Stop butonuna basılı tutulurken aynı anda start butonuna basılması yeterlidir, program doğrudur",
+        "PLC'nin `1M` ucu +24 V yerine 220 VAC'ye bağlanmalıdır",
+        "Tarama çevrimi süresi çok kısa olduğu için `TON` zamanlayıcı eklenmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sahada NC bağlanan stop butonu normal durumda PLC girişine 1 verir; yazılımda `|/|` (NC) kullanılırsa 1'in tersi 0 olur ve devre açılır. Yazılımda `| |` (NO) kullanıldığında normalde iletim sağlanır, butona basıldığında veya kablo koptuğunda 0 olup motor durur."
+    },
+    {
+      "title": "Pompa Kontaktörü Kapanırken PLC Analog Basınç Okumasının Sıçraması",
+      "scenario": "Çoklu pompa hidrofor panosunda 2. pompa kontaktörü devreden çıktığı her anda `%IW64` basınç transmiteri okuması bir anlığına 3 bar'dan 9 bar'a fırlamakta, bu yüzden PLC tüm pompaları hatalı biçimde durdurmaktadır. Panoda incelendiğinde 4–20 mA transmiter kablosunun ekransız çekildiği, 3 fazlı motor kablolarıyla aynı kanalda yürüdüğü ve 220 VAC kontaktör bobinlerinde RC sönümleyici bulunmadığı görülmüştür.",
+      "question": "Bu gürültü kaynaklı arızayı kalıcı olarak gidermek için hangi önlemler birlikte uygulanmalıdır?",
+      "options": [
+        "Analog basınç kablosu ekranlı (blendajlı) ve topraklı olarak ayrı sinyal kanalına alınmalı, AC kontaktör bobinlerine paralel RC filtre/varistör eklenmelidir",
+        "Basınç transmiteri 4–20 mA yerine 0–5 V çıkışa çevrilip motor kablosuna daha sıkı sarılmalıdır",
+        "PLC'nin IP adresi `192.168.0.1`'den `192.168.0.2`'ye değiştirilmelidir",
+        "Tüm kontaktörler sökülüp 3 fazlı pompalar doğrudan PLC transistör çıkışına bağlanmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "AC kontaktör bobinleri kesilirken yüksek frekanslı zıt EMK paraziti yayar ve aynı kanalda yürüyen ekransız analog kabloya endüklenir. Güç/sinyal ayrımı, topraklı ekranlı kablo ve bobin RC/varistör bastırıcıları bu paraziti tamamen ortadan kaldırır."
+    }
+  ]
+}

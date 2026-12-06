@@ -1,0 +1,406 @@
+{
+  "id": "12-elektrik-elektronik-temel-robotik-uygulamalar-u3",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Temel Robotik Uygulamalar",
+  "subjectSlug": "temel-robotik-uygulamalar",
+  "unitNumber": 3,
+  "title": "Mikrodenetleyici Programlama",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Temel Robotik Uygulamalar 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TEMEL ROBOTİK UYGULAMALAR_11-12 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "64-101",
+    "chapter": "3. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Programlama Dilleri (Düşük-Orta-Yüksek) ve Derlenen / Yorumlanan Çalıştırma",
+      "coreIdea": "Mikrodenetleyici dilleri donanıma yakınlıklarına göre düşük (Assembly), orta (C/C++/JAL) ve yüksek (Python/MicroPython/BASIC); çalıştırma biçimlerine göre ise derlenen ve yorumlanan olarak sınıflandırılır.",
+      "detailedExplanation": "Mikrodenetleyicilerin görev yapabilmesi için CPU'nun anlayacağı ikili (0 ve 1) makine koduna çevrilmiş bir programa ihtiyaç vardır. Bu programların yazıldığı diller üç seviyeye ayrılır: (1) Düşük Seviyeli Dil (Assembly): İşlemci mimarisine doğrudan bağlıdır; en yüksek hızı, en verimli bellek kullanımını ve en ayrıntılı donanım kontrolünü sunar ancak yazımı zordur ve başka bir mikrodenetleyici ailesine taşınması neredeyse imkânsızdır (motor kontrolü, bootloader ve zamanlama kritik işler). (2) Orta Seviyeli Diller (C, C++, JAL): Donanıma doğrudan erişim ile kod okunabilirliği/taşınabilirliği arasında en iyi dengeyi kurar; derleyiciyle makine koduna çevrilir ve küçük değişikliklerle farklı işlemcilere taşınabilir. Bu nedenle gömülü sistemlerde ve robotikte en yaygın tercih C/C++'tır. (3) Yüksek Seviyeli Diller (Python, MicroPython, gömülü JavaScript, BASIC ve görsel blok ortamları): İnsan diline en yakındır, otomatik bellek yönetimi ve zengin kütüphane desteği sunar ancak genellikle daha yavaş çalışır ve daha fazla RAM tüketir. Çalıştırma yöntemi açısından ise 'Derlenen Diller' (Assembly, C, C++, JAL) çalıştırılmadan önce bir derleyici tarafından bütünüyle makine koduna dönüştürülür (yüksek hız, düşük bellek kullanımı); 'Yorumlanan Diller' (Python, MicroPython, JavaScript, BASIC) ise bir yorumlayıcı veya sanal makine tarafından çalışma anında satır satır işlenir (kolay hata ayıklama ve yüksek taşınabilirlik, ancak daha düşük hız ve yüksek RAM tüketimi).",
+      "bulletPoints": [
+        "Assembly (düşük seviye): En yüksek hız ve donanım kontrolü, en düşük taşınabilirlik, zor yazım.",
+        "C / C++ / JAL (orta seviye, derlenen): Robotik ve gömülü sistemlerde performans-taşınabilirlik dengesi nedeniyle standart seçim.",
+        "Python / MicroPython / BASIC (yüksek seviye, yorumlanan): Kolay söz dizimi, otomatik bellek yönetimi, hızlı prototipleme.",
+        "Derlenen diller önceden makine koduna çevrilir (hızlı); yorumlanan diller çalışırken satır satır işlenir (esnek, daha yavaş).",
+        "Dilin seviyesi ile çalıştırma yöntemi farklı kavramlardır; bir projede hız, bellek ve geliştirme kolaylığına göre seçim yapılır."
+      ],
+      "examTip": "Seviye ve çalıştırma ayrımını tablo gibi bil: Düşük = Assembly (derlenen), Orta = C/C++/JAL (derlenen), Yüksek = Python/MicroPython/BASIC (yorumlanan). 'Yorumlanan diller önceden tamamen makine koduna çevrilir' ifadesi YANLIŞTIR!",
+      "commonMistakes": [
+        "Python'un çalıştırılmadan önce tamamen makine koduna derlenen bir dil olduğunu sanmak (yorumlanan bir dildir).",
+        "C++ dilini düşük seviyeli dil (Assembly ile aynı) olarak sınıflandırmak (MEB müfredatında C, C++ ve JAL orta seviyeli derlenen dillerdir)."
+      ],
+      "realWorldExample": "Bir otonom depo robotunda gerçek zamanlı motor PID kontrolü ve enkoder okuması mikrodenetleyicide derlenen C++ ile yapılırken, üst düzey kamera görüntü işleme ve rota planlaması tek kart bilgisayarda Python ile geliştirilir.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      PROGRAMLAMA DİLLERİ: SEVİYE vs. PERFORMANS DENGESİ      |\n+--------------------------------------------------------------+\n|  DÜŞÜK (Assembly)  | Derlenen   | Hız: Çok Yüksek | Zor      |\n|  ORTA  (C/C++/JAL) | Derlenen   | Hız: Yüksek     | Dengeli  |\n|  YÜKSEK (Python/   | Yorumlanan | Hız: Orta/Düşük | Kolay    |\n|   MicroPython)     |            | RAM: Yüksek     | Taşınır  |\n+--------------------------------------------------------------+",
+      "codeExample": "// Ayni LED yakma gorevinin C++ (derlenen) ve Python (yorumlanan) farki:\n// --- C++ (Mikrodenetleyici) ---\nconst int ledPin = 7;\nvoid setup() { pinMode(ledPin, OUTPUT); }\nvoid loop()  { digitalWrite(ledPin, HIGH); delay(500); digitalWrite(ledPin, LOW); delay(500); }\n\n// --- Python (Tek Kart Bilgisayar mantigi) ---\n// import time\n// while True:\n//     print('LED ON');  time.sleep(0.5)\n//     print('LED OFF'); time.sleep(0.5)"
+    },
+    {
+      "heading": "Geliştirme Ortamları (IDE), Yazılım Kütüphaneleri ve Frameworkler",
+      "coreIdea": "IDE yazılım geliştirmenin tüm araçlarını tek çatıda toplar; yazılım kütüphaneleri belirli donanım görevlerini hazır fonksiyonlarla basitleştirirken frameworkler (ROS gibi) tüm robot mimarisini bütüncül bir iskeletle yönetir.",
+      "detailedExplanation": "Robotik yazılım geliştirme sürecini düzenli ve verimli kılan üç temel yazılım katmanı vardır: (1) Entegre Geliştirme Ortamı (IDE — Integrated Development Environment): Kod yazma, derleme ve karta yükleme araçlarını bir araya getiren platformdur. Tipik bir IDE içinde Kod Editörü (söz dizimi renklendirme, otomatik tamamlama), Derleyici veya Yorumlayıcı, Hata Ayıklayıcı (Debugger), Kütüphane Yöneticisi, Yükleyici (derlenmiş makine kodunu USB üzerinden kartın Flash belleğine yazan araç) ve bazı ortamlarda fiziksel donanım olmadan test sağlayan Simülatör bulunur. IDE'ler yeni başlayanlar için sürükle-bırak 'Blok Tabanlı Ortamlar' (giriş, çıkış, kontrol, matematik, değişken ve gösterim blokları — arka planda C/C++ veya Python üretir) ve profesyonel 'Metin Tabanlı Ortamlar' olarak ikiye ayrılır. (2) Yazılım Kütüphaneleri: Belirli bir donanımı veya işlevi kontrol etmek için önceden hazırlanmış, test edilmiş ve yeniden kullanılabilir kod parçalarıdır. Örneğin `LiquidCrystal` kütüphanesi LCD ekran sürmeyi, `Servo.h` kütüphanesi servo motor açı kontrolünü birkaç satıra indirir; temel sistem, donanım kontrolü, haberleşme ve yapay zekâ/görüntü işleme türleri vardır. (3) Framework (Yazılım Çerçevesi): Tek bir işlev sunan kütüphaneden farklı olarak birden çok kütüphaneyi, hazır modülleri, araçları ve mimari kuralları birleştiren bütüncül bir yazılım iskeletidir; örneğin Python için Django, JavaScript için React ve robotik sistemler için ROS (Robot Operating System) birer frameworktür.",
+      "bulletPoints": [
+        "IDE bileşenleri: Kod editörü, derleyici/yorumlayıcı, hata ayıklayıcı, kütüphane yöneticisi, yükleyici ve (isteğe bağlı) simülatör.",
+        "Blok tabanlı ortamlar söz dizimi hatalarını önleyip algoritma mantığına odaklanmayı sağlar; arka planda C/C++ veya Python üretir.",
+        "Yazılım kütüphanesi (ör. LiquidCrystal, Servo.h) belirli bir donanım/işlev için test edilmiş yeniden kullanılabilir kod parçasıdır.",
+        "Framework (ör. ROS - Robot Operating System), birden fazla kütüphane ve yönetim yapısını tek iskelette toplayan bütüncül çatıdır.",
+        "Kütüphane donanımın düşük seviye ayrıntılarını gizleyerek geliştiricinin kontrol algoritmasına odaklanmasını sağlar."
+      ],
+      "examTip": "Sınavdaki klasik tanım ayrımına dikkat: 'Belirli bir donanım/işlev için önceden hazırlanmış, test edilmiş kod parçaları = Yazılım Kütüphanesi'; 'Birden fazla kütüphane ve kuralı birleştiren bütüncül çatı (ROS vb.) = Framework'!",
+      "commonMistakes": [
+        "Her IDE'nin mutlaka dahili donanım simülatörüne sahip olduğunu sanmak (simülatör her IDE'de bulunmaz).",
+        "Kütüphane ile Framework'ü aynı kavram olarak kullanmak (framework birden çok kütüphaneyi ve mimari kuralları kapsayan daha geniş bir çatıdır)."
+      ],
+      "realWorldExample": "Bir robot kol projesinde 4 servo motor için darbe zamanlamasını sıfırdan timer kayıtlarıyla yazmak yerine `#include <Servo.h>` kütüphanesi çağrılarak `kafaServosu.attach(10)` ve `kafaServosu.write(90)` satırlarıyla hassas açı kontrolü yapılır.",
+      "textDiagram": "+--------------------------------------------------------------+\n|           ROBOTİK YAZILIM GELİŞTİRME KATMANLARI              |\n+--------------------------------------------------------------+\n|  [ IDE (Geliştirme Ortamı) ]                                 |\n|   ├─ Kod Editörü      ├─ Kütüphane Yöneticisi                |\n|   ├─ Derleyici/Yorum. ├─ Yükleyici (USB -> Flash)            |\n|   └─ Hata Ayıklayıcı  └─ Simülatör (Opsiyonel)               |\n|                                                              |\n|  [ KÜTÜPHANE ] (Tek işlev: Servo.h, LiquidCrystal)           |\n|  [ FRAMEWORK ] (Bütüncül çatı: ROS - Robot Operating System) |\n+--------------------------------------------------------------+",
+      "codeExample": "// Servo.h kutuphanesi ile 0-180 derece otomatik tarama (MEB 3.6 Uygulama)\n#include <Servo.h>\nServo kafaServosu;\nint aci = 0;\n\nvoid setup() {\n  kafaServosu.attach(10); // Sinyal pini D10\n}\n\nvoid loop() {\n  for (aci = 0; aci <= 180; aci += 1) { kafaServosu.write(aci); delay(15); }\n  for (aci = 180; aci >= 0; aci -= 1) { kafaServosu.write(aci); delay(15); }\n}"
+    },
+    {
+      "heading": "C / C++ Temel Yapısı: setup(), loop(), Veri Tipleri ve Giriş-Çıkış Komutları",
+      "coreIdea": "C/C++ mikrodenetleyici programları bir kez çalışan setup() ve sürekli tekrarlanan loop() fonksiyonlarından oluşur; sabitler const ile, pin yönleri pinMode() ile, PWM çıkışları ise analogWrite() ile yönetilir.",
+      "detailedExplanation": "C ve C++ tabanlı giriş seviyesi mikrodenetleyici programlamasında katı söz dizimi kuralları geçerlidir: Kod blokları süslü parantez `{ }` içinde yazılır, her komut satırı noktalı virgül `;` ile biter (ancak blok kapanışından `}` sonra `;` konmaz), tek satırlık açıklamalar `//` ile yazılır ve her değişkenin veri tipi önceden belirtilir. Program iki ana fonksiyondan oluşur: `setup()` kart enerjilendiğinde YALNIZCA BİR KEZ çalışır (pin yönleri `pinMode()`, seri haberleşme `Serial.begin(9600)` gibi başlangıç ayarları yapılır); `loop()` ise güç kesilene kadar SÜREKLİ TEKRAR EDEN ana döngüdür. Temel veri tipleri: `int` (8-bit MCU'da -32.768..+32.767 tam sayı), `byte` (0..255 küçük tam sayı, PWM için ideal), `unsigned long` (0..4.294.967.295, zaman ölçümleri için), `float` (ondalıklı sensör değerleri), `bool` (`true`/`false`), `char` (tek tırnak `'A'`) ve `String` (çift tırnak `\"Metin\"`). Program boyunca değişmemesi istenen pin numaraları gibi sabitler `const` anahtar kelimesiyle tanımlanır (`const int buzzerPin = 9;`). Temel G/Ç komutları ise şunlardır: `pinMode(pin, INPUT/OUTPUT/INPUT_PULLUP)`, `digitalWrite(pin, HIGH/LOW)`, `digitalRead(pin)`, `analogRead(pin)` (10-bit ADC: 0–1023 arası okur), `analogWrite(pin, 0..255)` (yalnız PWM destekli pinlerde 0–255 arası çıkış verir; örneğin 10-bit potansiyometreyi PWM'e çevirmek için `potDeger / 4` yapılır), `delay(ms)`, `delayMicroseconds(us)` ve `Serial.begin() / print() / println()`.",
+      "bulletPoints": [
+        "setup() program başlarken YALNIZ 1 kez çalışır; loop() enerji kesilene kadar sürekli tekrar eder.",
+        "Her C/C++ komut satırı noktalı virgül (;) ile biter; sabitler const anahtar kelimesiyle tanımlanır.",
+        "pinMode() pin yönünü belirler (INPUT, OUTPUT, INPUT_PULLUP); analogRead() 0–1023 (10-bit), analogWrite() 0–255 (PWM) kullanır.",
+        "10-bit analog okumayı (0–1023) 8-bit PWM çıkışına (0–255) dönüştürmek için değer 4'e bölünür (`potDeger / 4`).",
+        "Serial.begin(9600) seri haberleşmeyi başlatır; Serial.println() veriyi yazdırıp yeni satıra geçer."
+      ],
+      "examTip": "Ölçme sorularının klasik dörtlüsü: (1) setup() 1 kez, loop() sürekli çalışır; (2) satır sonu `;`; (3) pin yapılandırma `pinMode()`; (4) PWM çıkışı `analogWrite()`; (5) sabit tanımlama `const`!",
+      "commonMistakes": [
+        "setup() fonksiyonunun program çalıştığı sürece sürekli tekrar ettiğini söylemek (sürekli tekrar eden loop() fonksiyonudur).",
+        "analogWrite() komutunu PWM desteği olmayan herhangi bir dijital pinde kademeli hız/parlaklık üreteceğini sanmak (yalnız ~ işaretli PWM pinlerinde çalışır)."
+      ],
+      "realWorldExample": "A0 pinindeki potansiyometreden okunan 0–1023 aralığındaki değer 4'e bölünerek 0–255 aralığına ölçeklenir ve `analogWrite(9, potDeger / 4)` komutuyla D9 PWM pinindeki LED'in parlaklığı kesintisiz ayarlanır.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      C/C++ MİKRODENETLEYİCİ PROGRAM AKIŞI VE ÖLÇEKLEME       |\n+--------------------------------------------------------------+\n|  [Enerji / Reset] ──> setup() (1 Kez: pinMode, Serial.begin) |\n|                            │                                 |\n|                            v                                 |\n|                       ┌─> loop() (Sürekli Tekrar) ──┐        |\n|                       │    • digitalRead / analogRead│       |\n|                       │      (0..1023) / 4 -> (0..255)       |\n|                       │    • digitalWrite / analogWrite      |\n|                       └─────────────────────────────┘        |\n+--------------------------------------------------------------+",
+      "codeExample": "// Potansiyometre + Buton ile PWM LED kontrolu (MEB Ornek Program)\nconst int ledPin = 9, butonPin = 2, potPin = A0;\nvoid setup() {\n  pinMode(ledPin, OUTPUT);\n  pinMode(butonPin, INPUT);\n  Serial.begin(9600);\n}\nvoid loop() {\n  int potDeger = analogRead(potPin); // 0 - 1023\n  if (digitalRead(butonPin) == HIGH) {\n    digitalWrite(ledPin, HIGH);      // Tam parlaklik\n  } else {\n    analogWrite(ledPin, potDeger / 4); // 0 - 255 PWM\n  }\n  delay(100);\n}"
+    },
+    {
+      "heading": "Operatörler, Karar Yapıları (if-else), Döngüler (for/while) ve Sensör/Motor Uygulamaları",
+      "coreIdea": "Operatörler, if-else karar yapıları ve for/while döngüleri mikrodenetleyicinin buton kilitleme, HC-SR04 ultrasonik mesafe ölçümü ve L293D DC motor yön-hız kontrolü gibi akıllı görevleri yürütmesini sağlar.",
+      "detailedExplanation": "Mikrodenetleyici programında verileri işlemek için beş operatör grubu kullanılır: Aritmetik (`+`, `-`, `*`, `/`, `%` mod/kalan — ör. `13 % 5 = 3`), Atama (`=`, `+=`, `-=`, `*=`, `/=`), Karşılaştırma (`==`, `!=`, `>`, `<`, `>=`, `<=` — sonuç `true`/`false`), Mantıksal (`&&` VE, `||` VEYA, `!` DEĞİL) ve Artırma/Azaltma (`++`, `--`). Programın koşula göre farklı yollar izlemesini sağlayan en temel karar yapısı `if-else` yapısıdır (`if (kosul) { ... } else { ... }`). Belirli sayıda tekrar eden işler için `for(baslangic; kosul; artis)` döngüsü, bir koşul doğru kaldıkça tekrar için `while(kosul)` döngüsü kullanılır. MEB uygulamalarında bu yapılar gerçek robotik devrelere uygulanır: (1) Kilitlemeli buton devresinde yükselen kenar (`okuma == HIGH && sonButon == LOW`) yakalanıp `ledDurum = !ledDurum` ile durum terslenir ve kontak arkını önlemek için `delay(50)` (debounce) beklenir. (2) HC-SR04 ultrasonik mesafe sensöründe `trigPin` 10 µs HIGH yapılarak ses dalgası gönderilir, `sure = pulseIn(echoPin, HIGH)` ile yankının gidiş-dönüş süresi mikrosaniye cinsinden ölçülür ve sesin havadaki hızı 340 m/s (0,034 cm/µs) olduğundan mesafe `mesafe = sure * 0.034 / 2` formülüyle hesaplanır (`mesafe > 0 && mesafe < 10` ise engel uyarı LED'i yanar). (3) L293D motor sürücüde `yon1=HIGH, yon2=LOW` ile ileri, `yon1=LOW, yon2=HIGH` ile geri dönüş sağlanır ve `for (int hiz = 0; hiz <= 255; hiz++)` döngüsüyle `analogWrite(hizPin, hiz)` üzerinden kademeli hızlanma yapılır.",
+      "bulletPoints": [
+        "Atama operatörü tek eşittir (`=`), eşitlik karşılaştırma operatörü çift eşittir (`==`) olarak yazılır.",
+        "Mantıksal operatörler: `&&` (VE), `||` (VEYA), `!` (DEĞİL — durumu tersine çevirir: `ledDurum = !ledDurum`).",
+        "for döngüsü parantezinde noktalı virgülle ayrılan 3 bölüm bulunur: başlangıç; koşul; artış/azalış.",
+        "HC-SR04 ultrasonik mesafe formülü: `mesafe = sure * 0.034 / 2` (gidiş-dönüş olduğu için 2'ye bölünür; ses hızı 340 m/s).",
+        "L293D ile DC motor kontrolünde yön `yon1/yon2` (HIGH-LOW / LOW-HIGH), hız ise Enable pinine verilen PWM (`0..255`) ile ayarlanır."
+      ],
+      "examTip": "HC-SR04 mesafe formülünde 2'ye bölme nedenini (sesin engele gidip geri dönmesi) ve C/C++'ta `if (a == 5)` (karşılaştırma) ile `a = 5` (atama) farkını asla karıştırma!",
+      "commonMistakes": [
+        "if koşulunun içine `==` yerine tek `=` yazarak karşılaştırma yerine atama yapmak (ör. `if (buton == HIGH)` yerine `if (buton = HIGH)` yazmak).",
+        "HC-SR04 formülünde `sure * 0.034` sonucunu 2'ye bölmeyi unutarak gerçek mesafenin 2 katını ölçmek."
+      ],
+      "realWorldExample": "Otomobil park sensörü mantığıyla çalışan HC-SR04 engel algılama devresinde `pulseIn(echoPin, HIGH)` 588 µs ölçtüğünde `mesafe = 588 * 0.034 / 2 ≈ 10 cm` hesaplanır ve uyarı LED'i/buzzer devreye girer.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      HC-SR04 ULTRASONİK ÖLÇÜM VE L293D MOTOR KONTROLÜ        |\n+--------------------------------------------------------------+\n|  [HC-SR04] Trig (10 µs HIGH) ──> Ses Dalgası ──> [Engel]     |\n|            Echo (pulseIn)    <── Yankı (sure) <──┘           |\n|            mesafe (cm) = sure * 0,034 / 2  (v = 340 m/s)     |\n+--------------------------------------------------------------+\n|  [L293D]   yon1=HIGH, yon2=LOW  -> İleri | analogWrite(EN,   |\n|            yon1=LOW,  yon2=HIGH -> Geri  |   0..255) = Hız   |\n+--------------------------------------------------------------+",
+      "codeExample": "// HC-SR04 ultrasonik mesafe olcumu (MEB 3.4 Uygulama)\nconst int trigPin = 12, echoPin = 11, ledPin = 13;\nvoid setup() {\n  pinMode(trigPin, OUTPUT); pinMode(echoPin, INPUT);\n  pinMode(ledPin, OUTPUT);  Serial.begin(9600);\n}\nvoid loop() {\n  digitalWrite(trigPin, LOW);  delayMicroseconds(2);\n  digitalWrite(trigPin, HIGH); delayMicroseconds(10);\n  digitalWrite(trigPin, LOW);\n  long sure = pulseIn(echoPin, HIGH);\n  int mesafe = sure * 0.034 / 2;\n  digitalWrite(ledPin, (mesafe > 0 && mesafe < 10) ? HIGH : LOW);\n  delay(100);\n}"
+    },
+    {
+      "heading": "Tek Kart Bilgisayarlarda Python Programlama ve Programa Yükleme Süreçleri",
+      "coreIdea": "Linux işletim sistemli tek kart bilgisayarlarda Python; girinti tabanlı blokları, dinamik değişken türleri ve print/input/if-elif-else/for/while/def yapılarıyla kolay ve hızlı robotik yazılım geliştirme imkânı sunar.",
+      "detailedExplanation": "Raspberry Pi gibi tek kart bilgisayarlar (SBC) genellikle Linux tabanlı bir işletim sistemi çalıştırır ve masaüstü bilgisayar gibi terminal veya IDE üzerinden programlanır. Bu kartlarda en yaygın dil yüksek seviyeli ve yorumlanan Python'dur. Python'un C/C++'tan ayrılan temel söz dizimi özellikleri şunlardır: (1) Kod blokları süslü parantez `{ }` ile değil, satır başı GİRİNTİLERİ (indentation) ve blok başındaki iki nokta `:` işaretiyle belirlenir. (2) Satır sonlarında noktalı virgül `;` kullanılması zorunlu değildir. (3) Değişkenler dinamik tür yapısına sahiptir; `int` veya `float` yazmadan `x = 10` şeklinde tanımlanır ve türü atanan değere göre otomatik belirlenir. (4) Tek satırlık açıklama `#`, çok satırlı açıklama `\"\"\" ... \"\"\"` ile yazılır. Temel Python komutları: Ekrana yazdırma `print()`, klavyeden veri alma `input()`, çoklu karar yapısı `if - elif - else`, belirli aralık döngüsü `for i in range(5):` (0, 1, 2, 3, 4 üretir — üst sınır hariç!), koşul döngüsü `while`, fonksiyon tanımlama `def` ve değer döndürme `return`. Program yükleme tarafında ise iki farklı akış vardır: Geliştirme kartına (Arduino vb.) C/C++ kodunu yüklemek için IDE açılır -> kod yazılır ve hata kontrolü yapılır -> kart modeli seçilir -> USB ile bağlanıp COM portu seçilir -> Yükle komutuyla Flash belleğe aktarılır (doğrudan ham MCU entegresine yüklemede ise haricî programlayıcı, kristal ve reset devresi gerekir). Tek kart bilgisayarda ise Python kodu USB veya ağ (Ethernet/Wi-Fi) üzerinden dosya sistemine kopyalanıp doğrudan terminal veya IDE üzerinden işletim sistemi uygulaması olarak çalıştırılır.",
+      "bulletPoints": [
+        "Python'da kod blokları `{ }` yerine girintilerle (indentation) belirlenir; satır sonuna `;` konmaz; yorum işareti `#`'dir.",
+        "Python dinamik tür yapısına sahiptir; değişken türü belirtilmeden değer atanır.",
+        "Temel Python komutları: `print()` (yazdır), `input()` (klavyeden veri al), `if-elif-else`, `for ... in range()`, `while`, `def / return`.",
+        "`range(5)` ifadesi 0'dan başlayıp 5 hariç 0, 1, 2, 3, 4 sayılarını üretir; `range(1, 6)` ise 1'den 5'e kadar üretir.",
+        "Geliştirme kartında program yükleme sırası: Kod yaz/kontrol -> Kart seç -> USB/Port seç -> Yükle (Flash bellek)."
+      ],
+      "examTip": "Python'un 3 vazgeçilmez sınav bilgisini ezberle: (1) Kod blokları GİRİNTİ ile belirlenir (`{}` yok); (2) Klavyeden veri alan komut `input()`'tur; (3) Fonksiyon `def` ile tanımlanır ve `return` ile değer döndürür!",
+      "commonMistakes": [
+        "Python'da `for i in range(5):` döngüsünün 1'den 5'e kadar (5 dahil) çalışacağını sanmak (0'dan 4'e kadar toplam 5 kez çalışır).",
+        "Python'da `else if` yazmaya çalışmak (Python'da kısaltılmış `elif` anahtar kelimesi kullanılır)."
+      ],
+      "realWorldExample": "Bir Raspberry Pi kamerayla renk takibi yaparken Python kodu Linux dosya sistemine Wi-Fi/SSH üzerinden kopyalanır, `python3 takip.py` komutuyla terminalden çalıştırılır ve GPIO kütüphanesiyle motor sürücüye yön sinyali gönderir.",
+      "textDiagram": "+--------------------------------------------------------------+\n|             C / C++  vs.  PYTHON SÖZ DİZİMİ FARKI            |\n+--------------------------------------------------------------+\n|  Özellik       |  C / C++ (MCU)         |  Python (SBC)      |\n|  ──────────────┼────────────────────────┼──────────────────  |\n|  Kod Bloğu     |  Süslü parantez { }    |  Girinti + (:)     |\n|  Satır Sonu    |  Noktalı virgül (;)    |  Zorunlu değil     |\n|  Değişken Türü |  Zorunlu (int, float)  |  Dinamik (otomatik)|\n|  Açıklama      |  // tek satır          |  # veya \"\"\"...\"\"\"  |\n|  Alternatif    |  else if               |  elif              |\n+--------------------------------------------------------------+",
+      "codeExample": "# Tek kart bilgisayarda Python karar, dongu ve fonksiyon ornegi\ndef topla(a, b):\n    return a + b\n\nsayi = int(input(\"Bir sayi girin: \"))\nif sayi > 0:\n    print(\"Pozitif\")\nelif sayi == 0:\n    print(\"Sifir\")\nelse:\n    print(\"Negatif\")\n\nfor i in range(1, 4):\n    print(i, \"-> Toplam:\", topla(i, 5))"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Assembly",
+      "definition": "Mikrodenetleyici işlemci mimarisine doğrudan bağlı, en yüksek hız ve donanım kontrolü sunan ancak taşınabilirliği çok düşük olan düşük seviyeli dil."
+    },
+    {
+      "term": "Derlenen Dil",
+      "definition": "Kaynak kodun program çalıştırılmadan önce bir derleyici tarafından bütünüyle işlemcinin anlayacağı makine koduna çevrildiği dil türü (C, C++, Assembly, JAL)."
+    },
+    {
+      "term": "Yorumlanan Dil",
+      "definition": "Kaynak kodun çalışma sırasında bir yorumlayıcı veya sanal makine tarafından satır satır işlendiği dil türü (Python, MicroPython, JavaScript, BASIC)."
+    },
+    {
+      "term": "IDE (Entegre Geliştirme Ortamı)",
+      "definition": "Kod editörü, derleyici/yorumlayıcı, hata ayıklayıcı, kütüphane yöneticisi ve yükleyiciyi bir arada sunan yazılım geliştirme platformu."
+    },
+    {
+      "term": "Yazılım Kütüphanesi",
+      "definition": "Belirli bir donanımı (LCD, servo, sensör) veya işlevi kontrol etmek için önceden hazırlanmış, test edilmiş ve yeniden kullanılabilir kod parçalarının bütünü."
+    },
+    {
+      "term": "Framework (Yazılım Çerçevesi)",
+      "definition": "Birden çok kütüphaneyi, hazır modülü ve mimari kuralları tek bir iskelet altında birleştiren bütüncül yazılım çatısı (ör. ROS - Robot Operating System)."
+    },
+    {
+      "term": "Debounce (Kontak Arkı Önleme)",
+      "definition": "Mekanik bir butona basıldığında oluşan milisaniyelik kontak sıçramalarının birden fazla basış gibi algılanmasını önlemek için eklenen kısa yazılımsal gecikme."
+    },
+    {
+      "term": "pulseIn() Fonksiyonu",
+      "definition": "Bir dijital giriş pinindeki HIGH veya LOW darbesinin süresini mikrosaniye (µs) cinsinden ölçen, HC-SR04 ultrasonik sensör echo okumada kullanılan komut."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Düşük, orta ve yüksek seviyeli programlama dillerine MEB kitabından birer örnek veriniz.",
+      "back": "Düşük: Assembly; Orta: C, C++, JAL; Yüksek: Python, MicroPython, JavaScript, BASIC (ve blok tabanlı ortamlar)."
+    },
+    {
+      "front": "Derlenen diller ile yorumlanan diller arasındaki temel fark nedir?",
+      "back": "Derlenen diller (C/C++/Assembly) çalıştırılmadan önce bütünüyle makine koduna çevrilir (hızlı, düşük RAM); yorumlanan diller (Python/MicroPython) çalışırken satır satır işlenir (kolay hata ayıklama, yüksek taşınabilirlik, daha yavaş)."
+    },
+    {
+      "front": "Yazılım kütüphanesi ile framework (ör. ROS) arasındaki fark nedir?",
+      "back": "Kütüphane belirli bir donanım veya tek bir işlev (ör. Servo.h, LiquidCrystal) için hazır kod parçasıdır; framework ise birden çok kütüphane, araç ve mimari kuralı birleştiren bütüncül bir yazılım çatısıdır."
+    },
+    {
+      "front": "C/C++ mikrodenetleyici programında setup() ve loop() fonksiyonlarının görevleri nelerdir?",
+      "back": "setup() güç verildiğinde yalnızca 1 kez çalışır (pinMode, Serial.begin vb. başlangıç ayarları); loop() ise enerji kesilene kadar sürekli tekrarlanan ana program döngüsüdür."
+    },
+    {
+      "front": "pinMode(), analogRead(), analogWrite() ve const komutları ne iş yapar?",
+      "back": "pinMode(): Pini INPUT/OUTPUT/INPUT_PULLUP yapar. analogRead(): 0–1023 (10-bit) analog okur. analogWrite(): PWM pininden 0–255 çıkış verir. const: Değiştirilemeyen sabit tanımlar."
+    },
+    {
+      "front": "HC-SR04 ultrasonik mesafe sensöründe mikrosaniye cinsinden ölçülen 'sure' değeri cm'ye nasıl çevrilir?",
+      "back": "mesafe = sure * 0.034 / 2 (Ses hızı 340 m/s = 0,034 cm/µs; ses engele gidip döndüğü için 2'ye bölünür)."
+    },
+    {
+      "front": "Python'da kod blokları nasıl belirlenir ve klavyeden veri almak için hangi komut kullanılır?",
+      "back": "Kod blokları süslü parantez olmadan girintiler (indentation) ve `:` ile belirlenir; klavyeden veri almak için `input()` komutu kullanılır."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Yüksek seviyeli programlama dilleri donanım detaylarından arındırılmış bir yapıya sahiptir ve öğrenilmeleri daha kolaydır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Python, MicroPython ve BASIC gibi yüksek seviyeli diller donanım ayrıntılarını gizleyerek insan diline yakın kolay bir söz dizimi sunar."
+    },
+    {
+      "statement": "C/C++ tabanlı mikrodenetleyici programlamada setup() bölümü program çalıştığı sürece sürekli tekrar eden bölümdür.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. setup() yalnızca program başlatıldığında 1 kez çalışır; sürekli tekrar eden bölüm loop() fonksiyonudur."
+    },
+    {
+      "statement": "Python programlama dilinde kod blokları süslü parantezler yerine girintilerle (indentation) belirlenir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Python'da `{ }` kullanılmaz; `:` işaretinden sonraki girinti seviyesi kod bloğunun sınırını belirler."
+    },
+    {
+      "statement": "Yorumlanan dillerde kaynak kod, program çalıştırılmadan önce tamamen makine diline çevrilir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Çalıştırmadan önce makine diline çevrilenler derlenen dillerdir; yorumlanan diller çalışma sırasında satır satır işlenir."
+    },
+    {
+      "statement": "Entegre geliştirme ortamları (IDE), yazılan kodun derlenip geliştirme kartı belleğine aktarılmasını sağlayan yükleyici aracını içerir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Bir IDE; kod editörü, derleyici/yorumlayıcı, hata ayıklayıcı, kütüphane yöneticisi ve yükleyiciyi bir arada barındırır."
+    },
+    {
+      "statement": "C/C++ programında sabit olarak tanımlanacak pin numaraları `const` anahtar kelimesiyle bildirilir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. `const int ledPin = 9;` şeklinde tanımlanan değişkenin değeri program boyunca değiştirilemez."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Kod yazmaya yeni başlayanların sürükle-bırak yöntemiyle algoritma kurabilmesi için ____ tabanlı programlama ortamları geliştirilmiştir.",
+      "answer": "blok",
+      "acceptableAnswers": ["blok", "Blok"],
+      "explanation": "Blok tabanlı ortamlar söz dizimi hatalarını en aza indirir ve arka planda C/C++ veya Python kodu üretir."
+    },
+    {
+      "prompt": "C / C++ dillerinde her komut satırının sonuna ____ işareti konur.",
+      "answer": "noktalı virgül",
+      "acceptableAnswers": ["noktalı virgül", ";", "noktalı virgül (;)"],
+      "explanation": "C/C++ söz diziminde her ifade noktalı virgül (`;`) ile sonlandırılır."
+    },
+    {
+      "prompt": "Belirtilen bir mikrodenetleyici pinini giriş (INPUT) veya çıkış (OUTPUT) olarak yapılandıran C/C++ komutu ____ komutudur.",
+      "answer": "pinMode",
+      "acceptableAnswers": ["pinMode", "pinMode()", "pinMode(pin, mode)"],
+      "explanation": "pinMode() fonksiyonu genellikle setup() içinde pin yönünü belirlemek için kullanılır."
+    },
+    {
+      "prompt": "PWM özelliği bulunan bir çıkış pinine 0–255 aralığında değer uygulayarak motor hızı veya LED parlaklığı ayarlamak için ____ komutu kullanılır.",
+      "answer": "analogWrite",
+      "acceptableAnswers": ["analogWrite", "analogWrite()", "analogWrite(pin, value)"],
+      "explanation": "analogWrite() komutu PWM darbe genişliğini 0–255 arasında değiştirerek ortalama gücü kontrol eder."
+    },
+    {
+      "prompt": "C / C++ dilinde program boyunca değeri değiştirilmeyecek sabit değişkenler ____ anahtar kelimesiyle tanımlanır.",
+      "answer": "const",
+      "acceptableAnswers": ["const", "Const"],
+      "explanation": "const anahtar kelimesi tanımlanan değerin programın geri kalanında yanlışlıkla değiştirilmesini engeller."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Assembly",
+      "right": "Düşük seviyeli, en yüksek hızlı, taşınabilirliği çok düşük dil"
+    },
+    {
+      "left": "Yazılım Kütüphanesi",
+      "right": "Belirli donanım/işlev için test edilmiş hazır kod bütünü (Servo.h)"
+    },
+    {
+      "left": "Framework (ROS)",
+      "right": "Çoklu kütüphane ve kuralları birleştiren bütüncül robotik çatı"
+    },
+    {
+      "left": "analogRead(A0)",
+      "right": "10-bit ADC ile 0–1023 aralığında analog sensör değeri okur"
+    },
+    {
+      "left": "if-else / if-elif-else",
+      "right": "Koşula göre program akışını yönlendiren karar yapıları"
+    },
+    {
+      "left": "input() (Python)",
+      "right": "Tek kart bilgisayarda kullanıcıdan klavyeden veri ister"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Belirli bir donanımı veya işlevi kontrol etmek amacıyla önceden hazırlanmış, test edilmiş ve yeniden kullanılabilir kod parçalarının bütününe ne ad verilir?",
+      "options": [
+        "Framework",
+        "Yazılım kütüphanesi",
+        "Karar yapısı",
+        "Program değişkeni"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yazılım kütüphanesi (ör. LiquidCrystal, Servo.h), belirli bir donanım veya işlevi kolaylaştırmak için hazırlanmış yeniden kullanılabilir kod parçalarıdır."
+    },
+    {
+      "question": "Aşağıdaki programlama dillerinden hangisi doğrudan işlemci mimarisine bağlı, düşük seviyeli bir dildir?",
+      "options": [
+        "Assembly",
+        "C++",
+        "Python",
+        "MicroPython"
+      ],
+      "correctIndex": 0,
+      "explanation": "Assembly düşük seviyeli; C++ ve JAL orta seviyeli; Python ve MicroPython yüksek seviyeli programlama dilleridir."
+    },
+    {
+      "question": "Aşağıdaki C/C++ kod parçası çalıştırıldığında 7 numaralı pine bağlı LED toplam kaç kez yanıp söner?\n`for(int i = 0; i <= 5; i++) { digitalWrite(7, HIGH); delay(500); digitalWrite(7, LOW); delay(500); }`",
+      "options": [
+        "4 kez",
+        "5 kez",
+        "6 kez",
+        "Sonsuz kez"
+      ],
+      "correctIndex": 2,
+      "explanation": "Döngü sayacı i = 0, 1, 2, 3, 4, 5 değerlerini alır (`<= 5` dahil olduğu için); toplam 6 kez çalışır."
+    },
+    {
+      "question": "10-bit ADC kullanan bir mikrodenetleyicide A0 pininden okunan potansiyometre değeri `potDeger = 512` ise `analogWrite(9, potDeger / 4)` komutuyla D9 PWM pinine gönderilen değer ve görev oranı yaklaşık nedir?",
+      "options": [
+        "64 (%25 görev oranı)",
+        "128 (%50 görev oranı)",
+        "192 (%75 görev oranı)",
+        "255 (%100 görev oranı)"
+      ],
+      "correctIndex": 1,
+      "explanation": "512 / 4 = 128 elde edilir. 8-bit PWM aralığı 0–255 olduğundan 128 yaklaşık %50 görev oranına (yarı parlaklık/hız) karşılık gelir."
+    },
+    {
+      "question": "HC-SR04 ultrasonik mesafe sensöründe `pulseIn(echoPin, HIGH)` fonksiyonu `1000` mikrosaniye ölçtüğünde, ses hızı 340 m/s alınarak hesaplanan engel mesafesi kaç cm olur?",
+      "options": [
+        "8,5 cm",
+        "17 cm",
+        "34 cm",
+        "68 cm"
+      ],
+      "correctIndex": 1,
+      "explanation": "mesafe = sure * 0,034 / 2 = 1000 * 0,034 / 2 = 34 / 2 = 17 cm bulunur."
+    },
+    {
+      "question": "Python programlama dilinde klavyeden kullanıcı girişi almak ve belirli aralıkta döngü kurmak için kullanılan komut ikilisi hangisidir?",
+      "options": [
+        "print() ve def",
+        "input() ve for ... in range()",
+        "Serial.read() ve loop()",
+        "pinMode() ve analogRead()"
+      ],
+      "correctIndex": 1,
+      "explanation": "Python'da klavyeden veri `input()` ile alınır, belirli sayıda tekrar eden döngü ise `for i in range(...)` ile kurulur."
+    },
+    {
+      "question": "Geliştirme kartına (ör. Arduino) metin tabanlı program yüklenirken izlenmesi gereken en doğru adım hangisidir?",
+      "options": [
+        "Kodu yazıp hata kontrolü yapmak, geliştirme kartı modelini ve USB COM portunu seçip Yükle komutuyla Flash belleğe aktarmak",
+        "Mikrodenetleyiciyi karttan söküp doğrudan USB kablosuna lehimlemek",
+        "Kodu yalnızca RAM belleğe yazıp bilgisayarı yeniden başlatmak",
+        "Kart seçimi ve port seçimi yapmadan doğrudan derleyiciyi kapatmak"
+      ],
+      "correctIndex": 0,
+      "explanation": "IDE'de kod yazılıp derleme/hata kontrolü yapılır, doğru geliştirme kartı ve USB seri portu seçildikten sonra yükleyici aracılığıyla Flash belleğe aktarılır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Geliştirme kartı mikrodenetleyicisine metin tabanlı IDE üzerinden program yükleme basamaklarını doğru sıraya diziniz.",
+      "items": [
+        "Metin tabanlı programlama ortamını (IDE) başlatmak",
+        "Program kodunu yazmak ve derleyerek söz dizimi/mantık hata kontrolünü yapmak",
+        "IDE menüsünden kullanılacak geliştirme kartının türünü seçmek",
+        "Geliştirme kartını USB kablosuyla bilgisayara bağlayıp doğru seri portu (COM) seçmek",
+        "Yükle (Upload) komutuyla derlenmiş makine kodunu mikrodenetleyicinin Flash belleğine aktarmak"
+      ],
+      "explanation": "MEB 3.2.2.1 yükleme sırası: IDE aç -> Kod yaz/kontrol -> Kart seç -> USB bağla & Port seç -> Yükle."
+    },
+    {
+      "prompt": "HC-SR04 ultrasonik mesafe sensörü ile 10 cm'den yakın bir engeli algılayıp LED yakan yazılım akışını doğru sıraya diziniz.",
+      "items": [
+        "trigPin ucunu 2 µs LOW yaparak sensörü temizleyip hazırlamak",
+        "trigPin ucunu 10 µs boyunca HIGH yapıp ardından LOW'a çekerek ultrasonik ses dalgası göndermek",
+        "pulseIn(echoPin, HIGH) komutuyla ses dalgasının gidiş-dönüş süresini mikrosaniye cinsinden ölçmek",
+        "mesafe = sure * 0.034 / 2 formülüyle süreyi santimetre cinsinden mesafeye çevirmek",
+        "if (mesafe > 0 && mesafe < 10) koşulu sağlanıyorsa uyarı LED'ini yakmak, aksi hâlde söndürmek"
+      ],
+      "explanation": "Ultrasonik ölçüm daima 2 µs hazırlık -> 10 µs tetikleme -> echo süresi ölçümü -> mesafe hesabı -> eşik karar adımlarıyla yürür."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Kilitlemeli Buton Devresinde Rastgele Çoklu Tetikleme Sorunu",
+      "scenario": "Bir öğrenci 7 numaralı pine bağlı butona bir kez bastığında 4 numaralı pindeki LED'in yanık kalmasını, tekrar bastığında sönmesini istemektedir. Ancak yazdığı kodda önceki buton durumunu (`sonButon`) saklamayı unutmuş ve `if (digitalRead(7) == HIGH) { ledDurum = !ledDurum; digitalWrite(4, ledDurum); }` şeklinde yazmıştır. Butona basıldığında LED rastgele yanıp sönmekte ve el çekildiğinde bazen açık bazen kapalı kalmaktadır.",
+      "question": "Bu hatanın nedeni nedir ve MEB 3.2 Uygulaması'ndaki gibi kararlı kilitleme nasıl sağlanır?",
+      "options": [
+        "Butona basılı tutulduğu her milisaniyede loop() yüzlerce kez dönerek ledDurum'u sürekli terslemektedir; önceki durumu tutan `sonButon` değişkeniyle yalnızca yükselen kenar (`okuma == HIGH && sonButon == LOW`) yakalanmalı ve 50 ms debounce gecikmesi eklenmelidir.",
+        "LED'in bağlı olduğu 4 numaralı pin INPUT olarak tanımlanmalıdır.",
+        "setup() fonksiyonu silinip tüm kod tek satıra yazılmalıdır.",
+        "220 Ω direnç yerine 1 MΩ direnç takılmalıdır."
+      ],
+      "correctIndex": 0,
+      "explanation": "loop() çok hızlı tekrarlandığından `sonButon` kontrolü yapılmazsa tek bir basışta durum onlarca kez değişir. Yükselen kenar kontrolü (`okuma == HIGH && sonButon == LOW`) ve 50 ms debounce beklemesi sorunu kesin olarak çözer."
+    },
+    {
+      "title": "DC Motor Hız Kontrolünde Motorun Sadece Tam Hızda Çalışması",
+      "scenario": "L293D motor sürücü ile DC motoru 0'dan 255'e kademeli hızlandırmak isteyen bir öğrenci, Enable hız pinini mikrodenetleyicinin PWM desteği olmayan 4 numaralı dijital pinine bağlamış ve `for (int hiz = 0; hiz <= 255; hiz++) { analogWrite(4, hiz); delay(10); }` kodunu yüklemiştir. Testte motor 0–127 arasında hiç dönmemekte, 128'de aniden tam hıza fırlamaktadır.",
+      "question": "Motorun kademeli hızlanmamasının donanımsal nedeni nedir ve nasıl düzeltilmelidir?",
+      "options": [
+        "L293D entegresi PWM sinyaliyle çalışmaz.",
+        "4 numaralı pin donanımsal PWM desteklemediği için `analogWrite()` 128 eşiğinde yalnız LOW/HIGH gibi davranır; Enable hız pini kart üzerindeki PWM destekli bir pine (ör. 9 numaralı pin) taşınmalıdır.",
+        "for döngüsündeki `hiz++` ifadesi `hiz--` yapılmalıdır.",
+        "delay(10) yerine delay(10000) yazılmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "ATmega328P tabanlı geliştirme kartlarında PWM yalnız belirli pinlerde (3, 5, 6, 9, 10, 11) bulunur; PWM olmayan bir pinde `analogWrite()` kademeli darbe genişliği üretemez."
+    }
+  ]
+}

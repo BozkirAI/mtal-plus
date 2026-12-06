@@ -1,0 +1,349 @@
+{
+  "id": "11-elektrik-elektronik-savunma-elektronik-atolyesi-u1",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Savunma Elektronik Atölyesi",
+  "subjectSlug": "savunma-elektronik-atolyesi",
+  "branches": [
+    "savunma-elektronik"
+  ],
+  "unitNumber": 1,
+  "title": "Kablaj",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Savunma Elektronik Atölyesi 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/SAVUNMA ELEKTRONİK ATÖLYESİ_11 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "16-173",
+    "chapter": "1. Öğrenme Birimi: Kablaj"
+  },
+  "summaryCards": [
+    {
+      "heading": "Kablaj Dokümanı Okuma, Kablo Hazırlığı ve Etiketleme",
+      "coreIdea": "Savunma ve havacılık kablajında üretim; kablo ağacı çizimi (harness drawing), tel listesi (wire list), IPC/WHMA-A-620 standardı, hassas boy kesimi ve ısı büzüşmeli etiketlemeye dayanır.",
+      "detailedExplanation": "Savunma sanayi ve havacılık sistemlerinde elektriksel kablaj (harness) üretimi yüksek titreşim, sıcaklık değişimi ve elektromanyetik girişim altında sıfır hata ile çalışmalıdır. Üretim öncesi Kablaj Şeması (bağlantı şeması), Tel Listesi (Wire List: kaynak pin, hedef pin, kablo tipi, AWG kesit, renk, boy) ve Malzeme Listesi (BOM) incelenir. İletken kesitleri genellikle AWG (American Wire Gauge) sistemiyle belirtilir (AWG numarası büyüdükçe tel incelir; ör. 20 AWG > 24 AWG). Her tel belirli toleranslarda boy kesilir, kablo soyma penseleriyle iletken bakır tellere çentik atmadan (nicking olmadan) izolasyonu sıyrılır ve kalıcı ısı büzüşmeli makaron etiketlerle (kablo numarası) işaretlenir.",
+      "bulletPoints": [
+        "AWG standardında numara küçüldükçe iletken kesiti kalınlaşır (16 AWG, 22 AWG'den kalındır).",
+        "Kablo soyma işleminde bakır tel tellerinden tek bir telin bile koparılması veya çizilmesi (nicking) savunma standartlarında (IPC/WHMA-A-620) ret sebebidir.",
+        "Kablo etiketleri silinmeyen termal transfer yazıcıyla ısı büzüşmeli etiket makaronuna basılır.",
+        "Yüksek güvenilirlikli kablolarda gümüş veya kalay kaplı bakır iletkenler ve PTFE/ETFE (Tefzel) izolasyon kullanılır."
+      ],
+      "examTip": "AWG (American Wire Gauge) sisteminde sayı büyüdükçe tel çapı KÜÇÜLÜR (ör. 18 AWG kalın, 26 AWG incedir) ve tel soyulurken hiçbir bakır tel çizilmemelidir.",
+      "commonMistakes": [
+        "24 AWG'yi 18 AWG'den daha kalın sanmak.",
+        "Ayarlı olmayan yan keskiyle kablo soyup iletken tellerde çentik (nick) bırakmak."
+      ],
+      "realWorldExample": "Bir radar ünitesi kablo ağacı üretiminde operatör, tel listesinde yazan 'J1-Pin 4 -> J2-Pin 9, 22 AWG beyaz, 450 mm' satırına göre kesim ve etiketleme yapar.",
+      "textDiagram": "[Kablaj Şeması & Tel Listesi] ─► [Boy Kesimi] ─► [Hassas Soyma (Çentiksiz)] ─► [Isı Büzüşmeli Etiketleme]"
+    },
+    {
+      "heading": "Konnektör (CX), RF ve Fiber Optik Kablo Takımı Üretimi",
+      "coreIdea": "Askerî dairesel/CX konnektörlerde kontaklar kalibre krimp pensesiyle sıkılır; RF koaksiyel ve fiber optik kablolar özel soyma, sonlandırma ve ekleme prosedürleriyle hazırlanır.",
+      "detailedExplanation": "Savunma elektroniğinde yaygın kullanılan çok pinli askerî dairesel konnektörlerde (MIL-DTL-38999 vb.) ve CX kablo takımlarında pin/soket kontakları lehim yerine özel 4 veya 8 çentikli kalibre Krimp (Sıkma) Pensesi ile sıkılır. Sıkma sonrası kontaktın gözetleme deliğinden telin göründüğü ve izolasyonun doğru oturduğu kontrol edilir; ardından kontak plastik/metal takma-çıkarma aparatıyla konnektör yuvasına kilitlenip hafifçe çekilerek (tug test) oturduğu doğrulanır. RF koaksiyel kablo takımlarında (SMA, BNC, N-tipi) empedans uyumunu (50 Ω) bozmamak için keskin bıçaklı koaksiyel sıyırıcı kullanılır. Fiber optik kablo takımlarında ise cam çekirdek temizlenip füzyon ekleme (fusion splice) veya mekanik parlatmalı konnektörle sonlandırılır.",
+      "bulletPoints": [
+        "Askerî konnektör pinleri kalibre edilmiş krimp pensesiyle sıkılır; krimp sonrası kontrol deliğinden iletken görünmelidir.",
+        "Kontaklar yuvaya yerleştirildikten sonra uygun renkli çıkarma/takma aparatıyla yerine oturtulur.",
+        "RF (Radyo Frekans) savunma kabloları genellikle 50 Ω empedanslıdır (SMA, N, TNC konnektörler).",
+        "Fiber optik sonlandırmada cam uçlar izopropil alkol ile temizlenir ve bükülme yarıçapı (bend radius) sınırına uyulur."
+      ],
+      "examTip": "Savunma konnektör kablajında kontakların yuvaya doğru kilitlenip kilitlenmediğini anlamak için takma sonrası hafif çekme testi (tug test) yapılır ve yanlış yuvaya takılan kontak özel çıkarma aparatıyla sökülür.",
+      "commonMistakes": [
+        "Kontakları pense veya yan keskiyle ezip konnektör içine zorlayarak pin yuvasını bozmak.",
+        "Fiber optik kabloyu keskin açıyla katlayıp cam çekirdeği kırmak."
+      ],
+      "realWorldExample": "MIL-DTL-38999 dairesel konnektörde 20 AWG kontak sıkıldıktan sonra kırmızı-beyaz montaj aparatıyla arka grommetten itilip 'tık' sesi duyulunca yerine kilitlendiği test edilir.",
+      "textDiagram": "[Kablo Ucu] ──► [Kalibre Krimp Pensesi + Pin] ──► [Gözetleme Kontrolü] ──► [Konnektör Yuvasına Kilitleme]"
+    },
+    {
+      "heading": "Kablo Ağacı (Harness) Üretimi, İletken/Yalıtkan Koruyucu Kaplama",
+      "coreIdea": "Çok dallı kablo ağaçları çivili montaj tahtası (formboard) üzerinde şekillendirilir; EMI koruması için metal örgü ekranlama (shielding) ve çevresel koruma için makaron/örgü kılıf uygulanır.",
+      "detailedExplanation": "Birden fazla konnektör ve daldan oluşan karmaşık kablo ağaçları (wire harness), 1:1 ölçekli çizimin serildiği çivili montaj tahtaları (formboard) üzerinde dallandırılarak toplanır. Kablo demetleri mumlu bağ ipi (lacing cord) veya kablo bağlarıyla standart aralıklarla bağlanır. Askerî sistemlerde elektromanyetik girişimi (EMI/EMP) önlemek için kablo demetinin üzerine kalaylı bakır veya nikel-bakır 'İletken Koruyucu Kaplama (Örgü Ekran / Braiding)' geçirilir ve bu örgü 360° konnektör arka kelepçesine (backshell) topraklanır. Dış mekanik aşınma, yakıt, yağ ve ısıya karşı ise 'Yalıtkan Koruyucu Kaplama' olarak ısı büzüşmeli makaronlar (DR-25 vb.), yapışkanlı ek botları (molded boots) veya Nomex/polyester genişleyen örgüler kullanılır.",
+      "bulletPoints": [
+        "Formboard (kablo ağacı tahtası) her dalın uzunluğunu ve kırılma açısını birebir tekrarlanabilir kılar.",
+        "İletken koruyucu kaplama (metal ekran örgüsü) elektromanyetik gürültüye (EMI) karşı koruma sağlar ve backshell üzerinden şaseye bağlanır.",
+        "Yalıtkan koruyucu kaplamalar (ısı büzüşmeli makaron, bot, spiral) mekanik aşınma ve kimyasal/nem koruması sunar.",
+        "Isı büzüşmeli makaronlar sıcak hava tabancasıyla ortadan uçlara doğru ısıtılmalıdır ki içinde hava kabarcığı kalmasın."
+      ],
+      "examTip": "Kablo ağacı kaplamalarında: Metal örgü ekran (shielding) = Elektromanyetik (EMI) koruma (iletken); Isı büzüşmeli makaron/bot = Mekanik ve çevresel (yalıtkan) koruma sağlar.",
+      "commonMistakes": [
+        "Isı büzüşmeli makaronu uçlardan ısıtmaya başlayıp ortada hava kabarcığı hapsetmek.",
+        "Metal ekran örgüsünü konnektör gövdesine bağlamadan boşta bırakmak (EMI koruması çalışmaz)."
+      ],
+      "realWorldExample": "Zırhlı araç içi haberleşme kablo ağacında tüm demet önce kalaylı bakır ekran örgüsüyle kaplanır, ardından yakıt ve yağa dayanıklı DR-25 ısı büzüşmeli makaronla izole edilir.",
+      "textDiagram": "[Formboard Demetleme] ──► [İletken Kaplama: Metal EMI Örgü (360° Backshell)] ──► [Yalıtkan Kaplama: Makaron + Bot]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "AWG (American Wire Gauge)",
+      "definition": "Kablo iletken kesitlerini tanımlayan uluslararası ölçü sistemi; numara büyüdükçe kablo çapı incelir."
+    },
+    {
+      "term": "Krimp (Sıkma) Bağlantısı",
+      "definition": "Lehim kullanmadan kalibre sıkma pensesi ile metal kontağı iletken tele soğuk kaynak mantığıyla mekanik-elektriksel olarak sıkma işlemi."
+    },
+    {
+      "term": "Formboard (Kablo Ağacı Tahtası)",
+      "definition": "Çok dallı kablo ağaçlarının 1:1 ölçekli şemasına göre pimler arasında yönlendirilip bağlandığı üretim panosu."
+    },
+    {
+      "term": "İletken Koruyucu Kaplama (Ekranlama)",
+      "definition": "Kablo demetini elektromanyetik girişimden (EMI) korumak için sarılan metal örgü veya folyo katmanı."
+    },
+    {
+      "term": "Backshell (Arka Kelepçe)",
+      "definition": "Askerî konnektörlerin arkasına vidalanarak kabloyu mekanik gerilmeden koruyan ve EMI ekran örgüsünü 360° şaseye bağlayan parça."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "AWG kablo ölçüsünde 16 AWG ile 24 AWG kablolardan hangisi daha kalındır?",
+      "back": "16 AWG daha kalındır (AWG sayısı küçüldükçe iletken çapı ve kesiti büyür)."
+    },
+    {
+      "front": "Savunma kablajında (IPC/WHMA-A-620) kablo soyulurken iletken tellerde çentik/kesik (nick) oluşması neden kabul edilmez?",
+      "back": "Titreşim altında kesik/çentikli tel kolayca kopar ve iletken kesiti azalarak akım taşıma kapasitesi düşer."
+    },
+    {
+      "front": "Isı büzüşmeli makaron sıcak hava tabancasıyla neden ortadan uçlara doğru ısıtılır?",
+      "back": "Makaron içinde hava kabarcığı kalmasını önlemek ve yapışkanlı makaronlarda yapıştırıcının dışa düzgün yayılmasını sağlamak için."
+    },
+    {
+      "front": "Kablo ağacında iletken koruyucu kaplamanın (metal örgü) ve yalıtkan koruyucu kaplamanın görevleri nelerdir?",
+      "back": "İletken örgü: Elektromanyetik girişim (EMI) koruması; Yalıtkan kaplama: Mekanik aşınma, nem, yağ ve ısı koruması."
+    },
+    {
+      "front": "Konnektör kontakları yuvaya yerleştirildikten sonra neden hafif çekme testi (tug test) yapılır?",
+      "back": "Kontağın konnektör içindeki tutucu klipse tam olarak kilitlenip kilitlenmediğini doğrulamak için."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "AWG sisteminde 26 AWG kablo, 14 AWG kablodan daha kalın bir iletkene sahiptir.",
+      "isTrue": false,
+      "explanation": "AWG numarası büyüdükçe tel incelir; 14 AWG çok daha kalındır."
+    },
+    {
+      "statement": "Savunma ve havacılık kablajında EMI koruması için kullanılan metal örgü ekran, konnektörün metal arka kelepçesine (backshell) 360° bağlanmalıdır.",
+      "isTrue": true,
+      "explanation": "Ekran örgüsü şaseye kesintisiz bağlanmazsa elektromanyetik koruma işlevini yerine getiremez."
+    },
+    {
+      "statement": "Askerî konnektör krimp kontakları sıkılırken standart elektrikçi pensesi veya yan keski kullanılması uygundur.",
+      "isTrue": false,
+      "explanation": "Mutlaka kontak boyutuna göre ayarlanan kalibre edilmiş çok çentikli krimp pensesi kullanılmalıdır."
+    },
+    {
+      "statement": "Isı büzüşmeli makaronlar sıcak hava tabancasıyla ortadan başlanarak iki uca doğru ısıtılmalıdır.",
+      "isTrue": true,
+      "explanation": "Bu yöntem hava hapsini önler ve düzgün daralma sağlar."
+    },
+    {
+      "statement": "Formboard tahtası çok dallı kablo ağaçlarının her üretimde aynı ölçü ve dal açısında çıkmasını sağlar.",
+      "isTrue": true,
+      "explanation": "1:1 ölçekli formboard seri üretimde standart ve tekrarlanabilirlik sunar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Kablo kesitlerini belirten ____ sisteminde sayı büyüdükçe kablo iletkeni incelir.",
+      "answer": "AWG",
+      "acceptableAnswers": [
+        "AWG",
+        "awg"
+      ],
+      "hint": "American Wire Gauge kısaltması.",
+      "explanation": "AWG değeri tel çapıyla ters orantılıdır."
+    },
+    {
+      "prompt": "Çok dallı kablo ağacı üretiminde 1:1 şablon olarak kullanılan çivili montaj tahtasına ____ denir.",
+      "answer": "formboard",
+      "acceptableAnswers": [
+        "formboard",
+        "Formboard",
+        "kablo ağacı tahtası"
+      ],
+      "hint": "İngilizce kablo şekillendirme tahtası.",
+      "explanation": "Formboard kablo kollarının boy ve bükülme noktalarını standartlaştırır."
+    },
+    {
+      "prompt": "Kabloyu elektromanyetik girişimden (EMI) korumak için demet üzerine ____ koruyucu kaplama (metal örgü) geçirilir.",
+      "answer": "iletken",
+      "acceptableAnswers": [
+        "iletken",
+        "İletken",
+        "ekran"
+      ],
+      "hint": "Yalıtkan değil, metalik ekranlama.",
+      "explanation": "İletken örgü EMI parazitlerini şaseye akıtır."
+    },
+    {
+      "prompt": "Konnektör pinlerinin tele lehim yapılmadan kalibre penseyle sıkılması işlemine ____ denir.",
+      "answer": "krimp",
+      "acceptableAnswers": [
+        "krimp",
+        "crimp",
+        "sıkma"
+      ],
+      "hint": "Titreşime dayanıklı soğuk sıkma bağlantısı.",
+      "explanation": "Krimp bağlantısı titreşimli savunma sistemlerinde lehimden daha dayanıklıdır."
+    },
+    {
+      "prompt": "Savunma sistemlerinde kullanılan RF koaksiyel kablolar genellikle ____ Ω karakteristik empedansa sahiptir.",
+      "answer": "50",
+      "acceptableAnswers": [
+        "50",
+        "50 Ω"
+      ],
+      "hint": "TV kabloları 75 Ω, RF haberleşme kabloları ... Ω.",
+      "explanation": "RF verici ve alıcı hatları 50 Ω empedansla eşleştirilir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "AWG",
+      "right": "Sayı büyüdükçe incelen kablo kesit standardı",
+      "hint": "American Wire Gauge"
+    },
+    {
+      "left": "Krimp Pensesi",
+      "right": "Konnektör pinlerini tele kalibre şekilde sıkar",
+      "hint": "Soğuk sıkma aleti"
+    },
+    {
+      "left": "Formboard",
+      "right": "Kablo ağacını 1:1 ölçekle dallandırıp toplar",
+      "hint": "Montaj tahtası"
+    },
+    {
+      "left": "İletken Örgü Kaplama",
+      "right": "Elektromanyetik girişime (EMI) karşı ekranlar",
+      "hint": "Metal örgü kılıf"
+    },
+    {
+      "left": "Isı Büzüşmeli Makaron",
+      "right": "Yalıtkan ve çevresel koruma sağlar",
+      "hint": "Ortadan uçlara ısıtılır"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Tel listesinde 18 AWG, 20 AWG ve 24 AWG kablolar yer almaktadır. Bu kabloların kalından inceye doğru sıralaması nasıldır?",
+      "options": [
+        "24 AWG > 20 AWG > 18 AWG",
+        "18 AWG > 20 AWG > 24 AWG",
+        "20 AWG > 18 AWG > 24 AWG",
+        "Hepsi aynı kalınlıktadır"
+      ],
+      "correctIndex": 1,
+      "explanation": "AWG numarası küçüldükçe kablo çapı büyür; bu nedenle 18 AWG en kalın, 24 AWG en incedir."
+    },
+    {
+      "question": "Konnektör pini tele krimp pensesiyle sıkıldıktan sonra yapılan görsel muayenede gözetleme deliğinden ne görülmelidir?",
+      "options": [
+        "Yalnızca kablonun plastik kılıfı",
+        "Bakır iletken tel uçlarının sıkma bölgesini tam doldurduğu",
+        "Konnektör rengi",
+        "Hiçbir şey görünmemelidir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kontak üzerindeki gözetleme deliği telin krimp yuvasına tam girdiğini doğrulamak içindir."
+    },
+    {
+      "question": "Isı büzüşmeli makaronun sıcak hava tabancasıyla uçlardan başlayıp ortaya doğru ısıtılması neye yol açar?",
+      "options": [
+        "Daha parlak görünmesine",
+        "İki uç kapandığı için makaronun ortasında hava kabarcığı hapsolmasına",
+        "Kablo çapının büyümesine",
+        "EMI korumasının artmasına"
+      ],
+      "correctIndex": 1,
+      "explanation": "Uçlar önce büzüşürse hava çıkamaz; mutlaka ortadan başlayıp iki uca doğru ısıtılmalıdır."
+    },
+    {
+      "question": "Savunma elektroniğinde kabloların üzerine geçirilen kalaylı bakır örgü kılıfın (shielding) temel görevi nedir?",
+      "options": [
+        "Kabloyu renklendirmek",
+        "Elektromanyetik girişimi (EMI) engelleyerek sinyal bütünlüğünü korumak",
+        "Kabloyu uzatmak",
+        "Ağırlığı artırmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Metal örgü dış elektromanyetik gürültüleri kalkanlayarak şaseye aktarır."
+    },
+    {
+      "question": "Savunma ve RF haberleşme sistemlerinde kullanılan koaksiyel kabloların standart karakteristik empedansı nedir?",
+      "options": [
+        "10 Ω",
+        "50 Ω",
+        "75 Ω",
+        "300 Ω"
+      ],
+      "correctIndex": 1,
+      "explanation": "TV sistemleri 75 Ω, RF/savunma haberleşme hatları ise 50 Ω empedanslıdır."
+    },
+    {
+      "question": "Bir askerî konnektör yuvasına yanlış pini taktığınızı fark ettiğinizde ne yapmalısınız?",
+      "options": [
+        "Kabloyu dibinden kesmek",
+        "Kontak boyutuna uygun özel plastik/metal çıkarma aparatıyla pini arkadan hasarsız çıkarmak",
+        "Tornavidayla ön taraftan itip zorlamak",
+        "Üzerini silikonla kapatmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Özel çıkarma aparatı konnektör içindeki tutucu tırnağı hasarsız açarak kontağı serbest bırakır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Savunma kablo takımı (CX) üretim adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Kablaj dokümanı ve tel listesine göre uygun AWG kabloları boy kesip etiketlemek",
+        "Hassas soyma pensesiyle iletkene çentik atmadan kılıfı sıyırmak",
+        "Kalibre krimp pensesiyle pin/soket kontaklarını sıkıp gözetleme deliğinden kontrol etmek",
+        "Kontakları konnektör yuvalarına kilitleyip çekme testi (tug test) ve elektriksel test yapmak"
+      ],
+      "explanation": "Doküman/kesim -> Soyma -> Krimp -> Montaj ve test sırası izlenir."
+    },
+    {
+      "prompt": "Kablo ağacı (harness) üzerine koruyucu kaplama uygulama sırasını oluşturunuz.",
+      "items": [
+        "Formboard üzerinde kabloları dallandırıp mumlu ip/bağ ile demetlemek",
+        "İletken koruyucu kaplamayı (EMI metal örgü) geçirip backshell'e 360° bağlamak",
+        "Yalıtkan koruyucu kaplama (ısı büzüşmeli makaron/bot) geçirmek",
+        "Makaronları sıcak hava tabancasıyla ortadan uçlara doğru ısıtarak büzüştürmek"
+      ],
+      "explanation": "Demetleme -> İletken EMI örgü -> Yalıtkan makaron -> Ortadan uçlara ısıtma."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Titreşim Testinde Kopan Krimp Pini",
+      "scenario": "Üretilen bir kablo takımı çevre koşulları titreşim testine alındığında 3 numaralı pinde kopma yaşanıyor. Mikroskop altında incelendiğinde kablo soyma işlemi sırasında bakır tellerin yarısının çentiklendiği (nicked) görülüyor.",
+      "question": "Bu üretim hatasının kaynağı nedir ve nasıl önlenir?",
+      "options": [
+        "Kablo soyulurken yanlış veya ayarsız soyma aleti kullanıldığı için iletken teller çizilip zayıflamıştır; tel çapına uygun kalibre hassas soyma pensesi kullanılmalıdır",
+        "Makaron ortadan ısıtılmıştır",
+        "Formboard kullanılmıştır",
+        "50 Ω kablo seçilmiştir"
+      ],
+      "correctIndex": 0,
+      "explanation": "İletkenlerdeki en küçük çentik bile titreşim altında metal yorgunluğuyla kopmaya yol açar."
+    },
+    {
+      "title": "EMI Testinden Kalan Kablo Ağacı",
+      "scenario": "Bir savunma cihazının kablo ağacı elektromanyetik uyumluluk (EMC) ışıma testinde sınır değerin üzerinde gürültü yayıyor. İncelemede kablo demetinin üzerinde bakır örgü ekran bulunduğu ancak örgünün konnektör arka kelepçesine (backshell) bağlanmadan serbest kesildiği görülüyor.",
+      "question": "Ekranlamanın görev yapabilmesi için ne yapılmalıdır?",
+      "options": [
+        "İletken ekran örgüsü konnektör arka kelepçesine (backshell) 360° çepeçevre düşük empedansla bağlanmalıdır",
+        "Üzerine ikinci bir plastik makaron geçirilmelidir",
+        "Kablo boyu uzatılmalıdır",
+        "Etiketler değiştirilmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Topraklanmayan (backshell'e bağlanmayan) ekran örgüsü anten gibi davranır ve EMI koruması sağlamaz."
+    }
+  ]
+}

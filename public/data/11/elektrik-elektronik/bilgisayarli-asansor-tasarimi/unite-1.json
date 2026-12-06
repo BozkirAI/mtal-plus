@@ -1,0 +1,351 @@
+{
+  "id": "11-elektrik-elektronik-bilgisayarli-asansor-tasarimi-u1",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Bilgisayarlı Asansör Tasarımı",
+  "subjectSlug": "bilgisayarli-asansor-tasarimi",
+  "branches": [
+    "asansor-sistemleri"
+  ],
+  "unitNumber": 1,
+  "title": "Bilgisayarlı Çizim (CAD)",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Bilgisayarlı Asansör Tasarımı 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/BİLGİSAYARLI ASANSÖR TASARIMI-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "16-57",
+    "chapter": "1. Öğrenme Birimi: Bilgisayarlı Çizim (CAD)"
+  },
+  "summaryCards": [
+    {
+      "heading": "CAD Yazılımlarının Arayüzü, Dosya Yönetimi ve Koordinat Sistemi",
+      "coreIdea": "CAD (Bilgisayar Destekli Çizim) yazılımları teknik resim ve elektrik/asansör projelerini milimetrik hassasiyetle, katmanlı (layer) ve ölçekli olarak çizmeyi sağlar.",
+      "detailedExplanation": "Bilgisayar Destekli Çizim (CAD - Computer Aided Design) programları (AutoCAD vb.), kâğıt üzerinde yapılan teknik çizim hatalarını ortadan kaldırır, kolay düzenleme ve arşivleme imkânı sunar. CAD arayüzü uygulama menüsü, hızlı erişim araç çubuğu, şerit (ribbon) panelleri (Draw/Çizim, Modify/Düzenleme, Annotation/Ölçü-Yazı, Layers/Katmanlar), grafik çizim alanı, komut satırı (Command Line) ve durum çubuğundan oluşur. Çizimlerde noktalar Mutlak Kartezyen (X, Y), İzafi/Göreceli Kartezyen (@ΔX, ΔY) veya Kutupsal (@Uzunluk<Açı) koordinat sistemiyle tanımlanır. Standart CAD çalışma dosya uzantısı .dwg, şablon dosyası .dwt, veri değişim formatı ise .dxf'tir.",
+      "bulletPoints": [
+        "Temel dosya uzantıları: .dwg (çizim), .dwt (şablon), .dxf (farklı CAD programları arası veri değişimi).",
+        "Durum çubuğu yardımcıları: Ortho (F8, dik çizim), OSNAP (F3, uç/orta/merkez nokta yakalama), Grid (F7, ızgara).",
+        "Katman (Layer) yönetimiyle duvarlar, semboller, ölçüler ve yazılar ayrı renk/çizgi kalınlığında gruplanır.",
+        "Projeye başlamadan önce Drawing Units (UNITS) komutuyla ölçü birimi milimetre (mm) veya santimetre olarak ayarlanır."
+      ],
+      "examTip": "F8 (Ortho) modu imleci yalnızca yatay ve dikey (90°) eksenlerde hareket ettirerek düzgün dik çizgiler çizilmesini sağlar; F3 (OSNAP) ise nesnelerin uç ve orta noktalarını hassas yakalar.",
+      "commonMistakes": [
+        "Ölçü birimini (UNITS) ayarlamadan çizime başlayıp çıktı alırken ölçek sorunu yaşamak.",
+        "Tüm çizimi tek bir '0' katmanında çizip sonradan ölçülendirme veya sembolleri gizleyememek."
+      ],
+      "realWorldExample": "Bir asansör kuyu kesiti çizilirken betonarme duvarlar 'Duvar' katmanında kalın sürekli çizgiyle, eksenler 'Eksen' katmanında kesik-noktalı ince çizgiyle çizilir.",
+      "textDiagram": "CAD Arayüzü: [Menü & Ribbon (Draw/Modify/Layers)] ──► [Çizim Alanı (X,Y)] ──► [Komut Satırı] + [Durum Çubuğu (F3 OSNAP, F8 ORTHO)]"
+    },
+    {
+      "heading": "Temel Çizim (Draw) ve Düzenleme (Modify) Komutları",
+      "coreIdea": "CAD'de temel geometriler Line, Polyline, Circle, Rectangle ile oluşturulur; Trim, Offset, Copy, Mirror, Array, Fillet ve Rotate ile hızla düzenlenir.",
+      "detailedExplanation": "CAD programlarında çizim hızı Draw (Çizim) ve Modify (Düzenleme) komutlarının etkin kullanımına bağlıdır. Line (L) bağımsız doğru parçaları çizerken, Polyline (PL) tek parça sürekli çoklu çizgi oluşturur. Circle (C) daire, Arc (A) yay, Rectangle (REC) dikdörtgen ve Hatch (H) kesit tarama komutudur. Düzenleme tarafında Copy (CO) kopyalama, Move (M) taşıma, Rotate (RO) döndürme, Mirror (MI) simetri/aynalama, Offset (O) paralel öteleme (örneğin duvar kalınlığı verme), Trim (TR) kesişimden budama, Extend (EX) uzatma, Fillet (F) köşe yuvarlama (radyüs 0 verilirse keskin birleştirme) ve Array (AR) dikdörtgen/dairesel çoğaltma işlemlerini yapar.",
+      "bulletPoints": [
+        "Offset (O): Seçilen çizgiyi belirlenen mesafe kadar paralel kopyalar (duvar ve kılavuz ray çiziminde çok kullanılır).",
+        "Trim (TR): Kesişen çizgilerin fazlalıklarını budar; Extend (EX) ise çizgiyi sınıra kadar uzatır.",
+        "Mirror (MI): Simetrik parçaların (ör. karşı ağırlık konsolunun sağ/sol yarısı) tek seferde aynalanmasını sağlar.",
+        "Block (B) ve Insert (I): Sık kullanılan elektrik/asansör sembollerini tek nesne (blok) hâline getirip tekrar kullanmayı sağlar."
+      ],
+      "examTip": "Bir duvar çizgisine paralel ikinci bir çizgi oluşturmak için Offset, kesişen fazla çizgi parçalarını silmek için ise Trim komutu kullanılır.",
+      "commonMistakes": [
+        "Sembolleri kopyalarken Block yapmayıp tek tek çizgiler hâlinde kopyalamak (düzenleme zorlaşır).",
+        "Seçim yaparken sağdan sola (yeşil pencere: değdiği her şeyi seçer) ile soldan sağa (mavi pencere: sadece içinde kalanı seçer) farkını karıştırmak."
+      ],
+      "realWorldExample": "Asansör kuyusunun 20 cm kalınlığındaki beton duvarını çizmek için önce iç dikdörtgen çizilir, ardından Offset 20 komutuyla dış duvar tek tıkla oluşturulur.",
+      "textDiagram": "Draw: Line (L) | Polyline (PL) | Circle (C) | Rectangle (REC) | Hatch (H)\nModify: Offset (O) | Trim (TR) | Mirror (MI) | Copy (CO) | Fillet (F) | Array (AR)"
+    },
+    {
+      "heading": "Yazı, Ölçülendirme, Görünüm ve Çıktı (Plot) Ayarları",
+      "coreIdea": "Teknik çizimlerde okunabilirlik için standart yazı stili (Text), ölçülendirme stili (Dimension) ve ölçekli kâğıt çıktısı (Layout/Plot) yapılandırılır.",
+      "detailedExplanation": "Çizimin üretime ve ruhsat onayına uygun olması için yazı ve ölçülerin standart olması gerekir. Text / Mtext (MT) komutlarıyla başlık, antet ve teknik notlar yazılır; yazı yüksekliği çıktı ölçeğine orantılı seçilir. Dimension (DIM) araçlarıyla doğrusal (Linear), hizalı (Aligned), açısal (Angular), yarıçap (Radius) ve çap (Diameter) ölçülendirmeleri yapılır; Dimension Style (D) üzerinden ok büyüklüğü, çizgi rengi ve virgülden sonraki basamak sayısı ayarlanır. Görünüm ayarlarında Zoom Extents (tüm çizimi ekrana sığdır) ve Pan kullanılır. Çıktı aşamasında Plot (Ctrl+P) menüsünden yazıcı/PDF seçilir, kâğıt boyutu (A4, A3, A1) ve çizim ölçeği (ör. 1:50, 1:20) ayarlanarak önizleme sonrası çıktı alınır.",
+      "bulletPoints": [
+        "Tek satır yazı için Text (DT), çok satırlı paragraf/antet yazıları için Mtext (MT) kullanılır.",
+        "Ölçülerin değişmemesi ve tutarlı kalması için Dimension Style (D) ayarı proje başında yapılır.",
+        "Çıktı alırken 'Plot' penceresinde kâğıt boyutu, ölçek (Scale) ve çizim alanı (Window/Extents) seçilir.",
+        "Antet (Title Block) sağ alt köşede yer alır ve proje adı, çizen, tarih, ölçek bilgilerini içerir."
+      ],
+      "examTip": "Ekranda kaybolan veya çok küçük kalan bir çizimi tek seferde ekrana tam sığdırmak için 'Zoom Extents' komutu kullanılır.",
+      "commonMistakes": [
+        "Çıktı alırken 'Fit to paper' seçili bırakıp ölçekli (ör. 1:50) olması gereken projeyi rastgele ölçekte basmak.",
+        "Ölçülendirme yazı yüksekliğini çok küçük bırakıp çıktıda ölçülerin okunmamasına yol açmak."
+      ],
+      "realWorldExample": "Belediyeye sunulacak asansör avan projesi A3 kâğıda 1:50 veya 1:20 ölçeğinde PDF olarak Plot edilip antet bilgisiyle teslim edilir.",
+      "textDiagram": "[Model Çizimi (1:1)] ──► [Layer & Dimension Style] ──► [Antet (Title Block)] ──► [Plot (A3/A4 Ölçekli PDF/Yazıcı)]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "CAD",
+      "definition": "Bilgisayar Destekli Tasarım/Çizim (Computer Aided Design); teknik resim ve projelerin dijital ortamda hassas çizilmesini sağlayan yazılım."
+    },
+    {
+      "term": "OSNAP (Nesne Yakalama)",
+      "definition": "CAD'de çizgilerin uç, orta, merkez veya kesişim noktalarını tam hassasiyetle yakalamayı sağlayan yardımcı mod (F3)."
+    },
+    {
+      "term": "Layer (Katman)",
+      "definition": "Çizim elemanlarını (duvar, tesisat, ölçü, yazı) ayrı renk, çizgi tipi ve görünürlükte gruplamaya yarayan şeffaf çizim katmanı."
+    },
+    {
+      "term": "Offset (Öteleme)",
+      "definition": "Seçili bir çizgi veya şekli belirlenen mesafede paralel olarak çoğaltan düzenleme komutu."
+    },
+    {
+      "term": "DWG / DXF",
+      "definition": "CAD yazılımlarında yerel çizim dosyası uzantısı (.dwg) ve farklı CAD programları arası evrensel veri değişim formatı (.dxf)."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "CAD'de F8 (Ortho) ve F3 (OSNAP) tuşlarının görevleri nelerdir?",
+      "back": "F8 (Ortho) imleci yalnızca yatay ve dikey (90°) eksenlere kilitler; F3 (OSNAP) çizgilerin uç, orta ve merkez noktalarını hassas yakalar."
+    },
+    {
+      "front": "Seçilen bir çizgiyi belirli bir mesafe kadar paralel kopyalamak için hangi komut kullanılır?",
+      "back": "Offset (O)."
+    },
+    {
+      "front": "Kesişen iki çizginin taşan fazlalık kısımlarını budamak için hangi komut kullanılır?",
+      "back": "Trim (TR)."
+    },
+    {
+      "front": "CAD yazılımlarında duvarlar, ölçüler ve elektrik sembollerini ayrı renk/çizgi tipinde düzenlemek için ne kullanılır?",
+      "back": "Layer (Katman) yöneticisi."
+    },
+    {
+      "front": "Standart CAD çizim dosyası ve şablon dosyası uzantıları nelerdir?",
+      "back": "Çizim dosyası: .dwg; Şablon dosyası: .dwt; Evrensel aktarım dosyası: .dxf."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "CAD programlarında Ortho (F8) modu açıkken yalnızca yatay ve dikey yönde dik çizgiler çizilebilir.",
+      "isTrue": true,
+      "explanation": "Ortho modu açıyı 0°, 90°, 180°, 270° ile sınırlar."
+    },
+    {
+      "statement": "Mirror komutu bir nesneyi silmek için kullanılır.",
+      "isTrue": false,
+      "explanation": "Mirror komutu seçili nesnenin belirlenen bir eksene göre simetriğini (aynalama) alır; silme komutu Erase'dir."
+    },
+    {
+      "statement": "Layer (Katman) kullanımı büyük projelerde belirli çizim gruplarını tek tıkla gizlemeyi veya kilitlemeyi sağlar.",
+      "isTrue": true,
+      "explanation": "Katmanlar çizim organizasyonu ve çıktı kontrolü için temel araçtır."
+    },
+    {
+      "statement": "Polyline (PL) ile çizilen bir dikdörtgen veya çokgenin her kenarı birbirinden bağımsız ayrı nesneler hâlindedir.",
+      "isTrue": false,
+      "explanation": "Polyline tüm segmentleri tek bir birleşik nesne olarak oluşturur; bağımsız çizgiler Line (L) ile çizilir."
+    },
+    {
+      "statement": "OSNAP (F3) kapalıyken iki çizginin uç noktalarını göz kararı birleştirmek küçük boşluk veya taşma hatalarına yol açar.",
+      "isTrue": true,
+      "explanation": "Hassas mühendislik çizimlerinde uç ve kesişim noktaları mutlaka OSNAP ile yakalanmalıdır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "CAD'de bir çizgiyi belirli mesafede paralel olarak çoğaltmak için ____ komutu kullanılır.",
+      "answer": "Offset",
+      "acceptableAnswers": [
+        "Offset",
+        "offset",
+        "OFFSET"
+      ],
+      "hint": "Paralel öteleme komutu.",
+      "explanation": "Offset duvar kalınlığı ve ray çizimlerinde zaman kazandırır."
+    },
+    {
+      "prompt": "Kesişen çizgilerin fazlalıklarını budamak için ____ komutu kullanılır.",
+      "answer": "Trim",
+      "acceptableAnswers": [
+        "Trim",
+        "trim",
+        "TRIM"
+      ],
+      "hint": "Budama/kesme komutu.",
+      "explanation": "Trim kesişim sınırına göre fazla parçaları siler."
+    },
+    {
+      "prompt": "CAD'de çizgilerin uç, orta ve merkez noktalarını otomatik yakalamak için ____ (F3) modu açılır.",
+      "answer": "OSNAP",
+      "acceptableAnswers": [
+        "OSNAP",
+        "osnap",
+        "Osnap"
+      ],
+      "hint": "Object Snap kısaltması.",
+      "explanation": "OSNAP hassas nokta birleştirmesi sağlar."
+    },
+    {
+      "prompt": "Çizim elemanlarını renk, çizgi tipi ve kalınlığa göre gruplamak için ____ (Katman) yapısı kullanılır.",
+      "answer": "Layer",
+      "acceptableAnswers": [
+        "Layer",
+        "layer",
+        "katman"
+      ],
+      "hint": "İngilizcesi Layer.",
+      "explanation": "Layer yönetimi karmaşık projeleri düzenler."
+    },
+    {
+      "prompt": "Bir şeklin belirlenen bir eksene göre simetrik kopyasını almak için ____ komutu kullanılır.",
+      "answer": "Mirror",
+      "acceptableAnswers": [
+        "Mirror",
+        "mirror",
+        "MIRROR"
+      ],
+      "hint": "Aynalama komutu.",
+      "explanation": "Mirror simetrik parçaların çizimini hızlandırır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Offset",
+      "right": "Çizgiyi paralel olarak öteler",
+      "hint": "Duvar kalınlığı verme"
+    },
+    {
+      "left": "Trim",
+      "right": "Kesişimden taşan çizgiyi budar",
+      "hint": "Fazlalık silme"
+    },
+    {
+      "left": "Mirror",
+      "right": "Nesnenin simetriğini oluşturur",
+      "hint": "Aynalama"
+    },
+    {
+      "left": "OSNAP (F3)",
+      "right": "Uç, orta ve merkez noktalarını yakalar",
+      "hint": "Hassas nokta yakalama"
+    },
+    {
+      "left": "Ortho (F8)",
+      "right": "Yatay ve dikey dik çizim sağlar",
+      "hint": "90° kilidi"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "CAD programında yatay ve dikey eksenlerde tam dik çizgiler çizmek için hangi durum çubuğu modu aktif edilmelidir?",
+      "options": [
+        "Grid (F7)",
+        "Ortho (F8)",
+        "Hatch (H)",
+        "Array (AR)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ortho modu (F8) imleci 0° ve 90° eksenlerine kilitler."
+    },
+    {
+      "question": "Bir dairenin veya yayın tam merkez noktasını yakalayarak başka bir çizgi başlatmak için hangi özellik açık olmalıdır?",
+      "options": [
+        "Ortho",
+        "OSNAP (Center seçeneği)",
+        "Trim",
+        "Plot"
+      ],
+      "correctIndex": 1,
+      "explanation": "OSNAP (F3) içinde Center, Endpoint, Midpoint gibi yakalama noktaları seçilir."
+    },
+    {
+      "question": "Çizilmiş bir elektrik şeması sembolünü tek parça nesne hâline getirip projede defalarca kullanmak için hangi komut kullanılır?",
+      "options": [
+        "Explode",
+        "Block (B)",
+        "Trim",
+        "Erase"
+      ],
+      "correctIndex": 1,
+      "explanation": "Block komutu seçili çizimleri tek bir sembol bloğuna dönüştürür."
+    },
+    {
+      "question": "Dikdörtgen bir oda planının iç duvarına paralel 20 birim kalınlığında dış duvar eklemek için en pratik komut hangisidir?",
+      "options": [
+        "Rotate",
+        "Offset",
+        "Fillet",
+        "Zoom"
+      ],
+      "correctIndex": 1,
+      "explanation": "Offset komutu kapalı bir dikdörtgeni tek tıkla 20 birim dışa öteler."
+    },
+    {
+      "question": "Farklı bir CAD veya aydınlatma simülasyonu yazılımına (ör. DIALux) çizim aktarmak için genellikle hangi evrensel dosya uzantısı tercih edilir?",
+      "options": [
+        ".exe",
+        ".dxf veya .dwg",
+        ".mp3",
+        ".txt"
+      ],
+      "correctIndex": 1,
+      "explanation": ".dwg ve .dxf CAD yazılımları arası standart aktarım formatlarıdır."
+    },
+    {
+      "question": "Kesit görünüşlerde betonarme duvar veya metal yüzeyleri taramak için hangi komut kullanılır?",
+      "options": [
+        "Hatch (H)",
+        "Mirror (MI)",
+        "Scale (SC)",
+        "Move (M)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hatch komutu kapalı alanları standart malzeme tarama desenleriyle doldurur."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "CAD ortamında yeni bir teknik çizim projesine başlama ve çıktı alma aşamalarını sıraya diziniz.",
+      "items": [
+        "Yeni dosya açıp UNITS komutuyla çizim birimini (mm/cm) ayarlamak",
+        "Duvar, sembol, eksen ve ölçü için gerekli Layer (Katman) ve Dimension stillerini oluşturmak",
+        "Draw ve Modify komutlarıyla projeyi 1:1 gerçek ölçülerde çizip ölçülendirmek",
+        "Antet ekleyerek Plot menüsünden uygun kâğıt ve ölçekle (ör. 1:50) çıktı almak"
+      ],
+      "explanation": "Birim/Katman ayarı -> 1:1 çizim -> Ölçülendirme -> Ölçekli çıktı sırası izlenir."
+    },
+    {
+      "prompt": "Sık kullanılacak bir elektrik sembolünü blok (Block) yapıp projeye ekleme adımlarını sıraya koyunuz.",
+      "items": [
+        "Sembolü Draw komutlarıyla uygun katmanda çizmek",
+        "Block (B) komutunu çalıştırıp bloğa ad vermek ve tutma noktasını (Base Point) seçmek",
+        "Sembol nesnelerini seçip bloğu kaydetmek",
+        "Insert (I) komutuyla bloğu projenin gereken yerlerine yerleştirmek"
+      ],
+      "explanation": "Çizim -> Base Point ve ad tanımlama -> Kaydetme -> Insert ile yerleştirme."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Ölçüleri Birleşmeyen Açık Köşe Hatası",
+      "scenario": "Bir öğrenci kuyu planını çizdikten sonra beton duvar alanını taramak (Hatch) istiyor ancak program 'Kapalı sınır bulunamadı' uyarısı veriyor. Yakınlaştırdığında iki duvar çizgisinin köşede 0,2 mm açık kaldığı görülüyor.",
+      "question": "Bu hatanın temel sebebi ve en hızlı çözümü nedir?",
+      "options": [
+        "OSNAP (F3) kapalı çizildiği için uçlar tam birleşmemiştir; Fillet (radyüs=0) veya Extend/Trim ile köşe kapatılmalıdır",
+        "Ortho (F8) açık olduğu için olmuştur",
+        "Katman rengi yanlıştır",
+        "Yazıcı seçilmemiştir"
+      ],
+      "correctIndex": 0,
+      "explanation": "OSNAP kullanılmadığında çizgi uçları tam çakışmaz; Fillet (R=0) iki çizgiyi tam köşede birleştirir."
+    },
+    {
+      "title": "Çıktıda Ölçü Yazılarının Görünmemesi",
+      "scenario": "Öğrenci 1:1 ölçekte çizdiği büyük bir bina kat planını A4 kâğıda sığdırarak bastırdığında tüm duvarların çıktığını ancak ölçü rakamlarının nokta kadar küçük kalıp okunmadığını görüyor.",
+      "question": "Bu sorunu düzeltmek için hangi ayar düzenlenmelidir?",
+      "options": [
+        "Dimension Style (D) ayarlarından yazı yüksekliği ve ok büyüklüğü çıktı ölçeğine göre büyütülmelidir",
+        "Ortho modu kapatılmalıdır",
+        "Dosya uzantısı değiştirilmelidir",
+        "Hatch deseni silinmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Büyük projelerde Dimension Style içindeki Fit/Text Height değerleri ölçekle orantılı artırılmalıdır."
+    }
+  ]
+}

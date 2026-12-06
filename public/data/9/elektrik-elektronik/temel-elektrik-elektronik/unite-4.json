@@ -1,0 +1,444 @@
+{
+  "id": "9-elektrik-elektronik-temel-elektrik-elektronik-u4",
+  "grade": 9,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Temel Elektrik-Elektronik",
+  "subjectSlug": "temel-elektrik-elektronik",
+  "unitNumber": 4,
+  "title": "Elektriksel Ölçme Uygulamaları",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Temel Elektrik-Elektronik 9",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TEMEL ELEKTRİK-ELEKTRONİK_9 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "82-113",
+    "chapter": "4. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Temel Elektrik Devresi, Elemanları ve Devre Türleri",
+      "coreIdea": "Bir elektrik devresi kaynak, sigorta, anahtar, alıcı ve iletkenden oluşur; yapısına göre açık, kapalı ve kısa devre, alıcı bağlantısına göre ise seri, paralel ve karışık devre olarak sınıflandırılır.",
+      "detailedExplanation": "Kaynaktan çıkan elektrik akımının yük üzerinden geçerek tekrar kaynağa ulaşması için izlediği kapalı yola elektrik devresi denir. Temel bir elektrik devresi beş ana elemandan oluşur: (1) Kaynak (üreteç/batarya): Diğer enerjileri elektrik enerjisine çevirir. (2) Sigorta: Devreyi normal çalışma akımının üzerindeki aşırı akımlara ve kısa devreye karşı korur. (3) Anahtar: Devreyi açıp kapayan kontrol elemanıdır (buton, şalter). (4) Alıcı (yük): Elektrik enerjisini ışık (lamba), ısı (fırın), ses (zil) veya hareket (motor) enerjisine dönüştürür. (5) İletken (kablo): Elemanları birleştirerek akımın geçişini sağlar.\n\nDevreler yapısına göre üç durumda incelenir: Açık devrede anahtar açık (veya kablo kopuk/sigorta atmış) olduğu için akım geçmez ve alıcı çalışmaz. Kapalı devrede enerji yolu eksiksiz tamamlanmıştır, akım geçer ve alıcı çalışır. Kısa devre ise istenmeyen bir arıza hâlidir; akım alıcıya uğramadan sıfıra yakın dirençli en kısa yoldan devresini tamamlar, alıcı çalışmaz ve sigorta anında atarak devreyi açıp elemanları korur.\n\nAlıcı bağlantısına göre ise üç tür devre vardır: Seri devrede alıcılar çıkış-girişe art arda bağlanır; tek bir alıcı arızalanıp koparsa tüm devre açık devreye dönüşür ve diğer alıcılar da durur. Paralel devrede alıcıların girişleri bir noktada, çıkışları başka bir noktada toplanır; bir alıcı bozulsa bile diğer sağlam alıcılar çalışmaya devam eder ve paralel kol sayısı arttıkça ana koldan çekilen toplam akım artar. Karışık devre ise hem seri hem paralel bağlantıları birlikte barındırır.",
+      "bulletPoints": [
+        "Temel devre elemanları: Kaynak (üreteç), sigorta (koruma), anahtar (kontrol), alıcı (yük) ve iletken (kablo).",
+        "Açık devrede akım akmaz; kapalı devrede alıcı çalışır; kısa devrede akım alıcıyı atlayıp en kısa yoldan geçer ve sigorta atar.",
+        "Seri devrede tek bir eleman arızalanırsa devre açılır ve tüm alıcılar söner.",
+        "Paralel devrede bir alıcı arızalansa dahi diğer sağlam alıcılar çalışmaya devam eder.",
+        "Paralel bağlı lamba/yük sayısı artırıldığında devrenin toplam çektiği akım artar."
+      ],
+      "examTip": "Kısa devrede alıcı çalışmaz ama akım SIFIR değildir; tam tersine kaynaktan çok yüksek arıza akımı geçer ve sigorta atarak devreyi korur.",
+      "commonMistakes": [
+        "Seri ve paralel devrede arıza etkisini karıştırmak (ev tesisatlarında bir ampul patlayınca diğerlerinin yanmaya devam etmesi paralel bağlantı sayesindedir).",
+        "Kısa devreyi açık devreyle karıştırıp devreden akım geçmediğini sanmak."
+      ],
+      "realWorldExample": "Bir evin odalarındaki lambalar ve prizler paralel bağlıdır; salondaki ampul arızalandığında mutfaktaki lamba yanmaya devam eder, ancak priz uçları yanlışlıkla birbirine değerse kısa devre olur ve sigorta atar.",
+      "textDiagram": "  SERİ BAĞLANTI (Biri bozulursa hepsi durur)     PARALEL BAĞLANTI (Biri bozulsa diğeri çalışır)\n  (+)--[Sig]--[Anahtar]--[L1]--[L2]--(-)         (+)--[Sig]--+--[S1]--[L1]--+\n                                                             +--[S2]--[L2]--+--(-)"
+    },
+    {
+      "heading": "Elektriksel Büyüklükler ve Ölçü Aleti Sınıflandırması",
+      "coreIdea": "Elektriksel büyüklükler (akım, gerilim, direnç, frekans, güç, enerji) tek veya çok fonksiyonlu, analog ya da dijital ölçü aletleriyle ölçülür; cihaz seçiminde ölçme alanı, ölçme sınırı ve doğruluk derecesi belirleyicidir.",
+      "detailedExplanation": "Elektrik devrelerinde ölçülebilen başlıca altı temel büyüklük vardır: Akım (I, Amper A, ampermetre), Gerilim (U, Volt V, voltmetre), Direnç (R, Ohm Ω, ohmmetre), Frekans (f, Hertz Hz, frekansmetre), Güç (P, Watt W, wattmetre) ve Elektrik Enerjisi (E/W, Watt-saat Wh veya kWh, elektrik sayacı). Bu büyüklükler zamana göre yönü ve değeri sabit olan doğru akım (DC; pil, akü) ile yönü ve değeri periyodik değişen alternatif akım (AC; alternatör, şebeke) devrelerinde ölçülür.\n\nÖlçü aletleri fonksiyonuna göre tek fonksiyonlu (sadece bir büyüklük ölçen voltmetre, ampermetre vb.) ve çok fonksiyonlu (avometre/multimetre ve enerji analizörü) olarak ayrılır. Gösterim yapısına göre analog (ibre ve skala üzerinden okunan, değişimleri gözlemlemede ve eğitimde yararlı) ve dijital (LCD ekranda doğrudan sayısal gösteren, kolay okunan ve hata payı düşük) olarak sınıflandırılır.\n\nDoğru ölçü aleti seçimi için üç teknik terim bilinmelidir: (1) Ölçme alanı: Aletin ölçebileceği en küçük ile en büyük değer aralığıdır (ör. 0–5 A). (2) Ölçme sınırı: Cihazın güvenli ve doğru ölçebileceği maksimum değerdir (ör. 0–230 V voltmetrede sınır 230 V'tur); seçilen ölçü aletinin ölçme sınırı mutlaka ölçülecek değerden büyük olmalıdır. (3) Doğruluk derecesi: Cihazın ölçüm hata payını ifade eder; analog cihazlarda sınıf (0,5 veya 1,5), dijital cihazlarda ise yüzde tolerans (±%1 veya ±%2) biçiminde belirtilir.",
+      "bulletPoints": [
+        "Temel büyüklükler: I (A), U (V), R (Ω), f (Hz), P (W), E/W (Wh/kWh).",
+        "Tek fonksiyonlu cihazlar tek büyüklük (voltmetre), çok fonksiyonlu cihazlar (multimetre, enerji analizörü) birden fazla büyüklük ölçer.",
+        "Dijital ölçü aletleri doğrudan sayısal gösterimle paralaks hatasını azaltır ve daha yaygın kullanılır.",
+        "Ölçme alanı alt-üst aralığı, ölçme sınırı ise cihazın güvenle ölçebileceği en büyük değeri tanımlar.",
+        "Ölçü aletinin ölçme sınırı ölçülecek değerden büyük olmalı ve AC/DC akım türüne uygun kademe seçilmelidir."
+      ],
+      "examTip": "Ölçme alanı (0–230 V aralığı) ile ölçme sınırı (maksimum 230 V) kavramlarını karıştırma; cihazın ölçme sınırı aşılırsa ölçü aleti hasar görür.",
+      "commonMistakes": [
+        "AC gerilim ölçerken DC kademesinde bırakmak veya ölçme sınırı ölçülecek değerden küçük olan cihaz kullanmak.",
+        "Doğruluk sınıfı sayısı büyüdükçe (ör. 0,5 yerine 2,5) cihazın daha hassas olduğunu sanmak (sayı küçüldükçe hata payı azalır ve hassasiyet artar)."
+      ],
+      "realWorldExample": "230 V AC şebeke gerilimini ölçecek bir teknisyen 0–100 V ölçme sınırlı bir voltmetre kullanamaz; en az 250 V veya 500 V AC ölçme sınırına sahip dijital voltmetre ya da multimetre seçer.",
+      "textDiagram": "  ELEKTRİKSEL BÜYÜKLÜKLER VE ÖLÇÜ ALETLERİ ÖZETİ\n  +------------+--------+-----------+----------------+------------------+\n  | Büyüklük   | Sembol | Birim     | Ölçü Aleti     | Devre Bağlantısı |\n  +------------+--------+-----------+----------------+------------------+\n  | Gerilim    | U      | Volt (V)  | Voltmetre (V)  | Paralel          |\n  | Akım       | I      | Amper (A) | Ampermetre (A) | Seri (Pens: dış) |\n  | Frekans    | f      | Hertz(Hz) | Frekansmetre   | Paralel (AC)     |\n  | Güç        | P      | Watt (W)  | Wattmetre (W)  | Akım Seri/Ger.Par|\n  | Güç Kats.  | cos φ  | Birimsiz  | Kosinüsfimetre | Akım Seri/Ger.Par|\n  | Enerji     | W / E  | Wh / kWh  | Elektrik Sayacı| Giriş-Çıkış      |\n  +------------+--------+-----------+----------------+------------------+"
+    },
+    {
+      "heading": "Voltmetre ile Gerilim ve Ampermetre / Pens Ampermetre ile Akım Ölçümü",
+      "coreIdea": "Voltmetre gerilim ölçmek için devreye paralel, klasik ampermetre akım ölçmek için devreye seri bağlanır; pens ampermetre ise devreyi kesmeden tek iletkenin manyetik alanından akımı ölçer.",
+      "detailedExplanation": "Voltmetre, bir devredeki iki nokta arasındaki potansiyel farkı (gerilimi) ölçer, şemalarda daire içinde V harfiyle gösterilir ve hem DC hem AC devrelerde ölçülecek kaynak veya alıcı uçlarına paralel bağlanır. Kaynağa paralel bağlı voltmetre, alıcının anahtarı açık olup lamba yanmasa bile kaynak gerilimini göstermeye devam eder. Gerilim birim dönüşümlerinde 1000 kat kuralı geçerlidir: 1 kV = 1000 V, 1 V = 1000 mV. Örnekler: 5 kV = 5000 V, 2500 mV = 2,5 V, 0,75 V = 750 mV, 380 V = 0,38 kV.\n\nAmpermetre, devreden geçen akımı ölçer, şemalarda daire içinde A ile gösterilir ve hem DC hem AC devrelerde ölçülecek kola mutlaka seri bağlanır. Akım oluşması için devrenin kapalı olması gerekir; klasik kabulde yönü (+) kutuptan (-) kutba doğrudur ve paralel devrelerde akım kollara bölünür. Akım birim dönüşümleri: 1 kA = 1000 A, 1 A = 1000 mA, 1 mA = 1000 µA. Örnekler: 3,5 kA = 3500 A, 750 mA = 0,75 A, 2,4 A = 2400 mA, 320 µA = 0,32 mA.\n\nUygulamada çalışan bir tesisatı kesip klasik ampermetreyi seri bağlamak zor ve zaman alıcı olduğundan pens ampermetre kullanılır. Pens ampermetre, çene (pens) yapısıyla tek bir iletkeni çevreleyerek akımın oluşturduğu manyetik alanı algılar ve devreyi açmadan güvenli ölçüm yapar. Çok kritik kural: Pens ampermetre çenesinin içine YALNIZCA TEK BİR İLETKEN (örneğin sadece faz) alınmalıdır; faz ve nötr kabloları birlikte çeneye alınırsa zıt yönlü akımların manyetik alanları birbirini sıfırlayacağından ölçüm hatalı (sıfıra yakın) çıkar!",
+      "bulletPoints": [
+        "Voltmetre devreye PARALEL, klasik ampermetre devreye SERİ bağlanır.",
+        "Gerilim dönüşümleri: 1 kV = 1000 V = 10^6 mV (ör. 0,22 kV = 220 V; 2500 mV = 2,5 V).",
+        "Akım dönüşümleri: 1 kA = 1000 A; 1 A = 1000 mA; 1 mA = 1000 µA (ör. 320 µA = 0,32 mA).",
+        "Pens ampermetre iletken etrafındaki manyetik alanı algılayarak devreyi kesmeden akım ölçer.",
+        "Pens ampermetre çenesine daima TEK iletken alınır; faz ve nötr birlikte tutulursa manyetik alanlar birbirini götürür."
+      ],
+      "examTip": "Pens ampermetre sorusu kaçınılmazdır: 'Faz ve nötr iletkeni aynı anda pens çenesine alınırsa ne olur?' Cevap: Zıt yönlü akımların manyetik alanları birbirini yok eder ve ekran yanlış/sıfır gösterir!",
+      "commonMistakes": [
+        "Ampermetreyi yükün iki ucuna paralel bağlayarak kısa devreye ve cihaz sigortasının atmasına sebep olmak.",
+        "Uzatma kablosunun dış kılıfını soymadan içindeki faz-nötr tüm kabloyu birden pens ampermetre çenesine sokup akım ölçmeye çalışmak."
+      ],
+      "realWorldExample": "Çalışan bir fabrika panosunda elektrik motorunun çektiği akımı üretimi durdurmadan ölçmek isteyen teknisyen, pens ampermetrenin çenesini yalnızca motorun L1 faz kablosuna geçirerek akımı anında okur.",
+      "textDiagram": "  VOLTMETRE (PARALEL) VE AMPERMETRE (SERİ)       PENS AMPERMETRE KURALI\n  (+)----[ A ]----+----[ Alıcı ]----+            DOĞRU : [ Çene ] <-- Sadece FAZ (I)\n                  |                 |            YANLIŞ: [ Çene ] <-- FAZ (+I) + NÖTR (-I)\n                  +------( V )------+                    (Toplam manyetik alan = 0!)"
+    },
+    {
+      "heading": "Frekansmetre ile Frekans, Wattmetre ve Kosinüsfimetre ile Güç Ölçümü",
+      "coreIdea": "Alternatif akımın 1 saniyedeki tam döngü (saykıl) sayısı frekanstır (Türkiye'de 50 Hz) ve devreye paralel frekansmetre ile ölçülür; güç DC'de P = U·I, AC'de P = U·I·cos φ olup wattmetre ve kosinüsfimetre ile ölçülür.",
+      "detailedExplanation": "Alternatif akımda gerilim ve akımın zamanla yaptığı bir tam pozitif-negatif döngüye saykıl, bir saykılın süresine periyot (T, saniye), bir saniyedeki saykıl sayısına ise frekans (f, Hertz Hz) denir (f = 1/T). Türkiye şebeke frekansı 50 Hz'dir (yani periyodu T = 1/50 = 0,02 s = 20 ms). Doğru akım (DC) tek yönde sabit aktığı için frekansı yoktur (0 Hz). AC frekansını ölçen frekansmetre devreye paralel bağlanır ve alıcı (lamba) çalışsa da çalışmasa da şebeke enerjisi olduğu sürece şebeke frekansı sabit (50 Hz) okunur. Üst katları: 1 kHz = 1000 Hz, 1 MHz = 1000 kHz = 10^6 Hz, 1 GHz = 1000 MHz.\n\nBirim zamanda yapılan işe güç (P, Watt W) denir (1 MW = 1000 kW, 1 kW = 1000 W, 1 W = 1000 mW). DC devrelerde çekilen enerjinin tamamı yararlı güce dönüşür: P = U · I. Örnek: 12 V gerilimde 1,75 A çeken oto ampulünün gücü P = 12 · 1,75 = 21 W'tır. AC devrelerde bobinli/motorlu yüklerde akım ile gerilim arasında faz farkı doğduğu için güç katsayısı (cos φ, 0 ile 1 arasında birimsiz) devreye girer: P = U · I · cos φ. cos φ değeri 1'e ne kadar yakınsa elektrik enerjisi o kadar verimli kullanılır. Örnek: 230 V, 3 A ve cos φ = 0,8 olan motorun aktif gücü P = 230 · 3 · 0,8 = 552 W bulunur.\n\nGücü ölçen cihaza wattmetre (W), AC devrelerde güç katsayısını ölçen cihaza kosinüsfimetre (cos φ) denir. Her iki cihazda da akım bobini devreye SERİ, gerilim bobini ise devreye PARALEL bağlanır. Kosinüsfimetre özellikle kompanzasyon panolarında verimlilik ve enerji izleme için kullanılır; DC'de faz açısı olmadığı için güç katsayısı ölçümü yalnızca AC devrelerde yapılır.",
+      "bulletPoints": [
+        "1 saniyedeki saykıl sayısı frekanstır (Hz); Türkiye şebeke frekansı 50 Hz olup DC akımın frekansı yoktur.",
+        "Frekansmetre devreye paralel bağlanır; 1 kHz = 10^3 Hz, 1 MHz = 10^6 Hz, 1 GHz = 10^9 Hz.",
+        "Güç formülleri: DC'de P = U · I (W); AC'de P = U · I · cos φ (W).",
+        "Güç katsayısı (cos φ) 0 ile 1 arasındadır, birimsizdir ve 1'e yaklaştıkça verimlilik artar.",
+        "Wattmetre ve kosinüsfimetrenin akım bobini devreye seri, gerilim bobini devreye paralel bağlanır."
+      ],
+      "examTip": "Kosinüsfimetre (cos φ) ve frekansmetre YALNIZCA AC devrelerde kullanılır; wattmetrede ise akım ucu seri, gerilim ucu paralel bağlanır!",
+      "commonMistakes": [
+        "AC motor gücü hesaplarken P = U · I yazıp cos φ çarpanını unutmak (bu aktif güç P değil görünür güç S verir).",
+        "Wattmetre veya kosinüsfimetrenin tüm uçlarını sadece seri ya da sadece paralel bağlamak."
+      ],
+      "realWorldExample": "Atölyede tek fazlı 230 V AC motorun çektiği akım pens ampermetreyle 3 A, kosinüsfimetreyle cos φ = 0,80 ölçüldüğünde motorun aktif gücü P = 230 × 3 × 0,80 = 552 W olarak hesaplanır ve wattmetre okumasıyla doğrulanır.",
+      "textDiagram": "  WATTMETRE / KOSİNÜSFİMETRE BAĞLANTISI          GÜÇ FORMÜLLERİ\n  Faz (L) ---[Akım Bobini (Seri)]---+---[Motor]  DC : P = U * I          [W]\n                    |               |            AC : P = U * I * cos φ  [W]\n             [Gerilim Bobini]       |            \n                (Paralel)           |            Frekans: f = 1 / T      [Hz]\n  Nötr (N) ---------+---------------+            Türkiye Şebekesi = 50 Hz"
+    },
+    {
+      "heading": "Elektrik Sayacı ve Elektrik Enerjisi Tüketim Hesaplamaları",
+      "coreIdea": "Elektrik enerjisi (W = P · t), elektrik sayacıyla kilovat-saat (kWh) cinsinden ölçülür; tüketilen enerji sayaçta Son Endeks ile İlk Endeks arasındaki farktan (F.E. = S.E. - İ.E.) bulunur.",
+      "detailedExplanation": "Elektrik akımının bir devrede belirli bir süre boyunca yaptığı işe elektrik enerjisi denir. SI sisteminde enerjinin temel birimi Joule (J) olmakla birlikte elektrik faturalandırması ve sayaç ölçümlerinde pratik olması için Watt-saat (Wh) ve özellikle kilovat-saat (kWh) birimi kullanılır. Birim dönüşümleri yine 1000'er basamak ilerler: 1 kWh = 1000 Wh, 1 MWh = 1000 kWh = 10^6 Wh, 1 GWh = 1000 MWh = 10^9 Wh. Örnekler: 4500 Wh = 4,5 kWh; 3,2 kWh = 3200 Wh; 5 MWh = 5000 kWh; 2,5 GWh = 2500 MWh.\n\nTüketilen elektrik enerjisini ölçen ve kaydeden ölçü aletine elektrik sayacı denir; günümüzde dijital ve uzaktan okunabilen akıllı sayaçlar yaygınlaşmıştır. Sayaç içindeki ölçüm birimi devreden geçen akım, gerilim ve zamanı sürekli değerlendirerek tüketimi kWh olarak ekranda biriktirir. Belirli bir dönemdeki tüketim miktarı Fark Endeks formülüyle bulunur: F.E. = Son Endeks (S.E.) - İlk Endeks (İ.E.).\n\nBir alıcının tükettiği enerji miktarı W = P · t bağıntısıyla hesaplanır (P: Watt veya kW, t: mutlaka saat h). Dakika verilmişse 60'a bölünerek saate çevrilmelidir! Ders kitabından örnekler: (1) Gücü P = 2 kW olan ısıtıcı t = 120 dk (= 2 saat) çalışırsa W = 2 · 2 = 4 kWh tüketir. (2) Gücü 1500 W (= 1,5 kW) olan ısıtıcı 2 saat çalışırsa W = 1,5 · 2 = 3 kWh harcar. (3) Gücü 1200 W (= 1,2 kW) ısıtıcı 3 saatte W = 1,2 · 3 = 3,6 kWh tüketir. (4) 2 saatte 3,6 kWh tüketen bir ısıtıcı saatte 1,8 kWh tüketir; 5 saat çalışırsa 1,8 · 5 = 9 kWh enerji harcar. Yüksek güçlü ütü ve fırın gibi ısıtıcı cihazların uzun süre çalıştırılması elektrik faturasını doğrudan artırır.",
+      "bulletPoints": [
+        "Enerji birimi dönüşümleri: 1 kWh = 1000 Wh; 1 MWh = 1000 kWh; 1 GWh = 1000 MWh.",
+        "Enerji tüketim formülü: W = P · t (P = kW, t = saat -> sonuç kWh).",
+        "Çalışma süresi dakika olarak verildiyse saat cinsine çevirmek için 60'a bölünür (120 dk = 2 saat).",
+        "Sayaç üzerinden tüketim hesabı: Fark Endeks (F.E.) = Son Endeks (S.E.) - İlk Endeks (İ.E.).",
+        "Aynı sürede daha yüksek güce (W) sahip cihazlar (fırın, ısıtıcı, ütü) daha fazla kWh enerji tüketir."
+      ],
+      "examTip": "W = P · t hesabında iki birim kontrolü yap: P'yi Watt yerine kW'a (÷1000), süreyi dakika yerine saate (÷60) çevirdiğinden emin ol!",
+      "commonMistakes": [
+        "Güç (kW) ile enerjiyi (kWh) karıştırmak veya 120 dakikayı 2 saat yerine doğrudan 120 ile çarpmak.",
+        "1500 W · 2 saat = 3000 Wh sonucunu 1000'e bölmeden 3000 kWh diye işaretlemek."
+      ],
+      "realWorldExample": "Uygulama 4.6'da 1000 W (1 kW) ısıtıcı 1 fazlı dijital elektrik sayacı üzerinden 10 dakika (1/6 saat) çalıştırıldığında sayaç son endeksi ile ilk endeksi arasındaki fark yaklaşık 0,167 kWh olarak gözlemlenir.",
+      "textDiagram": "  ELEKTRİK ENERJİSİ HESABI VE SAYAÇ BAĞLANTISI\n  Şebeke (L, N) --> [Sigorta] --> [1 Fazlı Sayaç (kWh)] --> [Anahtar] --> [Isıtıcı (P)]\n\n  Tüketim (Formül): W = P (kW) x t (saat)  [kWh]\n  Tüketim (Sayaç) : Fark Endeks = Son Endeks (S.E.) - İlk Endeks (İ.E.)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Kısa Devre",
+      "definition": "Elektrik akımının alıcıya uğramadan çok düşük dirençli en kısa yoldan devresini tamamladığı tehlikeli arıza durumu.",
+      "note": "Sigorta atarak devreyi açık hâle getirir ve hasarı önler."
+    },
+    {
+      "term": "Ölçme Alanı ve Ölçme Sınırı",
+      "definition": "Ölçme alanı bir cihazın ölçebildiği en küçük ve en büyük değer aralığı; ölçme sınırı ise güvenle ölçebileceği maksimum değerdir.",
+      "note": "Seçilen cihazın ölçme sınırı ölçülecek büyüklükten büyük olmalıdır."
+    },
+    {
+      "term": "Doğruluk Derecesi",
+      "definition": "Bir ölçü aletinin ölçüm sırasında yapabileceği izin verilen hata payı; analog cihazlarda sınıf (0,5–1,5), dijital cihazlarda ±% cinsinden ifade edilir.",
+      "note": "Hata payı küçüldükçe cihazın hassasiyeti artar."
+    },
+    {
+      "term": "Pens Ampermetre",
+      "definition": "Devreyi kesmeden tek bir iletkeni çenesi içine alarak çevresindeki manyetik alandan akım değerini ölçen ölçü aleti.",
+      "note": "Çeneye yalnızca tek iletken alınmalı; faz ve nötr birlikte tutulmamalıdır."
+    },
+    {
+      "term": "Saykıl, Periyot (T) ve Frekans (f)",
+      "definition": "AC dalgasının bir tam döngüsü saykıl, bir saykılın süresi periyot (s), bir saniyedeki saykıl sayısı ise frekanstır (Hz).",
+      "note": "Türkiye şebeke frekansı 50 Hz'dir; DC'de frekans yoktur."
+    },
+    {
+      "term": "Güç Katsayısı (cos φ)",
+      "definition": "AC devrelerde alıcının şebekeden çektiği enerjinin ne kadarını yararlı aktif güce dönüştürdüğünü gösteren 0 ile 1 arasındaki birimsiz oran.",
+      "note": "1'e yaklaştıkça enerji verimliliği artar; kosinüsfimetre ile ölçülür."
+    },
+    {
+      "term": "Wattmetre",
+      "definition": "Akım bobini seri, gerilim bobini paralel bağlanarak elektrik devrelerindeki aktif gücü Watt (W) cinsinden ölçen alet.",
+      "note": "Hem DC hem AC tipleri bulunur."
+    },
+    {
+      "term": "Kosinüsfimetre",
+      "definition": "AC devrelerde ve kompanzasyon panolarında güç katsayısını (cos φ) ölçen, wattmetre gibi akım bobini seri ve gerilim bobini paralel bağlanan cihaz.",
+      "note": "Yalnızca alternatif akım devrelerinde kullanılır."
+    },
+    {
+      "term": "Elektrik Sayacı",
+      "definition": "Bir elektrik tesisatında belirli sürede tüketilen elektrik enerjisini kilovat-saat (kWh) cinsinden ölçen ve kaydeden cihaz.",
+      "note": "Tüketim = Son Endeks - İlk Endeks."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Seri bağlı bir lamba devresi ile paralel bağlı bir lamba devresinde lambalardan biri arızalanırsa ne olur?",
+      "back": "Seri devrede tek lamba arızalanınca devre açık devre olur ve tüm lambalar söner; paralel devrede ise arızalı lamba sönerken diğer sağlam lambalar yanmaya devam eder.",
+      "hint": "Akımın geçeceği tek yol vs. çoklu kollar.",
+      "tag": "Devre Türleri"
+    },
+    {
+      "front": "Pens ampermetre ile ölçüm yaparken faz ve nötr kabloları neden birlikte çenenin içine alınmamalıdır?",
+      "back": "Faz ve nötrden eşit şiddette fakat zıt yönde akım geçtiği için oluşturdukları manyetik alanlar birbirini sıfırlar ve pens ampermetre hatalı (sıfıra yakın) değer gösterir.",
+      "hint": "Zıt yönlü manyetik alanların bileşkesi.",
+      "tag": "Akım Ölçümü"
+    },
+    {
+      "front": "Wattmetre ve kosinüsfimetrenin bobinleri devreye nasıl bağlanır?",
+      "back": "Her iki ölçü aletinde de akım bobini devreye SERİ, gerilim bobini ise devreye PARALEL bağlanır.",
+      "hint": "Ampermetre gibi seri + voltmetre gibi paralel.",
+      "tag": "Güç Ölçümü"
+    },
+    {
+      "front": "230 V gerilimle çalışan, 3 A akım çeken ve güç katsayısı cos φ = 0,8 olan bir AC motorun aktif gücü kaç Watt'tır?",
+      "back": "552 W. Çözüm: P = U · I · cos φ = 230 × 3 × 0,8 = 552 W.",
+      "hint": "AC güç formülü P = U · I · cos φ.",
+      "tag": "Hesaplama"
+    },
+    {
+      "front": "Gücü 2 kW olan bir elektrikli ısıtıcı 120 dakika çalıştırıldığında kaç kWh enerji tüketir?",
+      "back": "4 kWh. Çözüm: t = 120 dk / 60 = 2 saat; W = P · t = 2 kW × 2 saat = 4 kWh.",
+      "hint": "Önce dakikayı saate çevir.",
+      "tag": "Enerji Hesabı"
+    },
+    {
+      "front": "Frekansmetre ve kosinüsfimetre neden doğru akım (DC) devrelerinde kullanılmaz?",
+      "back": "DC akımda yön ve büyüklük zamanla değişmediği için frekans (saykıl) ve akım-gerilim faz açısı (cos φ) yoktur.",
+      "hint": "Sabit tek yönlü akımda periyot ve faz farkı oluşmaz.",
+      "tag": "AC vs DC"
+    },
+    {
+      "front": "Birim dönüşümleri: 3,5 kA kaç A, 2500 mV kaç V ve 4500 Wh kaç kWh'tır?",
+      "back": "3,5 kA = 3500 A | 2500 mV = 2,5 V | 4500 Wh = 4,5 kWh.",
+      "hint": "1000 kat (10^3 ve 10^-3) dönüşüm kuralı.",
+      "tag": "Birim Dönüşümü"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Kısa devre durumunda akım alıcıya uğramadan en kısa yoldan devresini tamamlar ve sigorta atarak devreyi korur.",
+      "isTrue": true,
+      "explanation": "Kısa devre bir arıza hâlidir; aşırı akım geçer, alıcı çalışmaz ve sigorta devreyi açarak yangın ve hasarı önler."
+    },
+    {
+      "statement": "Ampermetre hem DC hem AC devrelerde ölçülecek elemana paralel bağlanır.",
+      "isTrue": false,
+      "explanation": "Ampermetre devreye SERİ bağlanır; devreye paralel bağlanan ölçü aleti voltmetredir."
+    },
+    {
+      "statement": "Pens ampermetre ile doğru akım ölçümü yapmak için faz ve nötr iletkenlerinin ikisi birden çene içine alınmalıdır.",
+      "isTrue": false,
+      "explanation": "Pens ampermetre çenesine yalnızca tek bir iletken alınmalıdır; faz ve nötr birlikte tutulursa zıt manyetik alanlar birbirini götürür ve ölçüm hatalı olur."
+    },
+    {
+      "statement": "Doğru akım (DC) tek yönde sabit aktığı için frekansı yoktur; Türkiye AC şebeke frekansı ise 50 Hz'dir.",
+      "isTrue": true,
+      "explanation": "Frekans alternatif akıma özgü bir büyüklüktür; Türkiye şebekesinde saniyede 50 tam saykıl oluşur."
+    },
+    {
+      "statement": "AC devrelerde güç katsayısı (cos φ) 0'a yaklaştıkça elektrik enerjisi daha verimli kullanılmış olur.",
+      "isTrue": false,
+      "explanation": "Güç katsayısı 0 ile 1 arasında değişir ve 1'e ne kadar yakınsa elektrik enerjisi o kadar verimli yararlı işe dönüştürülüyor demektir."
+    },
+    {
+      "statement": "Bir ölçü aletinin ölçme sınırı, ölçülecek elektriksel büyüklüğün değerinden büyük seçilmelidir.",
+      "isTrue": true,
+      "explanation": "Ölçme sınırı aşılırsa ölçü aleti doğru ölçüm yapamaz ve kalıcı hasar görebilir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Elektrik devresini normal çalışma akımının üzerindeki aşırı akımlara ve kısa devreye karşı koruyan elemana ____ denir.",
+      "answer": "sigorta",
+      "acceptableAnswers": ["sigorta", "Sigorta"],
+      "hint": "Devrenin koruma elemanı.",
+      "explanation": "Sigorta aşırı akım veya kısa devrede devreyi açarak iletken ve alıcıların zarar görmesini önler."
+    },
+    {
+      "prompt": "Devreyi kesmeden, tek bir iletken etrafındaki manyetik alanı algılayarak akım ölçen cihaza ____ denir.",
+      "answer": "pens ampermetre",
+      "acceptableAnswers": ["pens ampermetre", "Pens ampermetre"],
+      "hint": "Çeneli (pensli) akım ölçü aleti.",
+      "explanation": "Pens ampermetre özellikle motor ve tesisatlarda enerjiyi kesmeden hızlı ve güvenli akım ölçümü sağlar."
+    },
+    {
+      "prompt": "Alternatif akımda bir saniyedeki saykıl sayısına ____ denir, f harfiyle gösterilir ve birimi Hertz (Hz)'dir.",
+      "answer": "frekans",
+      "acceptableAnswers": ["frekans", "Frekans"],
+      "hint": "Türkiye şebekesinde 50 Hz olan büyüklük.",
+      "explanation": "Bir tam döngüye saykıl, bir saykıl süresine periyot (T), saniyedeki saykıl sayısına ise frekans (f) denir."
+    },
+    {
+      "prompt": "AC devrelerde güç katsayısını (cos φ) ölçen ve kompanzasyon panolarında yaygın kullanılan ölçü aletine ____ denir.",
+      "answer": "kosinüsfimetre",
+      "acceptableAnswers": ["kosinüsfimetre", "Kosinüsfimetre", "cosφmetre", "cosϕmetre"],
+      "hint": "Adını cos φ sembolünden alan ölçü aleti.",
+      "explanation": "Kosinüsfimetre wattmetre gibi akım bobini seri, gerilim bobini paralel bağlanarak güç katsayısını ölçer."
+    },
+    {
+      "prompt": "Bir cihazın belirli sürede tükettiği elektrik enerjisini kilovat-saat (kWh) cinsinden ölçen cihaza ____ denir.",
+      "answer": "elektrik sayacı",
+      "acceptableAnswers": ["elektrik sayacı", "Elektrik sayacı", "sayaç"],
+      "hint": "Faturalandırmada ilk ve son endeksin okunduğu cihaz.",
+      "explanation": "Elektrik sayacı akım, gerilim ve çalışma süresine göre harcanan enerjiyi kWh cinsinden kaydeder."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Voltmetre (V)",
+      "right": "Devreye paralel bağlanarak iki nokta arası gerilimi ölçer",
+      "hint": "Birim: Volt (V)"
+    },
+    {
+      "left": "Ampermetre (A)",
+      "right": "Devreye seri bağlanarak devreden geçen akımı ölçer",
+      "hint": "Birim: Amper (A)"
+    },
+    {
+      "left": "Pens Ampermetre",
+      "right": "Devreyi kesmeden tek iletkenin manyetik alanıyla akım ölçer",
+      "hint": "Faz ve nötr birlikte alınmaz"
+    },
+    {
+      "left": "Frekansmetre (Hz)",
+      "right": "AC devrede devreye paralel bağlanarak saniyedeki saykıl sayısını ölçer",
+      "hint": "Türkiye'de 50 Hz"
+    },
+    {
+      "left": "Wattmetre (W)",
+      "right": "Akım bobini seri, gerilim bobini paralel bağlanarak gücü ölçer",
+      "hint": "P = U·I (DC) veya U·I·cos φ (AC)"
+    },
+    {
+      "left": "Kosinüsfimetre (cos φ)",
+      "right": "AC devrelerde ve kompanzasyon panolarında güç katsayısını ölçer",
+      "hint": "0 ile 1 arası birimsiz değer"
+    },
+    {
+      "left": "Elektrik Sayacı (kWh)",
+      "right": "Tüketilen elektrik enerjisini kWh cinsinden ölçer ve kaydeder",
+      "hint": "F.E. = S.E. - İ.E."
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdaki devre bağlantılarından hangisinde alıcılardan biri arızalandığında diğer sağlam alıcılar çalışmaya devam eder?",
+      "options": [
+        "Yalnızca seri bağlantıda",
+        "Paralel bağlantıda",
+        "Açık devrede",
+        "Kısa devrede"
+      ],
+      "correctIndex": 1,
+      "explanation": "Paralel devrede her alıcı kaynağa ayrı bir koldan bağlıdır; bir alıcı bozulsa bile diğer kollar kapalı devre olarak çalışmaya devam eder."
+    },
+    {
+      "question": "Gerilim ve akım birim dönüşümleri ile ilgili aşağıdaki eşitliklerden hangisi DOĞRUDUR?",
+      "options": [
+        "2500 mV = 25 V",
+        "0,22 kV = 220 V",
+        "750 mA = 7,5 A",
+        "320 µA = 3,2 mA"
+      ],
+      "correctIndex": 1,
+      "explanation": "0,22 kV = 0,22 × 1000 = 220 V doğrudur. Diğerleri: 2500 mV = 2,5 V, 750 mA = 0,75 A, 320 µA = 0,32 mA olmalıdır."
+    },
+    {
+      "question": "12 V gerilimle çalışan bir otomobil ampulü devreden 1,75 A DC akım çekmektedir. Ampulün gücü kaç Watt'tır?",
+      "options": [
+        "13,75 W",
+        "18,50 W",
+        "21,00 W",
+        "24,00 W"
+      ],
+      "correctIndex": 2,
+      "explanation": "DC devrede güç P = U · I formülüyle hesaplanır: P = 12 V × 1,75 A = 21 W."
+    },
+    {
+      "question": "230 V AC şebekede çalışan tek fazlı bir elektrik motoru 3 A akım çekmekte ve güç katsayısı cos φ = 0,80 ölçülmektedir. Motorun aktif gücü kaç Watt'tır?",
+      "options": [
+        "552 W",
+        "690 W",
+        "460 W",
+        "862,5 W"
+      ],
+      "correctIndex": 0,
+      "explanation": "AC devrede aktif güç P = U · I · cos φ = 230 × 3 × 0,80 = 552 W bulunur."
+    },
+    {
+      "question": "Gücü 1500 W olan bir elektrikli ısıtıcı günde 2 saat çalıştırılmaktadır. Bu ısıtıcı bir günde kaç kWh elektrik enerjisi tüketir?",
+      "options": [
+        "0,75 kWh",
+        "1,50 kWh",
+        "3,00 kWh",
+        "3000 kWh"
+      ],
+      "correctIndex": 2,
+      "explanation": "P = 1500 W = 1,5 kW. W = P · t = 1,5 kW × 2 saat = 3 kWh."
+    },
+    {
+      "question": "Bir elektrikli ısıtıcı 2 saat çalıştırıldığında 3,6 kWh enerji tüketmektedir. Aynı ısıtıcı 5 saat çalıştırılırsa kaç kWh enerji tüketir?",
+      "options": [
+        "7,2 kWh",
+        "8,4 kWh",
+        "9,0 kWh",
+        "10,8 kWh"
+      ],
+      "correctIndex": 2,
+      "explanation": "Isıtıcının gücü P = W / t = 3,6 / 2 = 1,8 kW'tır. 5 saatlik tüketim W = 1,8 kW × 5 saat = 9 kWh olur."
+    },
+    {
+      "question": "Analog bir wattmetrenin elektrik devresine doğru bağlantı şekli aşağıdakilerden hangisidir?",
+      "options": [
+        "Akım ve gerilim bobinlerinin ikisi de seri bağlanır",
+        "Akım ve gerilim bobinlerinin ikisi de paralel bağlanır",
+        "Akım bobini devreye seri, gerilim bobini devreye paralel bağlanır",
+        "Akım bobini devreye paralel, gerilim bobini devreye seri bağlanır"
+      ],
+      "correctIndex": 2,
+      "explanation": "Wattmetre ve kosinüsfimetre akım ile gerilimi birlikte ölçtüğü için akım bobini seri, gerilim bobini paralel bağlanır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Tek fazlı elektrik sayacı ile 1000 W ısıtıcının 10 dakikalık enerji tüketimini ölçme adımlarını doğru sıraya diziniz.",
+      "items": [
+        "İSG önlemlerini al, enerji kapalıyken sigorta, sayaç, anahtar ve 1000 W ısıtıcı bağlantılarını kur.",
+        "Enerji vermeden önce tüm bağlantıları kontrol et ve elektrik sayacının İlk Endeks (İ.E.) değerini kaydet.",
+        "Öğretmen kontrolünde devreye enerji ver ve ısıtıcıyı 10 dakika boyunca çalıştır.",
+        "Süre sonunda ısıtıcıyı durdur ve elektrik sayacının Son Endeks (S.E.) değerini oku.",
+        "Fark Endeks (F.E. = S.E. - İ.E.) hesabıyla tüketilen enerjiyi bul, enerjiyi kesip devreyi sök."
+      ],
+      "explanation": "Tüketim hesabı için enerji verilmeden önceki ilk endeks ile çalışma sonrası son endeks mutlaka karşılaştırılır."
+    },
+    {
+      "prompt": "Çalışan tek fazlı bir AC motorun gücünü voltmetre, pens ampermetre ve kosinüsfimetre kullanarak hesaplama adımlarını sıraya diziniz.",
+      "items": [
+        "Enerji kapalıyken voltmetreyi paralel, kosinüsfimetrenin akım ucunu seri ve gerilim ucunu paralel bağla.",
+        "Öğretmen gözetiminde devreye 230 V AC enerji ver ve motorun normal çalışmasını gözlemle.",
+        "Voltmetreden gerilim (U) ve kosinüsfimetreden güç katsayısı (cos φ) değerlerini okuyup kaydet.",
+        "Pens ampermetre çenesine yalnızca motorun tek bir faz kablosunu alarak akımı (I) ölç.",
+        "P = U · I · cos φ formülüyle motorun aktif gücünü (W) hesapla ve enerjiyi kes."
+      ],
+      "explanation": "Gerilim, tek iletkenden akım ve güç katsayısı doğru ölçülerek P = U · I · cos φ bağıntısıyla aktif güç belirlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Pens Ampermetrenin Sıfır Göstermesi Vakası",
+      "scenario": "Atölyede 1000 W'lık tek fazlı ısıtıcı 230 V AC prizde tam güçle çalışmakta ve ısınmaktadır. Bir öğrenci ısıtıcının çektiği akımı ölçmek için pens ampermetrenin çenesini ısıtıcının iki damarlı (faz + nötr) besleme kablosunun tamamına dışarıdan geçiriyor ancak ekranda 0,0 A okuyor. Öğrenci pens ampermetrenin bozuk olduğunu düşünüyor.",
+      "question": "Pens ampermetrenin 0,0 A göstermesinin gerçek nedeni nedir ve doğru ölçüm nasıl yapılmalıdır?",
+      "options": [
+        "Isıtıcı sadece ısı ürettiği için devreden elektrik akımı çekmez",
+        "Faz ve nötr iletkenlerinden zıt yönde eşit akım geçtiği için manyetik alanlar birbirini sıfırlamıştır; pens çenesine yalnızca tek bir iletken (sadece faz veya sadece nötr) alınmalıdır",
+        "Pens ampermetre yalnızca doğru akımda çalışır, AC ısıtıcılarda ölçüm yapamaz",
+        "Ölçüm için voltmetre devreye seri bağlanmalıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pens ampermetre iletken etrafındaki manyetik alanı algılar. Faz ve nötr birlikte çeneye alınırsa +I ve -I akımlarının manyetik alanları birbirini iptal eder. Sadece tek bir iletken çeneye alındığında I ≈ 1000/230 ≈ 4,35 A okunur."
+    },
+    {
+      "title": "Anahtar Açıkken Voltmetrenin Değer Göstermesi",
+      "scenario": "Uygulama 4.2'de bir öğrenci 12 V DC kaynak, S1 ana anahtarı, kaynağa paralel voltmetre ve ardından S2 anahtarı ile L1 lambasından oluşan devreyi kuruyor. S1 ve S2 kapalıyken lamba yanıyor ve voltmetre 12 V gösteriyor. Öğrenci S2 anahtarını açtığında lamba sönüyor ama voltmetre hâlâ 12 V göstermeye devam ediyor.",
+      "question": "Lamba sönük olduğu hâlde voltmetrenin 12 V göstermesinin teknik açıklaması hangisidir?",
+      "options": [
+        "Voltmetre bozulmuş ve 12 V değerinde kilitlenmiştir",
+        "S2 anahtarı yalnızca lamba kolunu açmıştır; voltmetre S2'den önce kaynağa paralel bağlı olduğu için kaynak uçlarındaki 12 V potansiyel farkı ölçmeye devam etmektedir",
+        "Devrede kısa devre oluştuğu için gerilim sabit kalmıştır",
+        "Lamba sönükken devreden aşırı akım geçtiği için voltmetre 12 V gösterir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gerilim (potansiyel fark), alıcıdan akım geçmese bile enerji kaynağı bağlı olduğu sürece kaynak uçlarında mevcuttur. S1 kapalı ve voltmetre S2'nin kaynak tarafında paralel bağlı olduğu için 12 V okumaya devam eder."
+    }
+  ]
+}

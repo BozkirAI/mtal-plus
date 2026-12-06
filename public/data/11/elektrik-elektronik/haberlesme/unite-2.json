@@ -1,0 +1,348 @@
+{
+  "id": "11-elektrik-elektronik-haberlesme-u2",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Haberleşme",
+  "subjectSlug": "haberlesme",
+  "branches": [
+    "haberlesme-sistemleri"
+  ],
+  "unitNumber": 2,
+  "title": "Analog Haberleşme",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Haberleşme 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/HABERLEŞME-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "54-97",
+    "chapter": "2. Öğrenme Birimi: Analog Haberleşme"
+  },
+  "summaryCards": [
+    {
+      "heading": "Modülasyonun Gerekliliği ve Genlik Modülasyonu (AM / GM)",
+      "coreIdea": "Modülasyon, düşük frekanslı bilgi sinyalini yüksek frekanslı taşıyıcıya bindirir; Genlik Modülasyonunda (AM) bilgiye göre taşıyıcının genliği değişir.",
+      "detailedExplanation": "Ses gibi düşük frekanslı (20 Hz–20 kHz) bilgi sinyalleri doğrudan antenden yayınlanamaz; çünkü çok büyük anten boyu (kilometrelerce) gerekir ve tüm istasyonlar aynı bandı karıştırır. Modülasyon, bilgi sinyalinin özelliklerini kullanarak yüksek frekanslı bir taşıyıcı (carrier) dalganın genliğini, frekansını veya fazını değiştirme işlemidir. Genlik Modülasyonunda (AM / GM) taşıyıcının frekansı sabit kalırken genliği bilgi sinyalinin anlık genliğine göre değişir. Modülasyon indeksi m = V_m / V_c (bilgi genliği / taşıyıcı genliği) olarak tanımlanır; m ≤ 1 (%100) olmalıdır. Eğer m > 1 olursa 'aşırı modülasyon' meydana gelir ve zarf bozularak alıcıda ses distorsiyona uğrar. AM sinyalinde bant genişliği BW_AM = 2 · f_m (üst ve alt yan bantlar) kadardır.",
+      "bulletPoints": [
+        "Modülasyonun amaçları: Küçük anten boyu, frekans paylaşımı (FDM), daha uzak mesafeye yayın.",
+        "AM'de taşıyıcının genliği değişir, frekans ve fazı sabit kalır.",
+        "Modülasyon indeksi m = V_m / V_c ≤ 1 olmalıdır; m > 1 aşırı modülasyon (bozulma) yaratır.",
+        "AM bant genişliği: BW = 2 · f_m (taşıyıcı + Alt Yan Bant LSB + Üst Yan Bant USB)."
+      ],
+      "examTip": "AM modülasyonda m > 1 (V_m > V_c) olursa aşırı modülasyon oluşur ve bilgi sinyali bozulur; AM bant genişliği ise 2·f_m'dir.",
+      "commonMistakes": [
+        "AM'de bilginin taşıyıcının frekansını değiştirdiğini sanmak (frekansı FM değiştirir).",
+        "Aşırı modülasyon (m > 1) durumunda sinyalin daha kaliteli iletileceğini düşünmek."
+      ],
+      "realWorldExample": "Orta dalga (MW) AM radyo yayınında f_m = 5 kHz ses sinyali taşınıyorsa kanal bant genişliği 2 · 5 = 10 kHz olur.",
+      "textDiagram": "AM: [Bilgi (f_m)] + [Taşıyıcı (f_c)] ──► [Modülatör] ──► (Genliği Değişen f_c; Spektrum: f_c-f_m, f_c, f_c+f_m)"
+    },
+    {
+      "heading": "Açı Modülasyonu: Frekans (FM) ve Faz (PM) Modülasyonu",
+      "coreIdea": "FM modülasyonda taşıyıcının genliği sabit kalırken frekansı bilgi sinyaline göre değişir; bu sayede gürültüye karşı AM'den çok daha bağışıklıdır.",
+      "detailedExplanation": "Açı modülasyonu, Frekans Modülasyonu (FM) ve Faz Modülasyonu (PM) olmak üzere ikiye ayrılır. FM'de bilgi sinyalinin genliği arttıkça taşıyıcı frekansı artar, azaldıkça düşer (frekans sapması Δf); taşıyıcının genliği ise tamamen sabittir. Kanal gürültüleri çoğunlukla sinyalin genliğini etkilediği için FM alıcılarında genlik sınırlayıcı (limiter) kullanılarak gürültü kolayca temizlenir ve çok yüksek ses kalitesi elde edilir. Ticari FM radyo yayını 87,5–108 MHz VHF bandında yapılır. Carson kuralına göre FM bant genişliği yaklaşık BW_FM = 2 · (Δf + f_m) olarak hesaplanır; AM'ye göre daha geniş bant kaplar ancak gürültüye dayanıklıdır.",
+      "bulletPoints": [
+        "FM'de taşıyıcının genliği sabit, frekansı bilgi genliğine göre değişkendir.",
+        "PM'de (Faz Modülasyonu) ise taşıyıcının faz açısı bilgi sinyaline göre değişir.",
+        "Carson kuralı: BW_FM ≈ 2 · (Δf + f_m).",
+        "FM yayınları genlik gürültülerinden etkilenmediği için müzik ve yüksek kaliteli ses yayınlarında tercih edilir."
+      ],
+      "examTip": "FM'in AM'ye göre en büyük üstünlüğü gürültüye karşı çok yüksek bağışıklığıdır (çünkü bilgi genlikte değil frekansta taşınır); dezavantajı ise daha geniş bant genişliği kaplamasıdır.",
+      "commonMistakes": [
+        "FM'de de AM gibi taşıyıcı genliğinin değiştiğini sanmak (FM sabit genliklidir).",
+        "FM vericilerde VCO (Gerilim Kontrollü Osilatör) yerine sadece diyotlu zarf dedektörü kullanmak."
+      ],
+      "realWorldExample": "88–108 MHz FM radyo yayınlarında Δf = 75 kHz ve f_m = 15 kHz için Carson kuralıyla bant genişliği 2 · (75 + 15) = 180 kHz bulunur.",
+      "textDiagram": "FM: [Bilgi Gerilimi] ──► [VCO (Gerilim Kontrollü Osilatör)] ──► (Sabit Genlik, Değişken Frekans f_c ± Δf)"
+    },
+    {
+      "heading": "Analog Demodülasyon (AM Zarf Dedektörü ve FM Diskriminatör)",
+      "coreIdea": "Alıcı tarafta AM sinyali diyotlu zarf dedektörü ile, FM sinyali ise frekans değişimini genliğe çeviren diskriminatör veya PLL devresiyle geri çözülür.",
+      "detailedExplanation": "Modüle edilmiş taşıyıcı dalgadan orijinal bilgi sinyalini geri çıkarma işlemine Demodülasyon (Dedeksiyon) denir. AM demodülasyonunda en basit ve yaygın devre Diyotlu Zarf Dedektörüdür: diyot sinyalin yalnızca pozitif alternansını geçirir, paralel bağlı RC alçak geçiren filtre ise yüksek frekanslı taşıyıcıyı süzerek yalnızca bilgi sinyalinin zarfını çıkışa verir. FM demodülasyonunda ise önce genlik sınırlayıcı (limiter) ile gürültüler tıraşlanır, ardından frekans değişimlerini voltaj değişimine çeviren Oran Dedektörü (Ratio Detector), Foster-Seeley Diskriminatörü veya PLL (Phase Locked Loop / Faz Kilitlemeli Döngü) devresi kullanılarak orijinal ses sinyali elde edilir. Süperheterodin alıcılarda ise gelen RF sinyali mikser ve lokal osilatörle sabit ara frekansa (IF: AM'de 455 kHz, FM'de 10,7 MHz) düşürülerek seçicilik artırılır.",
+      "bulletPoints": [
+        "AM Zarf Dedektörü: Diyot + RC alçak geçiren filtre (RC zaman sabiti taşıyıcıyı süzecek ama bilgiyi takip edecek şekilde seçilir).",
+        "FM Demodülatörler: Oran dedektörü, Foster-Seeley diskriminatörü, Quadrature dedektör ve PLL.",
+        "Süperheterodin alıcı ara frekansları (IF): AM radyoda 455 kHz, FM radyoda 10,7 MHz.",
+        "Vericilerde FM üretimi genellikle varikap diyotlu VCO (Gerilim Kontrollü Osilatör) osilatörlerle yapılır."
+      ],
+      "examTip": "AM demodülasyonu diyotlu zarf dedektörü (Diyot + RC filtre) ile; FM demodülasyonu ise genlik sınırlayıcı + diskriminatör / PLL ile yapılır.",
+      "commonMistakes": [
+        "AM zarf dedektöründe RC zaman sabitini aşırı büyük seçip 'diyagonal kırpma (diagonal clipping)' bozulmasına yol açmak.",
+        "FM alıcısında 455 kHz IF kullanıldığını sanmak (455 kHz AM içindir, FM ara frekansı 10,7 MHz'dir)."
+      ],
+      "realWorldExample": "Tek veya iki transistörlü FM verici devresinde mikrofon sesi, LC tank devresindeki varikap diyodun (veya transistör jonksiyon kapasitesinin) kapasitesini değiştirerek taşıyıcı frekansını modüle eder.",
+      "textDiagram": "AM Alıcı: [RF] ──► [Diyot] ──► [RC Alçak Geçiren Filtre] ──► [Ses Çıkışı]\nFM Alıcı: [RF/IF (10,7MHz)] ──► [Genlik Sınırlayıcı] ──► [PLL / Diskriminatör] ──► [Ses Çıkışı]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Modülasyon",
+      "definition": "Düşük frekanslı bilgi sinyalini iletime uygun hâle getirmek için yüksek frekanslı taşıyıcı dalganın genlik, frekans veya fazını değiştirme işlemi."
+    },
+    {
+      "term": "Demodülasyon",
+      "definition": "Alıcı tarafta modüleli yüksek frekanslı taşıyıcı sinyalden orijinal bilgi sinyalini geri ayırma işlemi."
+    },
+    {
+      "term": "Modülasyon İndeksi (m)",
+      "definition": "AM modülasyonda bilgi sinyali genliğinin taşıyıcı genliğine oranı (V_m / V_c); %100'ü (1'i) aşarsa aşırı modülasyon oluşur."
+    },
+    {
+      "term": "Zarf Dedektörü",
+      "definition": "AM sinyallerini demodüle etmek için kullanılan diyot ve RC alçak geçiren filtreden oluşan devre."
+    },
+    {
+      "term": "PLL (Faz Kilitlemeli Döngü)",
+      "definition": "Faz karşılaştırıcı, alçak geçiren filtre ve VCO'dan oluşan; FM demodülasyonu ve frekans sentezlemede kullanılan kapalı çevrim devre."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Modülasyon yapılmasının üç temel nedeni nelerdir?",
+      "back": "1) Pratik (küçük) anten boyutları kullanabilmek, 2) Aynı anda birden fazla kanalın karışmadan yayın yapabilmesi (FDM), 3) Sinyali uzak mesafelere iletmek."
+    },
+    {
+      "front": "AM (Genlik Modülasyonu) ile FM (Frekans Modülasyonu) arasındaki temel fark nedir?",
+      "back": "AM'de taşıyıcının genliği değişir, frekansı sabittir; FM'de taşıyıcının frekansı değişir, genliği sabittir."
+    },
+    {
+      "front": "AM modülasyonda modülasyon indeksi m > 1 olursa ne meydana gelir?",
+      "back": "Aşırı modülasyon (overmodulation) oluşur, zarf kesilir ve alıcıda ciddi ses bozulması (distorsiyon) yaşanır."
+    },
+    {
+      "front": "AM ve FM süperheterodin radyo alıcılarında kullanılan standart ara frekans (IF) değerleri nelerdir?",
+      "back": "AM için 455 kHz, FM için 10,7 MHz."
+    },
+    {
+      "front": "FM radyo yayınlarının AM yayınlara göre gürültüden daha az etkilenmesinin sebebi nedir?",
+      "back": "Gürültü genellikle genliği bozar; FM'de bilgi frekansta taşındığı için alıcıdaki genlik sınırlayıcı (limiter) gürültüyü kolayca temizler."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Frekans Modülasyonunda (FM) bilgi sinyaline göre taşıyıcı dalganın genliği değiştirilir.",
+      "isTrue": false,
+      "explanation": "FM'de taşıyıcının genliği sabit tutulur, frekansı bilgi sinyaline göre değiştirilir."
+    },
+    {
+      "statement": "AM modülasyonda modülasyon indeksi 1'den büyük olursa aşırı modülasyon ve sinyal bozulması oluşur.",
+      "isTrue": true,
+      "explanation": "m = V_m / V_c ≤ 1 olmalıdır."
+    },
+    {
+      "statement": "Diyotlu zarf dedektörü AM sinyallerinin demodülasyonunda kullanılır.",
+      "isTrue": true,
+      "explanation": "Diyot ve RC filtreden oluşan zarf dedektörü en temel AM demodülatörüdür."
+    },
+    {
+      "statement": "FM yayınları AM yayınlarına göre çok daha dar bir frekans bant genişliği kaplar.",
+      "isTrue": false,
+      "explanation": "Carson kuralına göre FM sinyalleri AM sinyallerinden çok daha geniş bant genişliği kaplar."
+    },
+    {
+      "statement": "Süperheterodin FM alıcılarında standart ara frekans (IF) 10,7 MHz'dir.",
+      "isTrue": true,
+      "explanation": "FM'de 10,7 MHz, AM'de 455 kHz ara frekans kullanılır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Taşıyıcı sinyalin genliğinin bilgi sinyaline göre değiştirildiği modülasyon türüne ____ Modülasyonu (AM) denir.",
+      "answer": "Genlik",
+      "acceptableAnswers": [
+        "Genlik",
+        "genlik"
+      ],
+      "hint": "AM'deki A (Amplitude).",
+      "explanation": "Genlik modülasyonunda taşıyıcı genliği bilgiyi taşır."
+    },
+    {
+      "prompt": "AM sinyallerini çözmek için diyot ve RC filtreden oluşan ____ dedektörü kullanılır.",
+      "answer": "zarf",
+      "acceptableAnswers": [
+        "zarf",
+        "Zarf"
+      ],
+      "hint": "Sinyalin dış zarfını takip eden dedektör.",
+      "explanation": "Zarf dedektörü RC filtreyle taşıyıcıyı süzüp bilgiyi çıkarır."
+    },
+    {
+      "prompt": "FM alıcılarda gürültüden kaynaklanan genlik oynamalarını temizlemek için demodülatörden önce ____ devresi kullanılır.",
+      "answer": "sınırlayıcı",
+      "acceptableAnswers": [
+        "sınırlayıcı",
+        "genlik sınırlayıcı",
+        "limiter"
+      ],
+      "hint": "Limiter.",
+      "explanation": "Genlik sınırlayıcı gürültü piklerini tıraşlar."
+    },
+    {
+      "prompt": "FM modülasyonda yaklaşık bant genişliği BW = 2·(Δf + f_m) şeklindeki ____ kuralıyla hesaplanır.",
+      "answer": "Carson",
+      "acceptableAnswers": [
+        "Carson",
+        "carson"
+      ],
+      "hint": "C harfiyle başlayan kural.",
+      "explanation": "Carson kuralı FM bant genişliği hesabında standarttır."
+    },
+    {
+      "prompt": "AM demodülasyonda modülasyon indeksi m = V_m / V_c oranı ____ değerini aşarsa aşırı modülasyon oluşur.",
+      "answer": "1",
+      "acceptableAnswers": [
+        "1",
+        "%100",
+        "bir"
+      ],
+      "hint": "%100 oranı.",
+      "explanation": "m ≤ 1 sınırının aşılması zarfı bozar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "AM (Genlik Modülasyonu)",
+      "right": "Taşıyıcının genliği değişir, BW = 2·f_m",
+      "hint": "Zarf dedektörüyle çözülür"
+    },
+    {
+      "left": "FM (Frekans Modülasyonu)",
+      "right": "Taşıyıcının frekansı değişir, gürültüye dirençlidir",
+      "hint": "87,5–108 MHz"
+    },
+    {
+      "left": "PM (Faz Modülasyonu)",
+      "right": "Taşıyıcının faz açısı bilgiye göre değişir",
+      "hint": "Açı modülasyonu"
+    },
+    {
+      "left": "Zarf Dedektörü",
+      "right": "Diyot + RC filtre ile AM demodülasyonu yapar",
+      "hint": "Basit AM alıcı katı"
+    },
+    {
+      "left": "PLL Devresi",
+      "right": "Faz karşılaştırıcı ve VCO ile FM çözer",
+      "hint": "Faz Kilitlemeli Döngü"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bilgi sinyalinin genliği V_m = 4 V ve taşıyıcı sinyalin genliği V_c = 5 V olan bir AM dalgada modülasyon indeksi (m) ve yüzdesi kaçtır?",
+      "options": [
+        "m = 0,25 (%25)",
+        "m = 0,80 (%80)",
+        "m = 1,25 (%125)",
+        "m = 0,50 (%50)"
+      ],
+      "correctIndex": 1,
+      "explanation": "m = V_m / V_c = 4 / 5 = 0,80 (%80)."
+    },
+    {
+      "question": "En yüksek frekansı f_m = 4 kHz olan bir ses sinyali AM (Genlik Modülasyonu) ile yayınlanırsa gerekli bant genişliği kaç kHz'dir?",
+      "options": [
+        "2 kHz",
+        "4 kHz",
+        "8 kHz",
+        "16 kHz"
+      ],
+      "correctIndex": 2,
+      "explanation": "BW_AM = 2 · f_m = 2 · 4 = 8 kHz."
+    },
+    {
+      "question": "Frekans Modülasyonunun (FM) Genlik Modülasyonuna (AM) göre temel avantajı nedir?",
+      "options": [
+        "Daha dar bant genişliği kaplaması",
+        "Genlik gürültülerinden etkilenmemesi ve yüksek ses kalitesi sunması",
+        "Alıcı devresinin yalnızca bir diyottan oluşması",
+        "Sadece kablo ile çalışması"
+      ],
+      "correctIndex": 1,
+      "explanation": "FM'de gürültü genlik sınırlayıcı ile kesildiğinden çok temiz ses alınır."
+    },
+    {
+      "question": "Bir FM vericide ses sinyalinin taşıyıcı frekansını değiştirmesi için genellikle hangi devre bloğu kullanılır?",
+      "options": [
+        "Zarf dedektörü",
+        "VCO (Gerilim Kontrollü Osilatör / Varikap diyotlu osilatör)",
+        "Köprü doğrultucu",
+        "Termik röle"
+      ],
+      "correctIndex": 1,
+      "explanation": "VCO girişine uygulanan bilgi gerilimi osilatör frekansını anlık değiştirir."
+    },
+    {
+      "question": "Carson kuralına göre frekans sapması Δf = 50 kHz ve bilgi frekansı f_m = 10 kHz olan bir FM sinyalinin bant genişliği yaklaşık kaç kHz'dir?",
+      "options": [
+        "60 kHz",
+        "100 kHz",
+        "120 kHz",
+        "200 kHz"
+      ],
+      "correctIndex": 2,
+      "explanation": "BW_FM = 2 · (Δf + f_m) = 2 · (50 + 10) = 120 kHz."
+    },
+    {
+      "question": "Süperheterodin bir AM radyo alıcısında ara frekans (IF) değeri standart olarak kaç kHz'dir?",
+      "options": [
+        "50 Hz",
+        "455 kHz",
+        "10,7 MHz",
+        "100 MHz"
+      ],
+      "correctIndex": 1,
+      "explanation": "AM radyolarda IF = 455 kHz, FM radyolarda IF = 10,7 MHz'dir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "AM (Genlik Modülasyonu) ile ses iletim ve alım sürecini sıraya diziniz.",
+      "items": [
+        "Mikrofonla alınan ses sinyalinin yükseltilmesi",
+        "Yüksek frekanslı taşıyıcı ile ses sinyalinin AM modülatöründe birleştirilip yayınlanması",
+        "Alıcı anten ve RF/IF katının istenen istasyonu seçmesi",
+        "Diyotlu zarf dedektörünün taşıyıcıyı süzüp ses sinyalini hoparlöre vermesi"
+      ],
+      "explanation": "Ses -> AM Modülasyon -> RF/IF Seçim -> Zarf Dedektörü."
+    },
+    {
+      "prompt": "FM alıcısında demodülasyon adımlarını sıraya koyunuz.",
+      "items": [
+        "Antenden alınan FM sinyalinin mikserde 10,7 MHz ara frekansa (IF) dönüştürülmesi",
+        "IF yükseltecinin sinyali kuvvetlendirmesi",
+        "Genlik sınırlayıcının (limiter) sinyal üzerindeki genlik gürültülerini tıraşlaması",
+        "Diskriminatör veya PLL devresinin frekans değişimlerini ses gerilimine dönüştürmesi"
+      ],
+      "explanation": "IF Dönüşümü -> Yükseltme -> Limiter -> Diskriminatör/PLL."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Aşırı Modülasyonlu AM Verici",
+      "scenario": "Atölyede kurulan AM verici devresinde taşıyıcı genliği 5 V iken mikrofon/sinyal jeneratörü genliği 7 V'a çıkarılıyor. Alıcı taraftaki zarf dedektörü çıkışında sesin çatallandığı ve kesildiği görülüyor.",
+      "question": "Bu bozulmanın sebebi ve çözümü nedir?",
+      "options": [
+        "Modülasyon indeksi m = 7/5 = 1,4 (> 1) olduğu için aşırı modülasyon oluşmuştur; bilgi genliği 5 V'un altına düşürülmelidir",
+        "Taşıyıcı frekansı 10,7 MHz yapılmalıdır",
+        "Diyot ters bağlanmalıdır",
+        "FM sınırlayıcı eklenmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "V_m > V_c olduğunda zarf sıfır çizgisini keser ve geri dönüşü olmayan distorsiyon oluşur."
+    },
+    {
+      "title": "Zarf Dedektöründe Kaybolmayan Taşıyıcı",
+      "scenario": "Öğrenci kurduğu AM zarf dedektöründe diyotun çıkışına bağladığı RC filtrenin kondansatörünü yanlışlıkla çok küçük (10 pF) seçiyor. Osiloskopta çıkış sinyalinin üzerinde hâlâ yüksek frekanslı taşıyıcı testere dişleri olduğu görülüyor.",
+      "question": "RC filtrenin taşıyıcıyı süzebilmesi için ne yapılmalıdır?",
+      "options": [
+        "Kondansatör kapasitesi, RC zaman sabiti taşıyıcı periyodundan büyük ama bilgi periyodundan küçük olacak şekilde artırılmalıdır",
+        "Diyot çıkarılmalıdır",
+        "Modülasyon indeksi 2 yapılmalıdır",
+        "Anten kısaltılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zarf dedektöründe 1/f_c << RC << 1/f_m koşulu sağlanmalıdır."
+    }
+  ]
+}

@@ -1,0 +1,529 @@
+{
+  "id": "10-elektrik-elektronik-elektrik-elektronik-esaslari-u2",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Elektrik-Elektronik Esasları",
+  "subjectSlug": "elektrik-elektronik-esaslari",
+  "unitNumber": 2,
+  "title": "Doğru Akım Esasları",
+  "estimatedMinutes": 50,
+  "sourceBook": {
+    "title": "Elektrik-Elektronik Esasları 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/ELEKTRİK-ELEKTRONİK ESASLARI-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "57-115",
+    "chapter": "2. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Doğru Akımın (DC) Özellikleri, Çeşitleri ve Kullanım Alanları",
+      "coreIdea": "Zamana bağlı olarak yönü değişmeyen akıma doğru akım (DC/DA) denir; şiddeti sabit kalıyorsa düzgün doğru akım, şiddeti değişiyorsa değişken doğru akım adını alır.",
+      "detailedExplanation": "Doğru akım Türkçede DA, uluslararası literatürde ise DC (Direct Current) olarak kısaltılır; devre hesaplamalarında I veya i ile gösterilir ve birimi Amper (A)'dir. Doğru akımda elektronların hareket yönü zamanla değişmez; bu nedenle özellikle yönlü ve gerilim dalgalanmalarına hassas elektronik devrelerin tamamında doğru akım kullanılır.\n\nDoğru akım dalga şekline göre iki temel gruba ayrılır: Zamana göre hem yönü hem de şiddeti sabit kalan akıma düzgün doğru akım (pil, batarya, akümülatör ve iyi filtrelenmiş regüleli güç kaynaklarının çıkışı), zamana göre yönü değişmediği hâlde şiddeti artıp azalan akıma ise değişken (dalgalı) doğru akım (ör. filtresiz diyot doğrultucu çıkışı) denir.\n\nDoğru akımın pratik kullanım alanları çok geniştir: DC elektrik motorları, elektromıknatıslar, raylı ulaşım araçları (metro, tren, tramvay), bilgisayar-televizyon-cep telefonu gibi tüm elektronik cihazlar, telekomünikasyon ve haberleşme sistemleri, redresörlü kaynak makineleri, elektrolizle maden arıtma ve galvanoteknik (metal kaplama) tesisleri ile uzun mesafeli denizaltı enerji iletiminde kullanılan Yüksek Gerilim Doğru Akım (HVDC) hatları başlıca uygulama alanlarıdır.",
+      "bulletPoints": [
+        "Doğru akımda (DC) akımın yönü zamanla değişmez; birimi Amper (A), sembolü I veya i'dir.",
+        "Düzgün doğru akımda hem yön hem şiddet sabittir; değişken doğru akımda yön sabit, şiddet değişkendir.",
+        "Metro, tren ve tramvay çekiş sistemleri ile elektronik cihazlar DC ile çalışır.",
+        "Elektroliz (maden arıtma) ve galvanoteknik (kaplama) işlemleri yalnızca DC ile yapılabilir.",
+        "Denizaltı uzun enerji iletim hatlarında Yüksek Gerilim Doğru Akım (HVDC) teknolojisi tercih edilir."
+      ],
+      "examTip": "Değişken doğru akımı alternatif akımla karıştırma: Değişken DC eksenin tek tarafında kalır (yön değiştirmez), AC ise (+) ve (-) yönler arasında periyodik olarak yön değiştirir.",
+      "commonMistakes": [
+        "Şiddeti değişen her akımı alternatif akım sanmak (yön değişmiyorsa değişken doğru akımdır).",
+        "Galvanoteknik ve elektroliz işlemlerinin alternatif akımla yapılabileceğini düşünmek."
+      ],
+      "realWorldExample": "Bir akıllı telefon şarj adaptörü prizdeki 230 V AC şebeke gerilimini önce transformatör ve diyot köprüsüyle değişken DC'ye, ardından filtre kondansatörüyle 5 V düzgün DC'ye çevirerek bataryayı şarj eder.",
+      "textDiagram": "  I(A)  Düzgün Doğru Akım (DC)         I(A)  Değişken Doğru Akım (DC)\n   |                                    |\n  4+------------------------>           |   /\\    /\\    /\\    (Yön hep +,\n   |                                    |  /  \\  /  \\  /  \\    şiddet değişken)\n  0+------------------------> t(s)     0+--/----\\/----\\/----\\--> t(s)"
+    },
+    {
+      "heading": "Doğru Akım Kaynakları ve Seri-Paralel-Karışık Bağlantıları",
+      "coreIdea": "Pil, batarya, akümülatör, fotovoltaik güneş hücresi, dinamo ve doğrultucular temel DC kaynaklarıdır; yüksek gerilim için seri, uzun çalışma süresi ve yüksek akım için paralel bağlanırlar.",
+      "detailedExplanation": "DC kaynaklar kendi enerjisini kimyasal olarak depolayanlar (pil, batarya, akümülatör) ve anlık enerji dönüşümü yapanlar (fotovoltaik güneş hücresi, dinamo, doğrultucu) biçiminde gruplanır. Piller şarj edilemeyenler (çinko-karbon, alkali, lityum) ve şarj edilebilenler (Ni-Cd, Ni-MH, Li-ion, Li-Po, LiFePO4) olarak ikiye ayrılır; 2032 gibi düğme pil kodlarında ilk iki rakam çapı (20 mm), son iki rakam yüksekliği (3,2 mm) verir. Akümülatörler sulu akü (sülfürik asit + saf su elektrolit, plakalar arası seperatör) ve kapalı tip kuru akü (AGM ve jel; sızdırmaz, UPS ve alarm sistemlerinde yaygın) olarak üretilir. Pil/akü kapasitesi Ah veya mAh ile verilir; deşarj süresi t = Kapasite / Akım formülüyle bulunur (ör. 200 Ah akü saatte 5 A verirse t = 200 / 5 = 40 saat; 2200 mAh batarya 100 mA yükte 22 saat çalışır). Dinamo mekanik enerjiyi DC'ye çevirir; stator (endüktör), rotor (endüvi), kollektör (komütatör) + fırçalar ve kapak-yataklardan oluşur; rotorda indüklenen AC'yi kollektör DC'ye çevirir.\n\nKaynak bağlantılarında üç kural geçerlidir:\n1) Seri bağlantı: Bir kaynağın (+) ucu diğerinin (-) ucuna bağlanır. Toplam gerilim düz bağlıların toplamından ters bağlıların çıkarılmasıyla bulunur: ET = E1 + E2 + ... (ör. 4,5 V + (-6 V) + 1,5 V = 0 V). Toplam akım tek bir kaynağın akımına eşittir.\n2) Paralel bağlantı: (+) uçlar kendi aralarında, (-) uçlar kendi aralarında birleştirilir. Kaynak gerilimleri mutlaka EŞİT olmalıdır (aksi hâlde yüksek gerilimli kaynak diğerini zorlayarak zarar verir). E = E1 = E2 = ... ve IT = I1 + I2 + ... (ör. dört adet 9 V / 1500 mA kaynak paralel bağlanırsa E = 9 V, IT = 6000 mA = 6 A olur).\n3) Karışık bağlantı: Hem istenen yüksek gerilimi hem yüksek akım kapasitesini elde etmek için seri kollar paralel bağlanır (ör. ikişer 3 V / 100 mA seri koldan ikisi paralel bağlanırsa E = 6 V, IT = 200 mA elde edilir). Güvenlik gereği piller kısa devre edilmemeli, aşırı sıcaklıkta bırakılmamalı, uygun şarj cihazıyla şarj edilmeli ve atık pil/aküler asla çöpe atılmadan toplama kutularına verilmelidir.",
+      "bulletPoints": [
+        "Deşarj süresi = Kapasite (Ah) / Çekilen Akım (A) (ör. 72 Ah / 3 A = 24 saat).",
+        "Dinamo 4 ana parçadan oluşur: Stator, rotor, kollektör-fırçalar ve kapak-yataklar; enerji depolamaz.",
+        "Seri bağlantıda gerilimler toplanır (ters bağlı çıkarılır), akım sabit kalır.",
+        "Paralel bağlantıda gerilimler kesinlikle eşit olmalıdır; akım kapasitesi ve çalışma süresi artar.",
+        "Kuru aküler (AGM/Jel) sızdırma ve korozyon yapmaz; atık pil ve aküler doğayı kirletmemesi için geri dönüşüme verilir."
+      ],
+      "examTip": "Kaynak sorularında kutup işaretlerini (+ / -) mutlaka tek tek kontrol et; tek bir ters bağlı pil toplam gerilimden çıkarılır!",
+      "commonMistakes": [
+        "Farklı gerilimli iki pili veya aküyü paralel bağlamak (iç dolaşım akımı ve aşırı ısınma hasarı oluşturur).",
+        "Dinamoda enerji depolandığını veya alternatörün DC kaynak olduğunu düşünmek."
+      ],
+      "realWorldExample": "Elektrikli bir matkabın 14,8 V batarya paketi, her biri 3,7 V olan 4 adet Li-ion hücrenin seri bağlanmasıyla oluşturulur; çalışma süresini iki katına çıkarmak için bu 4'lü diziden iki kol paralel bağlanır.",
+      "textDiagram": "  SERİ BAĞLANTI (Gerilim Artar)            PARALEL BAĞLANTI (Akım/Süre Artar)\n  (-)[E1=3V](+)-(-)[E2=3V](+)             +---(+)[E1=3V, 1A](-)---+\n  ET = 3 + 3 = 6 V                        +---(+)[E2=3V, 1A](-)---+\n  IT = I1 = I2                            +---(+)[E3=3V, 1A](-)---+\n                                          ET = 3 V  |  IT = 1+1+1 = 3 A"
+    },
+    {
+      "heading": "Dirençlerin Seri, Paralel, Karışık Bağlantıları ve Yıldız-Üçgen Dönüşümü",
+      "coreIdea": "Dirençlerin eşdeğeri seri bağlantıda toplanarak büyür, paralel bağlantıda terslerinin toplamıyla en küçük dirençten de küçük olur; seri-paralelle çözülemeyen köprü ağları yıldız-üçgen dönüşümüyle sadeleştirilir.",
+      "detailedExplanation": "Elektrik devrelerindeki lamba, ısıtıcı ve motor gibi tüm alıcılar birer direnç olarak modellenir ve devredeki tüm dirençlerin yerine geçen tek değere eşdeğer (toplam) direnç (RT veya Reş) denir.\n\n1) Seri bağlantı: Dirençler art arda bağlanır, her birinden aynı akım geçer ve bir eleman açılırsa tüm devre durur. RT = R1 + R2 + ... + Rn. Birimler mutlaka eşitlenmelidir (ör. 200 Ω + 2 kΩ + 3 kΩ + 300 Ω = 5500 Ω = 5,5 kΩ).\n2) Paralel bağlantı: Dirençlerin karşılıklı uçları ortak düğümlere bağlanır; bir koldaki eleman bozulsa diğer kollar çalışmaya devam eder. Genel formül: 1/RT = 1/R1 + 1/R2 + ... + 1/Rn. İki direnç için kısa yol: RT = (R1 · R2) / (R1 + R2) (ör. 12 Ω || 6 Ω = 72 / 18 = 4 Ω). Aynı değerde n özdeş direnç paralel ise RT = R / n (ör. üç adet 300 Ω paralel = 300 / 3 = 100 Ω). Paralel bağlantıda RT her zaman en küçük dirençten küçüktür.\n3) Karışık bağlantı: Seri ve paralel bloklar adım adım içeriden dışarıya sadeleştirilir (ör. R1 = 18 Ω direnci paralel iki 18 Ω dirence seri ise Rp = 18/2 = 9 Ω, RT = 18 + 9 = 27 Ω).\n4) Yıldız (Y) – Üçgen (Δ) dönüşümü: Köprü tipi devrelerde seri-paralel kuralları doğrudan uygulanamaz. Yıldızdan (R1, R2, R3) üçgene (Ra, Rb, Rc) geçerken dirençler büyür: Ra = (R1·R2 + R1·R3 + R2·R3) / R1 (payda karşı kolun direncidir; ör. R1=4, R2=8, R3=4 Ω için pay=80 olup Ra=20 Ω, Rb=10 Ω, Rc=20 Ω). Üçgenden yıldıza geçerken dirençler küçülür: R1 = (Rb · Rc) / (Ra + Rb + Rc) (komşu iki üçgen kolunun çarpımı bölü üç kolun toplamı; ör. 60, 40, 100 Ω üçgeninde payda=200 olup Ra=12 Ω, Rb=20 Ω, Rc=30 Ω elde edilir ve devre seri-paralel çözüme kavuşur).",
+      "bulletPoints": [
+        "Seri dirençlerde RT = R1 + R2 + ... + Rn; bir eleman koparsa tüm devreden akım kesilir.",
+        "İki paralel dirençte RT = (R1·R2)/(R1+R2), n özdeş paralel dirençte RT = R/n; RT daima en küçük dirençten küçüktür.",
+        "Hesaplamaya başlamadan önce kΩ ve Ω birimleri mutlaka aynı birime çevrilmelidir (1 kΩ = 1000 Ω).",
+        "Yıldız-üçgen (Y->Δ) dönüşümünde direnç değerleri büyür (üç özdeş R direnci 3R olur).",
+        "Üçgen-yıldız (Δ->Y) dönüşümünde direnç değerleri küçülür (üç özdeş R direnci R/3 olur)."
+      ],
+      "examTip": "Özdeş 3 direnç için altın kısayol: Y -> Δ dönüşümünde R_üçgen = 3 · R_yıldız; Δ -> Y dönüşümünde R_yıldız = R_üçgen / 3!",
+      "commonMistakes": [
+        "1/RT sonucunu bulduktan sonra kesri ters çevirmeyi (RT'yi bulmayı) unutmak.",
+        "kΩ cinsinden verilen bir direnci Ω cinsinden bir dirençle birim çevirmeden doğrudan toplamak."
+      ],
+      "realWorldExample": "Ev tesisatında tüm lamba ve prizler paralel bağlanır; böylece salondaki bir ampul patladığında mutfaktaki ampul veya buzdolabı çalışmaya devam eder.",
+      "textDiagram": "  YILDIZ (Y)            ÜÇGEN (Δ)              Δ -> Y KURALI:\n      A                     A                  R_köşe = (Komşu1 * Komşu2) / (Ra+Rb+Rc)\n      |                    / \\\n     R1                  Rb   Rc               Y -> Δ KURALI:\n      |                  /     \\               R_kenar = (R1R2+R1R3+R2R3) / R_karşı\n     (O)                B---Ra--C\n    /   \\\n   R2    R3\n  /       \\\n B         C"
+    },
+    {
+      "heading": "Ohm Kanunu ile Devre Analizi ve LED Ön Direnç Hesabı",
+      "coreIdea": "Ohm Kanunu bir devredeki akımın gerilimle doğru, dirençle ters orantılı olduğunu (I = U / R) ifade eder ve LED koruma direnci dâhil tüm temel devre tasarımlarının omurgasını oluşturur.",
+      "detailedExplanation": "Ohm Kanunu elektrik-elektronik devre analizinin en temel bağıntısıdır: Sabit sıcaklıkta bir iletkenden geçen akım şiddeti (I, Amper), iletkenin uçlarına uygulanan gerilimle (U veya V, Volt) doğru, iletkenin direnciyle (R, Ohm) ters orantılıdır. Ohm üçgeninden üç eşdeğer formül türetilir: U = I · R, I = U / R ve R = U / I. Kaynak gerilimi sabitken direnç büyütülürse akım azalır; direnç küçültülürse akım artar.\n\nKarışık devrelerde Ohm Kanunu, eşdeğer direnç adımıyla birlikte kullanılır. Örneğin 20 V kaynağa R1 = 5 Ω direnci ile paralel bağlı R2 = 10 Ω ve R3 = 10 Ω dirençleri bağlıysa: Önce Rp = (10·10)/(10+10) = 5 Ω, ardından RT = 5 + 5 = 10 Ω ve toplam akım I = U / RT = 20 / 10 = 2 A hesaplanır. Tersi yönde 24 V kaynaktan 4 A akım çekiliyorsa toplam direnç RT = 24 / 4 = 6 Ω olarak bulunup bilinmeyen kol direnci çözülebilir.\n\nOhm Kanunu'nun atölyedeki en kritik pratik uygulamalarından biri LED koruma (ön) direnci hesabıdır. LED (Işık Yayan Diyot) anodu katodundan daha pozitif beslendiğinde ışık verir; standart çalışma gerilimleri rengine göre kırmızı ≈ 1,5 V, sarı ≈ 1,8 V, yeşil ≈ 2 V ve ideal akımı 20 mA (0,02 A)'dir. LED doğrudan 9 V veya 12 V kaynağa bağlanırsa aşırı akımdan anında yanar. Örneğin 12 V kaynakta kırmızı bir LED (1,5 V, 20 mA) çalıştırmak için ön direnç üzerine düşecek gerilim UR = 12 - 1,5 = 10,5 V olur ve R = UR / I = 10,5 / 0,02 = 525 Ω hesaplanır; standart seri olarak bir üst güvenli değer olan 560 Ω direnç seçilir.",
+      "bulletPoints": [
+        "Ohm Kanunu formülleri: U = I · R, I = U / R, R = U / I (Volt, Amper, Ohm).",
+        "Sabit gerilimde direnç artarsa akım azalır, direnç azalırsa akım artar.",
+        "LED'ler renklerine göre farklı çalışma gerilimine sahiptir (kırmızı 1,5 V, sarı 1,8 V, yeşil 2 V; ideal akım 20 mA).",
+        "LED ön direnç formülü: R = (U_kaynak - U_LED) / I_LED.",
+        "Hesaplanan direnç standart değilse LED'i korumak için bir üst standart değer (ör. 525 Ω yerine 560 Ω) seçilir."
+      ],
+      "examTip": "mA cinsinden verilen akımı Ohm Kanunu'na koyarken mutlaka Amper'e çevir (20 mA = 0,02 A); aksi hâlde direnci 1000 kat küçük bulursun!",
+      "commonMistakes": [
+        "LED ön direncini hesaplarken kaynak geriliminden LED'in kendi çalışma gerilimini (U_LED) çıkarmayı unutmak.",
+        "Ön direnç değerini hesaplanandan daha küçük seçmek (akım aşırı yükselir ve LED kısa sürede yanar)."
+      ],
+      "realWorldExample": "12 V otomobil aküsünden beslenen gösterge panelindeki kırmızı uyarı LED'inin yanmaması için önüne seri olarak 560 Ω'luk akım sınırlayıcı direnç lehimlenir.",
+      "textDiagram": "   OHM ÜÇGENİ             LED ÖN DİRENÇ DEVRESİ (12 V -> Kırmızı LED)\n      / \\                 (+)---[ S ]---[ R = 560 Ω ]---[ >| LED (1,5 V) ]---+\n     / U \\                12 V             UR = 10,5 V       I = 20 mA       |\n    /-----\\               (-)------------------------------------------------+\n   / I | R \\\n  +---------+             Hesap: R = (12 - 1,5) / 0,02 A = 525 Ω -> 560 Ω"
+    },
+    {
+      "heading": "Kirşof Kanunları (KVL, KCL) ve Gözlü Devre Analiz Yöntemleri",
+      "coreIdea": "Kirşof Gerilimler Kanunu (KVL) seri/kapalı bir gözde gerilim düşümlerinin toplamının kaynak gerilimine eşit olduğunu, Kirşof Akımlar Kanunu (KCL) ise bir düğüme giren akımların çıkanlara eşit olduğunu belirtir.",
+      "detailedExplanation": "Kirşof (Kirchhoff) Kanunları karmaşık doğru akım devrelerinin sistematik analizini sağlar.\n1) Kirşof'un Gerilimler Kanunu (KVL): Seri bir devreye veya kapalı bir göze uygulanan toplam gerilim, elemanlar üzerine düşen gerilimlerin toplamına eşittir (UT = U1 + U2 + ... + Un). Seri devrede tüm dirençlerden aynı akım geçtiği için büyük dirençte büyük, küçük dirençte küçük gerilim düşümü oluşur. Örnek: U = 24 V kaynağa seri bağlı R1 = 3 Ω, R2 = 5 Ω, R3 = 4 Ω için RT = 12 Ω, I = 24/12 = 2 A; U1 = 6 V, U2 = 10 V, U3 = 8 V olup 6 + 10 + 8 = 24 V doğrulanır.\n2) Kirşof'un Akımlar Kanunu (KCL): Bir düğüm noktasına gelen akımların toplamı, o düğümü terk eden akımların toplamına eşittir (ΣI_gelen = ΣI_giden). Paralel kollarda gerilimler eşittir; büyük dirençten küçük, küçük dirençten büyük akım geçer. Örnek: 30 V kaynağa paralel R1 = 15 Ω, R2 = 10 Ω, R3 = 5 Ω bağlanırsa I1 = 2 A, I2 = 3 A, I3 = 6 A ve ana kol akımı IT = 2 + 3 + 6 = 11 A olur.\n\nBirden fazla gerilim kaynağı içeren ve seri-paralelle çözülemeyen iki veya daha çok gözlü devrelerde iki yöntem uygulanır:\n- Çevre Akımları Yöntemi (KVL tabanlı): Her göz için çevre akım yönü seçilir, direnç girişi (+), çıkışı (-) işaretlenir ve göz sayısı kadar denklem kurulur. Örnek (aynı yönlü iki kaynak: U1 = 19 V, U2 = 33 V, R1 = 2 Ω, R2 = 6 Ω, ortak R3 = 3 Ω): 5·I1 + 3·I2 = 19 ve 3·I1 + 9·I2 = 33 denklem sisteminden I1 = 2 A, I2 = 3 A ve ortak koldan I3 = I1 + I2 = 5 A bulunur.\n- Düğüm Gerilimleri Yöntemi (KCL tabanlı): En çok kolun birleştiği ana düğümün gerilimi A (VA) seçilir ve I1 + I2 = I3 yazılır. Örnek (U1 = 45 V, R1 = 6 Ω; U2 = 51 V, R2 = 10 Ω; ortak R3 = 3 Ω): (45 - A)/6 + (51 - A)/10 = A/3 denkleminden payda 30'da eşitlenince 18·A = 378 -> A = 21 V bulunur; buradan I1 = 4 A, I2 = 3 A ve I3 = 7 A hesaplanır.",
+      "bulletPoints": [
+        "KVL (Gerilimler Kanunu): Seri devrede UT = U1 + U2 + ...; büyük direnç üzerinde daha büyük gerilim düşer.",
+        "KCL (Akımlar Kanunu): Düğüme giren akımların toplamı çıkanlara eşittir; paralel devrede küçük dirençten büyük akım geçer.",
+        "Çevre akımları yöntemi Kirşof'un Gerilimler Kanunu'na (KVL) dayanır ve 2-4 gözlü devrelerde etkilidir.",
+        "Düğüm gerilimleri yöntemi Kirşof'un Akımlar Kanunu'na (KCL) dayanır ve ortak düğüm gerilimi (A) üzerinden akımları çözer.",
+        "Bulunan kol akımları KVL kontrolüyle (U1 = UR1 + UR3 vb.) mutlaka doğrulanmalıdır."
+      ],
+      "examTip": "Eşleştirmeyi asla karıştırma: Çevre Akımları -> Gerilimler Kanunu (KVL) | Düğüm Gerilimleri -> Akımlar Kanunu (KCL).",
+      "commonMistakes": [
+        "Çevre akımları yönteminde ortak direnç (R3) üzerinden geçen iki göz akımının yönünü (aynı yönlü +, zıt yönlü -) yanlış işaretlemek.",
+        "Düğüm yönteminde bulunan düğüm gerilimini (A) doğrudan kol akımı sanıp dirence bölmeyi unutmak."
+      ],
+      "realWorldExample": "Güneş paneli şarj kontrol devresi ile akü bankasının aynı anda bir yüke bağlı olduğu çift kaynaklı mikro şebekede kol akımları düğüm gerilimleri yöntemiyle hesaplanır.",
+      "textDiagram": "  İKİ GÖZLÜ DEVRE (DÜĞÜM A)             DÜĞÜM DENKLEMİ (KCL)\n  +--[ R1 ]-----(A)-----[ R2 ]--+       (U1 - A)/R1 + (U2 - A)/R2 = A/R3\n  |   I1 ->      |      <- I2   |\n [U1]           [R3] | I3      [U2]     ÇEVRE DENKLEMİ (KVL, aynı yönlü)\n  |              |   v          |       U1 = I1*(R1+R3) + I2*R3\n  +--------------+--------------+       U2 = I1*R3 + I2*(R2+R3)"
+    },
+    {
+      "heading": "Kondansatörler, RC Şarj-Deşarj Zaman Sabiti ve Bağlantıları",
+      "coreIdea": "Kondansatör elektrik enerjisini levhaları arasındaki elektrik alanında depolar; DC'de tam şarj olduğunda açık devre gibi davranır ve kapasite bağlantıları dirençlerin tam tersi formüllerle hesaplanır.",
+      "detailedExplanation": "Kondansatör, iki iletken levha arasında yalıtkan (dielektrik) bir ortam bulunan ve elektrik enerjisini kısa süreli elektrik yükü olarak depolayan pasif devre elemanıdır. Kapasitesi C ile gösterilir, birimi Farad (F)'dır (1 F = 1000 mF = 10^6 µF = 10^9 nF = 10^12 pF). Kapasite değeri levha yüzey alanına, levhalar arası uzaklığa ve dielektrik malzemenin cinsine bağlıdır. Seçimde kapasite kadar çalışma gerilimi de önemlidir; kondansatör gerilimi devre geriliminden yüksek olmalıdır. Başlıca kullanım alanları: enerji depolama (flaş, zaman ayarlı lamba), filtreleme (kuplaj-dekuplaj, parazit bastırma), sanayide güç katsayısı düzeltme (kompanzasyon) ve gerilim çoklayıcılardır.\n\nDC devrede boş bir kondansatör anahtar kapatıldığında ilk anda maksimum şarj akımı çeker; levhalar doldukça akım sıfıra iner, uç gerilimi kaynak gerilimine yükselir. Tam şarj olmuş kondansatör DC'de AÇIK DEVRE gibi davranır ve akım geçirmez. Şarj/deşarj hızını belirleyen zaman sabiti T = R · C (saniye) ile hesaplanır (R: Ohm, C: Farad). 1T sürede kondansatör kaynak geriliminin %63,2'sine (0,632·U) ulaşır ve pratikte 5T sürede tam dolmuş (veya tam boşalmış) kabul edilir.\n\nKondansatör bağlantı formülleri dirençlerin TAM TERSİDİR:\n- Seri bağlantı: (+) ucu diğerinin (-) ucuna bağlanır. Toplam kapasite küçülür (en küçük kondansatörden bile küçük olur), ancak toplam çalışma gerilimi artar: 1/CT = 1/C1 + 1/C2 + ...; iki kondansatör için CT = (C1·C2)/(C1+C2) (ör. 18 µF ve 36 µF seri -> CT = 648/54 = 12 µF).\n- Paralel bağlantı: (+) uçlar birlikte, (-) uçlar birlikte bağlanır. Toplam kapasite artar: CT = C1 + C2 + ... (ör. 12 µF ve 8 µF paralel -> CT = 20 µF). Çalışma gerilimi gruptaki en düşük gerilimli kondansatörün gerilimini geçemez.\n- Karışık bağlantı: Önce paralel gruplar toplanır, sonra seri formülü uygulanır (ör. 6 µF || 3 µF = 9 µF; bu gruba seri 18 µF -> CT = (18·9)/(18+9) = 6 µF).",
+      "bulletPoints": [
+        "Kapasite birimi Farad (F); ast katlar biner basamak ilerler (1 mF = 1000 µF, 1 µF = 1000 nF, 1 nF = 1000 pF).",
+        "Zaman sabiti T = R · C (s); 1T'de gerilimin %63,2'sine ulaşır, 5T sürede pratikte tam şarj/deşarj olur.",
+        "Tam şarjlı kondansatör doğru akımda (DC) açık devre davranışı gösterir (akım = 0).",
+        "Seri kondansatörlerde kapasite küçülür (1/CT = 1/C1 + 1/C2), gerilim dayanımı artar.",
+        "Paralel kondansatörlerde kapasite toplanarak büyür (CT = C1 + C2), devre gerilimi en düşük etiketli elemanı aşamaz."
+      ],
+      "examTip": "Kapasite formülleri direnç formüllerinin tam tersidir! Paralelde topla (CT = C1 + C2), seride çarpım/toplam yap (CT = C1·C2 / (C1+C2)).",
+      "commonMistakes": [
+        "Seri bağlı kondansatörlerin kapasitelerini direnç gibi doğrudan toplamak.",
+        "Kutuplu elektrolitik kondansatörü DC devreye ters bağlamak (şişme, patlama ve devre arızasına yol açar)."
+      ],
+      "realWorldExample": "Bir 330 Ω direnç üzerinden şarj edilen 1000 µF kondansatörün zaman sabiti T = 330 · 0,001 = 0,33 s, tam şarj süresi 5T = 1,65 saniyedir; güç kaynağı kesildiğinde kondansatördeki yük LED'i kısa süre daha yanık tutar.",
+      "textDiagram": "  RC ŞARJ EĞRİSİ (Uc)               KONDANSATÖR BAĞLANTI ÖZETİ\n  U + - - - - - - - - - - -         Seri    : ---||---||---   1/CT = 1/C1 + 1/C2 (Küçülür)\n    |            .--- 5T (%100)\n    |       .---'                   Paralel :  +--||--+       CT = C1 + C2       (Büyür)\n0,63U+---.-'  1T                               +--||--+\n    |  .'\n  0 +----+----+----+----+---> t"
+    },
+    {
+      "heading": "Bobinler (İndüktörler), DC'de Davranışları ve Bağlantı Hesapları",
+      "coreIdea": "Bobin elektrik enerjisini manyetik alanda depolayan kutupsuz devre elemanıdır; DC'nin frekansı sıfır olduğundan sadece telin omik direncini gösterir ve bağlantı hesapları dirençlerle tamamen aynıdır.",
+      "detailedExplanation": "Yalıtılmış iletken telin (genellikle emaye bakır tel) silindirik/dairesel biçimde sarılmasıyla elde edilen pasif devre elemanına bobin (indüktör) denir. Bobin elektrik enerjisini manyetik enerjiye, manyetik enerjiyi de elektrik enerjisine dönüştürebilir. Endüktans sembolü L, birimi Henry (H)'dir (1 H = 1000 mH = 10^6 µH). Nüveli (demir/ferrit çekirdekli) ve nüvesiz (hava çekirdekli) tipleri bulunur. Bobinler kutupsuz (yönsüz) elemanlardır; devreye bağlanırken uç yönünün önemi yoktur.\n\nDoğru akımın frekansı sıfır (f = 0 Hz) olduğu için kararlı hâlde bobin doğru akıma karşı endüktif reaktans oluşturmaz; yalnızca sarım telinin kendi omik direncini gösterir ve sargıları etrafında sabit bir manyetik alan depolar. Devre akımı kesildiğinde depolanan bu manyetik enerji kısa sürede devreye geri boşalır; bu süre bobinin endüktansına (L) ve sarım sayısına bağlıdır. DC'de bobinler; DC motorlarda, rölelerde, elektromıknatıslarda, filtre ve regüle devrelerinde, televizyon besleme katlarında, anten yükselteçlerinde ve radyo devrelerinde kullanılır.\n\nKarşılıklı manyetik kuplaj ihmal edildiğinde bobinlerin bağlantı hesaplamaları dirençlerle birebir aynıdır:\n- Seri bağlantı: LT = L1 + L2 + ... + Ln (ör. 10 mH + 15 mH + 25 mH = 50 mH).\n- Paralel bağlantı: 1/LT = 1/L1 + 1/L2 + ... + 1/Ln; iki bobin için LT = (L1·L2)/(L1+L2) (ör. 3 mH || 6 mH = 18/9 = 2 mH); n özdeş bobin için LT = L / n (ör. üç adet 60 mH paralel = 20 mH, iki adet 40 mH paralel = 20 mH; bu iki grup birbirine paralel = 10 mH).\n- Karışık bağlantı: Önce paralel veya seri alt gruplar sadeleştirilir (ör. 30 mH'ye seri bağlı iki paralel 30 mH bobin: LT = 30 + (30·30)/(30+30) = 30 + 15 = 45 mH). Endüktans değerleri atölyede LCR metre ile ölçülür.",
+      "bulletPoints": [
+        "Bobin (L, birimi Henry - H) elektrik enerjisini manyetik alan biçiminde depolar; kutupsuz bir elemandır.",
+        "DC'nin frekansı olmadığı için bobin kararlı doğru akımda yalnızca telin omik direncini gösterir.",
+        "Seri bobinlerde LT = L1 + L2 + ... + Ln; paralel bobinlerde 1/LT = 1/L1 + 1/L2 + ... + 1/Ln.",
+        "Paralel bağlı bobinlerde toplam endüktans her zaman en küçük bobinin endüktansından küçüktür.",
+        "Endüktans ölçümü LCR metre ile yapılır; 1 H = 1000 mH (7800 mH = 7,8 H)."
+      ],
+      "examTip": "Bağlantı kuralını üçlü tablo olarak aklında tut: Direnç (R) ve Bobin (L) AYNI kuralı izler; sadece Kondansatör (C) terstir!",
+      "commonMistakes": [
+        "Paralel bağlı bobinlerde toplam endüktansın en büyük bobinden daha büyük çıkacağını sanmak.",
+        "Bobinin DC akımda kondansatör gibi açık devre davranışı gösterdiğini düşünmek (tam tersi, DC'de sadece küçük omik direnç gösterir)."
+      ],
+      "realWorldExample": "Bir güç kaynağının filtre katında ve otomasyon panosundaki 24 V DC röle bobininde, bobinin DC akım altında oluşturduğu sabit manyetik alan kontakları çeker; akım kesilince manyetik alan hızla sönümlenir.",
+      "textDiagram": "  ÜÇ PASİF ELEMANIN SERİ / PARALEL ÖZET TABLOSU\n  +--------------+-----------------------------+-----------------------------+\n  | Eleman       | Seri Bağlantı               | Paralel Bağlantı            |\n  +--------------+-----------------------------+-----------------------------+\n  | Direnç (R)   | RT = R1 + R2 (Büyür)        | 1/RT = 1/R1 + 1/R2 (Küçülür)|\n  | Bobin  (L)   | LT = L1 + L2 (Büyür)        | 1/LT = 1/L1 + 1/L2 (Küçülür)|\n  | Kondansatör  | 1/CT = 1/C1 + 1/C2 (Küçülür)| CT = C1 + C2 (Büyür)        |\n  +--------------+-----------------------------+-----------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Düzgün Doğru Akım",
+      "definition": "Zamana bağlı olarak hem yönü hem de şiddeti sabit kalan doğru akım türü.",
+      "note": "Pil, batarya ve akümülatör çıkışları düzgün DC'dir."
+    },
+    {
+      "term": "Dinamo",
+      "definition": "Mekanik dönme enerjisini elektromanyetik indüksiyon yoluyla doğru akım (DC) elektrik enerjisine dönüştüren makine.",
+      "note": "Rotorda oluşan AC'yi kollektör (komütatör) ve fırçalar DC'ye çevirir."
+    },
+    {
+      "term": "Kollektör (Komütatör)",
+      "definition": "Dinamoda araları yalıtılmış bakır dilimlerden oluşan ve rotorda üretilen alternatif akımı doğru akıma doğrultarak fırçalara aktaran parça.",
+      "note": "Dilim sayısı kutup sayısına eşit veya iki katıdır."
+    },
+    {
+      "term": "Batarya Kapasitesi (Ah / mAh)",
+      "definition": "Bir pil, batarya veya akümülatörün belirli bir akım altında zaman içinde verebileceği toplam elektrik yükü miktarı.",
+      "note": "Çalışma süresi t = Kapasite / Akım bağıntısıyla bulunur."
+    },
+    {
+      "term": "Yıldız-Üçgen Dönüşümü",
+      "definition": "Seri veya paralel kurallarla doğrudan çözülemeyen köprü tipi direnç ağlarını sadeleştirmek için kullanılan eşdeğer devre dönüşüm yöntemi.",
+      "note": "Y -> Δ dönüşümünde dirençler büyür, Δ -> Y dönüşümünde küçülür."
+    },
+    {
+      "term": "Ohm Kanunu",
+      "definition": "Bir elektrik devresinde akımın gerilimle doğru, dirençle ters orantılı olduğunu ifade eden temel yasa (I = U / R).",
+      "note": "U = I·R ve R = U/I biçimlerinde de kullanılır."
+    },
+    {
+      "term": "Kirşof Gerilimler Kanunu (KVL)",
+      "definition": "Kapalı bir devre gözünde veya seri devrede elemanlar üzerine düşen gerilimlerin toplamının kaynak gerilimine eşit olduğunu belirten yasa.",
+      "note": "Çevre akımları yönteminin temelini oluşturur."
+    },
+    {
+      "term": "Kirşof Akımlar Kanunu (KCL)",
+      "definition": "Bir devre düğüm noktasına gelen akımların toplamının o düğüm noktasını terk eden akımların toplamına eşit olduğunu belirten yasa.",
+      "note": "Düğüm gerilimleri yönteminin temelini oluşturur."
+    },
+    {
+      "term": "Zaman Sabiti (T = R·C)",
+      "definition": "Bir RC devresinde kondansatörün kaynak geriliminin %63,2'sine kadar şarj olması veya aynı oranda deşarj olması için geçen saniye cinsinden süre.",
+      "note": "Kondansatör pratikte 5T sürede tam dolmuş kabul edilir."
+    },
+    {
+      "term": "Endüktans (L)",
+      "definition": "Bir bobinin üzerinden geçen akıma bağlı olarak manyetik alan oluşturabilme ve manyetik enerji depolayabilme ölçüsü.",
+      "note": "Birimi Henry (H) olup LCR metre ile ölçülür."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "400 Ah kapasiteli bir araç aküsü saatte 5 A akım veriyorsa sistemi kaç saat besler?",
+      "back": "80 saat (t = 400 Ah / 5 A = 80 saat).",
+      "hint": "Kapasiteyi çekilen akıma böl.",
+      "tag": "DC Kaynaklar"
+    },
+    {
+      "front": "Kuru akülerin (AGM ve Jel) sulu akülere göre başlıca avantajları nelerdir?",
+      "back": "İçlerinde serbest asit/sıvı yoktur; sızdırma, korozyon ve iç kısa devre yapmazlar, titreşime dayanıklı ve uzun raf ömürlüdürler.",
+      "hint": "UPS ve alarm sistemlerinde neden kuru akü seçilir?",
+      "tag": "Akümülatör"
+    },
+    {
+      "front": "Özdeş 3 adet 2 Ω dirençten oluşan yıldız (Y) devre üçgene (Δ) dönüştürülürse her kenar direnci kaç Ω olur?",
+      "back": "6 Ω. Çözüm: R_Δ = (2·2 + 2·2 + 2·2) / 2 = 12 / 2 = 6 Ω (veya 3 · R_Y = 6 Ω).",
+      "hint": "Yıldız -> Üçgen dönüşümünde özdeş dirençler 3 katına çıkar.",
+      "tag": "Yıldız-Üçgen"
+    },
+    {
+      "front": "12 V DC kaynakla kırmızı LED (1,5 V, 20 mA) çalıştırmak için gereken teorik ve standart ön direnç nedir?",
+      "back": "Teorik: R = (12 - 1,5) / 0,02 = 525 Ω. Standart güvenli değer: 560 Ω.",
+      "hint": "Önce dirence düşen gerilimi (U_kaynak - U_LED) bul.",
+      "tag": "Ohm Kanunu"
+    },
+    {
+      "front": "Çevre Akımları ve Düğüm Gerilimleri yöntemleri sırasıyla hangi Kirşof kanununa dayanır?",
+      "back": "Çevre Akımları -> Kirşof Gerilimler Kanunu (KVL) | Düğüm Gerilimleri -> Kirşof Akımlar Kanunu (KCL).",
+      "hint": "İsimleri ile kullandıkları kanun çapraz eşleşir.",
+      "tag": "Kirşof"
+    },
+    {
+      "front": "Tam şarj olmuş bir kondansatör DC devrede nasıl davranır ve tam şarj süresi kaç T'dir?",
+      "back": "Açık devre gibi davranır (akım geçmez); pratikte 5T (5·R·C) sürede tam dolmuş kabul edilir.",
+      "hint": "1T'de %63,2 dolar.",
+      "tag": "Kondansatör"
+    },
+    {
+      "front": "18 µF ve 36 µF iki kondansatör seri bağlanırsa eşdeğer kapasite (CT) kaç µF olur?",
+      "back": "12 µF. Çözüm: CT = (18 · 36) / (18 + 36) = 648 / 54 = 12 µF.",
+      "hint": "Seri kondansatörlerde çarpım bölü toplam uygulanır.",
+      "tag": "Hesaplama"
+    },
+    {
+      "front": "6 mH, 12 mH ve 4 mH üç bobin paralel bağlanırsa toplam endüktans (LT) kaç mH olur?",
+      "back": "2 mH. Çözüm: 1/LT = 1/6 + 1/12 + 1/4 = (2 + 1 + 3)/12 = 6/12 -> LT = 2 mH.",
+      "hint": "Paralel bobinler dirençlerle aynı kurala uyar.",
+      "tag": "Bobin"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Paralel bağlanacak doğru akım kaynaklarının gerilim değerleri birbirine eşit olmak zorundadır.",
+      "isTrue": true,
+      "explanation": "Farklı gerilimli kaynaklar paralel bağlanırsa yüksek gerilimli kaynaktan düşük gerilimliye aşırı akım akar ve kaynaklar zarar görür."
+    },
+    {
+      "statement": "Paralel bağlı direnç devrelerinde her koldaki dirençten aynı şiddette akım geçer.",
+      "isTrue": false,
+      "explanation": "Paralel kollarda gerilimler eşittir; akımlar ise dirençlerle ters orantılı paylaşılır (küçük dirençten büyük akım geçer)."
+    },
+    {
+      "statement": "Kirşof'un Akımlar Kanunu'na göre bir düğüm noktasına gelen akımların toplamı, düğümü terk eden akımların toplamına eşittir.",
+      "isTrue": true,
+      "explanation": "Yükün korunumu gereği bir düğümde yük birikemez; giren akımların toplamı çıkan akımların toplamına eşittir (ΣI_giren = ΣI_çıkan)."
+    },
+    {
+      "statement": "Çevre akımları yönteminde Kirşof'un Akımlar Kanunu (KCL) uygulanır.",
+      "isTrue": false,
+      "explanation": "Çevre akımları yönteminde kapalı gözlerde Kirşof'un Gerilimler Kanunu (KVL) uygulanır; KCL ise düğüm gerilimleri yönteminde kullanılır."
+    },
+    {
+      "statement": "Kondansatörün şarj ve deşarj zaman sabiti T = R · C formülüyle hesaplanır ve 5T sürede pratikte tam şarj kabul edilir.",
+      "isTrue": true,
+      "explanation": "T = R·C sürede gerilim %63,2 seviyesine çıkar; 5T sonunda yaklaşık %99,3'e ulaştığı için tam dolmuş sayılır."
+    },
+    {
+      "statement": "Kondansatörler seri bağlandığında toplam kapasite artar, paralel bağlandığında ise azalır.",
+      "isTrue": false,
+      "explanation": "Tam tersidir: Kondansatörlerde seri bağlantı toplam kapasiteyi azaltır (gerilim dayanımını artırır), paralel bağlantı toplam kapasiteyi artırır."
+    },
+    {
+      "statement": "Bobinlerin paralel bağlantısında toplam endüktans (LT) değeri, gruptaki en küçük bobinin endüktansından bile küçüktür.",
+      "isTrue": true,
+      "explanation": "Paralel bobinler dirençlerle aynı kurala uyar (1/LT = 1/L1 + 1/L2 + ...); bu nedenle LT her zaman en küçük endüktanstan küçüktür."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Zamana göre yönü değişmeyen ancak şiddeti değişen doğru akıma ____ doğru akım denir.",
+      "answer": "değişken",
+      "acceptableAnswers": ["değişken", "Değişken", "değişken doğru akım"],
+      "hint": "Düzgün doğru akımın dışındaki ikinci DC türü.",
+      "explanation": "Yönü sabit kalıp şiddeti zamanla değişen akım değişken doğru akım olarak adlandırılır."
+    },
+    {
+      "prompt": "Hareket (mekanik) enerjisini doğrudan doğru akım (DC) elektrik enerjisine dönüştüren makineye ____ denir.",
+      "answer": "dinamo",
+      "acceptableAnswers": ["dinamo", "Dinamo"],
+      "hint": "Bisiklet farlarında da kullanılan, kollektörlü DC üreteci.",
+      "explanation": "Dinamolar sabit manyetik alan içinde dönen bobin ve kollektör-fırça düzeniyle mekanik enerjiyi DC'ye çevirir."
+    },
+    {
+      "prompt": "Saatte 3 A akım çeken bir alıcı, 72 Ah kapasiteye sahip bir akü ile ____ saat boyunca çalışabilir.",
+      "answer": "24",
+      "acceptableAnswers": ["24", "24 saat"],
+      "hint": "t = Kapasite / Akım.",
+      "explanation": "t = 72 Ah / 3 A = 24 saat olarak hesaplanır."
+    },
+    {
+      "prompt": "Bir kaynağın (+) kutbunun diğer kaynağın (-) kutbuna bağlanarak gerilimin artırılmasına ____ bağlantı denir.",
+      "answer": "seri",
+      "acceptableAnswers": ["seri", "Seri", "seri bağlantı"],
+      "hint": "Akım sabit kalır, gerilimler toplanır.",
+      "explanation": "DC kaynakların seri bağlantısında toplam gerilim artar (ET = E1 + E2 + ...), toplam akım tek kaynağın akımına eşit kalır."
+    },
+    {
+      "prompt": "Tam şarj olmuş bir kondansatör doğru akım (DC) devresinde ____ devre gibi davranır.",
+      "answer": "açık",
+      "acceptableAnswers": ["açık", "Açık", "açık devre"],
+      "hint": "Üzerinden artık akım geçmez.",
+      "explanation": "Şarj tamamlandığında kondansatör uç gerilimi kaynak gerilimine eşitlenir, potansiyel fark sıfır olur ve akım durur (açık devre)."
+    },
+    {
+      "prompt": "Bobin endüktansının SI birimi ____ olup atölyede LCR metre ile ölçülür.",
+      "answer": "Henry",
+      "acceptableAnswers": ["Henry", "henry", "H"],
+      "hint": "H harfi ile sembolize edilen birim.",
+      "explanation": "Endüktans (L) birimi Henry (H)'dir; 1 H = 1000 mH'dir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Li-ion (Lityum-İyon) Pil",
+      "right": "Tam şarj/deşarj gerektirmeyen hafif şarjlı cep telefonu bataryası",
+      "hint": "Modern taşınabilir cihazların standardı"
+    },
+    {
+      "left": "AGM / Jel Kuru Akü",
+      "right": "Sızdırmaz, titreşime dayanıklı UPS ve alarm sistemi aküsü",
+      "hint": "Serbest sıvı asit içermez"
+    },
+    {
+      "left": "Dinamo Kollektörü",
+      "right": "Rotorda indüklenen AC'yi DC'ye çeviren bakır dilimli parça",
+      "hint": "Komütatör olarak da bilinir"
+    },
+    {
+      "left": "Üçgen -> Yıldız (Δ -> Y)",
+      "right": "Köprü devrelerini sadeleştirirken direnç değerlerini küçülten dönüşüm",
+      "hint": "R1 = (Rb·Rc) / (Ra+Rb+Rc)"
+    },
+    {
+      "left": "LED Ön Direnci",
+      "right": "Akımı ~20 mA'de sınırlayarak LED'in yanmasını önleyen seri direnç",
+      "hint": "R = (U_kaynak - U_LED) / I_LED"
+    },
+    {
+      "left": "Kompanzasyon Kondansatörü",
+      "right": "Sanayi ve büyük yapılarda enerji verimliliğini artıran büyük kapasiteli eleman",
+      "hint": "Kondansatörün 4 ana kullanım alanından biri"
+    },
+    {
+      "left": "Zaman Sabiti (T = R·C)",
+      "right": "Kondansatörün %63,2 dolma süresini belirleyen RC çarpımı",
+      "hint": "5T sürede tam dolum"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi doğru akım (DC) kaynaklarından biri DEĞİLDİR?",
+      "options": [
+        "Fotovoltaik güneş pili",
+        "Dinamo",
+        "Alternatör",
+        "Akümülatör"
+      ],
+      "correctIndex": 2,
+      "explanation": "Alternatör mekanik enerjiyi alternatif akıma (AC) dönüştürür. Pil, akü, güneş pili, dinamo ve doğrultucu ise DC kaynaklardır."
+    },
+    {
+      "question": "Üç DC kaynak seri bağlanmıştır: E1 = 4,5 V (düz), E2 = 6 V (ters) ve E3 = 1,5 V (düz). Toplam kaynak gerilimi (ET) kaç Volttur?",
+      "options": [
+        "0 V",
+        "3 V",
+        "9 V",
+        "12 V"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ters bağlı kaynak toplamdan çıkarılır: ET = E1 - E2 + E3 = 4,5 - 6 + 1,5 = 0 V olur."
+    },
+    {
+      "question": "R1 = 18 Ω direnci, birbirine paralel bağlı R2 = 18 Ω ve R3 = 18 Ω dirençlerine seri bağlanmıştır. Devrenin eşdeğer direnci (RT) kaç Ω'dur?",
+      "options": [
+        "6 Ω",
+        "9 Ω",
+        "27 Ω",
+        "54 Ω"
+      ],
+      "correctIndex": 2,
+      "explanation": "Önce paralel grup: Rp = 18 / 2 = 9 Ω. Ardından seri toplam: RT = R1 + Rp = 18 + 9 = 27 Ω bulunur."
+    },
+    {
+      "question": "U = 70 V kaynağa seri bağlı R1 = 1,5 kΩ, R2 = 2,2 kΩ ve R3 = 3,3 kΩ dirençleri bulunmaktadır. R2 direnci üzerine düşen gerilim (U2) kaç Volttur?",
+      "options": [
+        "15 V",
+        "22 V",
+        "33 V",
+        "55 V"
+      ],
+      "correctIndex": 1,
+      "explanation": "RT = 1,5 + 2,2 + 3,3 = 7 kΩ = 7000 Ω. I = 70 / 7000 = 0,01 A (10 mA). U2 = I · R2 = 0,01 · 2200 = 22 V bulunur."
+    },
+    {
+      "question": "İki gözlü bir devrede U1 = 19 V (R1 = 2 Ω) ve U2 = 33 V (R2 = 6 Ω) kaynakları ortak R3 = 3 Ω direncine aynı yönde akım vermektedir. Ortak koldan geçen I3 akımı kaç Amperdir?",
+      "options": [
+        "2 A",
+        "3 A",
+        "5 A",
+        "8 A"
+      ],
+      "correctIndex": 2,
+      "explanation": "Çevre denklemleri: 5·I1 + 3·I2 = 19 ve 3·I1 + 9·I2 = 33. İlk denklemi 3 ile çarpıp ikinciden çıkarırsak 12·I1 = 24 -> I1 = 2 A, I2 = 3 A. Ortak kol akımı I3 = I1 + I2 = 5 A olur."
+    },
+    {
+      "question": "440 µF değerindeki bir kondansatörün kapasitesi miliFarad (mF) cinsinden aşağıdakilerden hangisidir?",
+      "options": [
+        "0,44 mF",
+        "4,4 mF",
+        "44 mF",
+        "440.000 mF"
+      ],
+      "correctIndex": 0,
+      "explanation": "1 mF = 1000 µF olduğundan ast kattan üst kata geçerken 1000'e bölünür: 440 / 1000 = 0,44 mF."
+    },
+    {
+      "question": "C1 = 18 µF kondansatörü, birbirine paralel bağlı C2 = 6 µF ve C3 = 3 µF kondansatörlerine seri bağlanmıştır. Toplam kapasite (CT) kaç µF'tır?",
+      "options": [
+        "4 µF",
+        "6 µF",
+        "9 µF",
+        "27 µF"
+      ],
+      "correctIndex": 1,
+      "explanation": "Önce paralel grup toplanır: Cp = 6 + 3 = 9 µF. Sonra C1 = 18 µF ile seri hesaplanır: CT = (18 · 9) / (18 + 9) = 162 / 27 = 6 µF."
+    },
+    {
+      "question": "L1 = 30 mH bobini, birbirine paralel bağlı L2 = 30 mH ve L3 = 30 mH bobinlerine seri bağlanmıştır. Toplam endüktans (LT) kaç mH'dir?",
+      "options": [
+        "15 mH",
+        "30 mH",
+        "45 mH",
+        "90 mH"
+      ],
+      "correctIndex": 2,
+      "explanation": "Önce paralel bobinler: Lp = 30 / 2 = 15 mH. Sonra seri eklenir: LT = 30 + 15 = 45 mH bulunur."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Atölyede bir LED için ön direnç hesaplama ve devre doğrulama adımlarını doğru sıraya diziniz.",
+      "items": [
+        "LED'in rengine göre çalışma gerilimini (U_LED) ve ideal akımını (20 mA) belirle.",
+        "Ön direnç üzerine düşecek gerilimi hesapla (U_R = U_kaynak - U_LED).",
+        "Ohm Kanunu ile direnç değerini bul (R = U_R / 0,02 A) ve bir üst standart direnci seç.",
+        "Güç kaynağı kapalıyken direnci ve LED'i (anot +, katot -) seri olarak board üzerine kur.",
+        "Devreye enerji verip seri ampermetre ile akımın 20 mA civarında olduğunu doğrula."
+      ],
+      "explanation": "Enerji vermeden önce koruma direnci hesaplanıp seri bağlanmalı, ardından akım ölçümüyle güvenli çalışma doğrulanmalıdır."
+    },
+    {
+      "prompt": "İki kaynaklı gözlü bir DC devreyi Düğüm Gerilimleri Yöntemi ile çözme adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Devrede en çok kolun birleştiği ana düğüm noktasını (A) ve referans (toprak) düğümünü belirle.",
+        "Kaynak yönlerine göre düğüme giren ve düğümden çıkan kol akımlarının yönlerini işaretle.",
+        "Kirşof'un Akımlar Kanunu'na göre (U1 - A)/R1 + (U2 - A)/R2 = A/R3 denklemini yaz.",
+        "Denklemi çözerek A düğümünün gerilimini (V) hesapla.",
+        "Bulunan A gerilimini her kol için Ohm Kanunu'na yazarak I1, I2, I3 akımlarını bul ve KVL ile kontrol et."
+      ],
+      "explanation": "Düğüm gerilimleri yöntemi KCL denklemiyle bilinmeyen düğüm gerilimini bulur, ardından her kol akımı doğrudan hesaplanır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Hemen Yanan LED ve Yanlış Direnç Seçimi",
+      "scenario": "Bir öğrenci 12 V DC güç kaynağında yeşil bir LED'i (U_LED = 2 V, I = 20 mA) çalıştırmak istiyor. Hesaplama yaparken akımı Amper'e çevirmeyi unutup R = (12 - 2) / 20 = 0,5 Ω buluyor ve devreye çok küçük bir direnç bağlayıp anahtarı kapatıyor. LED bir an çok parlak yanıp hemen sönüyor ve bir daha çalışmıyor.",
+      "question": "Öğrencinin yaptığı hesap hatası nedir ve hangi standart direnci kullanması gerekirdi?",
+      "options": [
+        "Akımı 20 A yerine 0,02 A almalıydı; R = 10 / 0,02 = 500 Ω olup standart 560 Ω direnç kullanmalıdır",
+        "LED'i kaynağa paralel yerine ters bağlamalıydı; 10 Ω direnç yeterlidir",
+        "Kaynak gerilimini 2 V ile toplamalıydı; 700 kΩ direnç kullanmalıdır",
+        "Yeşil LED'ler ön dirençsiz 12 V ile doğrudan çalışır; LED fabrikasyon bozuktur"
+      ],
+      "correctIndex": 0,
+      "explanation": "20 mA = 0,02 A'dir. Doğru hesap: R = (12 - 2) / 0,02 = 500 Ω olur. Piyasada 500 Ω standart olmadığından güvenli bir üst değer olan 560 Ω (veya 510 Ω) direnç seçilmelidir."
+    },
+    {
+      "title": "Farklı Gerilimli İki Akünün Paralel Bağlanması",
+      "scenario": "Bir atölyede yedek güç sisteminin çalışma süresini uzatmak isteyen bir çırak, raftaki 12 V'luk kuru akü ile 6 V'luk başka bir kuru aküyü (+) uçları birbirine, (-) uçları birbirine gelecek şekilde paralel bağlamaya kalkışıyor. Bağlantı anında kablolarda şiddetli kıvılcım ve ısınma oluşuyor.",
+      "question": "Bu tehlikeli durumun sebebi nedir ve çalışma süresini uzatmak için doğru uygulama nasıl olmalıdır?",
+      "options": [
+        "Paralel bağlantıda akülerin gerilimleri eşit olmalıdır; 12 V akü 6 V aküye aşırı akım basarak hasar verir. Aynı gerilimde (iki adet 12 V) özdeş aküler paralel bağlanmalıdır",
+        "Aküler paralel değil ters seri bağlanmalıydı",
+        "Kuru aküler hiçbir koşulda paralel bağlanamaz; yalnızca sulu aküler bağlanır",
+        "Sorun akülerin kapasitesinin Ah cinsinden yazılmasıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "DC kaynakların paralel bağlanmasında en temel güvenlik kuralı gerilimlerin eşit olmasıdır. 12 V ile 6 V paralel bağlandığında 6 V potansiyel fark çok düşük iç direnç üzerinden aşırı kısa devre akımı oluşturur."
+    },
+    {
+      "title": "RC Zamanlama Devresinde Erken Sönen LED",
+      "scenario": "Çalışma yaprağı 2.9'daki kondansatör şarj-deşarj deneyinde 12 V kaynak, 330 Ω direnç ve 1000 µF kondansatör kullanılıyor. Anahtar 2 konumuna alındığında LED yalnızca yaklaşık 1,5 saniye yanıp sönüyor. Öğretmen öğrenciden LED'in deşarj sırasında yaklaşık 3 kat daha uzun süre ışık vermesini istiyor.",
+      "question": "Aynı LED ve kaynak gerilimiyle deşarj süresini belirgin şekilde uzatmak için ne yapılmalıdır?",
+      "options": [
+        "Mevcut 1000 µF kondansatöre seri olarak iki adet daha 1000 µF kondansatör bağlamak",
+        "Mevcut 1000 µF kondansatöre paralel olarak iki adet daha 1000 µF kondansatör bağlamak (CT = 3000 µF) veya deşarj direncini uygun oranda artırmak",
+        "Kondansatörü devreden çıkarıp yerine bobin bağlamak",
+        "Anahtarı 1 konumunda daha kısa süre tutmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Zaman sabiti T = R · C'dir. Kondansatörleri paralel bağlamak toplam kapasiteyi 3 katına (3000 µF) çıkarır ve T süresini 3 kat uzatır (seri bağlamak ise kapasiteyi 1/3'üne düşürüp süreyi kısaltırdı)."
+    }
+  ]
+}

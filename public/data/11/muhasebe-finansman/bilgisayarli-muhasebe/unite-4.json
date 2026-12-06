@@ -1,0 +1,700 @@
+{
+  "id": "11-muhasebe-finansman-bilgisayarli-muhasebe-u4",
+  "grade": 11,
+  "field": "muhasebe-finansman",
+  "fieldName": "Muhasebe ve Finansman",
+  "subject": "Bilgisayarlı Muhasebe",
+  "subjectSlug": "bilgisayarli-muhasebe",
+  "unitNumber": 4,
+  "title": "Muhasebe Paket Programında Ön Muhasebe",
+  "estimatedMinutes": 60,
+  "sourceBook": {
+    "title": "Bilgisayarlı Muhasebe 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/BİLGİSAYARLI MUHASEBE 11 (Muhasebe ve Finansman).pdf",
+    "pages": "98-237",
+    "chapter": "4. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Fatura Programı: Fatura Tipleri, İskontolar, Gider Pusulası, SMM ve E-Belge",
+      "coreIdea": "Fatura, VUK 229. madde gereği müşterinin borçlandığı tutarı gösteren ticari belgedir; Ön Muhasebe Fatura İşlemlerinde alış, satış, iade, gider pusulası, serbest meslek makbuzu, 3 tür iskonto ile e-Fatura ve e-Arşiv süreçleri yönetilir.",
+      "detailedExplanation": "Ön muhasebe; stok, cari, nakit, banka, çek-senet, fatura, irsaliye ve sipariş hareketlerini Ön Muhasebe Paketinde (personel bordrosunu ise Mali Müşavir Paketinde) takip ederek genel muhasebeye hazırlar. Fatura bedelinin peşin ödenip ödenmemesine göre ikiye ayrılır: Kapalı Fatura (peşin, kaşe-imza altta; programda Kasa Kartı da seçilir ve 'Makbuz Oluştur' ile ödeme/tahsilat kaydı otomatik yapılır) ve Açık Fatura (veresiye/çek/senet, kaşe-imza üstte; Kasa Kartı seçilmez). Fatura dökümü alabilmek için önce 'Fatura İşlemleri > Ayarlar > Fatura Şablon Oluştur'dan şablon tasarlanır. Fatura girişinde daha önce açılmamış cari veya stok kartı varsa F10 tuşuyla ekran terk edilmeden anında açılır; satırlar 'Kaydet (Alt+K)' ile eklenir, fişin aktifleşip muhasebeleşmesi için mutlaka 'Kaydet ve Tamamla (F2)' tıklanır. Fatura listesinde PEMBE renkte görünen satır, 'Kaydet ve Tamamla (F2)' yapılmadığını ve Mali Müşavir paketinde muhasebeleşmeyeceğini gösterir.\n\nÖn Muhasebede üç iskonto uygulaması vardır: 1) Satır İskontosu (her mal kalemine ayrı oran, ör. kaleme %2, kitaba %3; Detay > Alt+R), 2) Kademeli İskonto (aynı mala art arda birden fazla oran, ör. önce %2, kalan tutara %3), 3) Toplu (Genel) İskonto (fatura toplamına tek oran). Alış/Satış İade faturalarında bedel cariden düşülüyorsa kasa seçilmez. Gider Pusulası (ör. %20 kira stopajı -> 360.007 ve 770.007; KDV %0, Gelir Vergisi %20) ile Serbest Meslek Makbuzunda (ör. mali müşavir ücreti -> 336.005, 360.008, 770.008; hem %20 stopaj hem %18 KDV) 'Stok Hesap Kodları' sekmesinde stopaj kodu tanımlanır. E-Fatura yalnızca sisteme kayıtlı e-fatura mükellefleri arasında GİB portalı veya özel entegratör ile iletilir (ilk adım: 'Firma İşlemleri > Firma Seçimi > E-Dönüşüm Bilgileri'; birim tanımı zorunludur). E-Arşiv Fatura ise e-fatura dışındaki firmalara ve son tüketicilere özel entegratör aracılığıyla kesilir; entegratöre gönderilmeden dökümü alınamaz.",
+      "bulletPoints": [
+        "Kapalı fatura = peşin (imza altta, Kasa Kartı girilir); Açık fatura = veresiye (imza üstte, Kasa Kartı boş).",
+        "Kısayollar: F10 (anında cari/stok kartı aç), Alt+K (kaydet), F2 (Kaydet ve Tamamla), Alt+G (Fatura Dökümü), F7 (Geri Al).",
+        "Fatura listesinde PEMBE satır = Kaydet ve Tamamla (F2) yapılmamış, muhasebeleşmeyecek fatura/sipariş.",
+        "İskonto türleri: Satır iskontosu (kalem bazlı), Kademeli iskonto (kalan üzerinden ardışık), Toplu/Genel iskonto (fatura altı).",
+        "Gider faturasında gelir vergisi (stopaj) seçilmez; stopaj Gider Pusulası ve Serbest Meslek Makbuzunda uygulanır.",
+        "E-Fatura için ilk adım 'Firma İşlemleri > Firma Seçimi > E-Dönüşüm Bilgileri'dir; e-Fatura kayıtlı mükelleflere, e-Arşiv diğer alıcılara kesilir."
+      ],
+      "examTip": "Sınavın 4 banko sorusu: 1) Fatura ekranında eksik cari/stok kartı hangi tuşla açılır? (F10). 2) A malına %2, B malına %4 indirim hangi iskontodur? (Satır İskontosu). 3) E-Fatura ilk adımı? (Firma İşlemleri > E-Dönüşüm Bilgileri). 4) Gider faturasında hangisi yapılmaz? (Gelir vergisi seçimi).",
+      "commonMistakes": [
+        "Kademeli iskontoda %2 + %3 oranını doğrudan %5 gibi toplamak (doğrusu 1. kademe düşüldükten sonra kalan tutara %3 uygulamaktır).",
+        "Satış veya alış faturasını sadece Alt+K ile kaydedip F2 (Kaydet ve Tamamla) yapmayı unutmak (fatura pembe kalır ve muhasebeleşmez)."
+      ],
+      "realWorldExample": "70 adet KİTAP (birim 50 TL -> 3.500,00 TL) alımında %2 + %3 kademeli iskonto uygulanmıştır: 1. Kademe = 3.500 × 0,02 = 70,00 TL (Kalan: 3.430,00 TL); 2. Kademe = 3.430 × 0,03 = 102,90 TL -> Toplam Kademeli İskonto = 172,90 TL. KDV Matrahı = 3.500 − 172,90 = 3.327,10 TL; %18 KDV = 598,88 TL; Fatura Toplamı = 3.925,98 TL. (Not: Kademeli yerine %5 olsaydı 175 TL çıkardı!)",
+      "textDiagram": "Fatura İşlemleri -> Fatura Giriş\n  |-- Alış / Satış / İade Faturaları  (F10: Kart Aç | Alt+K: Kaydet | F2: Tamamla)\n  |-- İskonto: [Satır (Detay)] | [Kademeli (Ardışık)] | [Toplu (Genel)]\n  |-- Gider Pusulası (KDV %0, GV Stopaj %20 -> 770 / 360 / 100)\n  |-- Serbest Meslek Makbuzu (KDV %18 + GV Stopaj %20 -> 770 / 191 / 360 / 336)\n  +-- E-Dönüşüm: Firma İşlemleri -> E-Dönüşüm Bilgileri -> [e-Fatura | e-Arşiv]"
+    },
+    {
+      "heading": "İrsaliye Programı: Sevk İrsaliyesi ve İrsaliyeden Fatura Oluşturma",
+      "coreIdea": "Sevk irsaliyesi, malın nakliyesi sırasında malın cinsi ve miktarını belgeleyen zorunlu belgedir; irsaliye kaydı yapılan mallar 'İrsaliye İşlemleri > İrsaliye Giriş > İrsaliyeden Fatura' üzerinden tek tıkla faturalandırılabilir.",
+      "detailedExplanation": "Sevk irsaliyesi, satılan malın satıcıdan alıcıya taşınması veya işletmenin kendi depoları/şubeleri arasında nakli sırasında düzenlenen, malın cinsi ve miktarını gösteren (fiyat şartı olmayan) belgedir. Satın alınan malın satıcıdan gelen irsaliyesi sisteme 'İrsaliye İşlemleri > İrsaliye Giriş > Alış İrsaliyesi', işletmenin sattığı mal için düzenlediği irsaliye ise 'Satış İrsaliyesi' olarak girilir. Malın teslimi anında e-Fatura veya e-Arşiv Fatura düzenlenip üzerinde tarih ile birlikte saat-dakika ve 'İrsaliye yerine geçer.' ibaresi yazılıp satıcı tarafından imzalanırsa ayrıca sevk irsaliyesi/e-irsaliye düzenlenmesine gerek kalmaz.\n\nÖn Muhasebede önce irsaliyesi girilmiş malların faturası sonradan kesileceğinde yeniden kalem girmeye gerek yoktur: 'İrsaliye İşlemleri > İrsaliye Giriş > İrsaliyeden Fatura' menüsünden cari kart, tarih ve irsaliye tipi seçilip 'Listele' yapılır; ilgili irsaliye(ler) işaretlenip 'Fatura Oluştur' tıklanır. Aynı cariye farklı tarihlerde kesilen birden fazla irsaliye tek faturada birleştirilebilir; 'Stoklar Birleştirilsin' kutusu işaretlenirse aynı birim fiyatlı aynı stoklar tek satırda toplanır. Kayıt sonrası 'Faturaya Git' bağlantısından fatura açılıp (üzerinde 'İrsaliyelendirilmiştir' yazar) F2 (Kaydet ve Tamamla) ile kesinleştirilir. Hangi irsaliyelerin faturalanıp faturalanmadığı 'İrsaliye İşlemleri > Raporlar > Faturalanmamış Alış / Satış' (Fatura Durumu: Evet/Hayır) raporundan takip edilir.",
+      "bulletPoints": [
+        "Alınan mal -> Alış İrsaliyesi; Satılan mal -> Satış İrsaliyesi ('İrsaliye İşlemleri > İrsaliye Giriş').",
+        "İrsaliye döküm şablonu 'Fatura İşlemleri > Fatura Şablon Oluştur' menüsünden tasarlanır.",
+        "İrsaliyeyi faturalama yolu: İrsaliye İşlemleri > İrsaliye Giriş > İrsaliyeden Fatura -> Fatura Oluştur -> Faturaya Git -> F2.",
+        "'Stoklar Birleştirilsin' kutusu, birden fazla irsaliyedeki aynı fiyatlı aynı stokları tek fatura satırında birleştirir.",
+        "Raporlar: 'Faturalanmamış Alış / Satış' (Evet/Hayır takip) ve 'KDV Raporları' (irsaliye bazlı aylık matrah/KDV)."
+      ],
+      "examTip": "İrsaliyesi kesilen malı faturalandırmak için 'İrsaliye İşlemleri > İrsaliye Giriş > İrsaliyeden Fatura' menüsü kullanılır; satılan malın irsaliyesi ise 'Satış İrsaliyesi'nden girilir.",
+      "commonMistakes": [
+        "İrsaliyesi sisteme girilmiş bir mal için sıfırdan normal Alış/Satış Faturası keserek stok miktarını iki kez düşürmek veya artırmak.",
+        "İrsaliyeden Fatura ekranında 'Fatura Oluştur' dedikten sonra 'Faturaya Git' yapıp F2 (Kaydet ve Tamamla) basmayı unutmak."
+      ],
+      "realWorldExample": "ABC Ticaret, 29.09.2021'de Z Ticaret'ten 120 adet 002 KİTAP'ı Alış İrsaliyesi ile teslim almıştır. 05.10.2021'de faturası geldiğinde 'İrsaliyeden Fatura' menüsünden Z Ticaret seçilip listelenir, irsaliye işaretlenerek 'Fatura Oluştur' -> 'Faturaya Git' -> F2 adımlarıyla 120 × 50 = 6.000 TL (+ %18 KDV 1.080 TL = 7.080 TL) alış faturasına stok çiftlemesi olmadan dönüştürülür.",
+      "textDiagram": "[1. Mal Sevk/Teslim]  İrsaliye Giriş (Alış / Satış İrsaliyesi) -> F2 Tamamla\n          |\n          v\n[2. Faturalama]       İrsaliye Giriş -> İrsaliyeden Fatura -> Listele\n          |           -> (x) İrsaliye Seç -> [Fatura Oluştur] -> [Faturaya Git] -> F2\n          v\n[3. Takip Raporu]     İrsaliye İşlemleri -> Raporlar -> Faturalanmamış Alış/Satış"
+    },
+    {
+      "heading": "Sipariş Programı: Alış/Satış Siparişi ve Faturalandırma",
+      "coreIdea": "Ön Muhasebe paketinde siparişler ayrı bir modül yerine Alış/Satış Faturası ekranında 'Kaydet ve Tamamla (F2)' yapılmadan (yalnızca Alt+K ile) kaydedilerek takip edilir; mal teslim edilince 'Tamamla' butonuyla faturaya dönüşür.",
+      "detailedExplanation": "Sipariş; işletmenin satıcıdan mal talep etmesi (Alış Siparişi) veya alıcıların işletmeden mal talep etmesi (Satış Siparişi) süreçlerinin miktar, tutar ve teslim tarihine göre izlenmesidir. Bu paket programda sipariş girişi pratik bir yöntemle doğrudan 'Fatura İşlemleri > Fatura Giriş' menüsünden yürütülür: Alış siparişi için 'Alış Faturası', satış siparişi için 'Satış Faturası' ekranı açılır; cari kart, tarih ve stok/miktar satırları girilerek yalnızca 'Kaydet (Alt+K)' butonuna tıklanır, kesinlikle 'Kaydet ve Tamamla (F2)' butonuna BASILMAZ!\n\n'Kaydet ve Tamamla (F2)' tıklanmadığı için bu kayıtlar henüz kesinleşmiş fatura sayılmaz; stok/cari bakiyesine ve muhasebeye yansımaz ve 'Fatura İşlemleri > Fatura İşlemleri > Liste' ekranında PEMBE renkte görünür. Sadece bekleyen siparişleri süzmek için 'Fatura İşlemleri > Fatura İşlemleri > Arama' ekranında 'Durum' liste kutusundan 'Tamamlanmadı' seçilip 'Listele' tıklanır. Siparişi verilen veya alınan mallar fiilen teslim edildiğinde ilgili pembe satır seçilip 'Tamamla' (veya içinden F2) butonuna tıklandığı anda sipariş kapanır ve resmi alış/satış faturası kaydına dönüşür.",
+      "bulletPoints": [
+        "Alış Siparişi -> Fatura İşlemleri > Fatura Giriş > Alış Faturası (sadece Alt+K, F2 YOK!).",
+        "Satış Siparişi -> Fatura İşlemleri > Fatura Giriş > Satış Faturası (sadece Alt+K, F2 YOK!).",
+        "Bekleyen siparişler fatura listesinde PEMBE renkte listelenir ve henüz muhasebeleşmez.",
+        "Sipariş takibi: Fatura İşlemleri > Fatura İşlemleri > Arama -> Durum: 'Tamamlanmadı' -> Listele.",
+        "Teslim gerçekleştiğinde sipariş seçilip 'Tamamla' butonuna tıklanarak faturaya dönüştürülür."
+      ],
+      "examTip": "Sipariş teslim edildiğinde hangi butonun tıklandığı ('Tamamla') ve sipariş kaydında neden 'Kaydet ve Tamamla (F2)' butonuna basılmadığı sınavın en ayırt edici sorusudur!",
+      "commonMistakes": [
+        "Alış veya satış siparişi girerken alışkanlıkla F2 (Kaydet ve Tamamla) tuşuna basıp mal teslim alınmadan fatura ve stok girişi oluşturmak.",
+        "Bekleyen siparişleri listelemek için Durum filtresinde 'Tamamlandı' seçmek ('Tamamlanmadı' seçilmelidir)."
+      ],
+      "realWorldExample": "ABC Ticaret, 17.10.2021'de Y Ticaret'e 200 adet 001 TÜKENMEZ KALEM siparişi verir; Alış Faturası ekranında 200 adet girilip yalnızca Alt+K ile kaydedilir (Listede pembe görünür). 26.10.2021'de mallar teslim alındığında 'Fatura İşlemleri > Liste'den 17.10 tarihli pembe satır seçilip 'Tamamla'ya basılır; böylece 200 × 5 = 1.000 TL (+ %8 KDV 80 TL = 1.080 TL) alış faturası kesinleşir.",
+      "textDiagram": "[1. Sipariş Oluştur]  Fatura Giriş (Alış / Satış) -> Satırları Gir -> [Kaydet (Alt+K)]\n                      *** F2 (Kaydet ve Tamamla) TIKLANMAZ! ***\n                                         |\n                                         v\n[2. Sipariş Takibi]   Fatura İşlemleri -> Arama (Durum: Tamamlanmadı) / Liste\n                      -> Satırlar PEMBE renkte görünür (Stok/Cari/Muhasebe etkisiz)\n                                         |\n                                         v\n[3. Mal Teslimi]      Pembe Satırı Seç -> [Tamamla] -> Kesin Fatura + Stok/Cari Kaydı"
+    },
+    {
+      "heading": "Kasa Programı: Virman Hareketleri ve Kasa Raporlamaları",
+      "coreIdea": "Ön Muhasebe paketinde kasa hareket girişleri (para çekme, para yatırma, kasalar arası transfer, tahsilat ve ödeme) 'Virman Hareketleri' menüsünden; kasa kart yönetimi, kasa ekstresi ve raporları ise 'Kasa İşlemleri' menüsünden yapılır.",
+      "detailedExplanation": "Ön Muhasebe paketinin en sık karıştırılan mimari ayrımı Kasa modülündedir: Kasa kartı açma, listeleme, ekstre ve raporlama 'Kasa İşlemleri' menüsünde; kasaya ilişkin fiili nakit hareket girişleri ise 'Virman Hareketleri > Diğer Virman Hareketleri' menüsünde yer alır. Beş temel kasa hareketi bulunur:\n1. Para Çekme: Bankadan kasaya nakit çekme (Dekont No, Tarih, Banka Kartı, Kasa Kartı, Banka/Kasa Tutarı -> F2). Muhasebe karşılığı: 100 Kasa Borç / 102 Bankalar Alacak.\n2. Para Yatırma: Kasadan bankaya nakit yatırma (102 Bankalar Borç / 100 Kasa Alacak).\n3. Kasa Para Transferi: Kaynak Kasa Kartından Hedef Kasa Kartına (ör. Merkez Kasadan Şube Kasaya) nakit aktarımı (100.002 Borç / 100.001 Alacak).\n4. Tahsilat: Cari hesaptan (alıcıdan) nakit tahsilat (Cari Kart seç -> Kaydet -> Yeni Ekle -> Tahsilat Tipi: Nakit (Kasa Kartı) -> Tutar -> F2; 100 Borç / 120 Alacak).\n5. Ödeme: Cari hesaba (satıcıya) nakit ödeme (320 Borç / 100 Alacak).\n\nKasa raporları 'Kasa İşlemleri' menüsünden alınır: Kasa Kartı İşlemleri > Liste'de kasa kartı çift tıklanıp sol menüden 'Kasa Ekstresi' (tarih ve hareket tipine göre Excel/liste) alınabilir. 'Kasa İşlemleri > Raporlar' altında ise 'Kasa Ay Bazında Özet' (tüm yılın aylık bakiyeleri) ve 'Esnek Rapor' ('Kasa Detay Raporu' ve 'Kasa Defteri Raporu', kullanıcı tanımlı alan/font) bulunur.",
+      "bulletPoints": [
+        "Kasa hareket girişleri yolu: Virman Hareketleri > Diğer Virman Hareketleri (Para Çekme, Yatırma, Transfer, Tahsilat, Ödeme).",
+        "Kasa kartları ve raporları yolu: Kasa İşlemleri (Kasa Ekstresi, Kasa Ay Bazında Özet, Esnek Rapor).",
+        "Kasa Para Transferinde 'Kaynak Kasa Kartı' çıkan kasayı, 'Hedef Kasa Kartı' giren kasayı belirtir.",
+        "Esnek Rapor iki tür sunar: 'Kasa Detay Raporu' ve 'Kasa Defteri Raporu'.",
+        "Tüm kasa hareket dekontlarının bakiyelere yansıması için 'Kaydet ve Tamamla (F2)' yapılmalıdır."
+      ],
+      "examTip": "İki zıt soruya dikkat et: 'Kasa hareket girişleri hangi menüden işlenir?' -> Virman Hareketleri! 'Kasa kartı raporları dökümü hangi menüden alınır?' -> Kasa İşlemleri!",
+      "commonMistakes": [
+        "Kasa para transferi veya bankadan para çekme işlemini 'Kasa İşlemleri' menüsünde aramak (Virman Hareketlerindedir).",
+        "Kasa Para Transferinde Kaynak Kasa ile Hedef Kasayı ters seçmek."
+      ],
+      "realWorldExample": "Merkez Kasa (001) açılış bakiyesi 50.000 TL'dir. 23.07'de Ziraat Ulus'tan 2.550 TL çekilir (+2.550), 02.08'de Merkez Kasadan Şube Kasaya 5.200 TL transfer edilir (−5.200), 05.08'de B Ticaret'ten 380 TL nakit tahsil edilir (+380), 07.08'de Y Ticaret'e 6.350 TL nakit ödenir (−6.350). Bu 4 işlem sonrası Merkez Kasa bakiyesi: 50.000 + 2.550 − 5.200 + 380 − 6.350 = 41.380,00 TL olarak Kasa Ekstresinde listelenir.",
+      "textDiagram": "+---------------------------------------+-------------------------------------+\n| VİRMAN HAREKETLERİ (Nakit Giriş/Çıkış)| KASA İŞLEMLERİ (Kart & Raporlama)   |\n+---------------------------------------+-------------------------------------+\n| -> Diğer Virman Hareketleri:          | -> Kasa Kartı İşlemleri > Liste     |\n|    1. Para Çekme (100 B / 102 A)      |       > Çift Tık > Kasa Ekstresi    |\n|    2. Para Yatırma (102 B / 100 A)    | -> Raporlar:                        |\n|    3. Kasa Para Transferi (100/100)   |    - Kasa Ay Bazında Özet           |\n|    4. Tahsilat (100 B / 120 A)        |    - Esnek Rapor (Detay / Defter)   |\n|    5. Ödeme (320 B / 100 A)           |                                     |\n+---------------------------------------+-------------------------------------+"
+    },
+    {
+      "heading": "Banka Programı: Havale, Transfer, Toplu Banka, Excel Ekstre ve Kredi",
+      "coreIdea": "Banka hareketleri (gelen/giden havale, banka transferi, para çekme/yatırma ve toplu işlemler) 'Banka İşlemleri > Banka Kartı İşlemleri > Liste' üzerinden banka kartına çift tıklanarak girilir; Excel ekstre (400 satır) ve Kredi İşlemleri 'Diğer İşlemler' altındadır.",
+      "detailedExplanation": "Ön Muhasebe paketinde banka hesaplarının tüm hareketleri 'Banka İşlemleri' menüsünden yönetilir. Bireysel banka işlemleri için 'Banka İşlemleri > Banka Kartı İşlemleri > Liste' açılır, işlem yapılacak banka kartına (ör. 001 Ziraat Ulus Şubesi) çift tıklanır ve solda açılan banka kartı dikey menüsünden ilgili seçenek kullanılır:\n- Gelen Havale: Alıcıdan bankaya gelen havale (Belge Türü: Dekont DK; 102 Borç / 120 Alacak).\n- Giden Havale: Bankadan satıcıya gönderilen havale (320 Borç / 102 Alacak).\n- Banka Para Transferi: İşletmenin kendi bir banka hesabından diğerine (Kaynak -> Hedef Banka Kartı) aktarım (102.002 Borç / 102.001 Alacak).\n- Para Çekme / Para Yatırma: Banka ile Kasa arasındaki nakit hareketleri.\n- Banka Kartı Ekstresi: Seçili bankanın dönem ve tarih aralığı hareket dökümü.\n- Toplu Banka İşlemleri: Bankadan gelen belirli günlük (ör. 10 günlük) ekstrenin tüm kalemlerinin tek ekrandan toplu girilip F2 ile tamamlanması.\n\n'Banka İşlemleri > Diğer İşlemler' menüsünde iki güçlü araç bulunur: 1) 'Banka Ekstreleri' — bankadan gelen Excel formatındaki hesap ekstrelerini tek seferde en fazla 400 satır olmak üzere programa otomatik aktarır. 2) 'Kredi İşlemleri' — bankadan çekilen kredilerin (Kredi No, Tipi, Tutarı, Vade, Yıllık Faiz Oranı, Masraflar, Geri Ödeme şekli) kaydedilip 'Ödeme Planı Oluştur' ile taksit tablosunun izlenmesini sağlar. Raporlar menüsünden 'Banka Hesap Ekstresi' ve ay bazlı 'Banka Hesap Özeti' alınır.",
+      "bulletPoints": [
+        "Banka hareket yolu: Banka İşlemleri > Banka Kartı İşlemleri > Liste -> Banka Kartına Çift Tık -> Sol Menü.",
+        "Sol menü işlemleri: Gelen Havale, Giden Havale, Banka Para Transferi, Para Çekme, Para Yatırma, Banka Kartı Ekstresi, Toplu Banka İşlemleri.",
+        "'Banka Ekstreleri' ve 'Kredi İşlemleri', 'Banka İşlemleri > Diğer İşlemler' menüsü altındadır.",
+        "Excel Banka Ekstresi aktarımında bir seferde en fazla 400 satır yüklenebilir.",
+        "Kredi İşlemlerinde taksit tablosu 'Ödeme Planı Oluştur' butonuyla üretilir."
+      ],
+      "examTip": "Sınavda iki yol sorulur: 1) Banka hesabına para yatırma/havale dekontu -> 'Banka İşlemleri > Banka Kartı İşlemleri > Liste' (kart çift tıklanarak). 2) 'Banka Ekstreleri' seçeneği hangi menüdedir? -> 'Diğer İşlemler'!",
+      "commonMistakes": [
+        "Gelen/Giden Havale veya Bankaya Para Yatırma için 'Yeni Kayıt' ekranına girmeye çalışmak (Liste'den banka kartına çift tıklanmalıdır).",
+        "Excel banka ekstresini 'Raporlar' menüsünde aramak ('Banka İşlemleri > Diğer İşlemler > Banka Ekstreleri' altındadır)."
+      ],
+      "realWorldExample": "ABC Ticaret, 15.12.2021'de Halkbank Balgat Şubesinden 41193428 No.lu, 10.000,00 TL tutarlı, 2 yıl vadeli, yıllık %15 faizli ve 200,00 TL masraflı ticari kredi çeker. 'Banka İşlemleri > Diğer İşlemler > Kredi İşlemleri > Yeni Kayıt'tan girilip 'Ödeme Planı Oluştur' tıklanarak tüm 24 aylık taksit ve faiz dağılımı takip edilir. Ayrıca 25.12'de Ziraat Ulus'un 10 günlük ekstresi (Gelen Havale 300 TL, Para Çekme 500 TL, Banka Transferi 950 TL) 'Toplu Banka İşlemleri'nden tek seferde F2 ile işlenir.",
+      "textDiagram": "Banka İşlemleri\n  |-- Banka Kartı İşlemleri > Liste > [Banka Kartına Çift Tık]\n  |     |-- Gelen / Giden Havale     | Banka Para Transferi\n  |     |-- Para Çekme / Yatırma     | Banka Kartı Ekstresi\n  |     +-- Toplu Banka İşlemleri    (10 günlük ekstre toplu giriş)\n  |\n  |-- Diğer İşlemler\n  |     |-- Banka Ekstreleri (Excel'den tek seferde maks. 400 satır)\n  |     +-- Kredi İşlemleri  (Yeni Kayıt -> Ödeme Planı Oluştur -> Liste)\n  |\n  +-- Raporlar (Banka Hesap Ekstresi | Banka Hesap Özeti)"
+    },
+    {
+      "heading": "Çek ve Senet Programı: Kod Tanımları, Bordrolar ve Ciro/Tahsil İşlemleri",
+      "coreIdea": "Çek ve senetlerin Mali Müşavir paketine doğru entegre olması için önce 101/103/121/321 hesap kartları ve Çek-Senet Kod Tanımları yapılır; ardından Giriş, Çıkış, İşlem ve Toplu İşlem Bordroları ile tüm durum değişiklikleri izlenir.",
+      "detailedExplanation": "Çek ve senet takibinin ilk adımı muhasebe altyapısını kurmaktır: 'Muhasebe İşlemleri > Hesap İşlemleri > Yeni Kayıt'tan TDHP alt hesapları tanımlanır: 101.001 Müşteri Çekleri (Portföy), 101.002 Tahsildeki Çekler, 101.003 Ciro Edilen Çekler, 101.004 Teminata Verilen Çekler; 103.001/103.002 Verilen Çekler; 121.001/002/003/004 Müşteri/Tahsildeki/Ciro/Teminat Senetleri ve 321.001 Borç Senetleri. İkinci adımda 'Çek-Senet İşlemleri > Diğer İşlemler > Çek-Senet Kod Tanımları > Yeni Kayıt' ekranında 'Çek Senet Durumu Zorunlu' işaretlenir: Kendi Çeklerimiz (103.001) ve Kendi Senetlerimiz (321.001) tek hesapla takip edildiği için Muhasebe Hk. doğrudan yazılır; Müşteri Çekleri (101) ve Müşteri Senetleri (121) ise durumlara göre farklı alt hesap kullandığından üstteki Muhasebe Hk. boş bırakılıp kaydedilir, altta açılan 'Çek-Senet Durum' tablosunda her durumun karşısına kendi alt hesabı (Portföyde 101.001, Tahsilde 101.002, Ciro 101.003, Teminat 101.004 vb.) eşleştirilir.\n\nBordro döküm şablonu 'Çek-Senet İşlemleri > Diğer İşlemler > Bordro Şablon Oluştur'dan ('Sistem Şablonlarını Kopyala') hazırlanır. Fiili işlemler 'Çek-Senet İşlemleri > Çek-Senet Bordroları' altındaki 6 bordroyla yapılır: Çek Çıkış Bordrosu (satıcıya verilen çek -> 320 B / 103 A), Çek Giriş Bordrosu (müşteriden alınan çek -> 101 B / 120 A), Çek İşlem Bordrosu (portföydeki çekin tahsil, ciro, teminat, bankaya tahsile verme, iade veya kendi çekimizin bankadan/nakit ödenmesi), Toplu Çek Bordro İşlemleri (birden fazla çeke tek seferde aynı işlem), Senet Çıkış / Giriş / İşlem / Toplu Senet Bordroları. Önemli kural: F2 (Kaydet ve Tamamla) tıklanmayan bordro hiçbir kartta bakiye oluşturmaz! Bankaya tahsile verilen senette borçlu, vadeden itibaren 2 iş günü içinde bankaya ödeme yapar. Raporlar menüsünden 'Müşteri Çek/Senet' ve 'Vade Raporu' (Excel) alınır.",
+      "bulletPoints": [
+        "1. Adım: Muhasebe İşlemleri > Hesap İşlemleri > Yeni Kayıt ile 101, 103, 121, 321 alt hesapları açılır.",
+        "2. Adım: Çek-Senet İşlemleri > Diğer İşlemler > Çek-Senet Kod Tanımları ile her durum ilgili alt hesaba bağlanır.",
+        "Bordro şablonu: Çek-Senet İşlemleri > Diğer İşlemler > Bordro Şablon Oluştur.",
+        "Ciro, tahsil, teminat ve ödeme işlemleri: Çek-Senet İşlemleri > Çek-Senet Bordroları > Çek/Senet İşlem Bordrosu (veya Toplu Bordro).",
+        "Kaydet ve Tamamla (F2) yapılmayan bordrolar kart bakiyelerine ve işlem bordrosuna yansımaz.",
+        "Banka aracılığıyla tahsil edilen senetlerde borçlu vadeden itibaren 2 iş günü içinde bankaya ödeme yapar."
+      ],
+      "examTip": "3 sınav tuzağına dikkat: 1) Müşteri çekinin ciro edilmesi 'Çek Çıkış Bordrosu'ndan DEĞİL, 'Çek İşlem Bordrosu'ndan yapılır! 2) Bordro şablonu 'Diğer İşlemler' altındadır. 3) 101/121 kod tanımında üstteki Muhasebe Hk. boş bırakılır ki alttaki her duruma ayrı kod girilebilsin.",
+      "commonMistakes": [
+        "Portföydeki müşteri çekini satıcıya ciro etmek için 'Çek Çıkış Bordrosu' kullanmak (Çek Çıkış yalnızca kendi çeklerimiz içindir; ciro 'Çek İşlem Bordrosu'ndan yapılır!).",
+        "101/103/121/321 hesaplarını tanımlamadan çek-senet bordrosu kesip muhasebeleştirme aşamasında hata almak."
+      ],
+      "realWorldExample": "18.06.2021'de A Ticaret'ten alınan 456 No.lu (4.000 TL) ve B Ticaret'ten alınan 268 No.lu (5.000 TL) müşteri çekleri Çek Giriş Bordrosuyla Portföye (101.001) alınır. 29.06.2021'de bu iki çek Y Ticaret'e borç karşılığı ciro edildiğinde 'Toplu Çek Bordro İşlemleri'nde İşlem = 'Ciro Edildi', 456 ve 268 seçilip Y Ticaret'e bağlanır; muhasebede 320.003 Y Ticaret 9.000 TL Borç, 101.003/101.001 9.000 TL Alacak kaydı oluşur.",
+      "textDiagram": "1. Hesap Aç (101/103/121/321) -> 2. Çek-Senet Kod Tanımları (Durum Eşle)\n                                          |\n       +----------------------------------+----------------------------------+\n       v                                  v                                  v\n[GİRİŞ BORDROSU]                 [ÇIKIŞ BORDROSU]                  [İŞLEM / TOPLU BORDRO]\nMüşteri Çek/Senet                Kendi Çek/Senedimiz               - Ciro Edildi (101.003)\nPortföye Alınır                  Satıcıya Verilir                  - Bankaya Tahsile (101.002)\n(101.001 / 121.001)              (103.001 / 321.001)               - Teminata Verildi (101.004)\n                                                                   - Nakit/Banka Ödeme-Tahsil"
+    },
+    {
+      "heading": "Stok Programı: Çoklu Fiyat Tanımlama, Toplu Güncelleme ve 6 Stok Raporu",
+      "coreIdea": "'Stok / Hizmet İşlemleri' menüsünde stok kartı fiyatlarına dokunmadan alternatif birim fiyat tanımlanabilir, 'Toplu Stok Güncelleme' ile çoklu fiyat/KDV değiştirilebilir ve 6 farklı stok raporuyla envanter kontrol edilir.",
+      "detailedExplanation": "Stok hareketlerinin izlendiği 'Stok / Hizmet İşlemleri' menüsü üç ana bölümden oluşur: Stok Kartı İşlemleri, Diğer İşlemler ve Raporlar. 'Stok Kartı İşlemleri > Liste' ekranında bir stok kartına çift tıklanarak (veya tek tık + 'Seç' butonu ile) kart detay menüsüne ulaşılır. Sol dikey menüdeki 'Stok Birim Fiyat' seçeneğinden alış veya satış için alternatif birim fiyat tanımlanabilir (ör. 002 KİTAP için 70 TL'lik kart fiyatını değiştirmeden 75 TL ikinci satış fiyatı eklemek). Burada tanımlanan ek fiyat, karttaki ana fiyatı bozmaz; fatura keserken fiyat kutusunda aşağı yön tuşuna basıldığında seçenek olarak listelenir.\n\nBirden fazla stok kartının alış/satış birim fiyatını veya KDV oranını kalıcı ve toplu değiştirmek için 'Stok / Hizmet İşlemleri > Diğer İşlemler > Toplu Stok Güncelleme' kullanılır: 'Liste' -> ilgili kartları işaretle -> 'Toplu Değer Giriş' -> yeni değerleri yazıp 'Kaydet' -> 'Güncelle'. Envanter ve stok takibi için 'Stok / Hizmet İşlemleri > Raporlar' altında 6 rapor bulunur: 1) Malzeme Ekstresi (Rapor Takip üzerinden indirilen stok hareket listesi), 2) Detaylı Malzeme Ekstresi (tarih, tutar, miktar, birim ayrıntılı), 3) Alış / Satış (devir, satın alma, iade, net alış ve satış miktar-tutarları), 4) Stok Hesap Özeti (1 yılın tüm ayları bazında, her stok ayrı Excel sayfasında), 5) Alış Envanter Raporu (alış yapılan firmalar bazında), 6) Stok Durum Raporu (stokların son mevcut durumları).",
+      "bulletPoints": [
+        "Alternatif fiyat tanımlama: Stok / Hizmet İşlemleri > Stok Kartı İşlemleri > Liste -> Stok Birim Fiyat (ana kart fiyatını değiştirmez).",
+        "Kalıcı toplu fiyat/KDV değişimi: Stok / Hizmet İşlemleri > Diğer İşlemler > Toplu Stok Güncelleme -> Toplu Değer Giriş -> Güncelle.",
+        "Listeden stok kartı açma: Çift tıkla veya işaretleyip 'Seç' butonuna tıkla.",
+        "6 Stok Raporu: Malzeme Ekstresi, Detaylı Malzeme Ekstresi, Alış/Satış, Stok Hesap Özeti, Alış Envanter, Stok Durum Raporu.",
+        "Malzeme Ekstresi gibi büyük raporlar 'Rapor Al' sonrası 'Rapor Takip > İndir' ekranından Excel olarak indirilir."
+      ],
+      "examTip": "Stok fiyat değişiminin yapıldığı yol ('Stok İşlemleri > Liste > Stok Birim Fiyat') ile toplu kalıcı güncellemenin yapıldığı yol ('Diğer İşlemler > Toplu Stok Güncelleme') arasındaki farkı ve 'Stok Birim Fiyat'ın karttaki ana fiyatı değiştirmediğini unutma!",
+      "commonMistakes": [
+        "'Stok Birim Fiyat' ekranından eklenen yeni fiyatın karttaki mevcut ana fiyatı sildiğini sanmak (silmez; faturada aşağı yön tuşuyla seçilir).",
+        "Stokların son kalan miktarını görmek için 'Alış Envanter Raporu' yerine 'Stok Durum Raporu' kullanılması gerektiğini karıştırmak."
+      ],
+      "realWorldExample": "ABC Ticaret, 001 TÜKENMEZ KALEM için 'Alış / Satış' raporu aldığında: Devir = 1.000 Adet (5.000 TL), Satın Alma = 820 Adet (4.052 TL), Alış İade = 70 Adet (350 TL) -> Net Alış = 1.000 + 820 − 70 = 1.750 Adet (8.702 TL) ve Satış = 520 Adet görünür. Böylece depoda kalan miktarın 1.750 − 520 = 1.230 Adet olduğu anında doğrulanır.",
+      "textDiagram": "Stok / Hizmet İşlemleri\n  |-- Stok Kartı İşlemleri > Liste > [Seç / Çift Tık] > Stok Birim Fiyat (Ek Fiyat)\n  |-- Diğer İşlemler > Toplu Stok Güncelleme (Toplu Değer Giriş -> Güncelle)\n  +-- Raporlar:\n        [1] Malzeme Ekstresi (Rapor Takip)   [4] Stok Hesap Özeti (Aylık/Sayfa)\n        [2] Detaylı Malzeme Ekstresi         [5] Alış Envanter Raporu (Firma)\n        [3] Alış / Satış (Net Alış/Satış)    [6] Stok Durum Raporu (Son Mevcut)"
+    },
+    {
+      "heading": "Cari Hesap Programı: Tahsilat/Ödeme Makbuzları ve Cari Raporlar",
+      "coreIdea": "Cari Hesap programında kredili satış tahsilatları ve kredili alış ödemeleri 'Cari İşlemleri > Diğer İşlemler' altından işlenip PDF makbuz üretilir; cari hesap ekstresi, borç/alacak takip ve cari hesap özeti ile mutabakat sağlanır.",
+      "detailedExplanation": "Cari hesaplar Alıcılar (borçlu cari hesap, 120 — kredili satış alacakları) ve Satıcılar (alacaklı cari hesap, 320 — kredili alış borçları) olarak ikiye ayrılır. Ön Muhasebede cari hesaplardan yapılan tahsilat ve ödemeler 'Cari İşlemleri > Diğer İşlemler > Tahsilat' ve 'Ödeme' menülerinden işlenir. Tahsilat veya Ödeme ekranında 'Tarih' alanındayken klavyeden BOŞLUK (Space) tuşuna basıldığında günün tarihi otomatik gelir. Cari kart seçilip 'Kaydet'e basıldıktan sonra alttaki 'Yeni Ekle' butonu tıklanır; Tahsilat/Ödeme Tipi olarak 'Nakit (Kasa Kartı)' veya 'EFT / Havale (Banka Kartı)' seçilir, ilgili kasa/banka kartı ve tutar girilip 'Kaydet' ve 'Kaydet ve Tamamla (F2)' ile işlem bitirilir. Ardından 'Tahsilat Makbuzu' veya 'Ödeme Makbuzu' butonuna basılarak resmi PDF makbuz dökümü indirilir.\n\nCari hesap ekstresine iki farklı yoldan ulaşılır: 'Cari İşlemleri > Cari Kartı İşlemleri > Liste' ekranında ilgili firmanın satırındaki 'Ekstre (Liste)' butonuna basarak ya da firma üzerine çift tıklayıp açılan detay menüsünden 'Cari Ekstresi'ni seçerek (Excel indirilebilir). 'Cari İşlemleri > Raporlar' menüsünde ise belirli vadelerde borç/alacak bakiyesi veren hareketleri listeleyen 'Borç / Alacak Takip' ile tüm aylar bazında hareket özetini veren 'Cari Hesap Özeti' yer alır.",
+      "bulletPoints": [
+        "Cari Tahsilat / Ödeme yolu: Cari İşlemleri > Diğer İşlemler > Tahsilat / Ödeme.",
+        "Tarih kutusunda BOŞLUK (Space) tuşuna basıldığında günün tarihi otomatik yazılır.",
+        "Tahsilat/Ödeme tipini (Nakit veya EFT/Havale) seçebilmek için önce 'Yeni Ekle' butonuna tıklanır.",
+        "İşlem sonrası 'Tahsilat Makbuzu' veya 'Ödeme Makbuzu' butonundan PDF makbuz alınır.",
+        "Cari Ekstre yolu: Cari İşlemleri > Cari Kartı İşlemleri > Liste (Ekstre butonu veya Çift Tık > Cari Ekstresi).",
+        "Cari Raporları: Borç / Alacak Takip ve Cari Hesap Özeti (Excel/ekran)."
+      ],
+      "examTip": "İki net soru sınavda öne çıkar: 1) Cari hesap ekstresine ulaşma yolu -> 'Cari İşlemleri > Cari Kartı İşlemleri > Liste'. 2) Tahsilat makbuzunda tahsilat tipini seçmek için tıklanan buton -> 'Yeni Ekle'!",
+      "commonMistakes": [
+        "Tahsilat ekranında üstteki Cari Bilgileri kaydettikten sonra 'Yeni Ekle' yerine 'Yeni' butonuna basıp boş tahsilat ekranı açmak.",
+        "Cari hesap ekstresini 'Cari İşlemleri > Raporlar' altında aramak (Liste menüsü içinden alınır)."
+      ],
+      "realWorldExample": "ABC Ticaret 09.08.2021'de A Ticaret'ten 3.000,00 TL nakit tahsilat (Cari > Diğer İşlemler > Tahsilat > Yeni Ekle > Nakit: 001 Merkez Kasa -> 100.001 B / 120.001 A) ve 10.08.2021'de Y Ticaret'e Ziraat Ulus'tan 5.000,00 TL EFT/Havale ödeme (Cari > Diğer İşlemler > Ödeme > Yeni Ekle > EFT/Havale: 001 Ziraat Ulus -> 320.003 B / 102.001 A) yapıp her ikisinin PDF makbuzlarını indirir.",
+      "textDiagram": "Cari İşlemleri\n  |-- Diğer İşlemler > Tahsilat / Ödeme\n  |      -> Tarih [Boşluk=Bugün] + Cari Seç -> Kaydet\n  |      -> [Yeni Ekle] -> Tip (Nakit / EFT-Havale) + Tutar -> F2\n  |      -> [Tahsilat / Ödeme Makbuzu (PDF)]\n  |-- Cari Kartı İşlemleri > Liste -> [Ekstre (Liste)] veya Çift Tık > Cari Ekstresi\n  +-- Raporlar -> [Borç / Alacak Takip] | [Cari Hesap Özeti]"
+    },
+    {
+      "heading": "Muhasebe Paket Programları Arasında Entegrasyon (Ön Muhasebe -> Mali Müşavir)",
+      "coreIdea": "Entegrasyon, Ön Muhasebe paketindeki hesapların ve ticari hareketlerin muhasebe fişi olarak Mali Müşavir paketine aktarılmasıdır; kesinlikle iki aşamada (1. Hesap Aktarımı, 2. Muhasebeleşme) yürütülür ve sonuç 'MMP Muhasebe Fişi'nden kontrol edilir.",
+      "detailedExplanation": "Ön Muhasebe paketinde kesilen faturalar, kasa/banka dekontları, cari tahsilat/ödemeler ve çek-senet bordroları Mali Müşavir paketine elle yeniden girilmez; entegrasyon mekanizmasıyla otomatik yevmiye fişine dönüştürülür. Entegrasyon mutlaka sırasıyla iki aşamada gerçekleştirilir:\n\n1. Aşama — Muhasebe Hesaplarının Mali Müşavir Paketine Aktarılması: 'Muhasebe İşlemleri > Muhasebe İşlemleri > Hesap Aktarımı' ekranında dönem ve hesap sınıfları seçilip 'Listele' tıklanır. Aktarılacak hesaplar (veya tümü için 'Hesap Kodu' başlığının solundaki kutucuk) işaretlenir ve 'Aktar' butonuna basılır. Bu aşama yapılmadan 2. aşamaya geçilirse Mali Müşavir hesap planında olmayan alt hesaplar nedeniyle muhasebeleştirme başarısız olur.\n\n2. Aşama — Hareketlerin Muhasebeleştirilmesi: 'Muhasebe İşlemleri > Muhasebe İşlemleri > Muhasebeleşme' ekranında başlangıç/bitiş tarihleri ve muhasebeleştirilecek hareket türleri (fatura, virman, çek-senet vb.) işaretlenir. Kapalı (peşin) faturaların ödeme/tahsilat kayıtlarının da aktarılması için 'Kapalı Fatura' kutucuğu mutlaka işaretlenir ve 'Listele' tıklanır. Listelenen hareketler seçilip 'Fiş Bilgilerini Gir' butonuna basılır; 'Fiş Oluşturma' şekli seçilerek 'Muhasebeleştir' tıklanır. Oluşan muhasebe fişlerini Ön Muhasebe içinden incelemek için 'Muhasebe İşlemleri > MMP Muhasebe Fişi' ekranı açılıp 'Listele' ve ilgili fişe çift tıklama yapılır.",
+      "bulletPoints": [
+        "1. Aşama (Hesap Aktarımı): Muhasebe İşlemleri > Muhasebe İşlemleri > Hesap Aktarımı -> Listele -> Seç -> Aktar.",
+        "2. Aşama (Muhasebeleşme): Muhasebe İşlemleri > Muhasebe İşlemleri > Muhasebeleşme -> Tarih + Türler + 'Kapalı Fatura' -> Listele.",
+        "Hareket seçiminden sonra: 'Fiş Bilgilerini Gir' -> Fiş Oluşturma şeklini seç -> 'Muhasebeleştir'.",
+        "Oluşturulan fişlerin kontrolü: Muhasebe İşlemleri > 'MMP Muhasebe Fişi' -> Listele -> Çift Tık.",
+        "Not: Yalnızca 'Kaydet ve Tamamla (F2)' yapılmış ve 'Muhasebeleşir' kutusu işaretli belgeler muhasebeleşir."
+      ],
+      "examTip": "Sınavda entegrasyonun 2 aşama sırası (önce Hesap Aktarımı, sonra Muhasebeleşme) ve oluşan fiş bilgilerini açan seçeneğin adı ('MMP Muhasebe Fişi') doğrudan sorulur!",
+      "commonMistakes": [
+        "1. aşama olan 'Hesap Aktarımı'nı yapmadan doğrudan 'Muhasebeleşme' çalıştırmak.",
+        "Muhasebeleşme filtre ekranında 'Kapalı Fatura' kutusunu işaretlemeyi unutup peşin faturaların eksik muhasebeleşmesine neden olmak."
+      ],
+      "realWorldExample": "ABC Ticaret Haziran–Aralık 2021 dönemindeki 45 fatura, 12 banka/kasa virmanı ve 8 çek-senet bordrosunu Mali Müşavire aktaracaktır. Önce 'Hesap Aktarımı' ile 100.001–770.008 arası 28 yeni alt hesabı Mali Müşavir hesap planına gönderir; ardından 'Muhasebeleşme' ekranında 01.06–31.12 tarihlerini ve 'Kapalı Fatura' kutusunu işaretleyip tek seferde tüm fişleri oluşturur ve 'MMP Muhasebe Fişi'nden kontrol eder.",
+      "textDiagram": "[ÖN MUHASEBE PAKETİ]                             [MALİ MÜŞAVİR PAKETİ]\n  Aşama 1: Muhasebe İşlemleri -> Hesap Aktarımı ---> TDHP Alt Hesaplar Oluşur\n                      |\n                      v\n  Aşama 2: Muhasebe İşlemleri -> Muhasebeleşme  ---> Otomatik Yevmiye Fişleri\n           (Tarih + Tür + [x] Kapalı Fatura)\n           -> [Fiş Bilgilerini Gir] -> [Muhasebeleştir]\n                      |\n                      v\n  Kontrol: Muhasebe İşlemleri -> [MMP Muhasebe Fişi] -> Listele -> Çift Tık"
+    },
+    {
+      "heading": "Bordro Programı (Personel Modülü) ve Muhasebe / Personel Entegrasyonu",
+      "coreIdea": "VUK 238 uyarınca düzenlenen ücret bordroları Mali Müşavir Paketindeki 'Personel' modülünde yürütülür; İş Yeri Kartı, Personel Kartı, Takvimli Puantaj, Bordro Hesaplama ve 'Muhasebe / Personel Entegrasyonu' ile 770/335/360/361/136 hesaplarına aktarılır.",
+      "detailedExplanation": "Diğer ön muhasebe modüllerinden farklı olarak Bordro işlemleri Mali Müşavir Paketinin üst menüsündeki 'Personel' modülünde yapılır. Süreç 6 adımda ilerler:\n1. İş Yeri Kartı Girişi ('Personel > İş Yeri İşlemleri > İş Yeri Kartı Girişi'): Tek şube olsa bile her firma için zorunludur. Kısa/Uzun Ad, 16 haneli MERSİS No, Bölge ÇM Dosya No, SGK Sicil No (yanlışsa e-Bildirge hata verir) ve Tehlike Sınıfı girilir. Tehlike sınıfı NACE 6 haneli koduyla belirlenir; prim oranı programda otomatik '(Tehlike Sınıfı / 2) + 0,5' formülüyle hesaplanır (ör. sınıf 3 -> 3/2 + 0,5 = %2,00). Kaydet sonrası 'BÖLÜMLER' (Satın Alma, Pazarlama, Üretim vb.) eklenir. (Bordro bilgileri iş yeri kartında değil, personel kartında girilir!)\n2. Banka Şube Tanımlama ('Personel > Banka İşlemleri > Banka Şube Tanımlama'): Maaşların TXT dosyasıyla bankaya aktarılabilmesi için şube tanımlanır.\n3. Personel Kartı Girişi ('Personel > Personel İşlemleri > Personel Kartı Girişi'): 4 bölümden oluşur (Personel Bilgileri, Giriş/Çıkış Bilgileri, Bordro Bilgileri, Adres Bilgileri). Evli personel için Nüfus sekmesinde 'Evli' seçilmeden Yakınlar sekmesine eş girilemez. AGİ oranları: İlk 2 çocuk için %7,5'er, sonraki her çocuk için %5; 18-25 yaş arası çocukta okul bilgisi zorunludur, aksi hâlde AGİ uygulanmaz.\n4. Bordro & Takvimli Puantaj ('Personel > Bordro İşlemleri' ve 'Takvimli Puantaj İşlemleri'): İzinli, raporlu, yıllık izin ve resmî tatil günleri 'Takvimli Puantaj İşlemleri'nden işlenir. Önemli kural: Bordro hesaplandıktan sonra personel kartında değişiklik yapılırsa, yeniden hesaplamadan önce mutlaka 'Bordroları Sil' ardından açılan uyarıda 'Puantajları Sil' tıklanmalıdır; yoksa yeni değişiklik bordroya yansımaz! E-Bildirge dosyası bir iş yerindeki tüm bölümleri tek seferde kapsar; banka maaş ödemeleri 'Personel > Banka İşlemleri > Banka Ödemeleri > Getir' ile TXT formatında indirilir.\n5. Muhasebe / Personel Entegrasyonu ('Muhasebe > Muhasebe/Personel Entegrasyonu > Entegrasyon Hesap Tanımları' ve 'Entegrasyon Fiş Girişi'): Her iş yeri ve her bölüm için ayrı alt hesaplar tanımlanır (770.01 Brüt Ücret, 770.02 Ek Kazanç, 770.03 SGK İşveren, 770.04 İşsizlik İşveren, 335.01 Net Ücret, 360.01 Gelir Vergisi, 360.02 Damga Vergisi, 361.01 SGK İşçi, 361.02 İşsizlik İşçi, 361.03 SGDP, 136.01 AGİ, 136.02 Hazine Katkı Payı). Tek bir bordro kaleminin hesap kodu eksik bırakılırsa sistem 'dengesiz fiş' uyarısı verir!",
+      "bulletPoints": [
+        "Bordro, Ön Muhasebede değil Mali Müşavir Paketi > Personel modülünde yapılır (VUK 238).",
+        "İş Yeri Kartında prim oranı = (Tehlike Sınıfı / 2) + 0,5 (ör. 3 -> %2,00); 'Bordro bilgileri' İş Yeri Kartında değil Personel Kartında girilir.",
+        "İzinli ve raporlu günler 'Personel > Takvimli Puantaj İşlemleri' menüsünden işlenir.",
+        "Kart değişikliği sonrası bordroyu yeniden hesaplarken 'Bordroları Sil' + 'Puantajları Sil' zorunludur.",
+        "Personel Entegrasyonu: Muhasebe > Muhasebe/Personel Entegrasyonu > Entegrasyon Hesap Tanımları (bölüm bazında) -> Entegrasyon Fiş Girişi.",
+        "Entegrasyon hesapları: 770 (Brüt/İşveren prim), 335 (Net Ücret), 360 (GV/DV), 361 (SGK/İşsizlik), 136 (AGİ/Teşvik); eksik kod dengesiz fiş doğurur."
+      ],
+      "examTip": "4 klasik sınav sorusunu aklında tut: 1) İş yeri kartında yapılmayan? (Bordro bilgileri). 2) İzinli/raporlu günler menüsü? (Personel > Takvimli Puantaj İşlemleri). 3) Bölüm personel entegrasyon tanımları? (Entegrasyon Hesap Tanımları). 4) Tehlike sınıfı 3'ün prim oranı? (3/2 + 0,5 = %2,00).",
+      "commonMistakes": [
+        "Personel kartında ücret veya AGİ değişikliği yaptıktan sonra 'Puantajları Sil' demeden yeniden bordro hesaplatmak (eski puantaj kalır).",
+        "Muhasebe/Personel Entegrasyonunda 'Damga Vergisi' veya 'Teşvik' gibi bir kalemin alt hesabını boş bırakıp dengesiz fiş hatası almak."
+      ],
+      "realWorldExample": "ABC Ticaret Satın Alma bölümünde çalışan personelin 8.000,00 TL brüt ücreti için iş yeri tehlike sınıfı 3 seçildiğinde prim oranı (3/2)+0,5 = %2,00 hesaplanır. Temmuz bordrosu kesildikten sonra 'Entegrasyon Hesap Tanımları'nda 770.01–770.04 (Borç), 136.01–136.02 (Borç) ve 335.01, 360.01–02, 361.01–03 (Alacak) tanımlanır; 'Entegrasyon Fiş Girişi > Fiş Oluştur > Fişe Git > Kaydet' ile dengeli ücret tahakkuk fişi otomatik kaydedilir.",
+      "textDiagram": "MALİ MÜŞAVİR PAKETİ -> PERSONEL MODÜLÜ -> MUHASEBE ENTEGRASYONU\n[1. İş Yeri Kartı (SGK, NACE, Bölümler)] -> [2. Banka Şube] -> [3. Personel Kartı (AGİ)]\n                                                                        |\n                                                                        v\n[6. Muhasebe/Personel Entegrasyonu] <-- [5. Banka Maaş (TXT)] <-- [4. Takvimli Puantaj\n    770 (B) + 136 (B) = 335 (A) + 360 (A) + 361 (A)                    & Bordro Hesapla]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Kapalı Fatura / Açık Fatura",
+      "definition": "Bedeli peşin tahsil/tüketilen ve kaşe-imzası altta yer alan fatura (Kapalı); bedeli veresiye/vadeli bırakılan ve kaşe-imzası üstte yer alan fatura (Açık).",
+      "note": "Kapalı faturada Kasa Kartı da seçilir; 'Makbuz Oluştur' ile nakit kaydı otomatik yapılır."
+    },
+    {
+      "term": "Kademeli İskonto",
+      "definition": "Tek bir mal kalemine birden fazla indirim oranının, her seferinde bir önceki indirim düşüldükten sonra kalan tutar üzerinden ardışık uygulanmasıdır.",
+      "note": "Satır iskontosu ve Toplu (Genel) iskonto ile birlikte 3 iskonto türünden biridir."
+    },
+    {
+      "term": "E-Fatura ve E-Arşiv Fatura",
+      "definition": "GİB veri standardında elektronik düzenlenen belgelerdir; e-Fatura yalnızca kayıtlı e-fatura mükellefleri arasında, e-Arşiv ise kapsam dışındaki kişi ve firmalara kesilir.",
+      "note": "İlk kurulum adımı: Firma İşlemleri > Firma Seçimi > E-Dönüşüm Bilgileri."
+    },
+    {
+      "term": "Sevk İrsaliyesi",
+      "definition": "Malın satıcıdan alıcıya veya işletme depoları arasında taşınması sırasında düzenlenen, malın cinsini ve miktarını gösteren zorunlu belge.",
+      "note": "'İrsaliyeden Fatura' ile tek tıkla faturaya dönüştürülür."
+    },
+    {
+      "term": "Virman Hareketleri",
+      "definition": "Ön Muhasebe paketinde bankadan para çekme, bankaya para yatırma, kasalar arası transfer, cari nakit tahsilat ve ödeme işlemlerinin girildiği menü.",
+      "note": "Kasa raporları ise 'Kasa İşlemleri' menüsünden alınır."
+    },
+    {
+      "term": "Çek / Senet İşlem Bordrosu",
+      "definition": "Daha önce Giriş veya Çıkış Bordrosuyla kaydedilmiş çek ve senetlerin ciro, bankaya tahsile verme, teminat, tahsil, ödeme veya iade durum değişikliklerinin işlendiği bordro.",
+      "note": "Müşteri çekinin cirosu Çıkış Bordrosundan değil, İşlem Bordrosundan yapılır."
+    },
+    {
+      "term": "Stok Birim Fiyat",
+      "definition": "Stok kartındaki ana birim fiyatı değiştirmeden aynı stok için alternatif alış/satış fiyatları tanımlayan seçenek.",
+      "note": "Fatura ekranında fiyat alanında aşağı yön tuşuyla çağrılır."
+    },
+    {
+      "term": "Toplu Stok Güncelleme",
+      "definition": "Seçilen birden fazla stok kartının alış/satış birim fiyatını veya KDV oranını kalıcı ve toplu olarak değiştiren menü.",
+      "note": "Stok / Hizmet İşlemleri > Diğer İşlemler altındadır."
+    },
+    {
+      "term": "Ön Muhasebe Entegrasyonu",
+      "definition": "Ön Muhasebe paketindeki hesapların ('Hesap Aktarımı') ve hareketlerin ('Muhasebeleşme') Mali Müşavir paketine muhasebe fişi olarak aktarılması süreci.",
+      "note": "Oluşan fişler 'MMP Muhasebe Fişi' ekranından incelenir."
+    },
+    {
+      "term": "NACE Kodu ve Tehlike Sınıfı",
+      "definition": "İş yerinin ekonomik faaliyet kolunu gösteren 6 haneli uluslararası sınıflandırma kodu ve buna bağlı SGK prim oranını [(Sınıf/2)+0,5] belirleyen derece.",
+      "note": "SGK sicil numarasının 2. hanesinden başlayan 6 haneyi oluşturur."
+    },
+    {
+      "term": "Takvimli Puantaj İşlemleri",
+      "definition": "Personel modülünde çalışanların normal çalışma, izinli, yıllık izin, raporlu ve resmî tatil günlerinin takvim üzerinde işlendiği ekran.",
+      "note": "Personel > Takvimli Puantaj İşlemleri yolundan ulaşılır."
+    },
+    {
+      "term": "Muhasebe / Personel Entegrasyonu",
+      "definition": "Hesaplanan aylık ücret bordrolarının her iş yeri ve bölüm bazında 770, 335, 360, 361 ve 136 alt hesaplarıyla otomatik muhasebe fişine dönüştürülmesi.",
+      "note": "Herhangi bir kalemin hesap kodu boş bırakılırsa sistem dengesiz fiş uyarısı verir."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Alış veya satış faturası girerken eksik cari veya stok kartı hangi kısayol tuşuyla anında açılır?",
+      "back": "F10 tuşu (ayrıca Alt+K: Kaydet, F2: Kaydet ve Tamamla, Alt+G: Fatura Dökümü, F7: Geri Al).",
+      "hint": "Ünite 3'te Muhasebe Hk. açan tuşla aynı!",
+      "tag": "Fatura"
+    },
+    {
+      "front": "Fatura listesinde bir satırın PEMBE renkte görünmesi ne anlama gelir?",
+      "back": "Faturanın 'Kaydet ve Tamamla (F2)' yapılmadan (yalnızca Alt+K ile) kaydedildiğini; dolayısıyla henüz sipariş/taslak olduğunu ve Mali Müşavirde muhasebeleşmeyeceğini gösterir.",
+      "hint": "Sipariş takibinin temel mekanizmasıdır.",
+      "tag": "Fatura & Sipariş"
+    },
+    {
+      "front": "A malına %2, B malına %4 iskonto hangi iskonto türüdür; aynı mala önce %2 sonra kalan üzerinden %3 indirim hangi iskonto türüdür?",
+      "back": "A'ya %2, B'ye %4 -> Satır İskontosu | Aynı mala ardışık %2 + %3 -> Kademeli İskonto (Toplam fatura tutarına tek oran -> Toplu/Genel İskonto).",
+      "hint": "Üç iskonto türünü net ayır.",
+      "tag": "İskonto"
+    },
+    {
+      "front": "İrsaliyesi düzenlenen malın faturalandırılması hangi menüden yapılır?",
+      "back": "İrsaliye İşlemleri > İrsaliye Giriş > İrsaliyeden Fatura (-> Listele -> Fatura Oluştur -> Faturaya Git -> F2).",
+      "hint": "'Stoklar Birleştirilsin' kutusu aynı fiyatlı stokları tek satırda toplar.",
+      "tag": "İrsaliye"
+    },
+    {
+      "front": "Ön Muhasebe paketinde Kasa hareket girişleri ile Kasa raporları hangi iki farklı menüde yer alır?",
+      "back": "Kasa hareket girişleri: Virman Hareketleri (> Diğer Virman Hareketleri) | Kasa kartı ve raporları: Kasa İşlemleri.",
+      "hint": "Hareket = Virman, Rapor = Kasa İşlemleri.",
+      "tag": "Kasa"
+    },
+    {
+      "front": "Banka hesabına para yatırma / havale dekontu ile Excel Banka Ekstresi sırasıyla hangi yollardan işlenir?",
+      "back": "Havale/Para Yatırma: Banka İşlemleri > Banka Kartı İşlemleri > Liste (karta çift tık) | Excel Banka Ekstresi (maks. 400 satır): Banka İşlemleri > Diğer İşlemler > Banka Ekstreleri.",
+      "hint": "Banka kartı içi vs Diğer İşlemler.",
+      "tag": "Banka"
+    },
+    {
+      "front": "Portföydeki bir müşteri çekinin satıcıya ciro edilmesi hangi bordrodan yapılır?",
+      "back": "Çek-Senet İşlemleri > Çek-Senet Bordroları > Çek İşlem Bordrosu (birden fazla çek için Toplu Çek Bordro İşlemleri).",
+      "hint": "Çek Çıkış Bordrosu yalnızca kendi çeklerimiz içindir!",
+      "tag": "Çek-Senet"
+    },
+    {
+      "front": "Ön Muhasebede bir stokun ana kart fiyatını bozmadan ikinci satış fiyatı nereden tanımlanır?",
+      "back": "Stok / Hizmet İşlemleri > Stok Kartı İşlemleri > Liste -> kartı seç -> Stok Birim Fiyat.",
+      "hint": "Kalıcı toplu fiyat değişimi ise 'Diğer İşlemler > Toplu Stok Güncelleme'dedir.",
+      "tag": "Stok"
+    },
+    {
+      "front": "Cari Tahsilat/Ödeme ekranında günün tarihini hızlı yazan tuş ve tahsilat tipini açan buton hangileridir?",
+      "back": "Günün tarihi: Boşluk (Space) tuşu | Tahsilat/Ödeme tipini (Nakit veya EFT/Havale) açan buton: 'Yeni Ekle'.",
+      "hint": "Cari Ekstre ise 'Cari Kartı İşlemleri > Liste'den alınır.",
+      "tag": "Cari Hesap"
+    },
+    {
+      "front": "Ön Muhasebe ile Mali Müşavir arasındaki entegrasyonun 2 aşaması ve oluşan fişi kontrol menüsü nedir?",
+      "back": "1) Hesap Aktarımı, 2) Muhasebeleşme (Kapalı Fatura kutusu!) | Fiş kontrolü: Muhasebe İşlemleri > MMP Muhasebe Fişi.",
+      "hint": "Önce hesaplar, sonra hareketler aktarılır.",
+      "tag": "Entegrasyon"
+    },
+    {
+      "front": "İş Yeri Kartında Tehlike Sınıfı 3 girildiğinde sistem Prim Oranını hangi formülle kaç hesaplar?",
+      "back": "Formül: (Tehlike Sınıfı / 2) + 0,5 -> (3 / 2) + 0,5 = 2,00 (%2).",
+      "hint": "NACE koduyla belirlenen tehlike sınıfı.",
+      "tag": "Bordro"
+    },
+    {
+      "front": "Personel kartında değişiklik yapıldıktan sonra bordro yeniden hesaplanacaksa hangi iki buton sırasıyla tıklanmalıdır?",
+      "back": "Önce 'Bordroları Sil', ardından açılan uyarı ekranında mutlaka 'Puantajları Sil' butonuna tıklanmalıdır.",
+      "hint": "Puantaj silinmezse yeni değişiklik bordroya yansımaz!",
+      "tag": "Bordro"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Ön Muhasebe paketinde gider faturası (elektrik, su vb.) işlenirken fatura detay ekranında gelir vergisi (stopaj) oranı seçilir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Normal gider faturalarında (elektrik, su) KDV uygulanır, gelir vergisi stopajı seçilmez. Gelir vergisi stopajı Gider Pusulası (kira vb.) ve Serbest Meslek Makbuzunda seçilir."
+    },
+    {
+      "statement": "Fatura listesinde pembe renkte görünen satırlar 'Kaydet ve Tamamla (F2)' yapılmadığı için Mali Müşavir paketinde muhasebeleşmez.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Pembe satırlar tamamlanmamış faturaları veya teslim bekleyen alış/satış siparişlerini gösterir."
+    },
+    {
+      "statement": "Ön Muhasebe paketinde kasa hareket girişleri 'Kasa İşlemleri' menüsünden, kasa raporları ise 'Virman Hareketleri' menüsünden alınır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır, tam tersidir! Kasa hareket girişleri (para çekme/yatırma/transfer/tahsilat/ödeme) 'Virman Hareketleri' menüsünden, kasa kartı ve raporları ise 'Kasa İşlemleri' menüsünden yapılır."
+    },
+    {
+      "statement": "Bankalardan Excel formatında gelen hesap ekstrelerinin Ön Muhasebe paketine aktarımında tek seferde en fazla 400 satır yüklenebilir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. 'Banka İşlemleri > Diğer İşlemler > Banka Ekstreleri' ekranı tek seferde 400 satıra kadar Excel aktarımını destekler."
+    },
+    {
+      "statement": "Müşteriden alınan bir çekin satıcıya ciro edilmesi 'Çek Çıkış Bordrosu' üzerinden kaydedilir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. 'Çek Çıkış Bordrosu' yalnızca işletmenin kendi düzenlediği çekler (103) içindir; müşteri çekinin cirosu 'Çek İşlem Bordrosu' veya 'Toplu Çek Bordro İşlemleri'nden yapılır."
+    },
+    {
+      "statement": "Banka aracılığıyla tahsile verilen bir senedin bedelini borçlu, vade tarihinden itibaren 2 iş günü içinde bankaya öder.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Vadesinden itibaren 2 iş günü içinde ödenmeyen senet için alacaklı protesto ve hukuki yollara başvurabilir."
+    },
+    {
+      "statement": "Ön Muhasebe paketindeki hareketlerin Mali Müşavir paketine entegrasyonunda önce 'Hesap Aktarımı', ardından 'Muhasebeleşme' yapılmalıdır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Yeni açılan alt hesaplar Mali Müşavire aktarılmadan hareketler muhasebeleştirilemez."
+    },
+    {
+      "statement": "Muhasebe / Personel Entegrasyonu hesap tanımlarında bordrodaki kalemlerden birinin hesap kodu boş bırakılsa bile sistem fişi dengeli olarak kaydeder.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Bordroda hesaplanan bir tutarın entegrasyon hesap kodu eksik bırakılırsa sistem 'dengesiz fiş' uyarısı verir; tüm kalemler bölüm bazında eksiksiz tanımlanmalıdır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Alış veya satış faturası ekranında daha önce açılmamış bir cari veya stok kartını anında tanımlamak için ____ tuşuna basılır.",
+      "answer": "F10",
+      "acceptableAnswers": ["F10", "f10"],
+      "hint": "Fonksiyon tuşu.",
+      "explanation": "F10 tuşu fatura, gider pusulası ve SMM ekranlarından çıkmadan cari veya stok kartı açılmasını sağlar."
+    },
+    {
+      "prompt": "Fatura ve bordro kayıtlarının aktifleşerek kart bakiyelerine ve muhasebeleşmeye yansıması için ____ kısayolu (Kaydet ve Tamamla) kullanılmalıdır.",
+      "answer": "F2",
+      "acceptableAnswers": ["F2", "f2"],
+      "hint": "Alt+K sadece satırı kaydeder; kesinleştiren tuş ...?",
+      "explanation": "F2 (Kaydet ve Tamamla) basılmayan faturalar listede pembe kalır ve muhasebeleşmez."
+    },
+    {
+      "prompt": "E-Fatura veya e-Arşiv Fatura kurulumuna başlamak için ilk olarak Firma İşlemleri > Firma Seçimi > ____ sekmesine girilir.",
+      "answer": "E-Dönüşüm Bilgileri",
+      "acceptableAnswers": ["E-Dönüşüm Bilgileri", "E-Dönüşüm", "e-dönüşüm", "e-dönüşüm bilgileri"],
+      "hint": "GİB veya özel entegratör seçiminin yapıldığı sekme.",
+      "explanation": "E-Fatura ve e-Arşiv geçiş tarihi, senaryo ve entegratör ayarları 'E-Dönüşüm Bilgileri' sekmesinden yapılır."
+    },
+    {
+      "prompt": "Ön Muhasebe paketinde bankadan para çekme, para yatırma ve kasalar arası para transferi ____ menüsünden girilir.",
+      "answer": "Virman Hareketleri",
+      "acceptableAnswers": ["Virman Hareketleri", "virman hareketleri"],
+      "hint": "Kasa İşlemleri raporlar içindir; hareketler ...?",
+      "explanation": "Kasa hareket girişleri 'Virman Hareketleri > Diğer Virman Hareketleri' menüsü altındadır."
+    },
+    {
+      "prompt": "Cari Tahsilat veya Ödeme ekranında Tarih alanına günün tarihini otomatik getirmek için klavyeden ____ tuşuna basılır.",
+      "answer": "Boşluk",
+      "acceptableAnswers": ["Boşluk", "boşluk", "Space", "space", "Boşluk tuşu"],
+      "hint": "Klavyenin en uzun tuşu.",
+      "explanation": "Cari tahsilat/ödeme ekranında boşluk (Space) tuşuna basıldığında günün tarihi otomatik yazılır."
+    },
+    {
+      "prompt": "Ön Muhasebede muhasebeleştirme sonrası oluşan muhasebe fişlerini incelemek için Muhasebe İşlemleri menüsünden ____ seçeneğine tıklanır.",
+      "answer": "MMP Muhasebe Fişi",
+      "acceptableAnswers": ["MMP Muhasebe Fişi", "mmp muhasebe fişi", "Mali Müşavir Paketi Muhasebe Fişi"],
+      "hint": "Mali Müşavir Paketi kısaltmasıyla başlar.",
+      "explanation": "Oluşturulan fişlerin detayına 'Muhasebe İşlemleri > MMP Muhasebe Fişi' ekranından ulaşılır."
+    },
+    {
+      "prompt": "Personel modülünde çalışanların yıllık izinli, izinli ve raporlu günlerini işlemek için Personel > ____ menüsü kullanılır.",
+      "answer": "Takvimli Puantaj İşlemleri",
+      "acceptableAnswers": ["Takvimli Puantaj İşlemleri", "takvimli puantaj işlemleri", "Takvimli Puantaj"],
+      "hint": "Gün gün takvim üzerinde işaretleme yapılır.",
+      "explanation": "'Takvimli Puantaj İşlemleri'nde her gün için izin, rapor, resmî tatil ve ek kazanç tanımlanır."
+    },
+    {
+      "prompt": "İş Yeri Kartı Girişinde tehlike sınıfı 5 seçildiğinde programın [(Tehlike Sınıfı / 2) + 0,5] formülüyle otomatik hesapladığı prim oranı % ____ olur.",
+      "answer": "3",
+      "acceptableAnswers": ["3", "3,00", "3.00", "%3"],
+      "hint": "(5 / 2) + 0,5 = ?",
+      "explanation": "(5 / 2) + 0,5 = 2,5 + 0,5 = 3,00 (%3) olarak hesaplanır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Fatura Giriş > Serbest Meslek Makbuzu",
+      "right": "%20 gelir vergisi stopajı ve %18 KDV ile mali müşavir ücreti kaydı",
+      "hint": "770, 191, 360 ve 336 çalışır"
+    },
+    {
+      "left": "İrsaliye Giriş > İrsaliyeden Fatura",
+      "right": "Teslim edilen malın irsaliyesini tek tıkla faturaya dönüştürür",
+      "hint": "'Stoklar Birleştirilsin' destekler"
+    },
+    {
+      "left": "Virman Hareketleri > Diğer Virman Hareketleri",
+      "right": "Kasa para çekme, para yatırma, transfer, nakit tahsilat ve ödeme",
+      "hint": "Kasa hareket girişleri"
+    },
+    {
+      "left": "Banka İşlemleri > Diğer İşlemler > Banka Ekstreleri",
+      "right": "Bankadan gelen Excel ekstrelerini maks. 400 satır hâlinde aktarır",
+      "hint": "Kredi İşlemleri ile aynı menüde"
+    },
+    {
+      "left": "Çek-Senet Bordroları > Çek İşlem Bordrosu",
+      "right": "Müşteri çekinin ciro, tahsil, teminat ve kendi çekimizin ödeme kaydı",
+      "hint": "Mevcut çeklerin durum değişikliği"
+    },
+    {
+      "left": "Stok İşlemleri > Diğer İşlemler > Toplu Stok Güncelleme",
+      "right": "Çoklu stok kartında fiyat veya KDV oranını kalıcı olarak günceller",
+      "hint": "Toplu Değer Giriş -> Güncelle"
+    },
+    {
+      "left": "Muhasebe İşlemleri > Hesap Aktarımı + Muhasebeleşme",
+      "right": "Ön Muhasebe hesap ve hareketlerini Mali Müşavire fiş olarak aktarır",
+      "hint": "2 aşamalı entegrasyon"
+    },
+    {
+      "left": "Muhasebe > Muhasebe/Personel Entegrasyonu",
+      "right": "Bölüm bazında bordroyu 770/136/335/360/361 hesaplarıyla fişleştirir",
+      "hint": "Eksik kod dengesiz fiş üretir"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi Ön Muhasebe paketinde gider faturası (elektrik, su vb.) kaydederken yapılması gereken işlemlerden biri DEĞİLDİR?",
+      "options": [
+        "Gider stok kartının açılması (770)",
+        "Gider cari kartının açılması (336)",
+        "Alış faturası ekranında stok giderinin seçilmesi",
+        "Fatura detay ekranında gelir vergisi (stopaj) oranının seçilmesi"
+      ],
+      "correctIndex": 3,
+      "explanation": "Normal gider faturalarında KDV uygulanır, gelir vergisi (stopaj) seçilmez. Gelir vergisi stopajı Gider Pusulası ve Serbest Meslek Makbuzu ekranlarında seçilir."
+    },
+    {
+      "question": "Bir satış faturasında A malına %2, B malına %4 oranında indirim uygulanıyorsa hangi iskonto türü kullanılmıştır?",
+      "options": [
+        "Toplu (Genel) İskonto",
+        "Kademeli İskonto",
+        "Satır İskontosu",
+        "Vade Farkı İskontosu"
+      ],
+      "correctIndex": 2,
+      "explanation": "Faturadaki her bir ürün kalemine ayrı oranlarda uygulanan indirim 'Satır İskontosu'dur."
+    },
+    {
+      "question": "Alış veya satış faturası girilirken daha önce cari veya stok kartı açılmamışsa hangi tuşa basılarak anında kart tanımı yapılabilir?",
+      "options": [
+        "F2",
+        "F7",
+        "F9",
+        "F10"
+      ],
+      "correctIndex": 3,
+      "explanation": "F10 tuşu fatura ekranından çıkmadan Cari Kart veya Stok Kartı tanımlama penceresini açar."
+    },
+    {
+      "question": "E-Fatura uygulamasını Ön Muhasebe paketinde etkinleştirmek için yapılması gereken İLK işlem basamağı hangisidir?",
+      "options": [
+        "Fatura İşlemleri > Fatura Giriş > Satış Faturası",
+        "Firma İşlemleri > Firma Seçimi > E-Dönüşüm Bilgileri",
+        "Cari İşlemleri > Cari Kartı İşlemleri > Şirket-Kişi Bilgileri",
+        "Fatura İşlemleri > Ayarlar > Fatura Şablon Oluştur"
+      ],
+      "correctIndex": 1,
+      "explanation": "E-Fatura ve E-Arşiv işlemleri için ilk adım 'Firma İşlemleri > Firma Seçimi > E-Dönüşüm Bilgileri' sekmesinden geçiş tarihi, senaryo ve GİB/entegratör seçiminin kaydedilmesidir."
+    },
+    {
+      "question": "İrsaliyesi sisteme girilmiş bir malın faturalama işlemi hangi menüden yapılır ve siparişi verilen mal teslim edildiğinde pembe satır seçilip hangi butona tıklanır?",
+      "options": [
+        "Alış İrsaliyesi — Kaydet butonu",
+        "İrsaliyeden Fatura — Tamamla butonu",
+        "Faturalanmamış Alış/Satış — Listele butonu",
+        "Satış İrsaliyesi — İrsaliye ile İlişkilendir butonu"
+      ],
+      "correctIndex": 1,
+      "explanation": "İrsaliyenin faturalanması 'İrsaliyeden Fatura' menüsünden yapılır; bekleyen sipariş mal tesliminde seçilip 'Tamamla' butonuna tıklanarak faturaya dönüştürülür."
+    },
+    {
+      "question": "Ön Muhasebe paketinde kasa hareket girişleri ile kasa raporları dökümü sırasıyla hangi menülerden yapılır?",
+      "options": [
+        "Kasa İşlemleri — Virman Hareketleri",
+        "Virman Hareketleri — Kasa İşlemleri",
+        "Banka İşlemleri — Kasa İşlemleri",
+        "Cari İşlemleri — Muhasebe İşlemleri"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kasa hareket girişleri (para çekme, yatırma, transfer, tahsilat, ödeme) 'Virman Hareketleri' menüsünden; kasa kartı ve raporları 'Kasa İşlemleri' menüsünden yapılır."
+    },
+    {
+      "question": "Ön Muhasebe paketinde 'Banka Ekstreleri' (Excel aktarım) seçeneği ile 'Çek-Senet Bordro Şablon Oluşturma' seçeneği kendi modüllerinin hangi ortak alt menüsünde yer alır?",
+      "options": [
+        "Raporlar",
+        "Banka / Çek-Senet Kartı İşlemleri",
+        "Diğer İşlemler",
+        "Ayarlar"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hem 'Banka İşlemleri > Diğer İşlemler > Banka Ekstreleri' hem de 'Çek-Senet İşlemleri > Diğer İşlemler > Bordro Şablon Oluştur' seçenekleri 'Diğer İşlemler' alt menüsündedir."
+    },
+    {
+      "question": "Portföyde bulunan bir müşteri çekinin satıcıya ciro edilmesi aşağıdaki işlem basamaklarından hangisiyle yapılır?",
+      "options": [
+        "Çek-Senet İşlemleri > Çek-Senet Bordroları > Çek Çıkış Bordrosu",
+        "Çek-Senet İşlemleri > Çek-Senet Bordroları > Çek Giriş Bordrosu",
+        "Çek-Senet İşlemleri > Çek-Senet Bordroları > Çek İşlem Bordrosu",
+        "Muhasebe İşlemleri > Diğer İşlemler > Çek İşlem Bordrosu"
+      ],
+      "correctIndex": 2,
+      "explanation": "Müşteri çekinin cirosu, tahsile/teminata verilmesi veya tahsil edilmesi 'Çek-Senet İşlemleri > Çek-Senet Bordroları > Çek İşlem Bordrosu'ndan (veya Toplu Çek Bordro İşlemlerinden) yapılır."
+    },
+    {
+      "question": "İşletme, 2.000,00 TL brüt mali müşavirlik ücreti için %20 gelir vergisi stopajı ve %18 KDV hesaplayarak Serbest Meslek Makbuzu düzenlemiştir. Net ödenecek tutar kaç TL'dir?",
+      "options": [
+        "1.600,00 TL",
+        "1.960,00 TL",
+        "2.360,00 TL",
+        "2.040,00 TL"
+      ],
+      "correctIndex": 1,
+      "explanation": "Brüt = 2.000 TL; %20 Stopaj = 400 TL (düşülür); %18 KDV = 360 TL (eklenir). Net Ödenecek = 2.000 − 400 + 360 = 1.960,00 TL'dir."
+    },
+    {
+      "question": "Ön Muhasebe paketinde oluşturulan muhasebe fiş bilgisini görmek için 'Muhasebe İşlemleri' menüsündeki hangi seçeneğe tıklanır?",
+      "options": [
+        "Hesap Aktarımı",
+        "Kart Aktarımı",
+        "Muhasebeleşme",
+        "MMP Muhasebe Fişi"
+      ],
+      "correctIndex": 3,
+      "explanation": "Entegrasyon sonrası oluşan Mali Müşavir fişlerini Ön Muhasebeden kontrol etmek için 'Muhasebe İşlemleri > MMP Muhasebe Fişi' ekranı kullanılır."
+    },
+    {
+      "question": "Mali Müşavir Paketi Personel modülünde 'İş Yeri Kartı Girişi' ekranında aşağıdakilerden hangisi YAPILMAZ?",
+      "options": [
+        "SGK sicil numarası ve tehlike sınıfının girilmesi",
+        "İşe başlama tarihinin ve NACE/iş kolunun girilmesi",
+        "Satın alma, pazarlama gibi bölümlerin eklenmesi",
+        "Çalışana özel ücret ve bordro bilgilerinin girilmesi"
+      ],
+      "correctIndex": 3,
+      "explanation": "Ücret, net/brüt, AGİ ve kesinti gibi bordro bilgileri İş Yeri Kartında değil, 'Personel Kartı Girişi > Bordro Bilgileri' bölümünde girilir."
+    },
+    {
+      "question": "Bir personelin izinli ve raporlu olduğu günleri işlemek ve bordrosu hesaplanan bir bölümün muhasebe hesap kodlarını tanımlamak için sırasıyla hangi iki menü kullanılır?",
+      "options": [
+        "Personel > İş Yeri İşlemleri — Personel Listesi",
+        "Personel > Takvimli Puantaj İşlemleri — Entegrasyon Hesap Tanımları",
+        "Personel > Banka İşlemleri — Entegrasyon Fiş Girişi",
+        "Personel > Raporlar — Serbest Meslek Makbuzu Hesap Tanımları"
+      ],
+      "correctIndex": 1,
+      "explanation": "İzinli/raporlu günler 'Personel > Takvimli Puantaj İşlemleri'nden girilir; bölüm bazlı bordro entegrasyon hesapları ise 'Muhasebe > Muhasebe/Personel Entegrasyonu > Entegrasyon Hesap Tanımları'ndan yapılır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Ön Muhasebe paketinde yapılan fatura, kasa, banka ve çek-senet işlemlerinin Mali Müşavir paketine entegrasyon adımlarını sıraya diziniz.",
+      "items": [
+        "Tüm fatura, irsaliye, virman ve çek-senet bordrolarının 'Kaydet ve Tamamla (F2)' yapıldığını doğrula.",
+        "Muhasebe İşlemleri > Hesap Aktarımı ekranından dönemi ve yeni açılan alt hesapları seçip 'Aktar' butonuna tıkla.",
+        "Muhasebe İşlemleri > Muhasebeleşme ekranında tarih aralığını, hareket türlerini ve 'Kapalı Fatura' kutusunu işaretleyip Listele.",
+        "Hareketleri seç -> 'Fiş Bilgilerini Gir' -> 'Muhasebeleştir' butonuna bas ve sonucu 'MMP Muhasebe Fişi'nden kontrol et."
+      ],
+      "explanation": "Entegrasyon önce Hesap Aktarımı, ardından Muhasebeleşme ve son olarak MMP Muhasebe Fişi kontrolü sırasıyla yapılır."
+    },
+    {
+      "prompt": "Müşteri çekinin portföye alınıp ardından satıcıya ciro edilmesine kadar Çek-Senet programındaki işlem sırasını diziniz.",
+      "items": [
+        "Muhasebe İşlemleri > Hesap İşlemleri > Yeni Kayıt ekranından 101.001 (Portföy), 101.002 (Tahsilde), 101.003 (Ciro), 101.004 (Teminat) alt hesaplarını tanımla.",
+        "Çek-Senet İşlemleri > Diğer İşlemler > Çek-Senet Kod Tanımları ekranında 101 Müşteri Çekleri durumlarını ilgili 101.xxx alt hesaplarına eşle.",
+        "Çek-Senet Bordroları > Çek Giriş Bordrosu ile müşteriden alınan çeki 'Portföyde' durumunda kaydedip F2 (Kaydet ve Tamamla) yap.",
+        "Çek-Senet Bordroları > Çek İşlem Bordrosu (veya Toplu Çek Bordro İşlemleri) ekranında çekin durumunu 'Ciro Edildi' seçip satıcı cariye bağla ve F2 ile tamamla."
+      ],
+      "explanation": "Önce hesap kartları ve durum kodları kurulur, sonra Çek Giriş Bordrosu ile portföye alınır ve ciro işlemi Çek İşlem Bordrosundan yapılır."
+    },
+    {
+      "prompt": "Mali Müşavir Paketi Personel modülünde yeni bir çalışanın maaş bordrosunun hesaplanıp genel muhasebeye entegre edilme sırasını diziniz.",
+      "items": [
+        "Personel > İş Yeri İşlemleri > İş Yeri Kartı Girişi ile iş yerini (SGK No, Tehlike Sınıfı) ve bölümleri tanımla; gerekirse Banka Şube Tanımla.",
+        "Personel > Personel İşlemleri > Personel Kartı Girişi ekranında çalışanın kişisel, giriş, bordro ve yakın (AGİ) bilgilerini kaydet.",
+        "Personel > Takvimli Puantaj İşlemleri veya Bordro İşlemleri üzerinden izin/rapor günlerini işleyip Bordro Hesapla butonuna tıkla.",
+        "Muhasebe > Muhasebe/Personel Entegrasyonu > Entegrasyon Hesap Tanımları (bölüm bazlı 770/335/360/361/136) sonrası Entegrasyon Fiş Girişi > Fiş Oluştur yap."
+      ],
+      "explanation": "Önce iş yeri ve personel kartı açılır, sonra puantaj ve bordro hesaplanır, en son entegrasyon hesap tanımları yapılarak muhasebe fişi kesilir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Muhasebeleşmeyen Pembe Faturalar ve Eksik Kasa Kayıtları",
+      "scenario": "Bir ön muhasebe sorumlusu, ay içinde 20 adet satış faturası girmiştir. Fatura Listesine baktığında bunlardan 4 tanesinin pembe renkte olduğunu fark etmiş ama önemsemeden 'Muhasebe İşlemleri > Muhasebeleşme' ekranına geçmiştir. Ayrıca peşin kestiği 6 kapalı fatura için 'Kapalı Fatura' kutucuğunu işaretlemeden 'Muhasebeleştir' butonuna basmıştır.",
+      "question": "Bu iki ihmal sonucunda Mali Müşavir paketine aktarımda ne yaşanır?",
+      "options": [
+        "Tüm 20 fatura ve 6 kapalı faturanın kasa makbuzları eksiksiz muhasebeleşir",
+        "Pembe renkli 4 fatura (F2 yapılmadığı için) hiç muhasebeleşmez; 'Kapalı Fatura' kutusu işaretlenmediği için de kapalı faturalar muhasebeleştirmeye dâhil edilmez",
+        "Yalnızca pembe renkli 4 fatura muhasebeleşir, diğer 16 fatura silinir",
+        "Sistem otomatik olarak pembe faturaları F2 ile tamamlayıp KDV beyannamesine gönderir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Fatura listesinde pembe satırlar 'Kaydet ve Tamamla (F2)' yapılmadığını ve muhasebeleşmeyeceğini gösterir. Ayrıca Muhasebeleşme ekranında 'Kapalı Fatura' kutusu işaretlenmezse kapalı faturalar aktarıma dâhil edilmez."
+    },
+    {
+      "title": "Bordro Güncellemesi Sonrası Değişmeyen Net Maaş Vakası",
+      "scenario": "ABC Ticaret muhasebecisi, Temmuz 2021 bordrosunu hesapladıktan sonra çalışan AC'nin yeni doğan çocuğu için Personel Kartındaki 'Yakınlar' sekmesine çocuk bilgisini eklemiş (AGİ oranı artmış), ardından 'Bordro İşlemleri' ekranında 'Bordroları Sil' butonuna basıp çıkan uyarıda 'Puantajları Sil' seçeneğine tıklamadan bordroyu yeniden hesaplatmıştır. Yeni bordroda AGİ ve net maaşın hâlâ eski tutarda kaldığını görmüştür.",
+      "question": "Personel kartındaki değişikliğin yeni bordroya yansımamasının sebebi nedir?",
+      "options": [
+        "18 yaşından küçük çocuk için okul bilgisi girilmediği için AGİ uygulanmamıştır",
+        "Bordro silinirken açılan uyarı ekranında 'Puantajları Sil' butonuna tıklanmadan yeniden hesaplama yapıldığı için eski puantaj verileri korunmuştur",
+        "Banka Maaş Ödemeleri TXT dosyası henüz indirilmemiştir",
+        "İş Yeri Kartında tehlike sınıfı 3 olarak girilmiştir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Personel modülü kuralı gereği bordro hesaplandıktan sonra personel kartında değişiklik yapıldıysa, mutlaka 'Bordroları Sil' sonrası uyarı ekranında 'Puantajları Sil' tıklanarak bordro sıfırlanmalı ve ardından tekrar hesaplatılmalıdır."
+    },
+    {
+      "title": "Dengesiz Personel Entegrasyon Fişi Sorunu",
+      "scenario": "CD Ticaret'in Üretim bölümü Ağustos 2021 bordrosu hesaplandıktan sonra muhasebe elemanı 'Entegrasyon Hesap Tanımları' ekranında 770.01 Brüt Ücret, 770.03 SGK İşveren, 335.01 Net Ücret, 360.01 Gelir Vergisi ve 361.01 SGK İşçi kodlarını girmiş; ancak bordroda 45,54 TL hesaplanan 'Damga Vergisi' satırının hesap kodunu (360.02) yazmayı unutmuştur.",
+      "question": "Bu durumda 'Entegrasyon Fiş Girişi > Fiş Oluştur' yapıldığında program nasıl tepki verir?",
+      "options": [
+        "Damga vergisini otomatik olarak 770.01 Brüt Ücret hesabına ekler",
+        "Bordroda hesaplanmasına rağmen hesap kodu yazılmayan tutar olduğu için borç-alacak eşitliği bozulur ve sistem 'dengesiz fiş' uyarısı verir",
+        "Damga vergisini sıfır kabul edip net ücreti 45,54 TL artırır",
+        "Sadece Üretim bölümünü değil, tüm firmayı sunucudan siler"
+      ],
+      "correctIndex": 1,
+      "explanation": "Entegrasyon Hesap Tanımlarında bordroda tutar oluşan tüm kalemlerin alt hesap kodları eksiksiz tanımlanmalıdır; aksi hâlde borç ve alacak tutarı 45,54 TL farkla eşitsiz kalır ve sistem dengesiz fiş uyarısı verir."
+    }
+  ]
+}

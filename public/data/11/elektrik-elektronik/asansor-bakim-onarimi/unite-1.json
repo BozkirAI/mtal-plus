@@ -1,0 +1,350 @@
+{
+  "id": "11-elektrik-elektronik-asansor-bakim-onarimi-u1",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Asansör Bakım Onarımı",
+  "subjectSlug": "asansor-bakim-onarimi",
+  "branches": [
+    "asansor-sistemleri"
+  ],
+  "unitNumber": 1,
+  "title": "Asansör Bakım ve Onarım Hazırlığı",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Asansör Bakım Onarımı 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/ASANSÖR BAKIM ONARIMI-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "16-49",
+    "chapter": "1. Öğrenme Birimi: Asansör Bakım ve Onarım Hazırlığı"
+  },
+  "summaryCards": [
+    {
+      "heading": "Asansör Sistemlerinin Sınıflandırılması ve Elektrikli Asansörler",
+      "coreIdea": "Asansörler tahrik sistemine göre elektrikli (dişlili veya dişlisiz/MRL) ve hidrolik (1:1 direkt veya 2:1 endirekt) olarak sınıflandırılır.",
+      "detailedExplanation": "Asansör bakım ve onarımına başlamadan önce binadaki asansörün tahrik tipini ve bileşenlerini tanımak gerekir. Elektrikli asansörler sürtünme (tahrik) kasnağı üzerinden çelik halatlarla kabini ve karşı ağırlığı hareket ettirir. Dişli sistemli makine-motor gruplarında yüksek devirli AC motorun hızı sonsuz vida ve bronz dişli çarktan oluşan redüktörle düşürülür; üstte makine dairesi bulunur. Dişlisiz (gearless) sistemlerde ise kalıcı mıknatıslı senkron motor (PMSM) redüktörsüz olarak doğrudan tahrik kasnağını düşük devirde döndürür; kompakt olduğu için makine dairesiz (MRL - Machine Room-Less) asansörlerde kuyu içine monte edilir ve VVVF sürücü ile yüksek konfor ve enerji tasarrufu sağlar.",
+      "bulletPoints": [
+        "Elektrikli asansörler: Dişli redüktörlü (makine daireli) ve dişlisiz senkron motorlu (çoğunlukla MRL).",
+        "Karşı ağırlık, kabin ağırlığı ile beyan yükünün (Q) yaklaşık yarısının toplamına eşit seçilir: G_KA = G_kabin + 0,5 · Q.",
+        "Dişlisiz sistemlerde yağ sızıntısı ve dişli boşluğu olmadığı için sarsıntısız ve sessiz çalışma elde edilir.",
+        "Bakım öncesi asansörün proje dosyası, bakım defteri ve son periyodik muayene etiketi (kırmızı/sarı/mavi/yeşil) incelenmelidir."
+      ],
+      "examTip": "Makine dairesiz (MRL) asansörlerde genellikle dişlisiz (gearless) senkron motor kuyu üst boşluğuna yerleştirilir ve tüm kumanda VVVF frekans sürücüyle yapılır.",
+      "commonMistakes": [
+        "Dişlisiz makine grubunda redüktör yağ seviyesi aramak (dişlisiz motorlarda redüktör ve yağ yoktur).",
+        "Karşı ağırlık yükünün tam kabin + tam yük kadar olduğunu sanmak (yarım yük dengelenir)."
+      ],
+      "realWorldExample": "Modern konutlarda çatı katında makine dairesi alanı kazanmak için kuyu üstüne yerleştirilen dişlisiz MRL asansörler tercih edilir.",
+      "textDiagram": "Elektrikli Asansör:\n├── Dişlili (Redüktörlü): [AC Motor] ─► [Sonsuz Vida Redüktör] ─► [Tahrik Kasnağı] ─► [Halatlar]\n└── Dişlisiz (Gearless/MRL): [VVVF Sürücü] ─► [Senkron Motor + Kasnak] ─► [Halatlar]"
+    },
+    {
+      "heading": "Hidrolik Asansörler: Direkt (1:1) ve Endirekt (2:1) Sistemler",
+      "coreIdea": "Hidrolik asansörler elektrik motorunun sürdüğü pompa ve hidrolik silindir yardımıyla kabini aşağıdan veya yandan iter; iniş ise yerçekimi ve valf kontrolüyle gerçekleşir.",
+      "detailedExplanation": "Hidrolik asansörler genellikle alçak katlı binalarda, yüksek yük kapasiteli yük/araç asansörlerinde ve çatı üstünde makine dairesi yapılamayan yerlerde kullanılır. Karşı ağırlık bulunmadığı için tüm yük hidrolik silindir tarafından taşınır. Direkt tahrikli (1:1 askılı) sistemlerde kabin doğrudan hidrolik silindir pistonunun ucuna bağlanır; silindir hareketi ile kabin hareketi eşittir. Endirekt tahrikli (2:1 askılı) sistemlerde ise silindir ucundaki kasnaktan geçirilen çelik halatların bir ucu sabitlenip diğer ucu kabine bağlanır; böylece piston 1 birim yükseldiğinde kabin 2 birim yükselir. Hidrolik güç ünitesi çıkışta elektrik motoruyla yağ basarken, inişte motor çalışmaz ve yağ kontrol valfi üzerinden tanka döner.",
+      "bulletPoints": [
+        "Direkt (1:1) sistemde kabin stroku = piston stroku; endirekt (2:1) sistemde kabin stroku = 2 × piston stroku.",
+        "Endirekt (2:1) hidrolik asansörlerde halat gevşemesi ve halat kopmasına karşı kabinde mutlaka paraşüt fren tertibatı bulunur.",
+        "Hidrolik boru patlamasında kabinin düşmesini önlemek için silindir girişinde 'boru kırılma (patlama) valfi' yer alır.",
+        "Yukarı çıkışta pompa motoru çalışır; aşağı inişte motor çalışmaz, yalnızca iniş selenoid valfi açılır."
+      ],
+      "examTip": "2:1 endirekt hidrolik asansörlerde kabin hızı ve yolu, hidrolik piston hızı ve yolunun 2 katıdır; buna karşılık pistonun taşıdığı kuvvet kabin yükünün yaklaşık 2 katıdır.",
+      "commonMistakes": [
+        "Hidrolik asansörlerde iniş sırasında da pompa motorunun çalıştığını sanmak (iniş yerçekimi ve valf kontrolüyle yapılır).",
+        "Boru kırılma valfini normal kontrol valfiyle karıştırmak."
+      ],
+      "realWorldExample": "2 katlı bir oto galerisinde araç asansörü olarak 2:1 askılı yan pistonlu hidrolik asansör kullanılır; makine dairesi kuyu yanındaki küçük bir dolapta yer alır.",
+      "textDiagram": "Hidrolik Güç Ünitesi: [Tank] ──► [Pompa + Motor] ──► [Valf Bloğu] ──► [Boru Kırılma Valfi] ──► [Silindir]\n1:1 Direkt = Piston -> Kabin  |  2:1 Endirekt = Piston Kasnağı -> Halat -> Kabin"
+    },
+    {
+      "heading": "Asansör Bakımında İş Güvenliği ve Kişisel Koruyucu Donanım (KKD)",
+      "coreIdea": "Asansör kuyusu ve makine dairesi yüksekte çalışma, düşen cisim, sıkışma ve elektrik çarpması riskleri taşıdığı için KKD ve kilitleme-etiketleme (LOTO) kuralları eksiksiz uygulanır.",
+      "detailedExplanation": "Asansör bakım ve onarım işleri yüksek riskli teknik çalışmalar arasındadır. Teknisyen kuyu veya makine dairesine girmeden önce tüm kat kapılarına 'BAKIM VAR / ARIZALI' uyarı levhalarını asmalıdır. Zorunlu Kişisel Koruyucu Donanımlar (KKD) şunlardır: Düşen cisimlere karşı EN 397 standartlı Baret, metal/cam/yağ sıçramasına karşı Koruyucu Gözlük ve yüz siperliği, kesilme ve yağ/elektrik riskine uygun Eldiven, çelik burunlu ve kaymaz tabanlı İş Ayakkabısı, kuyu içi yüksekte çalışmalarda Paraşüt Tipi Emniyet Kemeri ve yaşam hattı bağlantısı. Bakım sırasında kabin üstüne çıkılacaksa mutlaka kabin üstü revizyon kutusundan 'Revizyon' konumuna alınır ve acil stop butonu kontrol edilir.",
+      "bulletPoints": [
+        "Temel KKD'ler: Baret, iş gözlüğü, koruyucu eldiven, çelik burunlu iş ayakkabısı, iş elbisesi, emniyet kemeri.",
+        "Bakım başlamadan önce katlara uyarı levhaları asılarak yolcuların kapıyı zorlaması veya asansörü çağırması önlenir.",
+        "Kabin üstüne çıkılırken kapı kilit kontağı açılarak kabinin kontrolsüz hareket etmediği test edilir (pit/kuyu üstü güvenlik adımları).",
+        "Elektrik panosu bakımında ana şalter kapatılıp kilitlenir (LOTO) ve gerilim yokluğu ölçülür."
+      ],
+      "examTip": "Asansör bakımına başlamadan önce yapılacak ilk iş: Uyarı levhalarını asmak, uygun KKD'leri giymek ve kabini/panoyu güvenli bakım (revizyon veya enerjisiz) durumuna almaktır.",
+      "commonMistakes": [
+        "Kabin üstüne çıkarken revizyon anahtarını açmadan yalnızca kapıyı açık tutarak çalışmaya çalışmak.",
+        "Emniyet kemerini yaşam hattı yerine hareketli kabin halatlarına veya ray konsoluna değil güvenli ankraja bağlamamak."
+      ],
+      "realWorldExample": "Teknisyen kabin üstü bakımına başlamadan önce kat kapısını açar, kapı kontağının devreyi kestiğini doğrular, revizyon anahtarını 'REV' konumuna alıp acil stopa basar ve baret/emniyet kemeriyle kabin üstüne geçer.",
+      "textDiagram": "Bakım Hazırlığı: [Uyarı Levhaları As] ─► [KKD Giy (Baret, Ayakkabı, Eldiven, Kemer)] ─► [Revizyon / LOTO] ─► [Güvenlik Kontağı Testi]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "MRL (Makine Dairesiz) Asansör",
+      "definition": "Tahrik motoru ve kumanda ekipmanlarının ayrı bir makine dairesi yerine doğrudan asansör kuyusu içine yerleştirildiği asansör sistemi."
+    },
+    {
+      "term": "Dişlisiz (Gearless) Motor",
+      "definition": "Redüktör dişli kutusu olmadan düşük devirde yüksek tork üreterek tahrik kasnağını doğrudan döndüren kalıcı mıknatıslı senkron motor."
+    },
+    {
+      "term": "Direkt / Endirekt Hidrolik (1:1 / 2:1)",
+      "definition": "Pistonun kabini doğrudan ittiği sistem 1:1 direkt; piston ucundaki kasnak ve halatla kabini 2 kat hızla hareket ettiren sistem 2:1 endirekttir."
+    },
+    {
+      "term": "Boru Kırılma Valfi",
+      "definition": "Hidrolik asansörlerde yağ hortumu veya borusu patladığında ani basınç/debi artışıyla silindir çıkışını kilitleyerek kabinin düşmesini önleyen güvenlik valfi."
+    },
+    {
+      "term": "KKD (Kişisel Koruyucu Donanım)",
+      "definition": "Bakım personelini düşme, darbe, elektrik ve kimyasal risklere karşı koruyan baret, iş ayakkabısı, eldiven, gözlük ve emniyet kemeri gibi ekipmanlar."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Dişlili ve dişlisiz asansör makine-motor grupları arasındaki temel fark nedir?",
+      "back": "Dişlili sistemde AC motorun hızı sonsuz vida redüktörle düşürülür; dişlisiz sistemde senkron motor redüktörsüz olarak doğrudan tahrik kasnağını döndürür."
+    },
+    {
+      "front": "2:1 endirekt tahrikli hidrolik asansörde piston 1 metre yükseldiğinde kabin kaç metre yükselir?",
+      "back": "2 metre yükselir (1:2 halat kasnak oranı nedeniyle kabin yolu piston yolunun 2 katıdır)."
+    },
+    {
+      "front": "Hidrolik asansörlerde aşağı iniş hareketi sırasında pompa motoru çalışır mı?",
+      "back": "Hayır; kabin kendi ağırlığıyla (yerçekimi) iner, yağ iniş selenoid valfi üzerinden tanka geri döner."
+    },
+    {
+      "front": "Asansör bakımında kullanılması zorunlu temel KKD'ler nelerdir?",
+      "back": "Baret, çelik burunlu kaymaz iş ayakkabısı, koruyucu gözlük, uygun iş eldiveni, iş elbisesi ve kuyu çalışmasında emniyet kemeri."
+    },
+    {
+      "front": "Asansör bakımına başlamadan önce kat kapılarına ne yapılmalıdır?",
+      "back": "'BAKIM VAR / ARIZALI' uyarı levhaları asılarak kullanıcıların kapıyı açması veya çağırması önlenmelidir."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Makine dairesiz (MRL) asansörlerde genellikle dişlisiz (gearless) senkron motorlar kuyu içine monte edilir.",
+      "isTrue": true,
+      "explanation": "Kompakt boyutlu dişlisiz motorlar kuyu üst boşluğuna sığdığı için ayrı makine dairesine gerek kalmaz."
+    },
+    {
+      "statement": "Hidrolik asansörlerde kabin aşağı inerken hidrolik pompa motoru tam güçle çalışır.",
+      "isTrue": false,
+      "explanation": "Pompa motoru yalnızca yukarı çıkışta çalışır; inişte yerçekimi ve iniş valfi kullanılır."
+    },
+    {
+      "statement": "2:1 endirekt tahrikli hidrolik asansörlerde halat kopmasına karşı kabinde paraşüt fren tertibatı bulunması zorunludur.",
+      "isTrue": true,
+      "explanation": "Kabin halatlarla asılı olduğu için halat kopması veya gevşemesine karşı paraşüt freni şarttır."
+    },
+    {
+      "statement": "Elektrikli asansörlerde karşı ağırlık kabin ağırlığının sıfır katına eşittir.",
+      "isTrue": false,
+      "explanation": "Karşı ağırlık, kabin ağırlığı + beyan yükünün yaklaşık %50'si kadar seçilerek motor yükünü dengeler."
+    },
+    {
+      "statement": "Asansör bakımında çelik burunlu iş ayakkabısı ve baret yalnızca montajda değil, rutin bakımda da gereklidir.",
+      "isTrue": true,
+      "explanation": "Kuyu ve makine dairesinde düşen parça ve ezilme riski her zaman mevcuttur."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Ayrı bir makine dairesi bulunmayan ve motorun kuyu içine konulduğu asansör tipine ____ (Machine Room-Less) asansör denir.",
+      "answer": "MRL",
+      "acceptableAnswers": [
+        "MRL",
+        "mrl",
+        "makine dairesiz"
+      ],
+      "hint": "3 harfli İngilizce kısaltma.",
+      "explanation": "MRL asansörler bina yüksekliğinden ve alandan tasarruf sağlar."
+    },
+    {
+      "prompt": "Hidrolik asansörlerde yağ borusu patladığında kabinin serbest düşmesini engelleyen valfe ____ valfi denir.",
+      "answer": "boru kırılma",
+      "acceptableAnswers": [
+        "boru kırılma",
+        "patlama",
+        "hortum patlama"
+      ],
+      "hint": "Silindir girişindeki emniyet valfi.",
+      "explanation": "Boru kırılma valfi aşırı dönüş akışında silindir ağzını kapatır."
+    },
+    {
+      "prompt": "Piston hareketi ile kabin hareketinin birbirine eşit olduğu hidrolik askı sistemine ____ (1:1) tahrikli sistem denir.",
+      "answer": "direkt",
+      "acceptableAnswers": [
+        "direkt",
+        "Direkt",
+        "doğrudan"
+      ],
+      "hint": "Kasnaksız doğrudan itme.",
+      "explanation": "1:1 direkt tahrikte piston kabine doğrudan bağlıdır."
+    },
+    {
+      "prompt": "Dişli sistemli asansör makinesinde motor devrini düşürmek için genellikle ____ vida ve bronz dişli çarktan oluşan redüktör kullanılır.",
+      "answer": "sonsuz",
+      "acceptableAnswers": [
+        "sonsuz",
+        "Sonsuz"
+      ],
+      "hint": "Yüksek çevrim oranlı ve geri kaçırmayan dişli.",
+      "explanation": "Sonsuz vida redüktörler sessiz ve yüksek redüksiyon oranı sağlar."
+    },
+    {
+      "prompt": "Asansör bakımına başlamadan önce kat kapılarına mutlaka ____ levhası asılmalıdır.",
+      "answer": "uyarı",
+      "acceptableAnswers": [
+        "uyarı",
+        "bakım",
+        "ikaz"
+      ],
+      "hint": "'Bakım Var' tabelası.",
+      "explanation": "Uyarı levhaları yolcuların kapıyı zorlamasını ve tehlikeyi önler."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Dişlisiz (Gearless) Motor",
+      "right": "Redüktörsüz, MRL asansörlerde kullanılır",
+      "hint": "Senkron motor"
+    },
+    {
+      "left": "1:1 Direkt Hidrolik",
+      "right": "Piston kabini doğrudan alttan/yandan iter",
+      "hint": "Halatsız hidrolik"
+    },
+    {
+      "left": "2:1 Endirekt Hidrolik",
+      "right": "Piston kasnağı halatla kabini 2 kat hareket ettirir",
+      "hint": "Halatlı hidrolik"
+    },
+    {
+      "left": "Boru Kırılma Valfi",
+      "right": "Hidrolik boru patlamasında kabini tutar",
+      "hint": "Silindir güvenlik valfi"
+    },
+    {
+      "left": "Baret ve Emniyet Kemeri",
+      "right": "Kuyu içi bakımda zorunlu KKD",
+      "hint": "Kişisel koruyucu donanım"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Dişli sistemli makine-motor grubuna sahip klasik elektrikli asansörde hız düşürme elemanı olarak ne kullanılır?",
+      "options": [
+        "Hidrolik silindir",
+        "Sonsuz vida ve dişli çarklı redüktör",
+        "Vantilatör kayışı",
+        "Boru kırılma valfi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dişli tahrikli asansörlerde sonsuz vida redüktör yüksek motor devrini kasnak devrine düşürür."
+    },
+    {
+      "question": "2:1 askılı endirekt hidrolik asansörde silindir pistonu 3 metre yukarı çıktığında kabin kaç metre yükselir?",
+      "options": [
+        "1,5 metre",
+        "3 metre",
+        "6 metre",
+        "9 metre"
+      ],
+      "correctIndex": 2,
+      "explanation": "2:1 palanga askısı nedeniyle kabin hareketi piston hareketinin 2 katıdır (3 × 2 = 6 m)."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi makine dairesiz (MRL) dişlisiz asansörlerin avantajlarından biri değildir?",
+      "options": [
+        "Çatı üstünde makine dairesi alanı gerektirmemesi",
+        "Redüktör yağı değişimi gerektirmemesi",
+        "Daha yüksek enerji verimliliği ve sürüş konforu",
+        "Karşı ağırlığa hiç ihtiyaç duymaması"
+      ],
+      "correctIndex": 3,
+      "explanation": "MRL elektrikli asansörlerde de sürtünme tahriki için karşı ağırlık bulunur; karşı ağırlığı olmayan sistem hidroliktir."
+    },
+    {
+      "question": "Hidrolik asansörlerde yağ borusu kırıldığında silindir çıkışını kapatarak kabinin düşmesini önleyen güvenlik elemanı hangisidir?",
+      "options": [
+        "Hız regülatörü",
+        "Boru kırılma (patlama) valfi",
+        "Sonsuz dişli",
+        "Kat kapısı kilidi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Boru kırılma valfi silindirden kontrolsüz yüksek yağ çıkışı olduğunda anında kapanır."
+    },
+    {
+      "question": "Asansör bakım teknisyeni makine dairesine ve kuyuya girmeden önce ilk olarak hangi güvenlik önlemini almalıdır?",
+      "options": [
+        "Kat kapılarına 'Bakım Var' uyarı levhalarını asıp uygun KKD'leri giymek",
+        "Kabin ışığını sökmek",
+        "Fren yaylarını gevşetmek",
+        "Yağ tankını boşaltmak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Uyarı levhaları ve KKD kullanımı her bakım işleminin ilk şartıdır."
+    },
+    {
+      "question": "Kabin ağırlığı 800 kg ve beyan yükü (kapasitesi) 600 kg olan elektrikli asansörün karşı ağırlığı yaklaşık kaç kg olmalıdır?",
+      "options": [
+        "600 kg",
+        "800 kg",
+        "1100 kg",
+        "1400 kg"
+      ],
+      "correctIndex": 2,
+      "explanation": "G_KA = G_kabin + 0,5 · Q = 800 + (0,5 · 600) = 800 + 300 = 1100 kg."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Asansör bakımına hazırlık adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Baret, iş ayakkabısı, eldiven, gözlük ve emniyet kemeri gibi KKD'leri giymek",
+        "Kat kapılarına 'Bakım / Arıza Var' uyarı levhalarını asmak",
+        "Kabin içindeki yolcuları tahliye edip kabini bakım/revizyon konumuna almak",
+        "Makine dairesi ve kuyu emniyet kontaklarını test ederek bakıma başlamak"
+      ],
+      "explanation": "KKD -> Uyarı levhaları -> Kabini boşaltıp revizyona alma -> Emniyet testi sırası izlenir."
+    },
+    {
+      "prompt": "Hidrolik asansörde kabinin yukarı çıkıp aşağı inme çalışma sırasını oluşturunuz.",
+      "items": [
+        "Elektrik motorunun hidrolik pompayı döndürerek tanktan yağ basması",
+        "Basınçlı yağın valf bloğu ve boru kırılma valfinden silindire girip kabini kaldırması",
+        "Kat hizasına gelince pompanın durması ve çekvalfin kabini katta tutması",
+        "İniş komutunda motor çalışmadan iniş selenoid valfinin açılarak yağı tanka döndürmesi"
+      ],
+      "explanation": "Çıkışta pompa basar, inişte pompa durur ve valf yağı tanka bırakır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "İnişte Motoru Çalışmayan Hidrolik Asansör",
+      "scenario": "3 katlı bir iş merkezindeki hidrolik asansörün bakımına giden yeni mezun teknisyen, asansör yukarı çıkarken makine dairesindeki motorun çalıştığını ancak aşağı inerken motorun hiç ses çıkarmadığını görüp motor kontaktörünün arızalı olduğunu düşünüyor.",
+      "question": "Deneyimli bakım ustası teknisyene durumu nasıl açıklamalıdır?",
+      "options": [
+        "Hidrolik asansörlerde kabin aşağı inerken yerçekimiyle iner, pompa motoru çalışmaz; yalnızca iniş valfi açılır ve yağ tanka döner",
+        "Motor ters dönmektedir",
+        "Boru kırılma valfi bozuktur",
+        "Karşı ağırlık eksiktir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hidrolik asansörlerde iniş hareketi için pompa çalıştırılmaz; valfin yağı tanka tahliye etmesi yeterlidir."
+    },
+    {
+      "title": "Dişlisiz MRL Asansörde Redüktör Yağı Arama",
+      "scenario": "Bakım listesinde 'yağ seviyesi kontrolü' maddesini gören stajyer, makine dairesiz (MRL) dişlisiz senkron motorlu asansörün kuyu üstündeki motorunda yağ dolum tapası bulamıyor.",
+      "question": "Bunun teknik sebebi nedir?",
+      "options": [
+        "Yağ tapası kabin altına gizlenmiştir",
+        "Dişlisiz (gearless) senkron motorlarda redüktör dişli kutusu bulunmadığından redüktör yağı da yoktur",
+        "Motor hidroliktir",
+        "Yağ tankı çatıdadır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gearless sistemlerde tahrik kasnağı doğrudan motor miline bağlıdır; dişli kutusu ve yağı yoktur."
+    }
+  ]
+}

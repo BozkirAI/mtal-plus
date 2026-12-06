@@ -1,0 +1,494 @@
+{
+  "id": "12-elektrik-elektronik-ac-motor-kumanda-ve-sarim-teknikleri-u12",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "AC Motor Kumanda ve Sarım Teknikleri",
+  "subjectSlug": "ac-motor-kumanda-ve-sarim-teknikleri",
+  "unitNumber": 12,
+  "title": "Alternatör Sarımı",
+  "estimatedMinutes": 30,
+  "sourceBook": {
+    "title": "AC Motor Kumanda ve Sarım Teknikleri 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/AC MOTOR KUMANDA VE SARIM TEKNİKLERİ_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "297-306",
+    "chapter": "12. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Alternatörün Çalışma Prensibi, Faraday Kanunu ve Temel Yapısı",
+      "coreIdea": "Alternatör, mekanik enerjiyi Faraday'ın elektromanyetik indüksiyon kanununa göre sinüsoidal alternatif elektrik enerjisine dönüştüren; kutupların oluştuğu rotor ile gerilimin indüklendiği statordan oluşan elektrik makinesidir.",
+      "detailedExplanation": "Bir tahrik aracı (su türbini, buhar türbini, dizel motor veya araç motoru kayışı gibi) aracılığıyla sağlanan mekanik enerjiyi elektrik enerjisine dönüştüren ve çıkışında alternatif akım (AC) üreten elektrik makinesine alternatör denir. Alternatörlerde elektrik enerjisinin elde edilmesi Faraday Kanunu ile açıklanır. Faraday Kanunu'na göre sabit bir manyetik alan içerisinde bir iletken hareket ettirilirse veya iletken sabit tutulup manyetik alan hareket ettirilirse iletken uçlarında bir elektromotor kuvvet (gerilim) indüklenir. Alternatör temel olarak rotor ve stator olmak üzere iki ana kısımdan meydana gelir. Rotor, manyetik kutupların oluşturulduğu dönen kısımdır; stator ise içerisinde iletken bobinlerin yer aldığı ve alternatif akımın elde edildiği sabit kısımdır. Çalışma sırasında tahrik sistemi tarafından döndürülen rotorun manyetik kutup alanı stator oluklarındaki sabit sargıları sürekli olarak keser ve bu sargılarda zamana bağlı değişen gerilim indüklenir. Üretilen alternatif gerilimin tam sinüsoidal biçimde olabilmesi için bir kutup altındaki bir faza ait bobin tek bir oluğa yığılmaz; dağıtılmış sargı tekniğiyle o kutup bölgesindeki ilgili oluklara eşit biçimde dağıtılır. İndüklenen alternatif gerilimin frekansı rotor devir sayısı n ve kutup çifti sayısı p ile f = (n · p) / 60 bağıntısıyla doğrudan ilişkilidir.",
+      "bulletPoints": [
+        "Alternatör mekanik enerjiyi sinüsoidal alternatif akım (AC) elektrik enerjisine dönüştürür.",
+        "Çalışma prensibi Faraday'ın elektromanyetik indüksiyon kanununa dayanır.",
+        "İki ana yapısal kısımdan oluşur: manyetik kutupları taşıyan rotor ve AC gerilimin indüklendiği stator.",
+        "Tam sinüsoidal dalga biçimi elde etmek için bir faza ait bobinler bir kutup altındaki oluklara eşit dağıtılır.",
+        "Üretilen frekans f = (n · p) / 60 formülüyle devir sayısı ve kutup çifti sayısına bağlıdır."
+      ],
+      "examTip": "Alternatörde kutupların ROTORDA oluşturulduğunu, alternatif akımın ise STATOR sargılarından alındığını unutma; ayrıca Faraday Kanunu tanımını eksiksiz bil.",
+      "commonMistakes": [
+        "Alternatörün elektrik enerjisini mekanik enerjiye dönüştürdüğünü yazmak (bu motorun görevidir; alternatör mekaniği elektriğe çevirir).",
+        "Alternatif akımın rotordan, uyartımın statordan alındığını sanmak (standart döner kutuplu alternatörlerde kutup rotorda, AC çıkış statordadır).",
+        "Üretilen gerilimin kare dalga veya doğru akım olduğunu düşünmek (stator çıkışında sinüsoidal AC üretilir)."
+      ],
+      "realWorldExample": "Bir dizel jeneratör setinde dizel motor 4 kutuplu (p = 2) alternatör rotorunu 1500 devir/dakika hızla döndürdüğünde stator sargılarında f = (1500 · 2) / 60 = 50 Hz frekanslı şebeke gerilimi üretilir.",
+      "textDiagram": "  [ Tahrik Sistemi ] ===(Mekanik Enerji)===> [ ROTOR (DC Uyartım / Mıknatıs -> N-S Kutuplar) ]\n                                                              |\n                                                 Dönen Manyetik Alan (Faraday)\n                                                              v\n                                             [ STATOR SARGILARI (3 Faz, 120° Farklı) ]\n                                                              |\n                                                              v\n                                                Sinüsoidal AC Çıkış (L1, L2, L3, N)"
+    },
+    {
+      "heading": "Rotor Uyartımı, Yıldız Bağlantı ve Doğrultucu Diyot İlişkisi",
+      "coreIdea": "Alternatör rotorunda kutuplar doğru akım (DC) uyartımıyla veya küçük güçlü makinelerde sabit mıknatısla oluşturulur; üç fazlı stator sargıları çoğunlukla yıldız bağlanarak nötr hattı çıkarılır ve DC gereken sistemlerde diyot doğrultucu köprüsüne aktarılır.",
+      "detailedExplanation": "Alternatör rotorunda manyetik kutup alanı iki temel yöntemle elde edilir. Büyük ve orta güçlü alternatörlerde rotor uyartım sargılarına bilezik-fırça düzeni veya fırçasız uyartım sistemi üzerinden doğru akım (DC) verilerek güçlü N ve S elektromıknatıs kutupları oluşturulur; uyartım akımı değiştirilerek çıkış geriliminin genliği kolayca regüle edilebilir. Küçük güçlü alternatörlerde ise rotor kutuplanması doğrudan sabit mıknatıs kullanılarak yapılır; bu yapı sade olmakla birlikte düşük güçlerle sınırlıdır. Üç fazlı alternatörün statorunda her fazın bobin grupları 120° elektriksel faz farkıyla yerleştirilir. Aynı faza ait ardışık bobinler seri bağlanarak faz sargısını oluşturur. Üç faz sargısının çıkış uçları (U2-V2-W2) tek bir ortak noktada birleştirilerek yıldız (Y) bağlantı yapılır ve bu yıldız birleşim noktasından nötr (N) hattı dışarı çıkarılır. Böylece hem faz-nötr (230 V) hem faz-faz (400 V) gerilim elde edilebilir. Otomotiv ve akü şarj sistemleri gibi doğru akım (DC) gerektiren uygulamalarda ise yıldız bağlı üç fazlı statorun çıkış uçları (U, V, W) altı diyotlu üç fazlı tam dalga doğrultucu (diyot tablası) köprüsüne bağlanarak üretilen üç fazlı sinüsoidal AC gerilim düşük dalgalılıklı DC gerilime dönüştürülür ve gerilim regülatörüyle rotor uyartım akımı denetlenir.",
+      "bulletPoints": [
+        "Rotorda kutup oluşturmak için büyük/orta güçlerde DC uyartım akımı, küçük güçlerde sabit mıknatıs kullanılır.",
+        "Üç fazlı alternatörde faz sargıları birbirine göre 120° elektriksel faz farkıyla yerleştirilir.",
+        "Faz bobin gruplarının çıkış uçlarının birleştirilmesiyle yıldız bağlantı kurulur ve bu noktadan nötr hattı alınır.",
+        "DC çıkış istenen araç/şarj alternatörlerinde 3 fazlı stator uçları 6 diyotlu doğrultucu köprüsüne bağlanır.",
+        "Uyartım akımının regülasyonu, değişken devir ve yük altında çıkış geriliminin sabit kalmasını sağlar."
+      ],
+      "examTip": "Yıldız bağlantı noktasından 'nötr' hattının çıkarıldığını, üç faz arasındaki faz farkının '120°' olduğunu ve sabit mıknatıslı rotorların yalnızca 'küçük güçlü' alternatörlerde kullanıldığını mutlaka bil.",
+      "commonMistakes": [
+        "Üçgen bağlantıda nötr noktası çıkarılabileceğini düşünmek (nötr hattı yıldız bağlantı merkezinden alınır).",
+        "Rotor uyartım sargısına alternatif akım (AC) verildiğini sanmak (sabit kutup için DC uyartım gerekir).",
+        "Üç fazlı alternatör faz farkını bir fazlı yardımcı sargılı motorla karıştırıp 90° yazmak (üç fazda 120°'dir)."
+      ],
+      "realWorldExample": "Bir otomobil alternatöründe motor kayışı rotoru döndürür, statorun yıldız bağlı üç faz sargısında üretilen AC gerilim arka kapaktaki 6 diyotlu doğrultucu köprüsünden geçerek 12 V aküyü şarj etmek için yaklaşık 14,2 V DC çıkış verir.",
+      "textDiagram": "        Yıldız (Y) Stator Bağlantısı                  3 Fazlı Diyot Doğrultucu (DC Çıkışlı Tip)\n\n             L1 (U1)                                    +----|>|----+----|>|----+----|>|----+---> (+ DC)\n               |                                        |    D1     |    D3     |    D5     |\n             [Faz 1]                                   U1          V1          W1           |\n               |                                    [Yıldız Stator Sargıları (U-V-W)]       |\n               +--- N (Nötr)                            |           |           |           |\n              / \\                                       +----|<|----+----|<|----+----|<|----+---> (- DC)\n        [Faz 2] [Faz 3]                                      D4          D6          D2\n          /       \\\n      L2 (V1)   L3 (W1)      (Fazlar arası: 120°)"
+    },
+    {
+      "heading": "Alternatör Stator Sarımı Öncesi Hazırlıklar ve Oluk Yalıtımı",
+      "coreIdea": "Alternatör stator sarımına geçmeden önce statorun mekanik hasar ve eski sargı kalıntılarından tamamen temizlenmesi, uygun malzeme seçimi yapılması ve tüm oyukların polyester presbantla eksiksiz yalıtılması gerekir.",
+      "detailedExplanation": "Alternatör statorunun yeniden sarımında elektriksel dayanıklılık ve uzun ömür, büyük ölçüde sarım öncesi hazırlık kalitesine bağlıdır. Sarıma başlamadan önce stator oyukları eski yanmış tel parçaları, vernik artıkları, metal çapakları ve tozdan özenle temizlenir. Stator sac paketinde eğilme, ezilme, yanık sac birleşmesi veya gövde çatlağı gibi herhangi bir hasar bulunmaması kontrol edilir; kalıntı ya da keskin çapak kalması yeni bobin emayesini çizerek kısa devreye ve gövde kaçağına yol açar. Uygun stator seçimi ve fiziki/elektriksel ön kontroller tamamlandıktan sonra malzeme hazırlığına geçilir. MEB 12.1 uygulamasında 24 oyuklu stator sarımı için polyester presbant, 4,8 mm makaron, avometre ile pense ve tornavida kullanılır. Stator oluklarının sargılardan güvenle yalıtılması için polyester presbant oluk uzunluğuna ve kesitine uygun ölçülerde kesilir, iki ucundan kıvrılarak (katlanarak) oluklara tam oturacak biçimde yerleştirilir. Çift katmanlı sarım yapılacaksa aynı oluk içinde üst üste gelecek bobin kenarları arasına da ara yalıtkan (kama/ara presbant) hazırlanır. İSG kuralları gereği kişisel koruyucu donanımlar giyilir, teknik dokümanlar incelenir ve çalışma alanı düzenli tutulur.",
+      "bulletPoints": [
+        "Sarımdan önce stator oluklarında eski sargı kalıntısı, vernik artığı ve fiziksel hasar olmamalıdır.",
+        "Stator oyuklarının yalıtımı oluk ölçülerine göre kesilip katlanan polyester presbant ile yapılır.",
+        "Bobin ekleri ve faz çıkış iletkenleri 4,8 mm makaron kullanılarak izole edilir.",
+        "Çift katmanlı sarımda aynı oluktaki alt ve üst bobin katmanları arasına da yalıtım konur.",
+        "Her faz yerleştirildikten sonra giriş ve çıkış iletken uçları karışıklığı önlemek için hemen etiketlenir."
+      ],
+      "examTip": "Stator oyuk yalıtımında kullanılan yalıtkan malzemenin 'presbant (polyester presbant)' olduğu boşluk doldurma ve çoktan seçmeli sorularda sıkça karşımıza çıkar.",
+      "commonMistakes": [
+        "Eski vernik ve çapakları temizlemeden presbant yerleştirmek (presbant yırtılabilir ve şase oluşur).",
+        "Faz bobinlerinin giriş-çıkış uçlarını yerleştirdikten hemen sonra isimlendirmemek (yıldız bağlantıda fazlar karışır).",
+        "Oluk giriş kenarlarında presbandı katlamadan bırakarak çekme sırasında kaymasına neden olmak."
+      ],
+      "realWorldExample": "24 oyuklu bir alternatör statoru sarılırken her oluğun içine yerleştirilen polyester presbant, stator sacından iki yandan 3-4 mm taşacak biçimde katlanır; böylece bobin başları şekillendirilirken emaye tel sac köşesine değmez.",
+      "textDiagram": "  Stator Oluk Kesiti (Presbant Yalıtımlı):\n\n       Stator Sac Dişi      Presbant Kapağı      Stator Sac Dişi\n      +---------------+    +---------------+    +---------------+\n      |               |    |  Üst Bobin    |    |               |\n      |               | || |---------------| || |               |\n      |               | || | Ara Yalıtkan  | || |               |\n      |               | || |---------------| || |               |\n      |               | || |  Alt Bobin    | || |               |\n      |               | \\==+===============+==/ |               |\n      +---------------+    Polyester Presbant   +---------------+"
+    },
+    {
+      "heading": "Alternatör Stator Sarım Hesaplamaları (X=24, 2p=4, m=3 Örneği)",
+      "coreIdea": "Üç fazlı alternatör stator sarım şemasını çizmek için toplam oluk sayısı X, kutup sayısı 2p ve faz sayısı m kullanılarak bobin sayısı n, oyuk adımı Yx, faz başına oluk dağılımı ve oluklar arası elektriksel açı α hesaplanır.",
+      "detailedExplanation": "Alternatör stator sarımının doğru ve dengeli yapılabilmesi için sarıma başlamadan önce stator sarım parametreleri hesaplanır. Kullanılan temel değişkenler: X = toplam stator oyuk sayısı, 2p = toplam kutup sayısı (p = kutup çifti sayısı), m = faz sayısı, Yx = bir kutup altındaki oyuk sayısı (oyuk/kutup adımı), α = ardışık iki oluk arasındaki elektriksel açı ve n = bir kutup altında bir faza ait bobin (oyuk) sayısıdır. Temel formüller şöyledir: Bir kutup altındaki oyuk sayısı (kutup adımı) Yx = X / 2p, bir kutup altında bir faz bobin sayısı n = X / (2p · m), bir kutup çiftinde bir faza ait oyuk sayısı c = X / (p · m) ve oluk başına düşen elektriksel açı α = 180° / Yx (aynı zamanda α = (360° · p) / X). MEB kitabındaki Örnek-1'de verilen X = 24 oluklu, 2p = 4 kutuplu (p = 2), m = 3 fazlı stator için hesaplama adım adım şöyledir: Bir kutup altındaki bir faz bobin sayısı n = 24 / (4 · 3) = 2; oyuk adımı (bir kutup altındaki oyuk sayısı) Yx = 24 / 4 = 6 oluk; bir kutup çifti altındaki bir faza ait oyuk sayısı c = 24 / (2 · 3) = 4; oluk başına düşen elektriksel açı α = 180° / 6 = 30°. Kitabın değerlendirme sorusundaki X = 12, 2P = 4 (P = 2), m = 3 örneğinde ise c = 12 / (2 · 3) = 2 olarak bulunur. Bu değerler, fazların hangi oluklardan başlatılacağını ve bobin adımlarının ne olacağını kesinleştirir.",
+      "bulletPoints": [
+        "Bir faz bobin sayısı (kutup ve faz başına oyuk): n = X / (2p · m) -> 24 / (4 · 3) = 2.",
+        "Oyuk (kutup) adımı: Yx = X / 2p -> 24 / 4 = 6 oluk (180° elektriksel açıya karşılık gelir).",
+        "Bir kutup çiftinde bir faza ait oyuk sayısı: c = X / (p · m) -> 24 / (2 · 3) = 4.",
+        "Oluk başına düşen elektriksel açı: α = 180° / Yx = 180° / 6 = 30°.",
+        "Fazlar arası 120° mesafe için oluk kaydırması: 120° / α = 120° / 30° = 4 oluktur."
+      ],
+      "examTip": "Bir kutup her zaman 180° elektriksel açıya eşittir! Bu yüzden Yx (bir kutuptaki oluk sayısı) bulunduktan sonra α = 180° / Yx bağıntısı hiç şaşmaz: Yx = 6 ise α = 30°, Yx = 3 ise α = 60°.",
+      "commonMistakes": [
+        "α = 180° / Yx formülünde 180° yerine 360° yazmak (360° bir kutup çiftine yani 2·Yx oluğa karşılık gelir).",
+        "2p (toplam kutup sayısı) ile p (kutup çifti sayısı) değerlerini formüllerde karıştırmak.",
+        "120° faz farkını oluk sayısına çevirmeden doğrudan 2. fazı 2. oluktan başlatmak (α=30° iken 1 + 4 = 5. oluk olmalıdır)."
+      ],
+      "realWorldExample": "X = 24, 2p = 4, m = 3 alternatör statorunda Yx = 6 ve α = 30° bulunduğundan 1. faz 1. oluktan başlatılır, 2. faz 120° / 30° = 4 oluk ilerideki 5. oluktan, 3. faz ise bir 4 oluk daha ilerideki 9. oluktan başlatılarak tam simetrik üç faz gerilimi üretilir.",
+      "textDiagram": "  X = 24, 2p = 4 (p = 2), m = 3 Alternatör Stator Hesap Özeti\n  +---------------------------------------------------------------+\n  |  Bir faz bobin sayısı  :  n  = X / (2p·m) = 24 / (4·3) = 2    |\n  |  Oyuk (kutup) adımı    :  Yx = X / 2p     = 24 / 4     = 6    |\n  |  Oluk başına açı       :  α  = 180° / Yx  = 180° / 6   = 30°  |\n  |  120° Faz Kaydırması   :  120° / 30°      = 4 oluk            |\n  |  Faz Başlangıç Olukları:  L1 -> 1. oluk | L2 -> 5. | L3 -> 9. |\n  +---------------------------------------------------------------+"
+    },
+    {
+      "heading": "Üç Fazlı Alternatör Sargı Yerleşimi, 120° Faz Farkı ve Bağlantı Şeması",
+      "coreIdea": "24 oluklu 4 kutuplu çift katmanlı üç fazlı alternatör statorunda bobinler 120° faz farkıyla yerleştirilir; her fazın kutup bobin grupları çıkış-çıkışa, giriş-girişe seri bağlanır ve üç fazın çıkışları yıldız bağlanarak nötr çıkarılır.",
+      "detailedExplanation": "Sarım hesaplamaları tamamlandıktan sonra 24 oluklu, 4 kutuplu ve üç fazlı alternatörün stator sargı ve bağlantı çizimi belirli bir sıra ile oluşturulur. İlk olarak 24 oyuk çift katmanlı (her olukta bir alt kenar ve bir üst kenar bulunacak biçimde) çizilir. Birinci faza ait bobin grupları n = 2 (her kutup altında 2 oluk) ve Yx = 6 adımı esas alınarak 1. oluktan itibaren yerleştirilir. Ardışık kutupların zıt manyetik kutuplanma (N-S-N-S) göstermesi için aynı faza ait bobin gruplarının bağlantıları çıkış-çıkışa, ardından giriş-girişe olacak şekilde seri bağlanır. Birinci faz tamamlandıktan sonra ikinci ve üçüncü faz bobin grupları da aynı yöntemle çizilir ve statora yerleştirilir. Fazlar arasındaki 120° elektriksel faz farkını sağlamak için oluk başına açı (α = 30°) kullanılır: 120° / 30° = 4 oluk kaydırma ile U fazı (1. faz) 1. oluktan, V fazı (2. faz) 5. oluktan ve W fazı (3. faz) 9. oluktan başlatılır ve her fazın giriş-çıkış uçları (U1-U2, V1-V2, W1-W2) iletkenler üzerine açıkça yazılır. Son aşamada her fazın seri bağlı bobin gruplarının çıkış uçları (U2, V2, W2) birleştirilerek yıldız bağlantı yapılır ve bu ortak birleşim noktasından nötr (N) hattı çıkarılır. Atölyede 12.1 uygulaması gerçekleştirildikten sonra öğretmen gözetiminde alternatörün çalışma ve gerilim üretme testi yapılır.",
+      "bulletPoints": [
+        "Örnek 24 oluklu 4 kutuplu statorda oyuklar çift katmanlı olarak çizilir ve sarılır.",
+        "Bir fazın bobin grupları ardışık kutuplar için çıkış-çıkışa, giriş-girişe seri bağlanır.",
+        "α = 30° iken 120° faz farkı için faz girişleri 1., 5. ve 9. oluklardan (4'er oluk arayla) çıkarılır.",
+        "Atölye uygulamasında her faz yerleştirildikten hemen sonra giriş-çıkış uçları etiketlenir.",
+        "Seri bağlı üç faz grubunun çıkış uçları yıldız bağlanır ve birleşim noktasından nötr hattı çıkarılır."
+      ],
+      "examTip": "Çizim ve atölye sıralamasını unutma: Önce çift katmanlı oluklar ve 1. faz -> sonra 2. ve 3. fazlar -> 120° yer tespiti ve isimlendirme -> faz içi seri bağlantı -> çıkışların yıldız bağlantısı ve nötr hattı.",
+      "commonMistakes": [
+        "Yıldız bağlantıda iki fazın çıkışını bir fazın girişiyle birleştirerek faz dengesizliğine (120° yerine 60° faz kaymasına) yol açmak.",
+        "Aynı faza ait bobin gruplarını paralel bağlamak (gerilim yarıya düşer veya dolaşım akımı doğar).",
+        "Faz uçlarını isimlendirmeden tüm fazları sarıp sonradan klemens bağlantısı yapmaya çalışmak."
+      ],
+      "realWorldExample": "Üç fazlı 24 oluklu bir alternatörde U2, V2 ve W2 uçları tek bir izoleli bağlantı noktasında birleştirilip nötr çıkarıldığında, L1-N, L2-N ve L3-N arasında eşit genlikte ve aralarında tam 120° açı bulunan üç sinüsoidal gerilim ölçülür.",
+      "textDiagram": "  24 Oluklu 3 Fazlı Alternatör 120° Faz Giriş Dizilimi (α = 30°):\n  Oluk:  1   2   3   4   5   6   7   8   9  10  11  12  ...\n  Faz : [U] [U] (W') (W')[V] [V] (U')(U')[W] [W] (V')(V') ...\n         ^               ^               ^\n        U1 (0°)         V1 (120°)       W1 (240°)\n\n  Çıkış Bağlantısı:  U2 ----+---- V2 ----+---- W2  ===>  N (Nötr Hattı)"
+    },
+    {
+      "heading": "Alternatör Arızaları, Belirtileri, Teşhis ve Bakım Yöntemleri",
+      "coreIdea": "Alternatörlerde en sık karşılaşılan üç temel arıza belirtisi sesli çalışma, aşırı ısınma ve gerilim elde edilememesidir; her belirti rulman, yük dengesi, soğutma veya sargı kopukluk/kısa devre kontrolleriyle sistematik olarak giderilir.",
+      "detailedExplanation": "Diğer tüm elektrik makineleri gibi alternatörler de mekanik sürtünme, elektriksel yüklenme ve çevresel etkiler nedeniyle düzenli bakım ve arıza teşhisine ihtiyaç duyar. MEB ders kitabındaki Tablo 12.1'e göre alternatörlerde karşılaşılan üç ana arıza durumu ve çözüm adımları şunlardır: (1) Alternatör sesli çalışıyorsa ilk olarak rulmanlar kontrol edilir, aşınma veya boşluk varsa rulmanlar değiştirilir; ayrıca alternatör rotorunu döndüren tahrik sistemi (kayış, kasnak, kaplin veya motor bağlantısı) incelenerek mekanik arıza giderilir. (2) Alternatör aşırı ısınıyorsa öncelikle çekilen yük kontrol edilir; üç faz arasında dengesiz yükleme varsa alternatörün etiket değerlerine bakılarak faz yükleri dengelenir. Ardından soğutma sistemi (fan ve hava kanalları) temizlenir, stator/rotor sargılarında kısa devre olup olmadığı ölçülür ve sürtünmeye yol açabilecek rulman yatakları kontrol edilir. (3) Alternatörde hiç gerilim elde edilemiyorsa stator ve rotor sargılarının kopukluk (açık devre) durumu ile kısa devre durumu avometre/ohmmetre yardımıyla kontrol edilir; uyartımlı tiplerde rotor DC uyartım devresi ve bağlantıları da gözden geçirilir. Bu sistematik kontrol yaklaşımı, gereksiz parça sökümünü önler ve arızanın kök nedenine hızlıca ulaşılmasını sağlar.",
+      "bulletPoints": [
+        "Sesli çalışma -> Rulmanların kontrol edilip değiştirilmesi ve rotoru tahrik eden sistemin kontrolü.",
+        "Aşırı ısınma -> Yük ve dengesiz yük kontrolü (etiket değerine göre), soğutma temizliği, sargı kısa devre ve rulman yatağı kontrolü.",
+        "Gerilim üretilmemesi -> Stator ve rotor sargılarında kopukluk ve kısa devre kontrollerinin yapılması.",
+        "Etiket değerinin üzerinde veya fazlar arasında dengesiz yükleme alternatörün aşırı ısınmasına yol açar.",
+        "Bakım sırasında tozlu soğutma kanallarının temizlenmesi ve rulman kontrolü arızaları önler."
+      ],
+      "examTip": "Tablo 12.1'deki üç arıza-çözüm eşleştirmesini net ayır: Sesli çalışma = rulman + tahrik sistemi; Isınma = dengesiz yük + soğutma + sargı kısa devresi + rulman yatakları; Gerilim yok = stator/rotor sargı kopukluk ve kısa devresi.",
+      "commonMistakes": [
+        "Alternatörde gerilim çıkmadığında yalnızca statoru kontrol edip rotor uyartım sargısının kopukluğunu kontrol etmeyi unutmak.",
+        "Aşırı ısınma durumunda yalnızca soğutma fanına bakıp fazlar arası dengesiz yükü ve etiket akımını gözden kaçırmak.",
+        "Sesli çalışan alternatörü rulman değişimi yapmadan çalıştırmaya devam ederek rotorun statora sürtmesine yol açmak."
+      ],
+      "realWorldExample": "Bir işletmenin yedek jeneratör alternatörü çalışırken aşırı ısınıyorsa teknisyen önce pens ampermetre ile L1, L2, L3 faz akımlarını ölçer; yükün büyük kısmının tek faza bağlandığını tespit edip fazları etiket akımına göre dengelediğinde sıcaklık normale döner.",
+      "textDiagram": "  ALTERNATÖR ARIZA TEŞHİS AKIŞI (MEB Tablo 12.1)\n  +------------------------+----------------------------------------------------+\n  | Belirti                | Yapılacak Kontroller ve Çözümler                   |\n  +------------------------+----------------------------------------------------+\n  | 1. Sesli Çalışma       | -> Rulman kontrolü/değişimi + Tahrik sistemi       |\n  | 2. Aşırı Isınma        | -> Yük/Dengesiz yük + Soğutma + Kısa devre + Yatak |\n  | 3. Gerilim Yok         | -> Stator & Rotor sargısı kopukluk / kısa devre    |\n  +------------------------+----------------------------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Alternatör",
+      "definition": "Bir tahrik sonucunda elde edilen mekanik enerjiyi sinüsoidal alternatif akım (AC) elektrik enerjisine dönüştüren elektrik makinesidir.",
+      "note": "Rotor ve stator olmak üzere iki ana kısımdan oluşur."
+    },
+    {
+      "term": "Faraday Kanunu",
+      "definition": "Sabit bir manyetik alan içinde bir iletken hareket ettirildiğinde ya da iletken sabit tutulup manyetik alan hareket ettirildiğinde iletken üzerinde gerilim indükleneceğini ifade eden temel elektromanyetizma yasasıdır.",
+      "note": "Alternatif akım üretiminin fiziksel temelidir."
+    },
+    {
+      "term": "Rotor (Alternatör)",
+      "definition": "Alternatörde doğru akım uyartımıyla veya küçük güçlerde sabit mıknatıs kullanılarak manyetik kutupların oluşturulduğu dönen parçadır.",
+      "note": "Bir tahrik aracıyla döndürülerek stator sargılarını kesen hareketli alanı üretir."
+    },
+    {
+      "term": "Stator (Alternatör)",
+      "definition": "Alternatörde aralarında 120° faz farkı bulunan üç faz sargılarının yerleştirildiği ve alternatif gerilimin elde edildiği sabit parçadır.",
+      "note": "Oyukları sarım öncesi polyester presbant ile yalıtılır."
+    },
+    {
+      "term": "Yıldız Bağlantı",
+      "definition": "Üç fazlı alternatör statorundaki faz bobin gruplarının çıkış uçlarının tek bir ortak noktada birleştirilmesiyle oluşturulan bağlantı şeklidir.",
+      "note": "Yıldız birleşim noktasından nötr (N) hattı çıkarılır."
+    },
+    {
+      "term": "Oyuk Adımı (Yx)",
+      "definition": "Bir kutup altında bulunan toplam stator oyuğu sayısını ifade eden ve Yx = X / 2p formülüyle hesaplanan sarım parametresidir.",
+      "note": "Bir kutup 180° olduğundan oluk başına açı α = 180° / Yx ile bulunur."
+    },
+    {
+      "term": "Dengesiz Yük",
+      "definition": "Üç fazlı bir alternatörün fazlarından (L1, L2, L3) birbirinden farklı büyüklükte akımlar çekilmesi durumudur.",
+      "note": "Alternatörün aşırı ısınmasına ve verim kaybına neden olur."
+    },
+    {
+      "term": "Doğrultucu Köprü (Diyot Tablası)",
+      "definition": "DC çıkış gerektiren alternatörlerde üç fazlı stator sargılarından elde edilen alternatif akımı doğru akıma çeviren altı diyotlu yarı iletken devredir.",
+      "note": "Araç alternatörlerinde akü şarjı için kullanılır."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Alternatörün tanımı nedir ve hangi enerjiyi hangi enerjiye dönüştürür?",
+      "back": "Bir tahrik sonucu oluşan mekanik enerjiyi alternatif akım (AC) elektrik enerjisine dönüştüren elektrik makinesidir.",
+      "hint": "Motorun tersi yönde enerji dönüşümü yapar.",
+      "tag": "Temel Kavram"
+    },
+    {
+      "front": "Alternatörde üretilen gerilimin tam sinüsoidal olması için stator sargısı nasıl yerleştirilir?",
+      "back": "Bir kutup altındaki bir faza ait bobin dağıtılır ve ilgili her oluğa eşit olarak yerleştirilir.",
+      "hint": "Tek oluğa yığmak yerine dağıtılmış sargı kullanılır.",
+      "tag": "Sargı Tekniği"
+    },
+    {
+      "front": "Alternatörün iki ana kısmı nedir ve hangisinde kutup, hangisinde AC oluşur?",
+      "back": "Rotor ve stator. Rotorda manyetik kutuplar oluşur; statorda alternatif akım elde edilir.",
+      "hint": "Dönen kısım manyetik alanı, sabit kısım gerilimi taşır.",
+      "tag": "Yapı"
+    },
+    {
+      "front": "Üç fazlı alternatörde fazlar arasındaki faz farkı kaç derecedir ve nötr hattı nereden çıkarılır?",
+      "back": "Fazlar arasında 120° faz farkı vardır; nötr hattı faz bobin gruplarının yıldız bağlantı birleşim noktasından çıkarılır.",
+      "hint": "360° / 3 = 120°.",
+      "tag": "Bağlantı"
+    },
+    {
+      "front": "24 oluklu, 4 kutuplu, 3 fazlı bir alternatör statorunda oyuk adımı (Yx) ve oluk başına açı (α) kaçtır?",
+      "back": "Yx = 24 / 4 = 6 oluk; α = 180° / 6 = 30°.",
+      "hint": "Bir kutup 180° elektriksel açıdır.",
+      "tag": "Hesaplama"
+    },
+    {
+      "front": "Alternatör sesli çalışıyorsa ilk olarak hangi kontroller yapılmalıdır?",
+      "back": "Rulmanlar kontrol edilip gerekirse değiştirilmeli ve alternatör rotorunu tahrik eden sistem kontrol edilmelidir.",
+      "hint": "Mekanik gürültü kaynakları.",
+      "tag": "Arıza-Bakım"
+    },
+    {
+      "front": "Alternatörde hiç gerilim elde edilemiyorsa hangi kontroller yapılır?",
+      "back": "Stator ve rotor sargılarının kopukluk (açık devre) ve kısa devre kontrolleri yapılır.",
+      "hint": "Elektriksel iletim veya uyartım kesilmiştir.",
+      "tag": "Arıza-Bakım"
+    },
+    {
+      "front": "X = 12, 2P = 4 (P = 2), m = 3 bir alternatörde c = X / (P · m) değeri kaçtır?",
+      "back": "c = 12 / (2 · 3) = 2 bulunur.",
+      "hint": "MEB ünite sonu değerlendirme sorusudur.",
+      "tag": "Hesaplama"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Alternatörlerde üretilen alternatif akım sinüsoidal dalga biçimindedir.",
+      "isTrue": true,
+      "explanation": "Doğru. Bir kutup altındaki bir faza ait bobinlerin oluklara eşit dağıtılmasıyla tam sinüsoidal alternatif akım elde edilir."
+    },
+    {
+      "statement": "Alternatif akımın elde edilmesi Faraday Kanunu ile açıklanır.",
+      "isTrue": true,
+      "explanation": "Doğru. Manyetik alan ile iletken arasındaki bağıl hareket sonucu iletkende gerilim indüklenmesi Faraday Kanunu'dur."
+    },
+    {
+      "statement": "Alternatör, rotor ve stator olmak üzere iki ana kısımdan oluşur.",
+      "isTrue": true,
+      "explanation": "Doğru. Rotor kutupların oluştuğu dönen kısım, stator ise alternatif akımın elde edildiği sabit kısımdır."
+    },
+    {
+      "statement": "Mıknatıs kullanılarak yapılan rotorlu alternatörler yalnızca çok yüksek güçlü santrallerde kullanılır.",
+      "isTrue": false,
+      "explanation": "Yanlış. Sabit mıknatıs kullanılarak yapılan rotorlu alternatörler küçük güçlüdür; büyük güçlü alternatörlerde DC uyartımlı rotor kullanılır."
+    },
+    {
+      "statement": "Üç fazlı alternatörlerde herhangi iki faz arasında 90° elektriksel faz farkı bulunur.",
+      "isTrue": false,
+      "explanation": "Yanlış. Üç fazlı alternatörlerde fazlar arasında 120° faz farkı vardır (90° bir fazlı yardımcı sargılı motorlardadır)."
+    },
+    {
+      "statement": "Alternatörün aşırı ısınmasına dengesiz yükleme, kirli soğutma sistemi, sargı kısa devresi veya rulman yatak arızası yol açabilir.",
+      "isTrue": true,
+      "explanation": "Doğru. MEB Tablo 12.1'e göre ısınma arızasında yük dengesi, soğutma sistemi, sargı kısa devresi ve rulman yatakları kontrol edilir."
+    },
+    {
+      "statement": "Kontaktör, alternatörün temel iç yapı elemanlarından biridir.",
+      "isTrue": false,
+      "explanation": "Yanlış. Kutup, presbant, rotor ve stator alternatörün yapısında yer alır; kontaktör haricî bir kumanda/anahtarlama elemanıdır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Sabit bir manyetik alan içerisinde bir iletken hareket ettirilir veya iletken sabit tutulup manyetik alan hareket ettirilirse iletken üzerinde bir ____ indüklenir.",
+      "answer": "gerilim",
+      "acceptableAnswers": ["gerilim", "EMK", "elektromotor kuvvet", "voltaj"],
+      "hint": "Faraday Kanunu'nun doğrudan sonucudur.",
+      "explanation": "Faraday Kanunu'na göre manyetik alan çizgilerini kesen iletken uçlarında gerilim (EMK) indüklenir."
+    },
+    {
+      "prompt": "Alternatörün stator sargılarının yalıtımı için stator oyuklarına ____ yalıtımı yapılır.",
+      "answer": "presbant",
+      "acceptableAnswers": ["presbant", "polyester presbant", "presbantla"],
+      "hint": "Oyuk ölçüsüne göre kesilip katlanan polyester yalıtkan.",
+      "explanation": "Stator sargılarının sac gövdeye temasını önlemek için oyuklar polyester presbantla yalıtılır."
+    },
+    {
+      "prompt": "Üç fazlı alternatör bobin gruplarının yıldız bağlantı birleşim noktasından ____ hattı çıkarılır.",
+      "answer": "nötr",
+      "acceptableAnswers": ["nötr", "notr", "N"],
+      "hint": "Üç fazın ortak sıfır referans noktası.",
+      "explanation": "Üç faz sargısının çıkışları tek noktada birleştirilerek yıldız bağlanır ve bu noktadan nötr hattı alınır."
+    },
+    {
+      "prompt": "Büyük ve orta güçlü alternatörlerde rotorda manyetik kutup oluşturmak için rotor sargısına ____ akım verilir.",
+      "answer": "doğru",
+      "acceptableAnswers": ["doğru", "DC", "dogru"],
+      "hint": "Sabit N ve S kutupları oluşturan akım türü.",
+      "explanation": "Rotor kutuplarının sabit polariteli (N-S) kalabilmesi için uyartım sargısı doğru akım (DC) ile beslenir."
+    },
+    {
+      "prompt": "Bir tahrik sonucu oluşan mekanik enerjiyi alternatif akım elektrik enerjisine dönüştüren makineye ____ denir.",
+      "answer": "alternatör",
+      "acceptableAnswers": ["alternatör", "alternator", "senkron jeneratör"],
+      "hint": "Ünitenin ana konusunu oluşturan elektrik makinesi.",
+      "explanation": "Alternatörler mekanik enerjiyi sinüsoidal alternatif akım elektrik enerjisine dönüştürür."
+    },
+    {
+      "prompt": "Üç fazlı bir alternatörde herhangi iki faz sargısı arasında ____ derecelik elektriksel faz farkı vardır.",
+      "answer": "120",
+      "acceptableAnswers": ["120", "120°", "yüz yirmi"],
+      "hint": "360° / 3 faz.",
+      "explanation": "Dengeli üç fazlı gerilim sistemi elde etmek için faz bobin grupları 120° arayla statora yerleştirilir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Faraday Kanunu",
+      "right": "Hareketli manyetik alanın iletkende gerilim indüklemesi",
+      "hint": "AC üretiminin temel yasası."
+    },
+    {
+      "left": "Rotor",
+      "right": "DC uyartım veya mıknatısla kutupların oluştuğu dönen kısım",
+      "hint": "Tahrik sistemiyle döndürülür."
+    },
+    {
+      "left": "Stator",
+      "right": "Alternatif akımın elde edildiği sabit sargılı kısım",
+      "hint": "Oyukları presbantla yalıtılır."
+    },
+    {
+      "left": "Yıldız Bağlantı Noktası",
+      "right": "Nötr (N) hattının çıkarıldığı ortak uç",
+      "hint": "Üç faz çıkışlarının birleştiği nokta."
+    },
+    {
+      "left": "Sesli Çalışma Arızası",
+      "right": "Rulman ve tahrik sistemi kontrol edilir",
+      "hint": "Mekanik kaynaklı belirti."
+    },
+    {
+      "left": "Gerilim Elde Edilememesi",
+      "right": "Stator ve rotor sargılarında kopukluk/kısa devre kontrolü",
+      "hint": "Elektriksel arıza teşhisi."
+    },
+    {
+      "left": "Aşırı Isınma Arızası",
+      "right": "Dengesiz yük, soğutma temizliği ve sargı kısa devre kontrolü",
+      "hint": "Etiket değerine göre yük kontrol edilir."
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Mekanik enerjiyi elektrik enerjisine dönüştüren devre/makine elemanına ne ad verilir?",
+      "options": [
+        "Alternatör",
+        "Asenkron motor",
+        "Relüktans motor",
+        "Kontaktör"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bir tahrik sonucunda oluşan mekanik enerjiyi alternatif akım elektrik enerjisine dönüştüren makineye alternatör denir."
+    },
+    {
+      "question": "Üç fazlı alternatörlerde iki faz arasındaki elektriksel faz farkı kaç derecedir?",
+      "options": [
+        "30°",
+        "60°",
+        "90°",
+        "120°"
+      ],
+      "correctIndex": 3,
+      "explanation": "Üç fazlı alternatörlerde faz bobin grupları aralarında 120° elektriksel faz farkı olacak şekilde statora yerleştirilir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi bir alternatörün iç yapısında yer almaz?",
+      "options": [
+        "Kutup",
+        "Kontaktör",
+        "Presbant",
+        "Stator"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kutup, presbant, rotor ve stator alternatörün yapısında yer alır; kontaktör dış kumanda panosunda kullanılan bir anahtarlama elemanıdır."
+    },
+    {
+      "question": "X = 12, 2P = 4 (P = 2), m = 3 olarak verilen bir alternatörde c = X / (P · m) formülüyle hesaplanan değer kaçtır?",
+      "options": [
+        "2",
+        "3",
+        "6",
+        "12"
+      ],
+      "correctIndex": 0,
+      "explanation": "X = 12, P = 2 ve m = 3 değerleri formülde yerine konduğunda c = 12 / (2 · 3) = 2 bulunur."
+    },
+    {
+      "question": "X = 24, 2p = 4, m = 3 üç fazlı alternatör statorunda oyuk adımı (Yx) ve oluk başına düşen açı (α) kaçtır?",
+      "options": [
+        "Yx = 4 ve α = 45°",
+        "Yx = 6 ve α = 30°",
+        "Yx = 8 ve α = 22,5°",
+        "Yx = 12 ve α = 15°"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bir kutup altındaki oyuk sayısı Yx = 24 / 4 = 6 oluktur. Oluk başına açı α = 180° / Yx = 180° / 6 = 30° bulunur."
+    },
+    {
+      "question": "Alternatörde üretilen alternatif gerilimin tam sinüsoidal olabilmesi için stator sargısı nasıl düzenlenir?",
+      "options": [
+        "Tüm faz bobinleri tek bir büyük oluğa toplanır",
+        "Bir kutup altındaki bir faza ait bobin dağıtılır ve oluklara eşit yerleştirilir",
+        "Stator olukları yalıtımsız bırakılır",
+        "Rotor sabit tutulup stator döndürülür"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tam sinüsoidal dalga biçimi için bir kutup altındaki bir faza ait bobin dağıtılmış sargı olarak ilgili oluklara eşit yerleştirilir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi alternatörün aşırı ısınma arızasında yapılması gereken kontrollerden biridir?",
+      "options": [
+        "Yalnızca nötr hattını kesmek",
+        "Etiket değerine bakarak dengesiz yük durumunu gidermek ve soğutma sistemini temizlemek",
+        "Merkezkaç anahtarını değiştirmek",
+        "Bakır gölge halkalarını sökmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "MEB Tablo 12.1'e göre ısınma durumunda yük/dengesiz yük kontrol edilir, soğutma temizlenir, sargı kısa devresi ve rulman yatakları incelenir."
+    },
+    {
+      "question": "α = 30° olan 24 oluklu üç fazlı alternatör statorunda 1. faz 1. oluktan başlatılırsa 2. ve 3. fazlar kaçıncı oluklardan başlatılmalıdır?",
+      "options": [
+        "2. ve 3. oluklardan",
+        "4. ve 7. oluklardan",
+        "5. ve 9. oluklardan",
+        "7. ve 13. oluklardan"
+      ],
+      "correctIndex": 2,
+      "explanation": "120° faz farkı için 120° / 30° = 4 oluk kaydırma gerekir. 1. faz 1. oluktan, 2. faz 1+4 = 5. oluktan, 3. faz 5+4 = 9. oluktan başlatılır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "24 oluklu üç fazlı alternatör statorunun atölyede sarım ve bağlantı adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Statoru temizleyip hasar kontrolü yapmak ve uygun malzemeleri seçmek",
+        "Her faz için bobin sarımlarını hazırlamak ve stator oyuk ölçülerine göre presbandı kesip katlamak",
+        "Birinci faz bobinlerini yerleştirip bağlantılarını yapmak ve giriş-çıkış uçlarına isimlerini yazmak",
+        "İkinci ve üçüncü faz bobinlerini 120° faz farkıyla yerleştirip bağlamak ve uçlarını isimlendirmek",
+        "Seri bağlı üç faz bobin gruplarının çıkış uçlarını yıldız bağlayıp nötr hattını çıkarmak",
+        "Öğretmen gözetiminde alternatörün çalışıp çalışmadığını ve gerilim üretimini kontrol etmek"
+      ],
+      "explanation": "MEB 12.1 uygulama sırasına göre her faz yerleştirildikten sonra giriş-çıkış uçları isimlendirilir, tüm fazlar bittiğinde yıldız bağlantı yapılır ve son test gerçekleştirilir."
+    },
+    {
+      "prompt": "X = 24, 2p = 4, m = 3 alternatör stator sargı ve bağlantı şeması çizim basamaklarını doğru sıraya diziniz.",
+      "items": [
+        "Bobin sayısı (n), oyuk adımı (Yx) ve oluk başına düşen açıyı (α) hesaplamak",
+        "24 oyuğu çift katmanlı olarak çizim kâğıdına aktarmak",
+        "Birinci faz ve ardından diğer faz bobin gruplarını çıkış-çıkışa, giriş-girişe bağlayarak çizmek",
+        "Oluk başına düşen açıya göre 120° faz farkıyla faz girişlerinin yerini tespit edip isimlendirmek",
+        "Faz bobin gruplarının çıkış uçlarını yıldız bağlayıp birleşim noktasından nötr hattını çizmek"
+      ],
+      "explanation": "Önce sayısal sarım hesabı yapılır, çift katmanlı oyuk şablonu çizilir, faz bobinleri yerleştirilip 120° yer tespiti ile yıldız-nötr bağlantısı tamamlanır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Gerilim Üretmeyen Jeneratör Alternatörü",
+      "scenario": "Bir atölyedeki üç fazlı yedek güç jeneratörü dizel motoruyla normal devirde dönmektedir; mekanik bir ses veya aşırı titreşim yoktur ancak çıkış klemenslerinde hiç gerilim ölçülmemektedir.",
+      "question": "MEB arıza teşhis tablosuna göre teknisyenin ilk olarak yapması gereken kontrol hangisidir?",
+      "options": [
+        "Rulmanları çektirmeyle söküp değiştirmek",
+        "Stator ve rotor sargılarının kopukluk (açık devre) ve kısa devre kontrollerini yapmak",
+        "Soğutma fan kanatlarını yıkamak",
+        "Yıldız bağlantıyı üçgen bağlantıya çevirmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Alternatör normal mekanik devirde dönmesine rağmen gerilim elde edilemiyorsa stator ve rotor (uyartım) sargılarında kopukluk veya kısa devre kontrolü yapılmalıdır."
+    },
+    {
+      "title": "Sarım Sonrası Fazlar Arası Dengesiz Gerilim Sorunu",
+      "scenario": "24 oluklu, 4 kutuplu, üç fazlı bir alternatör statoru yeniden sarıldıktan sonra test edildiğinde faz-nötr gerilimleri eşit çıkarken iki faz arasındaki faz-faz gerilimi beklenenden çok düşük ölçülmüştür. İncelemede W fazının giriş ve çıkış uçlarının etiketlenmediği ve yıldız noktasına ters bağlandığı anlaşılmıştır.",
+      "question": "Bu hatanın nedeni ve doğru düzeltme yöntemi aşağıdakilerden hangisidir?",
+      "options": [
+        "Oluklara presbant konmamıştır; presbant yenilenmelidir",
+        "W fazının giriş ve çıkış uçları ters bağlandığından faz açısı 120° yerine 60° bozulmuştur; W1 ve W2 uçları düzeltilip W2 yıldız noktasına bağlanmalıdır",
+        "Rotor mıknatısı ters dönmektedir; tahrik motoru ters çevrilmelidir",
+        "Nötr hattı toprağa bağlanmamıştır; nötr topraklanmalıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yıldız bağlantıda üç fazın aynı yönlü çıkış uçları (U2, V2, W2) birleştirilmelidir. Bir faz ters bağlanırsa vektörel faz açısı bozulur ve faz-faz gerilimleri dengesiz çıkar."
+    }
+  ]
+}

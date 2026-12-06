@@ -1,0 +1,374 @@
+{
+  "id": "11-elektrik-elektronik-pano-atolyesi-u9",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Pano Atölyesi",
+  "subjectSlug": "pano-atolyesi",
+  "unitNumber": 9,
+  "title": "Kompanzasyon Panoları",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Pano Atölyesi 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/PANO ATÖLYESİ-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "207-236",
+    "chapter": "9. Öğrenme Birimi: Kompanzasyon Panoları"
+  },
+  "summaryCards": [
+    {
+      "heading": "Kompanzasyonun Tanımı, EPDK Reaktif Ceza Sınırları ve Kondansatör Gücü Hesabı",
+      "coreIdea": "Kompanzasyon, AC şebekede işe dönüşmeyen reaktif gücü paralel kondansatörlerle azaltıp güç katsayısını `cosφ = 0,90–0,98` bandında tutma işlemidir; toplam kondansatör gücü `Qc = P × (tanφ1 − tanφ2)` ile hesaplanır.",
+      "detailedExplanation": "Alternatif akım tesislerinde omik yükler yalnızca aktif güç (`P`, kW), motor ve trafo gibi bobinli yükler aktif + **endüktif reaktif güç (`Q_L`)**, kondansatörlü/elektronik yükler ise aktif + **kapasitif reaktif güç (`Q_C`)** çeker. Reaktif güç işe dönüşmeden şebeke hatlarını ve trafoları gereksiz yere yükler. AC devrelerde yüklere **paralel kondansatörler** bağlanarak reaktif güç tüketiminin azaltılmasına **kompanzasyon** denir (tek tek, grup ve büyük işletmelerde **merkezî kompanzasyon** olarak üç türlü yapılır). **EPDK Yasal Reaktif Ceza Sınırları** (bağlantı gücü `> 9 kW` abonelerde reaktif sayaç zorunludur): (1) **Kurulu gücü `< 50 kVA`** olan işletmelerde: Endüktif reaktif sınır **`%33`**, Kapasitif reaktif sınır **`%20`**. (2) **Kurulu gücü `≥ 50 kVA`** olan işletmelerde: Endüktif reaktif sınır **`%20`**, Kapasitif reaktif sınır **`%15`**. Bu sınırlar aşılırsa reaktif ceza bedeli ödenir. **Önemli Kural**: TEDAŞ, güç katsayısının tam `cosφ = 1` olmasını istemez (rezonans ve aşırı gerilim yükselmesine yol açar); hedef **`cosφ = 0,90 – 0,98`** aralığıdır. **Kondansatör Gücü Hesabı**: Aktif güç bilinmiyorsa `P = √3 × U × I × cosφ × 10⁻³` (kW) ile bulunur; ardından toplam kondansatör gücü **`Qc = P × (tanφ1 − tanφ2)`** (kVAr) hesaplanır. Kitap örneği: `P = 200 kW`, `cosφ1 = 0,75` (`tanφ1 = 0,86`) → `cosφ2 = 0,95` (`tanφ2 = 0,32`) için `Qc = 200 × (0,86 − 0,32) = 108 kVAr`. TMŞ nominal akımı ise kapasitif devrede `sinφ = 1` alınarak `I = Qc / (√3 × U × 10⁻³)` üzerinden hesaplanır (ör. 400 V, 80 kVAr → `I = 80 / (1,732 × 0,4) ≈ 115 A` → bir üst TMŞ `160 A`).",
+      "bulletPoints": [
+        "Kompanzasyon: AC yüklere **paralel** kondansatör bağlayarak reaktif gücü azaltma işlemidir (hedef `cosφ = 0,90–0,98`; `cosφ = 1` rezonans riski taşır).",
+        "EPDK Ceza Sınırları: `< 50 kVA` → Endüktif **`%33`** / Kapasitif **`%20`**; `≥ 50 kVA` → Endüktif **`%20`** / Kapasitif **`%15`**.",
+        "Aktif güç ve kondansatör gücü: `P = √3·U·I·cosφ·10⁻³` (kW) ve **`Qc = P × (tanφ1 − tanφ2)`** (kVAr).",
+        "Kapasitif akım (`sinφ = 1`): `Ic = Qc / (√3 × U × 10⁻³)` (ör. 400 V'ta `1 kVAr ≈ 1,44 A`, `10 kVAr ≈ 14,45 A`).",
+        "Üç uygulama yöntemi: Tek tek (bireysel), grup ve büyük tesislerde **merkezî kompanzasyon panosu**."
+      ],
+      "examTip": "EPDK ceza sınır tablosunu (`<50 kVA: %33 / %20`, `≥50 kVA: %20 / %15`), `Qc = P·(tanφ1 − tanφ2)` formülünü ve `cosφ`'nin neden tam `1` yapılmadığını (rezonans ve gerilim yükselmesi) mutlaka bil!",
+      "commonMistakes": [
+        "Kurulu gücü 60 kVA olan işletmede ceza sınırlarını %33/%20 almak (`≥ 50 kVA` sınırları %20 endüktif / %15 kapasitiftir!).",
+        "Kompanzasyon kondansatörlerini sisteme seri bağlandığını düşünmek (kompanzasyon kondansatörleri ve şönt reaktörler sisteme daima **paralel** bağlanır)."
+      ],
+      "realWorldExample": "Aktif gücü 200 kW ve güç katsayısı `0,75` olan bir metal atölyesinde `cosφ = 0,95` hedefine ulaşmak için `Qc = 200 × (0,86 − 0,32) = 108 kVAr` toplam kondansatör gücü hesaplanır ve kademeli merkezî kompanzasyon panosu kurulur.",
+      "textDiagram": "EPDK REAKTİF CEZA SINIRLARI VE KOMPANZASYON FORMÜLLERİ\n+-------------------+---------------------+---------------------+\n| Tesis Kurulu Gücü | Endüktif Sınır (Ri) | Kapasitif Sınır (Rc)|\n+-------------------+---------------------+---------------------+\n| < 50 kVA          | %33                 | %20                 |\n| >= 50 kVA         | %20                 | %15                 |\n+-------------------+---------------------+---------------------+\n  Qc = P × (tanφ1 - tanφ2) [kVAr]    |    %Ceza = (Ri veya Rc) / T × 100"
+    },
+    {
+      "heading": "Kompanzasyon Panosu Elemanları, Kademe Dağıtımı ve 1,43–1,8× Tolerans Seçimi",
+      "coreIdea": "Kondansatörler devreye girip çıkarken yüksek şarj/deşarj darbe akımları oluşturduğundan sigorta/TMŞ akımları 1,43–1,7 kat, deşarj dirençli kompanzasyon kontaktörleri ise ~1,8 kat toleransla seçilir; 60 A üstünde bakır bara kullanılır.",
+      "detailedExplanation": "Değişken fabrika yüklerine uyum sağlamak için hesaplanan toplam kondansatör gücü (`Qc`) **3, 5, 7, 9, 12 veya 24 kademeye** bölünür (kademe sayısı arttıkça kompanzasyon hassasiyeti ve kararlılığı artar; standart AG kondansatörleri `0,5 – 1 – 1,5 – 2,5 – 5 – 7,5 – 10 – 12,5 – 15 – 20 – 25 – 30 – 40 – 50 kVAr` olup eksik ara değerler kondansatörler paralel bağlanarak elde edilir — ör. `21 kVAr` 5 kademede `1 + 2,5 + 5 + 5 + 7,5 kVAr`). **Özel Kompanzasyon Elemanları**: (1) **Deşarj Dirençli Kompanzasyon Kontaktörü ve Deşarj Ünitesi**: Kondansatörler anahtarlanırken yüksek frekanslı akım/gerilim darbeleri doğurur; deşarj dirençli kontaktörler bu darbeyi sönümleyerek kontakların yapışmasını önler, deşarj ünitesi ise devreden çıkan büyük kondansatörün hızla boşalmasını sağlayarak yeniden devreye alındığında gerilim çakışmasını engeller. (2) **Sigorta, TMŞ ve Kontaktör Boyutlandırması**: Şarj/deşarj ve harmonik akımları nedeniyle şartnameler sigortaların anma akımının **en az 1,43 katını** sürekli taşımasını ister; pratik pano tasarımında TMŞ ve C tipi/NH sigortalar kondansatör akımının **`1,25 – 1,8` katı** (kitap örneği: TMŞ ve sigorta **`1,7 kat`**, kontaktör **`1,8 kat`**) seçilir. Kitaptaki `25 kVAr` (`5 + 10 + 10 kVAr`, toplam `36 A`) 3 kademeli örnek: `ITMŞ = 36 × 1,7 = 61,2 A` → `100 A`; 1. kademe `5 kVAr` (`Ic1 = 7,22 A`): sigorta `7,22 × 1,7 = 12,27 A → 16 A`, kontaktör `7,22 × 1,8 = 12,99 A → 16 A`; 2. ve 3. kademe `10 kVAr` (`14,45 A`): sigorta `24,56 A → 25 A`, kontaktör `26 A → 32 A`. (3) **Bara Kuralı ve Topraklama**: Elektrik İç Tesisat Yönetmeliği'ne göre **`< 60 A` panolarda kablo** (NYY/NYAF), **`> 60 A` panolarda `%99,9` saf bakır bara** (sürekli akımın %20 fazlasına göre) ve epoksi mesnet izolatörleri kullanılır; tüm kondansatörlerin metal gövdeleri topraklanır ve montaj sonrası AVOmetre ile gövdeye kaçak testi yapılır.",
+      "bulletPoints": [
+        "Kondansatörler `3, 5, 7, 12, 24` kademeye bölünür; kademe sayısı arttıkça kompanzasyon daha kararlı olur (eksik güç paralel bağlanarak oluşturulur).",
+        "**Deşarj dirençli kontaktör** anahtarlama akım darbesini sönümler; **deşarj ünitesi** çıkan kondansatörü hızla boşaltır.",
+        "Eleman toleransları: Şartnamede sigorta en az `1,43×In`; pratikte TMŞ/sigorta `~1,7×Ic`, kontaktör `~1,8×Ic` seçilir (C tipi veya NH sigorta).",
+        "İç Tesisat Yönetmeliği: **`< 60 A`** panolarda kablo (NYY/NYAF), **`> 60 A`** panolarda `%99,9` bakır bara + epoksi mesnet izolatörü kullanılır.",
+        "Metal gövdeli kondansatörler mutlaka topraklama barasına bağlanır ve enerji öncesi gövdeye kaçak kontrolü yapılır."
+      ],
+      "examTip": "Deşarj dirençli kontaktörün görevini, `60 A` kablo/bara sınırını, sigorta için en az `1,43` (örnek hesapta `1,7` / kontaktörde `1,8`) tolerans katsayısını ve kademe akımı hesabını (`Ic = Qc / (√3·U·10⁻³)`) kesin bil!",
+      "commonMistakes": [
+        "Kondansatör kademesinde sıradan motor kontaktörü ve birebir `1×Ic` sigorta kullanmak (kapasitif demeraj akımı kontakları yapıştırır ve sigortayı sürekli attırır).",
+        "Metal gövdeli kondansatörleri ve şönt reaktör nüvelerini topraklamadan devreye almak."
+      ],
+      "realWorldExample": "400 V şebekede 10 kVAr'lık bir kondansatör kademesi `14,45 A` nominal akım çeker; ancak `1,7×` ve `1,8×` toleranslarla bu kademeye 16 A değil `25 A` C tipi sigorta ve `32 A` deşarj dirençli kompanzasyon kontaktörü takılır."
+    },
+    {
+      "heading": "Şönt Reaktörler (Kapasitif Ceza Koruması) ve Termostat Koruması",
+      "coreIdea": "LED aydınlatma, UPS ve elektronik cihazların yoğun olduğu işletmelerde kapasitif reaktif enerji ceza sınırını aşar; bu kapasitif enerjiyi dengelemek için sisteme paralel endüktif yük olan **şönt reaktörler** (termostat korumalı) bağlanır.",
+      "detailedExplanation": "Klasik motor ağırlıklı sanayi tesislerinde sorun endüktif reaktif güçtür ve kondansatörlerle çözülür. Ancak günümüzde LED aydınlatmalar, bilgisayarlar, UPS sistemleri, uzun yeraltı kabloları ve içinde kondansatör bulunan elektronik cihazların yoğun olduğu ofis, AVM, hastane ve veri merkezlerinde (veya geceleri boştaki tesislerde) şebekeye **kapasitif reaktif enerji** basılır ve kapasitif ceza sınırı (`%15` veya `%20`) aşılır. Bu kapasitif reaktif enerjiyi kontrol altında tutmak için kompanzasyon panosuna bir fazlı veya üç fazlı demir nüveli bobinler olan **şönt reaktörler** (endüktif yük) sisteme **paralel** olarak bağlanır. **Seçimi ve Çalışması**: Kombi sayaç endekslerinden kapasitif ceza sınırını aşan kVAr miktarı belirlenir ve buna uygun kademeli şönt reaktörler TMŞ ve kontaktör (veya tristörlü sürücü) üzerinden devreye paralel bağlanır. Reaktif güç kontrol rölesi (RGKR), kapasitif sınır aşıldığında şönt reaktörleri otomatik devreye alır (kademe testinde reaktör kademeleri ekranda **eksi `−` işaretli**, ör. `−1,55 kVAr` olarak görünür). **İki Kritik Özellik**: (1) Şönt reaktörün demir nüvesi mutlaka topraklanır ve bobinleri aşırı ısındığında üzerindeki **termostat kontağı** açılarak kontaktör bobininin enerjisini keser ve reaktörü yanmaktan korur. (2) Şönt reaktörler bobin kayıpları nedeniyle az da olsa aktif güç (kWh) harcadıklarından ihtiyaç olmadığı zamanlarda RGKR tarafından mutlaka devreden çıkarılır.",
+      "bulletPoints": [
+        "Şönt reaktör: LED aydınlatma, UPS ve elektronik yüklerin oluşturduğu fazla **kapasitif reaktif enerjiyi** dengeleyen paralel endüktif bobindir.",
+        "Demir sac nüve ve sargılardan oluşur; nüvesi mutlaka **topraklanır**.",
+        "Sargı ısınmasına karşı üzerindeki **termostat kontağı** açılarak kontaktörün enerjisini kesip reaktörü korur.",
+        "RGKR kademe testinde kondansatörler pozitif (`+ kVAr`), şönt reaktörler ise **negatif (`− kVAr`, ör. `−1,55 kVAr`)** olarak okunur.",
+        "Şönt reaktörler az da olsa aktif güç tükettiğinden kapasitif ihtiyaç bittiğinde mutlaka devreden çıkarılır."
+      ],
+      "examTip": "Kapasitif cezayı önlemek için kullanılan elemanın **şönt reaktör** olduğunu, RGKR testinde reaktörün önünde **eksi (`−`)** işareti göründüğünü ve aşırı ısınmaya karşı **termostat kontağıyla** korunduğunu kesin bil!",
+      "commonMistakes": [
+        "Kapasitif reaktif ceza yiyen bir işletmeye daha fazla kondansatör eklemek (kapasitif cezayı ikiye katlar; aksine **şönt reaktör** eklenmelidir!).",
+        "Şönt reaktör termostat uçlarını kontaktör bobinine seri bağlamayı unutmak (sargı aşırı ısındığında koruma devreden çıkmaz ve pano yangını çıkabilir)."
+      ],
+      "realWorldExample": "Geceleri üretim makineleri durup yalnızca yüzlerce LED projektör ve ofis UPS'leri çalıştığında kapasitif oranı %28'e çıkan bir fabrikada panoya 3 fazlı ve 1 fazlı kademeli şönt reaktörler eklenerek kapasitif oran %3'e düşürülür."
+    },
+    {
+      "heading": "Reaktif Güç Kontrol Rölesi (RGKR) Bağlantısı, Akım Trafosu Testi ve Parametre Ayarları",
+      "coreIdea": "RGKR, TMŞ çıkışına seri bağlanan akım trafolarının sekonder uçlarından (`k–l`) yükün reaktif durumunu okuyup kondansatör/reaktör kademelerini otomatik yönetir; akım oranı girilince faz polaritesini (`1` / `−1`) ve kademeleri tarar.",
+      "detailedExplanation": "**Reaktif Güç Kontrol Rölesi (RGKR)**, merkezî kompanzasyon panosunun beynidir; pano ön kapağına açılan yuvaya monte edilir (`4, 8, 12, 24` kademeli, 1 fazlı veya 3 fazlı, LED/LCD ekranlı ve isteğe bağlı Modbus haberleşmeli). Her fazın gerilimini, akımını, `cosφ`'sini, aktif/reaktif/görünür gücünü ve pano sıcaklığını ölçer; her fazı ayrı ayrı veya 3 fazlı kompanze edebilir. **Akım Trafosu Bağlantısı**: 3 adet akım ölçü transformatörünün primerleri (`P1–P2`) polarite yönüne dikkat edilerek TMŞ çıkışındaki ana faza seri bağlanır (tüm yük + kompanzasyon akımını görecek noktada!). Sekonder **`S2`** uçları topraklama barasına bağlanır; `S1` ve `S2` uçları faz sırasına uyularak RGKR'nin **`k` ve `l`** klemenslerine bağlanır. **İlk Çalıştırma ve Menü Ayarları** (`MENU`, `UP`, `DOWN`, `ESC`): (1) Enerji öncesi pano kısa devre ve kaçak testleri tamamlanır. (2) Enerji verildiğinde ilk olarak akım trafosu oranı (ör. `20/5 A` veya `40/5 A`) girilip `MENU` ile onaylanır. (3) RGKR ilk üç kademeyi sırayla çekerek **otomatik akım trafosu polarite testini** yapar (test sırasında tesiste ani yük değişimi olmamalıdır): Ekranda `R–S–T` fazlarının karşısında **`1`** yazıyorsa `k–l` bağlantısı doğrudur; **`−1`** yazıyorsa ters bağlıdır (akıllı RGKR bunu yazılımsal olarak otomatik düzeltir). (4) **Kademe Testi** (`KADEME TESTİ YAP → EVET`) ile tüm kademelerin kVAr değerleri tek tek ölçülüp kaydedilir (reaktörler eksi `−` işaretli görünür). (5) Son olarak yasal sınırlara uygun **`END. SET DEĞERİ`** (endüktif hedef) ve **`KAP. SET DEĞERİ`** (kapasitif hedef) girilip kaydedilir.",
+      "bulletPoints": [
+        "Akım trafosu sekonder `S1–S2` uçları RGKR'nin **`k` ve `l`** klemenslerine faz sırasına uygun bağlanır (`S2` topraklanır).",
+        "Ön panel tuşları: `MENU` (giriş/onay/kayıt), `UP` / `DOWN` (gezinme/değer), `ESC` (iptal/çıkış).",
+        "Akım trafosu testinde faz karşısında **`1`** = doğru polarite, **`−1`** = ters bağlantı (akıllı RGKR otomatik düzeltir).",
+        "`KADEME TESTİ YAP` menüsü tüm kondansatör (`+ kVAr`) ve reaktör (`− kVAr`) kademelerinin gerçek gücünü ölçüp kaydeder.",
+        "`END. SET DEĞERİ` ve `KAP. SET DEĞERİ` ayarlarıyla tesisin yasal ceza sınırları içinde kalması garanti altına alınır."
+      ],
+      "examTip": "Akım trafosunun RGKR'ye hangi klemenslerden bağlandığını (**`k` ve `l`** — sekonder uçları), polarite testinde **`1` / `−1`** anlamını ve kademe testinde reaktörün **`−`** işaretli göründüğünü kesin bil!",
+      "commonMistakes": [
+        "RGKR'ye akım trafosu dönüştürme oranını (ör. 200/5 A yerine fabrika değeri 5/5 A) girmeyi unutmak (röle yük akımını ve kademe güçlerini tamamen yanlış ölçer).",
+        "Akım trafosunu yalnızca kompanzasyon kondansatörlerinin önüne değil, ana tesis yükünü de kapsayacak şekilde TMŞ ana hattına bağlamayı unutmak."
+      ],
+      "realWorldExample": "Yeni devreye alınan 12 kademeli panoda teknisyen `200/5 A` oranını girip testi başlattığında `R: 1`, `S: −1`, `T: 1` sonucunu görür; S fazı akım trafosunun ters bağlandığı anında tespit edilir ve kademe testiyle arızalı bir kondansatörün `0,00 kVAr` verdiği hemen fark edilir."
+    },
+    {
+      "heading": "Kombi Sayaç Endekslerinden Ceza Oranı Hesabı ile Pano Havalandırma ve Aydınlatması",
+      "coreIdea": "Aylık kombi sayaç farklarından `%Endüktif = (Ri / T) × 100` ve `%Kapasitif = (Rc / T) × 100` ceza oranları hesaplanır; kompanzasyon panoları −25 °C..+55 °C aralığında termostatlı vantilatör/klima ve kapı switchli LED aydınlatmayla donatılır.",
+      "detailedExplanation": "Kompanzasyon panosunun sahada gerçekten doğru çalışıp çalışmadığı aylık **kombi (kombine) sayaç** endekslerinden (`1.8.0` = `T`, `5.8.0` = `Ri`, `8.8.0` = `Rc`) kontrol edilir (1 saatlik/1 günlük kısa ölçümler yanıltıcıdır; aylık ilk ve son endeks farkı alınır): `T = T_son − T_ilk`, `Ri = Ri_son − Ri_ilk`, `Rc = Rc_son − Rc_ilk`. Ardından yüzdeler hesaplanır: **`%Endüktif Ceza Oranı = (Ri / T) × 100`** ve **`%Kapasitif Ceza Oranı = (Rc / T) × 100`**. Kitaptaki örnek (`60 kVA ≥ 50 kVA`, yani sınırlar `%20` endüktif / `%15` kapasitif): `T = 7.582 − 7.425 = 157 kWh`, `Ri = 51 kVArh`, `Rc = 9 kVArh` → Endüktif oran `51 / 157 × 100 = %32,4 > %20` (**CEZA VAR!** Kompanzasyon gözden geçirilmeli); Kapasitif oran `9 / 157 × 100 = %5,7 < %15` (Ceza yok). **Kompanzasyon Panosu Havalandırma ve Aydınlatması**: Kondansatör ve reaktörler çalışırken ısı ürettikleri için kompanzasyon panoları **`−25 °C` ile `+55 °C`** sıcaklık sınırları içinde tutulmalıdır. Normal ortamda filtreli **pano vantilatörü (fan)**, çok sıcak ortamda **pano kliması** kullanılır. Vantilatör motoru ortam sıcaklığını izleyen bir **termostat** (veya RGKR'nin dahili sıcaklık kontağı) üzerinden ve **ayrı bir sigortayla** (ör. 2 A) kontrol edilir; sıcaklık yükselince termostat kapanıp fanı çalıştırır, soğuyunca durdurur. Pano içi bakım/kontrol kolaylığı için ise genellikle **kapı anahtarı (switch)** veya hareket sensörüyle tetiklenen, yine **ayrı sigortalı** **LED pano aydınlatması** monte edilir.",
+      "bulletPoints": [
+        "Ceza oranı formülleri: **`%Endüktif = (Ri / T) × 100`** ve **`%Kapasitif = (Rc / T) × 100`** (aylık `Son − İlk` kombi sayaç farkıyla).",
+        "Ceza sınırı aşılırsa kompanzasyon panosundaki kondansatörler, sigortalar, kontaktörler, şönt reaktör ve RGKR ayarları acilen kontrol edilir.",
+        "Kompanzasyon panosu standart çalışma sıcaklığı **`−25 °C` ile `+55 °C`** arasıdır (kondansatörler aşırı sıcakta şişer ve ömrü kısalır).",
+        "Havalandırma: Normal ortamda filtreli **pano vantilatörü**, çok sıcak ortamda **pano kliması**; **termostat** ve **ayrı sigorta** ile kontrol edilir.",
+        "Aydınlatma: Kapı açıldığında yanan **kapı switchli** (veya hareket sensörlü) ve **ayrı sigortalı** LED pano lambası kullanılır."
+      ],
+      "examTip": "Ceza oranı hesabını (`Ri / T × 100` ve `Rc / T × 100`) yapıp tesisin `<50 kVA` mı `≥50 kVA` mı olduğuna göre ceza çıkıp çıkmadığına karar vermeyi ve pano havalandırmada **termostat + pano vantilatörü**, aydınlatmada **kapı switchi + ayrı sigorta** yapısını mutlaka bil!",
+      "commonMistakes": [
+        "Ceza oranını hesaplarken son endeksi doğrudan `T_son`'a bölmek (önce her üç büyüklük için `Son − İlk` aylık tüketim farkı alınmalıdır!).",
+        "Pano vantilatörünü ve aydınlatmasını ayrı sigorta koymadan ana bara/kondansatör kademesine bağlamak."
+      ],
+      "realWorldExample": "Kitaptaki 6. Uygulamada 40 kVA (`<50 kVA`, sınır %33 / %20) bir işletmede `T = 8579 − 8442 = 137 kWh`, `Ri = 2193 − 2128 = 65 kVArh` (`%47,4 > %33` → endüktif ceza!), `Rc = 854 − 815 = 39 kVArh` (`%28,5 > %20` → kapasitif ceza!) çıkar; hem kondansatör kademeleri hem şönt reaktör ayarı derhal revize edilir."
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Kompanzasyon",
+      "definition": "Alternatif akım şebekesinde işe dönüşmeyen reaktif güç tüketimini yüklere paralel kondansatör (ve gerekirse şönt reaktör) bağlayarak azaltma işlemidir."
+    },
+    {
+      "term": "Reaktif Güç Kontrol Rölesi (RGKR)",
+      "definition": "Merkezî kompanzasyon panosunda akım trafolarından reaktif enerjiyi ölçerek kondansatör ve reaktör kademelerini otomatik devreye alıp çıkaran elektronik cihazdır."
+    },
+    {
+      "term": "Deşarj Dirençli Kontaktör",
+      "definition": "Kondansatör kademeleri devreye alınırken oluşan yüksek frekanslı akım/gerilim darbelerini ön dirençleriyle sönümleyerek kontak ve kondansatör ömrünü uzatan kontaktördür."
+    },
+    {
+      "term": "Deşarj Ünitesi (Bobini)",
+      "definition": "Devreden çıkarılan yüksek güçlü kondansatörlerin üzerindeki şarj gerilimini saniyeler içinde boşaltarak yeniden devreye girişte gerilim çakışmasını önleyen elemandır."
+    },
+    {
+      "term": "Şönt Reaktör",
+      "definition": "LED aydınlatma ve elektronik cihazların yoğun olduğu tesislerde kapasitif reaktif enerjiyi ceza sınırının altında tutmak için sisteme paralel bağlanan endüktif bobindir."
+    },
+    {
+      "term": "Kademelendirme",
+      "definition": "Toplam kondansatör gücünün işletmedeki değişken yüklere hassas uyum sağlaması için 3, 5, 7, 12 veya 24 küçük gruba bölünmesidir."
+    },
+    {
+      "term": "Reaktif Ceza Oranı",
+      "definition": "Kombi sayaçtan okunan aylık endüktif (`Ri`) veya kapasitif (`Rc`) reaktif enerjinin toplam aktif enerjiye (`T`) yüzde oranıdır (`Ri/T × 100`, `Rc/T × 100`)."
+    },
+    {
+      "term": "Pano Termostatı",
+      "definition": "Kompanzasyon pano içi sıcaklığı belirli eşiğin üzerine çıktığında kontağını kapatıp pano vantilatörünü veya klimasını devreye alan sıcaklık anahtarıdır."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "EPDK kararına göre `< 50 kVA` ve `≥ 50 kVA` tesislerde endüktif ve kapasitif reaktif ceza sınırları yüzde kaçtır?",
+      "back": "`< 50 kVA`: Endüktif **%33**, Kapasitif **%20**. `≥ 50 kVA`: Endüktif **%20**, Kapasitif **%15**."
+    },
+    {
+      "front": "Kompanzasyonda güç katsayısı (`cosφ`) neden tam `1,00` değil de `0,90–0,98` aralığına ayarlanır?",
+      "back": "`cosφ = 1` olması şebekede rezonans ve tehlikeli gerilim yükselmelerine yol açabileceğinden `0,90–0,98` aralığı güvenli ve yeterlidir."
+    },
+    {
+      "front": "Kompanzasyon panosunda toplam kondansatör gücü (`Qc`) hangi formülle hesaplanır?",
+      "back": "`Qc = P × (tanφ1 − tanφ2)` (kVAr). Kurulu aktif güç `P` bilinmiyorsa `P = √3 × U × I × cosφ × 10⁻³` ile bulunur."
+    },
+    {
+      "front": "Kapasitif reaktif ceza sınırını aşan işletmelerde kompanzasyon panosuna hangi eleman eklenir ve nasıl korunur?",
+      "back": "Sisteme paralel bağlanan **şönt reaktör** eklenir; nüvesi topraklanır ve aşırı ısınmaya karşı üzerindeki **termostat kontağıyla** kontaktörü keserek korunur."
+    },
+    {
+      "front": "Elektrik İç Tesisat Yönetmeliği'ne göre panolarda kablo ile bakır bara kullanımı arasındaki akım sınırı kaç amperdir?",
+      "back": "**`60 A`** altı panolarda kablo (NYY/NYAF), **`60 A` üzeri** panolarda `%99,9` saf bakır bara kullanılır."
+    },
+    {
+      "front": "Reaktif güç kontrol rölesinin (RGKR) akım trafosu polarite testinde ekranda `1` ve `−1` yazması ne anlama gelir?",
+      "back": "`1` akım trafosu sekonderinin (`k–l`) doğru polaritede bağlandığını, `−1` ise ters bağlandığını gösterir (akıllı RGKR bunu yazılımla düzeltir)."
+    },
+    {
+      "front": "Kompanzasyon panosu hangi sıcaklık aralığında çalışır ve pano içi havalandırma/aydınlatma nasıl kontrol edilir?",
+      "back": "`−25 °C` ile `+55 °C` arasında çalışır. Havalandırma ayrı sigortalı **termostat + pano vantilatörü/klima**, aydınlatma ise ayrı sigortalı **kapı switchi + LED lamba** ile kontrol edilir."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Kompanzasyon sistemi, AC elektrik şebekesinde işe dönüşmeyen reaktif güç tüketimini azaltmak için kurulur.",
+      "isTrue": true,
+      "explanation": "Doğru. Kompanzasyon reaktif gücü azaltarak hem ceza faturasını önler hem hat/trafo kayıplarını düşürür."
+    },
+    {
+      "statement": "Kompanzasyon panosunda akım ölçü transformatörünün görevi aşırı akımda devrenin enerjisini kesmektir.",
+      "isTrue": false,
+      "explanation": "Yanlış. Devrenin enerjisini kesen eleman TMŞ veya sigortadır; akım trafosu yük akımını 5 A'e indirgeyerek RGKR ve ölçü aletlerine ölçüm sinyali verir."
+    },
+    {
+      "statement": "Kompanzasyon panolarında yüksek anahtarlama darbe akımlarını sönümlemek için deşarj dirençli kompanzasyon kontaktörleri kullanılır.",
+      "isTrue": true,
+      "explanation": "Doğru. Deşarj dirençli kontaktörler kondansatör devreye girerken oluşan pik akımını ve harmonik darbeyi sönümleyerek ömrü uzatır."
+    },
+    {
+      "statement": "Kurulu gücü 50 kVA ve üzerinde olan bir işletmenin yasal endüktif reaktif ceza sınırı %33, kapasitif ceza sınırı %20'dir.",
+      "isTrue": false,
+      "explanation": "Yanlış. `%33 / %20` sınırları `50 kVA`'nın ALTINDAKİ işletmeler içindir; `50 kVA` ve üzerindeki işletmelerde sınırlar `%20` endüktif ve `%15` kapasitiftir."
+    },
+    {
+      "statement": "RGKR kademe testinde şönt reaktör bağlı olan kademenin gücü ekranda eksi (`−`) işaretiyle (ör. `−1,55 kVAr`) gösterilir.",
+      "isTrue": true,
+      "explanation": "Doğru. Kondansatörler pozitif (`+ kVAr`), endüktif karakterli şönt reaktörler ise negatif (`− kVAr`) olarak tanınır."
+    },
+    {
+      "statement": "Kompanzasyon panosunda kondansatör kademe sigortaları kondansatör nominal akımının tam olarak 1,0 katında seçilmelidir.",
+      "isTrue": false,
+      "explanation": "Yanlış. Şarj/deşarj akımları nedeniyle sigortalar anma akımının en az `1,43` katını (pratikte `1,7` katını) taşıyacak şekilde seçilir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Kompanzasyon panosunda reaktif güç kontrol rölesi (RGKR), sistemin ihtiyacına göre ____ gruplarını otomatik olarak kademeli biçimde devreye alıp çıkarır.",
+      "answer": "kondansatör",
+      "acceptableAnswers": ["kondansatör", "Kondansatör"],
+      "hint": "Endüktif reaktif gücü dengeleyen kademeli pano elemanı.",
+      "explanation": "RGKR, 3, 5, 7, 12 veya 24 kademeli kondansatör (ve gerekirse reaktör) gruplarını otomatik yönetir."
+    },
+    {
+      "prompt": "Kompanzasyon panosunda akım ölçü transformatörünün ____ (`S1–S2`) uçları faz sırasına dikkat edilerek RGKR'nin `k–l` klemenslerine bağlanır.",
+      "answer": "sekonder",
+      "acceptableAnswers": ["sekonder", "Sekonder"],
+      "hint": "Primerin karşıtı olan 5 A çıkış sargısı.",
+      "explanation": "Akım trafosunun primeri ana faza seri bağlanır, sekonder (`S1–S2`) uçları ise RGKR'nin `k` ve `l` klemenslerine gider."
+    },
+    {
+      "prompt": "Kapasitif reaktif enerji tüketimini ceza sınırının altında tutmak için kompanzasyon panosuna sisteme paralel olarak bağlanan endüktif bobine şönt ____ denir.",
+      "answer": "reaktör",
+      "acceptableAnswers": ["reaktör", "Reaktör"],
+      "hint": "LED ve UPS yoğunluklu tesislerde kapasitif cezayı önleyen eleman.",
+      "explanation": "Şönt reaktörler kapasitif reaktif enerjiyi dengelemek için devreye paralel bağlanır ve termostatla korunur."
+    },
+    {
+      "prompt": "Kompanzasyon panosunda yüksek akım taşıyan bakır baraları pano sacına sabitlemek ve gövdeden yalıtmak için epoksi ____ izolatörü kullanılır.",
+      "answer": "mesnet",
+      "acceptableAnswers": ["mesnet", "Mesnet"],
+      "hint": "Bara taşıyıcı yalıtkan eleman.",
+      "explanation": "Epoksi reçineli mesnet izolatörleri hem elektriksel yalıtım hem mekanik/dinamik dayanım sağlar."
+    },
+    {
+      "prompt": "Pano içi sıcaklığı denetleyerek sıcaklık yükseldiğinde kontağını kapatıp pano vantilatörünü çalıştıran elemana ____ denir.",
+      "answer": "termostat",
+      "acceptableAnswers": ["termostat", "Termostat"],
+      "hint": "Sıcaklığa duyarlı otomatik anahtar.",
+      "explanation": "Pano termostatı (veya RGKR sıcaklık kontağı) vantilatörü yalnızca pano ısındığında çalıştırarak enerji ve fan ömrü tasarrufu sağlar."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "Qc = P·(tanφ1 − tanφ2)", "right": "Güç katsayısını yükseltmek için gerekli toplam kondansatör gücü", "hint": "kVAr hesabı" },
+    { "left": "Deşarj Dirençli Kontaktör", "right": "Kondansatör anahtarlamasındaki darbe akımını sönümler", "hint": "~1,8×Ic seçilir" },
+    { "left": "Şönt Reaktör", "right": "Kapasitif reaktif cezayı önleyen paralel endüktif bobin", "hint": "Termostat korumalı" },
+    { "left": "RGKR (k–l klemensleri)", "right": "Akım trafosu sekonderinden ölçüm alıp kademeleri yöneten röle", "hint": "1 / −1 polarite testi" },
+    { "left": "Kombi Sayaç", "right": "Reaktif ceza oranını hesaplamak için `T`, `Ri`, `Rc` endekslerini verir", "hint": "1.8.0 / 5.8.0 / 8.8.0" },
+    { "left": "Pano Vantilatörü + Termostat", "right": "Kompanzasyon panosunu −25 °C..+55 °C aralığında serin tutar", "hint": "Ayrı sigortalı" }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aktif kurulu gücü `150 kW` olan bir fabrikanın güç katsayısı `cosφ1 = 0,75` (`tanφ1 = 0,86`) değerinden `cosφ2 = 0,95` (`tanφ2 = 0,32`) değerine yükseltilecektir. Gerekli toplam kondansatör gücü (`Qc`) kaç kVAr'dır?",
+      "options": ["54 kVAr", "81 kVAr", "108 kVAr", "129 kVAr"],
+      "correctIndex": 1,
+      "explanation": "`Qc = P × (tanφ1 − tanφ2) = 150 × (0,86 − 0,32) = 150 × 0,54 = 81 kVAr`."
+    },
+    {
+      "question": "Kurulu gücü `80 kVA` olan bir işletmenin aylık kombi sayaç tüketimleri `T = 200 kWh`, `Ri = 46 kVArh` ve `Rc = 16 kVArh` olarak okunmuştur. EPDK sınırlarına göre bu işletmenin ceza durumu nedir?",
+      "options": [
+        "Hiçbir ceza uygulanmaz",
+        "Yalnızca endüktif ceza uygulanır (%23 > %20); kapasitif ceza uygulanmaz (%8 < %15)",
+        "Yalnızca kapasitif ceza uygulanır",
+        "Hem endüktif hem kapasitif ceza uygulanır"
+      ],
+      "correctIndex": 1,
+      "explanation": "`80 kVA ≥ 50 kVA` olduğundan sınırlar %20 endüktif / %15 kapasitiftir. Endüktif = `46 / 200 × 100 = %23 > %20` (CEZA VAR); Kapasitif = `16 / 200 × 100 = %8 < %15` (CEZA YOK)."
+    },
+    {
+      "question": "Kapasitif reaktif enerji tüketimi ceza oranı sınırının üzerinde olan LED/UPS yoğunluklu bir işletmenin kompanzasyon panosuna aşağıdaki elemanlardan hangisi eklenmelidir?",
+      "options": [
+        "İlave yüksek güçlü kondansatör",
+        "Şönt reaktör",
+        "B tipi otomatik sigorta",
+        "Pano aydınlatma switchi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kapasitif reaktif enerjiyi dengelemek için sisteme paralel endüktif yük olan **şönt reaktör** eklenir."
+    },
+    {
+      "question": "Reaktif güç ceza oranını hesaplamak için gereken `T`, `Ri` ve `Rc` endeks değerleri aşağıdaki cihazlardan hangisinden okunur?",
+      "options": [
+        "Tek fazlı aktif sayaç",
+        "Analog ampermetre",
+        "Kombi (kombine) elektrik sayacı",
+        "İzolasyon test cihazı (meger)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Aktif (`1.8.0`), endüktif reaktif (`5.8.0`) ve kapasitif reaktif (`8.8.0`) endeksleri resmi olarak **kombi sayaçtan** okunur."
+    },
+    {
+      "question": "400 V şebekede `10 kVAr` gücündeki bir kondansatör kademesi `14,45 A` akım çekmektedir. Kitaptaki `1,7` (sigorta) ve `1,8` (kontaktör) tolerans katsayılarına göre bu kademeye seçilecek standart sigorta ve kontaktör değerleri hangisidir?",
+      "options": [
+        "10 A sigorta — 16 A kontaktör",
+        "16 A sigorta — 16 A kontaktör",
+        "25 A sigorta — 32 A kontaktör",
+        "63 A sigorta — 100 A kontaktör"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sigorta: `14,45 × 1,7 = 24,56 A → 25 A`; Kontaktör: `14,45 × 1,8 = 26,01 A → 32 A` seçilir."
+    },
+    {
+      "question": "Kompanzasyon panosunda sıcaklığın `+55 °C` sınırını aşmaması için normal ortam koşullarında pano içine monte edilen ve termostatla sürülen eleman hangisidir?",
+      "options": [
+        "Deşarj direnci",
+        "Pano vantilatörü (fanı)",
+        "Akım ölçü transformatörü",
+        "Mesnet izolatörü"
+      ],
+      "correctIndex": 1,
+      "explanation": "Normal ortam sıcaklığında termostat kontrollü ve filtreli **pano vantilatörü** (çok sıcak ortamlarda pano kliması) panoyu havalandırır."
+    },
+    {
+      "question": "Toplam kondansatör gücü `80 kVAr` olan `400 V` üç fazlı bir kompanzasyon panosunun çekeceği nominal kapasitif akım yaklaşık kaç amperdir? (`√3 = 1,73`, `sinφ = 1`)",
+      "options": ["57,8 A", "80,0 A", "115,5 A", "200,0 A"],
+      "correctIndex": 2,
+      "explanation": "`I = Qc / (√3 × U × 10⁻³) = 80 / (1,732 × 400 × 0,001) = 80 / 0,6928 ≈ 115,5 A` (bir üst TMŞ `160 A` seçilir)."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir işletme için merkezî kompanzasyon panosunun projelendirme, montaj ve RGKR devreye alma adımlarını doğru sıraya diziniz.",
+      "items": [
+        "İşletmenin aktif gücünden (`P`) ve `cosφ1 → cosφ2` hedefinden toplam kondansatör gücünü (`Qc = P·(tanφ1−tanφ2)`) hesapla",
+        "Toplam gücü standart kondansatör kademelerine (ör. 3, 7 veya 12 kademe) dağıt; 1,7× sigorta/TMŞ, 1,8× kontaktör ve >60 A ise bakır bara seç",
+        "Mesnet izolatörleri, baralar, TMŞ, akım trafoları, sigortalar, kontaktörler, kondansatör/reaktör ve RGKR'yi monte edip tüm metal gövdeleri toprakla",
+        "Enerji vermeden önce kısa devre ve AVOmetreyle baralar–gövde kaçak testlerini tamamla",
+        "Enerji verip RGKR'ye akım trafosu oranını gir, otomatik polarite (`1`/`−1`) ve kademe testini yapıp `END. SET` ve `KAP. SET` değerlerini kaydet"
+      ],
+      "explanation": "Kompanzasyon süreci mühendislik hesabı → toleranslı eleman/kademe seçimi → mekanik-elektriksel montaj → enerjisiz test → RGKR akım trafosu/kademe/set ayarı sırasıyla yürütülür."
+    },
+    {
+      "prompt": "Kombi elektrik sayacı endekslerinden işletmenin aylık reaktif ceza durumunu belirleme adımlarını sıraya diziniz.",
+      "items": [
+        "Kombi sayaçtan veya aylık faturadan ilk ve son `T` (`1.8.0`), `Ri` (`5.8.0`) ve `Rc` (`8.8.0`) endekslerini kaydet",
+        "`Son − İlk` çıkarmalarıyla aylık aktif (`T`), endüktif (`Ri`) ve kapasitif (`Rc`) tüketimleri hesapla",
+        "Endüktif oranı `(Ri / T) × 100` ve kapasitif oranı `(Rc / T) × 100` formülleriyle yüzde olarak bul",
+        "İşletmenin kurulu gücüne göre yasal sınırları (`<50 kVA: %33/%20`, `≥50 kVA: %20/%15`) belirle",
+        "Bulunan yüzdeleri yasal sınırlarla karşılaştırıp aşım varsa kondansatör veya şönt reaktör müdahalesini planla"
+      ],
+      "explanation": "Ceza analizi her zaman aylık ilk-son endeks okuma → fark alma → yüzde hesabı → kurulu güce göre EPDK eşik kıyası → bakım/aksiyon sırasıyla yapılır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Gece Vardiyasında Kapasitif Reaktif Cezaya Düşen Modern Ofis ve Fabrika",
+      "scenario": "Kurulu gücü `120 kVA` olan yeni bir üretim tesisinde gündüz motorlar çalışırken güç katsayısı `0,96` civarında seyretmekte; ancak gece üretim durup yalnızca çok sayıda LED projektör, sunucu odası UPS'i ve uzun yeraltı kabloları devrede kaldığında sayaçtaki kapasitif oran `%22` seviyesine çıkmakta ve işletme her ay reaktif ceza ödemektedir.",
+      "question": "Bu işletmenin kapasitif cezadan kurtulması için kompanzasyon panosunda ne yapılmalıdır?",
+      "options": [
+        "Panoya ek kondansatör bağlamak yerine kapasitif fazlalığı karşılayacak güçte termostat korumalı **şönt reaktör** (ve uyumlu RGKR/sürücü) eklenmeli, RGKR `KAP. SET` değeri `%15` sınırının altında tutulmalıdır",
+        "Mevcut tüm kondansatörlerin kapasitesi iki katına çıkarılmalıdır",
+        "Kombi sayaç sökülüp yerine yalnızca aktif sayaç takılmalıdır",
+        "Pano vantilatörü iptal edilerek pano içi +70 °C'de çalıştırılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "`120 kVA ≥ 50 kVA` olduğundan kapasitif ceza sınırı `%15`'tir (`%22 > %15`). LED/UPS kaynaklı kapasitif enerjiyi dengelemek için kondansatör değil endüktif yük olan **şönt reaktör** eklenmelidir."
+    },
+    {
+      "title": "RGKR Kademe Testinde İki Kademenin 0,00 kVAr Görünmesi ve Aşırı Isınan Pano",
+      "scenario": "7 kademeli bir kompanzasyon panosunun son ay endüktif oranı `%26`'ya yükselmiştir (`≥50 kVA` sınır `%20`). Bakım teknisyeni RGKR'den `KADEME TESTİ YAP → EVET` çalıştırdığında 4. ve 5. kademelerin (`10 kVAr` etiketli) ekranda `0,00 kVAr` okunduğunu ve pano içi sıcaklığının `+62 °C`'ye çıktığını (vantilatör termostat sigortası atık) tespit etmiştir.",
+      "question": "Bu arıza zincirinin sebebi nedir ve kalıcı çözüm adımları nelerdir?",
+      "options": [
+        "Havalandırma çalışmadığı için pano `+55 °C` sınırını aşmış, yüksek sıcaklık 4. ve 5. kademe kondansatörlerini/sigortalarını bozarak kapasitelerini sıfırlamıştır; vantilatör/termostat devresi onarılmalı, bozuk kondansatör ve sigortalar `1,7×Ic` toleransla yenilenip tekrar kademe testi yapılmalıdır",
+        "RGKR'nin akım trafosu oranı `200/5` yerine `5/5` yapılırsa kondansatörler tekrar `10 kVAr` olur",
+        "4. ve 5. kademeler iptal edilip `cosφ = 1,00` ayarlanmalıdır",
+        "Pano kapağı sürekli açık bırakılıp tüm topraklama kabloları sökülmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kondansatörler `+55 °C` üzerindeki sıcaklıklarda hızla şişip kapasite kaybeder veya sigorta attırır; bu yüzden RGKR kademe testinde `0,00 kVAr` görülür ve tesis endüktif cezaya düşer. Önce havalandırma (fan + termostat + sigorta) onarılmalı, ardından arızalı kademeler yenilenmelidir."
+    }
+  ]
+}

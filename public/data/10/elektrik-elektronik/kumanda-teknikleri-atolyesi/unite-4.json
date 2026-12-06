@@ -1,0 +1,424 @@
+{
+  "id": "10-elektrik-elektronik-kumanda-teknikleri-atolyesi-u4",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Kumanda Teknikleri Atölyesi",
+  "subjectSlug": "kumanda-teknikleri-atolyesi",
+  "unitNumber": 4,
+  "title": "Senkron Motorlara Yol Verme",
+  "estimatedMinutes": 30,
+  "sourceBook": {
+    "title": "Kumanda Teknikleri Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KUMANDA TEKNİKLERİ ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "128-135",
+    "chapter": "4. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Senkron Motorların Özellikleri, Yapısı ve Çalışma İlkesi",
+      "coreIdea": "Senkron motorlarda stator döner alan devri (ns) ile rotor devri (nr) birbirine tam eşittir (kayma sıfırdır) ve devir sayısı yük değişiminden bağımsız olarak sabit kalır.",
+      "detailedExplanation": "Stator döner manyetik alan devri (ns) ile rotor mekanik devri (nr) bire bir aynı olan elektrik motorlarına senkron motor denir. Asenkron motorların aksine senkron motorlarda kayma yoktur (s = 0); örneğin 50 Hz şebekede 4 kutuplu (2p = 4) stator döner alan hızı ns = (120·f)/(2p) = 1500 devir/dk ise rotor devri de boşta ve yükte daima tam 1500 devir/dk olarak sabit kalır. Devir sayısının yükle değişmemesi nedeniyle asansörlerde, kompresörlerde, su pompalarında, vantilatör/aspiratörlerde, kâğıt ve baskı makinelerinde tercih edilirler.\n\nSenkron motorun temel yapı elemanları beş grupta toplanır: (1) Stator (duran kısım): Silisli sacların paketlenmesi ve üç fazlı AC sargılarının sarılmasıyla oluşur; üç fazlı döner manyetik alanı üretir (asenkron motor statoruyla aynı yapıdadır). (2) Rotor (dönen kısım): Silisli sac paket üzerine DC uyartım sargıları sarılır (veya sabit mıknatıs yerleştirilir); sabit bir manyetik alan (N–S kutupları) üretir. (3) Bilezikler: Dış DC kaynaktan gelen uyartım gerilimini dönen rotor sargılarına aktarır. (4) Fırçalar: Karbon veya karbon alaşımlı olup bileziklere sürtünerek dış devreden DC gerilimin aktarılmasını sağlar. (5) Yataklar, mil, vantilatör ve klemens kutusu. Senkron motora durgun hâldeyken doğrudan 3 faz AC ve rotor DC gerilimi verilirse, stator kutupları saniyede 50 kez çok hızlı döndüğü hâlde ağır rotor ataletinden dolayı kilitlenemez; bir yarım periyotta ileri itilen rotor diğer yarım periyotta geri çekilir, bileşke ortalama moment sıfır olur ve motor kendi kendine kalkınamaz.",
+      "bulletPoints": [
+        "Senkron motorda stator döner alan hızı (ns) ile rotor hızı (nr) eşittir; kayma sıfırdır (s = 0).",
+        "Senkron devir sayısı ns = (120·f)/(2p) olup motor devri boşta ve yük altında sabit kalır (devrilme momenti aşılmadıkça).",
+        "Stator üç fazlı AC ile döner manyetik alan, rotor ise fırça-bilezikten verilen DC uyartım (veya mıknatıs) ile sabit manyetik alan üretir.",
+        "Durgun hâldeyken stator kutupları çok hızlı yer değiştirdiğinden rotor üzerindeki ortalama kalkış momenti sıfırdır; doğrudan yol verilemez.",
+        "Kullanım alanları: asansörler, kompresörler, su pompaları, kâğıt ve baskı makineleri."
+      ],
+      "examTip": "Asenkron motor ile Senkron motoru tek cümlede ayır: Asenkron motorda kayma vardır (nr < ns) ve kendi kendine kalkınır; Senkron motorda kayma yoktur (nr = ns), devri yükle değişmez ama kendi kendine kalkınamaz!",
+      "commonMistakes": [
+        "Senkron motorda yük arttığında rotor devrinin hafifçe düşeceğini sanmak (senkron motorda devir yükle değişmez; aşırı yükte senkronizmadan çıkıp durur).",
+        "Senkron motorun rotor uyartım sargılarına AC gerilim uygulandığını sanmak (rotor sabit manyetik alan için DC uyartım akımıyla beslenir).",
+        "Senkron motorlara asenkron motorlar gibi doğrudan şebeke verilerek kalkınma sağlanabileceğini düşünmek."
+      ],
+      "realWorldExample": "Büyük su terfi pompalarında, tekstil/kâğıt üretim hatlarında ve güç faktörü düzeltme (senkron kondansatör) tesislerinde sabit devirli senkron motorlar kullanılır.",
+      "textDiagram": "  Senkron Motor İç Yapısı ve Alan İlişkisi:\n  [3~ AC Şebeke] --> (Stator: U1-V1-W1) ==> Döner Manyetik Alan (ns = 120f/2p)\n                                                || (Manyetik Kilitlenme, Kayma = 0)\n  [DC Kaynak   ] --> [Fırça -> Bilezik] --> (Rotor: I-K) ==> Sabit N-S Alanı (nr = ns)"
+    },
+    {
+      "heading": "Sabit Mıknatıslı Senkron Motorlar (SMSM)",
+      "coreIdea": "Sabit Mıknatıslı Senkron Motorlarda (SMSM) rotorda fırça, bilezik ve DC uyartım sargısı yerine güçlü sabit mıknatıslar bulunur; yüksek verimli, küçük boyutlu ve yüksek hızlıdırlar ancak çalışma için sürücü gerektirirler.",
+      "detailedExplanation": "Rotorda DC uyartım sargıları, fırça ve bilezikler yerine kalıcı (sabit) mıknatısların kullanıldığı senkron motorlara Sabit Mıknatıslı Senkron Motor (SMSM) denir. SMSM'nin stator yapısı klasik üç fazlı senkron veya asenkron motor statoruyla aynıdır; temel fark rotor yapısındadır. Rotor manyetik alanı sürekli olarak sabit mıknatıslar tarafından sağlandığı için uyartım kaybı ve fırça-bilezik bakım ihtiyacı ortadan kalkar.\n\nSabit mıknatıslar rotora iki farklı yöntemle yerleştirilir: (1) Yüzey Mıknatıslı (Rotor Yüzeyine Yerleştirme): Mıknatıslar rotor dış yüzeyine yapıştırılır/sabitlenir. Yapımı basit ve maliyeti düşüktür; ancak yüksek devirlerde oluşan merkezkaç kuvvetlerine karşı mekanik mukavemeti düşüktür. (2) Gömülü Mıknatıslı (Rotor İçine Yerleştirme): Mıknatıslar rotor çekirdeği içinde açılan özel oluklara gömülür. Merkezkaç kuvvetlerine karşı mekanik dayanımı çok yüksektir ve bu nedenle yüksek hızlı uygulamalarda tercih edilir; dezavantajı ise üretiminin ileri teknoloji gerektirmesi ve maliyetinin daha yüksek olmasıdır. SMSM'lerin başlıca avantajları küçük boyut, yüksek verim, yüksek hız ve hassas hız/konum kontrolüdür; temel dezavantajı ise doğrudan şebekeyle değil mutlaka bir elektronik sürücü (invertör) ile çalıştırılma zorunluluğudur. Robot teknolojisi, havacılık/uçak sistemleri, makine dairesiz (dişlisiz) asansörler ve düşük hızlı rüzgâr türbinlerinde yaygın kullanılır.",
+      "bulletPoints": [
+        "SMSM'nin klasik senkron motordan temel yapısal farkı rotordur: DC sargı, fırça ve bilezik yerine sabit mıknatıs vardır.",
+        "Yüzey mıknatıslı rotor: basit ve ekonomik, fakat merkezkaç kuvvetine dayanımı düşüktür.",
+        "Gömülü mıknatıslı rotor: merkezkaç kuvvetine çok dayanıklı ve yüksek hızlara uygun, fakat pahalı ve ileri üretim gerektirir.",
+        "Avantajları: küçük boyut, hassas hız ayarı, yüksek hız ve fırçasız bakım avantajı.",
+        "Dezavantajı: çalışmak ve yol alabilmek için mutlaka bir sürücüye (frekans invertörü / servo sürücü) ihtiyaç duyar."
+      ],
+      "examTip": "Kitaptaki ölçme sorularında SMSM hakkında iki klasik soru vardır: (1) Klasik senkron motordan farklı olan yapı elemanı hangisidir? → ROTOR. (2) SMSM'nin temel dezavantajı nedir? → Bir SÜRÜCÜYE ihtiyaç duyması.",
+      "commonMistakes": [
+        "SMSM'de statorun sabit mıknatıslardan oluştuğunu sanmak (stator 3 fazlı sargılıdır, sabit mıknatıslar rotordadır).",
+        "Yüzey mıknatıslı rotorun gömülü mıknatıslı rotordan daha yüksek hızlara dayanıklı olduğunu düşünmek (tam tersi, gömülü mıknatıs merkezkaç kuvvetine daha dayanıklıdır).",
+        "SMSM'nin doğrudan 380 V 50 Hz şebekeye bağlanıp çalıştırılabileceğini sanmak (sürücü zorunludur)."
+      ],
+      "realWorldExample": "Modern makine dairesiz (MRL) asansörlerin dişlisiz tahrik motorları, elektrikli otomobil çekiş motorları ve endüstriyel robot kollarındaki AC servo motorlar gömülü sabit mıknatıslı senkron motorlardır (SMSM).",
+      "textDiagram": "  SMSM Rotor Yerleşim Türleri:\n  [Yüzey Mıknatıslı]          [Gömülü Mıknatıslı]\n     ( N ) ( S )                 +-----------+\n   ( S ) [Rotor] ( N )           | [N]   [S] |  (Oluk içi -> Yüksek\n     ( N ) ( S )                 | [S]   [N] |   merkezkaç dayanımı)\n  (Ekonomik, düşük devir)        +-----------+"
+    },
+    {
+      "heading": "Senkron Motorlara Yol Verme Yöntemleri (Yardımcı Motor, Asenkron Kalkış, İnvertör)",
+      "coreIdea": "Senkron motorlar kendi kendine kalkınamadığı için rotor hızını senkron devre ulaştırmak amacıyla yardımcı motorla döndürme, kısa devre çubuklu asenkron kalkış veya frekans invertörüyle kademeli hızlandırma yöntemleri uygulanır.",
+      "detailedExplanation": "Senkron motorun stator döner alanına manyetik olarak kilitlenebilmesi için rotorun önce senkron hıza (veya çok yakınına) çıkarılması gerekir. Bunun için üç temel yol verme yöntemi kullanılır:\n\n(1) Yardımcı Motor Kullanarak Yol Verme: Senkron motorun miline akuple edilmiş küçük güçlü bir yardımcı motor (DC motor, asenkron motor veya dizel motor) kullanılır. Yardımcı motor sadece boşta kalkınma sırasında çalıştığı için gücü senkron motordan küçüktür. Önce yardımcı motor senkron motorun rotorunu senkron devre çıkarır; senkron hıza ulaşıldığında statora 3 faz AC, rotora ise fırça-bilezikten DC uyartım gerilimi uygulanarak manyetik kilitlenme sağlanır ve ardından yardımcı motor devreden çıkarılır.\n\n(2) Asenkron Motor Olarak Yol Verme: Senkron motorun rotor kutup yüzeylerine amortisör (kısa devre) çubukları yerleştirilir. İlk kalkınma anında rotor uyartım sargılarına DC verilmez, aksine yüksek kısa devre akımlarını sınırlamak için bir direnç üzerinden kısa devre edilirler. Statora 3 faz verildiğinde motor kısa devre çubukları sayesinde asenkron motor gibi hızlanır; rotor devri senkron hıza çok yaklaştığında kısa devre direnci açılıp rotora DC uyartım uygulanır ve rotor stator alanına kilitlenip senkron hızda döner.\n\n(3) İnvertörle Frekansı Değiştirerek Yol Verme: Günümüzde en modern ve esnek yöntemdir. Statora uygulanan gerilimin frekansı invertörle başlangıçta çok düşük bir değere indirilir. ns = (120·f)/(2p) gereği döner alan hızı çok yavaş olduğundan rotor ilk andan itibaren dönme momenti kazanıp stator alanına kilitlenir; ardından frekans kademeli olarak 50 Hz'e yükseltilerek motor sarsıntısız biçimde senkron hıza ulaşır.",
+      "bulletPoints": [
+        "Yardımcı motor yöntemi: Küçük güçlü akuple DC/asenkron/dizel motorla senkron hıza çıkarılır, AC+DC verilince yardımcı motor devreden çıkar.",
+        "Asenkron kalkış yöntemi: Rotor yüzeyindeki kısa devre çubuklarıyla kalkınır; kalkışta DC verilmez, sargılar koruma direnci üzerinden kısa devre edilir.",
+        "İnvertörle yol verme: ns = (120·f)/(2p) gereği frekans çok düşükten başlatılıp kademeli artırılarak rotor baştan itibaren kilitlenir.",
+        "Yardımcı motorun gücü senkron motordan büyük değil, yalnızca boşta döndürmeye yetecek kadar küçüktür.",
+        "Sabit mıknatıslı senkron motorlarda (SMSM) standart yol verme yöntemi frekans invertörü/sürücü kullanmaktır."
+      ],
+      "examTip": "İnvertörle yol vermede hangi elektriksel büyüklüğün değiştirildiğini mutlaka hatırla: FREKANS (f)! Çünkü ns = (120·f)/(2p) formülünde döner alan hızı frekansla doğru orantılıdır.",
+      "commonMistakes": [
+        "Yardımcı motorun gücünün senkron motordan büyük olması gerektiğini sanmak (sadece boşta ivmelendirme yaptığı için küçük güçlüdür).",
+        "Asenkron kalkış sırasında rotor sargılarına baştan itibaren DC verildiğini sanmak (kalkış anında DC uygulanmaz, hız senkrona yaklaşınca uygulanır).",
+        "Yardımcı motorun senkron motor çalıştığı sürece devrede kaldığını düşünmek (kilitlenme sonrası yardımcı motor devreden çıkarılır)."
+      ],
+      "realWorldExample": "Enerji santrallerindeki büyük senkron generatör/motor gruplarında ve pompa istasyonlarında statik frekans dönüştürücüler (invertörler) veya rotor yüzeyine gömülü amortisör sargılı asenkron kalkış sistemleri kullanılır.",
+      "textDiagram": "  3 Yol Verme Yöntemi:\n  1) Yardımcı Motor  : [Küçük Asenkron/DC Motor] --mil--> [Senkron Motor] -> ns'de AC+DC ver -> Yardımcıyı kes\n  2) Asenkron Kalkış : Kısa devre çubukları + dirençle hızlan -> nr ≈ ns'de direnci aç, DC uyartım ver\n  3) İnvertörle      : f düşük (ör. 1 Hz) -> ns çok yavaş (kilitlenir) -> f'yi kademeli 50 Hz'e çıkar"
+    },
+    {
+      "heading": "Senkron Motor Klemens Bağlantıları ve Atölye Yol Verme Uygulaması",
+      "coreIdea": "Senkron motorun stator uçları U1-V1-W1 / U2-V2-W2 ve PE olarak, DC uyartım uygulanan rotor uçları ise I–K harfleriyle işaretlenir; atölye temrininde akuple asenkron yardımcı motorla yol verme uygulanır.",
+      "detailedExplanation": "Senkron motorların klemens kutusunda hem üç fazlı AC stator sargılarının hem de DC uyartım (rotor) sargılarının bağlantı uçları yer alır. Standart harflendirmede stator sargı girişleri asenkron motorlarla aynı şekilde U1–V1–W1, stator sargı çıkışları U2–V2–W2 ve gövde topraklama ucu PE (sarı-yeşil) olarak etiketlenir. Rotor uyartım sargılarına uygulanan akıma uyartım akımı denir ve bu DC sargı uçları standart olarak I ve K harfleriyle gösterilir. Stator sargıları motor etiket gerilimine uygun olarak yıldız veya üçgen bağlanır.\n\nTemrin 1'de (Yardımcı Motor Kullanarak Üç Fazlı Senkron Motora Yol Verme) atölye deney setinde miline üç fazlı asenkron motor akuple edilmiş üç fazlı bir senkron motor, 380 V AC şebeke ve 0–200 V ayarlı DC güç kaynağı kullanılır. İşlem sırası şöyledir: (1) Önce hem yardımcı asenkron motorun hem de senkron motorun stator ve I–K uyartım bağlantıları enerji kapalıyken kurulur ve öğretmen kontrolünden geçirilir. (2) Start butonuna basılarak yardımcı asenkron motor çalıştırılır ve miline akuple senkron motorun rotoru senkron devre yakın hıza çıkarılır. (3) Yol alma tamamlandığında (zaman rölesiyle otomatik veya manuel olarak) senkron motorun statoruna 3 faz AC ve I–K uçlarına uygun DC uyartım gerilimi uygulanarak rotor manyetik alana kilitlenir. (4) Senkron motor kendi başına dönmeye başladığında yardımcı asenkron motor devreden çıkarılır ve senkron motor sabit devirde çalışmasını sürdürür.",
+      "bulletPoints": [
+        "Stator uçları: Giriş U1–V1–W1, Çıkış U2–V2–W2, Topraklama PE.",
+        "Rotor DC uyartım sargı uçları: I ve K harfleriyle gösterilir; buradan verilen akıma uyartım akımı denir.",
+        "Atölye Temrin 1'de 380 V AC ve 0–200 V ayarlı DC güç kaynağı ile akuple asenkron yardımcı motor kullanılır.",
+        "Doğru sıralama: Önce yardımcı motor hızlandırır → yol alma tamamlanınca DC uyartım/AC uygulanır → yardımcı motor devreden çıkar.",
+        "Senkron motorda uyartım akımı kesilirse veya aşırı yük binerse motor senkronizmadan çıkar ve durur."
+      ],
+      "examTip": "Klemens uçlarını kesinlikle unutma: Stator 3 faz = U1-V1-W1 / U2-V2-W2, Toprak = PE, Rotor DC uyartım uçları = I – K! (Ölçme Değerlendirme Soru 19 doğrudan bunu sorar.)",
+      "commonMistakes": [
+        "I–K uyartım uçlarına yanlışlıkla AC faz gerilimi uygulamak (I–K uçları DC uyartım içindir).",
+        "Yardımcı motor çalışmadan önce senkron motora doğrudan tam şebeke gerilimi verip kalkmasını beklemek.",
+        "Yardımcı asenkron motorun dönüş yönü ile senkron motor stator döner alan yönünü ters bağlamak (ters yönde dönerken senkronizasyon sağlanamaz)."
+      ],
+      "realWorldExample": "Endüstriyel laboratuvar deney setlerinde ve eski tip büyük pompa/kompresör istasyonlarında senkron motor miline bağlı küçük yardımcı motor veya zaman röleli uyartım panosuyla kontrollü yol verme uygulanır.",
+      "textDiagram": "  Senkron Motor Klemens ve Temrin 1 Bağlantısı:\n  [3~ 380V AC] ---> [Yardımcı Asenkron Motor] ===(Mil Akuple)===> [Senkron Motor]\n                                                                    | U1 V1 W1 (3~ AC)\n                                                                    | U2 V2 W2 (Y/Δ)\n                                                                    | I --- K  (0-200V DC Uyartım)\n                                                                    | PE (Toprak)"
+    },
+    {
+      "heading": "Senkron Devir Hesabı ve Asenkron–Senkron Motor Karşılaştırması",
+      "coreIdea": "Senkron hız yalnızca şebeke frekansı (f) ve kutup sayısına (2p) bağlıdır (ns = 120·f / 2p); senkron motorlar sabit hız ve güç faktörü kontrolüyle asenkron motorlardan ayrılır.",
+      "detailedExplanation": "Hem asenkron hem de senkron motorlarda stator döner manyetik alanının hızı ns = (120 · f) / (2p) formülüyle hesaplanır (f: şebeke frekansı Hz, 2p: toplam kutup sayısı veya p: kutup çifti sayısı olup ns = 60·f / p şeklinde de yazılır). 50 Hz şebeke frekansında standart senkron devirler: 2 kutuplu (2p = 2) için 3000 devir/dk, 4 kutuplu (2p = 4) için 1500 devir/dk, 6 kutuplu (2p = 6) için 1000 devir/dk ve 8 kutuplu (2p = 8) için 750 devir/dk'dır. Asenkron motorda rotor döner alandan daima biraz daha yavaş döner (ör. 1440 devir/dk, kayma %4); buna karşılık 4 kutuplu bir senkron motorda rotor devri boşta da tam yükte de kesin olarak 1500 devir/dk'dır. İnvertörle frekans örneğin 50 Hz'den 25 Hz'e düşürülürse 4 kutuplu senkron motorun hızı tam yarıya, yani 750 devir/dk'ya iner.\n\nİki motor tipi mühendislik açısından karşılaştırıldığında: Asenkron motorlar basit yapılı, ucuz, fırçasız, bakımı kolay ve doğrudan şebekeden kendi kendine kalkınabilen motorlardır; ancak devirleri yükle bir miktar düşer ve şebekeden sürekli endüktif reaktif akım çekerler. Klasik sargılı senkron motorlar ise ekstra DC uyartım kaynağı ve yol verme düzeneği gerektirdiği için daha pahalı ve karmaşıktır; buna karşılık hızları yükten bağımsız olarak tamamen sabittir, verimleri yüksektir ve uyartım akımı ayarlanarak şebekenin güç faktörünü (cos φ) iyileştirebilirler.",
+      "bulletPoints": [
+        "Senkron hız formülü: ns = (120·f) / (2p) = (60·f) / p (50 Hz'de: 2p=2 → 3000, 2p=4 → 1500, 2p=6 → 1000, 2p=8 → 750 d/dk).",
+        "Senkron motorda nr = ns ve kayma s = (ns − nr)/ns = 0'dır.",
+        "Hız ayarı yapılmak istendiğinde kutup sayısı sabit olduğundan frekans (f) invertörle değiştirilir.",
+        "Asenkron motor: doğrudan kalkınır, yükle hızı hafif düşer, ucuz ve basit.",
+        "Senkron motor: doğrudan kalkınamaz, hızı yükten bağımsız sabit, yüksek verimli (SMSM'de kompakt ve fırçasız)."
+      ],
+      "examTip": "ns = 120·f / 2p formülünde paydadaki '2p' toplam kutup sayısıdır (4 kutuplu motorda paydaya 4 yazılır, 2×4=8 DEĞİL!). Eğer p (kutup çifti) verilirse ns = 60·f / p kullan.",
+      "commonMistakes": [
+        "4 kutuplu motor için ns = (120×50) / (2×4) = 750 d/dk yazıp kutup sayısını iki kez çarpmak (4 kutupluda 2p = 4'tür, ns = 1500 d/dk olur).",
+        "Senkron motorun hızının uygulanan gerilim artırılarak değiştirilebileceğini sanmak (senkron hız sadece frekans ve kutup sayısına bağlıdır).",
+        "Kayma değerinin senkron motorlarda 0 ile 1 arasında değiştiğini düşünmek (bu asenkron motor içindir; senkron motorda kayma her zaman 0'dır)."
+      ],
+      "realWorldExample": "Çok merdaneli kâğıt fabrikaları ve yüksek hızlı ofset matbaa hatlarında tüm silindirlerin milimetrik eş zamanlılıkta dönmesi gerektiği için yük değişse bile hızı hiç şaşmayan senkron motorlar kullanılır.",
+      "textDiagram": "  50 Hz Şebekede Senkron Hızlar (ns = nr):\n  2p = 2 kutup (p=1) ---> 3000 devir/dk\n  2p = 4 kutup (p=2) ---> 1500 devir/dk\n  2p = 6 kutup (p=3) ---> 1000 devir/dk\n  2p = 8 kutup (p=4) --->  750 devir/dk   [Kayma s = 0, Yükten Bağımsız]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Senkron Motor",
+      "definition": "Stator döner manyetik alan devri (ns) ile rotor mekanik devri (nr) birbirine tam eşit olan, kaymasız ve yükten bağımsız sabit hızla çalışan AC elektrik motoru."
+    },
+    {
+      "term": "Uyartım Akımı",
+      "definition": "Senkron motorun rotorunda sabit manyetik alan (N–S kutupları) oluşturmak amacıyla fırça ve bilezikler üzerinden I–K uçlarına uygulanan doğru akım (DC)."
+    },
+    {
+      "term": "Fırça ve Bilezik",
+      "definition": "Sabit dış DC kaynağındaki uyartım gerilimini dönen senkron motor rotor sargılarına sürtünmeli temasla aktaran karbon alaşımlı fırça ve metal halka (bilezik) düzeneği."
+    },
+    {
+      "term": "Sabit Mıknatıslı Senkron Motor (SMSM)",
+      "definition": "Rotorda DC uyartım sargısı, fırça ve bilezik yerine yüzeyde veya oluk içine gömülü kalıcı mıknatıslar bulunan, yüksek verimli ve sürücüyle çalışan senkron motor."
+    },
+    {
+      "term": "Kısa Devre (Amortisör) Çubukları",
+      "definition": "Senkron motorun asenkron motor gibi kendi kendine kalkınabilmesi için rotor kutup yüzeylerine yerleştirilen kısa devre iletken çubukları."
+    },
+    {
+      "term": "Yardımcı Motor",
+      "definition": "Senkron motorun miline akuple bağlanan ve yalnızca kalkınma aşamasında rotoru senkron hıza çıkarmak için kullanılan küçük güçlü DC, asenkron veya dizel motor."
+    },
+    {
+      "term": "I–K Uçları",
+      "definition": "Senkron motor klemens kutusunda rotor DC uyartım sargısının bağlantı uçlarını gösteren standart harf kodlaması."
+    },
+    {
+      "term": "Senkron Devir (ns)",
+      "definition": "ns = (120·f)/(2p) bağıntısıyla şebeke frekansı ve kutup sayısına bağlı olarak belirlenen stator döner alan ve senkron rotor hızı."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Senkron motorlarda kayma değeri kaçtır ve yük değiştiğinde motor devri nasıl etkilenir?",
+      "back": "Senkron motorlarda kayma sıfırdır (nr = ns) ve motor devri yük değişiminden etkilenmeden boşta ve yükte daima sabit kalır."
+    },
+    {
+      "front": "Senkron motorlara neden asenkron motorlar gibi doğrudan şebeke gerilimi verilerek yol verilemez?",
+      "back": "Stator döner alanı çok hızlı (50 Hz) dönerken durgun rotor ataletinden dolayı hemen kilitlenemez; bir an ileri bir an geri itilerek bileşke kalkış momenti sıfır olur ve dönemez."
+    },
+    {
+      "front": "Sabit Mıknatıslı Senkron Motorlarda (SMSM) gömülü mıknatıs ile yüzey mıknatıs arasındaki fark nedir?",
+      "back": "Yüzey mıknatıs basit ve ucuzdur ama merkezkaç kuvvetine dayanımı düşüktür. Gömülü mıknatıs rotor olukları içindedir, merkezkaç dayanımı ve çalışma hızı yüksektir ama daha pahalıdır."
+    },
+    {
+      "front": "Senkron motorlara yol vermede kullanılan üç temel yöntem hangileridir?",
+      "back": "1) Yardımcı motor kullanarak yol verme, 2) Rotor kısa devre çubuklarıyla asenkron motor olarak yol verme, 3) İnvertörle frekansı düşükten kademeli artırarak yol verme."
+    },
+    {
+      "front": "Senkron motor klemensindeki stator ve rotor uçları hangi harflerle gösterilir?",
+      "back": "Stator üç faz girişleri U1–V1–W1, çıkışları U2–V2–W2, topraklama PE; rotor DC uyartım sargı uçları ise I–K harfleriyle gösterilir."
+    },
+    {
+      "front": "Asenkron motor olarak yol vermede ilk kalkış anında rotor uyartım sargılarına ne yapılır?",
+      "back": "DC gerilim uygulanmaz; büyük kısa devre akımlarını önlemek için uyartım sargıları bir direnç üzerinden kısa devre edilir. Hız senkrona yaklaşınca direnç açılıp DC verilir."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Senkron motorlarda kayma 0 ile 1 arasında değişir.",
+      "isTrue": false,
+      "explanation": "Yanlış. Kaymanın 0 ile 1 arasında değişmesi asenkron motorlar içindir; senkron motorlarda rotor stator alanıyla aynı hızda döndüğünden kayma daima 0'dır."
+    },
+    {
+      "statement": "Senkron motorun rotor uyartım sargılarına alternatif akım (AC) uygulanır.",
+      "isTrue": false,
+      "explanation": "Yanlış. Rotorda sabit N–S manyetik kutupları oluşturmak için fırça-bilezik üzerinden doğru akım (DC) uygulanır."
+    },
+    {
+      "statement": "Kısa devre çubuklu bir senkron motor ilk kalkınma anında asenkron motor gibi hızlanır.",
+      "isTrue": true,
+      "explanation": "Doğru. Rotor kutup yüzeylerindeki kısa devre çubukları sayesinde kalkışta asenkron moment üretilir; hız senkrona yaklaşınca DC uyartım verilerek senkron çalışmaya geçilir."
+    },
+    {
+      "statement": "Senkron motorlara frekans invertörü kullanılarak frekans kademeli artırılmak suretiyle yol verilebilir.",
+      "isTrue": true,
+      "explanation": "Doğru. Başlangıçta düşük frekans uygulanarak stator döner alan hızı düşürülür, rotor kilitlendikten sonra frekans kademeli olarak anma değerine yükseltilir."
+    },
+    {
+      "statement": "Senkron motorlara asenkron motorlarda olduğu gibi doğrudan şebekeden yol verilebilir.",
+      "isTrue": false,
+      "explanation": "Yanlış. Senkron motorun kalkış momenti sıfır olduğundan mutlaka bir yol verme yöntemi uygulanmalıdır."
+    },
+    {
+      "statement": "Sabit Mıknatıslı Senkron Motorlar (SMSM) gömülü mıknatıs teknolojisiyle yüksek hızlı uygulamalarda kullanılabilir.",
+      "isTrue": true,
+      "explanation": "Doğru. Rotor içine gömülü mıknatısların merkezkaç kuvvetlerine karşı mukavemeti yüksek olduğu için yüksek devirli uygulamalara uygundur."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Senkron motorlarda ____ devri (ns) ile rotor devri (nr) birbirine eşittir.",
+      "answer": "stator döner alan",
+      "acceptableAnswers": [
+        "stator döner alan",
+        "döner alan",
+        "stator"
+      ],
+      "hint": "Üç fazlı stator sargılarının oluşturduğu alanın dönüş hızı."
+    },
+    {
+      "prompt": "Senkron motorlarda yüke bağlı olarak ____ sayısı değişmez.",
+      "answer": "devir",
+      "acceptableAnswers": [
+        "devir",
+        "hız"
+      ],
+      "hint": "Boşta ve tam yükte sabit kalan mekanik büyüklük."
+    },
+    {
+      "prompt": "Döner alan hızı 1500 devir/dk olan bir senkron motorun yük altındaki rotor devri ____ devir/dk'dır.",
+      "answer": "1500",
+      "acceptableAnswers": [
+        "1500"
+      ],
+      "hint": "Senkron motorda kayma sıfırdır (nr = ns)."
+    },
+    {
+      "prompt": "Sabit mıknatıslı senkron motorların (SMSM) dönen kısmında DC uyartım sargıları yerine sabit ____ bulunur.",
+      "answer": "mıknatıslar",
+      "acceptableAnswers": [
+        "mıknatıslar",
+        "mıknatıs"
+      ],
+      "hint": "Rotor manyetik alanını sargısız üreten eleman."
+    },
+    {
+      "prompt": "Sabit mıknatıslı senkron motorların (SMSM) temel dezavantajı çalışmak için bir ____ ihtiyaç duymasıdır.",
+      "answer": "sürücüye",
+      "acceptableAnswers": [
+        "sürücüye",
+        "invertöre",
+        "sürücü"
+      ],
+      "hint": "Elektronik hız/frekans kontrol cihazı."
+    },
+    {
+      "prompt": "Senkron motor klemens kutusunda DC uyartım akımının uygulandığı rotor sargı uçları ____ harfleriyle gösterilir.",
+      "answer": "I-K",
+      "acceptableAnswers": [
+        "I-K",
+        "I ve K",
+        "I–K"
+      ],
+      "hint": "Stator U-V-W iken rotor uyartım uçları bu iki harftir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Stator",
+      "right": "Üç fazlı AC sargılarının bulunduğu ve döner manyetik alanı üreten duran kısım"
+    },
+    {
+      "left": "Rotor",
+      "right": "Sabit mıknatısların veya DC uyartım sargılarının bulunduğu dönen kısım"
+    },
+    {
+      "left": "Bilezik",
+      "right": "Dış devreden gelen DC gerilimi dönen rotor sargılarına aktaran metal halka"
+    },
+    {
+      "left": "Fırça",
+      "right": "Bileziklere sürtünerek DC uyartım gerilimini ileten karbon veya karbon alaşımlı eleman"
+    },
+    {
+      "left": "Yataklar",
+      "right": "Senkron motor rotor milinin sürtünmesiz ve rahatça dönmesini sağlayan mekanik düzenek"
+    },
+    {
+      "left": "Frekans İnvertörü",
+      "right": "ns = (120·f)/(2p) bağıntısıyla frekansı düşükten artırarak senkron motora yol veren cihaz"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdaki yapı elemanlarından hangisi Sabit Mıknatıslı Senkron Motorlarda (SMSM) klasik sargılı senkron motorlara göre farklıdır?",
+      "options": [
+        "Stator",
+        "Rotor",
+        "Gövde",
+        "Yataklar"
+      ],
+      "correctIndex": 1,
+      "explanation": "SMSM'lerin stator, gövde ve yatak yapıları klasik senkron motorlarla aynıdır; temel fark rotorda DC sargı yerine sabit mıknatısların bulunmasıdır."
+    },
+    {
+      "question": "Senkron motorlara invertörle yol verme yönteminde döner alan hızını kontrol ederek motorun kalkınmasını sağlamak amacıyla değiştirilen temel elektriksel büyüklük aşağıdakilerden hangisidir?",
+      "options": [
+        "Kutup sayısı",
+        "Sargı omik direnci",
+        "Frekans",
+        "Topraklama direnci"
+      ],
+      "correctIndex": 2,
+      "explanation": "ns = (120·f)/(2p) bağıntısında kutup sayısı sabit olduğundan invertör başlangıçta frekansı (f) düşürür, rotor kilitlendikten sonra frekansı kademeli artırır."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi senkron motorlara yol vermede kullanılan yardımcı motorun özelliklerinden biri DEĞİLDİR?",
+      "options": [
+        "DC motor olabilir.",
+        "Asenkron motor olabilir.",
+        "Gücü senkron motorun gücünden büyüktür.",
+        "Genellikle senkron motorun miline akuple bağlıdır."
+      ],
+      "correctIndex": 2,
+      "explanation": "Yardımcı motor yalnızca kalkınma anında senkron motoru yüksüz olarak senkron hıza çıkarmak için kullanıldığından gücü senkron motordan küçüktür."
+    },
+    {
+      "question": "50 Hz şebeke frekansında çalışan 6 kutuplu (2p = 6) bir üç fazlı senkron motor tam yük altında kaç devir/dk hızla döner?",
+      "options": [
+        "750 devir/dk",
+        "960 devir/dk",
+        "1000 devir/dk",
+        "1500 devir/dk"
+      ],
+      "correctIndex": 2,
+      "explanation": "ns = (120·f)/(2p) = (120 × 50) / 6 = 1000 devir/dk'dır. Senkron motorda kayma sıfır olduğundan tam yükte de rotor hızı tam 1000 devir/dk kalır."
+    },
+    {
+      "question": "Kısa devre çubuklu bir senkron motora asenkron motor olarak yol verilirken ilk kalkınma anında rotor uyartım sargıları neden bir direnç üzerinden kısa devre edilir?",
+      "options": [
+        "Rotorun ters yönde dönmesini sağlamak için",
+        "İlk kalkınma anında rotor uyartım sargılarında indüklenen yüksek gerilim ve büyük kısa devre akımlarının sargılara zarar vermesini önlemek için",
+        "Stator frekansını 100 Hz'e çıkarmak için",
+        "Fırça ve bilezikleri devreden tamamen sökmek için"
+      ],
+      "correctIndex": 1,
+      "explanation": "Asenkron kalkışta durgun rotor sargılarında yüksek gerilim indüklenir; sargıların bir direnç üzerinden kısa devre edilmesi aşırı kısa devre akımlarını sınırlandırarak sargıları korur."
+    },
+    {
+      "question": "Yüksek hızlı endüstriyel uygulamalarda kullanılan Sabit Mıknatıslı Senkron Motorlarda (SMSM) gömülü mıknatıslı rotorun yüzey mıknatıslı rotora tercih edilmesinin temel nedeni nedir?",
+      "options": [
+        "Üretiminin çok ucuz ve basit olması",
+        "Mıknatısların rotor içine gömülü olması nedeniyle yüksek devirdeki merkezkaç kuvvetlerine karşı mekanik mukavemetinin çok yüksek olması",
+        "Sürücüye ihtiyaç duymadan doğrudan şebekeyle çalışabilmesi",
+        "Rotor sargılarına 380 V AC uygulanabilmesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Rotor içine açılan oluklara gömülen mıknatıslar yüksek hızlardaki merkezkaç kuvvetlerinden etkilenip fırlamaz; bu yüzden yüksek hızlı uygulamalarda gömülü mıknatıs tercih edilir."
+    },
+    {
+      "question": "Bir üç fazlı senkron motorun klemens kutusunda DC uyartım gerilimi hangi uçlara uygulanır?",
+      "options": [
+        "U1 – V1",
+        "U2 – W2",
+        "I – K",
+        "PE – N"
+      ],
+      "correctIndex": 2,
+      "explanation": "Standart klemens işaretlemesinde U1-V1-W1 ve U2-V2-W2 stator üç faz sargı uçları, PE topraklama, I–K ise rotor DC uyartım uçlarıdır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Yardımcı asenkron motor kullanarak üç fazlı bir senkron motora yol verme (Temrin 1) adımlarını doğru sıraya koyunuz:",
+      "items": [
+        "Enerji kapalıyken yardımcı asenkron motorun ve senkron motorun stator (U-V-W) ile DC uyartım (I-K) bağlantıları yapılır.",
+        "Start butonuna basılarak yardımcı asenkron motor çalıştırılır ve miline akuple senkron motor rotoru senkron devre yakın hıza çıkarılır.",
+        "Yol alma tamamlandığında senkron motor statoruna 3 faz AC ve I–K uçlarına uygun DC uyartım gerilimi uygulanarak manyetik kilitlenme sağlanır.",
+        "Senkron motor sabit senkron devirde çalışmaya başlayınca yardımcı asenkron motor devreden çıkarılır."
+      ]
+    },
+    {
+      "prompt": "Frekans invertörü kullanarak bir senkron motora yol verme adımlarını sıraya diziniz:",
+      "items": [
+        "İnvertör çıkışı senkron motor statoruna bağlanır ve başlangıç frekansı çok düşük bir değere ayarlanır.",
+        "Düşük frekansta çok yavaş dönen stator manyetik alanı, durgun rotor kutuplarını yakalayıp ilk andan itibaren döndürmeye başlar.",
+        "İnvertör stator geriliminin frekansını kademeli olarak artırır ve rotor stator alanıyla senkron biçimde hızlanır.",
+        "Frekans 50 Hz (anma frekansı) değerine ulaştığında motor tam senkron hızda sabit çalışmasını sürdürür."
+      ]
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Yardımcı Motor Devreden Çıktığında Senkron Motorun Durması",
+      "scenario": "Atölyede Temrin 1'i kuran bir öğrenci, yardımcı asenkron motoru çalıştırarak miline akuple senkron motoru 1480 devir/dk hıza kadar çıkarıyor. Ardından senkron motorun statoruna 380 V AC veriyor ve yardımcı asenkron motoru devreden çıkarıyor. Ancak senkron motor sabit devirde dönmeye devam etmek yerine hızla yavaşlayıp duruyor. Kontrol ettiğinde 0–200 V DC güç kaynağının çıkış anahtarını açmayı unuttuğunu, yani I–K uçlarında 0 V olduğunu fark ediyor.",
+      "question": "Senkron motorun kilitlenip çalışmaya devam edememesinin temel nedeni nedir?",
+      "options": [
+        "Stator fazlarından biri eksiktir; 220 V tek faz verilmelidir.",
+        "I–K rotor uçlarına DC uyartım gerilimi uygulanmadığı için rotorda sabit N–S manyetik kutupları oluşmamış ve stator döner alanıyla manyetik kilitlenme gerçekleşmemiştir.",
+        "Yardımcı asenkron motorun gücü senkron motordan daha büyük seçilmelidir.",
+        "Senkron motorun kayması %5'in altında kaldığı için durmuştur."
+      ],
+      "correctIndex": 1,
+      "explanation": "Sargılı senkron motorun stator döner alanına kilitlenip moment üretebilmesi için rotor sargılarında (I–K uçları) DC uyartım akımıyla sabit manyetik kutupların oluşturulması şarttır. DC uyartım yoksa manyetik kilitlenme oluşmaz ve motor durur."
+    },
+    {
+      "title": "Makine Dairesiz Yüksek Hızlı Asansör İçin Doğru Motor Seçimi",
+      "scenario": "Bir asansör mühendisi, makine dairesi bulunmayan modern bir gökdelen projesi için kuyu tepesine sığacak kadar kompakt boyutlu, yüksek verimli, fırça-bilezik bakımı gerektirmeyen, yüksek devirlerde merkezkaç kuvvetine dayanıklı ve hassas hız kontrolü sunan bir senkron motor seçmek istiyor.",
+      "question": "Bu gereksinimlerin tamamını en iyi karşılayan motor ve tahrik kombinasyonu aşağıdakilerden hangisidir?",
+      "options": [
+        "Yüzey mıknatıslı SMSM ve doğrudan şebeke bağlantısı",
+        "Gömülü mıknatıslı Sabit Mıknatıslı Senkron Motor (SMSM) ve uygun frekans sürücüsü (invertör)",
+        "Fırça-bilezikli klasik senkron motor ve dizel yardımcı motor",
+        "Tek hızlı doğrudan yol verilen sincap kafesli asenkron motor"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gömülü mıknatıslı SMSM fırça-bilezik gerektirmez, küçük boyutludur, yüksek devirlerde merkezkaç kuvvetlerine karşı dayanımı çok yüksektir ve uygun frekans sürücüsüyle (invertör) milimetrik hız/kat ayarı sunar."
+    }
+  ]
+}

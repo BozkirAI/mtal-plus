@@ -1,0 +1,390 @@
+{
+  "id": "12-elektrik-elektronik-temel-robotik-uygulamalar-u9",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Temel Robotik Uygulamalar",
+  "subjectSlug": "temel-robotik-uygulamalar",
+  "unitNumber": 9,
+  "title": "Örümcek Robot Projesi",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Temel Robotik Uygulamalar 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TEMEL ROBOTİK UYGULAMALAR_11-12 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "238-267",
+    "chapter": "9. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Sekiz Ayaklı Örümcek Robot Tasarımı ve Çok Ayaklı Denge Avantajları",
+      "coreIdea": "Canlı örümceklerin yürüyüşünden esinlenen sekiz ayaklı örümcek robot, hareket anında her zaman en az dört ayağının yere basmasını sağlayarak engebeli arazide olağanüstü denge ve devrilme direnci sunar.",
+      "detailedExplanation": "Örümcek robotlar, doğadaki örümcek ve eklembacaklıların adım atma mekaniğini örnek alarak tasarlanan çok ayaklı mobil robotlardır. Tekerlekli robotlar pürüzsüz zeminlerde yüksek hız sağlarken çukurlu, kayalık veya basamaklı yüzeylerde kolayca takılır; buna karşılık çok ayaklı örümcek robotlar ağırlığı birden çok temas noktasına yayarak düz olmayan yüzeylerde rahatça ilerler. Gerçek örümcekler tüm ayaklarını asla aynı anda yerden kesmez; bir grup ayak gövdeyi taşırken diğer grup havada yeni adım atar. Özellikle MEB 9. Öğrenme Birimi'ndeki sekiz ayaklı tasarımda yürüyüş boyunca HER AN EN AZ DÖRT AYAK (sağda 2, solda 2) yere basılı kalır. Bu dört noktalı destek çokgeni, robotun devrilme olasılığını en aza indirir ve gövde ağırlığının tek bir noktaya binmesini önler. Projenin temel mühendislik hedefi, 16 veya 24 servo motorlu karmaşık ve pahalı sistemler yerine yalnızca İKİ ADET 6 V TT 110 RPM DC redüktörlü motor ve akıllı bir mekanik bağlantı sistemi (Klann mekanizması) kullanarak az motorla dengeli, ekonomik ve verimli sekiz ayaklı yürüyüş elde etmektir.",
+      "bulletPoints": [
+        "Örümcek robotun 3 temel amacı: Dengeyi artırmak, engebeli yüzeylerde ilerlemek, doğal ve esnek hareket sağlamak.",
+        "Sekiz ayaklı yapıda yürüyüş boyunca her an en az 4 ayak yere basar; bu sayede devrilme riski en aza iner.",
+        "Ağırlık tek bir noktaya binmediği için yumuşak, taşlı ve engebeli yüzeylerde tekerlekli araçlara üstünlük sağlar.",
+        "Projede 16–24 servo yerine yalnızca 2 adet 6 V TT 110 RPM redüktörlü DC motorla 8 ayak yürütülür.",
+        "Şasi ve tüm ayak/bağlantı parçaları 3B yazıcıda PLA veya ABS filamentle üretilir."
+      ],
+      "examTip": "Altı ayaklı robotla sekiz ayaklı örümcek robotun temel farkını hemen yakala: Altı ayaklıda 3 MG995 SERVO (tripod: her an 3 ayak yerde); Örümcek robotta 2 DC MOTOR + KLANN MEKANİZMASI (8 ayak: her an en az 4 ayak yerde)!",
+      "commonMistakes": [
+        "MEB projesindeki örümcek robotun 8 veya 16 adet servo motorla yapıldığını sanmak (yalnız 2 adet 6 V TT 110 RPM DC redüktörlü motor ve Klann mekanizması kullanır).",
+        "Yürüyüş sırasında örümcek robotun tüm 8 ayağının aynı anda havaya kalktığını düşünmek (her an en az 4 ayak yerde destek sağlar)."
+      ],
+      "realWorldExample": "Karmaşık arazi keşif araçlarında tek bir DC motorun sürekli dönme hareketini mekanik kollarla adım yürüyüşüne çeviren Klann tipi bacaklı düzenekler, yazılım karmaşasını ve servo arıza riskini büyük ölçüde azaltır.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      ALTI AYAKLI ROBOT  vs.  ÖRÜMCEK ROBOT KARŞILAŞTIRMASI   |\n+--------------------------------------------------------------+\n|  Özellik          | Altı Ayaklı (Ünite 7)| Örümcek (Ünite 9) |\n|  ─────────────────┼──────────────────────┼─────────────────  |\n|  Ayak Sayısı      | 6 ayak (3+3 Tripod)  | 8 ayak (4+4)      |\n|  Yerdeki Min Ayak | 3 ayak               | 4 ayak            |\n|  Eyleyici         | 3 × MG995 Servo      | 2 × 6V TT DC Mtr  |\n|  Mekanizma        | Mafsal + Orta Ayak   | Klann Mekanizması |\n|  Gövde Üretimi    | 3 mm Pleksi (Lazer)  | 3B Yazıcı PLA/ABS |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Klann Mekanizması, 4 Adımlı Yürüyüş Döngüsü ve 180° Faz Açısı",
+      "coreIdea": "Klann mekanizması, bir DC motorun tek yönlü dairesel dönme hareketini karmaşık yazılıma gerek kalmadan dört aşamalı (yerden kalkma, ileri gitme, yere basma, itme) gerçekçi bir adım yürüyüşüne dönüştürür.",
+      "detailedExplanation": "Örümcek robotun mekanik kalbi olan 'Klann Mekanizması', motorun sürekli dairesel dönme hareketini canlıların adım atma yörüngesine çeviren eklemli bağlantı mekanizmasıdır. Mekanizma dört temel parçadan oluşur: (1) Motor: Hareketin başladığı yerdir ve tek yönde sürekli döner. (2) Krank (Döner Kol): Motor aksına bağlı olarak dönen küçük tahrik koludur. (3) Bağlantı Kolları: Birbirine eklemlenmiş çubuklardır; krankın dairesel hareketini ayağın eliptik/D-biçimli adım yörüngesine çevirir. (4) Sabit Gövde: Bağlantı kollarının şasiye eklemlendiği sabit destek noktalarıdır. Motor mili bir tam tur (360°) döndüğünde her bir ayak şu DÖRT aşamayı kesintisiz sırayla tamamlar: (1) Yerden Kalkma (ayak havaya kalkar), (2) İleri Gitme (ayak havada süzülerek öne uzanır), (3) Yere Basma (ayak güvenle zemine iner), (4) İtme (ayak yerdeyken geriye doğru hareket ederek tüm robot gövdesini ileri iter). Dengeli ve kesintisiz yürüyüşün sırrı faz açısındadır: Robotun bir yanındaki 4 ayak iki çift hâlinde düzenlenir ve bir çift ayağın motor aksına (kranka) bağlantısı diğer çift ayağa göre tam 180° faz açısıyla yerleştirilir! Böylece bir çift ayak havada ileri uzanırken 180° ters fazdaki diğer çift ayak yerde basarak gövdeyi iter ve her an en az dört ayak (sağda 2 + solda 2) zemine basılı kalır.",
+      "bulletPoints": [
+        "Klann mekanizmasının 4 bölümü: Motor, Krank (döner kol), Bağlantı kolları ve Sabit gövde destek noktaları.",
+        "Motorun 1 tam turundaki 4 ayak hareketi: Yerden Kalkma -> İleri Gitme -> Yere Basma -> İtme.",
+        "Bir taraftaki iki ayak çifti motor aksına birbirine göre tam 180° faz açısıyla bağlanır.",
+        "180° faz farkı sayesinde bir çift havada adım atarken diğer çift yerde itme yapar; böylece her an ≥ 4 ayak yerdedir.",
+        "Karmaşık ters kinematik veya çoklu servo senkronizasyonu olmadan yalnız 2 DC motorla akıcı yürüyüş elde edilir."
+      ],
+      "examTip": "Klann mekanizmasının 4 yürüyüş fazını sırasıyla ezberle ('Yerden Kalkma -> İleri Gitme -> Yere Basma -> İtme') ve aynı taraftaki ayak çiftlerinin birbirine göre '180°' açıyla monte edildiğini unutma!",
+      "commonMistakes": [
+        "Robotun aynı tarafındaki 4 ayağın tümünü krank miline aynı açıda (0° faz farkıyla) bağlamak (tüm ayaklar aynı anda kalkıp aynı anda basar, robot yürüyemez ve zıplayıp devrilir!).",
+        "Klann mekanizmasının yalnızca servo motorlarla çalıştığını sanmak (aksine sürekli dönen DC redüktörlü motorun dairesel hareketini adım hareketine çevirir)."
+      ],
+      "realWorldExample": "İki çift ayak 180° ters fazda bağlandığında, sol taraftaki 1. ve 3. ayak zemine basıp gövdeyi ileri iterken 2. ve 4. ayak tam o sırada havada öne uzanır; krank 180° döndüğünde roller yer değiştirerek titreşimsiz yürüyüş sürer.",
+      "textDiagram": "+--------------------------------------------------------------+\n|         KLANN MEKANİZMASI 4 AŞAMALI ADIM YÖRÜNGESİ           |\n+--------------------------------------------------------------+\n|               [2. Havada İleri Gitme]                        |\n|                 ───────────────────>                         |\n|               /                      \\                       |\n|  [1. Yerden  │   (Krank 360° Döner)   │  [3. Yere Basma]     |\n|     Kalkma]   \\                      /                       |\n|                 <───────────────────                         |\n|               [4. Yerde Geriye İtme] (Gövde İleri Gider!)    |\n|                                                              |\n|  [!] Aynı taraftaki ayak çiftleri arası faz açısı = 180°     |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Diferansiyel Yönlendirme, 4. Ünite Ana Kartı ve L298 Motor Kontrolü",
+      "coreIdea": "Örümcek robotun sağ ve sol 4'er ayağı bağımsız iki DC motorla sürüldüğünden, ileri/geri/sağ/sol hareketler ve yay dönüşleri L298 üzerinden diferansiyel motor yönü ve PWM hız kontrolüyle gerçekleştirilir.",
+      "detailedExplanation": "Klann mekanizmalı sekiz ayaklı örümcek robotta sağdaki 4 ayağı Sağ Motor (Motor1), soldaki 4 ayağı ise Sol Motor (Motor2) bağımsız olarak tahrik eder. Bu sayede 4. Öğrenme Birimi'nde tasarlanan standart robotik devre kartı (ATmega328P Nano + L298 motor sürücü + 2×18650 Li-ion pil + 1N5400 diyot + 10k-10k gerilim bölücü) doğrudan örümcek robotun beyni olarak yeniden kullanılır (modüler donanım tekrar kullanımı). Yönlendirme tamamen diferansiyel tahrik mantığıyla işler: Her iki motor ileri döndüğünde robot İLERİ yürür (`yonSag=1, yonSol=1`); her iki motor geri döndüğünde robot GERİ yürür (`yonSag=-1, yonSol=-1`); sağ motor geri ve sol motor ileri döndüğünde robot SAĞA döner (`yonSag=-1, yonSol=1`); sağ motor ileri ve sol motor geri döndüğünde robot SOLA döner (`yonSag=1, yonSol=-1`). Ayrıca MEB 9.4 işlem basamağında belirtildiği gibi sağ ve sol motorlara aynı yönde ama FARKLI PWM değerleri (`pwmR != pwmL`, ör. `pwmR = 100, pwmL = 180`) verilerek robotun yerinde dönmek yerine geniş bir YAY ÇİZEREK dönmesi sağlanabilir. L298 pin eşlemesi: `MotENA = 11`, `MotENB = 6`, Sağ Motor `MotIN1 = 10`, `MotIN2 = 9`, Sol Motor `MotIN3 = 5`, `MotIN4 = 3`. `MotorSag(pwm, yon)` ve `MotorSol(pwm, yon)` fonksiyonları `yon == 0` olduğunda Enable ve yön pinlerini LOW yaparak motoru güvenli durdurur, `yon > 0` veya `yon < 0` durumunda ilgili yön pinine PWM uygular.",
+      "bulletPoints": [
+        "4. Öğrenme Birimi'nde üretilen robotik devre kartı (Nano + L298 + 2×18650) örümcek robotta da doğrudan kullanılır.",
+        "İleri: İki motor ileri (`1, 1`) | Geri: İki motor geri (`-1, -1`) | Sağa: Sağ geri, sol ileri (`-1, 1`) | Sola: Sağ ileri, sol geri (`1, -1`).",
+        "Yay çizerek dönmek için iki motor aynı yönde ama farklı PWM hızlarıyla (`pwmR != pwmL`) çalıştırılır.",
+        "L298 pinleri: ENA=11, ENB=6; Sağ(IN1=10, IN2=9); Sol(IN3=5, IN4=3); başlangıç hızları `pwmR = 127, pwmL = 127`.",
+        "6 V TT 110 RPM redüktörlü DC motorlar yüksek tork ve kontrollü adım frekansı için seçilmiştir."
+      ],
+      "examTip": "Örümcek robotta yerinde sağa-sola dönüş ile yay çizerek dönüş farkını bil: Yerinde dönüş = motorlar ZIT yönde (`-1, +1`); Yay çizerek dönüş = motorlar AYNI yönde ama FARKLI PWM hızlarında (`pwmR != pwmL`)!",
+      "commonMistakes": [
+        "250–400 RPM yüksek devirli motor seçmenin örümcek robotu daha iyi yürüteceğini sanmak (çok yüksek devir Klann mekanizmasında ayakların zemini kavramadan patinaj yapmasına ve titreşime yol açar; 110 RPM yüksek torklu redüktörlü motor uygundur).",
+        "Motorları durdururken yalnız PWM'i azaltıp Enable veya yön pinlerini sıfırlamayı unutmak."
+      ],
+      "realWorldExample": "Robot geniş bir koridor köşesini dönerken sol motor 160 PWM, sağ motor 90 PWM ile ileri sürüldüğünde sekiz ayak sürtünmeden yumuşak bir sağ yay çizerek köşeyi döner.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      ÖRÜMCEK ROBOT DİFERANSİYEL HAREKET TABLOSU (L298)       |\n+--------------------------------------------------------------+\n|  Hareket      | Sağ Motor (IN1/IN2) | Sol Motor (IN3/IN4)    |\n|  ─────────────┼─────────────────────┼──────────────────────  |\n|  İleri        | +1 (İleri, pwmR)    | +1 (İleri, pwmL)       |\n|  Geri         | -1 (Geri,  pwmR)    | -1 (Geri,  pwmL)       |\n|  Yerinde Sağ  | -1 (Geri)           | +1 (İleri)             |\n|  Yerinde Sol  | +1 (İleri)          | -1 (Geri)              |\n|  Sağa Yay     | +1 (Düşük PWM)      | +1 (Yüksek PWM)        |\n+--------------------------------------------------------------+",
+      "codeExample": "// MEB 9.4 Orumcek robot sag motor kontrol ve batarya okuma fonksiyonu\nvoid MotorSag(int pwm, int yon) {\n  if (yon == 0) { digitalWrite(11, LOW); digitalWrite(10, LOW); digitalWrite(9, LOW); }\n  else if (yon > 0) { digitalWrite(11, HIGH); analogWrite(10, pwm); digitalWrite(9, LOW); }\n  else { digitalWrite(11, HIGH); analogWrite(9, pwm); digitalWrite(10, LOW); }\n}\nbool BataryaOku() {\n  float vADC = analogRead(A0) * 5.0 / 1023.0;\n  BataryaV = (vADC * 2.0) + 0.6; // 10k-10k gerilim bolucu + diyot\n  return (BataryaV >= 6.5);\n}"
+    },
+    {
+      "heading": "Kesme Tabanlı IR Uzaktan Kontrol (IRLremote), millis() Raporlama ve Batarya Koruması",
+      "coreIdea": "Örümcek robotun nihai yazılımında D2 haricî kesme (interrupt) pini üzerinden `IRLremote` (NEC) ile gecikmesiz IR kumanda okunur, `millis()` ile bloklamadan seri raporlama yapılır ve 6,5 V altında motorlar otomatik durdurulur.",
+      "detailedExplanation": "MEB 9.4 ve 9.5 yazılımları, gömülü sistemlerde iki ileri programlama tekniğini somutlaştırır: (1) Bloklamayan Zamanlama (`millis()`) ve Kesintisiz Batarya İzleme: 9.4 temel hareket kodundaki `Bekle(5000)` fonksiyonu basit bir `delay(5000)` kullanmaz! Çünkü `delay(5000)` boyunca işlemci tamamen kilitlenir ve batarya voltajı kritik seviyenin altına düşse bile 5 saniye boyunca fark edemez. Bunun yerine `if (millis() - sonRaporZamani >= 1000)` kontrolüyle her 1 saniyede bir seri monitöre batarya voltajı, sağ/sol PWM ve yön bilgisi yazdırılır, her saniye `BataryaOku()` (`BataryaV = (vADC * 2.0) + 0.6`) çağrılır ve voltaj 6,5 V altına düştüyse motorlar derhâl durdurulup fonksiyondan çıkılır. (2) Haricî Kesme (External Interrupt) ile IR Uzaktan Kumanda: 9.5 yazılımında IR alıcı modülünün sinyal ucu ATmega328P'nin haricî kesme özellikli D2 pinine (`#define pinIR 2`) bağlanır ve NEC protokolünü kullanan `#include <IRLremote.h>` (`CNec IRLremote;`) kütüphanesi kullanılır. Haricî kesme sayesinde mikrodenetleyici başka işler yaparken bile kumandadan gelen kızılötesi sinyaller kaçırılmadan anında yakalanır. `IRLremote.available()` doğru olduğunda `kod.command` byte değeri okunur (`0x00` tekrar kodu elenir); yön tuşları (`IR_ILERI`, `IR_GERI`, `IR_SAGA`, `IR_SOLA`), orta `IR_DUR` (0x1C) tuşu ve 1-2 hız tuşları (`IR_HIZ_ARTIR`, `IR_HIZ_AZALT`) ile motor hızı ve yönü anlık yönetilir. Ayrıca 9.5 son adımında robota bir cisim veya ultrasonik mesafe sensörü bağlanarak engele yaklaştığında otonom yön değiştirme özelliği kazandırılır.",
+      "bulletPoints": [
+        "`Bekle()` fonksiyonu `delay()` yerine `millis()` kullanarak her 1 saniyede seri raporlama ve 6,5 V batarya denetimi yapar.",
+        "IR alıcı sinyal ucu D2 haricî kesme (interrupt) pinine bağlanır ve NEC protokolü (`IRLremote.h`) ile tuş kodları okunur.",
+        "Kumanda tuşuna basılı tutulduğunda gelen `0x00` tekrar kodu filtrelenerek yalnızca gerçek tuş komutları (`sonGecerliIRKod`) işlenir.",
+        "Batarya gerilimi `BataryaV = (vADC * 2.0) + 0.6` formülüyle hesaplanır; `< 6,5 V` ise motorlar otomatik durdurulur.",
+        "IR kontrolünün ardından robota mesafe/cisim sensörü eklenerek engelden otonom kaçış yazılımı geliştirilir."
+      ],
+      "examTip": "Neden D2 pininin seçildiğini ve `millis()` kullanımının avantajını iyi kavra: D2 haricî kesme (INT0) pini olduğu için IR sinyalleri kaçırılmaz; `millis()` ise işlemciyi kilitlemeden her saniye batarya ve raporlama kontrolü yapılmasını sağlar!",
+      "commonMistakes": [
+        "`IRLremote` kütüphanesinde IR alıcıyı haricî kesme desteği olmayan rastgele bir pine (ör. D7) bağlayıp `IRLremote.begin()` hatası almak (ATmega328P'de haricî kesme pinleri D2 ve D3'tür).",
+        "5 saniyelik hareket için düz `delay(5000)` kullanıp bu 5 saniye içinde ne IR durdurma komutuna ne de düşük batarya alarmına tepki verebilmek."
+      ],
+      "realWorldExample": "Kullanıcı örümcek robot ileri yürürken aniden kumandanın orta DUR (`0x1C`) tuşuna bastığında D2 haricî kesmesi komutu milisaniyeler içinde yakalar ve `MotorSag(0,0); MotorSol(0,0);` ile robotu anında durdurur.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      HARİCÎ KESMELİ IR KONTROL VE BATARYA KORUMA AKIŞI       |\n+--------------------------------------------------------------+\n|  [IR Alıcı -> D2 (INT0)] ──(Kesme)──> IRLremote.read()       |\n|                                         │ (kod != 0x00)      |\n|  [A0 Gerilim Bölücü] ──> BataryaOku()   v                    |\n|        │                  (>=6,5V?) -> Yön / Dur / Hız ±     |\n|        └── < 6,5 V ──> Motorlar DUR!   │                     |\n|                                        v                     |\n|                               [L298 -> 2×6V TT 110 RPM]      |\n+--------------------------------------------------------------+",
+      "codeExample": "// MEB 9.5 D2 harici kesmeli NEC IR kumanda kurulumu (IRLremote.h)\n#include <IRLremote.h>\n#define pinIR 2 // ATmega328P INT0 harici kesme pini\nCNec IRLremote;\nvoid setup() {\n  Serial.begin(9600);\n  if (!IRLremote.begin(pinIR)) Serial.println(\"IR pin hatasi!\");\n}\nvoid loop() {\n  if (IRLremote.available()) {\n    auto kod = IRLremote.read();\n    if (kod.command != 0x00) { /* YON / DUR / HIZ isle */ }\n  }\n}"
+    },
+    {
+      "heading": "3B Baskı Parça Üretimi, Şasi-Ayak Montaj Sırası ve Engebeli Zemin Testi",
+      "coreIdea": "Örümcek robotta 3B yazıcıyla üretilen iç/dış ayak ve şasi duvarlarının baskı artıkları temizlenmeli, tüm mafsal pimleri ve pullar sıkışmasız monte edilmeli ve hem IR kontrol hem de mesafe sensörlü otonom kaçış test edilmelidir.",
+      "detailedExplanation": "Klann mekanizması çok sayıda hareketli eklem ve bağlantı kolundan oluştuğu için mekanik sürtünmenin en aza indirilmesi, 6 V TT 110 RPM motorların rahat dönmesi ve pil ömrünün korunması açısından zorunludur. MEB 9.2 ve 9.3 montaj prosedürü şu sırayla yürütülür: (1) 3B yazıcıda PLA veya ABS filamentle şasi, ara parçalar, iç/dış ayak bağlantı parçaları ve 8 ayak üretilir; baskı destekleri ve çapaklar (baskı artıkları) zımpara/maket bıçağıyla titizlikle temizlenir. (2) Sağ ve sol şasi yan duvarlarına 6 V TT 110 RPM DC motorlar ve tahrik aksları monte edilir. (3) Önce iç ayak bağlantı parçaları iç ayaklara, dış ayak bağlantı parçaları dış ayaklara takılır; ardından iç ayaklar şasi duvarlarına, dış ayaklar ve dış sürücü aksı ise puluyla birlikte monte edilir (her iki tarafta 180° faz simetrisine dikkat edilerek!). (4) Şasi sabitleme millerine pimler takılır, iki motorun kabloları lehimlenir, yan duvarlar alt şasiye birleştirilir ve üzerine 4. ünite robotik devre kartı + D2 pinine bağlı IR alıcı modülü sabitlenir. (5) Test aşamasında 2S 18650 batarya gerilimi (≥ 6,5 V) doğrulanır; motorlar ilk kez çalıştırılırken ayakların birbirine veya şasi duvarına sürtünüp sıkışmadığı gözlenir, `pwmR` ve `pwmL` değerleri değiştirilerek hız ve yay dönüşü test edilir; son olarak bir cisim veya ultrasonik mesafe sensörü bağlanıp engelle karşılaşıldığında otonom yön değiştirme davranışı doğrulanır.",
+      "bulletPoints": [
+        "3B yazıcıdan çıkan tüm Klann ayak ve mafsal parçalarının baskı artıkları montaj öncesi mutlaka temizlenmelidir.",
+        "Montaj sırası: Şasi duvarı + motor/akslar -> İç ayaklar -> Dış ayaklar + dış sürücü aksı & pul -> Yan duvarları alt şasiye bağlama -> Devre kartı.",
+        "Motor kabloları hareketli Klann ayak kollarına dolanmayacak ve sürtünmeyecek biçimde şasi içinden geçirilir.",
+        "Test sırasında seri monitörden her saniye batarya voltajı, PWM ve motor yönleri izlenir (< 6,5 V ise şarj edilir).",
+        "Geliştirme adımı olarak mesafe sensörü eklenip engele yaklaştığında robotun otonom yön değiştirmesi sağlanır."
+      ],
+      "examTip": "3B baskı eklemli mekanizmalarda en sık karşılaşılan arıza baskı çapaklarının mafsalı sıkıştırmasıdır; montajdan sonra motorlara güç vermeden önce krank milinin elle sürtünmesiz döndüğünü kontrol etmek altın kuraldır!",
+      "commonMistakes": [
+        "3B baskı destek artıklarını temizlemeden ayakları pimlere zorla çakmak (eklem sürtünmesi 6 V TT motoru kilitler ve dişli sıyırır).",
+        "Motor kablolarını gövde dışından gevşek bırakmak (dönen Klann ayak kolları kabloları keser veya lehimden koparır)."
+      ],
+      "realWorldExample": "Montaj bitiminde sağ ayak grubu daha yavaş dönerken sol grup hızlı döndüğü fark edildiğinde, sağ dış sürücü aksındaki pulun eksik takıldığı ve 3B baskı çapağının sürtünme yaptığı tespit edilip temizlendiğinde iki taraf eşit hızda yürür.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      ÖRÜMCEK ROBOT 3B ÜRETİM VE MONTAJ AKIŞI (MEB 9.3)       |\n+--------------------------------------------------------------+\n|  1. 3B Baskı (PLA/ABS) + Destek/Çapak Temizliği              |\n|  2. Sağ & Sol Yan Duvarlara 6V TT 110 RPM Motor + Aks        |\n|  3. İç Ayaklar -> Dış Ayaklar + Dış Sürücü Aksı & Pulu       |\n|  4. Yan Duvarları Alt Şasiye Bağla + 4. Ünite Kartı & IR(D2) |\n|  5. Sürtünme Kontrolü -> Batarya(>=6,5V) -> IR + Engel Testi |\n+--------------------------------------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Klann Mekanizması",
+      "definition": "Bir DC motorun tek yönlü dairesel dönme hareketini krank ve eklemli bağlantı kollarıyla dört aşamalı gerçekçi adım yürüyüşüne dönüştüren mekanik düzenek."
+    },
+    {
+      "term": "Krank (Döner Kol)",
+      "definition": "Klann mekanizmasında motor miline doğrudan bağlanarak dairesel dönme hareketini bağlantı kollarına ileten tahrik kolu."
+    },
+    {
+      "term": "180° Faz Açısı",
+      "definition": "Örümcek robotun aynı yanındaki iki ayak çiftinin krank aksına ters fazda yerleştirilmesi; bir çift havadayken diğerinin yere basmasını sağlar."
+    },
+    {
+      "term": "Haricî Kesme (External Interrupt)",
+      "definition": "ATmega328P'de D2/D3 pinlerine gelen bir sinyalin (ör. IR kumanda darbesinin) ana döngüyü bekletmeden anında yakalanıp işlenmesini sağlayan donanım özelliği."
+    },
+    {
+      "term": "millis() Zamanlayıcısı",
+      "definition": "Mikrodenetleyici açıldığından beri geçen süreyi milisaniye cinsinden döndüren ve işlemciyi kilitlemeden (`delay()` yerine) periyodik raporlama/kontrol sağlayan fonksiyon."
+    },
+    {
+      "term": "NEC IR Protokolü",
+      "definition": "Kızılötesi uzaktan kumandalarda yaygın kullanılan, adres ve komut byte'larıyla tuş verisini ileten (`IRLremote.h` ile çözülen) haberleşme protokolü."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Sekiz ayaklı örümcek robotta yürüyüş sırasında her an en az kaç ayak yere basar?",
+      "back": "Her an en az 4 ayak yere basar; bu sayede devrilme riski en aza iner ve engebeli yüzeylerde kararlı yürüyüş sağlanır."
+    },
+    {
+      "front": "Klann mekanizmasının 4 temel bölümü nelerdir?",
+      "back": "1) Motor (dairesel tahrik), 2) Krank (döner kol), 3) Bağlantı kolları (eklemli çubuklar), 4) Sabit gövde (destek noktaları)."
+    },
+    {
+      "front": "Klann mekanizmasında motor 1 tam tur döndüğünde bir ayağın sırasıyla yaptığı 4 hareket nelerdir?",
+      "back": "1) Yerden Kalkma, 2) İleri Gitme (havada öne uzanma), 3) Yere Basma, 4) İtme (yerde geriye iterek gövdeyi ileri taşıma)."
+    },
+    {
+      "front": "Örümcek robotun bir tarafındaki iki ayak çifti motor aksına birbirine göre kaç derece faz açısıyla yerleştirilir? Neden?",
+      "back": "180° açıyla yerleştirilir; böylece bir çift ayak havada ileri uzanırken diğer çift ayak yerde basarak gövdeyi destekler ve ileri iter."
+    },
+    {
+      "front": "MEB örümcek robotunda 8 ayak kaç motorla sürülür ve sağa/sola yay çizerek dönüş nasıl yapılır?",
+      "back": "Yalnız 2 adet 6 V TT 110 RPM redüktörlü DC motorla (L298 üzerinden) sürülür. Yay çizerek dönmek için iki motor aynı yönde ama farklı PWM değerleriyle (`pwmR != pwmL`) çalıştırılır."
+    },
+    {
+      "front": "Örümcek robotun IR uzaktan kumanda yazılımında IR alıcı neden D2 pinine bağlanır?",
+      "back": "D2 pini ATmega328P'nin haricî kesme (External Interrupt / INT0) pinidir; `IRLremote` kütüphanesi kesme kullanarak kumanda sinyallerini gecikmesiz ve kayıpsız yakalar."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Klann mekanizması, bir DC motorun sürekli dairesel dönme hareketini karmaşık yazılımlara veya çok sayıda servoya gerek kalmadan yürüme hareketine dönüştürür.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Klann mekanizması yalnız 2 DC motorla 8 ayaklı gerçekçi yürüyüş üretir."
+    },
+    {
+      "statement": "Sekiz ayaklı örümcek robot yürürken her adımda tüm 8 ayağını aynı anda yerden kaldırıp öne atar.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. 180° fazlı yerleşim sayesinde her an en az 4 ayak yere basılı kalarak denge sağlanır."
+    },
+    {
+      "statement": "Klann mekanizmasında robotun bir tarafındaki iki ayak çifti motor aksına birbirine göre 180° açıyla yerleştirilir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. 180° faz farkı bir çift havadayken diğer çiftin yerde destek ve itme sağlamasını garantiler."
+    },
+    {
+      "statement": "Örümcek robotta sağ motor geri (`-1`) ve sol motor ileri (`+1`) yönde döndüğünde robot sağa doğru döner.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Diferansiyel sürüşte sol taraf ileri, sağ taraf geri yürürse gövde saat yönünde yani sağa döner."
+    },
+    {
+      "statement": "MEB 9.4 yazılımında 5 saniyelik hareket beklemesi sırasında batarya gerilimini izleyebilmek için `delay(5000)` yerine `millis()` tabanlı zamanlayıcı kullanılmıştır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. `millis()` tabanlı `Bekle()` fonksiyonu her 1 saniyede seri monitöre rapor yazar ve batarya 6,5 V altına inerse motorları hemen durdurur."
+    },
+    {
+      "statement": "Örümcek robotun 9.5 yazılımında IR alıcı modülünün sinyal ucu analog A5 pinine bağlanır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. `IRLremote.h` kütüphanesi haricî kesme kullandığı için IR alıcı sinyal ucu D2 pinine (`#define pinIR 2`) bağlanır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Örümcek robot projesinde DC motorun dairesel dönme hareketini gerçekçi adım yürüyüşüne dönüştüren eklemli düzeneğe ____ mekanizması denir.",
+      "answer": "Klann",
+      "acceptableAnswers": ["Klann", "klann"],
+      "explanation": "Klann mekanizması motor, krank, bağlantı kolları ve sabit gövdeden oluşur."
+    },
+    {
+      "prompt": "Sekiz ayaklı örümcek robot yürüyüş sırasında dengesini kaybetmemek için her zaman en az ____ ayağını yere basılı tutar.",
+      "answer": "dört",
+      "acceptableAnswers": ["dört", "4", "Dört"],
+      "explanation": "Her iki yanda 180° fazlı ikişer ayak çifti olduğundan en az 2+2 = 4 ayak sürekli yerdedir."
+    },
+    {
+      "prompt": "Örümcek robotun aynı yanındaki bir çift ayağının motor aksına bağlantısı, diğer çift ayağa göre ____ derece faz açısıyla yerleştirilir.",
+      "answer": "180",
+      "acceptableAnswers": ["180", "180°", "yüz seksen"],
+      "explanation": "180° faz açısı ayakların sırayla kalkıp inmesini sağlar."
+    },
+    {
+      "prompt": "Örümcek robotta IR alıcı gözün sinyal çıkışı, haricî kesme (interrupt) özelliği nedeniyle mikrodenetleyicinin ____ numaralı dijital pinine bağlanır.",
+      "answer": "2",
+      "acceptableAnswers": ["2", "D2", "2 numaralı"],
+      "explanation": "MEB 9.3 ve 9.5'te `#define pinIR 2` olarak tanımlanan D2 haricî kesme pini kullanılır."
+    },
+    {
+      "prompt": "Örümcek robotun yerinde dönmek yerine geniş bir ____ çizerek dönebilmesi için iki motor aynı yönde fakat farklı PWM değerleriyle sürülür.",
+      "answer": "yay",
+      "acceptableAnswers": ["yay", "Yay", "kavis"],
+      "explanation": "Aynı yönde farklı `pwmR` ve `pwmL` hızları robotu yay çizerek döndürür."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Klann Mekanizması",
+      "right": "Dairesel DC motor hareketini 4 aşamalı adım yürüyüşüne çevirir"
+    },
+    {
+      "left": "Krank (Döner Kol)",
+      "right": "Motor aksına bağlı dönerek bağlantı kollarını tahrik eden parça"
+    },
+    {
+      "left": "180° Faz Yerleşimi",
+      "right": "Aynı taraftaki ayak çiftlerinin dönüşümlü kalkıp basmasını sağlar"
+    },
+    {
+      "left": "6 V TT 110 RPM Motor (×2)",
+      "right": "L298 üzerinden 8 ayağı yüksek torkla süren redüktörlü motorlar"
+    },
+    {
+      "left": "D2 Pini + IRLremote.h",
+      "right": "Haricî kesme ile NEC IR uzaktan kumanda tuşlarını gecikmesiz okur"
+    },
+    {
+      "left": "BataryaV < 6,5 V Kontrolü",
+      "right": "millis() döngüsünde her saniye kontrol edilip düşük pilde motorları durdurur"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Klann mekanizmasında motor mili bir tam tur (360°) döndüğünde bir ayağın izlediği 4 hareketin doğru sırası hangisidir?",
+      "options": [
+        "İtme -> Yerden Kalkma -> Yere Basma -> İleri Gitme",
+        "Yerden Kalkma -> İleri Gitme -> Yere Basma -> İtme",
+        "Yere Basma -> Yerden Kalkma -> İtme -> İleri Gitme",
+        "İleri Gitme -> Yere Basma -> Yerden Kalkma -> İtme"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ayak önce yerden kalkar, havada ileri uzanır, yere basar ve yerdeyken geriye doğru itme yaparak gövdeyi öne taşır."
+    },
+    {
+      "question": "MEB örümcek robot projesinde 8 ayağın tamamı hangi eyleyici kombinasyonuyla hareket ettirilir?",
+      "options": [
+        "8 adet mikro servo motorla",
+        "16 adet step motorla",
+        "2 adet 6 V TT 110 RPM redüktörlü DC motor ve Klann mekanizmasıyla",
+        "1 adet pnömatik silindirle"
+      ],
+      "correctIndex": 2,
+      "explanation": "Projenin temel amacı az sayıda motorla dengeli yürüyüş üretmektir; 2 adet 6 V TT 110 RPM DC motor L298 sürücüyle 8 ayağı çalıştırır."
+    },
+    {
+      "question": "Örümcek robotun aynı yanındaki iki çift ayağın krank miline 180° faz açısı yerine 0° (aynı açı) ile bağlanması durumunda ne meydana gelir?",
+      "options": [
+        "Robot iki kat daha hızlı ve dengeli yürür",
+        "O taraftaki 4 ayak aynı anda havaya kalkıp aynı anda yere çarpar; robot dengesini kaybedip yürüyemez",
+        "Motorlar otomatik olarak geri yöne geçer",
+        "IR kumanda daha uzak mesafeden çeker"
+      ],
+      "correctIndex": 1,
+      "explanation": "180° faz farkı bir çift havadayken diğer çiftin gövdeyi taşımasını sağlar; 0° yapılırsa tüm taraf aynı anda boşluğa düşer."
+    },
+    {
+      "question": "MEB 9.4 yazılımında `yonSag = 1; yonSol = -1; pwmR = 127; pwmL = 127;` komutu uygulandığında örümcek robot nasıl hareket eder?",
+      "options": [
+        "Düz ileri yürür",
+        "Düz geri yürür",
+        "Yerinde sağa döner",
+        "Yerinde sola döner"
+      ],
+      "correctIndex": 3,
+      "explanation": "Sağ taraf ileri (`+1`), sol taraf geri (`-1`) hareket ettiğinde robot saatin tersi yönde yani SOLA döner."
+    },
+    {
+      "question": "Örümcek robotun yerinde dönmek yerine ileri doğru sağa yumuşak bir yay çizerek dönmesi isteniyorsa motor yönleri ve PWM değerleri nasıl ayarlanmalıdır?",
+      "options": [
+        "yonSag = 1, yonSol = 1; pwmL > pwmR (ör. pwmL = 180, pwmR = 100)",
+        "yonSag = -1, yonSol = -1; pwmL = pwmR = 127",
+        "yonSag = 0, yonSol = 0; pwmL = 255, pwmR = 255",
+        "yonSag = 1, yonSol = -1; pwmL = 0, pwmR = 255"
+      ],
+      "correctIndex": 0,
+      "explanation": "İki motor da ileri yöndeyken dış taraftaki sol motorun PWM'i sağ motordan büyük tutulduğunda robot sağa doğru yay çizer."
+    },
+    {
+      "question": "MEB 9.5 uzaktan kontrollü örümcek robot kodunda `if (kod.command != 0x00)` kontrolü ne amaçla yapılmaktadır?",
+      "options": [
+        "Batarya voltajının 0 V olup olmadığını ölçmek için",
+        "NEC protokolünde tuşa basılı tutulurken gönderilen 0x00 tekrar kodlarını eleyip yalnızca geçerli tuş komutlarını işlemek için",
+        "L298 motor sürücüyü sıfırlamak için",
+        "Seri monitörü kapatmak için"
+      ],
+      "correctIndex": 1,
+      "explanation": "NEC IR kumandalarda tuşa uzun basıldığında tekrar paketi `0x00` olarak gelir; bu koşul geçersiz/boş kodların durumu bozmasını engeller."
+    },
+    {
+      "question": "Örümcek robot 9.4 yazılımındaki `BataryaOku()` fonksiyonu `6,2 V` ölçtüğünde `loop()` ve `Bekle()` fonksiyonları nasıl tepki verir?",
+      "options": [
+        "Motorların PWM'ini 255'e çıkarır",
+        "`BataryaV < 6.5` olduğundan motor yön ve PWM değerlerini 0 yaparak motorları durdurur ve seri monitöre düşük batarya uyarısı yazar",
+        "Yalnızca geri vitese geçer",
+        "Hiçbir şey yapmaz, 3 V'a kadar çalışmaya devam eder"
+      ],
+      "correctIndex": 1,
+      "explanation": "2S 18650 Li-ion pilleri aşırı deşarjdan korumak için `DusukGerilim = 6.5 V` altında yazılım motorları otomatik olarak durdurur."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Klann mekanizmasına sahip bir örümcek robot ayağının motorun 1 tam turundaki yürüyüş aşamalarını doğru sıraya diziniz.",
+      "items": [
+        "Yerden Kalkma: Krank dönüşüyle ayağın zeminden yukarı kaldırılması",
+        "İleri Gitme: Havadaki ayağın öne doğru süzülerek yeni adım noktasına uzanması",
+        "Yere Basma: Ayağın güvenli ve dengeli biçimde tekrar zemine temas etmesi",
+        "İtme: Zemine basan ayağın geriye doğru hareket ederek tüm robot gövdesini ileri itmesi"
+      ],
+      "explanation": "Klann 4 aşamalı adım döngüsü: Yerden Kalkma -> İleri Gitme -> Yere Basma -> İtme."
+    },
+    {
+      "prompt": "MEB Örümcek Robot Projesi'nin üretim, mekanik montaj ve elektronik devreye alma adımlarını sıraya diziniz.",
+      "items": [
+        "3B yazıcıyla PLA/ABS şasi, bağlantı parçaları ve 8 ayağı üretip baskı artıklarını temizlemek",
+        "Sağ ve sol şasi yan duvarlarına 6 V TT 110 RPM DC motorları ve tahrik akslarını monte etmek",
+        "İç ayakları, dış ayakları ve dış sürücü aksını puluyla birlikte 180° faz simetrisinde monte etmek",
+        "Yan duvarları alt şasiye bağlayıp 4. ünite robotik devre kartı ile D2 pinine bağlı IR alıcıyı sabitlemek",
+        "Batarya gerilimini (≥ 6,5 V) doğrulayıp temel hareket, IR kumanda ve mesafe sensörlü kaçış testlerini yapmak"
+      ],
+      "explanation": "3B baskı & temizlik -> Motor/aks montajı -> İç/dış Klann ayak montajı -> Şasi & elektronik kart -> Testler."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "3B Baskı Montajı Sonrası Bir Tarafın Ayaklarının Sıkışması ve Yüksek Akım Çekmesi",
+      "scenario": "Örümcek robotun tüm parçalarını 3B yazıcıdan basıp monte eden bir öğrenci, temel hareket kodunu çalıştırdığında sağ 4 ayağın rahatça yürüdüğünü, sol 4 ayağın ise her turda bir noktada takılıp zorlandığını ve 1,35 A PTC sigortanın ısındığını fark etmiştir.",
+      "question": "Bu mekanik takılmanın en olası nedeni nedir ve öğrenci nasıl teşhis edip gidermelidir?",
+      "options": [
+        "Sol motorun enerjisini kesip kabloları sökerek krank aksını elle çevirmeli; 3B baskı destek çapakları, eksik pul veya fazla sıkılmış mafsal pimi nedeniyle takılan bağlantı kolunu tespit edip temizlemeli/gevşetmelidir.",
+        "PTC sigortayı söküp doğrudan bakır telle kısa devre ederek sol motora daha fazla akım vermelidir.",
+        "Sağ motorun PWM değerini 255 yapıp sol motoru sökmelidir.",
+        "IR alıcıyı D2 yerine A0 pinine takmalıdır."
+      ],
+      "correctIndex": 0,
+      "explanation": "Klann mekanizması çok eklemlidir; 3B baskı çapağı veya yanlış hizalanmış pim/pul bir noktada kilitlenmeye yol açar. Enerji kesilip elle çevirme testiyle sıkışan eklem bulunup temizlenmelidir."
+    },
+    {
+      "title": "IR Kumanda Sinyallerinin Hiç Algılanmaması",
+      "scenario": "9.5 uzaktan kontrol kodunu yükleyen bir öğrenci, seri monitörü açtığında başlangıçta ekranda `'IR modul yanlis pine bagli!'` mesajını görmüş ve kumanda tuşlarına basmasına rağmen robot hiçbir tepki vermemiştir. Kontrol edildiğinde IR alıcının sinyal ucunun D8 pinine bağlandığı ve kodda `#define pinIR 8` yapıldığı anlaşılmıştır.",
+      "question": "`IRLremote.h` kütüphanesi neden D8 pininde hata vermiştir ve nasıl düzeltilmelidir?",
+      "options": [
+        "`IRLremote.h` kütüphanesi NEC darbelerini kayıpsız yakalamak için donanımsal haricî kesme (External Interrupt) kullanır; ATmega328P'de haricî kesme yalnızca D2 ve D3 pinlerinde olduğundan IR sinyal ucu D2 pinine taşınmalı ve `#define pinIR 2` yapılmalıdır.",
+        "IR alıcı yalnızca 12 V ile çalıştığından doğrudan 2S pile bağlanmalıdır.",
+        "Seri monitör hızı 9600 yerine 300 bps yapılmalıdır.",
+        "Batarya gerilimi 6,5 V'un altına düşürülmelidir."
+      ],
+      "correctIndex": 0,
+      "explanation": "`IRLremote.begin(pinIR)` fonksiyonu seçilen pinin haricî kesme (interrupt) desteği olup olmadığını denetler; D8'in haricî kesme desteği olmadığından `false` döndürür. D2 (`INT0`) kullanılmalıdır."
+    }
+  ]
+}

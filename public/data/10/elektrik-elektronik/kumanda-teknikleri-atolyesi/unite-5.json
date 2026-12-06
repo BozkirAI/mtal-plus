@@ -1,0 +1,432 @@
+{
+  "id": "10-elektrik-elektronik-kumanda-teknikleri-atolyesi-u5",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Kumanda Teknikleri Atölyesi",
+  "subjectSlug": "kumanda-teknikleri-atolyesi",
+  "unitNumber": 5,
+  "title": "Asansör Kumanda Panosu ve Montajı",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Kumanda Teknikleri Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KUMANDA TEKNİKLERİ ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "136-161",
+    "chapter": "5. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Asansör Kumanda Panosu Çeşitleri ve Yardımcı Panolar",
+      "coreIdea": "Asansör elektrik sistemi; ana kumanda panosu, enerji sağlayan güç panosu, kabin üstü revizyon kutusu ve kuyu dibi revizyon kutusundan oluşur; tahrik tipine göre tek hızlı, çift hızlı, makine dairesiz sürücülü ve hidrolik panolar kullanılır.",
+      "detailedExplanation": "Elektrik motorlarını kontrol eden sistemlere kumanda panosu denir. Asansörlerde ana kumanda panosuna ek olarak üç yardımcı pano daha bulunur: (1) Asansör Güç (Kuvvet) Panosu: Şebeke gerilimini kumanda panosuna ileten, içinde paket şalter, sigortalar, kaçak akım rölesi, 3 fazlı priz ve enerji dağıtım klemensleri yer alan, kapağı kilitlenebilir ve sürekli kapalı tutulan panodur. (2) Kabin Üstü Revizyon Kutusu: Kuyu içinde kabin üstüne monte edilir, bakım sırasında teknisyenin kabin üzerinden asansörü aşağı-yukarı kontrollü hareket ettirmesini ve kumanda panosuyla seri haberleşmeyi sağlar. (3) Kuyu Dibi Revizyon Kutusu: Kuyu dibi bakımında güvenlik amacıyla revizyon anahtarı, çalıştırma butonu, aşağı-yukarı butonu ve acil stop butonunu içerir.\n\nKullanım amacı ve motor yapısına göre dört temel asansör kumanda panosu çeşidi vardır: Tek Hızlı Kumanda Panosu (kontaktörlü basit yapı; yemek ve yük asansörleri için uygundur), Çift Hızlı Kumanda Panosu (çift hızlı asenkron motorla seyirde yüksek hız, kata yanaşmada düşük hız kullanarak daha konforlu duruş sağlar; az katlı ekonomik asansörlerde kullanılır), Makine Dairesiz / Sürücülü Kumanda Panosu (makine dairesi yerine genellikle en üst katta kabin kapısının yanına yerleştirilir; asenkron yerine senkron motor, frekans invertörü, ana kart ve yardımcı kartlar kullanılır) ve Hidrolik Kumanda Panosu (normal pano elemanlarına ek olarak hidrolik valfleri kontrol eder). Makine daireli asansörlerde genellikle asenkron motor tercih edilip pano makine dairesine konur.",
+      "bulletPoints": [
+        "Asansör yardımcı panoları: Güç (kuvvet) panosu, kabin üstü revizyon kutusu ve kuyu dibi revizyon kutusu.",
+        "Tek hızlı pano yemek/yük asansörlerinde; çift hızlı pano az katlı ekonomik insan asansörlerinde (yüksek seyir + düşük yanaşma) kullanılır.",
+        "Makine dairesiz (sürücülü) panolarda senkron motor ve frekans invertörü kullanılır; pano genellikle en üst kat kapı yanına monte edilir.",
+        "Hidrolik asansör panolarında diğerlerinden farklı olarak hidrolik valf kontrol elemanları bulunur.",
+        "Güç panosunun kapağı kilitlenebilir olmalı ve güvenlik amacıyla sürekli kapalı bulundurulmalıdır."
+      ],
+      "examTip": "Asansör pano çeşitlerini eşleştir: Yük/yemek asansörü = Tek hızlı; Makine daireli = Asenkron motor; Makine dairesiz (en üst kat kapı yanı) = Senkron motor + İnvertör; Enerji ileten kilitli pano = Güç panosu (Revizyon kutusu DEĞİL!).",
+      "commonMistakes": [
+        "Şebeke gerilimini kumanda panosuna ileten enerji panosuna 'revizyon kutusu' demek (bu görev Asansör Güç Panosuna aittir; revizyon kutusu bakım içindir).",
+        "Makine dairesiz asansör panosunun kuyu dibine yerleştirildiğini sanmak (genellikle en üst katta kabin kapısının yanına yerleştirilir).",
+        "Hidrolik kumanda panolarında valf kullanılmadığını düşünmek."
+      ],
+      "realWorldExample": "Modern apartman ve iş merkezlerindeki makine dairesiz (MRL) asansörlerde en üst kat kapı kasasının yanındaki dar duvara gömülü sürücülü kumanda panosu, bakım teknisyenlerinin güvenliği için de kabin üstü ve kuyu dibi revizyon kutuları bulunur.",
+      "textDiagram": "  Asansör Pano Hiyerarşisi:\n  [Şebeke] -> [Güç Panosu (Kilitli)] -> [Asansör Kumanda Panosu (Ana Kart/İnvertör/Kontaktör)]\n                                               |                          |\n                                               v                          v\n                                  [Kabin Üstü Revizyon Kutusu]   [Kuyu Dibi Revizyon Kutusu]\n                                  (Seri haberleşme + bakım)      (Acil Stop + Aşağı/Yukarı)"
+    },
+    {
+      "heading": "IEC Normunda Devre Şeması Okuma, Eleman Kodlama ve Kablo Numaralandırma",
+      "coreIdea": "Büyük kumanda panolarının projelerinde (avan projesi) arıza takibini kolaylaştırmak için elemanlar IEC harf kodlarıyla, kontaklar sayfa-sütun-satır koordinatlarıyla, kablolar ise ardışık rakamlarla numaralandırılır.",
+      "detailedExplanation": "Bir binaya yapılacak asansörün kapasitesine, hızına ve kullanım amacına göre elektrik ve makine mühendisleri tarafından hazırlanan ön projeye avan projesi denir. Onlarca sayfa sürebilen kumanda pano projelerinde elemanları ve bağlantıları hatasız izlemek için IEC normunda harf ve koordinat kodlaması kullanılır. Başlıca IEC eleman harf kodları (Tablo 5.1): F (sigorta, aşırı akım rölesi — koruma), K (kontaktör ve röleler), M (motorlar), Q (termik manyetik / motor koruma şalteri), S (butonlar, paket şalterler), H (sinyal lambaları ve ikaz elemanları), X (klemens ve soketler), T (transformatörler), P (ölçü aletleri), G (köprü diyot), V (diyotlar), C (kondansatör), R (direnç/potansiyometre), L (bobin), E (pano içi aydınlatma/ısıtma), A (şebeke filtreleri), B (bataryalar). Aynı türden birden çok eleman varsa F1, F2, K1, K2 gibi ardışık rakam eklenir.\n\nIEC normunda çizim kâğıdı harf ve rakamlı bir koordinat ızgarasına bölünür. Eleman kontaklarının yanına bobininin veya ana elemanın bulunduğu koordinat yazılır: örneğin '/1.D.3' ifadesinde '/' konum işaretini, '1' sayfa numarasını, 'D' sütunu, '3' ise satırı gösterir. Kablo numaralandırmada basit ardışık yöntemde L1–L2–L3 fazları (001–002–003), nötr N (004) ve koruma toprağı PE (005) olarak başlanır; ardından kumanda devresinden başlayarak her bağlantı düğümü arası birer artırılarak (006, 007...) etiketlenir. Klemens grupları X1, X2 şeklinde veya bağlanan kablo adıyla (L1, L2, L3, N, PE) işaretlenir.",
+      "bulletPoints": [
+        "Kritik IEC harf kodları: K = Kontaktör/Röle, F = Sigorta/Aşırı Akım Rölesi, M = Motor, H = Sinyal Lambası, S = Buton/Şalter, Q = Motor Koruma Şalteri, X = Klemens.",
+        "IEC koordinat referansı örneği '/1.D.3': 1. sayfa, D sütunu, 3. satırda bulunan bobin/elemana ait kontağı gösterir.",
+        "Ardışık kablo numaralandırma standardı: L1=001, L2=002, L3=003, N=004, PE=005 ve devamında kumanda kolları ardışık artar.",
+        "Aynı cinsten birden fazla eleman varsa harfin yanına rakam eklenir (K1, K2; F1, F2; X1, X2).",
+        "Avan projesi elektrik ve makine mühendisleri tarafından asansör kapasitesi ve hızına göre hazırlanır."
+      ],
+      "examTip": "IEC harf kodlarının en çok çıkan beşlisini ezberle: K (Kontaktör), H (Lamba — 'H' ışık/ikaz), M (Motor), X (Klemens), F (Sigorta/Koruma — 'Fuse').",
+      "commonMistakes": [
+        "Sinyal lambalarının harf kodunu 'L' sanmak (L bobin sargısıdır; sinyal lambası ve ikaz elemanları 'H' harfiyle kodlanır).",
+        "Klemenslerin harf kodunu 'K' sanmak (K kontaktör/röledir; klemensler 'X' ile kodlanır).",
+        "Koordinat referansındaki '/1.D.3' ifadesinde 1'i kontaktör numarası sanmak (1 sayfa numarasıdır)."
+      ],
+      "realWorldExample": "50 sayfalık bir endüstriyel asansör veya otomasyon panosu projesinde bir arıza çıktığında, bakım teknisyeni K3 kontaktörünün altındaki '/4.B.6' çapraz referansına bakarak o kontağın 4. sayfada B sütunu 6. satırda olduğunu saniyeler içinde bulur.",
+      "textDiagram": "  IEC Harf Kodları & Koordinat Okuma:\n  [F] Sigorta/Termik | [K] Kontaktör/Röle | [M] Motor  | [Q] Motor Koruma Şalteri\n  [S] Buton/Şalter   | [H] Sinyal Lambası | [X] Klemens| [T] Transformatör\n  Referans:  / 1 . D . 3  --> Sayfa: 1, Sütun: D, Satır: 3\n  Kablo No:  001(L1)  002(L2)  003(L3)  004(N)  005(PE)  006, 007..."
+    },
+    {
+      "heading": "Pano İçi Mekanik Montaj: Kablo Kanalı, DIN Ray, Buton ve Koruma Elemanları",
+      "coreIdea": "Pano montajında delikli kablo kanalları, 35×7,5 mm standart DIN rayları, 22 mm çaplı kapak buton/lambaları ile 30 mA kaçak akım rölesi, C tipi sigorta, AC3 kontaktör ve motor koruma şalterleri normlara göre yerleştirilir.",
+      "detailedExplanation": "Pano içi düzenli montaj şu mekanik ve elektriksel kurallara göre yapılır: (1) Delikli Kablo Kanalları (ör. 40×60, 60×40 mm): Kabloların düzenli muhafazasını ve kenarlarındaki tırnak aralıklarıyla soğutma/çıkış kolaylığını sağlar; vida veya perçinle sabitlenir (vida başları yalıtılmalıdır). (2) Taşıyıcı Raylar (DIN Ray): Elemanları vidalamadan yaylı tırnakla hızlıca takıp çıkarmaya yarar; çelik veya alüminyumdan 15×5, 35×7,5 ve 35×15 mm ölçülerinde üretilir, uygulamalarda standart olarak 35×7,5 mm ray kullanılır ve akıllı (matkap uçlu) vidalarla saca sabitlenir. (3) Sinyal Lambaları ve Butonlar: Genellikle pano kapağına monte edilir; montaj delik çapı standart 22 mm'dir. Üst üste iki butonun merkezler arası mesafesi 50 mm, yan yana montajda ise 30 mm olmalıdır.\n\nKoruma ve anahtarlama elemanlarının seçimi ve montajı: Kaçak Akım Rölesi insan hayatı için kritik eşik olan 30 mA değerindedir ve gövdeye kaçak arızalarını keser; aşırı akım/kısa devre koruması yapmadığı için çıkışına mutlaka aynı akım değerinde seri ana sigorta bağlanır. Kumanda panosu güç devrelerinde C tipi otomatik sigortalar kullanılır. Termik Aşırı Akım Rölesi (güç uçları 1-2, 3-4, 5-6; kumanda NC kontağı 95-96; arıza bildirim NO kontağı 97-98) motor anma akımına göre ayarlanır ve genellikle doğrudan kontaktör altına monte edilir. Asenkron motor kumandasında AC3 kullanım kategorili kontaktörler seçilir (ör. Tablo 5.3'te 380 V, 4 kW / 8,5 A motor için direkt yol vermede 9 A AC3 kontaktör, 7–10 A termik, 2,5 mm² bakır kablo; yıldız-üçgende 9 A AC3, 4–6 A termik, 1,5 mm² kablo). Motor Koruma Şalteri (MKŞ) ise hem termik hem manyetik koruma yaptığı için aşırı akım rölesi ve sigorta görevini tek gövdede birleştirir, pako şalter gibi direkt başlatma yapabilir ve yanına takılan yardımcı kontakla şalter attığında kumanda devresini keser.",
+      "bulletPoints": [
+        "Panolarda en yaygın kullanılan standart taşıyıcı (DIN) ray ölçüsü 35 × 7,5 mm'dir.",
+        "Kapak buton ve sinyal lambası montaj ölçüleri: çap 22 mm, üst üste merkez mesafesi 50 mm, yan yana merkez mesafesi 30 mm.",
+        "Hayat koruma kaçak akım rölesi eşiği 30 mA'dir; aşırı akım koruması olmadığından seri ana sigorta ile birlikte kullanılır.",
+        "Asenkron motorlar için AC3 serisi kontaktörler ve C tipi güç sigortaları seçilir; termik röle 95–96 (NC) ve 97–98 (NO) kontaklarına sahiptir.",
+        "Motor Koruma Şalteri (MKŞ), termik + manyetik korumayı tek gövdede birleştirerek hem aşırı akım rölesi hem sigorta yerine geçer."
+      ],
+      "examTip": "Ölçü sayılarını aklına kazı: DIN Ray = 35×7,5 mm; Buton/Lamba delik çapı = 22 mm (üst üste 50 mm, yan yana 30 mm); Kaçak akım rölesi = 30 mA; Motor kontaktörü = AC3; Motor güç sigortası = C tipi!",
+      "commonMistakes": [
+        "Kaçak akım rölesinin kısa devre ve aşırı akım koruması da yaptığını sanıp seri sigorta koymamak (kaçak akım rölesi aşırı akımda açmaz!).",
+        "Butonların yan yana ve üst üste montaj merkez mesafelerini karıştırmak (yan yana 30 mm, üst üste 50 mm).",
+        "Yıldız-üçgen yol vermede termik röle ayarını motorun hat akımına (Ih) göre yapmak (faz koluna bağlıysa Ih/√3 yani daha küçük ayarlanır; Tablo 5.3'te 4 kW için direktte 7–10 A, Y/Δ'de 4–6 A)."
+      ],
+      "realWorldExample": "Endüstriyel pano imalathanelerinde pano montaj plakası önce CNC veya şablonla 35×7,5 mm DIN raylar ve 60×40 mm delikli kanallarla donatılır, kapakta 22 mm pançla buton/lamba delikleri açılarak hızlı seri montaj yapılır.",
+      "textDiagram": "  Pano Kapak Montaj Ölçüleri:        Termik Aşırı Akım Rölesi Kontakları:\n     (O) <-- 22 mm çap --> (O)       Güç (Seri): 1-2, 3-4, 5-6\n     |<------ 30 mm ------>|         Kumanda   : 95-96 (NC, durdurma)\n     | 50 mm (üst üste)              İkaz      : 97-98 (NO, arıza lambası)\n     (O)                             DIN Ray   : 35 x 7,5 mm | KAR: 30 mA"
+    },
+    {
+      "heading": "Pano Kablolama, Renk Kodları, Kablo Pabucu Çakma ve Ray Klemensler",
+      "coreIdea": "Pano içi bağlantılarda çok telli esnek NYAF kablolar, standart gerilim renk kodları, sıkma penseli uygun kablo pabuçları, kablo bağı/spiral düzenlemesi ve ray klemensler kullanılarak gevşek bağlantı arızaları önlenir.",
+      "detailedExplanation": "Pano içi kablolamada esnek yapısı nedeniyle çok telli NYAF kablolar kullanılır ve kesitler akım taşıma kapasitesine göre belirlenir (Tablo 5.3). Kablo renklerinde nötr mutlaka açık mavi, koruma toprağı (PE) mutlaka sarı-yeşil olmalıdır; pratikte yaygın standart (Tablo 5.4): 380 V AC L1-L2-L3 güç fazları siyah, 220 V AC kumanda fazı siyah / nötrü mavi, 24 V AC faz yeşil / nötr beyaz, 24 V DC (+) kırmızı / (−) beyaz seçilir. Panodaki elektrik arızalarının büyük çoğunluğu gevşek bağlantı ve temassızlıktan doğar; bu nedenle çok telli NYAF kablo uçları doğrudan vidalanmaz, mutlaka kesitine uygun izoleli veya izolesiz (SKP) kablo pabucu (yüksük/pabuç) pabuç sıkma pensesinin doğru dişiyle çakılarak bağlanır.\n\nUç şekline göre üç temel kablo pabucu vardır: Yuvarlak (O) uçlu (somunlu cıvatalı sigorta/kompakt şalterlerde), Çatal (U) uçlu (kontaktör ve rölelerde), İğne (I) uçlu (klemenslerde). Kablo gereğinden uzun veya kısa soyulmamalı, soyulan bakırın tamamı pabuç içinde kalmalı ve izolesiz (SKP) pabuçların açıkta kalan boğazı izole edilmelidir. Kablo demetleri 100–1220 mm arası naylon kablo bağlarıyla toparlanır; pano kapağı gibi hareketli bölgelerde kabloların kırılmasını önlemek için spiral kullanılır. Pano içi ile dış saha cihazları arasındaki tüm bağlantılar güvenlik ve bakım kolaylığı için ray klemensler üzerinden yapılır: Vidalı, Yaylı, Yay Baskılı (Push-in — tornavidasız takılır), Cıvatalı ve Hızlı Bağlantılı (izolasyonu kendi bıçağıyla kesen) klemens türleri mevcuttur (ayrıca işlevine göre sigortalı, topraklama, yüksek akım, ayırma-birleştirme klemensleri kullanılır).",
+      "bulletPoints": [
+        "Pano içi kablo tipi: NYAF (çok telli esnek); nötr açık mavi, toprak (PE) sarı-yeşil, 24 V DC (+) kırmızı / (−) beyaz.",
+        "Kablo pabucu uç tipleri: Yuvarlak (O — sigorta/şalter), Çatal (U — kontaktör/röle), İğne (I — klemens).",
+        "Pabuç çakarken: doğru kesit, pabuç sıkma pensesinin uygun dişi, tüm bakırın pabuç içinde kalması ve uygun torkla sıkma zorunludur.",
+        "Hareketli pano kapaklarındaki kabloların zarar görmesini önlemek için spiral, sabit demetler için kablo bağı kullanılır.",
+        "Ray klemens bağlantı çeşitleri: Vidalı, Yaylı, Push-in (tornavidasız), Cıvatalı ve Hızlı Bağlantılı."
+      ],
+      "examTip": "Kablo pabucu türleri ile klemens türlerini birbirine karıştırma: 'Çatal' bir klemens çeşidi değil, kablo pabucu çeşididir! (Ölçme Değerlendirme Soru 19'un şaşırtıcı cevabı budur.)",
+      "commonMistakes": [
+        "Çok telli NYAF kablonun ucunu pabuç/yüksük çakmadan doğrudan klemens vidasının altına sıkmak (teller ezilip kopar, gevşek temas ark ve yangın çıkarır).",
+        "Pabuç sıkmak için normal kombine pense kullanmak (mutlaka uygun dişli pabuç sıkma pensesi kullanılmalıdır).",
+        "Pano kapağı menteşesinden geçen kabloları spiralsiz bırakmak (kapak açılıp kapandıkça izolasyon kesilir)."
+      ],
+      "realWorldExample": "Asansör kumanda panolarında saha kabloları (kat butonları, kuyu manyetik şalterleri, motor kabloları) doğrudan kontaktörlere değil, panonun altındaki numaralı X1/X2 ray klemenslerine bağlanır; böylece arıza anında motor veya kat hattı kolayca ayrılıp ölçülebilir.",
+      "textDiagram": "  Pano Kablo Renk Standardı (Tablo 5.4) & Pabuçlar:\n  380V AC L1-L2-L3: Siyah  |  N: Açık Mavi  |  PE: Sarı-Yeşil\n  220V AC L: Siyah, N: Mavi |  24V AC: Yeşil/Beyaz | 24V DC: Kırmızı(+)/Beyaz(-)\n  Pabuçlar:  (O) Yuvarlak [Şalter]  |  (U) Çatal [Kontaktör]  |  (I) İğne [Klemens]"
+    },
+    {
+      "heading": "Kumanda Panosu İzolasyon Testleri (Meger Ölçümü) ve Devreye Alma",
+      "coreIdea": "Montajı ve kablolaması biten kumanda panosuna enerji vermeden önce Meger cihazıyla faz-faz, faz-nötr ve faz-toprak arası izolasyon direnci ölçülür; normal değer uygulanan test geriliminin en az 1000 katı (1000 Ω/V) olmalıdır.",
+      "detailedExplanation": "Kumanda panolarında tüm mekanik montaj ve kablolama tamamlandıktan sonra, şebeke enerjisi verilmeden önce mutlaka güvenlik ve yalıtım (izolasyon) testleri yapılmalıdır. Bir yalıtkanın elektrik akımına karşı gösterdiği dirence izolasyon direnci denir. Bu direnç sıradan bir ohmmetreyle değil, hem yüksek DC test gerilimi üreten hem de megaohm (MΩ) mertebesinde hassas direnç ölçebilen Meger (İzolasyon Direnci Ölçü Aleti) ile ölçülür. Ölçüm sırasında panonun enerjisi tamamen kesik olmalı ve hassas elektronik kartlar/PLC/invertör yüksek DC test geriliminden zarar görmemesi için devreden ayrılmalıdır.\n\nİzolasyon direnci ölçümü üç farklı çift arasında yapılır: (1) Fazlar arasında (L1–L2, L2–L3, L1–L3), (2) Faz–Nötr arasında (L1–N, L2–N, L3–N) ve (3) Faz–Toprak arasında (L1–PE, L2–PE, L3–PE). Meger ile uygulanan DC test gerilimi, devrenin anma geriliminin yaklaşık iki katı seçilir. Ölçülen izolasyon direncinin normal kabul edilebilmesi için en az uygulanan test geriliminin 1000 katı (1000 Ω/V kuralı) çıkması gerekir: örneğin 250 V test geriliminde en az 0,25 MΩ (250 kΩ), 500 V test geriliminde en az 0,5 MΩ (500 kΩ), 1000 V (1 kV) test geriliminde ise en az 1 MΩ okunmalıdır. MΩ seviyelerinde yüksek direnç yalıtımın sağlam olduğunu, bu sınırların altındaki küçük dirençler ise kablo ezilmesi, nem veya metal gövde teması gibi bir yalıtım arızası bulunduğunu gösterir ve arıza giderilmeden panoya kesinlikle enerji verilmez.",
+      "bulletPoints": [
+        "İzolasyon testi panoya enerji verilmeden önce Meger ölçü aletiyle (yüksek DC test gerilimi + MΩ ölçümü) yapılır.",
+        "Ölçüm noktaları: Faz–Faz arası, Faz–Nötr arası ve Faz–Toprak (PE) arası.",
+        "Uygulanacak Meger test gerilimi genellikle devrenin anma geriliminin yaklaşık iki katıdır (ör. 230/400 V panoda 500 V DC).",
+        "Sağlamlık kuralı (1000 Ω/V): 250 V → ≥0,25 MΩ, 500 V → ≥0,5 MΩ, 1 kV → ≥1 MΩ.",
+        "İzolasyon direnci sınır değerin altında çıkarsa panoya enerji verilmez, yalıtım hatası bulunup giderilir."
+      ],
+      "examTip": "Meger sınır kuralını tek saniyede hesapla: 'Her 1 Volt için en az 1000 Ohm (1 kΩ)' → 500 V × 1000 Ω/V = 500.000 Ω = 0,5 MΩ; 1000 V × 1000 Ω/V = 1 MΩ!",
+      "commonMistakes": [
+        "İzolasyon direncini pano enerjiliyken ölçmeye çalışmak (hem cihaz yanar hem ölümcül iş kazası riski doğar).",
+        "Standart bir multimetrenin 9 V'luk ohm kademesiyle yapılan ölçümün Meger izolasyon testi yerine geçtiğini sanmak (zayıf yalıtım hataları ancak 500–1000 V DC test geriliminde ortaya çıkar).",
+        "500 V test geriliminde 0,1 MΩ (100 kΩ) okunduğunda 'yüksek dirençtir, sorun yok' diyerek panoya enerji vermek (0,5 MΩ altındadır, arıza vardır)."
+      ],
+      "realWorldExample": "Asansör periyodik muayenelerinde ve fabrika pano teslim testlerinde (EN 61439 / IEC 60204-1) tüm güç ve kumanda baralarının 500 V DC Meger testiyle ≥0,5 MΩ (tercihen >10 MΩ) olduğu raporlanmadan işletme izni verilmez.",
+      "textDiagram": "  Meger İzolasyon Testi (Enerji KAPALI!):\n  [Meger 500V DC] ---> (L1-L2, L2-L3, L1-L3)  |  R_izo >= 1000 Ω/V\n                  ---> (L1-N,  L2-N,  L3-N )  |  250 V -> >= 0,25 MΩ\n                  ---> (L1-PE, L2-PE, L3-PE)  |  500 V -> >= 0,50 MΩ\n                                              | 1000 V -> >= 1,00 MΩ"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Avan Projesi",
+      "definition": "Binaya yapılacak asansörün kullanım amacı, taşıma kapasitesi ve hızına göre elektrik ve makine mühendisleri tarafından hazırlanan ön tasarım projesi."
+    },
+    {
+      "term": "Asansör Güç Panosu",
+      "definition": "Şebeke gerilimini asansör kumanda panosuna ileten; paket şalter, sigortalar, kaçak akım rölesi, 3 fazlı priz ve klemensleri barındıran kilitli enerji panosu."
+    },
+    {
+      "term": "Revizyon Kutusu",
+      "definition": "Bakım ve arıza kontrolü sırasında teknisyenin asansörü güvenli biçimde aşağı-yukarı hareket ettirebilmesi için kabin üstünde ve kuyu dibinde bulunan acil stoplu kontrol kutusu."
+    },
+    {
+      "term": "Taşıyıcı Ray (DIN Ray)",
+      "definition": "Kontaktör, sigorta, zaman rölesi ve klemens gibi pano elemanlarının vidalanmadan hızlıca takılıp çıkarılmasını sağlayan standart 35×7,5 mm metal montaj rayı."
+    },
+    {
+      "term": "Motor Koruma Şalteri (MKŞ)",
+      "definition": "Termik (aşırı akım) ve manyetik (kısa devre) koruma özelliklerini tek gövdede birleştirerek hem aşırı akım rölesi hem sigorta görevi yapan anahtarlama elemanı."
+    },
+    {
+      "term": "Kablo Pabucu",
+      "definition": "Çok telli NYAF kablo uçlarına sıkma pensesiyle çakılarak gevşek bağlantı ve temassızlığı önleyen yuvarlak (O), çatal (U) veya iğne (I) uçlu bağlantı elemanı."
+    },
+    {
+      "term": "Ray Klemens",
+      "definition": "Pano içi ile saha cihazları arasındaki kablo bağlantılarının güvenli, yalıtımlı ve düzenli biçimde yapılmasını sağlayan DIN raya monteli vidalı/yaylı ekleme elemanı."
+    },
+    {
+      "term": "Meger",
+      "definition": "Panolara enerji verilmeden önce yüksek DC test gerilimi (250–1000 V) uygulayarak faz-faz, faz-nötr ve faz-toprak arası izolasyon direncini MΩ düzeyinde ölçen cihaz."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Makine daireli ve makine dairesiz asansör panolarının motor tipi ve pano konumu açısından farkı nedir?",
+      "back": "Makine daireli asansörlerde asenkron motor kullanılır ve pano makine dairesindedir. Makine dairesiz asansörlerde senkron motor + invertör kullanılır ve pano genellikle en üst katta kabin kapısının yanına yerleştirilir."
+    },
+    {
+      "front": "IEC normunda K, F, M, H, S, Q ve X harfleri hangi pano elemanlarını temsil eder?",
+      "back": "K: Kontaktör/Röle, F: Sigorta/Aşırı Akım Rölesi, M: Motor, H: Sinyal Lambası/İkaz, S: Buton/Şalter, Q: Motor Koruma Şalteri, X: Klemens/Soket."
+    },
+    {
+      "front": "Pano kapağına buton ve sinyal lambası montajında standart delik çapı ve merkez mesafeleri nelerdir?",
+      "back": "Montaj delik çapı 22 mm; üst üste iki buton merkezleri arası 50 mm; yan yana iki buton merkezleri arası 30 mm'dir."
+    },
+    {
+      "front": "30 mA kaçak akım rölesinin hemen arkasına neden aynı akım değerinde seri bir ana sigorta bağlanır?",
+      "back": "Kaçak akım rölesi yalnızca gövdeye/toprağa kaçak akımlarda (30 mA) devreyi açar; aşırı akım ve kısa devre koruması olmadığı için seri ana sigorta şarttır."
+    },
+    {
+      "front": "Yuvarlak (O), Çatal (U) ve İğne (I) uçlu kablo pabuçları hangi pano elemanlarında kullanılır?",
+      "back": "Yuvarlak (O) uçlu: sigorta ve kompakt şalterlerde; Çatal (U) uçlu: kontaktör ve rölelerde; İğne (I) uçlu: klemenslerde kullanılır."
+    },
+    {
+      "front": "Meger ile yapılan pano izolasyon testinde 250 V, 500 V ve 1 kV test gerilimleri için minimum kabul edilebilir izolasyon dirençleri nelerdir?",
+      "back": "1000 Ω/V kuralına göre: 250 V için ≥0,25 MΩ, 500 V için ≥0,5 MΩ, 1 kV için ≥1 MΩ olmalıdır."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Makine dairesiz asansörlerde kumanda panosu genellikle en üst katta kabin kapısının yanına yerleştirilir.",
+      "isTrue": true,
+      "explanation": "Doğru. Makine dairesi bulunmadığı için sürücülü pano çoğunlukla en üst kat kapı kenarına konumlandırılır."
+    },
+    {
+      "statement": "Şebeke gerilimini asansör kumanda panosuna ileten kilitli enerji panosuna revizyon kutusu denir.",
+      "isTrue": false,
+      "explanation": "Yanlış. Şebeke enerjisini ileten pano Asansör Güç Panosudur; revizyon kutusu kabin üstü ve kuyu dibi bakım kumandası içindir."
+    },
+    {
+      "statement": "IEC normunda çizim kâğıdı satır ve sütunlardan oluşan bir koordinat sistemine sahiptir.",
+      "isTrue": true,
+      "explanation": "Doğru. Satırlar ve sütunlar harf/rakamla kodlanarak '/1.D.3' gibi çapraz referanslarla kontakların yeri hızla bulunur."
+    },
+    {
+      "statement": "Panolardaki elektrik arızalarının oluşmasında gevşek bağlantı ve temassızlığın rolü çok büyüktür.",
+      "isTrue": true,
+      "explanation": "Doğru. Bu nedenle çok telli NYAF kablo uçlarına mutlaka uygun pabuç çakılıp doğru torkla sıkılmalıdır."
+    },
+    {
+      "statement": "Kaçak akım röleleri hem 30 mA kaçak akıma hem de kısa devre aşırı akımlarına karşı tek başına tam koruma sağlar.",
+      "isTrue": false,
+      "explanation": "Yanlış. Kaçak akım rölesinin aşırı akım ve kısa devre koruma özelliği yoktur; mutlaka seri bir sigorta ile birlikte kullanılmalıdır."
+    },
+    {
+      "statement": "Panolarda kablo bağlantılarının düzenli ve güvenli yapılabilmesi için genellikle ray klemensler kullanılır.",
+      "isTrue": true,
+      "explanation": "Doğru. DIN rayına takılabilen yalıtkan gövdeli ray klemensler (vidalı, yaylı, push-in vb.) panolarda standarttır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Makine daireli asansörlerde genellikle ____ motorlar, makine dairesiz asansörlerde ise senkron motorlar tercih edilir.",
+      "answer": "asenkron",
+      "acceptableAnswers": [
+        "asenkron"
+      ],
+      "hint": "Klasik makine daireli asansörlerin tahrik motoru."
+    },
+    {
+      "prompt": "Pano içi kabloların düzenli muhafaza edilmesini ve takip edilmesini sağlayan kenarları tırnaklı malzemeye ____ denir.",
+      "answer": "kablo kanalı",
+      "acceptableAnswers": [
+        "kablo kanalı",
+        "delikli kablo kanalı"
+      ],
+      "hint": "40×60 veya 60×40 mm ölçülerindeki plastik kanal."
+    },
+    {
+      "prompt": "Uluslararası standartlara göre insan hayatı için kritik eşik olduğundan kaçak akım röleleri ____ mA değerinde seçilir.",
+      "answer": "30",
+      "acceptableAnswers": [
+        "30"
+      ],
+      "hint": "Hayat koruma kaçak akım eşiği."
+    },
+    {
+      "prompt": "Asenkron motorların kumandasında sık açma kapamaya uygun ____ serisi kontaktörler kullanılır.",
+      "answer": "AC3",
+      "acceptableAnswers": [
+        "AC3",
+        "AC-3"
+      ],
+      "hint": "Sincap kafesli asenkron motor kontaktör kullanım sınıfı."
+    },
+    {
+      "prompt": "Panolarda kullanılacak NYAF kablo kesitleri iletkenden geçecek ____ değerine göre tespit edilir.",
+      "answer": "akım",
+      "acceptableAnswers": [
+        "akım",
+        "anma akımı"
+      ],
+      "hint": "Tablo 5.3'te motor gücü ve bu büyüklüğe göre mm² seçilir."
+    },
+    {
+      "prompt": "Kumanda panolarında enerji vermeden önce izolasyon direncini MΩ mertebesinde ölçmek için ____ adı verilen ölçü aleti kullanılır.",
+      "answer": "meger",
+      "acceptableAnswers": [
+        "meger",
+        "megger",
+        "izolasyon test cihazı"
+      ],
+      "hint": "Yüksek DC gerilimle yalıtım direnci ölçer."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "K (IEC Harf Kodu)",
+      "right": "Kontaktör ve röleler"
+    },
+    {
+      "left": "H (IEC Harf Kodu)",
+      "right": "Sinyal lambaları ve ikaz elemanları"
+    },
+    {
+      "left": "M (IEC Harf Kodu)",
+      "right": "Elektrik motorları"
+    },
+    {
+      "left": "X (IEC Harf Kodu)",
+      "right": "Klemens ve soketler"
+    },
+    {
+      "left": "F (IEC Harf Kodu)",
+      "right": "Sigorta ve aşırı akım rölesi gibi koruma elemanları"
+    },
+    {
+      "left": "Q (IEC Harf Kodu)",
+      "right": "Termik manyetik şalter ve motor koruma şalteri"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi daha çok yemek ve yük asansörlerinde kullanılan en basit asansör kumanda panosu çeşididir?",
+      "options": [
+        "Tek hızlı kumanda panosu",
+        "Çift hızlı kumanda panosu",
+        "Makine dairesiz sürücülü pano",
+        "Hidrolik kumanda panosu"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tek hızlı kumanda panosu kontaktörlerle çalışan basit bir sistemdir ve hassas yolcu konforu gerektirmeyen yemek ve yük asansörleri için uygundur."
+    },
+    {
+      "question": "Kumanda panosu montaj uygulamalarında standart olarak en yaygın kullanılan delikli taşıyıcı (DIN) ray ölçüsü aşağıdakilerden hangisidir?",
+      "options": [
+        "15 × 5 mm",
+        "35 × 7,5 mm",
+        "35 × 15 mm",
+        "60 × 40 mm"
+      ],
+      "correctIndex": 1,
+      "explanation": "Taşıyıcı raylar 15×5, 35×7,5 ve 35×15 mm ölçülerinde üretilir; pano uygulamalarında standart olarak en çok 35×7,5 mm ray kullanılır."
+    },
+    {
+      "question": "Pano kapağına monte edilecek sinyal lambaları ve kumanda butonlarının standart montaj delik çapı kaç mm'dir?",
+      "options": [
+        "11 mm",
+        "16 mm",
+        "22 mm",
+        "35 mm"
+      ],
+      "correctIndex": 2,
+      "explanation": "Standart kumanda buton ve sinyal lambalarının montaj çapı 22 mm'dir (üst üste merkez mesafesi 50 mm, yan yana 30 mm)."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi ray klemens çeşitlerinden biri DEĞİLDİR?",
+      "options": [
+        "Sigortalı klemens",
+        "Topraklama klemensi",
+        "Çatal",
+        "Ayırma-birleştirme klemensi"
+      ],
+      "correctIndex": 2,
+      "explanation": "Çatal (U uçlu), klemens çeşidi değil kontaktör ve rölelerde kullanılan bir kablo pabucu çeşididir."
+    },
+    {
+      "question": "Bir kumanda panosunun enerji verilmeden önceki izolasyon testinde Meger ile 500 V DC test gerilimi uygulanmıştır. İzolasyonun normal (sağlam) kabul edilebilmesi için ölçülen direnç en az kaç MΩ olmalıdır?",
+      "options": [
+        "0,05 MΩ",
+        "0,25 MΩ",
+        "0,50 MΩ",
+        "5,00 MΩ"
+      ],
+      "correctIndex": 2,
+      "explanation": "1000 Ω/V kuralına göre ölçülen direnç uygulanan test geriliminin en az 1000 katı olmalıdır: 500 V × 1000 Ω/V = 500.000 Ω = 0,50 MΩ."
+    },
+    {
+      "question": "IEC normunda çizilmiş bir kumanda şemasında bir kontaktörün açık kontağının yanında '/2.C.5' koordinat referansı yazmaktadır. Bu ifade neyi belirtir?",
+      "options": [
+        "2 adet 5 A sigorta kullanıldığını",
+        "İlgili kontaktör bobininin 2. sayfada, C sütunu ve 5. satırda bulunduğunu",
+        "Kablonun 2,5 mm² kesitli C tipi olduğunu",
+        "Kontağın 250 V'a kadar dayanıklı olduğunu"
+      ],
+      "correctIndex": 1,
+      "explanation": "IEC çapraz referansında '/' konum işaretini, ilk rakam sayfa numarasını (2), harf sütunu (C), son rakam ise satır numarasını (5) gösterir."
+    },
+    {
+      "question": "Pano tasarımında aşırı akım rölesi ve sigorta yerine her iki korumayı tek cihazda sunan eleman aşağıdakilerden hangisidir?",
+      "options": [
+        "Kaçak akım rölesi",
+        "Motor koruma şalteri",
+        "Zaman rölesi",
+        "Kablo pabucu"
+      ],
+      "correctIndex": 1,
+      "explanation": "Motor Koruma Şalteri (MKŞ) hem termik (aşırı akım) hem de manyetik (kısa devre) koruma yaptığı için tek gövdede aşırı akım rölesi + sigorta işlevini görür."
+    },
+    {
+      "question": "Pano içi kablolamada 24 V DC kumanda hattının (+) ve (−) kutupları ile 380 V AC nötr ve topraklama iletkenleri için standart kablo renkleri sırasıyla hangisidir?",
+      "options": [
+        "24 V DC: Kırmızı (+) / Beyaz (−); Nötr: Açık Mavi; Toprak (PE): Sarı-Yeşil",
+        "24 V DC: Siyah (+) / Mavi (−); Nötr: Kırmızı; Toprak (PE): Beyaz",
+        "24 V DC: Yeşil (+) / Sarı (−); Nötr: Siyah; Toprak (PE): Mavi",
+        "24 V DC: Beyaz (+) / Siyah (−); Nötr: Yeşil; Toprak (PE): Kırmızı"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tablo 5.4'e göre 24 V DC'de (+) kırmızı, (−) beyaz; tüm sistemlerde nötr (N) açık mavi ve koruma toprağı (PE) sarı-yeşil renklidir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir asansör/motor kumanda panosunun projelendirmeden devreye almaya kadar imalat sırasını düzenleyiniz:",
+      "items": [
+        "IEC normuna uygun devre şeması ile pano bağlantı şeması çizilir ve elemanlar/kablolar numaralandırılır.",
+        "Delikli kablo kanalları ve 35×7,5 mm DIN raylar kesilip panoya sabitlenir; sigorta, kontaktör, klemens ve kapak butonları monte edilir.",
+        "Uygun kesit ve renkteki NYAF kablolara sıkma pensesiyle pabuç çakılarak bağlantılar yapılır, kablo bağı ve spiralle düzenlenir.",
+        "Enerji vermeden önce Meger ile izolasyon testi yapılır; ardından sırasıyla kumanda devresi ve güç devresi test edilir."
+      ]
+    },
+    {
+      "prompt": "Çok telli NYAF bir kumanda kablosuna kablo pabucu çakma ve terminale bağlama adımlarını doğru sıraya koyunuz:",
+      "items": [
+        "Kablonun kesitine ve bağlanacağı terminale uygun (O, U veya I uçlu) kablo pabucu seçilir.",
+        "Kablonun yalıtkanı ne kısa ne uzun olacak biçimde, soyulan bakırın tamamı pabuç içinde kalacak boyda soyulur.",
+        "Pabuç sıkma pensesinin kablo kesitine uygun dişi kullanılarak pabuç kablo ucuna sağlamca sıkılır.",
+        "İzolesiz (SKP) pabuçsa açık kısım izole edilir ve pabuç terminale uygun el aleti ve torkla vidalanır."
+      ]
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Enerji Verilmeden Önceki Meger Testinde Faz–Toprak Arası 0,08 MΩ Okunması",
+      "scenario": "Yeni montajı tamamlanan 380 V üç fazlı asansör kumanda panosuna enerji vermeden önce bir teknisyen 500 V DC Meger testi yapıyor. L1–L2, L2–L3 ve L1–L3 arası >50 MΩ çıkarken, L2 ile PE (pano gövdesi) arasında 0,08 MΩ (80 kΩ) değerini okuyor. Kontrol ettiğinde L2 güç kablosunun kablo kanalı montaj vidasının yalıtılmamış başı tarafından yalıtkanının zedelendiğini fark ediyor.",
+      "question": "Bu test sonucu nasıl değerlendirilmeli ve hangi önlem alınmalıdır?",
+      "options": [
+        "80 kΩ yeterince yüksek bir dirençtir; panoya doğrudan enerji verilebilir.",
+        "500 V DC testte minimum sınır 0,5 MΩ olduğundan 0,08 MΩ ciddi bir yalıtım hatasıdır; hasarlı L2 kablosu yenilenmeli, vida başları yalıtılmalı ve Meger testi ≥0,5 MΩ çıkana kadar panoya enerji verilmemelidir.",
+        "L2 fazı topraklama barasına tamamen kısa devre edilmelidir.",
+        "Kaçak akım rölesi panodan sökülerek devrenin açması engellenmelidir."
+      ],
+      "correctIndex": 1,
+      "explanation": "1000 Ω/V kuralına göre 500 V DC Meger testinde izolasyon direnci en az 0,5 MΩ olmalıdır. 0,08 MΩ değerinde panoya enerji verilirse kaçak akım rölesi açar veya gövdede tehlikeli gerilim oluşur. Hasarlı kablo değiştirilip vida başı yalıtıldıktan sonra test tekrarlanmalıdır."
+    },
+    {
+      "title": "Pano Kapağındaki Start Butonu Kablosunun Sık Sık Kopması ve Temassızlık Yapması",
+      "scenario": "Bir fabrikada çalışan asansör kumanda panosunda birkaç aylık kullanımın ardından pano kapağındaki Start butonunun ara sıra basmamaya başladığı ve kontaktör terminallerinden birinde ısınma/kararma oluştuğu görülüyor. Pano açıldığında kapak menteşesinden geçen kabloların spiralsiz bırakılarak menteşe köşesinde ezildiği ve kontaktör ucundaki çok telli NYAF kablonun pabuç çakılmadan çıplak vidalandığı tespit ediliyor.",
+      "question": "Her iki arızayı kalıcı olarak gidermek için pano montaj kurallarına göre hangi işlemler yapılmalıdır?",
+      "options": [
+        "Kablolar tek damarlı kalın NYA kabloyla değiştirilip bantlanmalıdır.",
+        "Kapak geçişindeki esnek NYAF kablolar koruyucu spiral içine alınmalı, kontaktör bağlantı ucuna ise pabuç sıkma pensesiyle uygun çatal (U) pabuç çakılıp doğru torkla sıkılmalıdır.",
+        "Kontaktör yerine 30 mA kaçak akım rölesi takılmalıdır.",
+        "Pano kapağı tamamen sökülüp açık bırakılmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Hareketli pano kapaklarındaki kabloların kırılıp ezilmesini önlemek için spiral kullanılır; çok telli NYAF kabloların kontaktör/röle terminallerinde gevşeyip ark ve ısınma yapmaması için ise çatal (U) uçlu kablo pabucu sıkma pensesiyle çakılarak bağlanır."
+    }
+  ]
+}

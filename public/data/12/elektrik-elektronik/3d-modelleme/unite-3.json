@@ -1,0 +1,435 @@
+{
+  "id": "12-elektrik-elektronik-3d-modelleme-u3",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "3D Modelleme",
+  "subjectSlug": "3d-modelleme",
+  "branches": [
+    "endustriyel-bakim-onarim",
+    "otomasyon-sistemleri",
+    "asansor-sistemleri"
+  ],
+  "unitNumber": 3,
+  "title": "3D Yazıcılarda Çıktı Alma İşlemleri",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "3D Modelleme 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/3D MODELLEME_11-12 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "236-433",
+    "chapter": "3. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "3D Baskı Dosya Türleri ve STL Dönüşüm Süreci",
+      "coreIdea": "CAD ortamında tasarlanan katı modeller, baskı öncesi dilimleme yazılımlarına aktarılabilmek için üçgen yüzey ağına dayalı STL (veya 3MF/OBJ) formatına dönüştürülür.",
+      "detailedExplanation": "3D tasarım yazılımları modelleri kendi yerel parametrik formatlarında (ör. .f3d, .step) saklar; ancak 3D yazıcı dilimleme (slicer) yazılımları doğrudan yüzey üçgenleştirme (mesh) formatlarını işler. En yaygın kullanılan format STL (Stereolithography / Standard Tessellation Language) dosyasıdır. STL dosyası modelin dış yüzey geometrisini birbirine bağlı küçük üçgenler ağı hâlinde depolar; buna karşılık renk, doku veya malzeme bilgisi içermez. Dışa aktarma sırasında çözünürlük (Refinement: Low, Medium, High) ayarı üçgen sayısını belirler: üçgen sayısı arttıkça eğrisel yüzeyler daha pürüzsüz çıkar ancak dosya boyutu büyür ve dilimleme süresi uzar. Çok renkli ve çok malzemeli baskılarda ise renk/doku bilgisini de taşıyabilen OBJ, AMF veya sıkıştırılmış XML tabanlı modern 3MF formatları tercih edilir. Dışa aktarılan STL dosyası Cura, PrusaSlicer veya Bambu Studio gibi bir arayüz (dilimleme) programına alınarak sanal baskı tablasına yerleştirilir, ölçeklenir ve döndürülür.",
+      "bulletPoints": [
+        "STL (Standard Tessellation Language), model yüzeyini yalnızca üçgen ağlar (mesh) olarak tanımlar; renk/malzeme tutmaz.",
+        "STL çözünürlüğü (üçgen sayısı) arttıkça kavisli yüzey kalitesi artar, dosya boyutu ve işlem süresi büyür.",
+        "OBJ ve 3MF formatları geometriye ek olarak renk, doku ve çoklu malzeme bilgilerini de saklayabilir.",
+        "CAD'den '3B Baskı' veya 'Dışa Aktar' komutuyla oluşturulan STL dosyası dilimleme (slicer) yazılımına aktarılır.",
+        "Dilimleme programında baskı tablası boyutuna göre parça konumlandırılır, döndürülür ve gerekirse kopyalanır."
+      ],
+      "examTip": "STL dosyasının yalnızca yüzey geometrisini üçgenlerle sakladığını, renk ve malzeme bilgisi içermediğini; buna karşın OBJ ve 3MF'nin renk/malzeme bilgisini desteklediğini bil.",
+      "commonMistakes": [
+        "Düşük çözünürlüklü STL çıktısı alarak silindirik deliklerin baskıda çokgen (köşeli) çıkmasına yol açmak.",
+        "F3D veya DWG gibi ham CAD dosyasını doğrudan SD karta atıp 3D yazıcının okumasını beklemek."
+      ],
+      "realWorldExample": "CAD'de çizilen M3 dişli bir vida ve somun High (Yüksek) çözünürlükte STL olarak dışa aktarılır; böylece diş profilleri köşeli değil pürüzsüz üçgen ağla dilimleyiciye geçer.",
+      "textDiagram": "+------------------+     +------------------+     +------------------+\n| Parametrik CAD   | --> | STL / 3MF        | --> | Dilimleyici      |\n| (.f3d / .step)   |     | (Ucgen Ag/Mesh)  |     | (Slicer -> GCode)|\n+------------------+     +------------------+     +------------------+"
+    },
+    {
+      "heading": "Dilimleme Parametreleri ve G-Code Üretimi",
+      "coreIdea": "Dilimleme (slicing) yazılımı, 3D modeli yatay katmanlara bölerek yazıcının anlayacağı G-Code hareket, hız, sıcaklık ve ekstrüzyon komutlarına dönüştürür.",
+      "detailedExplanation": "STL dosyası arayüz (dilimleme) programına aktarıldıktan sonra yazıcı ve filaman profiline uygun parametreler ayarlanır. Temel dilimleme parametreleri şunlardır: Katman yüksekliği (Layer Height; 0,4 mm nozul için genellikle 0,12–0,28 mm arası seçilir, düşük değer yüksek kalite ama uzun süre demektir), Duvar/Kabuk sayısı (Wall Line Count), Doluluk oranı ve deseni (Infill; %15-%25 günlük parçalar, %50-%100 mukavemet gereken parçalar için, ör. Grid, Gyroid, Honeycomb), Baskı hızı (mm/s), Nozul ve Tabla sıcaklığı (PLA için ~200/60 °C, ABS için ~240/100 °C, PETG için ~235/75 °C), Geri çekme (Retraction; boş geçişlerde ipliklenmeyi önlemek için filamanı geri çekme) ve Destek (Support) yapılarıdır. Dilimle (Slice) butonuna basıldığında yazılım bu ayarları satır satır G-Code komutlarına çevirir. gCode dosyası içinde noktalı virgülden (;) sonrası açıklama satırıdır. Temel harf kodları G (hareket), M (makine/sıcaklık/fan), F (ilerleme hızı mm/dk), X-Y-Z (eksen koordinatları) ve E (ekstrüder filaman miktarı) şeklindedir.",
+      "bulletPoints": [
+        "Katman yüksekliği (Layer Height) baskı süresini ve dikey yüzey çözünürlüğünü doğrudan belirler (nozul çapının %25-%75'i arası).",
+        "Doluluk (Infill) oranı %0 (içi boş) ile %100 (tam dolu) arasında ayarlanır; Gyroid ve Grid yaygın desenlerdir.",
+        "Geri çekme (Retraction), nozul boşta hareket ederken sızma ve ipliklenmeyi (stringing) engeller.",
+        "G0 hızlı konumlama, G1 doğrusal baskı hareketi, G28 eksenleri sıfırlama (Home), G90/G91 mutlak/artımlı mod komutudur.",
+        "M104/M109 hotend sıcaklığını ayarlar/bekler; M140/M190 tabla sıcaklığını ayarlar/bekler; M106/M107 fanı açar/kapatır."
+      ],
+      "examTip": "G0 ile G1 farkını unutma: G0 sadece boşta hızlı hareket içindir (ekstrüzyon yapmaz), G1 ise E parametresiyle filaman basarak doğrusal ilerler. G28 tüm eksenleri Home yapar.",
+      "commonMistakes": [
+        "0,4 mm nozul ile 0,4 mm katman yüksekliği vermeye çalışmak; katmanlar birbirine ezilerek yapışmaz (en fazla 0,30-0,32 mm önerilir).",
+        "M104 ile M109'u karıştırmak: M109 hedef sıcaklığa ulaşılana kadar bekletir, M104 bekletmeden sonraki satıra geçer."
+      ],
+      "realWorldExample": "G-Code başlangıcında 'G28 ; Home', 'M140 S60 ; Tabla 60C', 'M109 S205 ; Nozul 205C bekle' ve 'G1 X50 Y50 E12.5 F1500' komutları sırasıyla yazıcıyı sıfırlar, ısıtır ve ilk hattı basar.",
+      "textDiagram": "+----------------------------------------------------------+\n|               TEMEL G-CODE KOMUT OZETI                   |\n+---------+------------------------------------------------+\n| G0      | Hizli bos hareket (ekstruzyon yok)             |\n| G1      | Dogrusal baski ilerlemesi (X, Y, Z, E, F)      |\n| G28     | Eksenleri baslangic noktasina getir (Home)     |\n| M104/109| Hotend sicakligi ayarla / ulasana kadar bekle  |\n| M140/190| Tabla sicakligi ayarla / ulasana kadar bekle   |\n| M106/107| Baski sogutma fanini ac / kapat                |\n+---------+------------------------------------------------+"
+    },
+    {
+      "heading": "3D Yazıcıda Baskı Başlatma ve Yazdırma Süreci",
+      "coreIdea": "G-Code dosyası SD kart veya ağ üzerinden yazıcıya aktarılır; tabla kalibrasyonu, filaman yükleme ve ilk katman gözlemi yapılarak baskı güvenli biçimde yürütülür.",
+      "detailedExplanation": "Dilimleme programında oluşturulan .gcode uzantılı dosya SD/microSD karta kaydedilir veya Wi-Fi/USB arayüzüyle yazıcıya gönderilir. Yazıcıda baskı başlatılmadan önce tabla yüzeyi temizlenir ve kağıt/prob yöntemiyle dört köşe + merkez noktasında Z ekseni tabla seviyelemesi (bed leveling) doğrulanır. Ardından kullanılacak filaman türüne uygun ön ısıtma (Preheat PLA/ABS) yapılır; nozul hedef sıcaklığa ulaştığında filamanın ucu 45° açıyla kesilerek ekstrüder mekanizmasından itilir ve nozuldan düzgün aktığı gözlemlenir. Baskı başlatıldığında ilk katmanın (first layer) tablaya ezilme miktarı kritik önem taşır: nozul çok yakınsa filaman akamaz ve ekstrüder tıkırdar, çok uzaksa hatlar tablaya yapışmayıp kalkar. İlk birkaç katman sorunsuz tamamlandıktan sonra baskı süresince sıcaklık dalgalanmaları ve tabla tutunması periyodik izlenir. Baskı bittiğinde parça zorlanmadan tablanın soğuması beklenir; soğuma sonrası termal büzülme sayesinde parça tabladan çok daha kolay ayrılır.",
+      "bulletPoints": [
+        "Baskı öncesi tabla kalibrasyonu (kağıt veya otomatik prob ile) ilk katman yapışmasının temel şartıdır.",
+        "Filaman değiştirirken nozul mutlaka ilgili malzemenin erime sıcaklığına ısıtılmalıdır; soğuk çekme dişliye zarar verir.",
+        "İlk katman kontrolü: Hatlar birbirine boşluksuz yapışmalı ancak aşırı ezilip şeffaflaşmamalıdır.",
+        "Baskı tamamlandığında cam veya PEI tabla soğuduktan sonra parça esnetilerek/spatula ile nazikçe alınır.",
+        "Acil durumlarda yazıcı kontrol panelinden Pause (Duraklat) veya Stop (Durdur) işlemi uygulanır."
+      ],
+      "examTip": "İlk katmanın tablaya yapışmaması durumunda kontrol edilecek ilk iki parametre: 1) Z-offset / tabla seviyesi çok yüksek olabilir, 2) Tabla yüzeyi yağlı/kirli olabilir veya tabla sıcaklığı düşüktür.",
+      "commonMistakes": [
+        "Baskı sıcakken parçayı sertçe koparmaya çalışıp cam tablayı kırmak veya parçayı eğmek.",
+        "Soğuk nozula filaman sürmeye veya çıkarmaya zorlayarak PTFE boru ya da ekstrüder dişlisini kırmak."
+      ],
+      "realWorldExample": "Atölyede PLA ile basılan bir kumanda kutusu kapağı tamamlandığında tabla 60 °C'den 30 °C'ye düşene kadar 10 dakika beklenir; ardından manyetik PEI levha hafifçe esnetilerek parça çizilmeden çıkarılır.",
+      "textDiagram": "  [SD Kart / Wi-Fi] -> [Tabla Temizligi & Kalibrasyon]\n                             |\n                             v\n  [Baski Sonu Soguma] <-- [Ilk Katman Gozlemi] <-- [On Isitma & Filaman]"
+    },
+    {
+      "heading": "Kimyasal Solüsyonlarla Yüzey İyileştirme ve Destek Çözme",
+      "coreIdea": "3D baskı sonrası katman izlerini gidermek veya suda/kimyasalda çözünen destek yapılarını eritmek için polimer türüne uygun kimyasal solüsyonlar kontrollü şekilde kullanılır.",
+      "detailedExplanation": "3D yazıcıdan çıkan parçalarda katmanlı üretim doğası gereği yatay katman çizgileri bulunur ve destek (support) yapıları kalabilir. Polimerlerin su, asit, alkol, aseton ve D-limonen gibi çözücülere karşı kimyasal direnci farklıdır; bu farktan yararlanılarak yüzey pürüzsüzleştirme ve destek çözme işlemleri yapılır. Örneğin PVA (Polivinil Alkol) destek malzemesi su (H2O) içinde çözünür; HIPS destek malzemesi ise D-limonen ile çözülür. ABS ve ASA plastiklerden basılan parçalar aseton buharına (aseton banyosu / buhar odası) maruz bırakıldığında dış katmanları hafifçe eriyip kaynaşarak parlak, enjeksiyon kalıp benzeri pürüzsüz bir yüzeye kavuşur. SLA/DLP reçine baskılarında ise baskı sonrası parça yüzeyindeki kürlenmemiş sıvı reçineyi temizlemek için İzopropil Alkol (IPA) banyosu yapılır ve ardından UV ışık altında son kürleme (post-curing) uygulanır. PLA plastik asetona karşı dirençli olduğundan asetonla parlatılamaz. Tüm kimyasal işlemlerde havalandırmalı ortam, nitril eldiven, koruyucu gözlük ve maske kullanımı zorunludur.",
+      "bulletPoints": [
+        "Su (H2O): Çift ekstrüderli baskılarda destek malzemesi olarak kullanılan PVA polimerini çözmek için kullanılır.",
+        "Aseton: ABS ve ASA parçaların yüzeyindeki katman izlerini eritip parlatmada (buhar banyosu) etkilidir.",
+        "İzopropil Alkol (IPA): SLA/DLP reçine baskıların yıkanmasında ve FDM baskı tablalarının yağdan arındırılmasında kullanılır.",
+        "D-Limonen: HIPS destek yapılarının çözülmesinde kullanılan doğal çözücüdür.",
+        "Kimyasal işlemler kapalı/havalandırmalı alanda, eldiven, gözlük ve maske gibi KKD (Kişisel Koruyucu Donanım) ile yapılmalıdır."
+      ],
+      "examTip": "Malzeme-çözücü eşleşmesini kesin bil: ABS/ASA -> Aseton (yüzey parlatma), PVA destek -> Su, HIPS destek -> D-Limonen, SLA reçine yıkama -> IPA.",
+      "commonMistakes": [
+        "PLA parçayı parlatmak için asetona daldırmak (PLA asetonda parlamaz, aksine kırılganlaşır veya bozulur).",
+        "ABS parçayı sıvı aseton içinde uzun süre bekleterek ince duvarların ve ölçü toleranslarının tamamen erimesine yol açmak."
+      ],
+      "realWorldExample": "ABS ile basılan bir gösterge çerçevesi, tabanında az miktarda aseton bulunan kapalı cam kavanozda tel askıya asılarak 15 dakika aseton buharına tutulur; katman izleri kaybolup parlak yüzey elde edilir.",
+      "textDiagram": "+----------------+--------------------+--------------------------+\n| POLIMER        | SOLUSYON / KIMYASAL| AMAC                     |\n+----------------+--------------------+--------------------------+\n| ABS / ASA      | Aseton (Buhar)     | Yuzey puruzsuzlestirme   |\n| PVA (Destek)   | Su (H2O)           | Destek yapisini cozme    |\n| HIPS (Destek)  | D-Limonen          | Destek yapisini cozme    |\n| SLA Recine     | IPA (Izopropil Alk)| Artik recine temizligi   |\n+----------------+--------------------+--------------------------+"
+    },
+    {
+      "heading": "Baskı Sonrası Ürünün İşlenmesi (Son İşlemler)",
+      "coreIdea": "Kimyasal işlem veya baskı sonrası 3D parçalar; destek temizleme, zımpara/taşlama, macun-astar, boyama, elektro kaplama ve hidro daldırma ile son ürün kalitesine getirilir.",
+      "detailedExplanation": "3D yazıcıdan alınan parçaların mekanik ve estetik açıdan nihai ürün standartlarına ulaşması için çeşitli son işlemler (post-processing) uygulanır. İlk olarak pense, yan keski ve maket bıçağıyla destek (support) ve brim artıkları dikkatlice temizlenir. Kimyasal solüsyon uygulanmışsa parça kurutulur ve gerekirse su zımparasıyla (kaba kumdan 400-1000+ ince kuma doğru) taşlama/zımparalama yapılır. Gözenekli yüzeyler dolgu astarı (filler primer) ile kapatılıp kuruduktan sonra sprey veya airbrush ile boyanır. Elektriksel veya dekoratif metalik görünüm istendiğinde elektro kaplama (elektroplating; iletken boya/grafit kaplama sonrası bakır, nikel veya krom banyosu) uygulanabilir. Karmaşık desenler için ise su yüzeyi transfer baskısı olan hidro daldırma (hydro dipping) yöntemi kullanılır: su yüzeyine serilen desen filmi aktivatör ile sıvılaştırılır ve parça suya daldırılarak desen tüm 3D yüzeye kaplanır. Çok parçalı tasarımlarda ise parçalar uygun yapıştırıcılarla (siyanoakrilat/japon yapıştırıcı, epoksi veya ABS için aseton kaynağı) birleştirilir ve ısıtılmış pirinç insert (dişli burç) yerleştirilerek sağlam vida bağlantısı sağlanır.",
+      "bulletPoints": [
+        "Mekanik temizlik: Yan keski ve eğe ile destek/brim artıkları alınır; kademeli zımpara ile yüzey düzleştirilir.",
+        "Kimyasal sonrası kurutma: Aseton veya IPA işlemi gören parça tamamen buharlaşıp sertleşene kadar beklenmelidir.",
+        "Boyama: Zımpara -> Dolgu astarı (Primer) -> İnce zımpara -> Son kat boya/vernik sırası izlenir.",
+        "Elektro kaplama: Plastik parça iletken astarla kaplandıktan sonra elektroliz banyosunda metal tabaka ile kaplanır.",
+        "Hidro daldırma (Hydro Dipping): Su yüzeyindeki desen filmi aktivatörle çözülerek 3D parçaya transfer edilir."
+      ],
+      "examTip": "Zımpara işleminde her zaman kalın numaradan (ör. 180-240) ince numaraya (600-1000) doğru gidildiğini ve elektro kaplama öncesi plastik yüzeyin mutlaka iletken hâle getirilmesi gerektiğini hatırla.",
+      "commonMistakes": [
+        "Aseton buharından yeni çıkmış yumuşak ABS yüzeye hemen dokunmak veya zımparalamak (parmak izi ve çökme bırakır).",
+        "Yalıtkan plastiği iletken boya/grafit astar uygulamadan doğrudan elektro kaplama banyosuna sokmaya çalışmak."
+      ],
+      "realWorldExample": "İki yarım hâlinde PLA ile basılan bir robot kol gövdesi önce 240-600 kum zımpara ile düzeltilir, ardından epoksi ile birleştirilip plastik astar üzerine karbon desenli hidro daldırma yapılarak sergilemeye hazır hâle getirilir.",
+      "textDiagram": "+----------------------------------------------------------+\n|           BASKI SONRASI URUN ISLEME SIRASI               |\n+----------------------------------------------------------+\n| 1. Destek & Brim Sokumu -> 2. Kademeli Zimpara / Taslama |\n| -> 3. Kimyasal Islem (Ops.) -> 4. Astar (Primer)         |\n| -> 5. Boyama / Hidro Daldirma / Elektro Kaplama          |\n+----------------------------------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "STL (Standard Tessellation Language)",
+      "definition": "3D modellerin dış yüzeyini üçgen ağlar (mesh) şeklinde tanımlayan, en yaygın 3D baskı dosya formatı.",
+      "note": "Renk ve malzeme bilgisi içermez."
+    },
+    {
+      "term": "Dilimleme (Slicing)",
+      "definition": "STL/3MF gibi 3D model dosyalarının seçilen yazıcı ve filaman ayarlarına göre yatay katmanlara bölünerek G-Code'a dönüştürülmesi işlemi."
+    },
+    {
+      "term": "G-Code",
+      "definition": "3D yazıcı ve CNC makinelerinin eksen hareketlerini, hızını, sıcaklığını ve malzeme akışını yöneten metin tabanlı komut dili."
+    },
+    {
+      "term": "Infill (Doluluk Oranı)",
+      "definition": "3D basılan parçanın dış duvarları içinde kalan iç hacmin yüzde kaç oranında ve hangi desende (Grid, Gyroid vb.) doldurulacağını belirten parametre."
+    },
+    {
+      "term": "Retraction (Geri Çekme)",
+      "definition": "Nozul baskı yapmadan bir noktadan diğerine geçerken filaman sızmasını ve ipliklenmeyi önlemek için filamanın bir miktar geri çekilmesi."
+    },
+    {
+      "term": "Aseton Buhar Banyosu",
+      "definition": "ABS veya ASA filamanla basılmış parçaların dış yüzeyini aseton buharıyla hafifçe eritip pürüzsüz ve parlak hâle getirme yöntemi."
+    },
+    {
+      "term": "İzopropil Alkol (IPA)",
+      "definition": "Reçine (SLA/DLP) baskıların yıkanmasında ve FDM yazıcı tablalarının yağdan temizlenmesinde kullanılan uçucu alkol."
+    },
+    {
+      "term": "Hidro Daldırma (Hydro Dipping)",
+      "definition": "Su yüzeyinde yüzen ve aktivatörle sıvılaştırılan desen filminin içine daldırılan 3D parçanın yüzeyine kaplanması tekniği."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "STL dosya formatı hangi bilgileri içerir, hangilerini içermez?",
+      "back": "Yalnızca üçgen ağlarla dış yüzey geometrisini içerir; renk, doku ve malzeme bilgisi içermez.",
+      "hint": "Üçgen mozaik dili",
+      "tag": "Dosya Türü"
+    },
+    {
+      "front": "G-Code içinde G0 ve G1 komutlarının farkı nedir?",
+      "back": "G0 boşta hızlı konumlama hareketi yapar; G1 ise E parametresiyle malzeme basarak doğrusal ilerler.",
+      "hint": "Konumlama vs Baskı",
+      "tag": "G-Code"
+    },
+    {
+      "front": "G-Code'da tüm eksenleri başlangıç (Home) noktasına gönderen komut hangisidir?",
+      "back": "G28 komutu.",
+      "hint": "Home komutu",
+      "tag": "G-Code"
+    },
+    {
+      "front": "M104 ve M109 komutları arasındaki temel fark nedir?",
+      "back": "Her ikisi de hotend sıcaklığını ayarlar; M109 hedef sıcaklığa ulaşılana kadar makineyi bekletir, M104 bekletmez.",
+      "hint": "Bekleme şartı",
+      "tag": "G-Code"
+    },
+    {
+      "front": "Çift ekstrüderli baskılarda su (H2O) içinde çözünebilen destek malzemesi hangisidir?",
+      "back": "PVA (Polivinil Alkol).",
+      "hint": "Suda eriyen destek",
+      "tag": "Malzeme"
+    },
+    {
+      "front": "SLA/DLP yazıcılardan çıkan reçine parçalar baskı sonrası ne ile yıkanır?",
+      "back": "İzopropil Alkol (IPA) ile yıkanıp ardından UV ışıkta son kürlemeye alınır.",
+      "hint": "Alkol banyosu",
+      "tag": "Son İşlem"
+    },
+    {
+      "front": "Plastik bir 3D baskı parçasına elektro kaplama (metal kaplama) yapılabilmesi için ilk şart nedir?",
+      "back": "Parça yüzeyinin iletken boya veya grafit ile iletken hâle getirilmesi.",
+      "hint": "Elektroliz akımı iletmek ister",
+      "tag": "Son İşlem"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "STL dosyasında üçgen sayısı (çözünürlük) artırıldığında dosya boyutu küçülür.",
+      "isTrue": false,
+      "explanation": "Üçgen sayısı arttıkça yüzey daha pürüzsüz olur ancak koordinat verisi arttığı için dosya boyutu büyür ve dilimleme süresi uzar."
+    },
+    {
+      "statement": "G-Code dosyasında noktalı virgülden (;) sonra yazılan ifadeler yazıcı tarafından çalıştırılmaz, açıklama satırı kabul edilir.",
+      "isTrue": true,
+      "explanation": "G-Code sözdiziminde ';' işareti yorum (comment) başlangıcıdır."
+    },
+    {
+      "statement": "Aseton buharı uygulaması hem ABS hem de PLA parçaların yüzeyini aynı şekilde parlaklaştırır.",
+      "isTrue": false,
+      "explanation": "Aseton ABS ve ASA üzerinde pürüzsüzleştirici etki yapar; PLA asetona karşı farklı tepki verir ve asetonla parlatılmaz."
+    },
+    {
+      "statement": "Baskı tamamlandıktan sonra tablanın soğumasını beklemek parçanın tabladan hasarsız ayrılmasını kolaylaştırır.",
+      "isTrue": true,
+      "explanation": "Soğuma sırasında parça ve tabla farklı oranlarda büzülerek tutunma kuvveti azalır."
+    },
+    {
+      "statement": "Hidro daldırma işleminde desen filminin su üzerinde çözünmesi için aktivatör spreyi kullanılır.",
+      "isTrue": true,
+      "explanation": "Aktivatör filmi su üzerinde mürekkep tabakasına dönüştürerek 3D yüzeye sarılmasını sağlar."
+    },
+    {
+      "statement": "0,4 mm çaplı bir nozul ile en kaliteli ve detaylı baskı için 0,4 mm katman yüksekliği seçilmelidir.",
+      "isTrue": false,
+      "explanation": "Detaylı baskı için düşük katman yüksekliği (ör. 0,12–0,16 mm) seçilir; 0,4 mm katman yüksekliği 0,4 mm nozulda katman yapışmasını bozar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "3D modelin dış yüzeyini üçgen ağlar hâlinde saklayan en yaygın baskı dosyası formatı ____ uzantılıdır.",
+      "answer": "STL",
+      "acceptableAnswers": [
+        "stl",
+        ".stl"
+      ],
+      "hint": "Standard Tessellation Language",
+      "explanation": "STL formatı tüm dilimleme programları tarafından desteklenen temel 3D mesh formatıdır."
+    },
+    {
+      "prompt": "Dilimleme programında baskı kafasının boş geçişlerde filaman sızdırmasını önlemek için yapılan geri çekme ayarına ____ denir.",
+      "answer": "Retraction",
+      "acceptableAnswers": [
+        "retraction",
+        "geri çekme",
+        "Geri Çekme"
+      ],
+      "hint": "İpliklenmeyi (stringing) azaltır.",
+      "explanation": "Retraction ayarı nozul içindeki basıncı düşürerek boş hareketlerde sızmayı önler."
+    },
+    {
+      "prompt": "G-Code komutlarında tüm eksenleri sıfır (Home) konumuna göndermek için ____ kodu kullanılır.",
+      "answer": "G28",
+      "acceptableAnswers": [
+        "g28",
+        "G28"
+      ],
+      "hint": "G harfi ile başlayan 28 numaralı koddur.",
+      "explanation": "G28 komutu X, Y ve Z eksenlerini limit anahtarlarına kadar götürerek sıfırlar."
+    },
+    {
+      "prompt": "ABS filaman ile basılmış parçaların yüzeyindeki katman izlerini gidermek için ____ buhar banyosu uygulanır.",
+      "answer": "aseton",
+      "acceptableAnswers": [
+        "Aseton",
+        "ASETON"
+      ],
+      "hint": "ABS polimerini çözen kimyasaldır.",
+      "explanation": "Aseton buharı ABS yüzeyini hafifçe eritip kaynaştırarak pürüzsüzleştirir."
+    },
+    {
+      "prompt": "Suda çözünebilen destek malzemesi olarak kullanılan ____ polimeri baskı sonrası su (H2O) içinde eritilir.",
+      "answer": "PVA",
+      "acceptableAnswers": [
+        "pva",
+        "Polivinil Alkol"
+      ],
+      "hint": "Üç harfli suda çözünen filamandır.",
+      "explanation": "PVA destek yapıları mekanik kırmaya gerek kalmadan ılık suda çözünerek temizlenir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "G0",
+      "right": "Boşta hızlı konumlama hareketi",
+      "hint": "Filaman akışı yok"
+    },
+    {
+      "left": "G1",
+      "right": "Ekstrüzyonlu doğrusal ilerleme",
+      "hint": "E ve F parametreleri"
+    },
+    {
+      "left": "G28",
+      "right": "Eksenleri sıfırlama (Home)",
+      "hint": "Başlangıç konumu"
+    },
+    {
+      "left": "M109",
+      "right": "Hotend ısıt ve sıcaklığı bekle",
+      "hint": "Nozul sıcaklığı"
+    },
+    {
+      "left": "M190",
+      "right": "Tablayı ısıt ve sıcaklığı bekle",
+      "hint": "Hotbed sıcaklığı"
+    },
+    {
+      "left": "Aseton",
+      "right": "ABS/ASA yüzey parlatma",
+      "hint": "Kimyasal buhar"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdaki dosya formatlarından hangisi yalnızca üçgen ağ geometrisini tutar ve renk/malzeme bilgisini içermez?",
+      "options": [
+        "STL",
+        "3MF",
+        "OBJ (MTL ile)",
+        "F3D"
+      ],
+      "correctIndex": 0,
+      "explanation": "STL dosyası yalnızca yüzey üçgen koordinatlarını ve normallerini depolar; renk, doku veya malzeme bilgisi içermez."
+    },
+    {
+      "question": "G-Code satırı olan 'G1 X40 Y60 E15.2 F1200' komutundaki 'E15.2' ifadesi neyi belirtir?",
+      "options": [
+        "Tabla sıcaklığının 15,2 °C olmasını",
+        "Ekstrüderin besleyeceği filaman miktarını",
+        "Z ekseni katman yüksekliğini",
+        "Soğutma fanı devir hızını"
+      ],
+      "correctIndex": 1,
+      "explanation": "G-Code'da X, Y, Z koordinatları; F ilerleme hızını; E ise ekstrüderden itilecek filaman uzunluğunu belirtir."
+    },
+    {
+      "question": "3D baskıda iki ayrı kule arasında ince örümcek ağı gibi plastik ipliklenmeler (stringing) oluşuyorsa dilimleyicide hangi ayar artırılmalı/kontrol edilmelidir?",
+      "options": [
+        "Infill (Doluluk) oranı",
+        "Retraction (Geri Çekme) mesafesi ve hızı",
+        "Brim genişliği",
+        "Tabla sıcaklığı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Boş geçişlerdeki ipliklenmeyi önlemek için Retraction (geri çekme) mesafesi/hızı ve baskı sıcaklığı optimize edilir."
+    },
+    {
+      "question": "G-Code dosyasında yazıcının nozul sıcaklığını 210 °C'ye ayarlayıp o sıcaklığa ulaşana kadar beklemesini sağlayan komut hangisidir?",
+      "options": [
+        "M104 S210",
+        "M109 S210",
+        "M140 S210",
+        "M106 S210"
+      ],
+      "correctIndex": 1,
+      "explanation": "M109 hotend sıcaklığını ayarlar ve hedef dereceye ulaşılana kadar sonraki satıra geçmeden bekler."
+    },
+    {
+      "question": "ABS malzemeden basılmış bir parçada katman izlerini yok etmek için yapılan kimyasal işlem aşağıdakilerden hangisidir?",
+      "options": [
+        "Saf suda 1 saat kaynatmak",
+        "Kapalı kapta kontrollü aseton buharına maruz bırakmak",
+        "Sıvı nitrojenle dondurmak",
+        "Kuru kumla taşlamak"
+      ],
+      "correctIndex": 1,
+      "explanation": "ABS aseton buharında dış yüzeyden hafifçe eriyip kaynaşarak pürüzsüz ve parlak bir görünüm kazanır."
+    },
+    {
+      "question": "3D yazıcıdan çıkan plastik bir parçaya elektro kaplama yöntemiyle metalik bakır kaplamak isteyen bir öğrenci, kaplama banyosu öncesinde hangi hazırlığı yapmalıdır?",
+      "options": [
+        "Parçayı tamamen aseton içinde eritmelidir",
+        "Yalıtkan plastik yüzeyi zımparayı takiben iletken boya/grafit ile kaplamalıdır",
+        "Parçayı %10 dolulukla tekrar basmalıdır",
+        "Parçayı suya daldırıp aktivatör sıkmalıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Elektro kaplama elektrik akımıyla iyon biriktirdiği için yalıtkan plastik yüzey önce iletken astarla kaplanmalıdır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "CAD modelinden fiziksel 3D baskı alma sürecini başından sonuna sıralayınız.",
+      "items": [
+        "3D tasarım yazılımında parçayı modelle ve STL/3MF olarak dışa aktar.",
+        "STL dosyasını dilimleme yazılımına alıp katman yüksekliği, doluluk ve sıcaklık ayarlarını yap.",
+        "Oluşturulan .gcode dosyasını SD kart veya ağ üzerinden yazıcıya aktar.",
+        "Tabla temizliği/kalibrasyon sonrası baskıyı başlat ve ilk katmanı kontrol et."
+      ],
+      "explanation": "Modelleme -> STL dışa aktarma -> Dilimleme (G-Code) -> Yazıcıda kalibrasyon ve baskı sırası izlenir."
+    },
+    {
+      "prompt": "3D baskı sonrası boyalı ve pürüzsüz son ürün elde etme adımlarını sıralayınız.",
+      "items": [
+        "Destek (support) ve brim artıklarını yan keski/bıçakla temizle.",
+        "Kalın kumdan ince kuma doğru kademeli zımparalama yap.",
+        "Yüzeye dolgu astarı (primer) uygulayıp kuruduktan sonra ince zımpara ile düzelt.",
+        "Son kat sprey boya ve koruyucu vernik uygula."
+      ],
+      "explanation": "Mekanik temizlik, kademeli zımpara, astar ve son kat boya sırası profesyonel yüzey kalitesi sağlar."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "İlk Katmanın Tablaya Yapışmaması ve Sürüklenmesi",
+      "scenario": "Bir öğrenci 0,4 mm nozul ve PLA filaman ile baskı başlatmıştır. Yazıcı G28 yaptıktan sonra ilk katmanı basmaya başlamış ancak nozuldan çıkan plastik hatlar tablaya yapışmayıp nozul ucuna sarılarak sürüklenmiştir.",
+      "question": "Bu sorunun çözümü için ilk olarak hangi kontroller yapılmalıdır?",
+      "options": [
+        "Tabla seviyelemesi/Z-offset mesafesi (nozul tablaya biraz yaklaştırılmalı) ve tablanın IPA ile yağdan arındırılması",
+        "Nozul sıcaklığının 120 °C'ye düşürülmesi",
+        "Infill oranının %100'den %10'a çekilmesi",
+        "Baskı hızının ilk katmanda 150 mm/s'ye çıkarılması"
+      ],
+      "correctIndex": 0,
+      "explanation": "İlk katmanın yapışmaması çoğunlukla nozul-tabla mesafesinin fazla olmasından (Z-offset yüksek) veya tabla yüzeyindeki el yağından kaynaklanır. İlk katman hızı düşük (20-25 mm/s) tutulmalıdır."
+    },
+    {
+      "title": "Aseton Buhar Banyosunda Ölçü Bozulması",
+      "scenario": "Bir öğrenci hassas rulman yatağı içeren ABS bir parçayı pürüzsüzleştirmek için doğrudan sıvı aseton dolu kaba tamamen daldırıp 10 dakika beklemiştir. Çıkardığında parçanın dışının eriyip yapıştığı ve rulmanın yuvaya sığmadığı görülmüştür.",
+      "question": "Öğrencinin yaptığı hata nedir ve doğrusu nasıl olmalıdır?",
+      "options": [
+        "Parçayı sıvı asetona uzun süre daldırmak yerine kapalı kapta askıda aseton buharına kısa süreli (kontrollü) tutmalı ve kritik rulman yuvasını maskelemeliydi",
+        "Aseton yerine su kullanmalıydı",
+        "Parçayı baskıdan önce değil dilimlerken asetona atmalıydı",
+        "ABS yerine PVA kullanmalıydı"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sıvı asetona doğrudan daldırma yüzeyi hızla eritir ve ölçü toleranslarını bozar. Kontrollü buhar banyosu ve kritik geçme yüzeylerinin korunması gerekir."
+    }
+  ]
+}

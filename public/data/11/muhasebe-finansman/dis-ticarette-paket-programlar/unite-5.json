@@ -1,0 +1,215 @@
+{
+  "id": "11-muhasebe-finansman-dis-ticarette-paket-programlar-u5",
+  "grade": 11,
+  "field": "muhasebe-finansman",
+  "fieldName": "Muhasebe ve Finansman",
+  "subject": "Dış Ticarette Paket Programlar",
+  "subjectSlug": "dis-ticarette-paket-programlar",
+  "branches": ["dis-ticaret-ofis-hizmetleri"],
+  "unitNumber": 5,
+  "title": "Cari İşlemleri",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Dış Ticarette Paket Programlar 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/DIŞ TİCARETTE PAKET PROGRAMLAR 11 (Muhasebe ve Finansman).pdf",
+    "pages": "186-218",
+    "chapter": "5. Öğrenme Birimi: Cari İşlemleri"
+  },
+  "summaryCards": [
+    {
+      "heading": "Cari İşlemler Tanım, Parametreler ve Hesap Planı",
+      "coreIdea": "Cari işlemler modülü; alıcı, satıcı, nakliyeci ve gümrük müşavirliği gibi paydaşlarla olan borç-alacak ilişkilerini TL ve döviz bazında tekdüzen hesap planıyla uyumlu takip eder.",
+      "detailedExplanation": "Dış ticaret işlemlerinde mal bedellerinin yanı sıra navlun, sigorta, ardiye, ordino, gümrük vergisi ve müşavirlik komisyonu gibi çok sayıda finansal hareket oluşur. Paket programın 'Cari İşlemleri' modülünde öncelikle 'Cari Tanımları' (cari kod, unvan, vergi dairesi/no, döviz türü, risk limiti) ve 'Cari Parametreleri' (varsayılan KDV oranları, kur farkı hesaplama yöntemleri, muhasebe entegrasyon kodları) ayarlanır. Ardından Tek Düzen Hesap Planı ile entegre 'Hesap Planı' tanımlamaları yapılır (örneğin 120 Alıcılar, 320 Satıcılar, 102 Bankalar, 159 Verilen Sipariş Avansları). Böylece kesilen her fatura veya yapılan her banka ödemesi otomatik olarak hem cari hesaba hem de muhasebe hesap planına işlenir.",
+      "bulletPoints": [
+        "Cari Kod: Her alıcı, satıcı veya hizmet firmasına verilen benzersiz takip kodudur.",
+        "Cari Parametreleri: Döviz kuru türü, KDV oranı ve muhasebe entegrasyon kurallarını belirler.",
+        "Hesap Planı entegrasyonu ile 120 Alıcılar ve 320 Satıcılar hesapları otomatik çalışır.",
+        "Dış ticarette cari hesaplar hem TL hem de işlem dövizi (USD, EUR) cinsinden takip edilebilir."
+      ],
+      "examTip": "Cari işlemler modülünün temel görevi 'alıcı, satıcı ve hizmet firmalarıyla oluşan borç-alacak ve bakiye hareketlerini döviz/TL bazında takip etmektir'.",
+      "commonMistakes": [
+        "Yurt dışı müşterinin cari hesabını yalnızca TL açıp kur farkı takibini kaybetmek (dövizli cari takip esastır)."
+      ],
+      "realWorldExample": "Gümrük müşavirliği firması, ithalatçı müşterisi adına ödediği ardiye ve vergi masraflarını müşterinin cari koduna borç kaydederek ay sonunda tek listede tahsil eder.",
+      "textDiagram": "CARİ MODÜL YAPISI\n  [Cari Kart & Kod] + [Cari Parametreleri] + [Hesap Planı (120/320)]\n        ---> Fatura, Makbuz, Dekont ve Banka Hareketleri"
+    },
+    {
+      "heading": "Faturalar, Dekontlar, Makbuzlar ve Mahsup Fişleri",
+      "coreIdea": "Cari modülde Hizmet Faturası, Alış Faturası, Satış İade Faturası, Borç/Alacak Dekontu, Serbest Meslek Makbuzu, Tahsilat/Tediye Makbuzu, Banka Belgeleri ve Mahsup Fişleri düzenlenir.",
+      "detailedExplanation": "Paket programın 'Genel Cari İşlemler' menüsünde dış ticaret ofislerinin kullandığı tüm ticari ve mali belgeler yer alır: 1) Hizmet Faturası: Gümrük müşavirliği, nakliye, depolama veya komisyon hizmetleri için kesilir. 2) Alış Faturası: İşletmenin satın aldığı mal veya hizmet masraflarını cari hesaba işler. 3) Satış İade Faturası: Satılan malın iadesi durumunda cari hesabı düzeltir. 4) Borç Dekontu / Alacak Dekontu: Fatura kesilmeyen masraf yansıtmaları, vade/kur farkları veya banka komisyonlarını cari hesaba eklemek/düşmek için kullanılır. 5) Serbest Meslek Makbuzu: Bağımsız çalışan müşavir veya danışmanlık ödemelerinde stopajlı olarak düzenlenir. 6) Tahsilat/Tediye Makbuzları ve Banka Belgeleri: Nakit veya banka havalesiyle yapılan ödeme ve tahsilatları kaydeder. 7) Mahsup Fişleri: Nakit giriş-çıkışı olmayan, yalnızca hesaplar arası virman ve kur farkı düzeltme kayıtlarını yapar.",
+      "bulletPoints": [
+        "Hizmet Faturası: Nakliye, müşavirlik, ardiye gibi hizmet bedellerini faturalandırır.",
+        "Borç Dekontu: Karşı tarafa yansıtılan masraf veya kur farkı için cariyi borçlandırır.",
+        "Serbest Meslek Makbuzu: Serbest meslek erbaplarının (ör. avukat, bağımsız danışman) düzenlediği stopajlı belgedir.",
+        "Mahsup Fişi: Kasa/nakit hareketi olmaksızın hesaplar arası aktarım ve düzeltme kaydı yapar."
+      ],
+      "examTip": "Belge işlevlerini ayırt edin: Hizmet Faturası (hizmet satışı), Borç Dekontu (masraf/kur farkı yansıtma), Mahsup Fişi (nakitsiz hesaplar arası aktarım), Serbest Meslek Makbuzu (danışmanlık).",
+      "commonMistakes": [
+        "Nakit ödeme veya tahsilat yapıldığında mahsup fişi kesmek (nakit işlemlerde tahsil/tediye makbuzu, nakitsiz işlemlerde mahsup fişi kullanılır)."
+      ],
+      "realWorldExample": "İthalat dosyası kapsamında ödenen 2.000 TL liman ardiye masrafını müşteriye yansıtmak için 'Masraf/Borç Dekontu', müşavirlik ücreti için ise 'Hizmet Faturası' kesilir.",
+      "textDiagram": "CARİ BELGELER\n  |-- Faturalar : Hizmet Faturası | Alış Faturası | Satış İade Faturası\n  |-- Nakit/Bank: Tahsilat-Tediye Makbuzu | Banka Havale/EFT Belgeleri\n  +-- Özel/Düz. : Borç Dekontu | Serbest Meslek Makbuzu | Mahsup Fişi"
+    },
+    {
+      "heading": "Firma Cari Bakiyeleri, Dökümleri ve Cari Raporları",
+      "coreIdea": "Cari modülde 'Firma Cari Bakiyeleri', 'Cari Ekstre (Döküm)' ve 'Cari Raporları' alınarak müşterilerin borç-alacak durumu, vadesi geçmiş alacaklar ve kur farkları denetlenir.",
+      "detailedExplanation": "Finansal kontrolün sağlanması için cari hesap hareketlerinin düzenli raporlanması gerekir. Paket programda üç temel çıktı alınır: 1) Firma Cari Bakiyeleri: Tüm alıcı ve satıcıların belirli bir tarihteki toplam borç, toplam alacak ve net bakiye (borç bakiyesi veya alacak bakiyesi) özetini tek tabloda gösterir. 2) Firma Cari Dökümleri (Cari Hesap Ekstresi): Seçilen tek bir firmanın tarih sırasıyla tüm fatura, dekont, ödeme ve tahsilat hareketlerini satır satır listeleyerek müşteriyle mutabakat (BA/BS ve cari mutabakat) yapılmasını sağlar. 3) Cari Raporları: Yaşlandırma analizi (vadesi geçmiş alacaklar), döviz bazlı bakiye raporu ve dosya bazlı kârlılık raporlarını sunar.",
+      "bulletPoints": [
+        "Borç > Alacak ise cari hesap 'Borç Bakiyesi'; Alacak > Borç ise 'Alacak Bakiyesi' verir.",
+        "Cari Döküm (Ekstre), müşterilerle dönem sonu hesap mutabakatı yapmak için kullanılır.",
+        "Cari Raporları vadesi geçmiş alacakları ve döviz bazlı riskleri görmeyi sağlar.",
+        "Raporlar hem TL hem döviz sütunlarıyla karşılaştırmalı alınabilir."
+      ],
+      "examTip": "Cari Döküm (tek firmanın tüm hareketleri = ekstre) ile Cari Bakiye Raporu (tüm firmaların özet net bakiyesi) arasındaki farkı unutmayın.",
+      "commonMistakes": [
+        "Müşteriyle hesap mutabakatı yaparken yalnızca toplam bakiyeye bakıp tek tek hareketleri (cari döküm) karşılaştırmamak."
+      ],
+      "realWorldExample": "Ay sonunda muhasebe sorumlusu, en büyük 10 ihracat müşterisine paket programdan aldığı 'Dövizli Firma Cari Dökümü'nü e-posta ile göndererek bakiye mutabakatı yapar.",
+      "textDiagram": "CARİ RAPORLAR\n  |-- Cari Bakiyeler ---> Tüm firmaların özet borç/alacak durumu\n  |-- Cari Döküm     ---> Tek firmanın tarih sıralı hareket ekstresi (Mutabakat)\n  +-- Cari Raporları ---> Vade yaşlandırma, döviz riski ve analiz"
+    }
+  ],
+  "glossaryTerms": [
+    { "term": "Cari Hesap", "definition": "İşletmenin alıcı, satıcı ve diğer paydaşlarla olan borç ve alacak ilişkilerinin izlendiği hesap." },
+    { "term": "Borç Dekontu", "definition": "Fatura konusu olmayan masraf yansıtmaları, kur farkı veya faiz gibi tutarları karşı tarafın hesabına borç kaydetmek için düzenlenen belge." },
+    { "term": "Mahsup Fişi", "definition": "Kasa veya bankadan nakit giriş-çıkışı olmaksızın hesaplar arasında aktarım ve düzeltme yapmak için kullanılan muhasebe fişi." },
+    { "term": "Cari Döküm (Ekstre)", "definition": "Belirli bir cari hesabın tarih sırasıyla tüm borç, alacak ve kalan bakiye hareketlerini gösteren ayrıntılı liste." },
+    { "term": "Serbest Meslek Makbuzu", "definition": "Serbest meslek faaliyetinde bulunanların (danışman, avukat vb.) tahsilatları karşılığında düzenlediği resmî belge." }
+  ],
+  "flashcards": [
+    { "front": "Bir cari hesapta toplam Borç tutarı toplam Alacak tutarından büyükse hesap ne bakiyesi verir?", "back": "Borç Bakiyesi verir (karşı tarafın işletmeye borcu var demektir).", "hint": "Borç > Alacak.", "tag": "Bakiye" },
+    { "front": "Kasa veya bankadan nakit giriş-çıkışı olmadan yapılan hesaplar arası aktarım ve kur farkı kayıtları hangi fişle işlenir?", "back": "Mahsup Fişi.", "hint": "Nakitsiz işlem fişi.", "tag": "Belgeler" },
+    { "front": "Bir müşterinin tarih sırasıyla tüm fatura ve ödeme hareketlerini gösteren rapora ne ad verilir?", "back": "Firma Cari Dökümü (Cari Hesap Ekstresi).", "hint": "Mutabakat için kullanılır.", "tag": "Raporlar" },
+    { "front": "Gümrük müşavirliği veya nakliye firmasının verdiği hizmet karşılığında düzenlediği fatura türü hangisidir?", "back": "Hizmet Faturası.", "hint": "Mal değil hizmet satışı.", "tag": "Faturalar" },
+    { "front": "Fatura kesilmeyen bir masraf yansıtmasını veya kur farkını müşterinin hesabına eklemek için hangi belge kullanılır?", "back": "Borç Dekontu.", "hint": "Dekont türü.", "tag": "Belgeler" }
+  ],
+  "trueFalse": [
+    { "statement": "Mahsup fişleri yalnızca nakit para giriş ve çıkışlarının kaydedildiği kasa fişleridir.", "isTrue": false, "explanation": "Mahsup fişleri nakit hareketi içermeyen, hesaplar arası virman ve düzeltme işlemlerinin yapıldığı fişlerdir." },
+    { "statement": "Dış ticaret paket programlarında cari hesaplar hem Türk Lirası hem de USD/EUR gibi döviz cinslerinden takip edilebilir.", "isTrue": true, "explanation": "Dış ticarette kur farkı ve dövizli alacak/borç takibi için dövizli cari hesap tutulur." },
+    { "statement": "Firma Cari Dökümü, seçilen bir müşterinin tüm fatura, dekont ve ödeme hareketlerini satır satır gösterir.", "isTrue": true, "explanation": "Cari döküm (ekstre) ayrıntılı hareket listesi olup mutabakat için kullanılır." },
+    { "statement": "Satılan bir mal müşteri tarafından iade edildiğinde alış faturası değil, Satış İade Faturası kaydedilir.", "isTrue": true, "explanation": "İade işlemlerinde cari hesabın doğru düzeltilmesi için Satış İade Faturası kullanılır." },
+    { "statement": "Cari hesaplarda Hesap Planı entegrasyonu yapılırsa hiçbir muhasebe kodu tanımlamaya gerek kalmaz.", "isTrue": false, "explanation": "Entegrasyonun çalışabilmesi için cari parametrelere 120 Alıcılar, 320 Satıcılar gibi muhasebe hesap planı kodlarının tanımlanması gerekir." }
+  ],
+  "fillBlanks": [
+    { "prompt": "Kasa veya banka nakit hareketi olmaksızın hesaplar arası virman ve kur farkı kayıtları ____ fişi ile yapılır.", "answer": "mahsup", "acceptableAnswers": ["Mahsup"], "hint": "Nakitsiz muhasebe fişi.", "explanation": "Mahsup fişi nakit dışı hesap hareketlerini kaydeder." },
+    { "prompt": "Belirli bir firmanın tüm fatura ve ödeme hareketlerini tarih sırasıyla listeleyen rapora Firma Cari ____ denir.", "answer": "Dökümü", "acceptableAnswers": ["dökümü", "ekstresi", "Ekstresi"], "hint": "Ayrıntılı hareket listesi.", "explanation": "Cari döküm (ekstre) mutabakat için temel rapordur." },
+    { "prompt": "Gümrük müşavirliği veya lojistik hizmeti sunulduğunda müşteriye ____ Faturası düzenlenir.", "answer": "Hizmet", "acceptableAnswers": ["hizmet"], "hint": "Mal değil hizmet.", "explanation": "Hizmet Faturası sunulan hizmet bedelini faturalandırır." },
+    { "prompt": "Müşteriye yansıtılan masraf veya vade/kur farkı için cari hesabı borçlandırmak üzere ____ Dekontu düzenlenir.", "answer": "Borç", "acceptableAnswers": ["borç"], "hint": "Alacak dekontunun karşıtı.", "explanation": "Borç Dekontu karşı tarafın borç bakiyesini artırır." },
+    { "prompt": "Cari modülün muhasebeyle entegre çalışabilmesi için Tek Düzen ____ Planı kodları (120, 320 vb.) tanımlanır.", "answer": "Hesap", "acceptableAnswers": ["hesap"], "hint": "120 Alıcılar, 320 Satıcılar.", "explanation": "Hesap Planı entegrasyonu otomatik yevmiye kaydı oluşturur." }
+  ],
+  "matchingPairs": [
+    { "left": "Hizmet Faturası", "right": "Nakliye, ardiye veya müşavirlik hizmeti bedeli faturası", "hint": "Hizmet satışı." },
+    { "left": "Borç Dekontu", "right": "Masraf yansıtma veya kur farkı için borçlandırma belgesi", "hint": "Fatura dışı." },
+    { "left": "Mahsup Fişi", "right": "Nakit giriş-çıkışı olmadan hesaplar arası aktarım fişi", "hint": "Virman/düzeltme." },
+    { "left": "Firma Cari Dökümü", "right": "Tek firmanın tüm hareketlerini gösteren ekstre", "hint": "Mutabakat." },
+    { "left": "Serbest Meslek Makbuzu", "right": "Bağımsız danışmanlık hizmetleri için düzenlenen belge", "hint": "Stopajlı makbuz." }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi nakit giriş-çıkışı olmaksızın hesaplar arası düzeltme ve kur farkı kaydı yapmak için kullanılan belgedir?",
+      "options": [
+        "Mahsup Fişi",
+        "İhracat Beyannamesi",
+        "A.TR Belgesi",
+        "Özet Beyan"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mahsup fişi nakit dışı hesap hareketlerini kaydetmek için kullanılır."
+    },
+    {
+      "question": "Bir gümrük müşavirliği firması, ithalatçı müşterisine verdiği gümrükleme hizmeti karşılığında paket programdan hangi belgeyi kesmelidir?",
+      "options": [
+        "Hizmet Faturası",
+        "Alış Faturası",
+        "Satış İade Faturası",
+        "Antrepo Beyannamesi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sunulan gümrükleme, nakliye veya danışmanlık hizmetleri için Hizmet Faturası düzenlenir."
+    },
+    {
+      "question": "Ay sonunda yurt dışı bir alıcıyla hesap mutabakatı yapmak isteyen muhasebe çalışanı, o firmanın tüm fatura ve havale hareketlerini görmek için hangi raporu almalıdır?",
+      "options": [
+        "Firma Cari Dökümü (Ekstre)",
+        "GTİP Sorgusu",
+        "Fazla Mesai Takibi",
+        "NCTS Parametreleri"
+      ],
+      "correctIndex": 0,
+      "explanation": "Firma Cari Dökümü, tek bir firmanın tüm borç-alacak hareketlerini tarih sırasıyla gösterir."
+    },
+    {
+      "question": "Bir cari hesap kartında toplam Borç 150.000 TL, toplam Alacak 90.000 TL ise bu cari hesabın bakiyesi nedir?",
+      "options": [
+        "60.000 TL Borç Bakiyesi",
+        "60.000 TL Alacak Bakiyesi",
+        "240.000 TL Borç Bakiyesi",
+        "0 TL"
+      ],
+      "correctIndex": 0,
+      "explanation": "Borç (150.000) > Alacak (90.000) olduğundan aradaki 60.000 TL fark Borç Bakiyesidir."
+    },
+    {
+      "question": "Cari modülde Tek Düzen Hesap Planı'na göre yurt içi/yurt dışı alıcılar ile satıcılar genellikle hangi hesap kodlarıyla entegre edilir?",
+      "options": [
+        "120 Alıcılar ve 320 Satıcılar",
+        "100 Kasa ve 770 Genel Yönetim Giderleri",
+        "254 Taşıtlar ve 500 Sermaye",
+        "600 Yurtiçi Satışlar ve 360 Ödenecek Vergiler"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ticari alacaklar 120 Alıcılar, ticari borçlar ise 320 Satıcılar hesabında izlenir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Paket programda yeni bir cari hesap açıp işlem yapma ve raporlama adımlarını sıraya diziniz.",
+      "items": [
+        "1. Cari Parametreleri ve Hesap Planı (120/320) entegrasyon ayarlarının yapılması",
+        "2. Müşteri/tedarikçi için Cari Kod ve döviz türü belirlenerek kart açılması",
+        "3. Fatura, banka belgesi, dekont veya makbuz hareketlerinin işlenmesi",
+        "4. Firma Cari Bakiyeleri ve Cari Döküm raporlarının alınıp mutabakat yapılması"
+      ],
+      "explanation": "Parametre -> kart açma -> hareket girişi -> bakiye/ekstre raporlaması sırası izlenir."
+    },
+    {
+      "prompt": "Bir ihracat faturası ve tahsilatının cari hesap döngüsünü mantıksal sıraya diziniz.",
+      "items": [
+        "1. İhracat faturasının kesilmesiyle alıcının cari hesabının borçlandırılması",
+        "2. Alıcının SWIFT üzerinden döviz ödemesini bankaya göndermesi",
+        "3. Banka belgesinin cari modüle işlenerek alıcının cari hesabının alacaklandırılması",
+        "4. Cari bakiyenin sıfırlanması (ve varsa kur farkı için mahsup/dekont kaydı)"
+      ],
+      "explanation": "Fatura (borç) -> ödeme (banka) -> cariye alacak kaydı -> bakiye kapanışı ve kur farkı sırası izlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Dövizli Cari Hesapta Kur Farkı Kaydı",
+      "scenario": "Bir ihracatçı firma 10.000 $ tutarındaki satış faturasını 1 USD = 33,00 TL kurundan cariye kaydetmiştir. Bir ay sonra ödeme 1 USD = 34,00 TL kurundan bankaya gelmiştir. Dolar bakiyesi sıfırlanmasına rağmen TL bazında 10.000 TL kur farkı oluşmuştur.",
+      "question": "Kasa veya bankadan yeni bir nakit çıkışı olmadan bu 10.000 TL'lik kur farkını muhasebeleştirmek için hangi belge/fiş kullanılır?",
+      "options": [
+        "Mahsup Fişi (kur farkı düzeltme kaydı)",
+        "Satış İade Faturası",
+        "Antrepo Beyannamesi",
+        "Tediye Makbuzu"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nakit hareketi içermeyen kur farkı düzeltmeleri Mahsup Fişi ile kaydedilir."
+    },
+    {
+      "title": "Mutabakat Uyuşmazlığı Çözümü",
+      "scenario": "Yıl sonunda tedarikçi firma 'Bize 25.000 TL borcunuz var' derken, kendi sisteminizde bakiye 15.000 TL görünmektedir.",
+      "question": "Aradaki 10.000 TL'lik farkın hangi faturadan veya ödemeden kaynaklandığını bulmak için programdan hangi raporu alıp karşılaştırmalısınız?",
+      "options": [
+        "Firma Cari Dökümü (Cari Hesap Ekstresi)",
+        "Beyanname Sayı Raporu",
+        "Vekâlet Süreleri Raporu",
+        "GTİP Listesi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Firma Cari Dökümü tüm hareketleri tarih sırasıyla gösterdiği için eksik veya mükerrer faturayı hemen ortaya çıkarır."
+    }
+  ]
+}

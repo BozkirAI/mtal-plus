@@ -1,0 +1,508 @@
+{
+  "id": "11-muhasebe-finansman-bilgisayarli-muhasebe-u1",
+  "grade": 11,
+  "field": "muhasebe-finansman",
+  "fieldName": "Muhasebe ve Finansman",
+  "subject": "Bilgisayarlı Muhasebe",
+  "subjectSlug": "bilgisayarli-muhasebe",
+  "unitNumber": 1,
+  "title": "Muhasebe Paket Programına Giriş",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Bilgisayarlı Muhasebe 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/BİLGİSAYARLI MUHASEBE 11 (Muhasebe ve Finansman).pdf",
+    "pages": "18-35",
+    "chapter": "1. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Muhasebe Paket Programının Tanımı, Amaçları ve Seçim Ölçütleri",
+      "coreIdea": "Muhasebe paket programı, işletmenin mali nitelikteki belgelerini üreten, Muhasebe Sistemi Uygulama Genel Tebliği'ne (MSUGT) uygun kaydeden, sınıflandıran, özetleyen ve GİB/SGK gibi kurumlara raporlayan yazılımdır.",
+      "detailedExplanation": "Bilgi teknolojilerindeki gelişmeler, muhasebe süreçlerinin elle tutulması yerine bilgisayar ve mobil destekli paket programlarla yürütülmesini zorunlu hâle getirmiştir. Bir muhasebe paket programı; fatura, irsaliye ve makbuz gibi ticari belgeleri düzenler, hem işletme hesabı esasına (2. sınıf) hem de bilanço esasına (1. sınıf) göre yasal kayıt oluşturur, sipariş-üretim-cari takibini yapar ve hazırlanan beyannameleri GİB ile SGK sistemlerine elektronik ortamda aktarır.\n\nİşletmelerin paket program kullanmasının üç temel amacı vardır: verimliliğin sağlanması, bilgilerin daha sistematik ve düzenli oluşturulması ile uzun süre gerektiren muhasebe işlemlerinin çok daha kısa sürede tamamlanmasıdır. Program seçimi yapılırken yazılımın çok eski olması değil; veri işleme hızı ve doğruluğu, kamu kurumları (Maliye/GİB, SGK) ve ofis programlarıyla entegrasyon kolaylığı, kullanım ve yedekleme pratikliği, uluslararası muhasebe standartlarına ve işletmenin faaliyet sektörüne uyumluluğu ile yeterli teknik servis/eğitim desteği dikkate alınır.",
+      "bulletPoints": [
+        "Temel kullanım amaçları: verimlilik, sistematik/düzenli bilgi üretimi ve zaman tasarrufu.",
+        "Hem 1. sınıf (bilanço esası / TDHP) hem 2. sınıf (işletme hesabı) kayıtlarını destekler.",
+        "Beyannameleri GİB (e-Beyanname, Defter-Beyan) ve SGK (e-Bildirge) sistemlerine entegre aktarır.",
+        "Seçim kriterleri: hız ve doğruluk, kullanım kolaylığı, yedekleme, ofis/kurum entegrasyonu, sektöre ve uluslararası standartlara uyum, servis-eğitim desteği.",
+        "Programın piyasada çok eski olması bir seçim ölçütü değildir; güncel mevzuata ve teknolojiye uyum esastır."
+      ],
+      "examTip": "Test sorularında 'paket program seçim ölçütü DEĞİLDİR' kökünde en sık çeldirici 'alanında çok eski olması'dır; 'kullanım amacı DEĞİLDİR' kökünde ise 'Tek Düzen Hesap Planının uygulanması' gibi genel muhasebe kuralı seçeneklerine dikkat et.",
+      "commonMistakes": [
+        "Programın sadece 1. sınıf bilanço usulü işletmeler için kullanıldığını sanmak (2. sınıf işletme defteri ve serbest meslek kazanç defteri de tutulur).",
+        "Programın köklü/eski olmasını mutlaka en iyi seçim kriteri saymak."
+      ],
+      "realWorldExample": "Ayda 450 alış-satış faturası ve 25 personel bordrosu bulunan bir ticaret işletmesi, elle muhasebede ortalama 60 saat süren kayıt, mizan, KDV ve Muhtasar beyanname hazırlığını entegre bir web tabanlı muhasebe paket programıyla 12 saate indirerek %80 zaman tasarrufu sağlar ve GİB/SGK gönderimindeki yazım hatalarını ortadan kaldırır.",
+      "textDiagram": "+----------------------------------------------------------+\n|              MUHASEBE PAKET PROGRAMI İŞLEVLERİ           |\n+----------------------------------------------------------+\n| [Ticari Belge] --> [Kayıt & Sınıflandırma (1./2. Sınıf)] |\n|        |                             |                   |\n|        v                             v                   |\n| [Cari/Stok/Sipariş]       [Mali Tablo & Raporlar]        |\n|                                      |                   |\n|                                      v                   |\n|                           [GİB / SGK Entegrasyonu]       |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Mali Müşavir Paketi ve Ön Muhasebe Paketini Çalıştırma",
+      "coreIdea": "Web tabanlı merkezi muhasebe sistemine üye numarası, kullanıcı adı ve parola ile ortak giriş sayfasından girilir; ardından Mali Müşavir Paketi veya Ön Muhasebe (KOBİ Ticari Yazılım) paketi seçilerek çalışılır.",
+      "detailedExplanation": "Paket programı satın alan işletmeye temsilci tarafından üç temel giriş bilgisi verilir: Üye Numarası (Müşteri Numarası), Kullanıcı Adı ve Parola. Sisteme erişim için internet tarayıcısından programın web adresine girilir, sağ üstteki 'Sistem Giriş' butonuna tıklanır, açılan ortak giriş sayfasında kimlik bilgileri yazılıp 'Giriş' butonuna basılır. Ortak paket seçim ekranında Mali Müşavir Paketi, KOBİ Ticari Yazılım (Ön Muhasebe Paketi), Mali Müşavir Ofis, Mobil ve Arşiv seçenekleri bulunur.\n\nMali Müşavir Paketi arayüzünün üst menü çubuğunda beş ana modül sekmesi yer alır: Muhasebe (hesap planı, fiş, stok, beyanname, mali tablolar), Personel (iş yeri, çalışan, bordro, SGK), Müşteri (adres, iletişim, dönem işlemleri), Kişisel (hızlı erişim, parola, döviz kurları, yardımcı programlar) ve Yönetici (müşteri, kullanıcı, bakım, e-gelir). Arayüzün sağındaki dikey çubukta ise Bağlantılar (GİB, SGK), Parola Değiştir (bilgi güvenliği için 90 günde bir zorunlu), Hızlı Erişim, Döviz Kurları (TCMB kurları Excel raporlanabilir) ve Yardımcı Programlar (Excel hesap planı aktarım şablonu vb.) bulunur. Fatura modülü Mali Müşavir Paketinin ana sekmeleri arasında değil, Ön Muhasebe Paketi içinde yer alır.",
+      "bulletPoints": [
+        "Giriş sırası: Web adresi -> Sistem Giriş -> Üye No + Kullanıcı Adı + Parola -> Giriş -> Paket Seçimi.",
+        "Mali Müşavir Paketi üst menüsü: Muhasebe, Personel, Müşteri, Kişisel, Yönetici.",
+        "Fatura, İrsaliye, Cari, Kasa, Banka, Çek-Senet takibi Ön Muhasebe (KOBİ Ticari Yazılım) paketindedir.",
+        "Bilgi güvenliği gereği giriş parolasının 90 gün aralıklarla değiştirilmesi zorunludur.",
+        "Döviz Kurları sekmesi TCMB kurlarını seçilen tarih aralığında Excel olarak listeler."
+      ],
+      "examTip": "Mali Müşavir Paketi üst sekmelerini 'M-P-M-K-Y' (Muhasebe, Personel, Müşteri, Kişisel, Yönetici) diye kodla; 'Fatura' sekmesinin Mali Müşavir paketinde değil Ön Muhasebe paketinde olduğunu unutma!",
+      "commonMistakes": [
+        "Fatura modülünü Mali Müşavir Paketi üst menü sekmelerinden biri sanmak.",
+        "Parola değiştirme zorunluluk süresini 30 veya 180 gün sanmak (doğrusu 90 gündür)."
+      ],
+      "realWorldExample": "Bir muhasebe bürosu personeli, pazartesi sabahı TCMB kur farkı hesaplaması yapmak için Mali Müşavir Paketine girer; Kişisel > Döviz Kurları menüsünden 01.03.2021–31.03.2021 tarih aralığını seçip 'Rapor' butonuna basarak 31 günlük döviz kur tablosunu tek tıkla Excel formatında indirir.",
+      "textDiagram": "Web Adresi --> [Sistem Giriş] --> [Üye No / Kullanıcı / Parola]\n                                              |\n                  +---------------------------+---------------------------+\n                  v                                                       v\n      [MALİ MÜŞAVİR PAKETİ]                                  [ÖN MUHASEBE / KOBİ]\n  Üst Menü: Muhasebe | Personel | Müşteri |                  Menü: Cari | Stok | Fatura |\n            Kişisel  | Yönetici                                    İrsaliye | Kasa | Banka\n  Sağ Bar : Bağlantılar | Parola(90g) | Hızlı Erişim |             Çek-Senet | Muhasebe\n            Döviz Kurları | Yardımcı Programlar"
+    },
+    {
+      "heading": "Firma (Müşteri) Tanımlama ve Dönem Açma İşlemleri",
+      "coreIdea": "Mali Müşavir Paketinde defteri tutulan her işletme 'müşteri' olarak tanımlanır; kayıttan hemen sonra tacirin sınıfına uygun dönem açılmadan ve 'Ön Muhasebe ile İlişkilendir' işaretlenmeden tam entegrasyon kurulamaz.",
+      "detailedExplanation": "Mali Müşavir Paketinde yeni firma tanımlamak için 'Yönetici > Müşteri İşlemleri > Müşteri Girişi' yolu izlenir. Firma unvanı, vergi dairesi, vergi/TC kimlik numarası girilip 'Kaydet' butonuna basıldığında sağ altta 'Müşteri Kaydedildi Lütfen dönem açınız' uyarısı görünür. Eğer bu işletme Ön Muhasebe Paketi ile entegre çalışacaksa müşteri girişinde mutlaka 'Ön Muhasebe ile İlişkilendir' kutucuğu işaretlenmelidir; bu sayede Ön Muhasebe müşteri numarası otomatik atanır. Ön Muhasebe tarafında ise 'Firma Seç > Yeni firma açmak için buraya tıklayınız > Firma İşlemleri (Yeni Kayıt)' üzerinden firma ve dönem bilgileri girilerek Mali Müşavir Paketindeki şirketle eşleştirilir.\n\nDönem açma işlemi Müşteri Bilgileri ekranındaki 'Dönem' butonundan ('Yeni' -> 'Dönem Ekle') yapılır ve Vergi Usul Kanunu'ndaki defter tutma sınıfına göre ekrandaki modülleri belirler:\n- 1. Sınıf Tacir (Bilanço Esası): 1. Sınıf (Genel Muhasebe) seçilir; TDHP ve muhasebe fişleri aktifleşir.\n- 2. Sınıf Tacir (İşletme Hesabı Esası): '2. Sınıf' ve altında 'İşletme Defteri' seçilir; İşletme Defteri modülü gelir.\n- Serbest Meslek Erbabı: '2. Sınıf' ve altında 'Serbest Meslek Defteri' seçilir; Serbest Meslek Kazanç Defteri modülü aktif olur.",
+      "bulletPoints": [
+        "Yeni firma yolu (Mali Müşavir): Yönetici > Müşteri İşlemleri > Müşteri Girişi.",
+        "Entegrasyon şartı: Müşteri Girişinde 'Ön Muhasebe ile İlişkilendir' kutucuğu mutlaka işaretlenmelidir.",
+        "1. Sınıf tacirde Genel Muhasebe (Bilanço), 2. Sınıf tacirde '2. Sınıf / İşletme Defteri' seçilir.",
+        "Serbest meslek erbabında '2. Sınıf / Serbest Meslek Defteri' seçenekleri birlikte işaretlenir.",
+        "Dönem Ekle ekranında serbest meslek net/brüt ücret bilgileri gibi otomatik gelmeyen alanlar elle doldurulur."
+      ],
+      "examTip": "Serbest meslek erbabı için dönem açarken '1. Sınıf' değil, '2. Sınıf / Serbest Meslek Defteri' seçildiğini özellikle aklında tut; sınavda en çok karıştırılan ikilidir.",
+      "commonMistakes": [
+        "Müşteri kaydını yaptıktan sonra dönem açmayı unutarak modüllerin neden gelmediğini aramak.",
+        "'Ön Muhasebe ile İlişkilendir' kutusunu işaretlemeden Ön Muhasebe paketinde şirket eşleştirmeye çalışmak.",
+        "Serbest meslek erbabı için '1. Sınıf / Serbest Meslek Defteri' seçeneğini aramak."
+      ],
+      "realWorldExample": "Serbest Muhasebeci Mali Müşavir (SMMM) ofisi, yıllık alış hacmi 2. sınıf haddinde kalan bir kırtasiye işletmesini 'Yönetici > Müşteri İşlemleri > Müşteri Girişi' ekranından tanımlar; 2021 yılı dönemini açarken '2. Sınıf' ve 'İşletme Defteri' kutularını seçer. Ayrıca aylık 1.200 TL net (brüt 1.500 TL, %20 stopajlı) muhasebe ücret bilgisini Dönem Ekle ekranına kaydeder.",
+      "textDiagram": "Yönetici -> Müşteri İşlemleri -> Müşteri Girişi\n     |\n     +--> [Ön Muhasebe ile İlişkilendir] (x) -> Kaydet\n     |\n     +--> Uyarı: \"Lütfen dönem açınız\" -> [Dönem] -> [Yeni]\n                |\n                +--> 1. Sınıf  --> Genel Muhasebe (TDHP)\n                +--> 2. Sınıf  --> İşletme Defteri (2. Sınıf Tacir)\n                +--> 2. Sınıf  --> Serbest Meslek Defteri (SM Erbabı)"
+    },
+    {
+      "heading": "Firma Güncelleme, Silme ve Sunucudan Geri Yükleme",
+      "coreIdea": "Aktif olmayan firmalar Müşteri Listesi üzerinden silinebilir ancak web tabanlı sunucudan (server) kalıcı olarak silinmez; Bakım menüsünden önce şirket, ardından mutlaka dönemleri geri yüklenebilir.",
+      "detailedExplanation": "Kayıtlı firmaların adres, vergi dairesi veya unvan gibi bilgilerinde değişiklik olduğunda 'Yönetici > Müşteri İşlemleri > Müşteri Girişi' (veya Müşteri Listesi üzerinden firma üzerine çift tıklanarak) ilgili alanlar güncellenir ve 'Kaydet' butonuna basılır. Artık faaliyeti sona ermiş veya ofisten ayrılmış bir firmanın aktif listeden çıkarılması için 'Yönetici > Müşteri İşlemleri > Müşteri Listesi' ekranına girilir, firma seçilir ve alt yatay çubuktaki 'Şirket Sil' butonuna tıklanarak onay verilir.\n\nWeb tabanlı merkezi muhasebe paketinin en önemli güvenlik özelliklerinden biri, 'Şirket Sil' ile kaldırılan firmaların sunucudan (server) hiçbir zaman kendiliğinden yok edilmemesidir. İhtiyaç duyulduğunda iki aşamalı geri alma yapılır: Birinci aşamada 'Yönetici > Bakım > Müşteri Geri Dönme - Kalıcı Silme' yolundan ilgili firma seçilip 'Şirket Geri Al' butonuna tıklanır. İkinci ve zorunlu aşamada ise 'Yönetici > Bakım > Dönem Geri Dönme - Kalıcı Silme' yolundan firmanın dönemleri geri yüklenir; dönemler geri alınmazsa eski kayıtlar ekranda görüntülenemez.",
+      "bulletPoints": [
+        "Firma güncelleme: Müşteri listesinde firma üzerine çift tıkla -> bilgileri değiştir -> Kaydet.",
+        "Firma silme yolu: Yönetici > Müşteri İşlemleri > Müşteri Listesi -> Şirket Sil -> Tamam.",
+        "Silinen firmalar sunucudan (server) otomatik olarak kalıcı silinmez, pasif arşivde saklanır.",
+        "Firmayı geri yükleme: Yönetici > Bakım > Müşteri Geri Dönme - Kalıcı Silme -> Şirket Geri Al.",
+        "Dönemleri geri yükleme (zorunlu 2. adım): Yönetici > Bakım > Dönem Geri Dönme - Kalıcı Silme."
+      ],
+      "examTip": "'Müşteri Listesi' ile 'Müşteri Girişi' yollarını karıştırma: Yeni firma açmak 'Müşteri Girişi', mevcut firmaları listelemek ve silmek 'Müşteri Listesi', silineni geri getirmek ise 'Yönetici > Bakım' altındadır.",
+      "commonMistakes": [
+        "Şirketi geri aldıktan sonra 'Dönem Geri Dönme' adımını yapmayı unutup eski yıl fişlerinin kaybolduğunu sanmak.",
+        "Silinen bir firmanın verilerinin sunucudan tamamen yok olduğunu düşünmek."
+      ],
+      "realWorldExample": "2020 sonunda kapanış verdiği için 'Şirket Sil' ile aktif listeden çıkarılan Yıldız Gıda Ltd. Şti. için 2021 Mayıs ayında vergi incelemesi istenmiştir. Mali müşavir, 'Yönetici > Bakım > Müşteri Geri Dönme - Kalıcı Silme' ekranından firmayı geri alır, hemen ardından 'Dönem Geri Dönme' ile 2019 ve 2020 dönemlerini geri yükleyerek tüm yevmiye ve mizan dökümlerine eksiksiz ulaşır.",
+      "textDiagram": "[SİLME]   Yönetici -> Müşteri İşlemleri -> Müşteri Listesi -> [Şirket Sil]\n                                                                   |\n                                                          (Sunucuda saklı)\n                                                                   v\n[GERİ AL] Adım 1: Yönetici -> Bakım -> Müşteri Geri Dönme - Kalıcı Silme -> [Şirket Geri Al]\n          Adım 2: Yönetici -> Bakım -> Dönem Geri Dönme - Kalıcı Silme   -> [Dönem Geri Al]"
+    },
+    {
+      "heading": "Kullanıcı Türleri ve Yetki Tanımlama (Mali Müşavir vs Ön Muhasebe)",
+      "coreIdea": "Admin (sistem yöneticisi), personeli Normal, Kısıtlı veya Yetkili kullanıcı olarak tanımlar; Mali Müşavir ve Ön Muhasebe paketlerinde kullanıcı ile yetki tanımlamaları birbirinden ayrı yapılır.",
+      "detailedExplanation": "Paket programda iç kontrol ve veri güvenliğini sağlamak için her çalışan kendi kullanıcı adı ve parolasıyla sisteme girer. Mali Müşavir Paketinde 'Yönetici > Kullanıcı İşlemleri > Kullanıcı Girişi' yolundan sınırsız sayıda kullanıcı açılabilir ve üç kullanıcı türünden biri atanır:\n1. Normal Kullanıcı: Sadece yetkilendirildiği firma ve menüleri görür; bu menülerde kayıt yapma ve silme işlemlerini gerçekleştirebilir.\n2. Kısıtlı Kullanıcı: Sadece yetkilendirildiği firma ve menüleri görür; ancak kaydetme ve silme yapamaz, yalnızca rapor ve döküm alabilir.\n3. Yetkili Kullanıcı: Admin ile aynı sınırsız yetkilere sahiptir; Yönetici modülü dâhil tüm firma ve menülerde işlem yapar ve ayrıca yetkilendirme gerektirmez.\n\nNormal ve kısıtlı kullanıcılar tanımlandıktan sonra yetkilendirilmezse hiçbir firma veya menü açılmaz. Mali Müşavir Paketinde yetkilendirme 'Yönetici > Kullanıcı İşlemleri > Yetki Tanımlama' (şirket + dönem + kullanıcı seçimi -> 'Yetki Getir' -> menüleri veya 'Hepsi' seçeneğini işaretle -> 'Güncelle') yoluyla yapılır. Ön Muhasebe Paketinde ise kullanıcılar ayrı tanımlanır: 'Kullanıcı İşlemleri > Yeni Kayıt' ile kullanıcı açılır (sağ üstteki üye numarasını kullanır), aynı sayfadan 'Firma Yetki' ile çalışacağı firma atanır, son olarak 'Kullanıcı İşlemleri > Kullanıcı Yetki' üzerinden menü yetkileri kaydedilir.",
+      "bulletPoints": [
+        "Mali Müşavir kullanıcı ekleme: Yönetici > Kullanıcı İşlemleri > Kullanıcı Girişi.",
+        "Normal Kullanıcı: Yetkili olduğu firma/menüde kaydetme ve silme yapabilir.",
+        "Kısıtlı Kullanıcı: Kaydetme ve silme yapamaz, yalnızca rapor alabilir (salt okunur).",
+        "Yetkili Kullanıcı: Admin ile eşdeğer sınırsız yetkiye sahiptir, ayrı yetkilendirme yapılmaz.",
+        "Ön Muhasebe kullanıcı yetkilendirme sırası: Yeni Kayıt -> Firma Yetki -> Kullanıcı Yetki."
+      ],
+      "examTip": "Normal ve Kısıtlı kullanıcı arasındaki tek kritik farkı ezberle: İkisi de sadece yetkili olduğu firma/menüyü görür; Normal kaydeder/siler, Kısıtlı yalnızca rapor alır!",
+      "commonMistakes": [
+        "Mali Müşavir paketinde açılan bir kullanıcının Ön Muhasebe paketinde de otomatik geçerli olacağını sanmak (her iki pakette ayrı tanımlanır).",
+        "Normal kullanıcıyı tanımladıktan sonra 'Yetki Tanımlama' yapmayı unutmak (yetkisiz kullanıcı boş ekran görür)."
+      ],
+      "realWorldExample": "Bir muhasebe ofisinde 3 çalışan vardır: Stajyer Ali'ye sadece mizan ve muavin kontrolü yapabilmesi için 'Kısıtlı Kullanıcı', kıdemli eleman Ayşe'ye sorumlu olduğu 15 firmada fiş girebilmesi için 'Normal Kullanıcı' (ilgili 15 firma ve Muhasebe menüsü yetkili), ortak SMMM Mehmet'e ise tüm ofis yönetimi için 'Yetkili Kullanıcı' rolü tanımlanır.",
+      "textDiagram": "+--------------------+--------------------+------------------+-----------------+\n| Kullanıcı Türü     | Firma/Menü Kapsamı | Kaydet / Sil     | Yetkilendirme   |\n+--------------------+--------------------+------------------+-----------------+\n| Yetkili (Admin)    | Tümü (Yönetici+)   | Evet (Sınırsız)  | Gerekmez        |\n| Normal Kullanıcı   | Yalnızca Yetkili   | Evet             | Zorunlu         |\n| Kısıtlı Kullanıcı  | Yalnızca Yetkili   | Hayır (Rapor)    | Zorunlu         |\n+--------------------+--------------------+------------------+-----------------+"
+    },
+    {
+      "heading": "Hızlı Erişim Kısayolları ve Merkezi Yedekleme / Geri Yükleme",
+      "coreIdea": "Sık kullanılan modüller 'Kişisel > Hızlı Erişim' üzerinden ana sayfa araç çubuğuna kısayol olarak eklenir; web tabanlı merkezi mimari sayesinde yedekleme ve geri yükleme sistem tarafından otomatik yapılır.",
+      "detailedExplanation": "Muhasebe uygulamasında gün içinde sürekli tekrarlanan Fiş Girişi, Fiş Listesi, Hesap Planı Listesi, Stok Girişi veya Banka Şube Tanımlama gibi ekranlara her seferinde ana modül menülerinden ulaşmak yerine 'Hızlı Erişim' araç çubuğu kullanılır. Mali Müşavir Paketinde kısayol oluşturmak için 'Kişisel > Hızlı Erişim' yolu izlenir. Açılan sayfada Muhasebe, Personel, Kişisel, Yönetici, İşletme Defteri veya Serbest Meslek Defteri modüllerindeki istenen alt menüler işaretlenir ve 'Güncelle' butonuna tıklanır. Seçilen işlemler ana sayfadaki hızlı erişim çubuğuna yerleşir.\n\nProgram yedekleme ve geri yükleme açısından klasik masaüstü yazılımlarla web tabanlı merkezi muhasebe sistemi arasında temel bir fark vardır. Masaüstü programlarda veri tabanı yerel bilgisayarın diskinde tutulduğundan kullanıcının her gün harici diske veya buluta manuel yedek alması gerekir. TÜRMOB tarafından geliştirilen web tabanlı merkezi muhasebe paketinde ise tüm veriler merkezi sunucularda bütünleşik olarak tutulduğundan yedekleme ve geri yükleme işlemleri sistem tarafından otomatik gerçekleştirilir; kullanıcı bilgisayarının arızalanması durumunda veri kaybı yaşanmaz.",
+      "bulletPoints": [
+        "Kısayol tanımlama yolu: Kişisel > Hızlı Erişim -> istenen menüleri işaretle -> Güncelle.",
+        "Hızlı erişime Muhasebe, Personel, İşletme Defteri, Serbest Meslek vb. tüm modüllerden menü eklenebilir.",
+        "Web tabanlı merkezi muhasebe paketini Türkiye'de TÜRMOB geliştirmiştir.",
+        "Merkezi sunucu mimarisi sayesinde program yedekleme ve geri yükleme işlemleri otomatik yapılır.",
+        "Kullanıcı bilgisayarı bozulsa dahi başka bir bilgisayardan internet üzerinden aynı verilere erişilebilir."
+      ],
+      "examTip": "Kısayolların 'Yönetici' değil 'Kişisel > Hızlı Erişim' altında tanımlandığını ve web tabanlı ticari/mali müşavir sistemini geliştiren kurumun TÜRMOB (Türkiye Serbest Muhasebeci Mali Müşavirler ve Yeminli Mali Müşavirler Odaları Birliği) olduğunu mutlaka hatırla.",
+      "commonMistakes": [
+        "Hızlı erişim kısayollarını 'Yönetici' veya 'Muhasebe' sekmesinde aramak.",
+        "Web tabanlı merkezi sistemde her akşam kullanıcının manuel veritabanı yedeği alması gerektiğini sanmak."
+      ],
+      "realWorldExample": "Yoğun KDV beyannamesi haftasında günde 60 kez Fiş Girişi, Fiş Listesi ve Hesap Planı Listesi ekranları arasında geçiş yapan bir muhasebe elemanı, 'Kişisel > Hızlı Erişim' menüsünden bu üç ekranı işaretleyip 'Güncelle'ye basar. Böylece her geçişte 3 tıklama yerine 1 tıklama yaparak günlük 120 gereksiz menü tıklamasından kurtulur.",
+      "textDiagram": "[Kişisel] --> [Hızlı Erişim] --> (x) Hesap Planı Listesi\n                                 (x) Fiş Girişi / Fiş Listesi\n                                 (x) Stok Girişi\n                                       |\n                                  [Güncelle]\n                                       v\n             +---------------------------------------------+\n             | Ana Sayfa Hızlı Erişim Araç Çubuğu (1 Tık)  |\n             +---------------------------------------------+\n             |  [Veri Merkezi / Sunucu: Otomatik Yedek]    |\n             +---------------------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Muhasebe Paket Programı",
+      "definition": "İşletmenin mali nitelikteki belgelerini üreten, MSUGT'ye uygun kaydeden, sınıflandıran, özetleyen ve ilgili taraflara raporlayan yazılım.",
+      "note": "Hem 1. sınıf (bilanço) hem 2. sınıf (işletme hesabı) kayıtlarını kapsar."
+    },
+    {
+      "term": "Mali Müşavir Paketi",
+      "definition": "Hesap planı, muhasebe fişi, işletme/serbest meslek defteri, personel bordro, mali tablo ve beyanname işlemlerinin yapıldığı ana paket.",
+      "note": "Üst menüde Muhasebe, Personel, Müşteri, Kişisel ve Yönetici sekmeleri bulunur."
+    },
+    {
+      "term": "Ön Muhasebe Paketi (KOBİ Ticari Yazılım)",
+      "definition": "Fatura, irsaliye, sipariş, stok, cari hesap, kasa, banka ve çek-senet işlemlerinin takip edildiği ve Mali Müşavir paketine entegre çalışan yazılım.",
+      "note": "Mali Müşavir paketinde 'Ön Muhasebe ile İlişkilendir' kutusu işaretlenerek bağlanır."
+    },
+    {
+      "term": "Normal Kullanıcı",
+      "definition": "Yalnızca kendisine yetkilendirilen firma ve menüleri görebilen, bu menülerde kayıt yapma ve silme yetkisine sahip kullanıcı türü.",
+      "note": "Yetki tanımlaması yapılmazsa firma veya menü açılmaz."
+    },
+    {
+      "term": "Kısıtlı Kullanıcı",
+      "definition": "Yetkilendirildiği firma ve menülerde kaydetme ve silme işlemi yapamayan, yalnızca rapor ve döküm alabilen kullanıcı türü.",
+      "note": "İç denetim veya stajyer/izleme amaçlı kullanılır."
+    },
+    {
+      "term": "Yetkili Kullanıcı (Admin)",
+      "definition": "Sistem yöneticisi ile aynı sınırsız yetkilere sahip, Yönetici modülü dâhil tüm firma ve menülerde işlem yapabilen kullanıcı türü.",
+      "note": "Sınırsız yetkili olduğu için ayrıca yetkilendirilmez."
+    },
+    {
+      "term": "Hızlı Erişim",
+      "definition": "Kişisel sekmesi altında yer alan ve sık kullanılan modül ekranlarına ana sayfadan tek tıkla ulaşmak için kısayol tanımlanan araç çubuğu.",
+      "note": "İşaretleme sonrası 'Güncelle' butonuna basılarak aktif edilir."
+    },
+    {
+      "term": "TÜRMOB",
+      "definition": "Türkiye Serbest Muhasebeci Mali Müşavirler ve Yeminli Mali Müşavirler Odaları Birliği; web tabanlı merkezi muhasebe paketini geliştiren meslek üst kuruluşu.",
+      "note": "Merkezi sunucu üzerinden otomatik yedekleme ve geri yükleme sağlar."
+    },
+    {
+      "term": "Müşteri Geri Dönme - Kalıcı Silme",
+      "definition": "Yönetici > Bakım altında bulunan, aktif listeden silinmiş ancak sunucuda korunan firmaların sisteme geri yüklenmesini sağlayan menü.",
+      "note": "Firma geri alındıktan sonra mutlaka 'Dönem Geri Dönme' de yapılmalıdır."
+    },
+    {
+      "term": "Dönem Açma",
+      "definition": "Sisteme kaydedilen firmaya çalışılacak hesap yılının ve VUK'a göre defter sınıfının (1. Sınıf, 2. Sınıf İşletme veya Serbest Meslek) tanımlanması işlemidir.",
+      "note": "Ekrana gelecek modülleri belirleyen zorunlu adımdır."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Mali Müşavir Paketi üst menü çubuğundaki 5 ana sekme hangileridir?",
+      "back": "Muhasebe, Personel, Müşteri, Kişisel ve Yönetici.",
+      "hint": "M-P-M-K-Y kısaltmasını hatırla; Fatura burada değildir.",
+      "tag": "Arayüz"
+    },
+    {
+      "front": "Mali Müşavir Paketinde bilgi güvenliği gereği parola kaç günde bir değiştirilmek zorundadır?",
+      "back": "90 gün aralıklarla değiştirilmesi zorunludur.",
+      "hint": "Üç aylık bir süre.",
+      "tag": "Güvenlik"
+    },
+    {
+      "front": "Yeni firma (müşteri) tanımlama işlem basamağı nedir?",
+      "back": "Yönetici > Müşteri İşlemleri > Müşteri Girişi",
+      "hint": "Yönetici sekmesinden başlar.",
+      "tag": "Menü Yolu"
+    },
+    {
+      "front": "Bir firmanın Ön Muhasebe Paketi ile entegre çalışabilmesi için Müşteri Girişinde hangi kutucuk işaretlenmelidir?",
+      "back": "'Ön Muhasebe ile İlişkilendir' kutucuğu işaretlenmelidir.",
+      "hint": "Müşteri üye numarasının otomatik gelmesini sağlar.",
+      "tag": "Entegrasyon"
+    },
+    {
+      "front": "Serbest meslek erbabı için Dönem Ekle ekranında hangi iki seçenek işaretlenir?",
+      "back": "'2. Sınıf' ve altında 'Serbest Meslek Defteri'.",
+      "hint": "1. Sınıf seçilmez!",
+      "tag": "Dönem Açma"
+    },
+    {
+      "front": "Silinen bir firma sunucudan geri yüklenirken izlenen iki menü yolu nedir?",
+      "back": "1) Yönetici > Bakım > Müşteri Geri Dönme - Kalıcı Silme (Şirket Geri Al) 2) Yönetici > Bakım > Dönem Geri Dönme - Kalıcı Silme.",
+      "hint": "Önce şirket, sonra mutlaka dönem geri alınır.",
+      "tag": "Bakım"
+    },
+    {
+      "front": "Normal Kullanıcı ile Kısıtlı Kullanıcı arasındaki temel fark nedir?",
+      "back": "Normal kullanıcı yetkili olduğu menülerde kaydetme ve silme yapabilir; Kısıtlı kullanıcı kaydetme ve silme yapamaz, yalnızca rapor alabilir.",
+      "hint": "Kısıtlı = salt okunur / raporlama.",
+      "tag": "Kullanıcı Yetkisi"
+    },
+    {
+      "front": "Sık kullanılan ekranları Hızlı Erişim araç çubuğuna eklemek için hangi menü kullanılır?",
+      "back": "Kişisel > Hızlı Erişim (menüler işaretlenip Güncelle butonuna tıklanır).",
+      "hint": "Döviz Kurları ve Parola Değiştir ile aynı sekmededir.",
+      "tag": "Kısayol"
+    },
+    {
+      "front": "Web tabanlı merkezi muhasebe paketinde yedekleme ve geri yükleme nasıl yapılır?",
+      "back": "Merkezi sunucu destekli olduğundan yedekleme ve geri yükleme işlemleri sistem tarafından otomatik olarak gerçekleştirilir.",
+      "hint": "TÜRMOB web tabanlı merkezi yapı.",
+      "tag": "Yedekleme"
+    },
+    {
+      "front": "Ön Muhasebe Paketinde kullanıcı tanımlama ve yetkilendirme hangi 3 adımda tamamlanır?",
+      "back": "1) Kullanıcı İşlemleri > Yeni Kayıt, 2) Aynı sayfadan Firma Yetki, 3) Kullanıcı İşlemleri > Kullanıcı Yetki.",
+      "hint": "Mali Müşavir paketinden ayrı yapılır.",
+      "tag": "Ön Muhasebe"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Mali Müşavir Paketi arayüzünde 'Fatura' adlı ana modül sekmesi yer alır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Mali Müşavir Paketinin ana sekmeleri Muhasebe, Personel, Müşteri, Kişisel ve Yönetici'dir. Fatura işlemleri Ön Muhasebe (KOBİ Ticari Yazılım) paketindedir."
+    },
+    {
+      "statement": "Muhasebe Paket Programında bilgi güvenliği açısından parolanın 90 günde bir değiştirilmesi zorunludur.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Sağ dikey çubuktaki veya Kişisel sekmesindeki 'Parola Değiştir' üzerinden 90 günlük aralıklarla parola yenilenir."
+    },
+    {
+      "statement": "Mali Müşavir Paketinde 'Şirket Sil' butonuyla silinen firmalar sunucudan (server) derhâl kalıcı olarak silinir ve geri alınamaz.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Silinen firmalar sunucudan asla kendiliğinden silinmez; 'Yönetici > Bakım > Müşteri Geri Dönme - Kalıcı Silme' ve ardından 'Dönem Geri Dönme' ile geri yüklenebilir."
+    },
+    {
+      "statement": "Kısıtlı kullanıcı, kendisine yetkilendirilen firmaların menülerinde kaydetme ve silme yapamaz; yalnızca rapor alabilir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Kaydetme ve silme yetkisi Normal ve Yetkili kullanıcılarda bulunur; Kısıtlı kullanıcı yalnızca raporlama yapabilir."
+    },
+    {
+      "statement": "Yetkili kullanıcılar sınırsız yetkiye sahip oldukları için ayrıca 'Yetki Tanımlama' işlemine tabi tutulmazlar.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Yetkili kullanıcı Admin ile aynı haklara sahiptir; yalnızca Normal ve Kısıtlı kullanıcılara firma/menü yetkisi tanımlanır."
+    },
+    {
+      "statement": "Mali Müşavir Paketinde tanımlanan kullanıcılar, Ön Muhasebe Paketinde ayrıca tanımlamaya gerek kalmadan doğrudan kullanılabilir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Kullanıcı ve yetki tanımlamalarının Mali Müşavir paketi ile Ön Muhasebe paketinde ayrı ayrı yapılması gerekir."
+    },
+    {
+      "statement": "TÜRMOB tarafından geliştirilen web tabanlı merkezi muhasebe programında yedekleme ve geri yükleme sistem tarafından otomatik yapılır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Merkezi sunucu mimarisi sayesinde kullanıcıların manuel yedek almasına gerek kalmadan veriler otomatik yedeklenir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Mali Müşavir Paketinde yeni firma tanımlamak için Yönetici > ____ > Müşteri Girişi yolu izlenir.",
+      "answer": "Müşteri İşlemleri",
+      "acceptableAnswers": ["Müşteri İşlemleri", "müşteri işlemleri", "Musteri Islemleri"],
+      "hint": "Defteri tutulan firmalar programda 'müşteri' olarak adlandırılır.",
+      "explanation": "Mali Müşavirlerin defterlerini tuttukları firmalar 'Müşteri İşlemleri' altından tanımlanır ve listelenir."
+    },
+    {
+      "prompt": "Bir müşterinin Ön Muhasebe Paketi ile entegre olabilmesi için müşteri girişinde ____ kutucuğunun işaretlenmesi zorunludur.",
+      "answer": "Ön Muhasebe ile İlişkilendir",
+      "acceptableAnswers": ["Ön Muhasebe ile İlişkilendir", "ön muhasebe ile ilişkilendir", "Ön Muhasebe İle İlişkilendir"],
+      "hint": "İşaretlendiğinde Ön Muhasebe müşteri numarası otomatik gelir.",
+      "explanation": "'Ön Muhasebe ile İlişkilendir' seçeneği Mali Müşavir ve Ön Muhasebe paketleri arasındaki şirket bağını kurar."
+    },
+    {
+      "prompt": "Sık çalışılan ekranları ana sayfaya kısayol olarak eklemek için Kişisel sekmesinden ____ seçeneğine girilir.",
+      "answer": "Hızlı Erişim",
+      "acceptableAnswers": ["Hızlı Erişim", "hızlı erişim", "Hizli Erisim"],
+      "hint": "İşaretlemeden sonra 'Güncelle' butonuna basılır.",
+      "explanation": "Kişisel > Hızlı Erişim ekranından istenen modül menüleri işaretlenerek ana sayfa araç çubuğuna kısayol yapılır."
+    },
+    {
+      "prompt": "Bilgi güvenliği gereği Muhasebe Paket Programı parolası ____ gün aralıklarla değiştirilmek zorundadır.",
+      "answer": "90",
+      "acceptableAnswers": ["90", "doksan"],
+      "hint": "Üç aylık süre.",
+      "explanation": "Sistem güvenliği politikası uyarınca kullanıcı parolaları her 90 günde bir güncellenir."
+    },
+    {
+      "prompt": "Yetkilendirildiği firmalarda kaydetme ve silme yapamayıp yalnızca rapor alabilen kullanıcı türüne ____ denir.",
+      "answer": "Kısıtlı Kullanıcı",
+      "acceptableAnswers": ["Kısıtlı Kullanıcı", "kısıtlı kullanıcı", "Kısıtlı", "kısıtlı"],
+      "hint": "Normal, Kısıtlı ve Yetkili türlerinden biridir.",
+      "explanation": "Kısıtlı kullanıcı, verileri değiştirmeden yalnızca görüntüleme ve rapor alma yetkisine sahiptir."
+    },
+    {
+      "prompt": "Ülkemizde web tabanlı merkezi muhasebe paket programını geliştiren meslek üst birliği ____'dur.",
+      "answer": "TÜRMOB",
+      "acceptableAnswers": ["TÜRMOB", "Türmob", "türmob", "Türkiye Serbest Muhasebeci Mali Müşavirler ve Yeminli Mali Müşavirler Odaları Birliği"],
+      "hint": "Mali müşavirler ve YMM'ler odaları birliği.",
+      "explanation": "Web tabanlı merkezi muhasebe sistemi TÜRMOB tarafından geliştirilmiş olup otomatik yedekleme desteği sunar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Muhasebe Sekmesi",
+      "right": "Hesap planı, muhasebe fişi, stok, beyanname ve mali tablolar",
+      "hint": "Ana muhasebe işlemlerinin yürütüldüğü sekme."
+    },
+    {
+      "left": "Kişisel Sekmesi",
+      "right": "Hızlı erişim, parola değiştirme, TCMB döviz kurları ve yardımcı programlar",
+      "hint": "Kullanıcıya özel ayarlar ve araçlar."
+    },
+    {
+      "left": "Yönetici Sekmesi",
+      "right": "Müşteri, kullanıcı, yetki, bakım ve e-gelir işlemleri",
+      "hint": "Sistem yönetimi ve firma açma."
+    },
+    {
+      "left": "Normal Kullanıcı",
+      "right": "Yetkili olduğu firma ve menülerde kaydetme ve silme yapabilir",
+      "hint": "Operasyonel personel rolü."
+    },
+    {
+      "left": "Kısıtlı Kullanıcı",
+      "right": "Kaydetme ve silme yapamaz, yalnızca rapor alabilir",
+      "hint": "Salt okunur rol."
+    },
+    {
+      "left": "2. Sınıf / İşletme Defteri",
+      "right": "İşletme hesabı esasına göre defter tutan 2. sınıf tacir dönem seçimi",
+      "hint": "VUK 2. sınıf tacir."
+    },
+    {
+      "left": "2. Sınıf / Serbest Meslek Defteri",
+      "right": "Serbest meslek kazanç defteri tutan serbest meslek erbabı dönem seçimi",
+      "hint": "Avukat, doktor, mali müşavir vb."
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi bir ticari muhasebe paket programı seçilirken dikkat edilecek ölçütlerden biri DEĞİLDİR?",
+      "options": [
+        "Alanında çok eski bir program olması",
+        "Uluslararası standartlara ve sektöre uyumlu olması",
+        "Yeterli teknik servis ve eğitim desteğine sahip olması",
+        "Yedekleme ve kamu kurumlarıyla entegrasyon kolaylığı sunması"
+      ],
+      "correctIndex": 0,
+      "explanation": "Paket program seçiminde veri işleme hızı/doğruluğu, entegrasyon, yedekleme, standartlara ve sektöre uyum ile servis desteği önemlidir. Programın çok eski olması tek başına bir tercih kriteri değildir."
+    },
+    {
+      "question": "Aşağıdaki modüllerden hangisi Mali Müşavir Paketi üst menü arayüzünde yer ALMAZ?",
+      "options": [
+        "Muhasebe",
+        "Fatura",
+        "Personel",
+        "Yönetici"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mali Müşavir Paketi üst menüsünde Muhasebe, Personel, Müşteri, Kişisel ve Yönetici sekmeleri bulunur. Fatura modülü Ön Muhasebe (KOBİ Ticari Yazılım) paketi içindedir."
+    },
+    {
+      "question": "Mali Müşavir Paketinde yeni bir firma (müşteri) tanımlamak için izlenen doğru işlem basamağı hangisidir?",
+      "options": [
+        "Müşteri > Dönem İşlemleri > Dönem Listesi",
+        "Yönetici > Müşteri İşlemleri > Müşteri Listesi",
+        "Yönetici > Müşteri İşlemleri > Müşteri Girişi",
+        "Yönetici > Kullanıcı İşlemleri > Kullanıcı Girişi"
+      ],
+      "correctIndex": 2,
+      "explanation": "Yeni firma kaydı 'Yönetici > Müşteri İşlemleri > Müşteri Girişi' ekranından yapılır. Müşteri Listesi ise kayıtlı firmaları görüntüleme ve silme içindir."
+    },
+    {
+      "question": "Silinmiş bir müşterinin ve kayıtlarının sisteme eksiksiz geri yüklenmesi için hangi işlem sırası uygulanmalıdır?",
+      "options": [
+        "Yalnızca Yönetici > Müşteri İşlemleri > Müşteri Girişi ile yeniden kayıt açmak",
+        "Yönetici > Bakım > Müşteri Geri Dönme - Kalıcı Silme ile şirketi geri almak, ardından Dönem Geri Dönme ile dönemleri geri yüklemek",
+        "Kişisel > Yardımcı Programlar üzerinden Excel yedeğini yüklemek",
+        "Ön Muhasebe > Firma Seç menüsünden firmayı silip tekrar eklemek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Silinen firmalar sunucuda saklanır. Önce 'Yönetici > Bakım > Müşteri Geri Dönme - Kalıcı Silme' ile şirket geri alınır, ardından mutlaka 'Dönem Geri Dönme - Kalıcı Silme' ile dönemler geri yüklenir."
+    },
+    {
+      "question": "Mali Müşavir Paketinde parola, TCMB döviz kurları ve yardımcı programlar hangi sekmede yer alır?",
+      "options": [
+        "Yönetici",
+        "Müşteri",
+        "Muhasebe",
+        "Kişisel"
+      ],
+      "correctIndex": 3,
+      "explanation": "Kişisel sekmesinde Hızlı Erişim, Parola Değiştir, Döviz Kurları ve Yardımcı Programlar yer alır."
+    },
+    {
+      "question": "Serbest meslek erbabı bir mükellef için Dönem Ekle ekranında hangi seçeneklerin işaretlenmesi zorunludur?",
+      "options": [
+        "1. Sınıf / Serbest Meslek Defteri",
+        "2. Sınıf / İşletme Defteri",
+        "2. Sınıf / Serbest Meslek Defteri",
+        "2. Sınıf / Basit Usul"
+      ],
+      "correctIndex": 2,
+      "explanation": "Serbest meslek kazanç defteri modülünün aktifleşmesi için Dönem Ekle sayfasında '2. Sınıf' ve altında 'Serbest Meslek Defteri' seçilir."
+    },
+    {
+      "question": "Mali Müşavir Paketinde yeni eklenen bir 'Normal Kullanıcı' sisteme girdiğinde hiçbir firma veya menü göremiyorsa bunun nedeni nedir?",
+      "options": [
+        "Parolasını 90 günde bir değiştirmemiştir",
+        "Kullanıcıya henüz 'Yetki Tanımlama' yapılmamıştır",
+        "Sisteme web tarayıcısı yerine masaüstünden girmiştir",
+        "Kısıtlı kullanıcı seçilmediği için raporlar gizlenmiştir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Normal ve kısıtlı kullanıcılar tanımlandıktan sonra 'Yönetici > Kullanıcı İşlemleri > Yetki Tanımlama' ekranından şirket, dönem ve menü yetkisi verilmezse ekranda firma/menü açılmaz."
+    },
+    {
+      "question": "Mali Müşavir Paketinde sık kullanılan 'Fiş Girişi' ve 'Hesap Planı Listesi' ekranlarını ana sayfa araç çubuğuna eklemek için hangi yol izlenir?",
+      "options": [
+        "Yönetici > Bakım > Hızlı Erişim",
+        "Muhasebe > Fiş İşlemleri > Kısayol Ekle",
+        "Kişisel > Hızlı Erişim",
+        "Müşteri > Adres ve İletişim > Kısayol"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kısayol çubuğu 'Kişisel > Hızlı Erişim' ekranından ilgili modül menüleri işaretlenip 'Güncelle' butonuna tıklanarak oluşturulur."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Mali Müşavir Paketinde yeni bir firma açıp Ön Muhasebe ile entegre hâle getirme adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Ortak giriş sayfasından Üye No, Kullanıcı Adı ve Parola ile Mali Müşavir Paketine giriş yap.",
+        "Yönetici > Müşteri İşlemleri > Müşteri Girişi ekranında firma bilgilerini gir ve 'Ön Muhasebe ile İlişkilendir' kutusunu işaretle.",
+        "Kaydet butonuna bas ve gelen uyarı üzerine Müşteri Bilgileri > Dönem > Yeni adımıyla işletme sınıfına uygun dönemi aç.",
+        "Ön Muhasebe Paketine girip Firma Seç > Yeni firma aç ekranından aynı firmayı ve dönemi eşleştirerek kaydet."
+      ],
+      "explanation": "Önce Mali Müşavir paketinde müşteri açılıp Ön Muhasebe ile ilişkilendirilir, ardından dönem tanımlanır ve son olarak Ön Muhasebe paketinde eşleştirme tamamlanır."
+    },
+    {
+      "prompt": "Ön Muhasebe Paketinde yeni bir personel için kullanıcı oluşturma ve yetkilendirme adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Ön Muhasebe Paketi ana menüsünden Kullanıcı İşlemleri > Yeni Kayıt ekranını aç.",
+        "Personelin kullanıcı adı, şifre ve kimlik bilgilerini girip Kaydet butonuna tıkla (üye numarasını not et).",
+        "Aynı sayfadaki 'Firma Yetki' bölümünden kullanıcının işlem yapacağı firmayı seçip kaydet.",
+        "Kullanıcı İşlemleri > Kullanıcı Yetki menüsünden çalışacağı ekran yetkilerini işaretleyip Kaydet butonuna bas."
+      ],
+      "explanation": "Ön Muhasebe paketinde kullanıcı tanımlama; kayıt oluşturma, firma yetkisi verme ve menü yetkisi tanımlama sırasıyla yapılır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Hatalı Silinen Firma ve Kayıp Dönem Sorunu",
+      "scenario": "Bir SMMM ofisinde çalışan stajyer, yanlışlıkla faal durumdaki 'Anadolu Tekstil Ltd. Şti.' firmasını 'Müşteri Listesi > Şirket Sil' butonuyla silmiştir. Yönetici, 'Yönetici > Bakım > Müşteri Geri Dönme - Kalıcı Silme' menüsünden şirketi geri almış; ancak firmayı seçtiğinde 2020 yılı kayıtlarını hâlâ göremediğini fark etmiştir.",
+      "question": "Yöneticinin 2020 yılı kayıtlarına tekrar ulaşabilmesi için yapması gereken eksik işlem nedir?",
+      "options": [
+        "Firmayı yeniden 'Müşteri Girişi' ekranından sıfırdan kaydetmek",
+        "Yönetici > Bakım > Dönem Geri Dönme - Kalıcı Silme menüsünden firmanın dönemlerini de geri yüklemek",
+        "Kişisel > Yardımcı Programlar menüsünden yedeği elle yüklemek",
+        "Parolayı değiştirip sisteme yeniden giriş yapmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Web tabanlı merkezi muhasebe programında silinen şirket sunucudan geri alındıktan sonra mutlaka 'Yönetici > Bakım > Dönem Geri Dönme - Kalıcı Silme' ekranından dönemlerin de geri yüklenmesi gerekir."
+    },
+    {
+      "title": "İç Kontrol ve Rol Dağılımı Planlaması",
+      "scenario": "Bir muhasebe bürosu, yeni işe aldığı iki personeli sisteme tanımlayacaktır. Birinci personel yalnızca müşteri firmaların mizan, gelir tablosu ve KDV listelerini kontrol edip rapor alacak, hiçbir fişi değiştiremeyecektir. İkinci personel ise kendisine atanan 10 firmanın fişlerini kaydedip gerektiğinde düzeltebilecektir.",
+      "question": "Sistem yöneticisi (Admin) bu iki personele sırasıyla hangi kullanıcı türlerini tanımlamalıdır?",
+      "options": [
+        "1. Personel: Yetkili Kullanıcı — 2. Personel: Kısıtlı Kullanıcı",
+        "1. Personel: Normal Kullanıcı — 2. Personel: Yetkili Kullanıcı",
+        "1. Personel: Kısıtlı Kullanıcı — 2. Personel: Normal Kullanıcı",
+        "Her iki personele de Kısıtlı Kullanıcı"
+      ],
+      "correctIndex": 2,
+      "explanation": "Yalnızca rapor alabilecek ve kaydetme/silme yapamayacak personel 'Kısıtlı Kullanıcı', yetkilendirildiği firmalarda kaydetme ve silme yapabilecek personel ise 'Normal Kullanıcı' olarak tanımlanmalıdır."
+    }
+  ]
+}

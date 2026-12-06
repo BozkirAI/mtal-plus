@@ -1,0 +1,350 @@
+{
+  "id": "10-elektrik-elektronik-kumanda-ve-kontrol-atolyesi-u7",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Kumanda ve Kontrol Atölyesi",
+  "subjectSlug": "kumanda-ve-kontrol-atolyesi",
+  "branches": [
+    "endustriyel-bakim-onarim",
+    "otomasyon-sistemleri"
+  ],
+  "unitNumber": 7,
+  "title": "Kumanda Panoları ve Montajı",
+  "estimatedMinutes": 25,
+  "sourceBook": {
+    "title": "Kumanda Ve Kontrol Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KUMANDA VE KONTROL ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "243-255",
+    "chapter": "7. Öğrenme Birimi: Kumanda Panoları ve Montajı"
+  },
+  "summaryCards": [
+    {
+      "heading": "Kumanda Panolarının İşlevi ve IP Koruma Sınıfları",
+      "coreIdea": "Kumanda panoları, elektrik-elektronik kontrol elemanlarını tek bir muhafaza içinde düzenli, erişilebilir ve çevresel etkilere (IP sınıfı) karşı korumalı şekilde toplar.",
+      "detailedExplanation": "Endüstriyel tesislerde motor ve makinelerin yönetimini sağlayan şalter, sigorta, kontaktör, röle, PLC ve ölçü aletleri kumanda panoları içine monte edilir. Pano muhafazası DKP sacdan elektrostatik toz boyalı veya zorlu ortamlarda paslanmaz çelik / polyester olarak üretilir. Pano seçiminde çalışacağı ortamın toz ve nem düzeyine göre IP (Ingress Protection) koruma derecesi belirlenir: İlk rakam katı cisimlere/toza karşı korumayı (0–6), ikinci rakam ise suya/neme karşı korumayı (0–9) ifade eder. Örneğin kapalı atölyede IP44 yeterli olabilirken tozlu ve yıkanabilir gıda tesislerinde IP65 pano tercih edilir. Pano kapağına yalnızca operatörün erişmesi gereken butonlar, acil stop, sinyal lambaları ve ölçü ekranları yerleştirilir.",
+      "bulletPoints": [
+        "IP kodunda 1. rakam katı/toz koruması (6 = tam toz geçirmez), 2. rakam su korumasıdır (5 = püskürtülen suya dayanıklı).",
+        "Pano içindeki montaj plakası (tavası) galvanizli sacdan yapılır ve gövdeden çıkarılıp tezgahta montaj yapılabilir.",
+        "Pano kapağı ile ana gövde arasında mutlaka esnek sarı-yeşil topraklama köprü kablosu bağlanmalıdır.",
+        "Yüksek ısı üreten sürücü ve güç kaynakları için pano havalandırma fanı, filtre ve termostat planlanır."
+      ],
+      "examTip": "IP65 koruma sınıfında '6' tam toz sızdırmazlığını, '5' ise her yönden gelen su jetine karşı korumayı ifade eder.",
+      "commonMistakes": [
+        "Pano gövdesini topraklayıp hareketli metal pano kapağına topraklama köprüsü atmayı unutmak.",
+        "Boya tabakasını kazımadan topraklama pabuçlarını boyalı sacın üzerine sıkmak (iletim sağlanmaz)."
+      ],
+      "realWorldExample": "Tozlu bir mermer veya un fabrikasında IP20 açık havalandırmalı pano kullanılırsa kontaktör kontakları kısa sürede tozdan yapışır; bu nedenle IP65 contalı pano seçilir.",
+      "textDiagram": "IP [1. Rakam: Toz/Katı 0..6] [2. Rakam: Su/Nem 0..9]  |  Pano Gövde ══(Sarı-Yeşil Toprak Köprüsü)══► Pano Kapağı"
+    },
+    {
+      "heading": "Pano İçi Yerleşim Planı (Kroki) ve Malzeme Dizilimi",
+      "coreIdea": "Pano içi yerleşimde ağır ve yüksek akımlı elemanlar alt/orta bölgeye, kumanda ve PLC elemanları üst/temiz bölgeye, klemensler ise giriş-çıkış kenarlarına yerleştirilir.",
+      "detailedExplanation": "Düzenli ve arıza takibi kolay bir pano için montaj öncesi kâğıt veya CAD ortamında pano içi yerleşim krokisi çıkarılır. Kablo kanalları yatay ve dikey hatlar boyunca kesilerek aralarına 35 mm DIN montaj rayları (omega ray) vidalanır. Yerleşimde genel ilke enerji akışına ve ısınma yönetimine dayanır: Ana kesici, baralar ve güç kaynakları/kontaktörler alt veya orta bölgede; hassas PLC, röleler ve zaman röleleri ise elektromanyetik gürültüden ve ısınan elemanların hemen üstünden korunacak şekilde düzenli sıralanır. Saha kablolarının (motorlar, sensörler, butonlar) bağlanacağı sıra klemensler genellikle panonun en alt veya yan rayına dizilir ve pano kapağına sadece kumanda buton/gösterge elemanları açılan deliklerle monte edilir.",
+      "bulletPoints": [
+        "DIN (Omega) raylar 35 mm standart genişliktedir ve sigorta, kontaktör, röle ve klemensleri taşır.",
+        "Delikli (taraklı) PVC kablo kanalları kablo demetlerini gizler ve her malzeme sırasının üst/alt hizasında yer alır.",
+        "Kablo kanalları kapasitesinin en fazla %60–70'i doldurulmalıdır ki ileride bakım ve ekleme yapılabilsin.",
+        "Saha bağlantı klemensleri ile pano içi elemanlar etiketlenerek bakım hızlandırılır."
+      ],
+      "examTip": "Pano içi kablo kanallarının %100 sıkışık doldurulması hem ısınmaya yol açar hem de arıza anında kablo takibini imkânsızlaştırır; %30 boşluk payı bırakılmalıdır.",
+      "commonMistakes": [
+        "Kablo kanalı ile DIN ray arasındaki mesafeyi çok dar bırakıp tornavida ile klemens vidalarını sıkamamak.",
+        "Kapak buton deliklerini matkap/panç ile açarken talaşların pano içindeki cihazların içine düşmesine izin vermek."
+      ],
+      "realWorldExample": "Profesyonel pano montajında galvaniz montaj tavası panodan çıkarılır, tüm ray, kanal ve cihazlar tezgâhta kablolanıp test edildikten sonra tava tek parça hâlinde pano kasasına oturtulur.",
+      "textDiagram": "[Üst: Sigortalar / PLC / Zaman Röleleri]\n[Kablo Kanalı]\n[Orta: Kontaktörler / Termik Röleler]\n[Kablo Kanalı]\n[Alt: Güç & Kumanda Sıra Klemensleri + Toprak/Nötr Barası]"
+    },
+    {
+      "heading": "Kapak Elemanları Montajı ve Mekanik İşlemler",
+      "coreIdea": "Pano kapağına buton, seçici şalter, acil stop ve sinyal lambaları 22,5 mm standart delik pançlarıyla çapak bırakmadan monte edilir.",
+      "detailedExplanation": "Endüstriyel kumanda panolarında kapak üzeri buton, acil stop ve sinyal lambaları genellikle standart 22,5 mm çapındaki dairesel deliklere takılır. Bu delikler önce merkezleme işaretlenip pilot matkapla delindikten sonra hidrolik veya mekanik sac delme pançı (punch) ile çapaksız şekilde açılır; ölçü aletleri (ampermetre, voltmetre, analizör) için ise kare/dikdörtgen kesimler yapılır. Kapak üzerine takılan buton ve lambaların contaları su ve toz sızdırmazlığını (IP65) sağlamak için dış yüzeyle gövde arasında eksiksiz sıkılır. Pano alt sacından giren saha kabloları keskin sac kenarının kabloyu kesmemesi için mutlaka PG veya metrik kablo rakorlarından geçirilir.",
+      "bulletPoints": [
+        "Standart endüstriyel buton ve sinyal lambası montaj çapı 22,5 mm'dir.",
+        "Kablo girişlerinde sızdırmazlık ve çekme dayanımı için PG/Metrik kablo rakorları kullanılır.",
+        "Kapak kabloları menteşe geçişinde spiral kablo koruyucu ile sarılıp yeterli esneme payı bırakılır.",
+        "Delme ve kesme işlemleri sonrası tüm metal çapaklar temizlenmeli ve paslanmaya karşı rötuşlanmalıdır."
+      ],
+      "examTip": "Pano dışına çıkan kabloların keskin metal kenarlardan kesilmesini önlemek ve IP korumasını sürdürmek için kablo rakoru kullanılır.",
+      "commonMistakes": [
+        "Kablo rakoru takmadan kabloyu doğrudan sac delikten geçirip izolasyonun kesilmesine yol açmak.",
+        "Kapak kablolarını gergin bağlayıp kapak açıldığında buton kontaklarının yerinden çıkmasına sebep olmak."
+      ],
+      "realWorldExample": "Gıda fabrikası yıkama alanında pano altındaki rakor somunu gevşek bırakılırsa su buharı doğrudan pano içine girip kontaktörleri oksitler.",
+      "textDiagram": "[Dış Saha Kablosu] ──► [PG/Metrik Kablo Rakoru] ──► [Alt Sıra Klemensler] ──► [Spiral Koruyuculu Kapak Kabloları]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "IP Koruma Sınıfı",
+      "definition": "Elektrik panolarının katı cisim/toz (ilk rakam) ve sıvı/neme (ikinci rakam) karşı koruma derecesini belirten uluslararası standart."
+    },
+    {
+      "term": "DIN (Omega) Ray",
+      "definition": "Sigorta, kontaktör, röle ve klemens gibi pano içi cihazların tırnakla hızlıca sabitlendiği 35 mm standart metal montaj rayı."
+    },
+    {
+      "term": "Taraklı Kablo Kanalı",
+      "definition": "Pano içinde kabloları düzenli taşıyan ve yan yarıklarından cihaz klemenslerine temiz kablo çıkışı sağlayan kapaklı PVC kanal."
+    },
+    {
+      "term": "Kablo Rakoru (PG/Metrik)",
+      "definition": "Pano gövdesine giren kabloları mekanik olarak sabitleyen, keskin kenardan koruyan ve toz/su sızdırmazlığı sağlayan bağlantı parçası."
+    },
+    {
+      "term": "Montaj Tavası (Plakası)",
+      "definition": "Pano içinde cihazların, rayların ve kanalların üzerine vidalandığı çıkarılabilir galvanizli sac plaka."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "IP65 koruma sınıfındaki 6 ve 5 rakamları ne anlama gelir?",
+      "back": "6: Toza karşı tam koruma (toz geçirmez); 5: Her yönden püskürtülen su jetine karşı koruma."
+    },
+    {
+      "front": "Pano içi cihazların takıldığı standart DIN (omega) ray genişliği kaç mm'dir?",
+      "back": "35 mm."
+    },
+    {
+      "front": "Endüstriyel pano kapağı buton ve sinyal lambalarının standart delik çapı nedir?",
+      "back": "22,5 mm."
+    },
+    {
+      "front": "Metal pano kapağına mutlaka bağlanması gereken güvenlik bağlantısı nedir?",
+      "back": "Pano gövdesi ile kapak arasındaki esnek sarı-yeşil topraklama köprü kablosu."
+    },
+    {
+      "front": "Pano içi kablo kanalları neden tamamen (%100) sıkışık doldurulmaz?",
+      "back": "Isı dağılımını sağlamak ve arıza/bakım durumunda kablo takibi ile ekleme yapabilmek için (%60-70 doluluk önerilir)."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "IP koruma kodundaki ilk rakam suya karşı korumayı, ikinci rakam toza karşı korumayı gösterir.",
+      "isTrue": false,
+      "explanation": "İlk rakam katı cisim ve toza (0-6), ikinci rakam ise suya/neme (0-9) karşı korumayı gösterir."
+    },
+    {
+      "statement": "Pano kapağı menteşeli olsa bile gövdeden kapağa mutlaka esnek topraklama köprüsü bağlanmalıdır.",
+      "isTrue": true,
+      "explanation": "Boyalı menteşeler güvenilir elektriksel topraklama iletimi sağlamaz; kapaktaki buton/lamba arızasında çarpılmayı önlemek için toprak köprüsü şarttır."
+    },
+    {
+      "statement": "Pano dışından giren kabloların sac kenarıyla kesilmesini önlemek için kablo rakoru kullanılır.",
+      "isTrue": true,
+      "explanation": "PG/Metrik kablo rakorları hem mekanik koruma hem de sızdırmazlık sağlar."
+    },
+    {
+      "statement": "Kumanda panolarında saha kabloları doğrudan kontaktör ve PLC uçlarına değil, alt/yan sıradaki klemenslere bağlanmalıdır.",
+      "isTrue": true,
+      "explanation": "Sıra klemensler düzenli saha bağlantısı, kolay etiketleme ve güvenli bakım sağlar."
+    },
+    {
+      "statement": "Taraklı kablo kanalları kabloları gizlediği için kanal içine maksimum sıkışıklıkta (%100) kablo basılmalıdır.",
+      "isTrue": false,
+      "explanation": "Kanallar en fazla %60-70 oranında doldurulmalı, bakım ve soğuma için boşluk bırakılmalıdır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Pano içi şalter ve kontaktörlerin üzerine tırnakla sabitlendiği 35 mm genişliğindeki standart raya ____ rayı denir.",
+      "answer": "DIN",
+      "acceptableAnswers": [
+        "DIN",
+        "omega",
+        "Omega"
+      ],
+      "hint": "Omega biçimli 35 mm montaj rayı.",
+      "explanation": "35 mm DIN (omega) rayı tüm modüler pano elemanları için standarttır."
+    },
+    {
+      "prompt": "Pano koruma sınıfı olan IP65'te ilk rakam toza, ikinci rakam ise ____ karşı korumayı ifade eder.",
+      "answer": "suya",
+      "acceptableAnswers": [
+        "suya",
+        "neme",
+        "sıvıya"
+      ],
+      "hint": "Sıvı giriş koruması.",
+      "explanation": "IP kodunun ikinci basamağı su/sıvı koruma derecesidir."
+    },
+    {
+      "prompt": "Pano kapağında kullanılan standart buton ve sinyal lambalarının montaj deliği çapı ____ mm'dir.",
+      "answer": "22,5",
+      "acceptableAnswers": [
+        "22,5",
+        "22.5",
+        "22"
+      ],
+      "hint": "22 ile 23 mm arası standart ölçü.",
+      "explanation": "22,5 mm endüstriyel kumanda elemanları için evrensel delik çapıdır."
+    },
+    {
+      "prompt": "Pano gövdesine giren dış kabloları sabitlemek ve sızdırmazlık sağlamak için kablo ____ kullanılır.",
+      "answer": "rakoru",
+      "acceptableAnswers": [
+        "rakoru",
+        "rakor"
+      ],
+      "hint": "PG veya metrik dişli sıkmalı giriş parçası.",
+      "explanation": "Kablo rakoru kabloyu keskin sacdan korur ve IP sızdırmazlığını sağlar."
+    },
+    {
+      "prompt": "Pano gövdesinden metal pano kapağına esnek sarı-yeşil ____ kablosu bağlanmalıdır.",
+      "answer": "topraklama",
+      "acceptableAnswers": [
+        "topraklama",
+        "toprak"
+      ],
+      "hint": "Koruma iletkeni (PE).",
+      "explanation": "Kapak üzerindeki cihazlarda kaçak oluşursa kullanıcıyı korur."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "DIN (Omega) Ray",
+      "right": "Pano içi cihazların sabitlendiği 35 mm ray",
+      "hint": "Modüler montaj rayı"
+    },
+    {
+      "left": "IP65",
+      "right": "Tam toz geçirmez ve su jetine dayanıklı pano",
+      "hint": "Koruma sınıfı"
+    },
+    {
+      "left": "Kablo Rakoru",
+      "right": "Dış kabloları sızdırmaz ve güvenli içeri alır",
+      "hint": "PG / Metrik bağlantı"
+    },
+    {
+      "left": "Taraklı Kablo Kanalı",
+      "right": "Pano içi kabloları düzenli gizler ve yönlendirir",
+      "hint": "Kapaklı PVC kanal"
+    },
+    {
+      "left": "Topraklama Köprüsü",
+      "right": "Gövde ile hareketli kapağı eşpotansiyel yapar",
+      "hint": "Sarı-yeşil esnek iletken"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Tozlu ve suyla yıkanabilen bir gıda üretim tesisinde kurulacak kumanda panosu için aşağıdaki IP koruma sınıflarından hangisi uygundur?",
+      "options": [
+        "IP20",
+        "IP31",
+        "IP65",
+        "IP00"
+      ],
+      "correctIndex": 2,
+      "explanation": "IP65 tam toz koruması (6) ve püskürtülen suya karşı koruma (5) sağladığı için yıkanabilir ortamlara uygundur."
+    },
+    {
+      "question": "Pano montajında kapak ile ana gövde arasına sarı-yeşil esnek topraklama kablosu bağlanmasının temel nedeni nedir?",
+      "options": [
+        "Kapağın daha kolay açılması için",
+        "Kapak üzerindeki buton/lamba arızasında kapakta tehlikeli gerilim birikmesini önlemek için",
+        "Kabloları süslemek için",
+        "Pano içini soğutmak için"
+      ],
+      "correctIndex": 1,
+      "explanation": "Menteşeler boya nedeniyle güvenilir toprak iletkeni sayılmaz; bu yüzden esnek toprak köprüsü zorunludur."
+    },
+    {
+      "question": "Pano kapağına yerleştirilen butonlara giden kablolar menteşe bölgesinden geçirilirken ne yapılmalıdır?",
+      "options": [
+        "Gergin ve kısa tutulmalıdır",
+        "Spiral kablo koruyucu içine alınıp kapak açılma payı bırakılmalıdır",
+        "Doğrudan metal sac üzerine yapıştırılmalıdır",
+        "Tek damarlı sert kablo kullanılmalıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Çok telli esnek kablolar spiral içinde ve yeterli bükülme payıyla geçirilmelidir."
+    },
+    {
+      "question": "Pano içi kablo kanalları ile DIN raylar arasında yeterli boşluk bırakılmamasının olumsuz sonucu nedir?",
+      "options": [
+        "Cihazların akımı artar",
+        "Klemens vidalarına tornavida ile ulaşmak ve kablolama yapmak zorlaşır",
+        "IP sınıfı düşer",
+        "Voltaj yükselir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ray ile kanal arasında montaj ve tornavida çalışma payı bırakılmalıdır."
+    },
+    {
+      "question": "Pano dışından gelen motor ve sensör kablolarının pano sacından içeri alınmasında hangi malzeme kullanılır?",
+      "options": [
+        "Taraklı kanal",
+        "Kablo rakoru (PG/Metrik)",
+        "Omega ray",
+        "Sinyal lambası"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kablo rakoru hem sızdırmazlık sağlar hem de kablonun kesilmesini ve çekilmesini önler."
+    },
+    {
+      "question": "Pano montaj plakası (tavası) üzerinde çalışma yapılırken en pratik ve temiz yöntem hangisidir?",
+      "options": [
+        "Tavayı panonun içindeyken dar alanda delmek",
+        "Montaj tavasını panodan çıkarıp tezgahta delme, ray/kanal montajı ve kablolamayı yaptıktan sonra panoya yerleştirmek",
+        "Elemanları doğrudan pano dış sacına vidalamak",
+        "Ray kullanmadan silikonla yapıştırmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Çıkarılabilir montaj tavası tezgahta ergonomik, hızlı ve temiz çalışma imkânı sunar."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir kumanda panosunun mekanik montaj hazırlık adımlarını sıraya diziniz.",
+      "items": [
+        "Pano içi yerleşim krokisini çizip montaj tavasını panodan çıkarmak",
+        "Ölçülere göre DIN rayları ve taraklı kablo kanallarını kesip tavaya vidalamak",
+        "Şalter, kontaktör, röle ve sıra klemensleri raylara monte etmek",
+        "Kapak buton/lamba deliklerini 22,5 mm panç ile açıp rakorları takmak"
+      ],
+      "explanation": "Planlama -> Ray/kanal montajı -> Cihaz yerleşimi -> Kapak ve rakor işlemleri sırası izlenir."
+    },
+    {
+      "prompt": "Pano gövde ve kapak topraklama montaj adımlarını sıraya koyunuz.",
+      "items": [
+        "Topraklama civatası altındaki boyayı temas için hafifçe temizlemek",
+        "Pabuçlu sarı-yeşil topraklama kablosunu gövde topraklama barasına bağlamak",
+        "Diğer ucu pano kapağındaki topraklama saplamasına rondela/somunla sıkmak",
+        "Ölçü aletiyle gövde-kapak arası sürekliliği (0 Ω'a yakın) doğrulamak"
+      ],
+      "explanation": "Boya temizliği ve sağlam mekanik sıkma sonrası süreklilik testiyle güvenlik doğrulanır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Tozdan Bozulmuş Pano Kontaktörleri",
+      "scenario": "Bir ahşap doğrama atölyesinde duvara monte edilen kumanda panosunun kapağında conta bulunmadığı ve kablo girişlerinin rakorsuz açık deliklerden yapıldığı görülüyor. Kontaktörler 3 ay içinde toz dolup çekmemeye başlıyor.",
+      "question": "Bu sorunun kalıcı çözümü için ne yapılmalıdır?",
+      "options": [
+        "Daha büyük sigorta takılmalıdır",
+        "Toz geçirmez (en az IP54/IP65) contalı pano seçilmeli ve tüm kablo girişleri sızdırmaz kablo rakorlarıyla yapılmalıdır",
+        "Pano kapağı tamamen sökülmelidir",
+        "Kontaktör bobinleri yağlanmalıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tozlu ortamlarda yüksek IP koruma sınıfı ve kablo rakoru kullanımı eleman ömrü için zorunludur."
+    },
+    {
+      "title": "Kapak Açılınca Kopan Buton Kabloları",
+      "scenario": "Yeni yapılan bir panoda kapak üzerindeki Start butonları çalışıyor ancak pano kapağı bakım için 90° açıldığında buton kablolarından birinin klemensinden çıktığı görülüyor.",
+      "question": "Montaj sırasında yapılan hata nedir?",
+      "options": [
+        "Buton delikleri 22,5 mm açılmıştır",
+        "Kapak kabloları menteşe geçişinde esneme payı bırakılmadan gergin bağlanmış ve tek telli sert kablo kullanılmış olabilir",
+        "DIN ray 35 mm seçilmiştir",
+        "Kablo kanalı çok geniştir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hareketli kapak geçişlerinde mutlaka çok telli esnek kablo, spiral koruma ve yeterli açılma payı bırakılmalıdır."
+    }
+  ]
+}

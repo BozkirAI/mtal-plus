@@ -1,0 +1,377 @@
+{
+  "id": "12-elektrik-elektronik-yg-sistemleri-u7",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "YG Sistemleri",
+  "subjectSlug": "yg-sistemleri",
+  "unitNumber": 7,
+  "title": "YG Tesislerinde Topraklama",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "YG Sistemleri 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/YG SİSTEMLERİ_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "145-162",
+    "chapter": "7. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "YG Topraklamasının Amacı, Dokunma-Adım Gerilimleri ve İletken Tanımları",
+      "coreIdea": "YG topraklaması, 50 V üzerindeki tehlikeli gerilimlere, özellikle izolasyon hatası veya yıldırım anında oluşan dokunma (U_T) ve adım (U_S) gerilimlerine karşı canlıları ve işletme teçhizatını korur.",
+      "detailedExplanation": "Fazlar arası etkin gerilimi 1000 V'un üzerinde olan tesisler yüksek gerilim (YG) tesisidir. Elektriksel bakımdan iletken bir parçayı topraklama tesisi üzerinden toprağa bağlamaya 'topraklamak', bunun için kullanılan tüm araç-düzen ve yöntemlere ise 'topraklama' denir. Etkin değeri 50 V'un üzerindeki gerilimler (ve YG'de hata süresine bağlı değişen gerilimler) tehlikeli gerilim kabul edilir. Topraklamanın temel amacı hem can güvenliğini (dolaylı dokunmaya karşı koruma) hem işletme güvenliğini sağlamaktır. İzolasyon arızası veya yıldırım akımı toprağa akarken iki kritik gerilim oluşur: Topraklama geriliminin insan vücudu tarafından elden ayağa veya elden ele köprülenebilen bölümüne dokunma gerilimi (U_T); insanın 1 metrelik adım açıklığı ile ayaktan ayağa köprüleyebildiği bölümüne ise adım gerilimi (U_S) denir. Elektrik Tesislerinde Topraklamalar Yönetmeliği (ETTY) altı temel iletken tanımlar: Faz iletkenleri (L1, L2, L3 — yıldız noktasından çıkmayan iletkenler); Nötr iletkeni (N — orta/yıldız noktasına bağlı); Koruma iletkeni (PE — açıktaki iletken gövdeleri topraklayıcıya bağlayan); PEN (PE ve N işlevini tek iletkende birleştiren); Fonksiyon topraklama iletkeni (FE — yalnızca fonksiyon topraklaması için) ve FPE (hem fonksiyon hem koruma topraklamasını birlikte sağlayan tek iletken). Sağlıklı bir topraklama tasarımı toprak öz direnci ölçümü, kısa devre akımı hesabı, bakır iletken kesiti hesabı, ağ taslağı, topraklama direnci hesabı ve adım-dokunma gerilimi kontrolü aşamalarıyla yapılır.",
+      "bulletPoints": [
+        "Fazlar arası etkin gerilimi > 1000 V olan tesisler YG tesisi, etkin değeri > 50 V olan gerilimler tehlikeli gerilimdir.",
+        "Dokunma gerilimi (U_T): Akım yolu elden ayağa veya elden eledir; Adım gerilimi (U_S): 1 m adım açıklığında ayaktan ayağadır.",
+        "İletken kodları: L1-L3 (faz), N (nötr), PE (koruma), PEN (koruma+nötr), FE (fonksiyon), FPE (fonksiyon+koruma).",
+        "Topraklama tasarım sırası: Özdirenç ölçümü -> Kısa devre hesabı -> Kesit hesabı -> Ağ projesi -> Direnç ve U_T/U_S kontrolü.",
+        "Dolaylı dokunmaya karşı koruma, yalıtım hatasında gövdede oluşabilecek tehlikeli potansiyellere karşı canlıları korur."
+      ],
+      "examTip": "Dokunma gerilimi (U_T: el-ayak veya el-el) ile adım gerilimi (U_S: 1 m adım, ayak-ayak) arasındaki akım yolu farkını ve 50 V tehlikeli gerilim / 1000 V YG eşiklerini mutlaka bil.",
+      "commonMistakes": [
+        "Adım geriliminin el ile metal gövde arasında oluştuğunu sanmak (el-gövde arası dokunma gerilimidir; adım gerilimi 1 m aralıktaki iki ayak arasındadır).",
+        "FE ile PE iletkenini aynı görev sanmak (FE yalnızca fonksiyon topraklaması, PE koruma topraklaması, FPE ikisi birliktedir)."
+      ],
+      "realWorldExample": "154 kV şalt sahasında bir izolatör delindiğinde direk ayağından toprağa yüksek hata akımı boşalır; eş potansiyel topraklama ağı doğru tasarlanmazsa direğe 3 metre mesafede yürüyen personelin iki ayağı arasında (1 m adım) ölümcül adım gerilimi (U_S) oluşur.",
+      "textDiagram": "+----------------------------------------------------------+\n|           DOKUNMA (U_T) VE ADIM (U_S) GERİLİMİ           |\n+----------------------------------------------------------+\n|  [Arızalı Direk / Gövde]                                 |\n|       │           O <-- (El-Ayak: U_T Dokunma Gerilimi)  |\n|       │          /|\\                                     |\n|       │          / \\            O <-- (Ayak-Ayak: U_S)   |\n|  =====+=========================|\\====================== |\n|    (Hata Akımı)                 / \\   <-- 1 metre adım   |\n|         \\___(Gerilim Konisi)___/   \\__> Potansiyel düşer |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Topraklama Çeşitleri: Çeşit, Amaç ve Şekline Göre Sınıflandırma",
+      "coreIdea": "ETTY'ye göre topraklamalar bağlantı çeşidine göre (dolaysız, dolaylı, açık), amacına göre (koruma, işletme, fonksiyon, düşük gürültülü, yıldırım, raylı) ve geometrik şekline göre (münferit, yıldız, çoklu, yüzeysel) ayrılır.",
+      "detailedExplanation": "Elektrik Tesislerinde Topraklamalar Yönetmeliği (ETTY) topraklama uygulamalarını üç ana eksende sınıflandırır. Birincisi çeşitlerine göre topraklamalardır: Topraklama direncinden başka hiçbir ek direnç içermeyen 'dolaysız topraklama'; topraklama iletkenine ek omik, endüktif veya kapasitif direnç bağlanan 'dolaylı topraklama' ve iletken üzerine parafudr veya eklatör bağlanan 'açık topraklama' (kapalı topraklama diye bir sınıf yoktur). İkincisi amaçlarına göre topraklamalardır (7 tür): İnsanları tehlikeli dokunma geriliminden korumak için işletme akım devresinde olmayan iletken gövdelerin topraklandığı 'koruma topraklaması'; normal işletme için işletme akım devresinin bir noktasının dirençli veya dirençsiz topraklandığı 'işletme topraklaması'; iletişim veya cihazın istenen işlevi yerine getirmesi için yapılan 'fonksiyon topraklaması'; tek iletkende ikisini birleştiren 'fonksiyon ve koruma topraklaması'; bilgi işlem cihazlarını dış bozucu girişimlerden koruyan 'düşük gürültülü topraklama'; yıldırım akımını geri atlama olmadan toprağa ileten 'yıldırıma karşı topraklama' ve ray/travers üzerinden dönüş sağlayan 'raylı sistem topraklaması'. Üçüncüsü ise şekline göre topraklamalardır (4 tür): Cihazın yalnız kendi topraklayıcısına bağlandığı 'münferit (tekil) topraklama'; birçok elemanın topraklama iletkenlerinin tek bir noktada toplandığı 'yıldız şeklinde topraklama'; bir cihazın birden fazla topraklı iletkene (PE, FE) bağlandığı 'çoklu topraklama' ve işletme akımı taşımayan gövdelerin ağ şeklinde birbirine bağlandığı 'yüzeysel topraklama' (üçgen şeklinde topraklama diye bir sınıf yoktur).",
+      "bulletPoints": [
+        "Çeşitlerine göre (3): Dolaysız (ek dirençsiz), Dolaylı (ek R/L/C dirençli), Açık (parafudr veya eklatörlü).",
+        "Amaçlarına göre (7): Koruma, İşletme (dirençli/dirençsiz), Fonksiyon, Fonksiyon+Koruma, Düşük gürültülü, Yıldırıma karşı, Raylı sistem.",
+        "Şekline göre (4): Münferit (tekil), Yıldız şeklinde, Çoklu ve Yüzeysel (ağ şeklinde) topraklama.",
+        "Koruma topraklaması işletme akım devresinde olmayan gövdeleri, işletme topraklaması ise işletme akım devresinin bir noktasını (ör. yıldız noktası) topraklar.",
+        "Sınav tuzakları: 'Kapalı topraklama' ve 'Üçgen şeklinde topraklama' yönetmelikte yer almayan geçersiz isimlerdir."
+      ],
+      "examTip": "Üç sınıflandırmadaki geçersiz çeldiricileri hemen tanı: Çeşitlerde 'kapalı topraklama' YOKTUR (dolaysız, dolaylı, açık vardır); şekillerde 'üçgen şeklinde topraklama' YOKTUR (münferit, yıldız, çoklu, yüzeysel vardır).",
+      "commonMistakes": [
+        "Koruma topraklaması ile işletme topraklamasını karıştırmak (gövde = koruma; trafo yıldız noktası = işletme).",
+        "Açık topraklamayı 'topraklama kablosunun kopuk olması' sanmak (parafudr veya eklatör üzerinden yapılan topraklamadır)."
+      ],
+      "realWorldExample": "Bir 154/34,5 kV indirici merkezde güç transformatörünün 34,5 kV yıldız noktası akım sınırlayıcı direnç üzerinden dolaylı (dirençli) işletme topraklamasına, trafo kazanı ve şalt metal şaseleri ise yüzeysel ağ biçimindeki koruma topraklamasına bağlanır.",
+      "textDiagram": "+----------------------------------------------------------+\n|           ETTY TOPRAKLAMA SINIFLANDIRMA HARİTASI         |\n+----------------------------------------------------------+\n|  ÇEŞİDİNE GÖRE : Dolaysız | Dolaylı (R/L/C) | Açık (Prf) |\n|  ŞEKLİNE GÖRE  : Münferit | Yıldız | Çoklu | Yüzeysel    |\n|  AMACINA GÖRE  : 1. Koruma (Gövdeler)                    |\n|                  2. İşletme (Yıldız noktası: R'li/R'siz) |\n|                  3. Fonksiyon (İletişim)                 |\n|                  4. Fonksiyon + Koruma                   |\n|                  5. Düşük Gürültülü (Bilgi işlem)        |\n|                  6. Yıldırıma Karşı                      |\n|                  7. Raylı Sistem                         |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Topraklama Elemanları, ETTY 4 Koşulu, Min. Kesitler ve Toprak Öz Direnci",
+      "coreIdea": "Topraklama tesisleri mekanik/korozyon dayanımı, ısıl dayanım, tesis koruması ve insan güvenliği koşullarını sağlamalı; minimum bakır 16 mm², alüminyum 35 mm², çelik 50 mm² kesitler ve yerinde toprak öz direnci ölçümü kullanılmalıdır.",
+      "detailedExplanation": "ETTY'ye göre her topraklama tesisinin kurulmasında (farklı gerilim kademelerinin her biri için) dört temel koşul zorunludur: (1) Mekanik dayanım ve korozyona karşı dayanıklılık, (2) Isıl bakımdan hesaplanan en yüksek hata akımına dayanıklılık, (3) İşletme araçları ve nesnelerinin zarar görmesinin önlenmesi, (4) En yüksek toprak hata akımı anında oluşabilecek gerilimlere karşı insanların güvenliğinin sağlanması. Topraklama iletkenlerinin mekanik ve korozyon dayanımı açısından izin verilen en küçük kesitleri bakır için 16 mm², alüminyum için 35 mm² ve çelik için 50 mm²'dir. Çıplak bakır veya bakır kaplı geniş topraklayıcıların yer altındaki çelik boru hatlarına metalik temas etmesi şiddetli galvanik korozyona yol açacağından temas önlenmelidir. Toprak öz direncini düşürmek için kimyasal madde kullanılması önerilmez; bunun yerine yatay, düşey veya eğik topraklayıcı kombinasyonları yapılır. Yüzeysel topraklayıcılar mekanik güvenlik için 0,5 m – 1 m derinliğe ve mümkünse donma derinliğinin altına gömülür; büyük metal bina iskeletleri en az iki noktadan topraklama sistemine bağlanır. Topraklama tasarımında en kritik parametre olan toprak öz direnci (ρ_e) zemin cinsine, tane yapısına, yoğunluğa ve mevsimsel neme göre büyük ölçüde değişir (Tablo 7.1): Bataklık 5–40 Ω·m, çamur/kil/humus 20–200 Ω·m, kum 200–2500 Ω·m, çakıl ve kum taşı 2000–3000 Ω·m, moren >30.000 Ω·m ve granit >50.000 Ω·m.",
+      "bulletPoints": [
+        "ETTY 4 kurulum koşulu: Mekanik/korozyon dayanımı, ısıl dayanım, işletme cihazlarının korunması, insan güvenliği.",
+        "Minimum topraklama iletkeni kesitleri: Bakır 16 mm², Alüminyum 35 mm², Çelik 50 mm².",
+        "Yüzeysel topraklayıcılar 0,5–1 m derinliğe ve donma sınırının altına gömülür; kimyasal katkı kullanımı önerilmez.",
+        "Çıplak bakır topraklayıcılar yer altı çelik boru hatlarına metalik olarak temas etmemelidir (korozyon riski).",
+        "Toprak öz direnci (Tablo 7.1): Bataklık 5–40 Ω·m, kil/humus 20–200 Ω·m, kum 200–2500 Ω·m, çakıl 2000–3000 Ω·m, granit >50.000 Ω·m."
+      ],
+      "examTip": "Minimum kesit üçlüsünü (Cu: 16 mm², Al: 35 mm², Fe/Çelik: 50 mm²) ve 4 ETTY koşulunu ezberle ('hata akımının hata süresine eşit olması' diye bir koşul yoktur!).",
+      "commonMistakes": [
+        "Topraklama direncini düşürmek için toprağa sürekli tuz veya kimyasal dökmenin yönetmelikçe tavsiye edildiğini sanmak (ETTY önermez, korozyonu hızlandırır).",
+        "En yüksek toprak öz direncinin bataklıkta olduğunu düşünmek (bataklık en düşük 5–40 Ω·m, granit ise en yüksek >50.000 Ω·m'dir)."
+      ],
+      "realWorldExample": "Kayalık ve kum taşlı (2000–3000 Ω·m) bir dağ şalt sahasında tek bir düşey çubukla yeterli geçiş direnci elde edilemediğinden 0,8 m derinlikte yatay 50 mm² galvaniz çelik şeritler ve çoklu düşey çubuk kombinasyonu uygulanır.",
+      "textDiagram": "+----------------------------------------------------------+\n|      TOPRAK ÖZ DİRENCİ (TABLO 7.1) & MİN. KESİTLER       |\n+----------------------------------------------------------+\n|  Bataklık          :     5 -    40 Ω·m  (En iyi iletken) |\n|  Çamur, Kil, Humus :    20 -   200 Ω·m                   |\n|  Kum               :   200 -  2500 Ω·m                   |\n|  Çakıl / Kum taşı  :  2000 -  3000 Ω·m                   |\n|  Moren (Buzul taş) :       > 30000 Ω·m                   |\n|  Granit            :       > 50000 Ω·m  (En zor zemin)   |\n|                                                          |\n|  MİN. KESİTLER: Bakır 16 mm² | Alüm. 35 mm² | Çelik 50mm²|\n|  GÖMME DERİNLİĞİ: 0,5 m - 1 m (Donma sınırı altı)        |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Merkez Binalarında (İndirici, DM, KÖK, Trafo) Topraklama ve Direnç Ölçümü",
+      "coreIdea": "İndirici merkez, DM, KÖK ve trafo binalarında iletişim cihazları yerel potansiyel dengeleme barasına (PA) en az 50 mm² bakırla bağlanır; topraklama direnci kompanzasyon veya akım-gerilim (R = U/I) yöntemiyle ölçülür.",
+      "detailedExplanation": "Dağıtım şebekesindeki dört ana bina tipi şunlardır: İndirici Merkez (enerjiyi bir gerilim seviyesinden diğerine dönüştüren, fider çoğaltan ve koruyan şalt alt tesisi), Dağıtım Merkezi (hat başında/sonunda fider çoğaltma, ayırma, koruma ve ölçme yapan şalt tesisi), Kesici Ölçü Kabini — KÖK (kırsal dağıtım tesislerinde küçük dağıtım merkezi işlevi gören şalt alt tesisi) ve Trafo Binası (OG/AG dağıtım trafosuyla OG ve AG şebekelerini bağlayan şebeke düğüm elemanı). Santral ve ana indirici merkezlerdeki iletişim tesisleri için ayrı bir iletişim topraklayıcısı yapılmaz; tesisin ortak topraklama birleştirme iletkeni kullanılır. İletişim odasında yerel bir potansiyel dengeleme barası (PA) kurulur ve ortak topraklama barasına FPE gibi boyutlandırılan en az 50 mm² bakır potansiyel dengeleme iletkeniyle en kısa yoldan bağlanır. PA barasından iletişim cihazlarına giden iletkenlerin uzunluğu yaklaşık 10 m'yi aşmamalı (aşarsa ikinci PA barası kurulur), haberleşme kablosu zırh/ekran bağlantısı ise en az 1,5 mm² kesitte olmalıdır. İşletmeye alma öncesi ve periyodik denetimlerde topraklama direnci 'kompanzasyon' veya 'akım-gerilim' yöntemiyle ölçülür. Akım-gerilim yönteminde ayarlı direnç ve ampermetre üzerinden akım verilir, topraklayıcıdan en az 20 m uzağa çakılan ölçme sondası ile topraklayıcı arasındaki gerilim yüksek iç dirençli (≈40 kΩ) voltmetreyle ölçülerek R = U / I bulunur. Ölçümde topraklayıcı, yardımcı topraklayıcı ve ölçme sondasının gerilim konileri kesinlikle kesişmemeli ve ölçüm bölgesi metal boru/katodik koruma hatlarından arındırılmış olmalıdır. Sık şehir yerleşimlerinde sonda çakılamıyorsa iki topraklayıcı üzerinden çevrim direnci ölçümüne izin verilir; sonuçlarda mevsimsel sıcaklık ve nem etkisi dikkate alınır.",
+      "bulletPoints": [
+        "KÖK (Kesici Ölçü Kabini), kırsal dağıtım tesislerinde fider çoğaltma, koruma, kumanda ve ölçme yapan küçük dağıtım merkezidir.",
+        "Santral/indirici merkez iletişim odasındaki PA (potansiyel dengeleme) barası ortak topraklamaya en az 50 mm² bakırla bağlanır; cihaz mesafesi ≤ 10 m olmalıdır.",
+        "Haberleşme kablosu zırh/ekran topraklama bağlantı kesiti en az 1,5 mm² olmalıdır.",
+        "Topraklama direnci kompanzasyon veya akım-gerilim (R = U / I) yöntemiyle ölçülür; ölçme sondası en az 20 m uzağa yerleştirilir.",
+        "Ölçümde topraklayıcı, yardımcı elektrot ve sondanın gerilim konileri birbirleriyle kesişmemeli; mevsimsel nem etkisi gözetilmelidir."
+      ],
+      "examTip": "İletişim tesisinde PA barası ana bağlantı kesiti en az 50 mm² bakır, cihaz mesafesi maks. 10 m, haberleşme kablo ekran bağlantısı min. 1,5 mm²; toprak direnci ölçümünde ise sonda mesafesi en az 20 m'dir.",
+      "commonMistakes": [
+        "Ölçme sondasını topraklayıcının çok yakınına (gerilim konisi içine) çakmak (gerçek değerden daha düşük, yanıltıcı direnç okunur).",
+        "Ana indirici merkezdeki SCADA/iletişim cihazları için tesis topraklamasından tamamen yalıtılmış ayrı bir topraklayıcı kurmak (tehlikeli potansiyel farkı doğurur)."
+      ],
+      "realWorldExample": "Bir 34,5 kV KÖK binasının işletmeye alma testinde teknisyen topraklama barası bağlantısını ayırıp 25 m uzağa ölçme sondasını çakar, gerilim konilerinin çakışmadığını ve bölgede su borusu olmadığını doğruladıktan sonra R = U / I hesabıyla 1,8 Ω direnci raporlar.",
+      "textDiagram": "AKIM-GERİLİM YÖNTEMİYLE TOPRAKLAMA DİRENCİ ÖLÇÜMÜ\n\n  [Kaynak]──[Ayarlı R]──(A)──┬──[Ölçülen Topraklayıcı (E)]\n                             │        (Gerilim Konisi 1)\n                            (V) Ri≈40kΩ\n                             │   <---- >= 20 m ---->\n                             └──[Ölçme Sondası (S)]   [Yardımcı (H)]\n                                                       (Koniler kesişmez!)\n  Formül:  R_toprak = U / I\n  PA Barası: Min 50 mm² Cu -> Ortak Toprak | Cihaz mesafesi <= 10 m"
+    },
+    {
+      "heading": "YG Yer Altı Kablosu Katmanları ve Kılıf Topraklama Yöntemleri",
+      "coreIdea": "YG yer altı kabloları altı temel katmandan oluşur; metalik kılıf/ekran topraklamasında iki uçtan, tek uçtan ve çapraz bağlantılı olmak üzere üç yöntem uygulanır.",
+      "detailedExplanation": "Yüksek gerilim yer altı güç kablosu içten dışa altı temel katmandan oluşur: (1) İletken, (2) İç kılıf, (3) Yalıtkan (XLPE veya PVC), (4) Yarı iletken kılıf, (5) Zırh/ekran (bakır veya alüminyum) ve (6) Dış kılıf ('fiber cam' güç kablosu katmanı değildir). Kablo içinden geçen yük ve harmonik akımları metalik kılıfta gerilim ve akım endükler; metalik kılıf topraklanmazsa özellikle kablo başlıklarında yüksek elektrik alanı ve yalıtım delinmesi oluşur. Bu amaçla üç temel kılıf topraklama yöntemi kullanılır: (1) İki uçtan topraklama (Both-end grounding): Üç fazın ekranları kablonun her iki ucunda birleştirilip topraklanır. Kapalı devre oluştuğu için manyetik alandan dolayı zırhta sürekli sirkülasyon akımı endüklenir; oluşan ısı kablonun soğumasını engeller ve akım taşıma kapasitesini düşürür. (2) Tek uçtan topraklama (Single-end grounding): Üç faz ekranı yalnızca bir uçta birleştirilip topraklanır. Akım yolu kapalı olmadığından sirkülasyon akımı ve kılıf kayıp faktörleri (λ₁, λ₂) sıfır kabul edilir, böylece akım taşıma kapasitesi yükselir. Ancak topraklanmamış açık uçta gerilim yükselmesi oluşur; Türkiye'de izin verilen zırh gerilimi üst sınırı 154 kV sistemlerde 150 V, 380 kV sistemlerde 200 V'tur. (3) Çapraz bağlantılı topraklama (Cross-bonding / cross-linked): Uzun YG hattı eşit uzunlukta 3 veya 3'ün katları sayıda bölümlere ayrılır, yalnız zırh ve ekranlar bölümler arasında çapraz bağlanıp en uç noktalardan topraklanır. Böylece hem açık uç kalmadığı için gerilim yükselmesi hem de üç faz vektör toplamından dolayı sirkülasyon akımı sıfırlanır. Ayrıca yer altı kablolarında çalışma öncesi kapasitif boşalma için tüm iletkenler kısa devre edilip topraklanmalı; kablolar sokak/alanlarda en az 80 cm, diğer yerlerde en az 60 cm derinliğe gömülmeli ve gaz/petrol boru geçişlerinde en az 5 mm et kalınlıklı PVC/PE koruyucu levha kullanılmalıdır.",
+      "bulletPoints": [
+        "Güç kablosu katmanları (içten dışa): İletken -> İç kılıf -> Yalıtkan (XLPE/PVC) -> Yarı iletken kılıf -> Zırh (Cu/Al) -> Dış kılıf.",
+        "İki uçtan topraklama: Zırhta sirkülasyon akımı ve ısı kaybı oluşur, kablonun akım taşıma kapasitesi düşer.",
+        "Tek uçtan topraklama: Sirkülasyon akımı (λ₁, λ₂ = 0) yoktur ve kapasite yüksektir; ancak açık uçta gerilim yükselir (TR sınırı: 154 kV -> 150 V, 380 kV -> 200 V).",
+        "Çapraz bağlantılı topraklama: Hat 3 veya 3'ün katları eşit bölüme ayrılıp ekranlar çaprazlanır; hem gerilim yükselmesi hem sirkülasyon akımı sıfırlanır.",
+        "Gömme derinliği: Sokak ve alanlarda ≥ 80 cm, diğer yerlerde ≥ 60 cm (özel korumayla ~20 cm azaltılabilir); gaz/petrol borusu arasına ≥ 5 mm PVC/PE konur."
+      ],
+      "examTip": "Üç kablo topraklama yönteminin kıyasını ve Türkiye sınır değerlerini ezberle: Tek uçta 154 kV = 150 V, 380 kV = 200 V; Çapraz bağlantıda 3 ve katları bölüm = sıfır sirkülasyon akımı + sıfır açık uç gerilimi!",
+      "commonMistakes": [
+        "İki uçtan topraklamada kablonun akım taşıma kapasitesinin arttığını sanmak (sirkülasyon akımı ısı oluşturduğu için kapasite azalır).",
+        "Çapraz bağlantılı topraklamada faz iletkenlerinin (çekirdeklerin) çaprazlandığını düşünmek (yalnızca metalik zırh ve ekranlar çapraz bağlanır)."
+      ],
+      "realWorldExample": "9 km uzunluğundaki 154 kV şehir içi XLPE yer altı kablo hattı 3'er km'lik 3 eşit bölüme ayrılıp ekranları çapraz bağlantılı topraklanarak hem 150 V zırh gerilimi sınırı aşılmadan can güvenliği sağlanır hem de zırh kayıpları sıfırlanarak maksimum akım taşıma kapasitesi elde edilir.",
+      "textDiagram": "+----------------------------------------------------------+\n|        YG KABLO KILIF TOPRAKLAMA YÖNTEMLERİ              |\n+----------------------------------------------------------+\n|  1) İKİ UÇTAN    : [Toprak]==(L1/L2/L3 Ekran)==[Toprak]  |\n|                    -> Sirkülasyon akımı VAR, Kapasite AZ |\n|  2) TEK UÇTAN    : [Toprak]==(L1/L2/L3 Ekran)==(Açık Uç) |\n|                    -> λ1=λ2=0, Kapasite YÜKSEK           |\n|                    -> Açık uç V sınırı: 154kV<=150V,     |\n|                                         380kV<=200V      |\n|  3) ÇAPRAZ (3x)  : [Toprak]==[Böl.1]X[Böl.2]X[Böl.3]==[T]|\n|                    -> Sirkülasyon ≈ 0, Gerilim Artışı ≈ 0|\n+----------------------------------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Dokunma Gerilimi (U_T)",
+      "definition": "Topraklama geriliminin insan vücudu tarafından elden ayağa veya elden ele temas edilerek köprülenebilen tehlikeli bölümü."
+    },
+    {
+      "term": "Adım Gerilimi (U_S)",
+      "definition": "Topraklama geriliminin insanın yerdeki 1 metrelik adım açıklığı ile ayaktan ayağa köprüleyebildiği gerilim farkı."
+    },
+    {
+      "term": "Koruma Topraklaması",
+      "definition": "İnsanları tehlikeli dokunma gerilimlerine karşı korumak için işletme akım devresine dâhil olmayan açıktaki iletken bölümlerin topraklanması."
+    },
+    {
+      "term": "İşletme Topraklaması",
+      "definition": "Cihaz ve tesislerin normal işletilmesi amacıyla işletme akım devresinin bir noktasının (ör. yıldız noktası) dirençli veya dirençsiz olarak topraklanması."
+    },
+    {
+      "term": "Fonksiyon Topraklaması",
+      "definition": "Bir iletişim tesisinin veya işletme elemanının istenen işlevi doğru biçimde yerine getirmesi amacıyla yapılan, yabancı gerilim bileşeni düşük topraklama."
+    },
+    {
+      "term": "Kesici Ölçü Kabini (KÖK)",
+      "definition": "Kırsal dağıtım tesislerinde fider çoğaltma, hat ayırma, koruma, kumanda ve ölçme yapmak üzere kurulan küçük ölçekli dağıtım merkezi."
+    },
+    {
+      "term": "Potansiyel Dengeleme Barası (PA)",
+      "definition": "Tesis ve iletişim odalarındaki tüm dokunulabilir iletken gövdeleri ve kablo ekranlarını ortak topraklama sistemine en kısa yoldan bağlayarak potansiyel farklarını eşitleyen bara."
+    },
+    {
+      "term": "Çapraz Bağlantılı Topraklama",
+      "definition": "Uzun YG yer altı kablolarında hattın 3 ve katları eşit bölüme ayrılıp yalnız zırh-ekranların çaprazlanarak uçlardan topraklanmasıyla hem sirkülasyon akımını hem açık uç gerilimini sıfırlayan yöntem."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Dokunma gerilimi (U_T) ile adım gerilimi (U_S) arasındaki temel fark nedir?",
+      "back": "Dokunma gerilimi (U_T) elden ayağa veya elden ele köprülenir; adım gerilimi (U_S) ise 1 metrelik adım açıklığında ayaktan ayağa köprülenir.",
+      "hint": "Akım yolu: El-ayak vs. Ayak-ayak.",
+      "tag": "Güvenlik"
+    },
+    {
+      "front": "ETTY'ye göre dolaysız, dolaylı ve açık topraklama nasıl tanımlanır?",
+      "back": "Dolaysız: Ek direnç yok | Dolaylı: Ek omik, endüktif veya kapasitif direnç var | Açık: Topraklama iletkeni üzerinde parafudr veya eklatör var.",
+      "hint": "Çeşitlerine göre 3 topraklama sınıfı.",
+      "tag": "Sınıflandırma"
+    },
+    {
+      "front": "Mekanik ve korozyon dayanımı açısından minimum topraklama iletkeni kesitleri kaç mm²'dir?",
+      "back": "Bakır: 16 mm² | Alüminyum: 35 mm² | Çelik: 50 mm².",
+      "hint": "16 - 35 - 50 kuralı.",
+      "tag": "Kesitler"
+    },
+    {
+      "front": "Tek uçtan topraklamada Türkiye'de 154 kV ve 380 kV kablo zırh gerilimi üst sınırları kaç Volttur?",
+      "back": "154 kV sistemlerde 150 V, 380 kV sistemlerde 200 V.",
+      "hint": "Açık uçtaki endüklenen gerilim sınırı.",
+      "tag": "Kablo Topraklama"
+    },
+    {
+      "front": "YG yer altı güç kablosunun içten dışa 6 katmanı nelerdir?",
+      "back": "1) İletken, 2) İç kılıf, 3) Yalıtkan (XLPE/PVC), 4) Yarı iletken kılıf, 5) Zırh (bakır/alüminyum), 6) Dış kılıf.",
+      "hint": "Fiber cam bu katmanlar arasında yoktur.",
+      "tag": "Kablo Yapısı"
+    },
+    {
+      "front": "Santral ve indirici merkezlerde iletişim odası PA barası ortak topraklamaya en az hangi kesitte bağlanır?",
+      "back": "En az 50 mm² bakır iletkenle bağlanır; PA barasından cihazlara mesafe yaklaşık 10 m'yi aşmamalıdır.",
+      "hint": "FPE gibi boyutlandırılır.",
+      "tag": "Potansiyel Dengeleme"
+    },
+    {
+      "front": "Yer altı kablolarının sokak/alanlarda ve diğer yerlerde minimum gömülme derinlikleri kaç cm'dir?",
+      "back": "Sokak ve alanlarda en az 80 cm, diğer yerlerde en az 60 cm (zorunlu durumda özel koruma ile ~20 cm azaltılabilir).",
+      "hint": "80 cm ve 60 cm.",
+      "tag": "Döşeme Derinliği"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Bir tesisin yüksek gerilim tesisi sayılması için fazlar arası gerilimin etkin değeri 1000 V'un üzerinde olmalıdır.",
+      "isTrue": true,
+      "explanation": "Yönetmeliğe göre etkin değeri 1000 V'un üzerinde olan tesisler yüksek gerilim tesisi olarak sınıflandırılır."
+    },
+    {
+      "statement": "Etkin değeri 50 V'un üzerinde olan gerilimler tehlikeli gerilim olarak kabul edilir.",
+      "isTrue": true,
+      "explanation": "50 V üzeri etkin gerilimler insan vücudu için tehlikeli gerilim sınırını oluşturur."
+    },
+    {
+      "statement": "Topraklama iletkeni üzerine ek olarak bağlanan omik, endüktif veya kapasitif dirençler üzerinden yapılan topraklamaya dolaylı topraklama denir.",
+      "isTrue": true,
+      "explanation": "Ek dirençsiz olan dolaysız, ek R/L/C dirençli olan dolaylı, parafudr/eklatörlü olan ise açık topraklamadır."
+    },
+    {
+      "statement": "YG yer altı kablosunun her iki uçtan topraklanması, zırh kayıplarını sıfırladığı için tek uçtan topraklamaya göre daha yüksek akım taşıma kapasitesi sağlar.",
+      "isTrue": false,
+      "explanation": "İki uçtan topraklamada zırhta sirkülasyon akımı ve ısı kaybı oluştuğu için akım taşıma kapasitesi azalır; tek uçtan topraklamada λ₁=λ₂=0 olduğundan kapasite daha yüksektir."
+    },
+    {
+      "statement": "Çıplak bakır topraklayıcıların yer altındaki çelik boru hatlarıyla metalik temas ettirilmesi korozyonu önler.",
+      "isTrue": false,
+      "explanation": "Tam tersine çıplak bakırın yer altı çelik borularına metalik teması çelik bölümlerde şiddetli galvanik korozyona yol açar; temas kesinlikle önlenmelidir."
+    },
+    {
+      "statement": "Yer altı kablo hatlarında enerji kesildikten hemen sonra kapasitif boşalmayı sağlamak için tüm iletkenler kısa devre edilerek topraklanmalıdır.",
+      "isTrue": true,
+      "explanation": "Uzun YG yer altı kabloları yüksek kapasitif yük depolar; enerji kesilince hemen kısa devre edilip topraklanmazsa ölümcül çarpılma tehlikesi doğurur."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "İnsanları tehlikeli dokunma gerilimlerine karşı korumak için işletme akım devresinde bulunmayan iletken gövdelerin topraklanmasına ____ denir.",
+      "answer": "koruma topraklaması",
+      "acceptableAnswers": ["koruma topraklaması", "Koruma topraklaması"],
+      "hint": "İşletme akımı taşımayan metal aksamın topraklanması.",
+      "explanation": "Koruma topraklaması, yalıtım arızasında cihaz gövdelerinde oluşabilecek dokunma gerilimini sınırlayarak insanları korur."
+    },
+    {
+      "prompt": "İşletme akım devresinin bir noktasının cihaz ve tesislerin normal işletilmesi için dirençli ya da dirençsiz olarak topraklanmasına ____ denir.",
+      "answer": "işletme topraklaması",
+      "acceptableAnswers": ["işletme topraklaması", "İşletme topraklaması"],
+      "hint": "Örneğin transformatör yıldız noktasının topraklanması.",
+      "explanation": "İşletme topraklaması sistemin normal çalışması için işletme akım devresinin bir noktasını toprağa bağlar."
+    },
+    {
+      "prompt": "Bir iletişim tesisinin veya işletme elemanının istenen işlevi yerine getirmesi amacıyla yapılan topraklamaya ____ denir.",
+      "answer": "fonksiyon topraklaması",
+      "acceptableAnswers": ["fonksiyon topraklaması", "Fonksiyon topraklaması"],
+      "hint": "Eskiden iletişim tesisi işletme topraklaması olarak bilinirdi.",
+      "explanation": "Fonksiyon topraklaması, yabancı gerilim bileşeni az olan ve iletişim/cihaz işlevini destekleyen topraklamadır."
+    },
+    {
+      "prompt": "Topraklama geriliminin insanın 1 metrelik adım açıklığı ile ayaktan ayağa köprüleyebildiği bölümüne ____ denir.",
+      "answer": "adım gerilimi",
+      "acceptableAnswers": ["adım gerilimi", "Adım gerilimi", "US", "U_S"],
+      "hint": "U_S sembolüyle gösterilir.",
+      "explanation": "Adım gerilimi (U_S), toprağa hata akımı akarken zeminde 1 m aralıktaki iki ayak arasında oluşan potansiyel farkıdır."
+    },
+    {
+      "prompt": "Uzun YG yer altı kablo hatlarında hem açık uç gerilim yükselmesini hem de sirkülasyon akımlarını sıfırlamak için hat 3 veya 3'ün katları eşit bölüme ayrılıp ekranların çaprazlandığı yönteme ____ topraklama denir.",
+      "answer": "çapraz bağlantılı",
+      "acceptableAnswers": ["çapraz bağlantılı", "çapraz", "çaprazlanmış", "Çapraz bağlantılı"],
+      "hint": "İngilizce 'cross-linked / cross-bonding grounding'.",
+      "explanation": "Çapraz bağlantılı topraklama, üç fazlı zırh gerilimlerini birbirini söndürecek biçimde toplayarak sirkülasyon akımını sıfırlar."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "PE İletkeni", "right": "Açıktaki iletken gövdeleri topraklayıcıya bağlayan koruma iletkeni", "hint": "Protective Earth" },
+    { "left": "PEN İletkeni", "right": "Koruma ve nötr iletkeni işlevlerini tek iletkende birleştirir", "hint": "PE + N" },
+    { "left": "FPE İletkeni", "right": "Hem fonksiyon hem koruma topraklaması için tek iletken", "hint": "FE + PE" },
+    { "left": "Düşük Gürültülü Topraklama", "right": "Bilgi işlem donanımında bozucu girişimi ve veri kaybını önler", "hint": "EMC amaçlı topraklama" },
+    { "left": "Yüzeysel Topraklama", "right": "Gövdelerin ağ şeklinde kendi aralarında koruma topraklamasına bağlanması", "hint": "Şekline göre topraklama" },
+    { "left": "Bataklık Zemini (ρ_e)", "right": "5–40 Ω·m ile en düşük toprak öz direncine sahip zemin", "hint": "Granit ise >50.000 Ω·m" }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıda verilen yöntemlerden hangisi ETTY'de tanımlanan topraklama çeşitlerinden biri değildir?",
+      "options": ["Dolaylı topraklama", "Açık topraklama", "Kapalı topraklama", "Koruma topraklaması"],
+      "correctIndex": 2,
+      "explanation": "Çeşitlerine göre topraklamalar dolaysız, dolaylı ve açık topraklamadır; 'kapalı topraklama' diye bir topraklama türü yoktur."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi ETTY'ye göre topraklama tesislerinin kurulmasında yerine getirilmesi gereken dört temel koşuldan biri değildir?",
+      "options": [
+        "Mekanik dayanım ve korozyona karşı dayanıklılık",
+        "En yüksek hata akımına karşı ısıl dayanıklılık",
+        "Hata akımının hata süresine sayısal olarak eşit olması",
+        "İşletme araçlarının ve insanların güvenliğinin sağlanması"
+      ],
+      "correctIndex": 2,
+      "explanation": "ETTY'nin dört kurulum koşulu mekanik/korozyon dayanımı, ısıl dayanım, tesis koruması ve insan güvenliğidir; hata akımının hata süresine eşit olması gibi bir şart yoktur."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi bir yüksek gerilim yer altı güç kablosunun yapısal katmanları içinde yer almaz?",
+      "options": ["Fiber cam", "Yalıtkan (XLPE/PVC)", "Yarı iletken kılıf", "Zırh (bakır veya alüminyum)"],
+      "correctIndex": 0,
+      "explanation": "Güç kablosunun içten dışa katmanları iletken, iç kılıf, yalıtkan, yarı iletken kılıf, zırh ve dış kılıftır; fiber cam güç kablosu katmanı değildir."
+    },
+    {
+      "question": "Aşağıda verilenlerden hangisi şekline göre topraklama çeşitlerinden biri değildir?",
+      "options": ["Münferit topraklama", "Yıldız şeklinde topraklama", "Üçgen şeklinde topraklama", "Yüzeysel topraklama"],
+      "correctIndex": 2,
+      "explanation": "Şekline göre topraklamalar münferit, yıldız, çoklu ve yüzeysel olmak üzere dörde ayrılır; 'üçgen şeklinde topraklama' yoktur."
+    },
+    {
+      "question": "Akım-gerilim yöntemiyle yapılan topraklama direnci ölçümünde voltmetre 18 V, ampermetre 6 A gösteriyorsa topraklama direnci kaç Ω'dur?",
+      "options": ["0,33 Ω", "3 Ω", "12 Ω", "108 Ω"],
+      "correctIndex": 1,
+      "explanation": "Akım-gerilim yönteminde topraklama direnci ölçülen gerilimin akıma bölünmesiyle bulunur: R = U / I = 18 V / 6 A = 3 Ω."
+    },
+    {
+      "question": "Tek uçtan topraklanan 154 kV yer altı kablosunun topraklanmamış açık ucunda Türkiye standartlarına göre izin verilen en yüksek zırh gerilimi kaç Volttur?",
+      "options": ["50 V", "100 V", "150 V", "380 V"],
+      "correctIndex": 2,
+      "explanation": "Türkiye'de tek uçtan topraklı YG kablolarında zırh gerilimi üst sınırı 154 kV sistemlerde 150 V, 380 kV sistemlerde ise 200 V olarak belirlenmiştir."
+    },
+    {
+      "question": "Topraklama direnci ölçümünde ölçülecek topraklayıcı, yardımcı topraklayıcı ve ölçme sondasının konumlandırılmasında dikkat edilmesi gereken en kritik kural nedir?",
+      "options": [
+        "Üçünün de aynı çukura yan yana çakılması",
+        "Gerilim konilerinin birbirleriyle kesişmemesi ve aradaki bölgenin metal boru/katodik koruma hatlarından arındırılmış olması",
+        "Ölçme sondasının en fazla 1 m uzağa yerleştirilmesi",
+        "Topraklama barasından kablonun ayrılmadan ölçüm yapılması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Doğru direnç değeri için topraklayıcılar arasındaki gerilim konileri kesişmemeli (sonda en az 20 m uzakta), ölçüm hattı metal boru ve katodik koruma etkisinden uzak olmalıdır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir YG tesisi topraklama sisteminin mühendislik tasarım aşamalarını doğru sıraya diziniz.",
+      "items": [
+        "Tesis sahasında yerinde toprak öz direnci ölçümünü gerçekleştir.",
+        "Şebeke verilerine göre en büyük kısa devre (toprak hata) akımını ve hata süresini belirle.",
+        "Isıl ve mekanik/korozyon şartlarına göre minimum bakır/çelik topraklama iletken kesitini hesapla.",
+        "Topraklama ağı proje taslağını hazırlayıp topraklama yayılma direncini hesapla.",
+        "Adım gerilimi (U_S) ve dokunma gerilimi (U_T) sınırlarının güvenli aralıkta olduğunu doğrula."
+      ],
+      "explanation": "Özdirenç ve kısa devre akımı bilinmeden kesit ve ağ geometrisi belirlenemez; nihai güvenlik onayı adım ve dokunma gerilimi tahkikiyle verilir."
+    },
+    {
+      "prompt": "Akım-gerilim yöntemiyle bir YG tesisinde topraklama direnci ölçüm adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Topraklama tesisinin yerleşim planını incele, bağlantıları korozyona karşı gözle muayene et.",
+        "Ölçüm sahasında yer altı metal borusu veya katodik koruma bulunmadığını doğrula.",
+        "Topraklayıcı ile ana topraklama barası arasındaki bağlantıyı ölçüm için ayır.",
+        "Gerilim konileri kesişmeyecek şekilde ölçme sondasını en az 20 m uzağa ve yardımcı elektrodu yerleştir.",
+        "Ayarlı direnç üzerinden akımı (I) ve yaklaşık 40 kΩ iç dirençli voltmetreyle gerilimi (U) okuyarak R = U / I hesabını yap ve mevsimsel nem etkisini değerlendir."
+      ],
+      "explanation": "Doğru ölçüm için bara bağlantısı ayrılır, koni çakışması engellenir ve R = U / I değeri mevsimsel toprak nemine göre yorumlanır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "154 kV Uzun Yer Altı Kablosunda Kılıf Isınması ve Gerilim Yükselmesi",
+      "scenario": "Bir büyükşehirde 154 kV 6 km uzunluğundaki tek damarlı XLPE yer altı kablo hattı başlangıçta iki uçtan topraklanmıştır. İşletme sırasında metalik kılıflardan yüksek sirkülasyon akımı aktığı ve kablonun akım taşıma kapasitesinin hedeflenen değerin altına düştüğü görülmüştür. Ekip tek uçtan topraklamayı hesapladığında ise açık uçtaki zırh geriliminin 230 V'a çıktığını tespit etmiştir.",
+      "question": "Bu hat için hem 154 kV zırh gerilimi sınırını (≤150 V) sağlayan hem de sirkülasyon akımlarını sıfırlayan en doğru çözüm nedir?",
+      "options": [
+        "Kablo zırhı hiç topraklanmadan açık bırakılmalıdır.",
+        "Tek uçtan topraklama 230 V ile 150 V sınırını aştığından, 6 km'lik hat 2'şer km'lik 3 eşit bölüme ayrılıp yalnızca zırh/ekranlar çapraz bağlantılı topraklanmalıdır.",
+        "Kablo iki uçtan topraklı bırakılıp dış kılıfı soğutma yağıyla doldurulmalıdır.",
+        "Faz çekirdek iletkenleri her 2 km'de bir çapraz bağlanıp zırhlar tek uçtan bırakılmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "İki uçtan topraklama sirkülasyon kaybına yol açar; tek uçtan topraklama ise 230 V > 150 V (Türkiye 154 kV sınırı) olduğu için güvensizdir. Hattı 3 eşit bölüme ayırıp zırh ve ekranları çapraz bağlantılı topraklamak hem gerilim yükselmesini hem sirkülasyon akımını sıfırlar."
+    },
+    {
+      "title": "Granit Zeminde Yüksek Topraklama Direnci ve Ölçüm Hatası",
+      "scenario": "Granit kayalık bir tepede (ρ_e > 50.000 Ω·m) kurulan 34,5 kV KÖK binasının topraklama ölçümünde teknisyen ölçme sondasını topraklayıcıdan yalnızca 3 metre uzağa çakmış ve 2,1 Ω gibi düşük bir değer okumuştur. Başka bir ekip ise direnci düşürmek için elektrot çukuruna bol miktarda endüstriyel tuz dökülmesini önermiştir.",
+      "question": "Elektrik Tesislerinde Topraklamalar Yönetmeliği'ne göre her iki yaklaşımın doğru teknik değerlendirmesi nedir?",
+      "options": [
+        "3 metre mesafe yeterlidir ve tuz dökmek kalıcı çözümdür.",
+        "3 metre mesafede gerilim konileri kesiştiği için 2,1 Ω ölçümü geçersizdir (sonda en az 20 m uzakta olmalı); ayrıca ETTY toprak öz direncini düşürmek için kimyasal madde kullanılmasını önermez, bunun yerine yatay-düşey-eğik çoklu topraklayıcı kombinasyonu uygulanmalıdır.",
+        "Granit zeminde topraklama yapılmasına gerek yoktur.",
+        "Tuz yerine 6 mm² bakır iletken çekmek yeterlidir."
+      ],
+      "correctIndex": 1,
+      "explanation": "Sonda 20 m'den yakınsa gerilim konileri çakışır ve ölçüm hatalı çıkar. Ayrıca ETTY kimyasal katkıyı korozyon ve geçici etki nedeniyle önermez; çoklu yatay/düşey/eğik elektrot kombinasyonları ve min. 16 mm² Cu / 50 mm² çelik iletkenle uygun yayılma direnci sağlanır."
+    }
+  ]
+}

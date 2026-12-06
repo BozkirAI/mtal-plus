@@ -1,0 +1,424 @@
+{
+  "id": "12-elektrik-elektronik-akilli-ev-sistemleri-u1",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Akıllı Ev Sistemleri",
+  "subjectSlug": "akilli-ev-sistemleri",
+  "unitNumber": 1,
+  "title": "Akıllı Ev Sistemlerine Giriş",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Akıllı Ev Sistemleri 12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/AKILLI EV SİSTEMLERİ 12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "18-91",
+    "chapter": "1. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Akıllı Ev Kavramı ve Uygulama Alanları",
+      "coreIdea": "Akıllı ev sistemi, bir yaşam alanındaki aydınlatma, iklimlendirme, güvenlik, perde-panjur, enerji yönetimi ve eğlence gibi bağımsız alt sistemleri tek bir merkezden senaryolara ve uzaktan komutlara göre yöneten otomasyon bütünüdür.",
+      "detailedExplanation": "Klasik elektrik tesisatlarında her lamba, priz, kombi veya alarm paneli birbirinden bağımsız çalışır ve doğrudan insan müdahalesi gerektirir. Akıllı ev sistemlerinde ise sensörlerden (hareket, sıcaklık, ışık, duman, su baskını) toplanan veriler sistem kontrolcüsü tarafından değerlendirilerek aktüatörlere (röle, dimmer, motorlu vana) otomatik komutlar gönderilir. MEB müfredatına göre akıllı evlerin başlıca uygulama alanları güvenlik (hırsızlık, yangın, gaz ve su baskını koruması), iklimlendirme kontrolü (oda bazlı ısıtma-soğutma), aydınlatma ve pencere-perde kontrolü, enerji yönetimi (yük izleme ve tasarruf), ev cihazları kontrolü, eğlence sistemleri, sesli-görüntülü iletişim, site yönetimi entegrasyonu (duyuru, ilan ve anketlere yanıt), uzaktan kontrol ve çoklu senaryo yürütmedir. Doğru kurgulanmış bir akıllı ev otomasyonu yalnızca konfor artırmakla kalmaz; kullanılmayan odalarda aydınlatma ve ısıtmayı kapatarak yıllık elektrik ve doğal gaz tüketiminde %20 ila %35 arasında ölçülebilir enerji tasarrufu sağlar.",
+      "bulletPoints": [
+        "Güvenlik, iklimlendirme, aydınlatma, perde-panjur, enerji yönetimi ve multimedya tek merkezden bütünleşik yönetilir.",
+        "Site yönetimi modülü aracılığıyla duyuru, ilan ve anketlere daire içi panelden yanıt verilebilir.",
+        "Uzaktan kontrol sayesinde internet üzerinden mesafe sınırı olmaksızın cihaz durumu izlenebilir ve değiştirilebilir.",
+        "Senaryo mantığıyla saat, ortam sıcaklığı, gün ışığı veya kullanıcı konumu gibi koşullara göre otomatik eylemler tetiklenir.",
+        "Enerji yönetimi ile aşırı tüketim yapan cihazlar tespit edilir ve gereksiz enerji harcamaları önlenir."
+      ],
+      "examTip": "Sınavlarda 'tüm bağımsız sistemlerin tek bir noktadan kontrol edilerek konfor, güvenlik ve enerji tasarrufu sağlayan yapı' tanımı doğrudan 'Akıllı Ev Sistemi' kavramını verir; asansör bakım kontrolü gibi bina ortak mekanik bakımları daire içi standart akıllı ev uygulaması değildir.",
+      "commonMistakes": [
+        "Akıllı ev sistemini yalnızca uzaktan açma-kapama yapan basit bir Wi-Fi prizden ibaret sanmak.",
+        "Akıllı evlerin sadece lüks ve konfor sunduğunu düşünüp enerji yönetimi ile can/mal güvenliği boyutunu göz ardı etmek."
+      ],
+      "realWorldExample": "Bir aile evden çıkarken girişteki senaryo tuşuna tek kez bastığında tüm aydınlatmalar kapanır, kombi ekonomi sıcaklığı olan 18 °C'ye düşer, panjurlar iner, ütü prizinin enerjisi kesilir ve kapı-pencere güvenlik alarmı aktif hâle gelir.",
+      "textDiagram": "                   [ AKILLI EV MERKEZİ KONTROLCÜ ]\n                  /       |        |        |       \\\n                 v        v        v        v        v\n           [Güvenlik] [Aydınlatma] [İklim] [Panjur] [Enerji & Medya]\n            Alarm/CCTV  Dim/Röle   Termos.  Motor    Priz/Ses/Site"
+    },
+    {
+      "heading": "Kablolu ve Kablosuz İletişim Teknolojileri ile Karma Sistemler",
+      "coreIdea": "Akıllı ev haberleşme altyapısı kablolu (KNX, Ethernet, X10, UPB, PLC/BUS), kablosuz (ZigBee, Z-Wave, Wi-Fi, Bluetooth, RF) veya her ikisini birleştiren karma (hibrit) sistemler olarak kurulur.",
+      "detailedExplanation": "Kablolu akıllı ev sistemleri veri ve kumanda sinyallerini fiziksel iletkenler (örneğin 2x2x0,8 mm² bükümlü çift BUS kablosu, Ethernet veya mevcut 230 V enerji hattı üzerinden X10/UPB) aracılığıyla taşır. Elektromanyetik parazitlere karşı yüksek bağışıklık, kesintisiz kararlılık ve uzun ömür sunması en büyük üstünlüğüdür; ancak kırma-dökme ve ek kablo tesisatı gerektirdiği için genellikle yeni inşaat veya kapsamlı tadilat aşamasında tercih edilir. Kablosuz sistemler ise radyo frekansı (RF) dalgaları üzerinden haberleştiği için mevcut binalara duvar kırmadan hızla kurulabilir ve kolayca genişletilebilir. Buna karşılık RF sinyalleri kalın betonarme duvarlar, metal yüzeyler, engebeli arazi ve aynı frekans bandındaki diğer cihazlardan kaynaklanan enterferans (girişim) nedeniyle zayıflayabilir. RF iletişimi için ideal ortam engelsiz düz arazidir; telsiz ve cep telefonları 300 MHz – 3 GHz (UHF) bandında çalışır. Uygulamada bina omurgasını kararlı kablolu BUS hattı (KNX) ile kurup sonradan eklenen sensör ve mobil prizleri Wi-Fi/RF ile bağlayan yapıya 'karma sistem' adı verilir.",
+      "bulletPoints": [
+        "Kablolu teknolojiler: KNX, Ethernet, X10, UPB ve endüstriyel BUS (Modbus, CANBus, Profibus) protokolleridir.",
+        "Kablosuz teknolojiler: ZigBee, Z-Wave, Wi-Fi, Bluetooth ve özel RF modülleridir.",
+        "RF haberleşmede beton duvarlar, metal engeller ve elektromanyetik enterferans menzili kısaltır; ideal ortam düz ve açık arazidir.",
+        "Karma (hibrit) sistemler kablolu altyapının güvenilirliği ile kablosuz cihazların esnekliğini tek projede birleştirir.",
+        "Bükümlü çift (twisted pair) kablolama, dış elektromanyetik gürültünün iki iletkene eşit etkiyerek birbirini sönümlemesini sağlar."
+      ],
+      "examTip": "Sorularda KNX, Ethernet, X10 ve UPB kablolu; ZigBee, Z-Wave, Wi-Fi ve Bluetooth kablosuz teknolojiler grubundadır. 'IP' tek başına bir fiziksel iletişim teknolojisi değil, ağ adresleme protokolüdür.",
+      "commonMistakes": [
+        "X10 ve UPB teknolojilerini kablosuz sanmak (mevcut 230 V elektrik tesisat kabloları üzerinden haberleşen kablolu sistemlerdir).",
+        "RF sinyallerinde enterferans (girişim) sorunu yaşanmadığını varsaymak."
+      ],
+      "realWorldExample": "Yeni yapılan bir villanın aydınlatma ve panjur hatları W otomat panosunda kablolu KNX BUS hattıyla kurulurken, sonradan bahçe kulübesine eklenen hareket sensörü ve akıllı priz Wi-Fi/RF ağ geçidi üzerinden sisteme karma yapı olarak dâhil edilir.",
+      "textDiagram": "  [230V AC Pano] ---> [KNX Güç Kaynağı (29-30V DC)] ---> (KNX BUS 2x2x0,8)\n                                                               |\n          +----------------------------------------------------+--------------------+\n          | (Kablolu Omurga)                                   | (Ağ Geçidi)        |\n     [KNX Anahtar]  [Dim Aktüatör]                     [KNX-IP / Wi-Fi GW]     [Panjur Akt.]\n                                                               |\n                                                        ~ ~ ~ RF/Wi-Fi ~ ~ ~\n                                                               |\n                                                    [Kablosuz Sensör / Priz]"
+    },
+    {
+      "heading": "KNX (KONNEX) Standardı, İletim Ortamları ve Topoloji",
+      "coreIdea": "KNX, ISO/IEC 14543 uluslararası standardına dayanan, 500'ü aşkın üreticinin cihazlarını ETS yazılımıyla tek bir açık protokol altında haberleştiren merkeziyetsiz kablolu/karma bina otomasyon standardıdır.",
+      "detailedExplanation": "KNX (EIB, EHS ve BatiBUS standartlarının birleşimiyle doğan KONNEX), bina otomasyonunda dünya çapında kabul görmüş açık kaynaklı bir standarttır. KNX'te merkezi bir sunucuya bağımlılık yoktur; her sensör ve aktüatör kendi mikroişlemcisine sahiptir. Böylece bir anahtar arızalansa dahi diğer tüm hatlar çalışmayı sürdürür. KNX dört farklı fiziksel iletim ortamını destekler: (1) KNX TP (Twisted Pair): 2x2x0,8 mm² yeşil dış kılıflı bükümlü çift kablo üzerinden hem ~29–30 V DC besleme hem 9600 bps veri taşır (kırmızı +, siyah - klemens; sarı/beyaz yedek çift). (2) KNX PL (Power Line): Enerji hattı ile veri hattını aynı 230 V şebeke kablosu üzerinden aktarır. (3) KNX RF: 868 MHz bandında radyo frekansı ile kablosuz haberleşir. (4) KNX IP (Ethernet): Mevcut LAN/Ethernet ağı üzerinden yüksek hızlı omurga ve uzaktan erişim sağlar. KNX topolojisi hiyerarşik yapıdadır: Bir hatta (line) en fazla 64 cihaz (hat tekrarlayıcı ile 256'ya kadar), bir bölgede (area) en fazla 15 hat ve bir sistemde en fazla 15 bölge yer alır. Her cihazın fiziksel adresi 'Bölge.Hat.Cihaz' (ör. 1.1.5) formatında tanımlanır; işlevsel bağlantılar ise 'Ana/Orta/Alt' (ör. 1/0/1) şeklindeki grup adresleriyle ETS (Engineering Tool Software) yazılımında kurulur.",
+      "bulletPoints": [
+        "KNX açık standarttır; farklı markaların KNX sertifikalı ürünleri ETS yazılımıyla sorunsuz birlikte çalışır.",
+        "KNX TP'de 2x2x0,8 mm² kablonun kırmızı (+) ve siyah (-) uçları BUS klemenslerine bağlanır; şebeke 230 V gücüyle ayrı kesitte çekilir.",
+        "KNX PL (Power Line), enerji ve veri iletimini aynı şebeke kablosu üzerinden gerçekleştiren KNX ortamıdır.",
+        "Fiziksel adres 'Bölge.Hat.Cihaz' (ör. 1.1.12), grup adresi ise 'Ana/Orta/Alt' (ör. 0/1/1) yapısındadır.",
+        "Avantajları: Geniş üretici yelpazesi, düşük bakım, merkeziyetsiz yüksek güvenilirlik; dezavantajı ise kendine özgü BUS kablolama ve ilk yatırım maliyetidir."
+      ],
+      "examTip": "'Enerji hatları ve data hatlarını aynı kablo üzerinden aktaran KNX standardı hangisidir?' sorusunun kesin cevabı 'KNX PL' (Power Line); kendine has kablolama gerektirmesi ise KNX standardının temel dezavantajıdır.",
+      "commonMistakes": [
+        "KNX BUS klemenslerinde kırmızı (+) ve siyah (-) polariteyi ters bağlamak veya 230 V şebeke fazını yanlışlıkla 30 V DC BUS hattına vermek.",
+        "KNX TP ile KNX PL kavramlarını karıştırmak (TP ayrı yeşil bükümlü çift kablo, PL ise mevcut elektrik şebekesi kablosudur)."
+      ],
+      "realWorldExample": "Atölye panosunda 35 mm W otomat rayı üzerine yan yana monte edilen 320 mA KNX güç kaynağı, 4 kanallı dim aktüatör ve KNX IP arabirimi yalnızca kırmızı-siyah 2x2x0,8 mm² BUS kablosuyla paralel bağlanır; 230 V AC faz-nötr yalnızca güç kaynağı girişine ve aktüatör yük kontaklarına girilir.",
+      "textDiagram": "                   [ OMURGA HATTI (Backbone Line) ]\n                   /                              \\\n          [Bölge Bağlayıcı 1.0.0]          [Bölge Bağlayıcı 2.0.0]\n                 | (Ana Hat 1.0)                  | (Ana Hat 2.0)\n         +-------+-------+                +-------+-------+\n         |               |                |               |\n    [Hat Bağ. 1.1.0] [Hat Bağ. 1.2.0]   [Hat 2.1]       [Hat 2.2]\n         | (Hat 1.1: maks. 64 cihaz)\n    +----+----+----+----+\n    |         |         |\n [PSU]   [Anahtar]  [Aktüatör]\n         (1.1.1)     (1.1.2)   <-- Fiziksel Adres: Bölge.Hat.Cihaz"
+    },
+    {
+      "heading": "Kablosuz Standartlar: ZigBee, Z-Wave, Bluetooth ve Wi-Fi",
+      "coreIdea": "Kablosuz akıllı ev standartları; çalışma frekansı, enerji tüketimi, ağ topolojisi, maksimum cihaz sayısı ve menzil bakımından farklı kullanım senaryolarına göre seçilir.",
+      "detailedExplanation": "Kablosuz akıllı ev kurulumlarında dört temel standart öne çıkar: (1) ZigBee (IEEE 802.15.4): 2,4 GHz bandında (bölgesel olarak 868/915 MHz) çalışır. En büyük avantajı çok düşük enerji tüketimidir; bu sayede pilli sensörler yıllarca çalışabilir. Yıldız (Star), Ağaç (Tree) ve Örgü (Mesh) topolojilerini destekler; kapalı/açık ortama bağlı olarak düğümler arası yaklaşık 10–60 m (açık alanda daha fazla) mesafe sunar ve tek bir ağda 65.000'e kadar düğüm adreslenebilir. (2) Z-Wave: 868 MHz (Avrupa) / 908 MHz (ABD) gibi sub-GHz bandında çalıştığı için 2,4 GHz'deki Wi-Fi sinyalleriyle çakışmaz. Örgü (Mesh) topoloji kullanır; tek bir Z-Wave ağı toplam 232 cihaz ile sınırlıdır ve tekrarlayıcı atlamalarıyla toplam kapsama mesafesi 550 metreye kadar ulaşabilir. (3) Bluetooth (IEEE 802.15.1 / BLE): 2,4 GHz ISM bandında kısa mesafeli (genellikle 10–30 m), düşük frekans/güç profilli, uzun pil ömürlü (BLE) ve doğrudan cep telefonuyla eşleşebilme esnekliği sunan protokoldür. (4) Wi-Fi (IEEE 802.11): 2,4 GHz ve 5 GHz bantlarında yüksek veri hızı sunar; IP kameralar ve doğrudan modeme bağlanan akıllı prizler için idealdir ancak enerji tüketimi ZigBee/Z-Wave'e kıyasla yüksektir ve çok sayıda cihaz bağlandığında ev modemini meşgul eder.",
+      "bulletPoints": [
+        "ZigBee standardının en büyük avantajı düşük enerji tüketimidir; Yıldız, Ağaç ve Örgü (Mesh) topolojilerini destekler.",
+        "Z-Wave ağı toplam 232 cihazla sınırlıdır; 868/908 MHz bandında çalıştığından Wi-Fi ile frekans çakışması yaşamaz ve atlamalı menzili 550 metreye çıkabilir.",
+        "Bluetooth (özellikle BLE) uzun pil ömrü ve farklı mobil cihazlara doğrudan bağlanabilme esnekliği sağlar.",
+        "Wi-Fi yüksek bant genişliğiyle video/ses aktarımı için uygundur ancak pil ömrü kısa ve modem yükü fazladır.",
+        "Çok sayıda sensör içeren büyük evlerde modemi yormamak için kendi iç örgü ağını kuran ZigBee veya Z-Wave tercih edilir."
+      ],
+      "examTip": "Sayısal değerleri karıştırma: ZigBee'nin temel avantajı = düşük enerji tüketimi (düğüm arası ~60 m), Z-Wave cihaz limiti = 232 cihaz (toplam kapsama 550 m'ye kadar), ZigBee destekli topolojiler = Yıldız (Star), Ağaç (Tree), Örgü (Mesh).",
+      "commonMistakes": [
+        "Z-Wave cihaz sınırı olan 232 sayısını RS485 cihaz sınırı olan 256 ile karıştırmak.",
+        "Wi-Fi'nin düşük güç tüketimli pilli sensörler için ZigBee'den daha verimli olduğunu düşünmek."
+      ],
+      "realWorldExample": "Bir dairede 25 adet pille çalışan kapı-pencere sensörü ve hareket dedektörü 2 yıl pil ömrü için ZigBee/Z-Wave örgü ağıyla kontrolcüye bağlanırken, saniyede megabitlerce video taşıyan 2 adet güvenlik kamerası Wi-Fi veya Ethernet üzerinden ağa bağlanır.",
+      "textDiagram": "  [Standart]  | Frekans       | Güç Tüketimi | Topoloji           | Tipik Sınır/Özellik\n  ------------+---------------+--------------+--------------------+---------------------------\n  ZigBee      | 2,4 GHz       | Çok Düşük    | Yıldız/Ağaç/Mesh   | ~60 m düğüm, 65.000+ düğüm\n  Z-Wave      | 868/908 MHz   | Çok Düşük    | Mesh (Örgü)        | Maks. 232 cihaz, ~550 m ağ\n  Bluetooth   | 2,4 GHz       | Düşük (BLE)  | Piconet/Mesh       | Kısa mesafe, doğrudan eşleşme\n  Wi-Fi       | 2,4 / 5 GHz   | Yüksek       | Yıldız (AP/Modem)  | Yüksek hız, kamera/priz"
+    },
+    {
+      "heading": "Akıllı Ev Donanımları, BUS Protokolleri ve Seri Haberleşme",
+      "coreIdea": "Akıllı ev mimarisi; merkez sunucu, sistem kontrolcüsü, güç kaynağı, dokunmatik panel, web arayüzü ve açık/kapalı BUS haberleşme protokollerinin eş güdümlü çalışmasına dayanır.",
+      "detailedExplanation": "Bir akıllı evin yazılım ve donanım omurgası beş temel bileşenden oluşur: (1) Sistem Kontrolcüsü (Merkezi Beyin): Tüm sensör ve modüllerden gelen verileri toplayıp işleyen, senaryoları çalıştıran ve aktüatörlere komut gönderen ana kontrol birimidir. (2) Merkez Sunucu: Akıllı ev üreticisi tarafından 7/24 aktif tutulan, internet bağlantılı özel bilgisayardır; web arayüzünden veya mobil uygulamadan yapılan her değişiklik sistem kontrolcüsü aracılığıyla anlık olarak merkez sunucuya iletilir. (3) Web Arayüzü: Kullanıcının tarayıcı veya uygulama üzerinden cihazları yönetmesini ve senaryo kurmasını sağlayan görsel yönetim katmanıdır. (4) Güç Kaynağı: BUS hattı ve kontrol elektroniği için kararlı DC gerilim (ör. KNX için 29–30 V DC / 320–640 mA veya özgün sistemlerde 24 V DC / 12 V DC) üretir. (5) Dokunmatik Ekran: Duvara gömülü veya taşınabilir yapıda yerel kumanda ve izleme sağlar. Endüstriyel ve bina otomasyonunda kullanılan seri/BUS protokollerinde ise RS232 maksimum 20 kbps hızla yalnızca iki cihaz arasında noktadan noktaya haberleşirken, diferansiyel hat kullanan RS485 yüksek giriş dirençli sürücülerle 256 adede kadar cihazı tek hatta bağlayabilir. Robert Bosch tarafından geliştirilen CANBus birden çok kablo yerine tek bir veri yolu üzerinden güvenilir transfer sağlar. Farklı üreticilerin aynı işlevli cihazlarının markadan bağımsız haberleşmesine 'Açık Sistem Haberleşme Protokolü' (KNX, Modbus), yalnızca aynı markanın cihazlarıyla çalışmasına ise 'Kapalı Sistem Haberleşme Protokolü' denir.",
+      "bulletPoints": [
+        "Sistem kontrolcüsü tüm saha elemanlarından veri toplar; merkez sunucu üretici tarafında sürekli çalışan bulut/internet sunucusudur.",
+        "RS232 en fazla 20 kbps hızında yalnızca 2 cihaz arasında; RS485 ise yüksek giriş direnciyle 256 adede kadar cihaz arasında haberleşme sağlar.",
+        "CANBus protokolü Robert Bosch tarafından birden çok kablo yerine tek veri hattıyla haberleşme için geliştirilmiştir.",
+        "Açık sistem protokolleri (KNX vb.) marka bağımsız birlikte çalışabilirlik sunarken, kapalı sistemler tek üreticiye bağlıdır.",
+        "PLC tabanlı bina otomasyon sistemleri özellikle ticari binalar, hastaneler ve büyük sitelerde yüksek dayanıklılık için tercih edilir."
+      ],
+      "examTip": "Dikkat: 'Üretici tarafından aktif tutulan, sürekli çalışan internet bağlantılı özel bilgisayar' = Merkez Sunucu; 'tüm sistem elemanlarından veriyi toplayan ev içi donanım' = Sistem Kontrolcüsü. RS232 = 20 kbps / 2 cihaz, RS485 = 256 cihaz, CANBus = Robert Bosch.",
+      "commonMistakes": [
+        "Evdeki 'Sistem Kontrolcüsü' ile üreticinin bulutundaki 'Merkez Sunucu'yu birbirine karıştırmak.",
+        "RS232 ile çoklu cihaz ağı kurulabileceğini sanmak (RS232 yalnızca iki cihaz arası noktadan noktayadır)."
+      ],
+      "realWorldExample": "Kullanıcı iş yerinden telefonundaki web arayüzüne girip evdeki salon lambasını kapattığında komut önce üreticinin merkez sunucusuna, oradan evin internet modemi üzerinden sistem kontrolcüsüne, kontrolcüden de BUS hattıyla ilgili röle aktüatörüne ulaşır.",
+      "textDiagram": "  [Kullanıcı Web/Mobil] <==İnternet==> [Merkez Sunucu (Üretici 7/24)]\n                                                    ||\n                                              [Ev Modemi]\n                                                    ||\n  [Dokunmatik Panel] <---> [SİSTEM KONTROLCÜSÜ] <---+--- [DC Güç Kaynağı]\n                                 |  (BUS / RS485 / KNX)\n                 +---------------+---------------+\n                 v                               v\n         [Sensörler/Anahtarlar]          [Aktüatörler/Röleler]"
+    },
+    {
+      "heading": "Lider-Aktör (Master-Slave), Kimlik (IP/MAC) ve Senaryo Oluşturma",
+      "coreIdea": "Akıllı ev haberleşmesinde komut başlatan 'lider' ve komutu uygulayan 'aktör (slave)' rolleri, cihazların IP/MAC kimlikleri üzerinden tanımlanır ve ETS veya kablosuz yazılımlarda senaryolara dönüştürülür.",
+      "detailedExplanation": "Bir otomasyon ağında hangi cihazın emir vereceği, hangisinin emri uygulayacağı ve veri paketlerinin kime gideceği net kurallara bağlıdır. 'Lider (Master)' cihaz, sistem üzerindeki diğer cihazlara veri gönderip alan ve onları kontrol edebilen birimdir (örneğin kontrol paneli veya programlanabilir anahtar). 'Aktör (Slave/Aktüatör)' ise lider cihazdan gelen komutları fiziksel bir eyleme (röle çekme, motor sürme, lamba dimleme) dönüştüren yürütücü birimdir. Yeni bir modülün sisteme tanıtılıp adres ve parametrelerinin kaydedilmesi 'Öğrenme (Inclusion/Learning)' sürecidir. Ağ tabanlı akıllı evlerde her cihaz iki temel kimlik (ID) taşır: (1) IP Adresi: İnternet veya yerel ağa bağlanan cihazların mantıksal/sanal adresidir (ör. 192.168.1.50) ve ağa göre değişebilir. (2) MAC Adresi: Üretici tarafından cihazın ağ kartına fabrikada kalıcı olarak işlenen benzersiz 48 bitlik (6 bayt onaltılık, ör. A4:5E:60:C8:12:3F) fiziksel donanım adresidir. 'Senaryo oluşturma' ise belirli şartlar (zaman, sensör tetiği, hava durumu, tek tuş) gerçekleştiğinde kullanıcının yerine birden fazla cihazın sıralı veya eş zamanlı olarak otomatik işlem yürütmesinin programlanmasıdır. Örneğin bir KNX projesinde 2 tuşlu komütatör anahtarın 1. tuşu yalnızca L1 lambasını yakacak veya hem L1 hem L2 lambasını tek tıkla yönetecek şekilde ETS yazılımında grup adresleriyle ilişkilendirilip cihaza yüklenebilir.",
+      "bulletPoints": [
+        "Lider (Master) cihaz veri gönderip alarak diğer elemanları yönetir; Aktör (Slave) gelen komutu fiziksel çıkışa dönüştürür.",
+        "IP adresi ağdaki sanal/mantıksal adrestir; MAC adresi cihazın donanımına kalıcı yazılan benzersiz fiziksel kimliktir.",
+        "Öğrenme (eşleştirme) aşamasında kontrolcü, yeni eklenen cihazın kimliğini ve kanal özelliklerini belleğine kaydeder.",
+        "Senaryo, önceden tanımlanan koşullar (zaman, ortam verisi, tuş komutu) oluştuğunda sistemin kullanıcı yerine işlemi otomatik yapmasıdır.",
+        "Kablolu KNX sistemlerinde ETS yazılımı ile bina-kat-oda ağacı kurulur, cihazlar adreslenir, grup adresleri bağlanır ve program indirilir."
+      ],
+      "examTip": "'İnternete bağlanan cihazların sanal adreslerini tanımlar' = IP adresi; 'diğer cihazlara veri gönderip alan ve onları kontrol eden cihaz' = Lider cihaz; 'belirli şartlar oluştuğunda işlemin otomatik yapılması' = Senaryo oluşturma.",
+      "commonMistakes": [
+        "MAC adresinin ağ değişince değiştiğini sanmak (değişen IP adresidir, MAC donanıma sabittir).",
+        "ETS yazılımında grup adreslerini oluşturup anahtar ve aktüatör kanallarına ilişkilendirmeden cihazların haberleşmesini beklemek."
+      ],
+      "realWorldExample": "Atölye uygulamasında KNX komütatör anahtarın 1 numaralı tuşu ETS'de '1/0/1 Salon L1+L2' grup adresine, 4 kanallı dim aktüatörün hem A hem B kanalı da aynı '1/0/1' grup adresine bağlanarak tek tuşla iki lambanın aynı anda kontrol edilmesi sağlanır.",
+      "textDiagram": "  [Lider: Komütatör Anahtar (1.1.1)]          [Aktör: 4CH Aktüatör (1.1.2)]\n     Tuş 1 ---> Grup Adresi: 1/0/1  ========> Kanal A (L1) + Kanal B (L2)\n     Tuş 2 ---> Grup Adresi: 1/0/2  ========> Sadece Kanal B (L2)\n\n  [Ağ Kimliği]  IP Adresi  : 192.168.1.25  (Sanal / Ağda atanır)\n                MAC Adresi : 00:1A:2B:3C:4D:5E (Fiziksel / Fabrikada sabit)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Akıllı Ev Sistemi",
+      "definition": "Aydınlatma, güvenlik, iklimlendirme, perde-panjur ve enerji yönetimi gibi bağımsız ev sistemlerinin tek bir merkezden senaryolara ve uzaktan erişime dayalı yönetildiği otomasyon yapısı.",
+      "note": "Konfor, güvenlik ve enerji tasarrufunu bir arada sunar."
+    },
+    {
+      "term": "KNX (KONNEX)",
+      "definition": "Farklı üreticilere ait bina otomasyon cihazlarının ETS yazılımı üzerinden marka bağımsız haberleşmesini sağlayan açık uluslararası otomasyon standardı.",
+      "note": "TP, PL, RF ve IP iletim ortamlarını destekler."
+    },
+    {
+      "term": "KNX PL (Power Line)",
+      "definition": "Elektrik enerjisi ile veri (data) sinyallerini aynı 230 V şebeke kablosu üzerinden ileten KNX haberleşme ortamı.",
+      "note": "Ek BUS kablosu çekilemeyen binalarda tercih edilir."
+    },
+    {
+      "term": "ZigBee",
+      "definition": "IEEE 802.15.4 tabanlı, çok düşük enerji tüketimi ile öne çıkan; Yıldız, Ağaç ve Örgü (Mesh) topolojilerini destekleyen kablosuz akıllı ev standardı.",
+      "note": "Düğüm arası tipik mesafe yaklaşık 60 metreye kadar ulaşır."
+    },
+    {
+      "term": "Z-Wave",
+      "definition": "Sub-GHz (Avrupa'da 868 MHz) bandında çalışan, tek ağda maksimum 232 cihaz destekleyen ve örgü topolojiyle 550 metreye kadar kapsama sunabilen kablosuz protokol.",
+      "note": "2,4 GHz Wi-Fi sinyalleriyle frekans çakışması yaşamaz."
+    },
+    {
+      "term": "Sistem Kontrolcüsü",
+      "definition": "Akıllı evdeki tüm sensör ve anahtarlardan gelen verileri toplayıp işleyen ve aktüatörlere komut gönderen ev içi merkezi donanım.",
+      "note": "Merkez sunucuyla internet üzerinden veri alışverişi yapar."
+    },
+    {
+      "term": "Merkez Sunucu",
+      "definition": "Akıllı ev üreticisi tarafından sürekli aktif tutulan, uzaktan erişim ve bulut senkronizasyonunu yöneten internet bağlantılı özel bilgisayar.",
+      "note": "Web arayüzü değişiklikleri kontrolcü üzerinden buraya aktarılır."
+    },
+    {
+      "term": "Karma (Hibrit) Sistem",
+      "definition": "Hem kablolu (ör. KNX) hem de kablosuz (ör. Wi-Fi, RF, ZigBee) otomasyon bileşenlerinin aynı akıllı ev projesinde birlikte kullanıldığı yapı.",
+      "note": "Mevcut kablolu omurgaya sonradan kablosuz sensör eklenmesini kolaylaştırır."
+    },
+    {
+      "term": "Açık Sistem Haberleşme Protokolü",
+      "definition": "Farklı üreticilere ait aynı işlevli cihazların markadan bağımsız olarak tek ağda haberleşmesine imkân veren standart protokol yapısı.",
+      "note": "KNX ve Modbus en bilinen örnekleridir."
+    },
+    {
+      "term": "Lider Cihaz (Master) ve Aktör (Slave)",
+      "definition": "Lider cihaz ağdaki diğer elemanlara veri gönderip alarak onları kontrol eden birim; aktör ise gelen komutları röle, dimmer veya motor çıkışı olarak uygulayan yürütücü birimdir.",
+      "note": "Senaryo akışı liderden aktöre doğru tetiklenir."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Enerji hatları ve veri (data) hatlarını aynı kablo üzerinden aktaran KNX iletim ortamı hangisidir?",
+      "back": "KNX PL (Power Line).",
+      "hint": "Power Line = Enerji Hattı",
+      "tag": "KNX"
+    },
+    {
+      "front": "ZigBee kablosuz standardının en büyük avantajı nedir ve hangi ağ topolojilerini destekler?",
+      "back": "En büyük avantajı çok düşük enerji tüketimidir; Yıldız (Star), Ağaç (Tree) ve Örgü (Mesh) topolojilerini destekler.",
+      "hint": "Pilli sensörlerin yıllarca çalışmasını sağlar.",
+      "tag": "Kablosuz Standartlar"
+    },
+    {
+      "front": "Bir Z-Wave ağı toplam kaç cihazla sınırlıdır ve maksimum kapsama mesafesi yaklaşık kaç metredir?",
+      "back": "Toplam 232 cihazla sınırlıdır; örgü atlamalarıyla yaklaşık 550 metreye kadar çıkabilir.",
+      "hint": "ZigBee'de cihaz arası ~60 m iken Z-Wave ağı çok daha geniş menzile uzanır.",
+      "tag": "Kablosuz Standartlar"
+    },
+    {
+      "front": "RS232 ile RS485 seri haberleşme standartları arasındaki temel fark nedir?",
+      "back": "RS232 maksimum 20 kbps hızla yalnızca 2 cihaz arasında haberleşir; RS485 ise yüksek giriş direnciyle 256 adede kadar cihazı tek hatta bağlayabilir.",
+      "hint": "Biri noktadan noktaya, diğeri çok noktalı BUS hattıdır.",
+      "tag": "BUS ve Seri İletişim"
+    },
+    {
+      "front": "Robert Bosch tarafından birden çok kablo yerine tek veri hattıyla haberleşme için geliştirilen protokol hangisidir?",
+      "back": "CANBus protokolü.",
+      "hint": "Otomotiv ve bina otomasyonunda yaygın kullanılır.",
+      "tag": "BUS Protokolleri"
+    },
+    {
+      "front": "IP adresi ile MAC adresi arasındaki fark nedir?",
+      "back": "IP adresi internete/ağa bağlanan cihazların sanal (mantıksal) adresidir; MAC adresi cihazın ağ donanımına fabrikada kalıcı yazılan benzersiz fiziksel kimliğidir.",
+      "hint": "Biri yazılımla/ağla değişir, diğeri donanıma sabittir.",
+      "tag": "Ağ Kimlikleri"
+    },
+    {
+      "front": "KNX BUS kablosu neden bükümlü çift (2x2x0,8 mm²) yapıda üretilir ve hangi renk uçlar kullanılır?",
+      "back": "Dış elektromanyetik parazitlerin (enterferansın) veri sinyaline etkisini azaltmak için bükümlü üretilir; ana BUS hattında kırmızı (+) ve siyah (-) iletkenler kullanılır.",
+      "hint": "KNX klemens renklerini hatırla.",
+      "tag": "KNX Montaj"
+    },
+    {
+      "front": "Akıllı ev üreticisi tarafından 7/24 aktif tutulan internet bağlantılı özel bilgisayar ile ev içindeki veri toplayıcı birim hangileridir?",
+      "back": "Üretici tarafındaki özel bilgisayar 'Merkez Sunucu', ev içindeki tüm elemanlardan veri toplayan donanım ise 'Sistem Kontrolcüsü'dür.",
+      "hint": "Web arayüzü değişiklikleri kontrolcü üzerinden sunucuya gider.",
+      "tag": "Donanım Mimarisi"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Site yönetimi tarafından gönderilen duyuru, ilan ve anketlere akıllı ev sistemi üzerinden cevap verilebilir.",
+      "isTrue": true,
+      "explanation": "Site yönetimi entegrasyonu akıllı ev uygulama alanlarından biridir; sakinler daire içi panel veya uygulama üzerinden duyuruları görüp anketlere yanıt verebilir."
+    },
+    {
+      "statement": "Akıllı ev sistemlerinde cihazların ev dışından uzaktan kontrolü yapılamaz.",
+      "isTrue": false,
+      "explanation": "Akıllı ev sistemlerinin temel özelliklerinden biri internet bağlantısı üzerinden telefon, tablet veya bilgisayarla mesafe sınırı olmadan uzaktan izleme ve kontroldür."
+    },
+    {
+      "statement": "RF (Radyo Frekans) tabanlı akıllı ev sistemlerinde aynı veya yakın frekanslardaki cihazlardan kaynaklanan enterferans (girişim) sorunları yaşanabilir.",
+      "isTrue": true,
+      "explanation": "Kablosuz RF haberleşmesi açık ortamda yayıldığı için çevredeki diğer vericilerden, metal engellerden ve elektromanyetik gürültüden etkilenerek enterferans yaşayabilir."
+    },
+    {
+      "statement": "Radar iniş sistemlerinde kullanılan RF frekans aralığı 3–30 kHz (VLF) arasındadır.",
+      "isTrue": false,
+      "explanation": "3–30 kHz çok düşük frekans (VLF) bandıdır; radar ve iniş sistemleri çok daha yüksek frekans (GHz/SHF) bantlarında çalışır."
+    },
+    {
+      "statement": "KNX standardı açık sistem haberleşme protokolü olduğu için farklı üreticilerin KNX sertifikalı cihazları aynı projede birlikte çalışabilir.",
+      "isTrue": true,
+      "explanation": "Açık protokol yapısı sayesinde farklı markaların KNX ürünleri ETS yazılımında tek proje altında adreslenip grup adresleriyle eşleştirilebilir."
+    },
+    {
+      "statement": "KNX sisteminde 230 V şebeke güç kablosu ile KNX BUS veri kablosu aynı kesit ve aynı klemenslere bağlanır.",
+      "isTrue": false,
+      "explanation": "KNX BUS hattı yaklaşık 30 V DC ve düşük akım taşıdığı için 2x2x0,8 mm² kablo ile kırmızı-siyah BUS klemenslerine; 230 V şebeke ise en az 1,5 mm² güç kablosuyla ayrı güç/röle klemenslerine bağlanır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Tüm bağımsız sistemlerin tek bir noktadan kontrol edilerek konforun, güvenliğin ve enerji tasarrufunun artırılmasını sağlayan yapıya ____ denir.",
+      "answer": "akıllı ev sistemi",
+      "acceptableAnswers": ["Akıllı ev sistemi", "akıllı ev sistemleri", "Akıllı ev sistemleri"],
+      "hint": "Ünitenin ana başlığındaki temel kavram.",
+      "explanation": "Akıllı ev sistemleri aydınlatma, iklimlendirme, güvenlik ve medya gibi bağımsız sistemleri tek merkezde birleştirir."
+    },
+    {
+      "prompt": "Maksimum 20 kbps veri iletim hızında sadece iki cihaz arasında noktadan noktaya haberleşmeyi sağlayan seri haberleşme standardı ____ olarak adlandırılır.",
+      "answer": "RS232",
+      "acceptableAnswers": ["RS-232", "rs232", "rs-232"],
+      "hint": "RS485'ten daha eski, yalnızca 2 cihazlı seri port standardı.",
+      "explanation": "RS232 en fazla 20 kbps hızla iki cihaz arasında seri iletişim kurar; çoklu cihaz ağı için RS485 kullanılır."
+    },
+    {
+      "prompt": "Bir Z-Wave kablosuz akıllı ev ağı toplam en fazla ____ adet cihazla sınırlıdır.",
+      "answer": "232",
+      "acceptableAnswers": ["232 adet"],
+      "hint": "256'dan küçük, 230'dan büyük bir tam sayı.",
+      "explanation": "Z-Wave protokolü tek bir ağ kontrolcüsü altında en fazla 232 düğüm (cihaz) adreslenmesine izin verir."
+    },
+    {
+      "prompt": "Hem kablolu hem de kablosuz akıllı ev cihazlarının bir arada kullanıldığı otomasyon yapılarına ____ denir.",
+      "answer": "karma sistemler",
+      "acceptableAnswers": ["Karma sistemler", "karma sistem", "Karma sistem", "hibrit sistem"],
+      "hint": "İki farklı altyapıyı birleştiren sistem türü.",
+      "explanation": "Karma (hibrit) sistemler kablolu BUS omurgası ile kablosuz RF/Wi-Fi modüllerini tek senaryoda birleştirir."
+    },
+    {
+      "prompt": "Akıllı ev sisteminde belirli şartlar (zaman, sensör, hava durumu) oluştuğunda bir dizi işlemin kullanıcı yerine sistem tarafından otomatik yürütülmesine ____ oluşturma denir.",
+      "answer": "senaryo",
+      "acceptableAnswers": ["Senaryo"],
+      "hint": "Örneğin 'Evden Ayrılma' veya 'İyi Geceler' kurgusu.",
+      "explanation": "Senaryolar kullanıcının belirlediği koşullara göre birden fazla cihazın otomatik ve eş güdümlü çalışmasını sağlar."
+    },
+    {
+      "prompt": "Farklı üreticilere ait aynı işlevli cihazların markadan bağımsız olarak haberleşmesine olanak tanıyan yapıya ____ denir.",
+      "answer": "açık sistem haberleşme protokolü",
+      "acceptableAnswers": ["Açık sistem haberleşme protokolü", "açık protokol", "Açık sistem protokolü"],
+      "hint": "Kapalı sistemin zıttı; KNX bunun en yaygın örneğidir.",
+      "explanation": "Açık sistem haberleşme protokolleri tek üretici bağımlılığını ortadan kaldırarak farklı marka cihazların birlikte çalışmasını sağlar."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "KNX PL", "right": "Enerji ve veriyi aynı 230 V şebeke hattından iletir", "hint": "Power Line" },
+    { "left": "ZigBee", "right": "Çok düşük enerji tüketimi ve Yıldız/Ağaç/Mesh topoloji", "hint": "IEEE 802.15.4" },
+    { "left": "Z-Wave", "right": "868 MHz bandında maks. 232 cihazlı örgü ağ", "hint": "Wi-Fi ile çakışmaz" },
+    { "left": "CANBus", "right": "Robert Bosch tarafından geliştirilen tek hatlı BUS protokolü", "hint": "Çok kablo yerine tek hat" },
+    { "left": "RS485", "right": "Yüksek giriş direnciyle 256 adede kadar cihaz bağlanabilen seri hat", "hint": "Diferansiyel veri yolu" },
+    { "left": "Merkez Sunucu", "right": "Üreticinin 7/24 aktif tuttuğu internet bağlantılı bulut bilgisayarı", "hint": "Uzaktan erişim köprüsü" },
+    { "left": "IP Adresi", "right": "İnternet veya yerel ağa bağlanan cihazın sanal kimlik adresi", "hint": "Örn. 192.168.1.10" }
+  ],
+  "quickCheck": [
+    {
+      "question": "Akıllı ev sistemi üreticisi tarafından sürekli aktif tutulan ve web arayüzünden yapılan değişikliklerin sistem kontrolcüsü aracılığıyla anlık aktarıldığı internet bağlantılı özel bilgisayar aşağıdakilerden hangisidir?",
+      "options": ["Sistem kontrolcüsü", "Merkez sunucu", "KNX güç kaynağı", "Senaryo anahtarı"],
+      "correctIndex": 1,
+      "explanation": "Merkez sunucu üretici tarafında 7/24 çalışan internet bağlantılı özel bilgisayardır; evdeki sistem kontrolcüsü tüm durum değişikliklerini buraya aktarır."
+    },
+    {
+      "question": "Enerji hatları ile veri (data) hatlarını aynı kablo üzerinden aktaran KNX iletim standardı aşağıdakilerden hangisidir?",
+      "options": ["KNX TP", "KNX PL", "KNX RF", "KNX IP"],
+      "correctIndex": 1,
+      "explanation": "KNX PL (Power Line) mevcut elektrik şebeke kablolarını hem güç hem veri aktarımı için kullanır. TP ayrı bükümlü çift kablo, RF radyo frekansı, IP ise Ethernet ortamıdır."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi kablolu akıllı ev iletişim teknolojilerinden biri değildir?",
+      "options": ["KNX", "Ethernet", "X10", "ZigBee"],
+      "correctIndex": 3,
+      "explanation": "KNX, Ethernet, X10 ve UPB kablolu iletişim teknolojileridir. ZigBee ise IEEE 802.15.4 tabanlı kablosuz bir iletişim standardıdır."
+    },
+    {
+      "question": "Radyo frekansı (RF) ile haberleşen kablosuz akıllı ev sinyalleri için en ideal yayılım ortamı aşağıdakilerden hangisidir?",
+      "options": ["Yoğun şehir merkezi", "Engebeli ve dağlık arazi", "Engelsiz düz arazi", "Metal bölmeli kapalı bodrum"],
+      "correctIndex": 2,
+      "explanation": "Binalar, dağlar, ormanlık alanlar ve metal yüzeyler RF dalgalarını soğurur veya yansıtır; en verimli ve uzun menzilli yayılım engelsiz düz arazide gerçekleşir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi KNX sisteminin dezavantajlarından biridir?",
+      "options": ["Açık kaynaklı ve marka bağımsız olması", "Geniş üretici ve ürün yelpazesi sunması", "Kendine has BUS kablolama ve ilk kurulum maliyeti", "Az bakım gerektirmesi"],
+      "correctIndex": 2,
+      "explanation": "KNX; açık standart olması, geniş ürün yelpazesi ve düşük bakım ihtiyacı gibi büyük avantajlara sahiptir; ancak özel BUS kablolama ve yüksek ilk yatırım maliyeti temel dezavantajıdır."
+    },
+    {
+      "question": "İnternete veya yerel ağa bağlanan bir akıllı ev cihazının sanal ağ adresini tanımlayan kavram aşağıdakilerden hangisidir?",
+      "options": ["MAC adresi", "IP adresi", "RS485 adresi", "DALI adresi"],
+      "correctIndex": 1,
+      "explanation": "IP (Internet Protocol) adresi ağa bağlanan cihazların mantıksal/sanal adresini tanımlar. MAC adresi ise ağ kartına fabrikada kalıcı yazılan donanım adresidir."
+    },
+    {
+      "question": "Robert Bosch tarafından birden çok kablo yerine tek bir veri yolu üzerinden güvenilir veri transferi sağlamak amacıyla geliştirilen BUS protokolü hangisidir?",
+      "options": ["CANBus protokolü", "Profibus protokolü", "ZigBee protokolü", "Bluetooth protokolü"],
+      "correctIndex": 0,
+      "explanation": "CANBus (Controller Area Network), Robert Bosch tarafından karmaşık kablo demetlerini azaltıp tek veri hattından yüksek güvenilirlikli haberleşme sağlamak için geliştirilmiştir."
+    },
+    {
+      "question": "ZigBee kablosuz standardının desteklediği ağ topolojilerinden biri aşağıdakilerden hangisidir?",
+      "options": ["Hız topolojisi", "Yıldız (Star) topolojisi", "Dalga topolojisi", "Doğrusal seri port topolojisi"],
+      "correctIndex": 1,
+      "explanation": "ZigBee standardı Yıldız (Star), Ağaç (Tree) ve Örgü (Mesh) ağ topolojilerini destekler."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Atölyede KNX kablolu/karma sistemin W otomat rayına montaj ve BUS kablolama aşamalarını doğru sıraya diziniz.",
+      "items": [
+        "İş sağlığı ve güvenliği önlemlerini alıp W otomat rayını ve anahtar kasasını MDF plakaya sabitle.",
+        "KNX güç kaynağı, dim aktüatör ve KNX IP arabirimini W otomat rayına yerleştir.",
+        "230 V AC faz, nötr ve toprak hatlarını KNX güç kaynağı girişine ve aktüatör yük kontaklarına bağla.",
+        "2x2x0,8 mm² KNX BUS kablosunun kırmızı (+) ve siyah (-) uçlarını tüm KNX cihazların ilgili klemenslerine paralel bağla.",
+        "Bağlantıları kontrol kalemi ve gözle denetledikten sonra sisteme enerji verip ETS üzerinden cihazlara program yükle."
+      ],
+      "explanation": "Önce mekanik ray montajı, ardından enerjisiz ortamda 230 V güç ve 30 V DC BUS kablolaması yapılır; enerji verme ve programlama en son aşamadır."
+    },
+    {
+      "prompt": "ETS yazılımında yeni bir KNX projesinde senaryo oluşturma ve yükleme adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Yeni proje oluştur ve bina, kat, daire, oda hiyerarşisini tanımla.",
+        "Ürün kataloğundan kullanılacak anahtar ve aktüatörleri projeye ekleyip fiziksel adreslerini (ör. 1.1.1, 1.1.2) ata.",
+        "Aktüatör kanallarının ve anahtar tuşlarının çalışma parametrelerini (ON/OFF, Dim vb.) yapılandır.",
+        "Ana, orta ve alt grup adreslerini oluşturarak anahtar ve aktüatör haberleşme nesnelerini aynı grup adresinde ilişkilendir.",
+        "KNX IP veya USB arabirimi üzerinden hazırlanan uygulamayı fiziksel cihazlara indir ve senaryoyu test et."
+      ],
+      "explanation": "KNX programlamada fiziksel yapı ve cihaz parametreleri tanımlanmadan grup adresleri ilişkilendirilemez; indirme işlemi yapılandırma tamamlandıktan sonra yapılır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Mevcut Dairede Duvar Kırmadan Otomasyon Kurulumu",
+      "scenario": "Yeni boyanmış ve içinde oturulan 4+1 bir dairede ev sahibi duvarların kırılmasını istememektedir. Daireye 18 adet pilli kapı-pencere sensörü, 6 adet hareket sensörü, 4 adet akıllı priz ve 2 adet salon lambası kontrol modülü eklenecektir. Evde mevcut bir Wi-Fi modem vardır ancak tüm sensörlerin doğrudan modeme bağlanması durumunda hem pil ömrünün kısalacağından hem de modem trafiğinin kilitleneceğinden endişe edilmektedir.",
+      "question": "Bu senaryo için teknik olarak en uygun iletişim altyapısı seçimi hangisidir?",
+      "options": [
+        "Tüm duvarları kırıp yeni 2x2x0,8 mm² KNX TP kablo tesisatı çekmek",
+        "Tüm 24 pilli sensörü doğrudan 2,4 GHz Wi-Fi modeme bağlamak",
+        "Düşük güç tüketimli ve örgü (Mesh) topolojili ZigBee veya Z-Wave tabanlı kablosuz bir sistem kontrolcüsü kurmak",
+        "Her sensör için RS232 seri port kablosuyla bilgisayara ayrı hat çekmek"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kırma-dökme istenmeyen mevcut konutlarda ve çok sayıda pilli sensör bulunan projelerde kendi örgü (Mesh) ağını kuran, çok düşük enerji tüketen ZigBee veya Z-Wave protokolü hem uzun pil ömrü sağlar hem de ev modemini meşgul etmez."
+    },
+    {
+      "title": "Atölye KNX Panosunda BUS İletişim Kesintisi",
+      "scenario": "12. sınıf öğrencileri atölyede W otomat rayı üzerine KNX güç kaynağı, 4 kanallı aktüatör ve KNX komütatör anahtar monte etmiştir. 230 V enerji verildiğinde KNX güç kaynağının yeşil besleme LED'i yanmakta ancak ETS yazılımı komütatör anahtarı görmemekte ve program yükleme butonuna basıldığında anahtarın kırmızı programlama LED'i hiç yanmamaktadır.",
+      "question": "Bu arızanın en olası nedeni ve ilk kontrol edilmesi gereken nokta nedir?",
+      "options": [
+        "230 V şebeke frekansının 50 Hz yerine 60 Hz olması",
+        "KNX BUS kablosunun kırmızı (+) ve siyah (-) uçlarının anahtar klemensinde ters bağlanması veya kopuk olması",
+        "Duylara takılan LED lambaların gücünün 12 W yerine 9 W olması",
+        "Bilgisayarın MAC adresinin statik olarak değiştirilmemiş olması"
+      ],
+      "correctIndex": 1,
+      "explanation": "KNX cihazları çalışma enerjisini ve haberleşme sinyalini kırmızı (+) / siyah (-) BUS klemensinden alır. Programlama LED'inin hiç yanmaması cihazın 30 V DC BUS beslemesini alamadığını gösterir; ilk olarak BUS kablosunun sürekliliği ve kırmızı-siyah polaritesi kontrol edilir."
+    }
+  ]
+}

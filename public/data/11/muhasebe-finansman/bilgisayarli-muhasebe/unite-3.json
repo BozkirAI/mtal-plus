@@ -1,0 +1,481 @@
+{
+  "id": "11-muhasebe-finansman-bilgisayarli-muhasebe-u3",
+  "grade": 11,
+  "field": "muhasebe-finansman",
+  "fieldName": "Muhasebe ve Finansman",
+  "subject": "Bilgisayarlı Muhasebe",
+  "subjectSlug": "bilgisayarli-muhasebe",
+  "unitNumber": 3,
+  "title": "Muhasebe Paket Programında Kartlar",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Bilgisayarlı Muhasebe 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/BİLGİSAYARLI MUHASEBE 11 (Muhasebe ve Finansman).pdf",
+    "pages": "74-97",
+    "chapter": "3. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Ön Muhasebe Paketi Arayüzü, Firma Seçimi ve KDV Hesaplarının Yüklenmesi",
+      "coreIdea": "Kart tanımlamaları Ön Muhasebe (KOBİ Ticari Yazılım) paketinde yapılır; çalışılacak firma ve dönem 'Firma Seç' menüsünden seçildikten sonra ilk iş olarak KDV hesap kodları sistemden yüklenir.",
+      "detailedExplanation": "İşletmede gerçekleşen mal/hizmet alım-satımları, ödeme, tahsilat ve banka işlemlerinin düzenli izlenebilmesi için kart yapısıyla sınıflandırma yapılması gerekir. Mali Müşavir paketinde açılıp 'Ön Muhasebe ile İlişkilendir' kutusu işaretlenen firmalar için ortak giriş sayfasından 'KOBİ Ticari Yazılım (Ön Muhasebe Paketi)' seçilerek arayüze geçilir. Arayüzün sol dikey menüsünde Cari İşlemleri, Banka İşlemleri, Kasa İşlemleri, Stok / Hizmet İşlemleri, Çek-Senet İşlemleri, Fatura İşlemleri, İrsaliye İşlemleri, Virman Hareketleri, Muhasebe İşlemleri, Firma Seç ve Firma İşlemleri yer alır (Personel İşlemleri Ön Muhasebede değil, Mali Müşavir Paketindedir).\n\nÇalışılacak firma ve dönem 'Firma Seç' ekranından seçilip 'Tamam'a basıldığında firma adı ve dönemi sağ alt köşede görünür. Kart açmaya geçmeden önce Ön Muhasebe kayıtlarının Mali Müşavir paketine doğru entegre olabilmesi için KDV hesap kodları sistemden yüklenir: 'Firma İşlemleri > Firma Seçimi > KDV Hesap Tanımla' yolu izlenir, açılan pencereden kullanılacak 191 İndirilecek KDV ve 391 Hesaplanan KDV (%1, %8, %18) hesapları seçilerek 'Tamam' butonuna tıklanır.",
+      "bulletPoints": [
+        "Ön Muhasebe arayüz menüleri: Cari, Banka, Kasa, Stok/Hizmet, Çek-Senet, Fatura, İrsaliye, Virman, Muhasebe, Firma Seç/İşlemleri.",
+        "Personel (Bordro) İşlemleri Ön Muhasebe paketinde yer almaz, Mali Müşavir paketindedir.",
+        "Çalışılacak firma ve dönem 'Firma Seç' menüsünden belirlenir; sağ altta aktif firma/dönem görünür.",
+        "KDV yükleme yolu: Firma İşlemleri > Firma Seçimi > KDV Hesap Tanımla -> hesapları seç -> Tamam.",
+        "Bu ilk tanımlama, Ön Muhasebedeki faturaların Mali Müşavir paketine KDV'siyle birlikte aktarılmasını sağlar."
+      ],
+      "examTip": "Sınavda 'Ön Muhasebe paketinde yer ALMAYAN menü hangisidir?' sorusunun cevabı 'Personel İşlemleri'dir; çalışılacak firmanın seçildiği menü ise 'Firma İşlemleri' değil 'Firma Seç'tir.",
+      "commonMistakes": [
+        "Çalışılacak aktif firmayı değiştirmek için 'Firma Seç' yerine 'Firma İşlemleri'ne girmek.",
+        "KDV hesaplarını yüklemeden stok ve fatura girişine başlayıp entegrasyonda KDV kodlarının boş kalmasına yol açmak."
+      ],
+      "realWorldExample": "ABC Ticaret işletmesi 2021 yılı ön muhasebe kurulumunda önce 'Firma Seç'ten ABC TİCARET (2021) dönemini seçer; ardından 'Firma İşlemleri > Firma Seçimi > KDV Hesap Tanımla' adımından 191.01, 191.08, 191.18 ve 391.01, 391.08, 391.18 hesaplarını tek seferde sisteme yükler.",
+      "textDiagram": "Ortak Giriş -> [KOBİ Ticari Yazılım (Ön Muhasebe)]\n                     |\n        +------------+------------+\n        v                         v\n [1. Firma Seç]        [2. Firma İşlemleri]\n Firma + Dönem -> OK     -> Firma Seçimi -> KDV Hesap Tanımla\n (Sağ altta görünür)     -> 191 (%1/%8/%18) & 391 (%1/%8/%18) Yükle"
+    },
+    {
+      "heading": "Muhasebe Tanımları: Yıldız (*) ve Soru İşareti (?) Kuralı",
+      "coreIdea": "'Firma İşlemleri > Firma Seçimi > Muhasebe Tanımları' ekranında kartların Tek Düzen Hesap Planı (TDHP) kodlarını nasıl üreteceği belirlenir: '*' otomatik oluşturur, '?' kodu kullanıcının elle (F10 ile) seçmesini sağlar.",
+      "detailedExplanation": "Ön Muhasebe paketinde açılan stok, cari, banka ve kasa kartlarının Mali Müşavir paketindeki TDHP hesaplarıyla otomatik eşleşmesi için 'Firma İşlemleri > Firma Seçimi > Muhasebe Tanımları' altında Kart Hesap Tanımları, KDV Hesap Tanımları, Çek Senet Hesap Tanımları ve İlave Vergiler ayarları yapılır. 'Kart Hesap Tanımları' ekranında her kart türünün karşısındaki 'Muhasebe Hk.' sütununa üç şey yazılabilir: sabit bir hesap kodu, yıldız ('*') işareti veya soru işareti ('?').\n\n'*' (Yıldız) işareti bırakıldığında, yeni kart kaydedildiği anda program TDHP ana hesap kodunu kullanıcının verdiği kart koduyla otomatik birleştirir (ör. Alıcı kart kodu 001 -> 120.001, Banka kart kodu 001 -> 102.001, Kasa kart kodu 001 -> 100.001). '?' (Soru işareti) bırakıldığında ise hesap kodunu kullanıcı kart açarken kendi yazar. Özellikle 'Satıcı Muhasebe Hesap Kodu' alanında '?' bırakılması büyük önem taşır; çünkü ticari mal alınan satıcılar 320 SATICILAR hesabında, elektrik-su-internet gibi gider faturalarının kesildiği kurumlar ise 336 DİĞER ÇEŞİTLİ BORÇLAR hesabında takip edilir. Kullanıcı kart ekranında '?' olan Muhasebe Hk. kutusundayken F10 tuşuna basıp 'Muhasebe İşlemleri' penceresinden ilgili 320.xxx veya 336.xxx alt hesabını açıp karta bağlar.",
+      "bulletPoints": [
+        "Menü yolu: Firma İşlemleri > Firma Seçimi > Muhasebe Tanımları > Kart Hesap Tanımları / KDV Hesap Tanımları.",
+        "'*' işareti: Program TDHP ana kodu ile Kart Kodunu otomatik birleştirerek alt hesap oluşturur.",
+        "'?' işareti: Muhasebe hesap kodunun kart açılırken kullanıcı tarafından belirlenmesini sağlar.",
+        "Satıcılar için '?' bırakılması önerilir: Mal satıcısı 320 SATICILAR, gider satıcısı 336 DİĞER ÇEŞİTLİ BORÇLAR kullanır.",
+        "Kart ekranında Muhasebe Hk. alanında F10 tuşuna basıldığında 'Muhasebe İşlemleri' penceresi açılır."
+      ],
+      "examTip": "İki altın kural sınavda kesin sorulur: 1) '*' otomatik TDHP kodu üretir, '?' kullanıcıya manuel kod (320 vs 336) seçtirir. 2) Muhasebe Hk. alanında F10 tuşu 'Muhasebe İşlemleri' ekranını açar!",
+      "commonMistakes": [
+        "Satıcı Muhasebe Hesap Kodunda '*' bırakıp elektrik ve su kurumlarının da yanlışlıkla 320 SATICILAR altında açılmasına neden olmak.",
+        "F10 ile yeni hesap açtıktan sonra kart ekranındaki '?' işaretini silip yeni 320.003 veya 336.001 kodunu yazmayı unutmak."
+      ],
+      "realWorldExample": "ABC Ticaret, Kart Hesap Tanımlarında Alıcı, Banka, Kasa ve Stok için '*' bırakırken Satıcı için '?' koyar. Böylece A Ticaret (Alıcı 001) kaydedilince otomatik 120.001 olur; Y Ticaret (Mal Satıcısı 003) açılırken F10 ile 320.003, A Elektrik Dağıtım A.Ş. (Gider Satıcısı 001) açılırken F10 ile 336.001 bağlanır.",
+      "textDiagram": "Firma İşlemleri -> Firma Seçimi -> Muhasebe Tanımları -> Kart Hesap Tanımları\n+------------------+---------+---------------------------------------------+\n| Kart Türü        | İşaret  | Oluşan TDHP Hesap Kodu                      |\n+------------------+---------+---------------------------------------------+\n| Alıcı (001)      |   *     | 120.001 (Otomatik: 120 ALICILAR + 001)      |\n| Banka (001)      |   *     | 102.001 (Otomatik: 102 BANKALAR + 001)      |\n| Kasa (001)       |   *     | 100.001 (Otomatik: 100 KASA + 001)          |\n| Satıcı (Mal)     |   ?     | F10 -> 320.003 (320 SATICILAR)              |\n| Satıcı (Gider)   |   ?     | F10 -> 336.001 (336 DİĞER ÇEŞİTLİ BORÇLAR)  |\n+------------------+---------+---------------------------------------------+"
+    },
+    {
+      "heading": "Stok Kartları: Ticari Mal Stok Kartı ve Gider Stok Kartı",
+      "coreIdea": "Stok kartları 'Stok / Hizmet İşlemleri > Stok Kartı İşlemleri > Yeni Kayıt' yolundan açılır; seçilen 'Stok Tipi', programın 153/600/610 veya 770 TDHP hesap kodlarını otomatik üretmesini doğrudan belirler.",
+      "detailedExplanation": "İşletmenin satmak veya üretimde kullanmak amacıyla edindiği ticari mal, ham madde, yarı mamul ve mamullerin giriş, çıkış ve devir hareketleri stok kartlarıyla izlenir. Ön Muhasebe paketinde ayrıca elektrik, su, telefon, internet, kira gibi giderlerin fatura ve tüketim takibi için de 'Gider Stok Kartı' açılır. Kart oluşturma yolu her ikisinde de 'Stok / Hizmet İşlemleri > Stok Kartı İşlemleri > Yeni Kayıt'tır.\n\nTicari Mal Stok Kartında Kart Kodu, Kart Adı, Stok Tipi = 'Ticari Mal', Birim (Adet vb.), Alış Birim Fiyatı, Satış Birim Fiyatı, Alış KDV Oranı ve Satış KDV Oranı girilip 'Kaydet'e basılır. Kayıttan sonra 'Stok Hesap Kodları' sekmesine bakıldığında programın 'Ticari Mal' tipine göre otomatik olarak 153 TİCARİ MALLAR (ör. 153.001), 600 YURTİÇİ SATIŞLAR (600.001) ve 610 SATIŞTAN İADELER (610.001) hesap kodlarını oluşturduğu görülür.\n\nGider Stok Kartında ise Stok Tipi mutlaka 'Masraf (Genel Yönetim Giderleri)' seçilir; birim ve alış KDV oranı (gerekirse KDV Dâhil kutusu işaretlenerek) kaydedilir. Bu seçim sayesinde 'Stok Hesap Kodları' sekmesinde sistem otomatik olarak 770 GENEL YÖNETİM GİDERLERİ (ör. 770.005 Elektrik Gideri, 770.006 Su Gideri) alt hesap kodunu üretir.",
+      "bulletPoints": [
+        "Menü yolu: Stok / Hizmet İşlemleri > Stok Kartı İşlemleri > Yeni Kayıt.",
+        "Stok Tipi = 'Ticari Mal' seçilirse: 153 TİCARİ MALLAR, 600 YURTİÇİ SATIŞLAR ve 610 SATIŞTAN İADELER kodları otomatik oluşur.",
+        "Stok Tipi = 'Masraf (Genel Yönetim Giderleri)' seçilirse: 770 GENEL YÖNETİM GİDERLERİ alt hesap kodu otomatik oluşur.",
+        "Oluşan TDHP kodları kart içindeki 'Stok Hesap Kodları' sekmesinden kontrol edilir.",
+        "Kart ekranı butonları: Liste, Arama, Kaydet, Sil, Kopyala, Yeni, Yenile ve Excel aktarımı."
+      ],
+      "examTip": "Açılan stok kartına ait TDHP hesap kodlarının hangi sekmede göründüğü ('Stok Hesap Kodları') ile Ticari Mal (153/600/610) vs Masraf (770) ayrımı sınavda sıkça sorulur.",
+      "commonMistakes": [
+        "Elektrik veya su gideri stok kartı açarken Stok Tipini 'Ticari Mal' bırakıp giderlerin yanlışlıkla 153 Ticari Mallar hesabına kaydedilmesine yol açmak.",
+        "Alış ve Satış KDV oranlarını veya KDV dâhil seçeneğini stok kartında boş bırakıp faturalarda tek tek düzeltmek zorunda kalmak."
+      ],
+      "realWorldExample": "ABC Ticaret üç stok kartı açar: 001 TÜKENMEZ KALEM (Ticari Mal, Adet, Alış 5,00 TL, Satış 6,00 TL, %8 KDV -> 153.001 / 600.001 / 610.001), 002 KİTAP (Ticari Mal, Alış 50,00 TL, Satış 70,00 TL, %18 KDV -> 153.002 / 600.002 / 610.002) ve 005 ELEKTRİK GİDERİ (Masraf - Genel Yönetim Giderleri, %18 KDV Dâhil -> 770.005).",
+      "textDiagram": "Stok / Hizmet İşlemleri -> Stok Kartı İşlemleri -> Yeni Kayıt\n       |\n       +--> Stok Tipi: Ticari Mal (Kod: 001)\n       |        --> Stok Hesap Kodları: 153.001 | 600.001 | 610.001\n       |\n       +--> Stok Tipi: Masraf / Genel Yönetim Gideri (Kod: 005)\n                --> Stok Hesap Kodları: 770.005 (Elektrik Gideri)"
+    },
+    {
+      "heading": "Cari Hesap Kartları: Alıcı (120), Satıcı (320) ve Gider Cari (336)",
+      "coreIdea": "Cari kartlar, işletmenin alacak ve borç ilişkisi kurduğu kişi ve kurumları izler: Alıcılar 120, mal satıcıları 320, elektrik-su-internet gibi gider kurumları ise 336 TDHP hesap kodlarıyla ilişkilendirilir.",
+      "detailedExplanation": "Cari hesap; aralarında sürekli borç ve alacak ilişkisi bulunan iki gerçek veya tüzel kişinin bu hareketlerini takip ettikleri hesaptır. Ön Muhasebe paketinde üç temel cari kart uygulaması yapılır:\n1. Alıcı Cari Kartı: 'Cari İşlemleri > Cari Kartı İşlemleri > Yeni Alıcı Kayıt' yolundan açılır. Kart Kodu (ör. 001), Kart Adı (A TİCARET) ve 'Alıcı' kutusu doldurulur. 'Şirket / Kişi Bilgileri' sekmesinde Vergi Dairesi, Vergi Numarası, Hukuki Statü (Adi Ortaklık, Ltd., A.Ş. vb.) ve Unvan girilip kaydedildiğinde '*' ayarı sayesinde Muhasebe Hk. otomatik 120.001 (120 ALICILAR) olarak oluşur.\n2. Satıcı Cari Kartı: 'Cari İşlemleri > Cari Kartı İşlemleri > Yeni Satıcı Kayıt' yolundan açılır. Muhasebe Hk. alanında '?' olduğu için kullanıcı F10 tuşuna basar, açılan 'Muhasebe İşlemleri' penceresinde 320.003 (Y Ticaret) alt hesabını kaydedip kapatır, ardından '?' işaretini silerek 320.003 yazar ve Şirket/Kişi Bilgilerini tamamlayıp kaydeder.\n3. Gider Cari Kartı: Elektrik (A Elektrik Dağıtım A.Ş.), su (ASKİ) gibi mal dışı gider firmaları da 'Yeni Satıcı Kayıt'tan açılır; ancak esas faaliyet konusu ticari mal satıcısı olmadıkları için F10 ile 320 yerine 336 DİĞER ÇEŞİTLİ BORÇLAR altında (ör. 336.001, 336.002) alt hesap açılıp karta yazılır.",
+      "bulletPoints": [
+        "Alıcı Cari Kartı yolu: Cari İşlemleri > Cari Kartı İşlemleri > Yeni Alıcı Kayıt -> 120.xxx (otomatik '*').",
+        "Satıcı Cari Kartı yolu: Cari İşlemleri > Cari Kartı İşlemleri > Yeni Satıcı Kayıt -> F10 ile 320.xxx.",
+        "Gider Cari Kartı (elektrik, su vb.): Yeni Satıcı Kayıt -> F10 ile 336.xxx (336 DİĞER ÇEŞİTLİ BORÇLAR).",
+        "Her cari kartta 'Şirket / Kişi Bilgileri' sekmesinde Vergi Dairesi, Vergi No, Hukuki Statü ve Unvan doldurulur.",
+        "F10 ile hesap açıldıktan sonra '?' silinip oluşturulan kod elle Muhasebe Hk. kutusuna yazılır."
+      ],
+      "examTip": "Ticari mal satıcısı = 320 SATICILAR, elektrik/su/doğalgaz/internet gider kurumu = 336 DİĞER ÇEŞİTLİ BORÇLAR, mal sattığımız müşteri = 120 ALICILAR. Bu üçlü ayrım hem bilgisayarlı hem genel muhasebenin temelidir!",
+      "commonMistakes": [
+        "Elektrik veya su dağıtım şirketini 320 SATICILAR hesabına bağlamak (336 DİĞER ÇEŞİTLİ BORÇLAR kullanılmalıdır).",
+        "Cari kart açarken sadece 'Cari Kartı Bilgileri' sekmesini doldurup 'Şirket / Kişi Bilgileri' sekmesindeki vergi numarasını boş bırakmak (e-fatura sorgulaması ve Ba-Bs için zorunludur)."
+      ],
+      "realWorldExample": "ABC Ticaret dört cari kart açar: Alıcılar -> 001 A TİCARET (120.001) ve 002 B TİCARET (120.002); Mal Satıcıları -> 003 Y TİCARET (320.003) ve 004 Z TİCARET (320.004); Gider Carileri -> 001 A ELEKTRİK DAĞITIM A.Ş. (336.001) ve 002 ASKİ (336.002).",
+      "textDiagram": "Cari İşlemleri -> Cari Kartı İşlemleri\n  |-- Yeni Alıcı Kayıt  --> 001 A TİCARET          --> 120.001 (Otomatik *)\n  |-- Yeni Satıcı Kayıt --> 003 Y TİCARET (Mal)    --> 320.003 (F10 ile ?)\n  +-- Yeni Satıcı Kayıt --> 001 A ELEKTRİK (Gider) --> 336.001 (F10 ile ?)"
+    },
+    {
+      "heading": "Banka Kartı (102) ve Kasa Kartı (100) Tanımlama",
+      "coreIdea": "İşletmenin farklı banka ve şubelerdeki hesapları Banka Kartlarıyla (102.xxx), merkez ve şube nakit kasaları ise Kasa Kartlarıyla (100.xxx) tanımlanarak hareket bazında izlenir.",
+      "detailedExplanation": "İşletmeler Türk lirası ve yabancı paralarını farklı bankalarda veya aynı bankanın farklı şubelerinde tutabilir, bu hesaplar üzerinden havale, EFT, kredi ve çek tahsilatı yapabilir. Banka hesaplarını takip etmek için 'Banka İşlemleri > Banka Kartı İşlemleri > Yeni Kayıt' yolundan Kart Kodu, Kart Adı, Açıklama, Banka, Şube Kodu, Şube Tanım ve Hesap No bilgileri girilerek 'Kaydet'e basılır. Kayıt sonrası sistem TDHP 102 BANKALAR ana kodu ile kart kodunu birleştirerek (ör. 001 -> 102.001 Ziraat Ulus Şubesi, 002 -> 102.002 Halkbank Balgat Şubesi) muhasebe hesap kodunu otomatik üretir.\n\nBenzer şekilde işletmenin merkez ve şubelerindeki nakit giriş-çıkışlarını ayırmak için 'Kasa İşlemleri > Kasa Kartı İşlemleri > Yeni Kayıt' yolundan Kasa Kartı açılır. Kart Kodu (ör. 001) ve Kart Adı (MERKEZ KASA) yazılıp kaydedildiğinde sistem TDHP 100 KASA ana koduyla birleştirerek 100.001 (ve şube kasa 002 için 100.002) muhasebe hesap kodunu otomatik oluşturur. Kart ekranlarında bulunan ortak butonlar: Liste (kayıtlı kartları listeler), Arama (kayıtlı kart arar), Kaydet, Sil, Kopyala, Yeni, Yenile ve Excel'e aktar şeklindedir.",
+      "bulletPoints": [
+        "Banka Kartı yolu: Banka İşlemleri > Banka Kartı İşlemleri > Yeni Kayıt -> 102.xxx otomatik oluşur.",
+        "Banka Kartında Banka, Şube Kodu, Şube Tanım ve Hesap No alanları eksiksiz girilir.",
+        "Kasa Kartı yolu: Kasa İşlemleri > Kasa Kartı İşlemleri > Yeni Kayıt -> 100.xxx otomatik oluşur.",
+        "Büyük veya çok şubeli işletmelerde her şube ve para birimi için ayrı kasa kartı (001 Merkez, 002 Şube vb.) açılır.",
+        "Kart ekranındaki 'Kopyala' butonu benzer özellikli yeni kart açmayı hızlandırır."
+      ],
+      "examTip": "Banka Kartı (Banka İşlemleri > Banka Kartı İşlemleri > Yeni Kayıt -> 102.xxx) ve Kasa Kartı (Kasa İşlemleri > Kasa Kartı İşlemleri > Yeni Kayıt -> 100.xxx) menü yollarını birebir hatırla.",
+      "commonMistakes": [
+        "Banka kartı açmayı 'Banka İşlemleri > Diğer İşlemler' altında aramak (doğrusu 'Banka Kartı İşlemleri > Yeni Kayıt').",
+        "Tüm şube ve döviz kasalarını tek bir kasa kartında toplayarak şube bazlı nakit takibini kaybetmek."
+      ],
+      "realWorldExample": "ABC Ticaret, Ziraat Bankası Ulus Şubesi (Şube Kodu: 010102, Hesap No: 01010203040) için 001 kart kodunu kaydedince 102.001, Halkbank Balgat Şubesi için 002 kaydedince 102.002 oluşur. Nakit takibi için de 001 MERKEZ KASA (100.001) ve 002 ŞUBE KASA (100.002) kartları açılır.",
+      "textDiagram": "+--------------------+---------------------------------------------+----------+\n| Kart Türü          | Menü Yolu                                   | TDHP Kodu|\n+--------------------+---------------------------------------------+----------+\n| Banka Kartı (001)  | Banka İşlemleri > Banka Kartı İşl. > Yeni   | 102.001  |\n| Banka Kartı (002)  | Banka İşlemleri > Banka Kartı İşl. > Yeni   | 102.002  |\n| Kasa Kartı  (001)  | Kasa İşlemleri  > Kasa Kartı İşl.  > Yeni   | 100.001  |\n| Kasa Kartı  (002)  | Kasa İşlemleri  > Kasa Kartı İşl.  > Yeni   | 100.002  |\n+--------------------+---------------------------------------------+----------+"
+    },
+    {
+      "heading": "Açılış Kayıtları ve Ön Muhasebe Devir Fişi",
+      "coreIdea": "Açılan banka, cari, stok, kasa ve muhasebe kartlarının dönem başı devir bakiyeleri 'Muhasebe İşlemleri > Muhasebe Fişi > Yeni Kayıt' yolundan 'Devir Fişi' ile girilir; devir fişinde 'Muhasebeleşir' alanı pasiftir ve Çek-Senet kartına devir girilmez.",
+      "detailedExplanation": "Önceki dönemden devreden veya işe başlama anındaki varlık ve borç bakiyelerinin kartlara yansıtılması için 'Muhasebe İşlemleri > Muhasebe Fişi > Yeni Kayıt' yolundan açılış (devir) fişi düzenlenir. Ekranda 'Tip' liste kutusundan 'Devir Fişi' seçilir. Seri No ve Sıra No alanlarındaki '*' işareti numaranın 1'den otomatik başlamasını sağlar. Tarih (ör. 01.01.2021) ve Açıklama ('Devir') yazılıp kaydedilir. Devir fişinde çok önemli bir kural vardır: 'Muhasebeleşir' kutusu devir fişinde PASİFTİR; bu nedenle Ön Muhasebe devir fişi Mali Müşavir paketine muhasebe fişi olarak aktarılmaz, yalnızca Ön Muhasebe kartlarının açılış bakiyelerini oluşturur.\n\nDetay ekranında 'Kart Tipi' listesinden beş kart tipinden biri seçilebilir: Banka Kartı, Cari Kartı, Stok Kartı, Kasa Kartı ve Muhasebe Kartı. (Çek-Senet Kartı bu listede yer almaz; çek/senet devirleri kendi bordrolarından yapılır!) Borç kalanı veren varlık/alıcı kartları için 'Borç', alacak kalanı veren satıcı kartları için 'Alacak' seçilir. 'Kart Tipi' Stok Kartı seçildiğinde 'Miktar-Birim-İşlem / Depo' alanı otomatik aktifleşir (ör. 1.000 Adet Alış - Merkez Depo). Tüm satırlar tek tek 'Kaydet' ile eklendikten sonra fişin bakiyelere yansıması için mutlaka 'Kaydet ve Tamamla' butonuna tıklanır.",
+      "bulletPoints": [
+        "Devir fişi yolu: Muhasebe İşlemleri > Muhasebe Fişi > Yeni Kayıt -> Tip: Devir Fişi.",
+        "'Muhasebeleşir' alanı devir fişinde pasiftir; Mali Müşavire aktarılmaz, sadece kart bakiyelerini oluşturur.",
+        "Devir fişinde seçilebilen kart tipleri: Banka, Cari, Stok, Kasa ve Muhasebe Kartı (Çek-Senet Kartı YOKTUR!).",
+        "Varlık ve Alıcı kartları Borç, Satıcı kartları Alacak olarak girilir; Stok Kartında Miktar/Birim/Depo alanı aktifleşir.",
+        "Tüm satırlar girildikten sonra mutlaka 'Kaydet ve Tamamla' butonuna basılmalıdır."
+      ],
+      "examTip": "Sınavın favori sorusu: 'Devir Fişinde hangi kart tipine devir değeri GİRİLMEZ?' Cevap: Çek-Senet Kartı! Ayrıca devir fişinde 'Muhasebeleşir' kutusunun pasif olduğunu unutma.",
+      "commonMistakes": [
+        "Devir fişinin Mali Müşavir paketindeki Açılış Fişini de otomatik oluşturacağını sanmak (pasif olduğu için muhasebeleşmez).",
+        "Satıcı cari kartının (ör. Y Ticaret 20.000 TL) devir değerini yanlışlıkla Borç olarak girmek (Satıcı = Alacak kalanlıdır).",
+        "Satırları tek tek 'Kaydet' yapıp en sonda 'Kaydet ve Tamamla' butonuna basmayı unutmak."
+      ],
+      "realWorldExample": "ABC Ticaret'in 01.01.2021 Devir Fişi: Banka Kartı 001 Ziraat Ulus (Borç 50.000 TL), Cari Kartı 001 A Ticaret (Borç 30.000 TL), Cari Kartı 003 Y Ticaret (Alacak 20.000 TL), Stok Kartı 001 Tükenmez Kalem (Borç, 1.000 Adet Alış, Merkez Depo, 5.000 TL) ve Kasa Kartı 001 Merkez Kasa (Borç 50.000 TL). Toplam Borç = 135.000 TL, Toplam Alacak = 20.000 TL; her kart kendi açılış bakiyesini alır.",
+      "textDiagram": "Muhasebe İşlemleri -> Muhasebe Fişi -> Yeni Kayıt [Tip: Devir Fişi | Muhasebeleşir: PASİF]\n+--------------+---------+---------------------+------------------------+------------+\n| Kart Tipi    | Yön     | Kart Kodu / Adı     | Miktar / Depo          | Tutar (TL) |\n+--------------+---------+---------------------+------------------------+------------+\n| Banka Kartı  | Borç    | 001 Ziraat Ulus     | -                      |  50.000,00 |\n| Cari Kartı   | Borç    | 001 A Ticaret       | -                      |  30.000,00 |\n| Cari Kartı   | Alacak  | 003 Y Ticaret       | -                      |  20.000,00 |\n| Stok Kartı   | Borç    | 001 Tükenmez Kalem  | 1.000 Adet / Merkez D. |   5.000,00 |\n| Kasa Kartı   | Borç    | 001 Merkez Kasa     | -                      |  50.000,00 |\n+--------------+---------+---------------------+------------------------+------------+\n                       --> [Kaydet ve Tamamla] --> Kart Bakiyeleri Oluşur"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "KDV Hesap Tanımla",
+      "definition": "Ön Muhasebe paketinde Firma İşlemleri menüsünden 191 ve 391 KDV hesap kodlarının sistemden otomatik yüklendiği ekran.",
+      "note": "Kart açma ve entegrasyon öncesinde ilk adım olarak yapılır."
+    },
+    {
+      "term": "Kart Hesap Tanımları",
+      "definition": "Alıcı, satıcı, banka, kasa ve stok kartlarının TDHP muhasebe hesap kodunu '*' (otomatik) veya '?' (kullanıcı girişli) biçiminde belirleyen ayar ekranı.",
+      "note": "Firma İşlemleri > Firma Seçimi > Muhasebe Tanımları altındadır."
+    },
+    {
+      "term": "Stok Kartı",
+      "definition": "Ticari malların veya elektrik, su gibi gider kalemlerinin miktar, birim, fiyat, KDV ve TDHP kodlarının tanımlandığı kart.",
+      "note": "Ticari Mal tipi 153/600/610, Masraf tipi 770 hesaplarını üretir."
+    },
+    {
+      "term": "Cari Hesap Kartı",
+      "definition": "İşletmenin borç ve alacak ilişkisi içinde bulunduğu alıcı (120), mal satıcısı (320) ve gider kurumlarının (336) izlendiği kart.",
+      "note": "Şirket/Kişi Bilgileri sekmesinde vergi no ve unvan girilir."
+    },
+    {
+      "term": "Gider Cari Kartı",
+      "definition": "Elektrik, su, doğalgaz, internet gibi mal dışı gider faturalarını düzenleyen kurumlar için 336 Diğer Çeşitli Borçlar hesabına bağlanan cari kart.",
+      "note": "Yeni Satıcı Kayıt ekranından F10 ile 336.xxx kodu verilerek açılır."
+    },
+    {
+      "term": "Banka Kartı",
+      "definition": "İşletmenin banka şubelerindeki TL ve döviz hesaplarını 102 BANKALAR alt hesaplarıyla takip etmek üzere açılan kart.",
+      "note": "Banka İşlemleri > Banka Kartı İşlemleri > Yeni Kayıt yolundan açılır."
+    },
+    {
+      "term": "Kasa Kartı",
+      "definition": "İşletmenin merkez ve şubelerindeki nakit hareketlerini 100 KASA alt hesaplarıyla izlemek için oluşturulan kart.",
+      "note": "Kasa İşlemleri > Kasa Kartı İşlemleri > Yeni Kayıt yolundan açılır."
+    },
+    {
+      "term": "Devir Fişi (Ön Muhasebe)",
+      "definition": "Banka, cari, stok, kasa ve muhasebe kartlarının dönem başı açılış bakiyelerini kartlara işleyen ancak Mali Müşavire muhasebeleşmeyen fiş.",
+      "note": "Muhasebe İşlemleri > Muhasebe Fişi > Yeni Kayıt (Tip: Devir Fişi)."
+    },
+    {
+      "term": "Stok Hesap Kodları Sekmesi",
+      "definition": "Kaydedilen bir stok kartının seçilen Stok Tipine göre sistem tarafından üretilen 153, 600, 610 veya 770 TDHP kodlarının görüntülendiği sekme.",
+      "note": "Gider pusulası ve SMM stopaj kodları da bu sekmeden bağlanır."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Ön Muhasebe paketinde çalışılacak firma ve dönem hangi menüden seçilir?",
+      "back": "Firma Seç menüsünden seçilir; seçili firma ve dönem ekranın sağ alt köşesinde görünür.",
+      "hint": "Firma İşlemleri ile karıştırma.",
+      "tag": "Arayüz"
+    },
+    {
+      "front": "Kart Hesap Tanımlarında Muhasebe Hk. satırına '*' ve '?' yazmanın farkı nedir?",
+      "back": "'*' programın TDHP kodunu otomatik oluşturmasını sağlar; '?' ise hesap kodunun kart açarken kullanıcı tarafından (F10 ile) yazılmasını sağlar.",
+      "hint": "Satıcı kartında 320 ve 336 ayrımı için '?' kullanılır.",
+      "tag": "Muhasebe Tanımları"
+    },
+    {
+      "front": "Cari veya stok kartında Muhasebe Hk. alanında F10 tuşuna basıldığında hangi ekran açılır?",
+      "back": "'Muhasebe İşlemleri' ekranı açılır (yeni alt hesap kodu tanımlanıp kaydedilebilir).",
+      "hint": "320.003 veya 336.001 tanımlarken kullanılır.",
+      "tag": "Kısayol"
+    },
+    {
+      "front": "Stok Tipi 'Ticari Mal' seçildiğinde sistem hangi 3 TDHP hesabını otomatik üretir?",
+      "back": "153 TİCARİ MALLAR, 600 YURTİÇİ SATIŞLAR ve 610 SATIŞTAN İADELER.",
+      "hint": "Stok Hesap Kodları sekmesinde görünür.",
+      "tag": "Stok Kartı"
+    },
+    {
+      "front": "Elektrik veya su faturası takibi için açılan Gider Stok Kartında Stok Tipi ne seçilir ve hangi TDHP kodu oluşur?",
+      "back": "Stok Tipi 'Masraf (Genel Yönetim Giderleri)' seçilir ve 770 GENEL YÖNETİM GİDERLERİ alt hesabı oluşur.",
+      "hint": "153 değil, 770!",
+      "tag": "Gider Stok"
+    },
+    {
+      "front": "Mal satıcısı (Y Ticaret) ile gider satıcısı (A Elektrik Dağıtım A.Ş.) için hangi TDHP ana hesapları kullanılır?",
+      "back": "Mal satıcısı: 320 SATICILAR (ör. 320.003) | Gider satıcısı: 336 DİĞER ÇEŞİTLİ BORÇLAR (ör. 336.001).",
+      "hint": "Esas faaliyet malı vs genel gider borcu.",
+      "tag": "Cari Kart"
+    },
+    {
+      "front": "Banka Kartı ve Kasa Kartı açma menü yolları ile oluşan TDHP ana hesapları nelerdir?",
+      "back": "Banka: Banka İşlemleri > Banka Kartı İşlemleri > Yeni Kayıt (102.xxx) | Kasa: Kasa İşlemleri > Kasa Kartı İşlemleri > Yeni Kayıt (100.xxx).",
+      "hint": "102 Bankalar, 100 Kasa.",
+      "tag": "Banka & Kasa"
+    },
+    {
+      "front": "Ön Muhasebe Devir Fişinde hangi kart tipine devir değeri GİRİLMEZ?",
+      "back": "Çek-Senet Kartı (Devir fişinde sadece Banka, Cari, Stok, Kasa ve Muhasebe kartları yer alır).",
+      "hint": "Çek-senet devirleri kendi bordrosundan yapılır.",
+      "tag": "Devir Fişi"
+    },
+    {
+      "front": "Ön Muhasebe Devir Fişinde 'Muhasebeleşir' alanı neden pasiftir?",
+      "back": "Devir fişi Mali Müşavir paketine aktarılmaz; yalnızca Ön Muhasebe kartlarının dönem başı açılış bakiyelerini oluşturur.",
+      "hint": "Mali Müşavirde açılış fişi ayrıca düzenlenir.",
+      "tag": "Entegrasyon"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Ön Muhasebe paketinin dikey menü çubuğunda 'Personel İşlemleri' menüsü yer alır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Personel (Bordro) İşlemleri Ön Muhasebe paketinde değil, Mali Müşavir paketinin üst menüsünde yer alır."
+    },
+    {
+      "statement": "Kart Hesap Tanımlarında 'Muhasebe Hk.' alanına '*' bırakıldığında hesap kodu TDHP'ye uygun olarak program tarafından otomatik oluşturulur.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Örneğin alıcı kart kodu 001 verildiğinde '*' sayesinde 120.001 otomatik üretilir."
+    },
+    {
+      "statement": "Elektrik ve su dağıtım şirketleri için açılan Gider Cari Kartlarında Muhasebe Hesap Kodu olarak 336 DİĞER ÇEŞİTLİ BORÇLAR kullanılır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Ticari mal satıcıları 320 SATICILAR hesabında, elektrik/su gibi gider kurumları ise 336 DİĞER ÇEŞİTLİ BORÇLAR hesabında takip edilir."
+    },
+    {
+      "statement": "Açılan bir stok kartının otomatik üretilen TDHP hesap kodları 'Diğer Vergiler' sekmesinde görüntülenir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Stok kartının 153, 600, 610 veya 770 hesap kodları 'Stok Hesap Kodları' sekmesinde görüntülenir."
+    },
+    {
+      "statement": "Ön Muhasebe Devir Fişi kaydedildiğinde 'Muhasebeleşir' kutusu aktif olduğundan Mali Müşavir paketine açılış fişi olarak otomatik aktarılır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Devir fişinde 'Muhasebeleşir' alanı pasiftir; bu fiş muhasebeleşmez, yalnızca Ön Muhasebe kartlarına açılış bakiyesi yansıtır."
+    },
+    {
+      "statement": "Devir Fişinde Kart Tipi olarak 'Stok Kartı' seçildiğinde 'Miktar-Birim-İşlem / Depo' alanı aktif hâle gelir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Banka, cari ve kasa kartlarında sadece tutar girilirken stok kartı devrinde miktar, birim, işlem ve depo bilgisi de girilir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Ön Muhasebe paketinde açılan stok kartının TDHP hesap kodları ____ sekmesinde görüntülenir.",
+      "answer": "Stok Hesap Kodları",
+      "acceptableAnswers": ["Stok Hesap Kodları", "stok hesap kodları"],
+      "hint": "Stok Kartı Bilgileri sekmesinin hemen yanındadır.",
+      "explanation": "Stok Tipi seçilip kaydedildiğinde oluşan 153, 600, 610 veya 770 kodları 'Stok Hesap Kodları' sekmesinde görülür."
+    },
+    {
+      "prompt": "Kart Hesap Tanımlarında hesap kodunu kart açarken kullanıcının elle (F10 ile) seçebilmesi için Muhasebe Hk. satırına ____ işareti bırakılır.",
+      "answer": "?",
+      "acceptableAnswers": ["?", "soru işareti", "Soru işareti"],
+      "hint": "Otomatik için '*', manuel seçim için ...?",
+      "explanation": "'?' işareti, özellikle satıcı kartlarında 320 veya 336 seçimi yapabilmek için kullanılır."
+    },
+    {
+      "prompt": "Cari kartta Muhasebe Hk. alanındayken yeni bir alt hesap tanımlamak üzere Muhasebe İşlemleri ekranını açan fonksiyon tuşu ____'dur.",
+      "answer": "F10",
+      "acceptableAnswers": ["F10", "f10"],
+      "hint": "F1 ile F12 arasında bir tuş.",
+      "explanation": "F10 tuşu Ön Muhasebe ve Mali Müşavir paketlerinde kart/hesap tanımlama penceresini hızlıca açar."
+    },
+    {
+      "prompt": "Elektrik ve su gibi gider kalemleri için açılan Gider Stok Kartında Stok Tipi ____ seçildiğinde 770 hesabı otomatik oluşur.",
+      "answer": "Masraf (Genel Yönetim Giderleri)",
+      "acceptableAnswers": ["Masraf (Genel Yönetim Giderleri)", "Masraf", "Genel Yönetim Giderleri", "Masraf (Genel Yönetim Gideri)"],
+      "hint": "Ticari Mal yerine gider tipi.",
+      "explanation": "Stok Tipi 'Masraf (Genel Yönetim Giderleri)' seçimi 770 GENEL YÖNETİM GİDERLERİ alt hesabını üretir."
+    },
+    {
+      "prompt": "Banka kartına 001 kart kodu verilip kaydedildiğinde sistem tarafından otomatik oluşturulan TDHP kodu ____ olur.",
+      "answer": "102.001",
+      "acceptableAnswers": ["102.001"],
+      "hint": "102 BANKALAR + 001.",
+      "explanation": "TDHP 102 BANKALAR ana kodu ile kart kodu 001 birleşerek 102.001 alt hesabını oluşturur."
+    },
+    {
+      "prompt": "Ön Muhasebe Devir Fişinde devir değeri girilemeyen kart tipi ____ kartıdır.",
+      "answer": "Çek-Senet",
+      "acceptableAnswers": ["Çek-Senet", "Çek - Senet", "çek-senet", "Çek Senet"],
+      "hint": "Kambiyo senetlerinin devri kendi bordrolarından yapılır.",
+      "explanation": "Devir Fişinde Banka, Cari, Stok, Kasa ve Muhasebe kartları seçilebilir; Çek-Senet Kartı yer almaz."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "100.001",
+      "right": "001 MERKEZ KASA — Kasa Kartı TDHP Kodu",
+      "hint": "100 Kasa"
+    },
+    {
+      "left": "102.001",
+      "right": "001 ZİRAAT ULUS ŞUBESİ — Banka Kartı TDHP Kodu",
+      "hint": "102 Bankalar"
+    },
+    {
+      "left": "120.001",
+      "right": "001 A TİCARET — Alıcı Cari Kartı TDHP Kodu",
+      "hint": "120 Alıcılar"
+    },
+    {
+      "left": "320.003",
+      "right": "003 Y TİCARET — Mal Satıcısı Cari Kartı TDHP Kodu",
+      "hint": "320 Satıcılar"
+    },
+    {
+      "left": "336.001",
+      "right": "001 A ELEKTRİK DAĞITIM A.Ş. — Gider Cari Kartı TDHP Kodu",
+      "hint": "336 Diğer Çeşitli Borçlar"
+    },
+    {
+      "left": "153 / 600 / 610",
+      "right": "Stok Tipi 'Ticari Mal' seçildiğinde oluşan hesaplar",
+      "hint": "Ticari mal alım, satış ve iade"
+    },
+    {
+      "left": "770.005",
+      "right": "005 ELEKTRİK GİDERİ — Masraf Stok Kartı TDHP Kodu",
+      "hint": "770 Genel Yönetim Giderleri"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi Ön Muhasebe (KOBİ Ticari Yazılım) paketinin sol dikey menüsünde yer ALMAZ?",
+      "options": [
+        "Cari İşlemleri",
+        "Stok / Hizmet İşlemleri",
+        "Kasa İşlemleri",
+        "Personel İşlemleri"
+      ],
+      "correctIndex": 3,
+      "explanation": "Ön Muhasebe paketinde Cari, Banka, Kasa, Stok/Hizmet, Fatura, İrsaliye, Çek-Senet, Virman ve Muhasebe menüleri bulunur; Personel İşlemleri Mali Müşavir paketindedir."
+    },
+    {
+      "question": "Ön Muhasebe paketinde açılacak tüm kartlarda kullanılacak muhasebe hesap kodu oluşturma yönteminin (* veya ?) belirlendiği menü yolu hangisidir?",
+      "options": [
+        "Muhasebe İşlemleri > Hesap Aktarımı",
+        "Firma İşlemleri > Firma Seçimi > Muhasebe Tanımları",
+        "Firma İşlemleri > Firma Seçimi > Ödeme Yöntemi",
+        "Cari İşlemleri > Cari Kartı İşlemleri > Liste"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kart Hesap Tanımları ve KDV Hesap Tanımları 'Firma İşlemleri > Firma Seçimi > Muhasebe Tanımları' yolundan yapılır."
+    },
+    {
+      "question": "Satıcı Cari Kartı veya Gider Cari Kartı açılırken 'Muhasebe Hk.' alanındayken F10 tuşuna basıldığında hangi ekran açılır?",
+      "options": [
+        "Muhasebe İşlemleri",
+        "Firma Seç",
+        "Stok Hesap Kodları",
+        "Devir Fişi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Muhasebe Hk. alanında F10 tuşuna basıldığında 'Muhasebe İşlemleri' ekranı açılır ve kullanıcı 320.xxx veya 336.xxx alt hesabını hemen tanımlayabilir."
+    },
+    {
+      "question": "Ön Muhasebe paketinde Banka Kartı açma işlem basamakları aşağıdakilerden hangisidir?",
+      "options": [
+        "Banka İşlemleri > Diğer İşlemler > Yeni Kayıt",
+        "Banka İşlemleri > Banka Kartı İşlemleri > Yeni Kayıt",
+        "Banka Kartı İşlemleri > Banka Kartı Açma",
+        "Banka Entegrasyonu > Kural Tanımları > Yeni Kayıt"
+      ],
+      "correctIndex": 1,
+      "explanation": "Banka kartı 'Banka İşlemleri > Banka Kartı İşlemleri > Yeni Kayıt' yolundan açılır ve 102.xxx TDHP kodunu üretir."
+    },
+    {
+      "question": "Açılan bir stok kartına ait 153, 600, 610 veya 770 hesap kodları hangi ekranda görüntülenir?",
+      "options": [
+        "Diğer Vergiler",
+        "Sınıflandırma",
+        "Stok Hesap Kodları",
+        "Stok Kartı Bilgileri"
+      ],
+      "correctIndex": 2,
+      "explanation": "Stok kartı kaydedildikten sonra otomatik üretilen TDHP kodları 'Stok Hesap Kodları' sekmesinde görüntülenir."
+    },
+    {
+      "question": "Ön Muhasebe paketinde 'Devir Fişi' girilirken aşağıdaki kart tiplerinden hangisine devir değeri GİRİLMEZ?",
+      "options": [
+        "Banka Kartı",
+        "Stok Kartı",
+        "Cari Kartı",
+        "Çek-Senet Kartı"
+      ],
+      "correctIndex": 3,
+      "explanation": "Devir Fişinde Banka, Cari, Stok, Kasa ve Muhasebe kartları seçilebilir; Çek-Senet devirleri kendi bordro ekranlarından yapılır."
+    },
+    {
+      "question": "İşletme, su faturası ödeyeceği ASKİ için kart kodu 002 olan bir gider cari kartı ve 006 kart kodlu 'SU GİDERİ' stok kartı açacaktır. Bu iki kartta hangi TDHP hesapları kullanılmalıdır?",
+      "options": [
+        "ASKİ: 320.002 — SU GİDERİ: 153.006",
+        "ASKİ: 336.002 — SU GİDERİ: 770.006",
+        "ASKİ: 120.002 — SU GİDERİ: 600.006",
+        "ASKİ: 102.002 — SU GİDERİ: 770.006"
+      ],
+      "correctIndex": 1,
+      "explanation": "ASKİ ticari mal satıcısı değil gider kurumu olduğu için 336.002 (Diğer Çeşitli Borçlar), SU GİDERİ ise Masraf (Genel Yönetim Giderleri) seçileceği için 770.006 hesap koduyla tanımlanır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Ön Muhasebe paketinde yeni bir işletme için sıfırdan kart ve açılış devri hazırlama sırasını diziniz.",
+      "items": [
+        "Firma Seç menüsünden çalışılacak firmayı ve dönemi seç.",
+        "Firma İşlemleri > Firma Seçimi > KDV Hesap Tanımla ekranından KDV hesaplarını yükle ve Muhasebe Tanımlarından (* / ?) kurallarını kaydet.",
+        "Stok, Cari (Alıcı/Satıcı/Gider), Banka ve Kasa kartlarını ilgili menülerden tanımla.",
+        "Muhasebe İşlemleri > Muhasebe Fişi > Yeni Kayıt ekranından Tip: Devir Fişi seçerek kartların açılış bakiyelerini gir ve Kaydet ve Tamamla'ya bas."
+      ],
+      "explanation": "Önce firma seçilir, KDV ve hesap kodu kuralları belirlenir, sonra kartlar açılır ve en son devir fişiyle açılış bakiyeleri kartlara yansıtılır."
+    },
+    {
+      "prompt": "Satıcı Muhasebe Hesap Kodu '?' olan bir işletmede 003 Y TİCARET satıcı cari kartını 320.003 hesabıyla açma adımlarını sıraya diziniz.",
+      "items": [
+        "Cari İşlemleri > Cari Kartı İşlemleri > Yeni Satıcı Kayıt ekranında Kart Kodu 003, Kart Adı Y TİCARET ve Satıcı kutusunu doldur.",
+        "Muhasebe Hk. alanında '?' üzerindeyken F10 tuşuna basıp açılan Muhasebe İşlemleri penceresinde 320.003 hesabını oluştur, kaydet ve pencereyi kapat.",
+        "Cari Kartı Bilgileri ekranında '?' işaretini silip oluşturduğun 320.003 hesap kodunu yaz.",
+        "Şirket / Kişi Bilgileri sekmesinde Vergi Dairesi, Vergi No, Hukuki Statü ve Unvan bilgilerini girip Kaydet butonuna tıkla."
+      ],
+      "explanation": "'?' kuralında önce F10 ile alt hesap açılır, sonra '?' yerine yeni hesap kodu yazılıp şirket bilgileriyle kayıt tamamlanır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Yanlış Hesaba Giden Elektrik Faturaları",
+      "scenario": "Yeni işe başlayan ön muhasebe elemanı, 'A Elektrik Dağıtım A.Ş.' için cari kart açarken Kart Hesap Tanımlarındaki '*' ayarını değiştirmemiş ve 'ELEKTRİK GİDERİ' stok kartını da Stok Tipi = 'Ticari Mal' olarak kaydetmiştir.",
+      "question": "Bu iki hatalı kart tanımı sonucunda elektrik faturası muhasebeleştirildiğinde hangi yanlış TDHP kayıtları oluşur?",
+      "options": [
+        "770 Genel Yönetim Giderleri yerine 153 Ticari Mallar, 336 Diğer Çeşitli Borçlar yerine 320 Satıcılar çalışır",
+        "100 Kasa yerine 102 Bankalar, 191 İndirilecek KDV yerine 391 Hesaplanan KDV çalışır",
+        "600 Yurtiçi Satışlar yerine 610 Satıştan İadeler çalışır",
+        "Fatura hiç kaydedilmez, sistem otomatik 770 ve 336'ya çevirir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Stok Tipi 'Ticari Mal' bırakıldığı için elektrik tüketimi 770 yerine 153 Ticari Mallar hesabına, Satıcı kartında '?' ile 336 tanımlanmadığı için de elektrik kurumuna borç 336 yerine 320 Satıcılar hesabına işlenir."
+    },
+    {
+      "title": "Devir Fişi Sonrası Mali Müşavirde Boş Mizan Sorunu",
+      "scenario": "Bir öğrenci Ön Muhasebe paketinde Banka (100.000 TL), Kasa (80.000 TL), Stok (25.000 TL), Alıcı (15.000 TL) ve Satıcı (25.000 TL) kartlarının 01.01.2021 tarihli devir fişini girip 'Kaydet ve Tamamla'ya basmıştır. Ön Muhasebedeki kart bakiyeleri doğru görünmektedir; ancak Mali Müşavir paketine geçip mizan aldığında hiçbir açılış tutarının yansımadığını görmüştür.",
+      "question": "Bu durumun nedeni nedir?",
+      "options": [
+        "Devir fişinde toplam borç ile toplam alacak birbirine eşit değildir",
+        "Ön Muhasebe Devir Fişinde 'Muhasebeleşir' alanı pasif olduğu için bu fiş Mali Müşavir paketine aktarılmaz; sadece kart bakiyelerini oluşturur",
+        "Devir fişinde Çek-Senet kartı girilmediği için aktarım engellenmiştir",
+        "KDV hesap tanımları yapılmadığı için devir fişi silinmiştir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ön Muhasebe paketindeki Devir Fişinde 'Muhasebeleşir' seçeneği pasiftir. Bu fiş yalnızca Ön Muhasebe kartlarının dönem başı bakiyesini oluşturur; Mali Müşavir paketinde Açılış Fişi ayrıca düzenlenir veya dönem devri ile aktarılır."
+    }
+  ]
+}

@@ -1,0 +1,353 @@
+{
+  "id": "12-elektrik-elektronik-aydinlatma-ve-kontrolu-u6",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Aydınlatma ve Kontrolü",
+  "subjectSlug": "aydinlatma-ve-kontrolu",
+  "branches": [
+    "elektrik-tesisatlari-ve-dagitim"
+  ],
+  "unitNumber": 6,
+  "title": "LED Sürücüler",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Aydınlatma Ve Kontrolü 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/AYDINLATMA VE KONTROLÜ 11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "336-371",
+    "chapter": "6. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "LED Sürücü Seçim Kriterleri (Güç, Verim, Sıcaklık, IP, Güç Faktörü)",
+      "coreIdea": "Doğru LED sürücü seçimi; yük gücünün %15-20 üzerinde kapasite, yüksek verimlilik, ortam sıcaklığına (Tc/Ta) uygunluk, IP koruması ve yüksek güç faktörü (PF >= 0,9) esaslarına dayanır.",
+      "detailedExplanation": "LED'ler yarı iletken DC elemanlar olduğu için şebekeden gelen 230 V AC gerilimi uygun DC gerilim/akıma dönüştüren LED sürücülere (driver) ihtiyaç duyar. Sürücü seçerken yalnızca etiket gücüne bakmak yeterli değildir; sürücü ömrü çoğunlukla içindeki elektrolitik kondansatörlerin sıcaklığına bağlı olduğundan ortam sıcaklığı (Ta) ve sürücü gövde maksimum sıcaklığı (Tc) dikkate alınmalıdır. Sürücü gücü, bağlanacak LED yükünün toplam gücünden en az %15–%20 daha büyük seçilerek tam yükte aşırı ısınma önlenir. Güç Faktörü (Power Factor - PF), aktif gücün görünür güce oranıdır (0 ile 1 arası); endüstriyel tesislerde cezai sınır olan 0,90'ın üzerinde PFC (Power Factor Correction) devreli sürücüler kullanılmalıdır. Ayrıca ıslak/dış ortamlarda IP65/IP67 korumalı alüminyum veya epoksi dolgulu sürücüler, kontrol gerektiren projelerde ise dim edilebilir (0-10 V, PWM, DALI, Triac) ve uzaktan kontrol edilebilir modeller tercih edilir.",
+      "bulletPoints": [
+        "Sürücü gücü, LED yükünün toplam gücünden yaklaşık %15-%20 emniyet payıyla büyük seçilmelidir.",
+        "Güç Faktörü (PF >= 0,90) endüstriyel aydınlatmada şebeke kalitesi ve reaktif ceza açısından önemlidir.",
+        "Sürücü verimliliği (ör. %85-%92) arttıkça sürücü içinde harcanan ısı kaybı azalır ve ömür uzar.",
+        "Sürücünün çalışacağı ortama uygun IP koruma sınıfı (iç mekân IP20, dış mekân IP65/67) seçilmelidir.",
+        "Dim edilebilirlik (0-10 V, DALI, PWM, Triac) enerji tasarrufu ve otomasyon entegrasyonu sağlar."
+      ],
+      "examTip": "Endüstriyel LED sürücülerde Güç Faktörünün (PF) 0,9'dan büyük olmasının beklendiğini ve sürücü kapasitesinin yükten %15-%20 paylı seçildiğini unutma.",
+      "commonMistakes": [
+        "100 W şerit LED için tam 100 W (sıfır emniyet paylı) ucuz sürücü seçip sürekli %100 yükte ısıtarak bozmak.",
+        "Dim edilemeyen (non-dimmable) bir LED sürücüyü duvar tipi triyaklı dimmer anahtarına bağlayıp titreme ve arızaya yol açmak."
+      ],
+      "realWorldExample": "Toplam 80 W güç çeken bir mağaza şerit LED hattı için %20 emniyet payıyla en az 100 W, PF >= 0,95 ve IP20 korumalı bir sabit gerilim LED sürücüsü seçilir.",
+      "textDiagram": "+----------------------------------------------------------+\n|              LED SURUCU SECIM KRITERLERI                 |\n+----------------------------------------------------------+\n|  1. Guc Payi  : P_surucu >= 1,20 x P_led (%20 pay)       |\n|  2. PF (Guc F): >= 0,90 (PFC devreli)                    |\n|  3. Verim/Isi : %88+ verim, Ta/Tc sicaklik sinirlari     |\n|  4. Koruma    : Ic mekan IP20 / Dis mekan IP65-IP67      |\n|  5. Kontrol   : Dim (0-10V, DALI, PWM, Triac) uyumu      |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Sabit Gerilim LED Sürücüleri (Constant Voltage - CV)",
+      "coreIdea": "Sabit gerilim sürücüleri (5 V, 12 V, 24 V, 48 V DC), çıkış gerilimini sabit tutarak paralel bağlı şerit LED'leri ve ön dirençli LED modüllerini besler.",
+      "detailedExplanation": "Halk arasında 'LED trafosu' olarak da adlandırılan Sabit Gerilim (CV - Constant Voltage) LED sürücüleri, 230 V AC şebeke gerilimini doğrultup anahtarlamalı güç kaynağı (SMPS) topolojisiyle çıkışında sabit bir DC gerilim (yaygın olarak 5 V, 12 V, 24 V, 36 V veya 48 V DC) üretir. Bu sürücüler, üzerinde akım sınırlayıcı ön dirençleri bulunan şerit LED'ler, neon flex LED'ler, tabela modülleri ve paralel dizili LED gruplarında kullanılır. Sabit gerilim sürücüsünün çıkış akımı, bağlanan paralel LED yüküne göre sıfırdan maksimum anma akımına kadar değişir (örneğin 12 V 10 A = 120 W bir sürücüye 4 A'lik yük bağlanırsa sürücü sadece 4 A verir). Bağlantıda dikkat edilmesi gereken en önemli nokta, LED şerit çalışma gerilimi ile sürücü çıkış geriliminin birebir aynı olması (12 V şeride 12 V sürücü) ve (+) / (-) polaritenin doğru bağlanmasıdır.",
+      "bulletPoints": [
+        "Sabit gerilim sürücüler çıkışta genellikle 5 V, 12 V, 24 V veya 48 V sabit DC gerilim sağlar.",
+        "Üzerinde dahili akım sınırlama direnci bulunan şerit LED ve paralel modüllerde kullanılır.",
+        "Çekilen akım, bağlanan paralel yük miktarına göre artar; sürücü anma akımı aşılmamalıdır.",
+        "Şerit LED gerilimi ile sürücü gerilimi (12 V <-> 12 V, 24 V <-> 24 V) birebir eşleşmelidir.",
+        "Yüksek güçlü sistemlerde kısa devre, aşırı yük ve aşırı sıcaklık korumalı sürücüler tercih edilir."
+      ],
+      "examTip": "Şerit LED'ler = Sabit Gerilim (12 V / 24 V DC) sürücü; Power LED'ler / Paneller = Sabit Akım (350 mA / 700 mA) sürücü eşleştirmesini kesinlikle karıştırma!",
+      "commonMistakes": [
+        "12 V şerit LED'i 24 V sabit gerilim sürücüsüne bağlayarak üzerindeki dirençleri ve LED'leri anında yakmak.",
+        "Sabit gerilim sürücüye ön dirençsiz çıplak Power LED bağlamak (aşırı akım çekip yanar)."
+      ],
+      "realWorldExample": "Metresi 14,4 W olan 24 V şerit LED'den 6 metre kullanılacaksa toplam güç 6 × 14,4 = 86,4 W olur; %20 emniyet payıyla 24 V 100 W (veya 120 W) sabit gerilim LED sürücüsü seçilir.",
+      "textDiagram": "  [230V AC] -> [Sabit Gerilim Surucu: 12V DC / 10A]\n                      | (+)               | (-)\n                      +---[Serit LED 1]---+\n                      +---[Serit LED 2]---+ (Paralel Baglanti)"
+    },
+    {
+      "heading": "Sabit Akım LED Sürücüleri (Constant Current - CC)",
+      "coreIdea": "Sabit akım sürücüleri, belirtilen gerilim penceresi içinde çıkış akımını (ör. 350 mA, 700 mA, 1050 mA) sabit tutarak seri bağlı Power LED ve panel armatürleri besler.",
+      "detailedExplanation": "Power LED'ler, COB LED'ler ve ofis LED panelleri sıcaklık arttıkça ileri gerilimleri (Vf) düşen ve kontrolsüz akım çekmeye yatkın elemanlardır; bu nedenle ön direnç kaybı olmadan verimli sürülebilmeleri için Sabit Akım (CC - Constant Current) LED sürücüleri kullanılır. Sabit akım sürücüsü, etiketinde yazılı olan akım değerini (örneğin 350 mA, 500 mA, 700 mA veya 1050 mA) yük direnci değişse bile sabit tutar; bunun için çıkış gerilimini belirli bir çalışma penceresi (ör. 24–42 V DC) içinde otomatik ayarlar. Sabit akım sürücülerde LED'ler seri bağlanır çünkü seri devrede her elemandan aynı akım geçer. Seçimde iki kural vardır: 1) Sürücünün sabit akımı LED modülünün anma akımına eşit olmalıdır, 2) Seri bağlı LED'lerin toplam ileri gerilimi (ΣVf), sürücünün çıkış gerilim aralığı (Vmin–Vmax) içinde kalmalıdır. Sabit akım sürücünün çıkışına enerji varken (sıcak takma / hot-plug) LED bağlanmamalıdır; yüksüzken çıkış kondansatörü Vmax'a kadar şarj olduğu için anlık yüksek akım darbesi LED'leri yakabilir.",
+      "bulletPoints": [
+        "Sabit akım sürücüler çıkış akımını (350 mA, 700 mA vb.) sabit tutar, gerilimi yüke göre otomatik ayarlar.",
+        "Seri bağlı Power LED, COB LED ve LED panel armatürlerde ön dirençsiz yüksek verimle kullanılır.",
+        "Seri bağlı LED'lerin toplam gerilimi (n × Vf) sürücünün çıkış gerilim aralığı (ör. 20-40 V) içinde olmalıdır.",
+        "Sabit akım sürücü enerjiliyken çıkışına LED takılmamalıdır (kondansatör deşarjı LED'i bozar).",
+        "Dim edilebilir sabit akım sürücülerde ışık ayarı akım genliğini azaltarak (CCR) veya PWM ile yapılır."
+      ],
+      "examTip": "Sabit akım sürücü enerjiliyken yük bağlanmaz! Önce LED bağlantısı yapılır, sonra şebeke enerjisi verilir; aksi hâlde çıkışta biriken yüksek gerilim LED'i yakar.",
+      "commonMistakes": [
+        "700 mA'lik LED modülünü 1400 mA sabit akım sürücüsüne bağlayıp aşırı akımdan bozmak.",
+        "Sabit akım sürücü çıkışına LED'leri paralel bağlamak (bir kol arızalanırsa tüm akım diğer kola biner ve onu da yakar)."
+      ],
+      "realWorldExample": "Her biri 3,2 V ve 700 mA olan 10 adet Power LED seri bağlandığında toplam gerilim 32 V olur; bu dizi 700 mA, 24–42 V DC çıkış aralıklı sabit akım LED sürücüsüyle güvenle çalıştırılır.",
+      "textDiagram": "  [230V AC] -> [Sabit Akim Surucu: 700 mA / 24-42V DC]\n                      | (+)                         | (-)\n                      +--[LED1]--[LED2]--...--[LED10]+\n                         (Seri Baglanti: I = 700 mA sabit)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Sabit Gerilim (CV) Sürücü",
+      "definition": "Çıkış gerilimini (12 V, 24 V vb.) sabit tutup bağlanan paralel yüke göre akım veren LED güç kaynağı."
+    },
+    {
+      "term": "Sabit Akım (CC) Sürücü",
+      "definition": "Çıkış akımını (350 mA, 700 mA vb.) sabit tutup gerilimi seri LED yüküne göre belirli aralıkta otomatik ayarlayan sürücü."
+    },
+    {
+      "term": "Güç Faktörü (Power Factor - PF)",
+      "definition": "AC devrede aktif gücün görünür güce oranı (0-1 arası); kaliteli LED sürücülerde >= 0,90 istenir."
+    },
+    {
+      "term": "PFC (Güç Faktörü Düzeltme)",
+      "definition": "Anahtarlamalı güç kaynaklarının şebekeden sinüzoidale yakın akım çekmesini sağlayarak güç faktörünü 0,90 üzerine çıkaran devre."
+    },
+    {
+      "term": "Dim Edilebilir Sürücü",
+      "definition": "0-10 V, PWM, Triac veya DALI sinyalleriyle çıkış ışık şiddetinin kısılıp artırılmasına izin veren LED sürücüsü."
+    },
+    {
+      "term": "Tc / Ta Sıcaklığı",
+      "definition": "Ta sürücünün çalışabileceği maksimum ortam sıcaklığını, Tc ise sürücü gövdesindeki izin verilen en yüksek kasa sıcaklığını belirtir."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Sabit gerilim (CV) ve sabit akım (CC) LED sürücüler hangi LED tiplerinde kullanılır?",
+      "back": "Sabit gerilim (12/24 V) şerit LED ve paralel modüllerde; sabit akım (350/700 mA) seri bağlı Power/COB LED ve panellerde kullanılır.",
+      "hint": "Şerit = CV, Power LED = CC",
+      "tag": "Sürücü Tipi"
+    },
+    {
+      "front": "LED sürücü gücü seçilirken toplam LED yüküne göre ne kadar emniyet payı bırakılmalıdır?",
+      "back": "Yaklaşık %15–%20 daha yüksek güçlü sürücü seçilmelidir.",
+      "hint": "Tam yükte aşırı ısınmayı önlemek için",
+      "tag": "Seçim"
+    },
+    {
+      "front": "Endüstriyel aydınlatmada LED sürücünün Güç Faktörü (PF) en az kaç olmalıdır?",
+      "back": "0,90 ve üzeri (PF >= 0,9).",
+      "hint": "Reaktif ceza sınırı",
+      "tag": "Güç Kalitesi"
+    },
+    {
+      "front": "Sabit akım LED sürücüsü enerji altındayken çıkışına neden LED bağlanmamalıdır?",
+      "back": "Yüksüz çıkış kondansatörü maksimum gerilime (Vmax) şarj olduğu için bağlandığı anda LED'e yüksek akım darbesi verip yakar.",
+      "hint": "Hot-plug tehlikesi",
+      "tag": "Güvenlik"
+    },
+    {
+      "front": "700 mA sabit akım ve 20-40 V DC çıkış aralığına sahip bir sürücüye en fazla kaç adet 3,2 V'luk Power LED seri bağlanabilir?",
+      "back": "40 / 3,2 = 12,5 -> En fazla 12 adet (38,4 V toplam gerilim 20-40 V aralığındadır).",
+      "hint": "Toplam Vf <= Vmax",
+      "tag": "Hesaplama"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Sabit gerilimli LED sürücüler (12 V / 24 V) genellikle üzerinde ön direnç bulunan şerit LED'leri beslemek için kullanılır.",
+      "isTrue": true,
+      "explanation": "Şerit LED'ler paralel bağlı ön dirençli gruplardan oluştuğu için sabit 12 V veya 24 V DC gerilimle beslenir."
+    },
+    {
+      "statement": "Sabit akım LED sürücüsünün çıkış akımı her zaman sabit kalır, çıkış gerilimi ise seri bağlı LED sayısına göre değişir.",
+      "isTrue": true,
+      "explanation": "Sabit akım sürücüsü etiketindeki çalışma voltajı aralığı içinde gerilimi yüke göre ayarlar."
+    },
+    {
+      "statement": "LED sürücünün gücü bağlanacak LED yükünün toplam gücüyle birebir aynı (%0 paylı) seçilmelidir.",
+      "isTrue": false,
+      "explanation": "Sürekli %100 yükte çalışmak sürücüyü aşırı ısıtıp ömrünü kısaltır; %15-%20 güç payı bırakılmalıdır."
+    },
+    {
+      "statement": "Güç faktörü (PF) 0,90'dan büyük olan LED sürücüler endüstriyel tesislerde reaktif güç cezası riskini azaltır.",
+      "isTrue": true,
+      "explanation": "Yüksek PF (PFC devreli sürücü) şebekeden çekilen görünür gücü ve harmonik/reaktif yükü azaltır."
+    },
+    {
+      "statement": "Sabit akım sürücüsü şebekeye bağlı ve açıkken çıkışına yeni bir LED panel takmak güvenlidir.",
+      "isTrue": false,
+      "explanation": "Çıkış kondansatöründeki yüksek gerilim temas anında LED çiplerini yakar; bağlantı mutlaka enerji kesikken yapılmalıdır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Şerit LED'leri beslemek için kullanılan ve çıkışında 12 V veya 24 V DC sağlayan sürücülere ____ gerilim sürücüsü denir.",
+      "answer": "sabit",
+      "acceptableAnswers": [
+        "Sabit",
+        "sabit gerilimli",
+        "CV"
+      ],
+      "hint": "Çıkış voltajı değişmez.",
+      "explanation": "Sabit gerilim (CV) sürücüleri şerit LED ve paralel modüllerde kullanılır."
+    },
+    {
+      "prompt": "AC güç sisteminde gerçek (aktif) gücün görünür güce oranına ____ faktörü (PF) denir.",
+      "answer": "güç",
+      "acceptableAnswers": [
+        "Güç",
+        "power"
+      ],
+      "hint": "0 ile 1 arasında değer alır.",
+      "explanation": "Güç faktörü (PF) endüstriyel sürücülerde 0,90 üzerinde olmalıdır."
+    },
+    {
+      "prompt": "Power LED'lerin seri bağlanarak ön dirençsiz ve yüksek verimle sürüldüğü sürücü tipi ____ akım sürücüsüdür.",
+      "answer": "sabit",
+      "acceptableAnswers": [
+        "Sabit",
+        "CC"
+      ],
+      "hint": "350 mA, 700 mA gibi değerlere sahiptir.",
+      "explanation": "Sabit akım (CC) sürücüleri LED'lerden geçen akımı sabit tutar."
+    },
+    {
+      "prompt": "LED sürücünün dış ortam yağmur ve tozuna karşı koruma derecesi ____ kodu ile belirtilir.",
+      "answer": "IP",
+      "acceptableAnswers": [
+        "ip"
+      ],
+      "hint": "IP20, IP65, IP67 gibi.",
+      "explanation": "Dış mekân sürücülerinde en az IP65 veya IP67 koruma seçilir."
+    },
+    {
+      "prompt": "LED sürücünün toplam gücü seçilirken bağlanacak LED yükünün en az %____ üzerinde emniyet payı bırakılmalıdır.",
+      "answer": "20",
+      "acceptableAnswers": [
+        "15",
+        "15-20",
+        "%20"
+      ],
+      "hint": "15-20 arası bir yüzdedir.",
+      "explanation": "%15-%20 emniyet payı sürücünün ısınmasını azaltır ve ömrünü uzatır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Sabit Gerilim (CV) Sürücü",
+      "right": "12 V / 24 V şerit LED beslemesi",
+      "hint": "Paralel yük"
+    },
+    {
+      "left": "Sabit Akım (CC) Sürücü",
+      "right": "350 / 700 mA seri Power LED beslemesi",
+      "hint": "Voltaj aralıklı"
+    },
+    {
+      "left": "PFC Devresi",
+      "right": "Güç faktörünü 0,90 üzerine çıkarma",
+      "hint": "Power Factor Correction"
+    },
+    {
+      "left": "IP67 Sürücü",
+      "right": "Dış mekân toz ve su korumalı sürücü",
+      "hint": "Epoksi dolgulu"
+    },
+    {
+      "left": "%20 Güç Payı",
+      "right": "Sürücü aşırı ısınmasını önleme kuralı",
+      "hint": "Kapasite seçimi"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Toplam 100 W güç tüketen 24 V şerit LED sistemi için aşağıdaki LED sürücülerden hangisinin seçilmesi en uygundur?",
+      "options": [
+        "24 V DC, 120 W sabit gerilim sürücü",
+        "24 V DC, 80 W sabit gerilim sürücü",
+        "12 V DC, 120 W sabit gerilim sürücü",
+        "700 mA sabit akım sürücü"
+      ],
+      "correctIndex": 0,
+      "explanation": "Şerit LED gerilimiyle aynı (24 V DC) ve %20 emniyet payı olan 120 W sabit gerilim sürücüsü seçilmelidir."
+    },
+    {
+      "question": "Endüstriyel bir fabrikada kullanılacak LED armatür sürücülerinde güç faktörü (PF) değerinin 0,90'ın üzerinde olması neden istenir?",
+      "options": [
+        "Armatür rengini değiştirmek için",
+        "Reaktif güç cezasını önlemek ve şebeke akım verimliliğini korumak için",
+        "LED'lerin AC gerilimle çalışmasını sağlamak için",
+        "IP koruma sınıfını yükseltmek için"
+      ],
+      "correctIndex": 1,
+      "explanation": "Düşük PF şebekeden gereksiz görünür akım çekilmesine ve endüstriyel tesislerde reaktif enerji cezasına yol açar."
+    },
+    {
+      "question": "Etiketinde '700 mA, 18–36 V DC' yazan bir sabit akım LED sürücüsüne her biri 3 V ileri gerilime sahip kaç adet Power LED seri bağlanabilir?",
+      "options": [
+        "En az 6, en fazla 12 adet",
+        "Sadece 2 adet",
+        "20 adet",
+        "İstenildiği kadar paralel"
+      ],
+      "correctIndex": 0,
+      "explanation": "6 × 3 V = 18 V (alt sınır), 12 × 3 V = 36 V (üst sınır) olduğundan 6 ile 12 adet arası LED seri bağlanabilir."
+    },
+    {
+      "question": "Bir LED sürücünün ömrünü sahada en çok kısaltan etken aşağıdakilerden hangisidir?",
+      "options": [
+        "Yüksek ortam sıcaklığı ve havalandırmasız kapalı montaj",
+        "Sürücünün %50 yükte çalıştırılması",
+        "Sürücünün yüksek PF değerine sahip olması",
+        "Şebeke geriliminin tam 230 V olması"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sürücü içindeki elektrolitik kondansatörler yüksek sıcaklıkta hızla kuruyarak sürücü arızasına neden olur."
+    },
+    {
+      "question": "Sabit akım LED sürücüsüyle çalışan bir panelin kablosu enerji kesilmeden sökülüp tekrar takılırsa ne olması beklenir?",
+      "options": [
+        "Paneldeki LED'ler yüksek gerilim/akım darbesiyle yanabilir",
+        "Sürücü verimi %100'e çıkar",
+        "Işık rengi 2700 K'ye döner",
+        "Hiçbir risk oluşmaz"
+      ],
+      "correctIndex": 0,
+      "explanation": "Yüksüz kalan sabit akım sürücüsünün çıkış kondansatörü Vmax değerine dolduğu için enerji altındayken bağlanan LED'leri yakar."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir şerit LED aydınlatma projesi için sabit gerilim sürücü seçme adımlarını sıralayınız.",
+      "items": [
+        "Şerit LED'in çalışma gerilimini (12 V veya 24 V) ve metre başı gücünü (W/m) belirle.",
+        "Toplam şerit uzunluğu ile metre başı gücü çarparak toplam yük gücünü hesapla.",
+        "Toplam güce %15-%20 emniyet payı ekleyerek uygun Watt değerinde sürücü seç.",
+        "Montaj ortamına göre IP sınıfını (IP20/IP65) ve gerekiyorsa dim/PF özelliğini doğrula."
+      ],
+      "explanation": "Gerilim ve güç hesabı -> %20 emniyet payı -> Ortam IP/PF kontrolü sırası izlenir."
+    },
+    {
+      "prompt": "Sabit akım sürücülü bir LED panel montajını güvenli şekilde sıraya koyunuz.",
+      "items": [
+        "Devre sigortasını kapatarak enerjinin kesildiğini doğrula.",
+        "LED panelin DC soketini sabit akım sürücüsünün çıkışına polaritesine uygun tak.",
+        "Sürücünün 230 V AC giriş uçlarını şebeke klemensine bağla.",
+        "Sigortayı açarak panelin kararlı yandığını kontrol et."
+      ],
+      "explanation": "Sabit akım sürücülerde her zaman önce DC yük bağlanır, en son AC enerji verilir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Enerjiliyken Takılan LED Panelin Yanması",
+      "scenario": "Bir elektrik teknisyeni asma tavan aydınlatmasında 36 W'lık sabit akım sürücüsü şebekeye bağlı ve açık durumdayken, arızalı sandığı paneli söküp yerine yeni LED paneli DC soketinden takmıştır. Yeni panel takıldığı anda bir kez parlayıp sönmüştür.",
+      "question": "Yeni LED panelin anında yanmasının teknik sebebi nedir?",
+      "options": [
+        "Yüksüz kalan sabit akım sürücüsünün çıkış kondansatörü maksimum voltaja şarj olmuş ve soket takıldığında ani yüksek akım boşaltmıştır",
+        "Panelin rengi 4000 K seçilmiştir",
+        "Şebeke gerilimi 220 V'tur",
+        "Sürücü 12 V sabit gerilimlidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sabit akım sürücülerde enerji kesilmeden DC tarafı sökülüp takılmamalıdır; çıkış kondansatörünün boşalması beklenmelidir."
+    },
+    {
+      "title": "Isınarak Kapanan Şerit LED Trafosu",
+      "scenario": "Bir mutfak tezgâh altı aydınlatmasında 8 metre uzunluğunda, metresi 12 W olan 12 V şerit LED için 100 W'lık metal delikli bir sabit gerilim sürücü kapalı dar bir dolap içine konmuştur. 30 dakika sonra ışıkların gidip geldiği görülmüştür.",
+      "question": "Bu arızanın nedeni ve kalıcı çözümü nedir?",
+      "options": [
+        "96 W yük ile %96 dolulukta ve havasız yerde çalışan sürücü termal korumaya geçmektedir; en az 120-150 W sürücü seçilmeli ve hava sirkülasyonu sağlanmalıdır",
+        "12 V şerit LED yerine 5 V bağlanmalıdır",
+        "Sürücü çıkışına seri direnç eklenmelidir",
+        "Şeridin tamamı kısaltılıp 1 metre yapılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Havasız dolapta %96 yükte çalışan sürücü aşırı ısınır ve termal koruma aç-kapa yapar. %20+ güç payı ve havalandırma gerekir."
+    }
+  ]
+}

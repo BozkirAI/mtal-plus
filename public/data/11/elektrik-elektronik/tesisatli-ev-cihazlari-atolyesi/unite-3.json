@@ -1,0 +1,350 @@
+{
+  "id": "11-elektrik-elektronik-tesisatli-ev-cihazlari-atolyesi-u3",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Tesisatlı Ev Cihazları Atölyesi",
+  "subjectSlug": "tesisatli-ev-cihazlari-atolyesi",
+  "branches": [
+    "elektrikli-ev-aletleri"
+  ],
+  "unitNumber": 3,
+  "title": "Çamaşır Makinesi",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Tesisatlı Ev Cihazları Atölyesi 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TESİSATLI EV CİHAZLARI ATÖLYESİ-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "65-112",
+    "chapter": "3. Öğrenme Birimi: Çamaşır Makinesi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Çamaşır Makinesi Montajı, Nakliye Emniyet Vidaları ve Denge",
+      "coreIdea": "Yeni çamaşır makinesi kurulurken arkadaki nakliye emniyet vidaları mutlaka sökülmeli, ayaklar su terazisiyle dengelenmeli ve temiz/pis su bağlantıları sızdırmaz yapılmalıdır.",
+      "detailedExplanation": "Çamaşır makinesi montajında yapılan en kritik ilk işlem, nakliye sırasında tambur/kazan grubunu sabitleyen arka Nakliye Emniyet Vidalarının (genellikle 4 adet plastik/metal takozlu vida) tamamen sökülmesidir; bu vidalar sökülmeden makine sıkma yaparsa şiddetli sarsıntıyla yürür ve kazan/gövde kırılır. Makine sert ve düz zemine yerleştirilip 4 ayağı su terazisiyle sallanmayacak şekilde ayarlanır ve kontra somunları sıkılır. Temiz su hortumu 3/4 inç musluğa, tahliye hortumu ise 40–100 cm yükseklikteki gidere bağlandıktan sonra kısa bir test programında su alma, ısıtma, sıkma ve boşaltma kontrol edilir.",
+      "bulletPoints": [
+        "Nakliye emniyet vidaları mutlaka sökülmeli ve boşalan deliklere plastik tapalar takılmalıdır.",
+        "Ayaklar su terazisiyle dengelenmezse yüksek devirli sıkmada (1000–1400 d/dk) makine gezer ve rulmanları zorlar.",
+        "Makine kesinlikle topraklı prize ve en az 16 A sigortalı hatta bağlanmalıdır.",
+        "Montaj sonrası su giriş ve gider bağlantılarında sızıntı testi yapılmalıdır."
+      ],
+      "examTip": "Yeni kurulan çamaşır makinesi sıkma aşamasında yerinden fırlayacak kadar şiddetli sarsıntı yapıyorsa arkadaki nakliye emniyet vidaları sökülmemiş demektir!",
+      "commonMistakes": [
+        "Nakliye emniyet vidalarını sökmeyi unutup makineyi sıkmaya çalıştırmak.",
+        "Makineyi yumuşak halı üzerine koymak veya ayak kontra somunlarını sıkmamak."
+      ],
+      "realWorldExample": "Teslimat teknisyeni nakliye vidalarını çıkardıktan sonra müşteriye ileride taşınma olursa diye bu vidaları saklamasını tavsiye eder.",
+      "textDiagram": "Montaj: [Nakliye Vidalarını Sök] ─► [Su Terazisi & Kontra Somun] ─► [3/4\" Su + 40-100cm Gider] ─► [Topraklı Priz & Test]"
+    },
+    {
+      "heading": "Çamaşır Makinesi Elektriksel Bileşenleri ve Çalışma Prensibi",
+      "coreIdea": "Çamaşır makinesi; kapak kilidi (PTC/termik), su giriş ventili, prosestat (su seviye anahtarı), rezistans+NTC, tahliye pompası ve tako jeneratörlü motoruyla elektronik kart tarafından yönetilir.",
+      "detailedExplanation": "Çamaşır makinesinin çalışma çevrimi katı bir güvenlik ve sensör sırasına uyar: Program başlatıldığında elektronik kart ilk olarak Kapı Emniyet Kilidini (PTC ısıtmalı bimetal veya ani kilit) kilitler; kapak kilitlenmeden su alınmaz. Ardından Selenoid Su Giriş Ventili (230 V AC) açılır ve su deterjan çekmecesinden kazana dolar. Kazan altındaki hava kapanından (air trap) gelen basınç, Prosestat (Basınç/Su Seviye Anahtarı) diyaframını iterek su seviyesini karta bildirir. Yeterli su alınınca yıkama motoru (üniversal/kollektörlü veya BLDC inverter motor, arka ucunda devir ölçen Tako Jeneratör bobiniyle) sağa-sola döner ve kazan altındaki Tüp Rezistans (üzerinde NTC sensörüyle) suyu ayarlanan sıcaklığa ısıtır. Yıkama bitince Tahliye (Boşaltma) Pompası kirli suyu dışarı atar ve prosestat 'boş' sinyali verince yüksek devirli sıkma başlar.",
+      "bulletPoints": [
+        "Kapı Kilidi: Kapak tam kapanıp kilitlenmeden program başlamaz ve yıkama sırasında kapak açılamaz.",
+        "Prosestat: Kazandaki su basıncını hava hortumuyla algılayarak fazla su taşmasını ve susuz ısıtmayı önler.",
+        "Motor Tako Jeneratörü: Motor milinin arkasındaki bobin/mıknatıs grubudur; devir bilgisini karta verir (koparsa motor bir anda son hızla dönüp durur).",
+        "Tahliye Pompası: Ön alt kapaktaki pompa filtresi bozuk para/düğme ile tıkanırsa makine suyu boşaltamaz ve sıkmaya geçmez."
+      ],
+      "examTip": "Çamaşır makinesi yıkama sırasında bir anda kontrolsüz şekilde son devirle dönüp duruyorsa (veya hiç dönmüyorsa) motorun arkasındaki Tako Jeneratör bobini/mıknatısı arızalanmış olabilir!",
+      "commonMistakes": [
+        "Makine suyu boşaltmadığında doğrudan pompa motorunu değiştirip ön pompa filtresindeki bozuk para/toka tıkanıklığını kontrol etmemek.",
+        "Prosestat hava hortumu (hava kapanı) pislikle tıkandığında prosestatı bozuk sanmak."
+      ],
+      "realWorldExample": "Çamaşır makinesi suyu ısıtmıyorsa kazan altındaki rezistans (20–30 Ω olmalı) ve üzerindeki NTC sıcaklık sensörü ohmmetre ile ölçülür.",
+      "textDiagram": "[Kapı Kilidi] ─► [Su Ventili] ─► [Prosestat (Seviye)] ─► [Rezistans + NTC] ─► [Motor (+Tako)] ─► [Tahliye Pompası]"
+    },
+    {
+      "heading": "Çamaşır Makinesinde Arıza Tespiti ve Mekanik Bakım",
+      "coreIdea": "Yaygın arızalar: Pompa filtresi tıkanıklığı, kömür aşınması, rezistans kireçlenmesi/kaçağı, amortisör zayıflaması ve kazan rulman/keçe bozulmasıdır.",
+      "detailedExplanation": "Çamaşır makinesi arızalarında belirtilerden kaynağa hızla gidilir: Su almıyorsa musluk, giriş filtresi ve ventil bobini (~3–4 kΩ) ölçülür. Suyu boşaltmıyor ve sıkmaya geçmiyorsa önce ön pompa filtresi temizlenir, ardından pompa pervanesi ve bobini ölçülür. Motor hiç dönmüyorsa üniversal motorlu modellerde kömür (fırça) boyları, stator/endüvi ve tako bobini kontrol edilir. Sıkma sırasında uçak kalkar gibi aşırı gürültü ve uğultu geliyorsa kazan arka rulmanları ile su keçesi (keçe sızdırıp rulmanı paslandırmıştır) bozulmuştur. Sıkma sırasında kazan gövdeye vuruyorsa alt amortisörler veya üst askı yayları zayıflamıştır.",
+      "bulletPoints": [
+        "Su giriş ventil bobini sağlamlık direnci genellikle 3–4 kΩ civarındadır; 230 V geldiği hâlde su geçmiyorsa mekanik diyaframı/filtresi tıkalıdır.",
+        "Rezistans gövdeye kaçak yaparsa (kireçten çatladığında) ısıtma adımına geçildiğinde kaçak akım rölesi atar.",
+        "Sıkmada metalik uğultu: Kazan rulmanı/keçesi arızası; Sıkmada vuruntu: Amortisör veya dengesiz yük.",
+        "Kapak körük lastiği yırtılırsa ön kapaktan su sızar."
+      ],
+      "examTip": "Çamaşır makinesi su alıp yıkamaya başlıyor ama ısıtma adımına geldiği anda evin kaçak akım rölesi atıyorsa arıza %90 gövdeye kaçak yapan kazan rezistansındadır!",
+      "commonMistakes": [
+        "Kazan rulmanını değiştirirken su keçesini değiştirmemek (yeni rulman da kısa sürede su alıp paslanır).",
+        "Motor kömürlerini takarken yayların kollektöre düzgün bastığını kontrol etmemek."
+      ],
+      "realWorldExample": "Müşteri 'makine soğuk yıkamada çalışıyor ama 60 °C seçince 10 dakika sonra sigorta/kaçak akım atıyor' diyorsa rezistans izolasyonu delinmiştir.",
+      "textDiagram": "Arıza Özeti: Su Almıyor (Ventil) | Boşaltmıyor (Pompa/Filtre) | Isıtırken KAR Atıyor (Rezistans) | Sıkmada Uğultu (Rulman)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Nakliye Emniyet Vidaları",
+      "definition": "Taşıma sırasında kazan grubunun sallanıp zarar görmesini önleyen ve kurulumda mutlaka sökülmesi gereken arka sabitleme vidaları."
+    },
+    {
+      "term": "Prosestat",
+      "definition": "Kazan altındaki hava basıncını algılayarak makinedeki su seviyesini elektronik karta bildiren basınç anahtarı."
+    },
+    {
+      "term": "Tako Jeneratör",
+      "definition": "Yıkama motorunun arka milinde bulunan ve motorun anlık devir hızını elektronik karta bildiren hız algılayıcı bobin."
+    },
+    {
+      "term": "Selenoid Su Ventili",
+      "definition": "Elektronik karttan gelen 230 V sinyalle şebeke suyunun deterjan gözüne akışını açıp kapatan elektromanyetik valf."
+    },
+    {
+      "term": "Kapı Emniyet Kilidi",
+      "definition": "Program başladığında kapağı kilitleyen ve kilit sinyali karta dönmeden makinenin su almasını/çalışmasını engelleyen kilit."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Yeni kurulan çamaşır makinesi sıkmada şiddetli sarsıntı yapıp yerinden yürüyorsa ilk ne kontrol edilir?",
+      "back": "Arka taraftaki nakliye emniyet vidalarının sökülüp sökülmediği ve ayakların su terazisiyle dengelenip dengelenmediği."
+    },
+    {
+      "front": "Çamaşır makinesinde su seviyesini kontrol eden eleman hangisidir ve nasıl çalışır?",
+      "back": "Prosestat; kazan altındaki hava kapanından gelen hava basıncıyla diyaframı iterek su seviyesini karta bildirir."
+    },
+    {
+      "front": "Çamaşır makinesi yalnızca sıcak yıkama programında ısıtmaya geçince kaçak akım rölesini attırıyorsa arıza nerededir?",
+      "back": "Kazan altındaki su ısıtıcı rezistansta (kılıfı çatlayıp suya/gövdeye elektrik kaçırmaktadır)."
+    },
+    {
+      "front": "Çamaşır makinesi suyu boşaltamıyorsa ve sıkmaya geçmiyorsa ilk bakılacak yer neresidir?",
+      "back": "Ön alt köşedeki tahliye pompası filtresi (bozuk para, düğme vb. tıkanıklığı) ve pompa motoru."
+    },
+    {
+      "front": "Yıkama motorunun arkasındaki Tako Jeneratör arızalanırsa ne olur?",
+      "back": "Kart motor devrini okuyamadığı için motor ya hiç dönmez ya da kontrolsüz şekilde bir anda son hızla dönüp durur."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Yeni alınan çamaşır makinesinin arkasındaki nakliye emniyet vidaları makinenin dengeli durması için kesinlikle sökülmemelidir.",
+      "isTrue": false,
+      "explanation": "Nakliye vidaları yalnızca taşıma içindir; çalıştırmadan önce mutlaka sökülmelidir, yoksa makine kırılır."
+    },
+    {
+      "statement": "Çamaşır makinesinde kapak emniyet kilidi devreyi kapatmadan makine su almaya başlamaz.",
+      "isTrue": true,
+      "explanation": "Güvenlik gereği kapak kilitlenmeden program ilerlemez."
+    },
+    {
+      "statement": "Sıkmaya geçildiğinde makineden yüksek metalik uğultu sesi geliyorsa tahliye pompası filtresi tıkalıdır.",
+      "isTrue": false,
+      "explanation": "Yüksek devirli sıkmada metalik uğultu kazan rulmanlarının ve su keçesinin bozulduğunun işaretidir."
+    },
+    {
+      "statement": "Prosestat hava hortumunun ucu tıkanırsa makine su seviyesini algılayamaz.",
+      "isTrue": true,
+      "explanation": "Hava basıncı prosestata ulaşamazsa taşma veya ısıtma hatası oluşur."
+    },
+    {
+      "statement": "Kazan rezistansı gövdeye kaçak yaptığında yalnızca sıkma aşamasında değil, ısıtma devreye girdiği anda kaçak akım rölesi atar.",
+      "isTrue": true,
+      "explanation": "Rezistansa enerji verildiği anda suya/toprağa akım kaçar ve KAR atar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Çamaşır makinesi kurulurken kazanı taşıma sırasında sabit tutan arka ____ emniyet vidaları mutlaka sökülmelidir.",
+      "answer": "nakliye",
+      "acceptableAnswers": [
+        "nakliye",
+        "Nakliye",
+        "taşıma"
+      ],
+      "hint": "Taşıma/sevkiyat vidaları.",
+      "explanation": "Nakliye vidaları sökülmeden çalıştırma kazana zarar verir."
+    },
+    {
+      "prompt": "Kazandaki su seviyesini hava basıncı yardımıyla ölçen elemana ____ denir.",
+      "answer": "prosestat",
+      "acceptableAnswers": [
+        "prosestat",
+        "Prosestat",
+        "su seviye anahtarı"
+      ],
+      "hint": "Basınç anahtarı.",
+      "explanation": "Prosestat su alma ve taşma kontrolünü sağlar."
+    },
+    {
+      "prompt": "Yıkama motorunun devir sayısını elektronik karta bildiren motor arkası sensöre ____ jeneratör denir.",
+      "answer": "tako",
+      "acceptableAnswers": [
+        "tako",
+        "Tako"
+      ],
+      "hint": "Hız/devir algılayıcı bobin.",
+      "explanation": "Tako jeneratör motor devrinin sabit ve kontrollü kalmasını sağlar."
+    },
+    {
+      "prompt": "Şebeke suyunun makineye girişini açıp kapatan elektromanyetik valfe su giriş ____ denir.",
+      "answer": "ventili",
+      "acceptableAnswers": [
+        "ventili",
+        "ventil",
+        "selenoid valfi"
+      ],
+      "hint": "230 V bobinli su vanası.",
+      "explanation": "Su giriş ventili kart sinyaliyle suyu açar."
+    },
+    {
+      "prompt": "Sıkma sırasında kazandan yüksek uğultu gelmesi genellikle kazan ____ ve su keçesinin bozulduğunu gösterir.",
+      "answer": "rulmanlarının",
+      "acceptableAnswers": [
+        "rulmanlarının",
+        "rulman",
+        "rulmanının"
+      ],
+      "hint": "Tambur milini taşıyan bilyalı yataklar.",
+      "explanation": "Keçe su kaçırınca rulmanlar paslanıp ses yapar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Nakliye Vidaları",
+      "right": "Kurulumda mutlaka sökülür, yoksa makine sarsılır",
+      "hint": "Arka sabitleme"
+    },
+    {
+      "left": "Prosestat",
+      "right": "Kazandaki su seviyesini basınçla algılar",
+      "hint": "Su seviye anahtarı"
+    },
+    {
+      "left": "Tako Jeneratör",
+      "right": "Motor devrini karta bildirir",
+      "hint": "Motor arka ucu"
+    },
+    {
+      "left": "Su Giriş Ventili",
+      "right": "Şebeke suyunu deterjan gözüne alır",
+      "hint": "Selenoid vana"
+    },
+    {
+      "left": "Tahliye Pompası",
+      "right": "Kirli suyu gider hortumundan dışarı basar",
+      "hint": "Alt ön filtreli pompa"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Çamaşır makinesi programa başlatıldığında kapak kilitleniyor ancak hiç su almıyor. Musluk açık ve giriş filtresi temizse ilk kontrol edilecek parça hangisidir?",
+      "options": [
+        "Amortisörler",
+        "Su giriş ventili bobin direnci ve ventil uçlarına 230 V gelip gelmediği",
+        "Tako jeneratör",
+        "Nakliye vidaları"
+      ],
+      "correctIndex": 1,
+      "explanation": "Su alma komutu geldiğinde ventil bobini (~3-4 kΩ) kopuksa veya karttan voltaj çıkmıyorsa su alınamaz."
+    },
+    {
+      "question": "Çamaşır makinesi yıkama sonunda suyu boşaltmıyor ve sıkmaya geçmiyorsa teknisyenin ilk yapacağı işlem nedir?",
+      "options": [
+        "Kazan rulmanını sökmek",
+        "Ön alt kısımdaki tahliye pompası kapağını açıp filtreyi temizlemek ve pompa pervanesinin serbestliğini kontrol etmek",
+        "Rezistansı değiştirmek",
+        "Nakliye vidalarını takmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bozuk para, düğme veya saç tüyü pompa pervanesini kilitleyerek suyun boşalmasını engeller."
+    },
+    {
+      "question": "Çamaşır makinesi soğuk (ön yıkama) programında sorunsuz çalışırken 60 °C programda birkaç dakika sonra kaçak akım rölesini attırıyor. Arızalı parça hangisidir?",
+      "options": [
+        "Kazan su ısıtıcı rezistansı",
+        "Su giriş ventili",
+        "Kapı körük lastiği",
+        "Tako jeneratör"
+      ],
+      "correctIndex": 0,
+      "explanation": "Rezistans yalnızca ısıtma programında enerjilenir; yalıtımı bozulduysa gövdeye kaçak verip KAR'ı attırır."
+    },
+    {
+      "question": "Sıkma aşamasında tamburdan çok yüksek uğultu ve gürültü gelmesi hangi mekanik arızanın tipik belirtisidir?",
+      "options": [
+        "Prosestat hortumu çıkması",
+        "Kazan su keçesinin sızdırması sonucu tambur rulmanlarının paslanıp dağılması",
+        "Ventil filtresinin kirlenmesi",
+        "NTC sensörünün kopması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dağılmış rulmanlar 1000+ d/dk sıkma devrinde yüksek uğultu yapar."
+    },
+    {
+      "question": "Üniversal motorlu bir çamaşır makinesinde motor hiç dönmüyorsa en sık karşılaşılan aşınma arızası nedir?",
+      "options": [
+        "Motor kömürlerinin (fırçalarının) bitmesi",
+        "Tahliye hortumunun uzun olması",
+        "Deterjan çekmecesinin kirlenmesi",
+        "Nakliye vidalarının sökülmesi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Fırçalı üniversal motorlarda kömürler zamanla kısalır ve kollektöre temas etmeyince motor durur."
+    },
+    {
+      "question": "Çamaşır makinesinin kazanındaki su taşma sınırına gelmeden giriş ventilini kapattıran güvenlik/seviye elemanı hangisidir?",
+      "options": [
+        "Tako jeneratör",
+        "Prosestat (su seviye anahtarı)",
+        "Kapı kilidi",
+        "Amortisör"
+      ],
+      "correctIndex": 1,
+      "explanation": "Prosestat belirlenen basınç seviyesine ulaşınca kontağını değiştirerek su almayı durdurur."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Yeni bir çamaşır makinesinin montaj ve devreye alma adımlarını sıraya diziniz.",
+      "items": [
+        "Arka taraftaki nakliye emniyet vidalarını söküp tapaları takmak",
+        "Makineyi sert zemine yerleştirip ayaklarını su terazisiyle dengeleyerek kontra somunları sıkmak",
+        "3/4 inç temiz su girişi ile 40–100 cm yükseklikteki tahliye gider bağlantısını yapmak",
+        "Topraklı prize takıp kısa programda su alma, ısıtma, sıkma ve boşaltma testi yapmak"
+      ],
+      "explanation": "Nakliye vidaları -> Terazi/ayak -> Su & gider -> Elektriksel test."
+    },
+    {
+      "prompt": "Çamaşır makinesinde standart bir yıkama çevriminin çalışma sırasını oluşturunuz.",
+      "items": [
+        "Kapı emniyet kilidinin kapağı kilitlemesi",
+        "Su giriş ventilinin açılıp prosestat hedef seviyeyi bildirene kadar su alması",
+        "Rezistans + NTC ile suyun ısıtılması ve motorun sağa-sola yıkama hareketi yapması",
+        "Tahliye pompasının suyu boşaltması ve ardından yüksek devirli sıkma yapılması"
+      ],
+      "explanation": "Kilit -> Su alma -> Isıtma & Yıkama -> Boşaltma & Sıkma."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Sıkmada Yürüyen Sıfır Çamaşır Makinesi",
+      "scenario": "Müşteri yeni aldığı çamaşır makinesini kendisi fişe takıp çalıştırmış. Yıkama normal geçmiş ancak sıkma başladığı anda makine banyoda zıplayıp yerinden yürümeye başlamış.",
+      "question": "Servis teknisyeni makinenin arkasında ne görecektir?",
+      "options": [
+        "Nakliye emniyet vidalarının sökülmediğini (kazanın gövdeye kilitli kaldığını)",
+        "Prosestatın bozuk olduğunu",
+        "Rezistansın kireçlendiğini",
+        "Ventilin tıkalı olduğunu"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nakliye vidaları sökülmezse kazan süspansiyonu çalışmaz ve tüm merkezkaç kuvveti gövdeyi zıplatır."
+    },
+    {
+      "title": "Suyu Boşaltmayan ve Sıkmayan Makine",
+      "scenario": "Çamaşır makinesi yıkamayı bitirdikten sonra içinde su dolu hâlde bekliyor, sıkmaya geçmiyor ve ekranda tahliye hatası veriyor. Alt pompa kapağı açıldığında içinden bir adet madeni para ve saç tokası çıkıyor.",
+      "question": "Bu olayda tahliye pompasının su basamamasının sebebi nedir?",
+      "options": [
+        "Yabancı cisimler pompa pervanesini mekanik olarak kilitlemiştir; temizlendikten sonra pompa pervanesinin serbest döndüğü ve su bastığı test edilmelidir",
+        "Tako jeneratör bozuktur",
+        "Kazan rulmanı dağılmıştır",
+        "Kapı kilidi yanmıştır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pompa filtresi yabancı cisimlerin pervaneyi kilitlemesini veya kırmasını önler; temizlik sonrası sistem normale döner."
+    }
+  ]
+}

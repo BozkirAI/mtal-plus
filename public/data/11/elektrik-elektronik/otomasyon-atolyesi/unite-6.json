@@ -1,0 +1,376 @@
+{
+  "id": "11-elektrik-elektronik-otomasyon-atolyesi-u6",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Otomasyon Atölyesi",
+  "subjectSlug": "otomasyon-atolyesi",
+  "unitNumber": 6,
+  "title": "Step Motorun PLC ile Kontrolü",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Otomasyon Atölyesi 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/OTOMASYON ATÖLYESİ-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "223-250",
+    "chapter": "6. Öğrenme Birimi: Step Motorun PLC ile Kontrolü"
+  },
+  "summaryCards": [
+    {
+      "heading": "Step Motorların Özellikleri, Yapısı, NEMA Standartları ve Çeşitleri",
+      "coreIdea": "Step (adım) motorlar sargıların sırayla DC darbelerle enerjilenmesiyle hassas adım açılarında (ör. 1,8° = 200 adım/tur) döner; düşük hızda yüksek tork verir ve PM, VR ve Hibrit olmak üzere üç yapıda üretilir.",
+      "detailedExplanation": "Step (adım) motor, girişine uygulanan dijital elektrik darbeleriyle (pals) milini belirli ve sabit açısal adımlar hâlinde döndüren açık çevrim (geri beslemesiz de konumlanabilen) hassas elektrik motorudur. Bir tam turun (360°) kaç adımda tamamlandığı motorun adım açısını (çözünürlüğünü) belirler: Örneğin 200 adımlık bir step motorda adım açısı `360° / 200 = 1,8°`'dir (bir devirdeki adım sayısı arttıkça hassasiyet yükselir). Step motorların mekanik flanş boyutları **NEMA** standartlarıyla tanımlanır: `NEMA 17` = 1,7 inç, `NEMA 23` = 2,3 inç, `NEMA 34` = 3,4 inç flanş kenar ölçüsünü ifade eder. Tork–hız karakteristiği asenkron motordan farklıdır: Step motorlar **düşük hızda maksimum torka** (ör. ~200 dev/dk'da zirve) sahiptir; hız yükseldikçe bobin endüktansı nedeniyle tork düşer. İç yapısı stator (üzerinde kutup sargıları bulunan duran kısım), rotor (mıknatıs veya ferromanyetik dişli dönen kısım), rulman ve gövdeden oluşur. Uygulanan pals **frekansı motorun hızını**, bobinlerin enerjilenme **sırası ise dönüş yönünü** belirler. Yapılarına göre üç çeşittir: (1) **Sabit Mıknatıslı (PM)**: Rotoru sabit mıknatıslı olup yüksek tork sağlar (iki fazlı, orta uçlu, disk tipi, dört fazlı). (2) **Değişken Relüktanslı (VR)**: Rotoru mıknatıssız dişli ferromanyetik malzemeden yapılır; hafif olduğu için hızlıdır ve hafif yüklerde kullanılır. (3) **Hibrit Step Motor**: PM ve VR yapılarını birleştirerek hem yüksek tork hem yüksek adım hassasiyeti sunar (CNC, 3B yazıcı, lazer kesici ve otomasyonda en yaygın türdür).",
+      "bulletPoints": [
+        "Adım açısı (çözünürlük): `Adım Açısı = 360° / Turdaki Adım Sayısı` (200 adım/tur → `1,8°`).",
+        "NEMA flanş standardı: NEMA 17 (1,7 inç), NEMA 23 (2,3 inç), NEMA 34 (3,4 inç).",
+        "Tork–hız eğrisi: Step motorlar düşük hızlarda maksimum tork üretir; hız arttıkça tork belirgin şekilde düşer.",
+        "Sinyal frekansı motorun hızını, sargıların enerjilenme sırası ise dönüş yönünü (CW/CCW) belirler.",
+        "Üç yapı türü: Sabit Mıknatıslı (PM), Değişken Relüktanslı (VR — hafif/hızlı) ve Hibrit (yüksek hassasiyet + yüksek tork)."
+      ],
+      "examTip": "`360° / 200 = 1,8°` çözünürlük hesabını, NEMA rakamının inç cinsinden flanş ölçüsü olduğunu, düşük hızda maksimum tork karakteristiğini ve PM / VR / Hibrit farkını mutlaka bil.",
+      "commonMistakes": [
+        "Step motorun yüksek hızlarda (ör. 1500 dev/dk) torkunun arttığını sanmak (tam tersine step motor düşük hızda en yüksek torku verir, hız arttıkça tork düşer).",
+        "NEMA 23 ifadesinin 23 V veya 23 A olduğunu düşünmek (NEMA 23, 2,3 inçlik mekanik flanş boyutunu belirtir)."
+      ],
+      "realWorldExample": "Bir 3B yazıcı ve küçük CNC freze tezgâhında yüksek konumlama hassasiyeti ve düşük hızda tutma momenti gerektiği için 1,8° adım açılı (200 adım/tur) NEMA 17 veya NEMA 23 hibrit step motorlar kullanılır."
+    },
+    {
+      "heading": "Unipolar / Bipolar Sargı Yapısı, AVOmetre ile Uç Bulma ve Uyartım Şekilleri",
+      "coreIdea": "Bipolar step motorlar (4 telli) ortak uçsuz olup sargıların tamamını kullandığı için yüksek tork verir; unipolar motorlar (5–6 telli) ortak uçludur. Uyartım tek faz, iki faz (2× tork) ve karma (yarım adım = 2× hassasiyet) şeklinde yapılır.",
+      "detailedExplanation": "Step motorlar sargı besleme yönüne göre iki gruba ayrılır: (1) **Tek Kutuplu (Unipolar)**: Akımın sargılardan yalnızca tek yönde aktığı, faz başına orta ucu olan 5, 6 veya 8 kablolu motorlardır. Sürülmesi kolaydır ancak her adımda faz sargısının yarısı enerjilendiğinden torku bipolar motora göre düşüktür. (2) **Çift Kutuplu (Bipolar)**: Ortak ucu bulunmayan (4 kablolu: A+, A−, B+, B−), akımın H-köprüsüyle her iki yönde aktığı motorlardır; her adımda tüm sargı aktif olduğu için **daha yüksek tork** üretir. **AVOmetre (Ohmmetre/Buzzer) ile Sargı Ucu Bulma**: Dört kablolu bipolar motorda bir prob herhangi bir kabloya dokundurulur; direnç (iletkenlik) gösteren diğer kablo aynı faz sargısının diğer ucudur (`A1–A2`), kalan ikili ise `B1–B2` fazıdır. Ortak uçlu (5–6 kablolu) unipolar motorda ise bir uca göre ölçülen **düşük direnç (R)** ortak ucu, **yüksek direnç (2R)** ise aynı fazın diğer ucunu verir. **Uyartım Şekilleri**: (a) **Tek Faz Uyartım (Wave Drive)**: Her adımda yalnızca tek bobin enerjilenir (`CW`: `1000 → 0100 → 0010 → 0001`; ters sıra `CCW`). (b) **İki Faz Uyartım (Full Step)**: Her adımda iki bobin birden enerjilenir (`CW`: `1001 → 1100 → 0110 → 0011`); rotor tepkisi hızlıdır ve tork yaklaşık iki katına çıkar. (c) **Karma Uyartım (Half Step / Yarım Adım)**: Tek faz ve iki faz uyartım sırayla uygulanır (8 adımlı çevrim); adım açısı yarıya düşer (ör. `90° → 45°`, `1,8° → 0,9°`) ve hassasiyet iki katına çıkar.",
+      "bulletPoints": [
+        "Unipolar (5–6 tel, ortak uçlu): Sürmesi kolay ama sargıların yarısı kullanıldığından torku daha düşüktür.",
+        "Bipolar (4 tel: A+/A−, B+/B−): Ortak uç yoktur, tüm sargı enerjilendiğinden daha yüksek tork sağlar.",
+        "Ortak uçlu motorda AVOmetre ile uç bulma: İki uç arası `R` (düşük direnç) = ortak uçla faz ucu; `2R` (yüksek direnç) = fazın iki dış ucu.",
+        "Tek faz uyartım (`1000-0100-0010-0001`), İki faz uyartım (`1001-1100-0110-0011` → yüksek tork), Karma uyartım (yarım adım → 2× hassasiyet).",
+        "Dönüş yönünü terslemek (CW ↔ CCW) için bobinlerin uyartım sırası tersine çevrilir (veya bipolar motorda tek bir fazın uçları yer değiştirilir)."
+      ],
+      "examTip": "Ortak uçlu (5–6 kablolu) step motorda AVOmetreyle düşük direncin (R) ortak ucu, yüksek direncin (2R) fazın iki ucunu gösterdiğini ve Karma (yarım adım) uyartımın adım açısını yarıya indirip hassasiyeti 2 katına çıkardığını mutlaka bil.",
+      "commonMistakes": [
+        "Bipolar step motorda A ve B fazlarını birbirine karıştırıp sürücünün A+ ucuna A sargısından, A− ucuna B sargısından kablo bağlamak (motor titrer ama dönmez).",
+        "Unipolar motorun ortak ucunu sürücü faz çıkışlarından biri sanmak (AVOmetre ile R ve 2R direnç karşılaştırması yapılmalıdır)."
+      ],
+      "realWorldExample": "Atölyede etiketi silinmiş 6 kablolu bir step motorun uçları ohmmetreyle ölçülürken siyah–kırmızı arası 4 Ω, siyah–yeşil arası 4 Ω ve kırmızı–yeşil arası 8 Ω okunduğunda siyah kablonun A fazının ortak ucu, kırmızı–yeşilin ise A1–A2 faz uçları olduğu kesinleştirilir.",
+      "textDiagram": "4, 5 VE 6 KABLOLU STEP MOTOR SARGI YAPISI VE UYARTIM\n  Bipolar (4 Tel)      Unipolar (6 Tel)        Uyartım Karşılaştırması\n  A1 --((((-- A2       A1 --(((+)))-- A2       Tek Faz  : 1000 -> 0100 -> 0010 -> 0001\n                               | A_ortak       İki Faz  : 1001 -> 1100 -> 0110 -> 0011 (2x Tork)\n  B1 --((((-- B2       B1 --(((+)))-- B2       Karma    : 1000 -> 1100 -> 0100 -> ... (Yarım Adım)\n                               | B_ortak       (R_ortak = R, R_uçlar_arası = 2R)"
+    },
+    {
+      "heading": "Step Motor Sürücü Bağlantıları (PUL, DIR, ENA) ve Dipswitch Parametre Ayarları",
+      "coreIdea": "Step motor sürücüsü yüksek gerilimli güç girişi (`18–80 VAC / 24–110 VDC`), motor fazları (`A+/A−/B+/B−`) ve kontrol uçlarından (`PUL/DIR/ENA`) oluşur; motor akımı ve tur/pals çözünürlüğü dipswitchlerle ayarlanır.",
+      "detailedExplanation": "Endüstriyel step motor sürücüleri, PLC'den gelen düşük akımlı dijital darbeleri yüksek akımlı faz sinyallerine dönüştürerek motoru sürer ve mikro-adım (microstepping) ile sarsıntıyı azaltır. Sürücü üzerindeki klemensler üç gruptur: (1) **Güç Girişi (`AC1/AC2` veya `V+/GND`)**: Sürücünün ve motorun enerjisini sağlar (kitap örneği: `18–80 VAC` veya `24–110 VDC`). (2) **Motor Sargı Çıkışları (`A+`, `A−`, `B+`, `B−`)**: Bipolar step motorun tespit edilen iki faz sargısı bağlanır. (3) **Kontrol Girişleri (5 V–24 V uyumlu; 5 V girişli sürücülere 24 V PLC bağlanırken seri akım sınırlama direnci konur)**: `PLS+ / PLS−` (Pulse — her darbede motor 1 adım/mikro-adım döner; darbe frekansı hızı belirler), `DIR+ / DIR−` (Direction — lojik 0/1 durumuyla motorun saat yönü/tersi dönüş yönünü belirler), `ENA+ / ENA−` (Enable — sürücüyü aktif/pasif yapar; pasifken motor mili elle serbestçe çevrilebilir) ve varsa `ALM+ / ALM−` (hata/alarm çıkışı). Sürücü ön yüzündeki **dipswitch** anahtarlarıyla iki temel ayar yapılır: **Akım Ayarı (`SW1–SW3`)** motor etiket akımına (RMS/Peak) uygun seçilir (çok düşük seçilirse tork yetmez ve adım kaçırır; çok yüksek seçilirse motor aşırı ısınır). **`SW4` anahtarı** durma akımını belirler: `ON` = tam akım, `OFF` = dururken akımı %50'ye düşürür (ısınmayı azaltır). **Çözünürlük (Mikro-adım) Ayarı (`SW5–SW8`)** ise motorun 1 tam tur için kaç pals alacağını seçer (ör. `400`, `800`, `1.600`, `3.200` .. `51.200` pals/tur). Çözünürlük yükseldikçe titreşim ve ses azalır, konumlama hassasiyeti artar (bazı sürücülerde ayrıca 'smoothing' yumuşatma ayarı bulunur).",
+      "bulletPoints": [
+        "Sürücü kontrol uçları: `PUL/PLS` (adım palsi ve hız), `DIR` (dönüş yönü), `ENA` (aktif/pasif — serbest mil), `ALM` (alarm).",
+        "Dipswitch ayarları iki temel parametreyi belirler: **Akım (`SW1–SW3`)** ve **Çözünürlük / Pals-Tur (`SW5–SW8`)**.",
+        "`SW4` durma akımı anahtarı: `OFF` konumunda motor dururken ayarlanan akımın yarısını çekerek ısınmayı önler.",
+        "Örnek: 1600 pals/tur ayarında motor 1 tam tur için 1600 pals ister (`360° / 1600 = 0,225°/pals` — yüksek hassasiyet ve sessiz çalışma).",
+        "Kontrol girişi 5 V olan bir sürücü 24 VDC PLC çıkışından sürülürken optokuplörü yakmamak için araya seri direnç (~2 kΩ) bağlanır."
+      ],
+      "examTip": "Step sürücü dipswitchlerinin **Akım** ve **Çözünürlük** ayarladığını, `DIR` ucunun yönü, `PUL/PLS` ucunun adım/hızı, `ENA` ucunun aktif/pasif durumunu kontrol ettiğini ve `SW4` yarım akım özelliğini unutma.",
+      "commonMistakes": [
+        "Sürücü akımını motor etiket akımının çok üstüne ayarlayarak step motor sargılarını aşırı ısıtıp yakmak.",
+        "5 VDC kontrol girişli bir step sürücünün `PUL+` ucuna seri direnç koymadan doğrudan 24 VDC PLC çıkışı bağlamak."
+      ],
+      "realWorldExample": "Kitaptaki Temrin 2'de 6,2 A etiketli NEMA 34 bipolar step motor için `SW1–SW3` akım ayarı yapılır ve `SW5–SW8` ile çözünürlük `1.600 pals/tur` seçilerek motorun hem yüksek torkla hem de düşük titreşimle dönmesi sağlanır.",
+      "textDiagram": "PLC (TRANSİSTÖR ÇIKIŞ) -> STEP MOTOR SÜRÜCÜ BAĞLANTISI\n+-----------------+                     +---------------------+         +------------+\n| PLC (24V Trans.)|                     | STEP MOTOR SÜRÜCÜ   |         | STEP MOTOR |\n|   %Q0.0 (PTO) --+------> [PUL+]       |  (SW1-3: Akım)      |--- A+ ->| (Bipolar)  |\n|   %Q0.1 (Yön) --+------> [DIR+]       |  (SW4  : %50 Akım)  |--- A- ->| NEMA 34    |\n|   %Q0.2 (Ena) --+------> [ENA+]       |  (SW5-8: 1600 p/tur)|--- B+ ->| 2 Faz      |\n|   0V (3M) ------+--+---> [PUL-/DIR-/  |  Güç: 18-80 VAC /   |--- B- ->|            |\n+-----------------+  |      ENA-]       |       24-110 VDC    |         +------------+"
+    },
+    {
+      "heading": "Home Pozisyon, Limit Switch ve PLC Hareket Kontrol Komutları (MC Blokları)",
+      "coreIdea": "Step motorun PLC ile kontrolünde mutlaka yüksek hızlı PTO darbe üretebilen transistör çıkışlı PLC kullanılır; `TO_PositioningAxis` teknoloji objesi eklenir ve `MC_Power`, `MC_Reset`, `MC_Home`, `MC_MoveJog`, `MC_MoveRelative` bloklarıyla eksen sürülür.",
+      "detailedExplanation": "Step motor açık çevrim çalıştığı için hareketin başlangıç referans noktasına **Home pozisyon** denir; eksenin mekanik sınırların dışına çıkıp çarpmasını önlemek için de hareketin iki ucuna **ileri ve geri limit switch** (mekanik, endüktif, optik veya Hall sensörü) yerleştirilir. PLC ile step motor sürmek için yüksek frekanslı **PTO (Pulse Train Output)** üretebilen **transistör çıkışlı PLC** zorunludur (röle çıkışlı PLC kHz hızında pals üretemez!). TIA Portal / IEC Motion Control mimarisinde programlamadan önce **ilk adım** olarak proje ağacında **Teknoloji Objesi (Technology Object → `TO_PositioningAxis`, ör. `Axis_1 [DB1]`)** eklenir ve sırasıyla şu sekmeler yapılandırılır: (1) `General`: Ölçü birimi (mm/derece) ve darbe tipi, (2) `Drive`: PTO darbe çıkışı (`%Q0.0`) ve yön çıkışı (`%Q0.1`), (3) `Extended parameters → Mechanics`: Motorun 1 turu için gereken pals sayısı ve 1 turdaki lineer ilerleme (mm), (4) `Position limits`: İleri/geri donanımsal limit switch girişleri (`%I0.1`, `%I0.2`), (5) `Homing`: Home switch (`%I0.3`) yaklaşma yönü ve hızı. Ardından Ladder networklerine beş temel Motion Control (MC) bloğu yerleştirilir: **`MC_Power`** ekseni etkinleştirir (`Enable = TRUE`, `StopMode: 0` yavaşlamalı / `1` derhal durdurma; bu blok aktif olmadan hiçbir hareket bloğu çalışmaz!), **`MC_Reset`** limit veya yapılandırma hatalarını onaylar, **`MC_Home`** ekseni fiziksel Home switch ile eşleştirir (`Mode 3`: aktif homing referans arama; `Mode 0/1`: direkt mutlak/bağıl), **`MC_MoveJog`** `JogForward`/`JogBackward` basılı tutulduğu sürece `Velocity` hızıyla sürekli hareket ettirir (test/devreye alma için) ve **`MC_MoveRelative`** mevcut konumdan itibaren girilen `Distance` mesafesi kadar (`Velocity` hızında) bağıl konumlandırma yapar.",
+      "bulletPoints": [
+        "Step motor PTO kontrolü için mutlaka **transistör çıkışlı PLC** gerekir (röle çıkışlı PLC kullanılamaz).",
+        "İlk yapılandırma adımı: **Teknoloji Objesi ekleme** (`TO_PositioningAxis` → `Axis_1`), ardından General → Drive → Mechanics → Position Limits → Homing.",
+        "`MC_Power` ekseni aktif eder (`Enable = TRUE`); eksen aktifleşmeden `Jog`, `Home` veya `MoveRelative` çalışmaz.",
+        "`MC_Home` (Mode 3: Aktif homing) motoru Home switch'e kadar döndürüp mekanik sıfır noktasını yazılımla eşleştirir.",
+        "`MC_MoveJog` basılı tuttukça sürekli hareket (test), `MC_MoveRelative` mevcut noktadan bağıl `Distance` kadar konumlama, `MC_Reset` hata onayı yapar."
+      ],
+      "examTip": "Step motor PLC programında **ilk yapılan ayarın Teknoloji Objesi ekleme** olduğunu, transistör çıkışlı PLC (PTO) zorunluluğunu ve `MC_Power` / `MC_Home` / `MC_MoveJog` / `MC_MoveRelative` / `MC_Reset` görevlerini tek tek bil!",
+      "commonMistakes": [
+        "`MC_Power` bloğunun `Enable` ucunu aktif etmeden `MC_MoveJog` veya `MC_MoveRelative` tetiklemeye çalışmak (eksen etkin değilken hiçbir hareket gerçekleşmez).",
+        "Limit switch'e çarpıp duran eksende `MC_Reset` ile hatayı onaylamadan tekrar hareket komutu vermek."
+      ],
+      "realWorldExample": "Kitaptaki Temrin 4'te `%I0.0` ile `MC_Power` aktif edilip `%I0.1` (`JogForward`) ve `%I0.2` (`JogBackward`) butonlarıyla `Velocity = 50.0` hızında step motor PTO üzerinden ileri–geri sürülür.",
+      "codeExample": "// Step Motor PLC Hareket Kontrol (Motion Control) Blok Akışı (Temrin 5)\n// ----------------------------------------------------------------------\n// Etiketler: %Q0.0 = Axis_1_Pulse (PTO), %Q0.1 = Axis_1_Direction\n//            %I0.1 = Ileri_limit, %I0.2 = Geri_limit, %I0.3 = Home_switch\n//            %MD10 = Konum (Real), %MD14 = Hiz (Real)\n//\n// Network 1: MC_Power       (Axis:=Axis_1, Enable:=%M0.0, StopMode:=0, Status=>%Q0.2)\n// Network 2: MC_Reset       (Axis:=Axis_1, Execute:=%M0.3)\n// Network 3: MC_Home        (Axis:=Axis_1, Execute:=%M0.2, Position:=0.0, Mode:=3)\n// Network 4: MC_MoveRelative(Axis:=Axis_1, Execute:=%M0.1, Distance:=%MD10, Velocity:=%MD14)"
+    },
+    {
+      "heading": "HMI Operatör Paneli ile Step Motor Konum/Hız Kontrolü ve Limit Güvenliği",
+      "coreIdea": "Profinet/Ethernet üzerinden PLC'ye bağlanan HMI paneliyle operatör konum (`%MD10`, artı/eksi yönlü) ve hız (`%MD14`) değerlerini doğrudan girer; limit switch tetiklendiğinde eksen durur ve Reset ile güvenle toparlanır.",
+      "detailedExplanation": "Endüstriyel makinelerde step motor parametrelerini her ürün değişiminde dizüstü bilgisayardan değiştirmek pratik değildir; bu nedenle PLC'ye **Profinet / Ethernet (LAN)** kablosuyla bir **HMI (Operatör Paneli)** bağlanır (kitaptaki Temrin 5/6'da 7 inç Ethernetli HMI). HMI ekranında operatör için sayısal giriş alanları (`Konum -> %MD10 Real`, `Hız -> %MD14 Real`) ve kontrol butonları (`Eksen Aktif Et -> %M0.0`, `Konuma Git -> %M0.1`, `Home Git -> %M0.2`, `Reset -> %M0.3`) ile `Eksen Aktif OK (%Q0.2)` durum göstergesi tasarlanır. Çalışma akışı şöyledir: (1) Önce `Eksen Aktif Et` ile `MC_Power` devreye alınır. (2) Makine ilk açıldığında `Home Git` butonuna basılarak `MC_Home (Mode 3)` çalıştırılır ve eksen Home switch'i bulup sıfırlanır. (3) Operatör HMI'dan örneğin `Konum = 500`, `Hız = 100` yazıp `Konuma Git` tuşuna bastığında `MC_MoveRelative` motoru pozitif yönde 500 birim ileri götürür; **konum değeri negatif (ör. `−200`) girildiğinde motor otomatik olarak ters yönde (`DIR` sinyali değişerek) 200 birim hareket eder**. (4) Girilen büyük bir mesafede (ör. `1000`) araba ileri veya geri **limit switch**'e temas ederse eksen mekanik çarpışmayı önlemek için anında durur ve hata (Error) durumuna geçer; operatör HMI'daki **`Reset`** (`MC_Reset`) butonuna basıp hatayı onaylamadan eksen ters yöne veya yeni komuta hareket etmez.",
+      "bulletPoints": [
+        "HMI ve PLC arasında Profinet/Ethernet haberleşmesi kurularak `%M0.0..%M0.3` bitleri ile `%MD10` (Konum) ve `%MD14` (Hız) paylaşılır.",
+        "HMI'dan konum değeri pozitif girilirse ileri, **negatif (eksi) girilirse motor ters yönde** girilen miktar kadar hareket eder.",
+        "Hız (`Velocity`) değerinin artırılması (ör. 100 → 200) PLC'nin PTO darbe frekansını yükselterek motorun daha hızlı dönmesini sağlar.",
+        "İleri veya geri limit switch tetiklendiğinde eksen güvenle durur; tekrar çalışmak için HMI'dan `Reset` (`MC_Reset`) basılması şarttır.",
+        "Teknoloji objesindeki Mechanics ayarı (tur/pals) ile sürücü dipswitch çözünürlüğü (ör. 1600 pals/tur) birebir aynı olmalıdır."
+      ],
+      "examTip": "HMI'dan konum değeri **eksi (negatif)** girildiğinde motorun ters yönde hareket edeceğini, limit switch'e çarpınca `MC_Reset` ile onay gerektiğini ve sürücü dipswitch çözünürlüğü ile PLC Mechanics ayarının eşleşmesi zorunluluğunu bil.",
+      "commonMistakes": [
+        "Step sürücü dipswitchini `1600 pals/tur` yapıp PLC `Mechanics` sekmesinde `200 pals/tur` bırakmak (eksen istenen mesafenin 1/8'i kadar yol gider!).",
+        "HMI konum ve hız alanlarını `INT` (`%MW`) yerine `MC_MoveRelative`'in beklediği `REAL` (`%MD10`, `%MD14`) veri tipinde bağlamamak."
+      ],
+      "realWorldExample": "Bir etiket kesme makinesinde operatör 7 inç HMI ekrandan yeni rulo boyu olan `250.0 mm` ve hız `150.0 mm/s` değerini girer; PLC `MC_MoveRelative` bloğuyla her baskı çevriminde step motoru tam 250 mm ilerletir."
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Step (Adım) Motor",
+      "definition": "Stator bobinlerinin belirli sırayla DC darbelerle enerjilenmesi sonucu milini sabit ve hassas adım açılarında (ör. 1,8°) döndüren elektrik motorudur."
+    },
+    {
+      "term": "NEMA Standardı",
+      "definition": "Step motorların mekanik montaj flanş ölçülerini inç cinsinden tanımlayan standarttır (ör. NEMA 17 = 1,7 inç, NEMA 34 = 3,4 inç)."
+    },
+    {
+      "term": "Bipolar / Unipolar Step Motor",
+      "definition": "Bipolar motor ortak uçsuz (4 tel) ve çift yönlü akımla yüksek tork verir; unipolar motor orta uçlu (5–6 tel) ve tek yönlü akımla sürülmesi kolaydır."
+    },
+    {
+      "term": "Karma Uyartım (Yarım Adım)",
+      "definition": "Tek faz ve iki faz uyartımın sırayla uygulanarak adım açısının yarıya düşürüldüğü ve konumlama hassasiyetinin iki katına çıkarıldığı sürme yöntemidir."
+    },
+    {
+      "term": "PTO (Pulse Train Output)",
+      "definition": "Transistör çıkışlı PLC'nin step veya servo sürücüye hız ve konum komutu göndermek için ürettiği yüksek frekanslı dijital darbe dizisidir."
+    },
+    {
+      "term": "Home Pozisyon",
+      "definition": "Step veya servo ekseninin tüm konum hesaplamalarını referans aldığı başlangıç (sıfır) konumudur."
+    },
+    {
+      "term": "Limit Switch (Sınır Anahtarı)",
+      "definition": "Lineer veya döner eksenin mekanik hareket sınırlarına (ileri/geri) yerleştirilerek çarpışmayı önleyen ve ekseni durduran sensör/anahtardır."
+    },
+    {
+      "term": "Teknoloji Objesi (TO_PositioningAxis)",
+      "definition": "PLC yazılımında PTO çıkışı, mekanik adım/mesafe oranı, limitler ve homing parametrelerini tek eksen altında toplayan yapılandırma nesnesidir."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "200 adımlık bir step motorun bir adım açısı (çözünürlüğü) kaç derecedir?",
+      "back": "`360° / 200 = 1,8°`. (Karma/yarım adım uyartımda bu açı yarıya iner: `0,9°`)."
+    },
+    {
+      "front": "Step motorlarda tork–hız ilişkisi nasıldır?",
+      "back": "Step motorlar düşük hızda maksimum torka sahiptir; dönme hızı yükseldikçe tork düşer."
+    },
+    {
+      "front": "Ortak uçlu (6 kablolu) bir step motorda AVOmetre ile ortak uç nasıl bulunur?",
+      "back": "Aynı fazdaki üç kablo arasında düşük direnç (`R`) veren ortak uçtur; iki dış faz ucu arasında ise iki katı (`2R`) direnç ölçülür."
+    },
+    {
+      "front": "Step motor sürücüsündeki dipswitchler hangi iki temel parametreyi ayarlar? `SW4` ne işe yarar?",
+      "back": "Akım (`SW1–SW3`) ve Çözünürlük / pals-tur (`SW5–SW8`). `SW4` durma akımı anahtarıdır: `OFF` konumunda motor dururken akımı yarıya indirerek ısınmayı azaltır."
+    },
+    {
+      "front": "Step motorun PLC ile kontrolünde neden röle çıkışlı değil transistör çıkışlı PLC gerekir?",
+      "back": "Hareket kontrolü kilohertz hızında PTO darbe dizisi gerektirir; mekanik röle kontakları bu hıza çıkamaz, yalnızca transistör çıkışlı PLC PTO üretebilir."
+    },
+    {
+      "front": "Step motor PLC programında hareket bloklarını yazmadan önce yapılması gereken ilk yapılandırma adımı nedir?",
+      "back": "Teknoloji Objesi ekleme (`TO_PositioningAxis` → `Axis_1`) ve eksen/sürücü/mekanik/limit/homing ayarlarını yapılandırmaktır."
+    },
+    {
+      "front": "`MC_Power`, `MC_Home`, `MC_MoveJog`, `MC_MoveRelative` ve `MC_Reset` bloklarının görevleri nelerdir?",
+      "back": "`MC_Power` ekseni aktif eder, `MC_Home` referans sıfırlar, `MC_MoveJog` basılı tuttukça sürekli döndürür, `MC_MoveRelative` bağıl mesafeye gider, `MC_Reset` eksen hatalarını onaylar."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Step motorların bir devirdeki adım sayısı yükseldikçe konumlama hassasiyeti artar.",
+      "isTrue": true,
+      "explanation": "Doğru. Adım sayısı arttıkça her bir adım açısı (`360° / adım`) küçülür ve daha hassas konumlama elde edilir."
+    },
+    {
+      "statement": "Step motorlar yüksek hızlarda (ör. 1500 dev/dk) düşük hızlara göre çok daha yüksek tork üretir.",
+      "isTrue": false,
+      "explanation": "Yanlış. Step motorlar düşük hızda maksimum torka sahiptir; hız yükseldikçe tork düşer."
+    },
+    {
+      "statement": "Bipolar (4 kablolu) step motorlarda her adımda sargıların tamamı kullanıldığı için unipolar motorlara göre daha yüksek tork elde edilir.",
+      "isTrue": true,
+      "explanation": "Doğru. Unipolar motorda her adımda sargıların yarısı, bipolar motorda ise tamamı enerjilendiğinden bipolar daha yüksek tork verir."
+    },
+    {
+      "statement": "Step motor sürücüsünde motorun dönüş yönü `ENA` (Enable) girişiyle değiştirilir.",
+      "isTrue": false,
+      "explanation": "Yanlış. Dönüş yönü `DIR` (Direction) girişiyle değiştirilir; `ENA` girişi sürücüyü aktif veya pasif hâle getirir."
+    },
+    {
+      "statement": "Karma uyartım (yarım adım) yönteminde adım açısı yarıya düşürülerek motor hassasiyeti iki katına çıkarılır.",
+      "isTrue": true,
+      "explanation": "Doğru. Tek faz ve iki faz uyartımın sırayla uygulanmasıyla her darbede yarım adım atılır."
+    },
+    {
+      "statement": "HMI üzerinden `MC_MoveRelative` bloğuna negatif (eksi) konum değeri girildiğinde step motor ters yönde hareket eder.",
+      "isTrue": true,
+      "explanation": "Doğru. Negatif `Distance` değerinde PLC otomatik olarak `DIR` yön çıkışını değiştirip motoru ters yönde o mesafe kadar sürer."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Step motorların mekanik flanş boyutları inç cinsinden ____ standartları (ör. 17, 23, 34) ile belirlenir.",
+      "answer": "NEMA",
+      "acceptableAnswers": ["NEMA", "nema"],
+      "hint": "National Electrical Manufacturers Association kısaltması.",
+      "explanation": "Örneğin NEMA 17 = 1,7 inç, NEMA 23 = 2,3 inç flanş ölçüsünü ifade eder."
+    },
+    {
+      "prompt": "Rotoru mıknatıssız dişli ferromanyetik malzemeden yapılan ve hafifliği sayesinde hızlı çalışan step motor türü ____ relüktanslı (VR) motordur.",
+      "answer": "değişken",
+      "acceptableAnswers": ["değişken", "Değişken"],
+      "hint": "Variable Reluctance'ın Türkçesi.",
+      "explanation": "Değişken relüktanslı (VR) step motorlar hafif ferromanyetik rotorları sayesinde hafif yüklerde yüksek hız sunar."
+    },
+    {
+      "prompt": "Step motor sürücüsünde motorun dönüş yönünü belirleyen kontrol girişinin kısa adı ____'dir.",
+      "answer": "DIR",
+      "acceptableAnswers": ["DIR", "dir", "DIR+", "Direction"],
+      "hint": "Direction kelimesinin ilk üç harfi.",
+      "explanation": "`DIR` girişi 0/1 seviyesine göre motorun saat yönü veya tersi yönde dönmesini sağlar."
+    },
+    {
+      "prompt": "Step motor milinin tüm hareketlerini referans aldığı başlangıç konumuna ____ pozisyon denir.",
+      "answer": "home",
+      "acceptableAnswers": ["home", "Home", "HOME"],
+      "hint": "`MC_Home` komutuna adını veren başlangıç konumu.",
+      "explanation": "Home pozisyon eksenin sıfır referansıdır ve açılışta `MC_Home` ile bulunur."
+    },
+    {
+      "prompt": "Step motor PLC programlamasında diğer ayarlardan önce yapılması gereken ilk işlem proje ağacına ____ objesi (`TO_PositioningAxis`) eklemektir.",
+      "answer": "teknoloji",
+      "acceptableAnswers": ["teknoloji", "Teknoloji", "Technology"],
+      "hint": "Technology Objects klasöründen eklenen eksen nesnesi.",
+      "explanation": "Önce `TO_PositioningAxis` teknoloji objesi eklenir, ardından Drive, Mechanics, Limit ve Homing ayarları yapılır."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "Hibrit Step Motor", "right": "PM ve VR yapılarını birleştiren yüksek hassasiyetli ve torklu tip", "hint": "CNC ve 3B yazıcı" },
+    { "left": "Karma (Yarım Adım) Uyartım", "right": "Tek ve iki faz uyartımı sıralayıp adım açısını yarıya indirir", "hint": "2× hassasiyet" },
+    { "left": "PUL / DIR / ENA", "right": "Sürücünün darbe (hız), yön ve aktif/pasif kontrol uçları", "hint": "PTO kontrolü" },
+    { "left": "MC_Power", "right": "Teknoloji objesi eksenini etkinleştirir veya devre dışı bırakır", "hint": "İlk aktif blok" },
+    { "left": "MC_MoveJog", "right": "İleri/geri butonu basılı tutuldukça `Velocity` hızında sürekli döndürür", "hint": "Test ve devreye alma" },
+    { "left": "MC_Reset", "right": "Limit switch veya eksen yapılandırma hatalarını onaylayıp sıfırlar", "hint": "Hata sonrası zorunlu" }
+  ],
+  "quickCheck": [
+    {
+      "question": "1,8° adım açılı bir step motorun sürücüsü dipswitchlerden `1.600 pals/tur` (1/8 mikro-adım) çözünürlüğüne ayarlanmıştır. PLC bu sürücüye 400 adet pals gönderdiğinde motor mili kaç derece döner?",
+      "options": ["45°", "90°", "180°", "360°"],
+      "correctIndex": 1,
+      "explanation": "1600 pals = 360° tam tur ise 400 pals = `(400 / 1600) × 360° = 0,25 × 360° = 90°`."
+    },
+    {
+      "question": "Bir step motorun `1.600 pals/tur` çözünürlükte tam 300 dev/dk (5 devir/saniye) hızla dönmesi için PLC PTO çıkışının kaç Hz (pals/saniye) frekans üretmesi gerekir?",
+      "options": ["800 Hz", "1.600 Hz", "4.800 Hz", "8.000 Hz"],
+      "correctIndex": 3,
+      "explanation": "300 dev/dk = `300 / 60 = 5 dev/sn`. Gerekli frekans: `5 dev/sn × 1.600 pals/dev = 8.000 Hz (8 kHz)`."
+    },
+    {
+      "question": "5 veya 6 kablolu ortak uçlu (unipolar) bir step motorun aynı fazına ait üç kablosu AVOmetre ile ölçüldüğünde 1–2 arası 6 Ω, 1–3 arası 12 Ω ve 2–3 arası 6 Ω çıkmıştır. Bu fazın ortak ucu hangisidir?",
+      "options": [
+        "1 numaralı kablo",
+        "2 numaralı kablo",
+        "3 numaralı kablo",
+        "Bu üç kablo aynı faza ait değildir"
+      ],
+      "correctIndex": 1,
+      "explanation": "2 numaralı kablo diğer iki kabloya (`1` ve `3`) yarı direnç (`R = 6 Ω`) gösterirken, 1–3 arası toplam direnç (`2R = 12 Ω`) vermektedir; dolayısıyla ortak uç 2 numaralı kablodur."
+    },
+    {
+      "question": "Step motor sürücüsünün üzerindeki dipswitchlerle yapılan iki temel ayar aşağıdakilerden hangisidir?",
+      "options": [
+        "Frekans – Sıcaklık",
+        "Akım – Çözünürlük (Pals/Tur)",
+        "Gerilim – Kutup sayısı",
+        "IP adresi – Baud hızı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Step sürücülerde dipswitchler motor faz akımını (`SW1–SW3`, `SW4` durma akımı) ve tur başına pals çözünürlüğünü (`SW5–SW8`) ayarlar."
+    },
+    {
+      "question": "Step motorun PLC ile PTO kontrolünde aşağıdaki hareket komutlarından hangisi ekseni aktif hâle getirir ve bu komut `Enable = TRUE` olmadan diğer hareket komutları çalışmaz?",
+      "options": [
+        "MC_MoveJog",
+        "MC_Home",
+        "MC_Power",
+        "MC_MoveRelative"
+      ],
+      "correctIndex": 2,
+      "explanation": "`MC_Power` bloğu `Enable = TRUE` yapılmadan teknoloji objesi ekseni etkinleşmez ve hiçbir hareket komutu yürütülmez."
+    },
+    {
+      "question": "PLC ile step motor kontrol projesinde ekseni tanımlamak için programlama editöründe yapılması gereken ilk işlem nedir?",
+      "options": [
+        "Teknoloji objesi (`TO_PositioningAxis`) eklemek",
+        "Sürücüye analog 0–10 V kablo bağlamak",
+        "Röle çıkışlı PLC modülü takmak",
+        "Motor sargılarını yıldız bağlamak"
+      ],
+      "correctIndex": 0,
+      "explanation": "TIA/Motion Control akışında ilk adım `Technology objects → Add new object → TO_PositioningAxis` ile eksen objesini eklemektir."
+    },
+    {
+      "question": "Step motor sürücüsünde `SW4` durma akımı anahtarının `OFF` konumuna alınmasının temel faydası nedir?",
+      "options": [
+        "Motorun dönüş yönünü ters çevirir",
+        "Motor sabit beklerken çektiği akımı yarıya (%50) düşürerek gereksiz ısınmayı önler",
+        "Çözünürlüğü 51.200 pals/tur yapar",
+        "Limit switchleri devre dışı bırakır"
+      ],
+      "correctIndex": 1,
+      "explanation": "`SW4 = OFF` yapıldığında motor hareket etmeyip beklerken sürücü tutma akımını yarıya indirir ve motorun aşırı ısınmasını engeller."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "PLC yazılımında step motor eksen kontrolü için Teknoloji Objesi yapılandırma ve programlama adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Proje ağacında `Technology objects → Add new object → TO_PositioningAxis` ile ekseni (`Axis_1`) ekle",
+        "`General` ve `Drive` sekmelerinden ölçü birimini (mm), PTO darbe çıkışını (`%Q0.0`) ve yön çıkışını (`%Q0.1`) seç",
+        "`Extended parameters → Mechanics` sekmesinden motorun 1 turdaki pals sayısını (sürücü dipswitch ile aynı) ve ilerleme miktarını gir",
+        "`Position limits` ve `Homing` sekmelerinden ileri/geri limit switch (`%I0.1`, `%I0.2`) ve Home switch (`%I0.3`) girişlerini tanımla",
+        "Networklere `MC_Power`, `MC_Reset`, `MC_Home` ve `MC_MoveRelative`/`MC_MoveJog` bloklarını ekleyip PLC'ye yükle"
+      ],
+      "explanation": "Motion Control kurulumu Teknoloji Objesi oluşturma → sürücü/PTO seçimi → mekanik eşleme → limit/homing tanımlama → MC bloklarını programlama sırasıyla ilerler."
+    },
+    {
+      "prompt": "HMI ve PLC ile kontrol edilen step motorlu lineer eksenin güvenli devreye alma ve konumlandırma adımlarını sıraya diziniz.",
+      "items": [
+        "Sürücü dipswitchlerinden motor etiketine uygun akımı ve PLC ile uyumlu çözünürlüğü (ör. 1600 pals/tur) ayarla",
+        "PLC ve HMI programlarını yükleyip sisteme enerji ver",
+        "HMI ekranından `Eksen Aktif Et` (`MC_Power`) butonuna basarak ekseni etkinleştir",
+        "`Home Git` (`MC_Home`, Mode 3) ile ekseni Home switch'e gönderip mekanik sıfır referansını al",
+        "Hedef konum (ör. 500 mm) ve hız (ör. 100 mm/s) değerlerini girip `Konuma Git` (`MC_MoveRelative`) ile hareketi başlat"
+      ],
+      "explanation": "Önce donanım/dipswitch ayarı, sonra eksen etkinleştirme, ardından Home referanslama ve son olarak hedef konum hareketi uygulanır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "HMI'dan 200 mm Girilen Step Motorun Yalnızca 50 mm Hareket Etmesi",
+      "scenario": "Bir kesim makinesinde step motor sürücüsü değiştirilmiş ve yeni sürücüde dipswitchlerden çözünürlük yanlışlıkla `3.200 pals/tur` olarak ayarlanmıştır. Oysa PLC'nin `TO_PositioningAxis → Mechanics` sekmesinde önceki sürücüye göre `800 pals/tur` kayıtlıdır. Operatör HMI ekranından `200 mm` git komutu verdiğinde kızak yalnızca `50 mm` ilerleyip 'Konuma Ulaşıldı (Done)' vermektedir.",
+      "question": "Kızağın istenen mesafenin tam dörtte biri (50 mm) kadar gitmesinin sebebi nedir ve nasıl çözülür?",
+      "options": [
+        "PLC 1 tur için 800 pals üretirken sürücü 1 tur için 3.200 pals beklemektedir (oran 800/3200 = 1/4); sürücü dipswitchi `800 pals/tur` yapılmalı veya PLC Mechanics ayarı `3.200 pals/tur` olarak güncellenmelidir",
+        "Step motorun A+ ve A− kabloları ters bağlandığı için mesafe dörde bölünmüştür",
+        "`MC_MoveJog` bloğu silinip yerine `TON` zamanlayıcı konulmalıdır",
+        "Sürücü beslemesi 24 VDC yerine 220 VAC yapılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Step motor açık çevrim çalıştığından PLC'nin hesapladığı tur/pals sayısı ile sürücünün dipswitch çözünürlüğü birebir eşit olmalıdır. `800 / 3200 = 1/4` uyuşmazlığı mesafenin de `200 / 4 = 50 mm`'ye düşmesine yol açmıştır."
+    },
+    {
+      "title": "İleri Limit Switch'e Değen Eksende Motorun Hiçbir Komuta Tepki Vermemesi",
+      "scenario": "Atölyedeki step motorlu lineer eksende operatör test amaçlı `Konum = 1.000` girip `Konuma Git` butonuna basmıştır. Kızak hareket sırasında ileri limit switch'e (`%I0.1`) temas etmiş ve motor anında durmuştur. Operatör ardından `Konum = -200` yazıp geri çekmek istemiş ancak motor hiçbir şekilde hareket etmemektedir.",
+      "question": "Eksenin ters yöne bile hareket etmemesinin nedeni nedir ve güvenli kurtarma adımı hangisidir?",
+      "options": [
+        "Limit switch tetiklendiğinde teknoloji objesi güvenlik gereği hata (`Error`) durumuna geçip hareketi kilitler; önce HMI'dan `Reset` (`MC_Reset`) butonuna basılıp hata onaylanmalı, ardından geri hareket veya Home komutu verilmelidir",
+        "Limit switch motor sargılarını yakmıştır; step motor değiştirilmelidir",
+        "PLC'nin `MC_Power` bloğu kalıcı olarak silinmelidir",
+        "Limit switch kabloları sökülüp kısa devre edilmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Donanımsal limit switch aktive olduğunda `TO_PositioningAxis` mekanik korumayı sağlamak için ekseni hata modunda durdurur. Önce `MC_Reset` ile hata onaylanmadan yeni hareket başlatılamaz."
+    }
+  ]
+}

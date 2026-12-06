@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.0.0",
+  "field": "saglik-hizmetleri",
+  "fieldName": "Sağlık Hizmetleri",
+  "title": "Sağlık Hizmetleri Çevrimdışı Klinik Cep Başvuru Tabloları",
+  "description": "MTAL Sağlık Hizmetleri 9–12. sınıf öğrencileri için MEB ders kitaplarıyla uyumlu hızlı referans kartları: yaşam bulguları, hemogram, hastane acil kodları, tıbbi atık renkleri, 12 kafa siniri, APGAR ve START triyaj.",
+  "tables": [
+    {
+      "id": "saglik-vital-referans",
+      "title": "Normal Yaşam Bulguları (Vital Signs) Referans Değerleri",
+      "category": "Klinik Bakım",
+      "columns": ["Parametre", "Yenidoğan", "Çocuk", "Yetişkin", "Sapma Terimleri"],
+      "rows": [
+        ["Vücut Sıcaklığı (Aksiller/Timpanik)", "36,5 – 37,5 °C", "36,5 – 37,5 °C", "36,5 – 37,2 °C", "Hipertermi / Hipotermi"],
+        ["Nabız Hızı (atım/dk)", "120 – 160", "80 – 120", "60 – 100", "Taşikardi / Bradikardi"],
+        ["Solunum Sayısı (soluk/dk)", "30 – 60", "20 – 30", "12 – 20", "Taşipne / Bradipne / Apne"],
+        ["Kan Basıncı (mmHg)", "60–85 / 40–55", "90–110 / 55–75", "Ort. 120 / 80", "Hipertansiyon / Hipotansiyon"],
+        ["Oksijen Satürasyonu (SpO2)", "%95 – %100", "%95 – %100", "%95 – %100", "Hipoksemi (< %90 acil)"]
+      ],
+      "notes": [
+        "Nabız ölçümünde yetişkinde en sık el bileğindeki A. radialis, bebeklerde A. brachialis tercih edilir.",
+        "Karotis arterden nabız alınırken tek taraflı ve nazik palpasyon yapılır; çift taraflı bası refleks bradikardi/hipotansiyon yapabilir."
+      ]
+    },
+    {
+      "id": "saglik-hemogram-biyokimya",
+      "title": "Temel Hemogram, İdrar ve Solunum Referans Değerleri",
+      "category": "Anatomi & Laboratuvar",
+      "columns": ["Test / Parametre", "Normal Referans Aralığı", "Klinik Not"],
+      "rows": [
+        ["Eritrosit (RBC)", "Kadın: 4,5–5 | Erkek: 5–5,5 milyon/mm³", "Ömür 100–120 gün; düşüklüğü anemi, yüksekliği polisitemi"],
+        ["Hemoglobin (Hb)", "Kadın: 12–15 | Erkek: 14–17 g/dL", "O2/CO2 taşıma ve kan pH tamponu"],
+        ["Lökosit (WBC)", "4.000 – 10.000 / mm³ (Ort. 7.000)", "Nötrofil %60–70, Lenfosit %20–40, Monosit %2–8, Eozinofil %2–4, Bazofil %0,4"],
+        ["Trombosit (PLT)", "150.000 – 400.000 / mm³", "Ömür 8–10 gün; <150 bin trombositopeni, >450 bin trombositoz"],
+        ["Açlık Kan Şekeri (Glikoz)", "70 – 100 mg/dL", "Altı hipoglisemi (glukagon), üstü hiperglisemi (insülin)"],
+        ["Kan pH / İdrar pH", "Kan: ~7,4 | İdrar: 4,5 – 8,0", "Kan pH düşüşü asidoz, yükselişi alkaloz"],
+        ["GFH (Böbrek Süzme Hızı)", "125 mL/dk (180 L/gün)", "Normal idrarda glikoz, protein ve kan hücresi bulunmaz"],
+        ["Akciğer Volümleri", "TV: 500 | İYV: 3000 | EYV: 1100 | RV: 1200 mL", "Vital Kapasite: 4.600 mL | Total Akciğer Kapasitesi: 5.800 mL"]
+      ],
+      "notes": [
+        "Plazma (%55) ile serum arasındaki temel fark: Plazmada pıhtılaşma proteini fibrinojen vardır, serumda yoktur."
+      ]
+    },
+    {
+      "id": "saglik-hastane-acil-kodlari",
+      "title": "Hastane Acil Durum Renk Kodları (Türkiye)",
+      "category": "İSG & Hasta Güvenliği",
+      "columns": ["Renk Kodu", "Anlamı / Acil Durum", "İlk Eylem / Çağrı"],
+      "rows": [
+        ["Mavi Kod (2222)", "Kardiyopulmoner arrest (Solunum/kalp durması)", "2222 aranır, en geç 3 dk içinde müdahale ekibi ulaşır, TYD başlatılır."],
+        ["Pembe Kod (3333)", "Bebek veya çocuk kaçırılması / kaybolması", "3333 aranır, hastane giriş-çıkışları derhâl güvenlikçe kapatılır."],
+        ["Beyaz Kod (1111)", "Sağlık çalışanına yönelik sözlü veya fiziksel şiddet", "1111 aranır, güvenlik ve hukuki bildirim süreci başlatılır."],
+        ["Kırmızı Kod", "Yangın tehlikesi / yangın çıkması", "Alarm verilir, tahliye ve yangın söndürme planı devreye alınır."],
+        ["Sarı Kod", "Kayıp hasta (özellikle demans/psikiyatri)", "Birimler bilgilendirilir, güvenlik kameraları ve alan taranır."],
+        ["Turuncu Kod", "Kimyasal / biyolojik / radyolojik (KBRN) sızıntı", "Alan izole edilir, KKD ve dekontaminasyon protokolü uygulanır."],
+        ["Mor Kod", "Acil durum / afet hazırlığı ve kriz yönetimi", "Hastane Afet ve Acil Durum Planı (HAP) aktive edilir."]
+      ],
+      "notes": [
+        "Ulusal standart hastane dahili acil numaraları: Beyaz Kod 1111, Mavi Kod 2222, Pembe Kod 3333."
+      ]
+    },
+    {
+      "id": "saglik-tibbi-atik-spaulding",
+      "title": "Sağlık Kuruluşlarında Atık Ayrıştırma ve Spaulding Sınıflandırması",
+      "category": "Aseptik Teknikler",
+      "columns": ["Kategori / Torba Rengi", "Kapsadığı Atık veya Alet", "Uygulanan İşlem / Kural"],
+      "rows": [
+        ["Siyah Torba (Evsel)", "Enfekte olmayan kâğıt, yemek artığı, genel ofis atığı", "Belediye evsel atık sistemine gönderilir."],
+        ["Mavi Torba (Ambalaj)", "Kontamine olmamış plastik, cam, kâğıt, karton ambalaj", "Geri dönüşüm kutularında biriktirilir."],
+        ["Kırmızı Torba (Tıbbi Atık)", "Kanlı gazlı bez, eldiven, kateter, patolojik ve enfeksiyöz atık", "En fazla 3/4 oranında doldurulur, ağızları sıkıca bağlanır, sıkıştırılmaz."],
+        ["Sarı Delinmez Kutu", "Enjektör iğnesi, bistüri ucu, kırık ampul (kesici-delici)", "İğne kapağı asla kapatılmadan doğrudan delinmez sarı kutuya atılır (3/4 sınır)."],
+        ["Spaulding: Kritik Aletler", "Steril doku ve damar sistemine giren cerrahi alet, kateter", "Mutlaka STERİLİZASYON (otoklav, EO, plazma) zorunludur."],
+        ["Spaulding: Yarı Kritik", "Mukoza veya bütünlüğü bozulmuş deriye temas eden endoskop, laringoskop", "En az YÜKSEK DÜZEY DEZENFEKSİYON veya sterilizasyon gerekir."],
+        ["Spaulding: Kritik Olmayan", "Sağlam deriye temas eden tansiyon aleti manşonu, stetoskop", "Düşük/orta düzey dezenfeksiyon ve temizlik yeterlidir."]
+      ],
+      "notes": [
+        "Tıbbi atık torbaları ve kesici-delici kutular taşma ve batma riskini önlemek için en fazla 3/4 (%75) dolulukta kapatılır."
+      ]
+    },
+    {
+      "id": "saglik-kafa-sinirleri",
+      "title": "12 Çift Kafa Siniri (Nervi Craniales) Hızlı Özet",
+      "category": "Anatomi",
+      "columns": ["No", "Latince Adı", "Lif Türü", "Temel Görevi"],
+      "rows": [
+        ["I", "N. Olfactorius", "Duyu", "Koku duyusu (talamusa uğramadan temporal loba gider)"],
+        ["II", "N. Opticus", "Duyu", "Görme duyusu (oksipital lob)"],
+        ["III", "N. Oculomotorius", "Motor + Parasemp.", "Göz hareketleri, üst göz kapağı, pupilla daraltma"],
+        ["IV", "N. Trochlearis", "Motor", "Gözü aşağı ve dışa döndürme"],
+        ["V", "N. Trigeminus", "Motor + Duyu", "En kalın kafa siniri; yüz duyusu ve çiğneme kasları"],
+        ["VI", "N. Abducens", "Motor", "Gözü dışa hareket ettirme"],
+        ["VII", "N. Facialis", "M + D + P", "Mimik kasları, dil ön tat duyusu, tükürük bezleri"],
+        ["VIII", "N. Vestibulocochlearis", "Duyu", "İşitme (N. cochlearis) ve denge (N. vestibularis)"],
+        ["IX", "N. Glossopharyngeus", "M + D + P", "Yutma, dil arka tat duyusu, parotis salgısı"],
+        ["X", "N. Vagus", "M + D + P", "En geniş dağılımlı; göğüs ve karın iç organları parasempatiği"],
+        ["XI", "N. Accessorius", "Motor", "SCM ve trapez kasları (baş ve omuz hareketi)"],
+        ["XII", "N. Hypoglossus", "Motor", "Dil kaslarının hareketleri"]
+      ],
+      "notes": [
+        "Sadece Duyu: I, II, VIII | Sadece Motor: IV, VI, XI, XII | Üç lifli (M+D+P): VII, IX, X."
+      ]
+    },
+    {
+      "id": "saglik-apgar-start-tyd",
+      "title": "Yenidoğan APGAR, Temel Yaşam Desteği (TYD) ve START Afet Triyajı",
+      "category": "İlk Yardım & Pediatri & Afet",
+      "columns": ["Protokol / Kod", "Ölçüt / Parametre", "Klinik Yorum / Uygulama"],
+      "rows": [
+        ["APGAR (1. ve 5. dk)", "Görünüm(Renk), Nabız, Refleks, Kas Tonüsü, Solunum (0-2 puan)", "7–10: Normal | 4–6: Orta depresyon (destek) | 0–3: Ağır depresyon (acil resüsitasyon)"],
+        ["Yetişkin TYD (CPR)", "30 göğüs basısı : 2 kurtarıcı soluk", "Göğüs kemiği 5 cm çökecek şekilde, dakikada 100–120 bası hızıyla"],
+        ["Triyaj: Kırmızı (T1)", "Acil / Hayatı tehdit eden ancak kurtarılabilir yaralı", "İlk öncelikli müdahale ve nakil (solunum sıkıntısı, ciddi kanama, şok)"],
+        ["Triyaj: Sarı (T2)", "Geciktirilebilir ciddi yaralı", "İkinci öncelikli (vital bulgular stabil ama kırık/yanık mevcut)"],
+        ["Triyaj: Yeşil (T3)", "Yürüyebilen hafif yaralı", "Üçüncü öncelikli, ayakta tedavi edilebilir"],
+        ["Triyaj: Siyah (T4)", "Yaşam belirtisi olmayan / eksitus", "Ölü veya kurtarılma şansı olmayan ağır olgu"]
+      ],
+      "notes": [
+        "İlk yardımda temel kural: Önce olay yeri güvenliği sağlanır, 112 aranır, hasta gereksiz yere hareket ettirilmez."
+      ]
+    }
+  ]
+}

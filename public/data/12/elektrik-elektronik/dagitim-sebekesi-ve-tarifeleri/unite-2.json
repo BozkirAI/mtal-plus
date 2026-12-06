@@ -1,0 +1,399 @@
+{
+  "id": "12-elektrik-elektronik-dagitim-sebekesi-ve-tarifeleri-u2",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Dağıtım Şebekesi ve Tarifeleri",
+  "subjectSlug": "dagitim-sebekesi-ve-tarifeleri",
+  "unitNumber": 2,
+  "title": "Enerji Şebekeleri",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Dağıtım Şebekesi ve Tarifeleri 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/DAĞITIM ŞEBEKESİ VE TARİFELERİ_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "127-157",
+    "chapter": "2. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Gerilim Seviyelerine Göre Elektrik Şebekeleri ve Türkiye Standartları",
+      "coreIdea": "Elektrik şebekeleri etkin gerilim değerine göre AG, OG, YG ve ÇYG olarak dört sınıfa ayrılır; uzun mesafede kayıpları azaltmak için yüksek gerilimle iletim, güvenli tüketim için alçak gerilimle dağıtım yapılır.",
+      "detailedExplanation": "Santrallerde üretilen elektrik enerjisinin uzak tüketim merkezlerine en az enerji kaybıyla (P_kayıp = I² · R) ulaştırılabilmesi için gerilim yükseltilerek akım düşürülür; yerleşim yerlerinde ise güvenlik gereği gerilim kademeli olarak düşürülür. Türkiye'de elektrik şebekeleri gerilim seviyelerine göre dört grupta sınıflandırılır: (1) Alçak Gerilim (AG) Şebekeleri: Etkin gerilimi 1 kV (1000 V) ve altında olan şebekelerdir. Türkiye'de mesken ve küçük işletmelerde faz-nötr 230 V, faz-faz 400 V, frekans 50 Hz standart olarak kullanılır. (2) Orta Gerilim (OG) Şebekeleri: 1 kV < U ≤ 35 kV (EPDK dağıtım mevzuatında ≤ 36 kV) aralığındaki dağıtım şebekeleridir; Türkiye'de 6,3 kV, 10,5 kV, 15 kV ve yaygın standart olarak 33 kV (31,5/34,5 kV) kullanılır. (3) Yüksek Gerilim (YG) Şebekeleri: 35 kV < U ≤ 154 kV aralığındadır; Türkiye'de 66 kV ve 154 kV kullanılır. Önemli kural: Yüksek gerilim şebekeleri yalnız enerji İLETİMİNDE kullanılır, doğrudan dağıtım yapılmaz. (4) Çok Yüksek Gerilim (ÇYG) Şebekeleri: 154 kV üzerindeki şebekelerdir; Türkiye'de 380 kV (400 kV sınıfı) iletim hatları ana omurgayı oluşturur. Türkiye'de hedeflenen standart gerilimler iletimde 154 kV ve 380 kV, orta gerilim dağıtımda ise 33 kV'tur. Ayrıca enerji nakil hatlarının (ENH) binalara, yollara ve ağaçlara olan yatay-düşey emniyet mesafeleri gerilim yükseldikçe artar.",
+      "bulletPoints": [
+        "AG: ≤ 1 kV (Türkiye standardı: 230 V faz-nötr, 400 V faz-faz, 50 Hz).",
+        "OG: 1 kV – 35 kV (Türkiye'de 6,3; 10,5; 15; 33 kV — standart dağıtım gerilimi 33 kV).",
+        "YG: 35 kV – 154 kV (Türkiye'de 66 kV ve 154 kV — yalnız iletimde kullanılır, dağıtım yapılmaz).",
+        "ÇYG: > 154 kV (Türkiye'de 380 kV ana iletim omurgası).",
+        "Gerilim yükseltildikçe aynı güç için akım küçülür, böylece I²·R hat kaybı ve iletken kesiti azalır."
+      ],
+      "examTip": "Türkiye'nin standart iletim gerilimleri '154 kV ve 380 kV', standart dağıtım gerilimi '33 kV' (OG) ve '230/400 V' (AG) şeklindedir. YG şebekelerinin dağıtımda DEĞİL yalnız iletimde kullanıldığını unutma!",
+      "commonMistakes": [
+        "154 kV hatların şehir içi dağıtım şebekesi olarak kullanıldığını sanmak (154 kV ve 380 kV iletim şebekesidir).",
+        "AG üst sınırını 220 V veya 380 V sanmak (AG sınırı 1 kV = 1000 V'a kadardır)."
+      ],
+      "realWorldExample": "Atatürk Barajı'nda 15,75 kV civarında üretilen elektrik enerjisi yükseltici trafolarla 380 kV ÇYG seviyesine çıkarılarak yüzlerce kilometre taşınır, şehir girişindeki trafo merkezlerinde 154 kV -> 33 kV -> 400/230 V kademeleriyle abonelere ulaştırılır.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      TÜRKİYE ELEKTRİK ŞEBEKESİ GERİLİM KADEMELERİ            |\n+--------------------------------------------------------------+\n|  [Santral] ─> [Yükseltici Trafo] ─> 380 kV (ÇYG İletim)      |\n|                                            │                 |\n|                                     [İndirici TM]            |\n|                                            v                 |\n|                                     154 kV (YG İletim)       |\n|                                            │                 |\n|                                     [Bölge TM]               |\n|                                            v                 |\n|                                     33 kV (OG Dağıtım)       |\n|                                            │                 |\n|                                     [Dağıtım Trafosu]        |\n|                                            v                 |\n|                                     400/230 V (AG Abone)     |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "TS 3394'e Göre AG Şebeke Tipleri (TN-C, TN-S, TN-C-S, TT, IT)",
+      "coreIdea": "Alçak gerilim şebekeleri güç kaynağı nötrünün ve tüketici cihaz gövdelerinin topraklanma biçimine göre harf kodlarıyla (T, N, I, C, S) beş temel tipe ayrılır.",
+      "detailedExplanation": "Alçak gerilim tesislerinde çarpılmaya karşı koruma tasarımı, şebekenin topraklama sistemine doğrudan bağlıdır. TS 3394 (IEC 60364) standardına göre AG şebeke tipleri 2 veya 3 harfle tanımlanır: Birinci harf güç kaynağının (transformatör yıldız noktasının) toprakla ilişkisini gösterir: 'T' (Terre) kaynağın bir noktasının doğrudan topraklandığını, 'I' (Isolé) kaynağın topraktan yalıtıldığını veya yüksek empedans üzerinden topraklandığını belirtir. İkinci harf elektrikli cihazların açıktaki iletken gövdelerinin durumunu gösterir: 'T' cihaz gövdelerinin şebeke toprağından bağımsız yerel bir topraklayıcıya bağlandığını, 'N' ise gövdelerin kaynağın topraklanmış nötr/PEN iletkenine bağlandığını ifade eder. TN sistemlerindeki üçüncü harf nötr (N) ve koruma (PE) iletkenlerinin düzenini belirtir: 'C' (Combined) nötr ve koruma işlevinin tek bir PEN iletkeninde birleştirildiği TN-C sistemini, 'S' (Separated) nötr (N) ve koruma (PE) iletkenlerinin kaynak çıkışından itibaren tamamen ayrı çekildiği TN-S sistemini, 'C-S' ise şebekenin bir bölümünde PEN olarak ortak gelip bina ana panosunda N ve PE olarak ayrıldığı TN-C-S sistemini tanımlar. Türkiye'de mesken dağıtımında yaygın kullanılan TT sisteminde hem trafo yıldız noktası hem de abone tesisatının gövdeleri ayrı ayrı topraklanır ve 30 mA kaçak akım koruma şalteri (RCD) hayat kurtarıcıdır. IT sistemi ise ilk toprak arızasında enerjinin kesilmemesi gereken hastane ameliyathaneleri ve kritik maden/proses tesislerinde yalıtım izleme cihazıyla birlikte kullanılır.",
+      "bulletPoints": [
+        "1. Harf (Kaynak): T = Doğrudan topraklı; I = Topraktan yalıtılmış veya yüksek empedanslı.",
+        "2. Harf (Cihaz gövdesi): T = Yerel bağımsız topraklı; N = Kaynağın topraklanmış nötr/PEN hattına bağlı.",
+        "3. Harf (TN alt tipi): C = N ve PE tek PEN iletkeninde birleşik; S = N ve PE baştan sona ayrı.",
+        "TT şebekesinde kaynak ve abone topraklamaları ayrıdır; kaçak akım rölesi (RCD) ile güvenli koruma sağlanır.",
+        "IT şebekesi ilk yalıtım hatasında beslemeyi kesmediği için hastane ameliyathaneleri ve kritik tesislerde tercih edilir."
+      ],
+      "examTip": "Harf kodlarını Fransızca/İngilizce kökeniyle ezberle: T = Terre (Toprak), I = Isolé (Yalıtılmış), N = Nötr, C = Combined (Birleşik PEN), S = Separated (Ayrı N ve PE). TN-C-S'te PEN hattı ayrıldıktan sonra bir daha asla birleştirilmez!",
+      "commonMistakes": [
+        "TN-C sisteminde ayrı bir PE koruma iletkeni bulunduğunu sanmak (TN-C'de N ve PE tek PEN iletkeninde birleşiktir).",
+        "TT sisteminde cihaz gövdelerinin şebeke nötrüne bağlandığını düşünmek (nötre bağlanan TN'dir; TT'de bağımsız topraklayıcı vardır)."
+      ],
+      "realWorldExample": "Bir devlet hastanesinin ameliyathane panosu izole transformatörle IT şebeke tipinde beslenir; ameliyat sırasında bir cihazda ilk gövde kaçağı oluştuğunda şalter atıp yaşam destek cihazlarını kapatmaz, yalıtım izleme rölesi teknik ekibe alarm verir.",
+      "textDiagram": "+--------------------------------------------------------------+\n|           TS 3394 AG ŞEBEKE TİPLERİ ÖZET TABLOSU             |\n+--------------------------------------------------------------+\n|  TN-C   : Trafo(T) ── L1,L2,L3 + PEN ────────> Cihaz Gövdesi |\n|  TN-S   : Trafo(T) ── L1,L2,L3 + N + PE ─────> Cihaz Gövdesi |\n|  TN-C-S : Trafo(T) ── PEN ──[Pano: N | PE]───> Cihaz Gövdesi |\n|  TT     : Trafo(T) ── L1,L2,L3 + N | Gövde ──> Yerel Toprak  |\n|  IT     : Trafo(İzole) ── L1,L2,L3 | Gövde ──> Yerel Toprak  |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Dağıtım Şekillerine Göre Şebekeler: Dallı, Ring, Gözlü ve Enterkonnekte",
+      "coreIdea": "Şebeke topolojisi (dallı, ring, gözlü, enterkonnekte) yatırım maliyeti ile enerji sürekliliği arasındaki dengeyi belirler; topoloji karmaşıklaştıkça besleme güvenilirliği artar.",
+      "detailedExplanation": "Elektrik dağıtım ve iletim şebekeleri besleme geometrisine göre radyal ve ağ yapılı olmak üzere dört klasik tipte tasarlanır: (1) Dallı (Dal / Radyal) Şebekeler: Bir ağaç gövdesi ve dalları gibi tek bir besleme kaynağından çıkıp ana hat ve yan branşmanlarla tüketicilere ulaşır. Kurulumu en ucuz ve koruma rölesi koordinasyonu en kolay tiptir; ancak ana hat üzerinde meydana gelen bir arıza, arıza noktasından sonraki tüm abonelerin enerjisiz kalmasına yol açar. Genellikle küçük yerleşim yerleri, köyler ve kırsal hatlarda kullanılır. (2) Ring (Halka) Şebekeler: Bir veya paralel çalışan birden fazla transformatörden çıkan hat, tüketicileri dolaştıktan sonra tekrar kaynağa dönerek kapalı bir halka oluşturur. Besleme iki yönden sağlanabildiği için halkanın bir noktasında arıza çıktığında arızalı bölüm kesici/ayırıcılarla izole edilip diğer tüm tüketiciler ters yönden beslenmeye devam eder; arıza anında tüm yükü taşıyabilmesi için halka boyunca aynı iletken kesiti kullanılır. Büyük şehirler ve organize sanayi bölgelerinde yaygındır. (3) Gözlü (Ağ) Şebekeler: Birden çok besleme noktası ve transformatörün birbirine çok sayıda kapalı göz oluşturacak şekilde bağlandığı en karmaşık dağıtım tipidir. Enerji kesintisi riski en düşüktür ve gerilim düşümü çok azdır; buna karşılık kısa devre akımları büyüktür, koruma ve bakım maliyeti yüksektir. Yoğun metropol merkezlerinde tercih edilir. (4) Enterkonnekte Şebekeler: Bir ülkenin (veya komşu ülkelerin) tüm elektrik üretim santrallerini, trafo merkezlerini ve tüketim bölgelerini yüksek ve çok yüksek gerilim (154/380 kV) hatlarıyla birbirine bağlayan ulusal/uluslararası büyük ağdır. Türkiye enterkonnekte şebekesi TEİAŞ tarafından yönetilir ve Avrupa İletim Sistemi İşletmecileri Ağı (ENTSO-E) ile senkron paralel çalışır; ayrıca komşu ülkelerle (Bulgaristan, Yunanistan, Gürcistan, İran, Irak, Suriye vb.) sınır ötesi bağlantıları vardır.",
+      "bulletPoints": [
+        "Dallı (radyal) şebeke en ekonomik ve basit yapıdır ancak tek bir ana hat arızası sonraki tüm aboneleri kesintiye uğratır.",
+        "Ring (halka) şebekede çift yönlü besleme vardır; arızalı bölge ayrıldığında diğer aboneler beslenmeye devam eder, hat kesiti sabittir.",
+        "Gözlü şebeke çoklu kaynak ve çoklu kapalı yollarla en yüksek sürekliliği sunar ancak yatırım ve kısa devre koruma maliyeti yüksektir.",
+        "Enterkonnekte şebeke tüm santral ve tüketim merkezlerini birleştirir; bir bölgedeki üretim açığını diğer bölge anında karşılar.",
+        "Türkiye enterkonnekte sistemi ENTSO-E (Avrupa elektrik şebekesi) ile senkronize çalışmaktadır."
+      ],
+      "examTip": "'Halka boyunca aynı kesitte iletken kullanılan ve arıza hâlinde diğer yönden besleme sağlayan şebeke = Ring şebeke'; 'Kurulumu en ucuz ama arızada kesintisi en geniş şebeke = Dallı şebeke' eşleştirmesini unutma!",
+      "commonMistakes": [
+        "Ring şebekede sonlara doğru iletken kesitinin inceltilebileceğini sanmak (halkanın bir tarafı koparsa tüm yük diğer koldan akacağından her yerde aynı kesit gerekir).",
+        "Enterkonnekte şebekenin yalnızca tek bir şehir içi dağıtım ağı olduğunu düşünmek (tüm ülkeyi ve uluslararası bağlantıları kapsayan ulusal iletim ağıdır)."
+      ],
+      "realWorldExample": "Bir organize sanayi bölgesindeki 33 kV ring dağıtım hattında 4. ve 5. fabrika arasındaki yer altı kablosu kazı sırasında koptuğunda, dağıtım ekibi yalnız o aradaki hücreleri açarak tüm fabrikalara halkanın diğer ucundan dakikalar içinde yeniden enerji verir.",
+      "textDiagram": "+--------------------------------------------------------------+\n|         DAĞITIM ŞEBEKE TOPOLOJİLERİNİN KARŞILAŞTIRMASI       |\n+--------------------------------------------------------------+\n|  DALLI (Radyal)       RİNG (Halka)         GÖZLÜ (Ağ)        |\n|  [TM]─┬─[A]          [TM]──[A]──[B]       [TM1]──[A]──[TM2]  |\n|       ├─[B]            │         │          │     │     │    |\n|       └─[C]           [D]──────[C]         [B]───[C]───[D]   |\n|  (Ucuz, tek yön)     (Çift yön, eşit      (En yüksek güven,  |\n|                       kesitli halka)       yüksek maliyet)   |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Mikro Şebekeler (Microgrid) ve Enerji Depolama Sistemleri (ESS)",
+      "coreIdea": "Mikro şebeke, dağıtık üretim kaynakları (DER), enerji depolama sistemleri (ESS) ve yerel yükleri bir arada yöneten, ana şebekeye bağlı (on-grid) ya da ada modunda (off-grid) çalışabilen yerel elektrik ağıdır.",
+      "detailedExplanation": "Merkezi büyük santrallerden uzak noktalarda veya kritik tesislerde (hastaneler, üniversite kampüsleri, askerî üsler, sanayi siteleri, adalar) enerji güvenliğini artırmak ve yenilenebilir kaynakları yerinde tüketmek için mikro şebekeler (microgrid) geliştirilmiştir. Mikro şebeke; sınırları belirli bir alanda yer alan dağıtık enerji kaynakları (DER — genellikle 10 MW'ın altındaki GES, küçük RES, mikro kojenerasyon, yakıt hücresi, dizel jeneratör), enerji depolama sistemleri (ESS) ve kontrol edilebilir yerel yüklerin akıllı bir kontrolör tarafından tek bir birim gibi yönetilmesiyle oluşur. Mikro şebekeler iki çalışma moduna sahiptir: (1) Şebekeye Bağlı Mod (On-Grid): Ortak bağlantı noktasından (PCC) ana dağıtım şebekesine bağlıdır; fazla üretimi şebekeye satabilir veya açığı şebekeden çekebilir. (2) Şebekeden Bağımsız / Ada Modu (Off-Grid): Ana şebekede arıza, fırtına veya kesinti oluştuğunda PCC anahtarı açılarak mikro şebeke kendini izole eder ve kendi içindeki DER + ESS kaynaklarıyla yerel kritik yükleri kesintisiz beslemeye devam eder. Güneş ve rüzgâr gibi kesintili kaynakların dengelenmesi için mikro şebekelerin vazgeçilmez parçası Enerji Depolama Sistemleridir (ESS): Elektrokimyasal depolama (Lityum-iyon, kurşun-asit, akış bataryaları), mekanik depolama (pompaj depolamalı HES, volan/flywheel, sıkıştırılmış hava CAES), elektriksel depolama (süperkapasitörler) ve kimyasal depolama (yeşil hidrojen) başlıca ESS türleridir.",
+      "bulletPoints": [
+        "Mikro şebeke bileşenleri: Dağıtık enerji kaynakları (DER < 10 MW), enerji depolama sistemleri (ESS), yerel yükler ve mikro şebeke kontrolörü.",
+        "On-grid (şebekeye bağlı) ve off-grid (ada / bağımsız) olmak üzere iki modda çalışabilir.",
+        "Ana şebeke arızalandığında PCC bağlantı noktasından ayrılarak kritik yükleri (hastane, veri merkezi, kampüs) beslemeyi sürdürür.",
+        "ESS türleri: Bataryalar (Li-ion vb.), pompaj HES, volan (flywheel), sıkıştırılmış hava (CAES), süperkapasitör ve hidrojen.",
+        "Yerinde üretim ve tüketim sayesinde uzun iletim hatlarındaki enerji kayıplarını ve karbon emisyonunu azaltır."
+      ],
+      "examTip": "Mikro şebekenin ayırt edici özelliği 'ana şebekeye bağlı (on-grid) iken arıza anında ayrılıp kendi başına ada modunda (off-grid) çalışabilmesi'dir. DER (< 10 MW) ve ESS kısaltmalarının açılımlarını mutlaka bil!",
+      "commonMistakes": [
+        "Mikro şebekeyi ana şebekeye hiç bağlanamayan basit bir köy jeneratörü sanmak (hem on-grid hem off-grid çalışabilen, akıllı kontrollü bir sistemdir).",
+        "Enerji depolama sistemlerinin yalnızca akülerden oluştuğunu düşünmek (volan, pompaj HES, CAES, süperkapasitör ve hidrojen de ESS'tir)."
+      ],
+      "realWorldExample": "Bir üniversite kampüsünde 2 MW çatı GES, 1 MWh lityum-iyon batarya depolama ünitesi ve acil durum gaz motoru mikro şebeke kontrolörüne bağlıdır; şehir şebekesi fırtınada kesildiğinde kampüs saniyeler içinde ada moduna geçerek laboratuvar ve hastaneyi beslemeyi sürdürür.",
+      "textDiagram": "+--------------------------------------------------------------+\n|               MİKRO ŞEBEKE (MICROGRID) MİMARİSİ              |\n+--------------------------------------------------------------+\n|  [Ana Dağıtım Şebekesi]                                      |\n|           │                                                  |\n|     ==[PCC Kesici]==  (On-Grid: Kapalı | Off-Grid: Açık)     |\n|           │                                                  |\n|  =========+===============[MİKRO ŞEBEKE BARASI]==========    |\n|     │              │               │                │        |\n|  [GES/RES]   [ESS Batarya]   [Mikro Şebeke    [Kritik Yükler]|\n|  (DER<10MW)  (Depolama)       Kontrolörü]     (Hastane/Bina) |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Akıllı Şebekeler (Smart Grid) ve Klasik Şebeke Karşılaştırması",
+      "coreIdea": "Akıllı şebeke, klasik tek yönlü elektrik ağını bilgi-iletişim teknolojileri (SCADA, IoT, 5G, akıllı sayaçlar) ile donatarak çift yönlü enerji ve veri akışı, kendi kendini iyileştirme ve aktif talep yönetimi sunar.",
+      "detailedExplanation": "Klasik elektrik şebekeleri, enerjinin büyük merkezi santrallerden tüketicilere tek yönlü aktığı, tüketimin manuel okunduğu ve arızaların çoğu zaman abonenin ihbarıyla fark edildiği elektromekanik yapılardır. Buna karşılık Akıllı Şebeke (Smart Grid); enerji üretimi, iletimi, dağıtımı ve tüketimi arasındaki tüm aşamaları gelişmiş sensörler, akıllı sayaçlar (AMI/OSOS), SCADA uzaktan kontrol merkezleri, yapay zekâ ve yüksek hızlı haberleşme (fiber, 5G, IoT) ile birleştiren dijitalleşmiş şebeke mimarisidir. Akıllı şebekelerde enerji ve bilgi akışı ÇİFT YÖNLÜDÜR: Çatısında GES bulunan veya elektrikli aracını (V2G) şebekeye bağlayan bir tüketici hem tüketici hem üretici (prosumer / üretici-tüketici) rolü üstlenir. Akıllı şebekelerin başlıca üstünlükleri şunlardır: (1) Kendi kendini iyileştirme (self-healing): Arıza noktasını sensörlerle milisaniyeler içinde algılayıp otomatik anahtarlama ile arızasız bölgeleri yeniden enerjilendirir. (2) Talep tarafı yönetimi ve dinamik tarifeler: Puant (yoğun) saatlerde akıllı cihazların yükünü kaydırarak yeni santral yatırım ihtiyacını azaltır. (3) Dağıtık yenilenebilir enerji ve elektrikli araç şarj altyapısının şebekeye sorunsuz entegrasyonu. (4) Teknik ve teknik olmayan (kaçak) kayıpların gerçek zamanlı izlenerek düşürülmesi. En büyük risk alanı ise dijitalleşmeye bağlı siber güvenlik tehditleridir; bu nedenle güçlü şifreleme ve ağ güvenliği zorunludur.",
+      "bulletPoints": [
+        "Klasik şebekede enerji akışı tek yönlü (santral -> abone), akıllı şebekede ise enerji ve veri akışı ÇİFT YÖNLÜDÜR.",
+        "Klasik şebeke merkezi büyük santrallere dayanır; akıllı şebeke dağıtık üretim (GES, RES, EV/V2G) ve depolamayı entegre eder.",
+        "Akıllı şebekeler SCADA, sensörler ve otomatik kesicilerle arızayı anında tespit edip izole eder (kendi kendini iyileştirme).",
+        "Akıllı sayaçlar sayesinde uzaktan okuma, kaçak tespiti, dinamik tarife ve talep yönetimi yapılır.",
+        "Akıllı şebekelerin en kritik yeni güvenlik başlığı siber saldırılara karşı veri ve kontrol güvenliğidir."
+      ],
+      "examTip": "Klasik vs Akıllı şebeke karşılaştırma sorularında 4 anahtar farkı ara: (1) Elektromekanik -> Dijital, (2) Tek yönlü -> Çift yönlü iletişim ve enerji, (3) Merkezi üretim -> Dağıtık üretim, (4) Manuel arıza onarımı -> Kendi kendini iyileştirme!",
+      "commonMistakes": [
+        "Akıllı şebekenin yalnızca eve akıllı sayaç takmaktan ibaret olduğunu sanmak (üretimden tüketime SCADA, otomasyon, depolama, çift yönlü akış ve siber güvenliği kapsar).",
+        "Akıllı şebekede siber güvenlik riskinin bulunmadığını düşünmek (dijital haberleşme nedeniyle siber güvenlik en kritik sorumluluktur)."
+      ],
+      "realWorldExample": "Akıllı şebeke otomasyonuna sahip bir dağıtım bölgesinde bir OG hattında faz-toprak kısa devresi oluştuğunda, SCADA sistemi arıza yerini sensör verisinden otomatik belirler, motorlu yük ayırıcılarını uzaktan açıp yedek ring yolunu kapatarak 2 dakika içinde abonelerin %90'ına enerjiyi geri verir.",
+      "textDiagram": "+--------------------------------------------------------------+\n|          KLASİK ŞEBEKE  vs.  AKILLI ŞEBEKE (SMART GRID)      |\n+--------------------------------------------------------------+\n|  KLASİK ŞEBEKE                 |  AKILLI ŞEBEKE              |\n|  • Tek yönlü enerji akışı      |  • Çift yönlü enerji & veri |\n|  • Merkezi üretim              |  • Dağıtık üretim + ESS     |\n|  • Manuel okuma / ihbarlı      |  • Akıllı sayaç + SCADA     |\n|  • Sınırlı kontrol             |  • Kendi kendini iyileştirme|\n|  • Fiziksel güvenlik odaklı    |  • Fiziksel + Siber güvenlik|\n+--------------------------------------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Alçak Gerilim (AG) Şebekesi",
+      "definition": "Etkin gerilimi 1 kV (1000 V) ve altında olan, Türkiye'de 230/400 V ve 50 Hz standardında aboneleri doğrudan besleyen dağıtım şebekesi."
+    },
+    {
+      "term": "Orta Gerilim (OG) Şebekesi",
+      "definition": "1 kV ile 35 kV (dağıtım mevzuatında 36 kV) arasında çalışan, şehir ve sanayi dağıtım trafolarını besleyen şebeke (Türkiye standardı 33 kV)."
+    },
+    {
+      "term": "PEN İletkeni",
+      "definition": "TN-C (ve TN-C-S'in giriş) şebekelerinde nötr (N) ve koruma toprağı (PE) görevlerini tek bir iletkende birleştiren birleşik iletken."
+    },
+    {
+      "term": "Ring (Halka) Şebeke",
+      "definition": "Kaynaktan çıkıp yükleri dolaşarak tekrar kaynağa dönen, arıza anında tüketicileri ters yönden besleyebilen eşit kesitli kapalı halka dağıtım şebekesi."
+    },
+    {
+      "term": "Enterkonnekte Şebeke",
+      "definition": "Bir ülkenin tüm elektrik üretim santrallerini ve tüketim bölgelerini 154/380 kV iletim hatlarıyla birbirine bağlayan ulusal/uluslararası büyük enerji ağı."
+    },
+    {
+      "term": "Mikro Şebeke (Microgrid)",
+      "definition": "Dağıtık enerji kaynakları (DER), enerji depolama sistemleri (ESS) ve yerel yükleri içeren, ana şebekeye bağlı veya ada modunda çalışabilen yerel güç sistemi."
+    },
+    {
+      "term": "Akıllı Şebeke (Smart Grid)",
+      "definition": "Çift yönlü enerji ve dijital veri iletişimi, akıllı sayaçlar, SCADA otomasyonu ve kendi kendini iyileştirme özellikleriyle çalışan modern elektrik şebekesi."
+    },
+    {
+      "term": "SCADA",
+      "definition": "Elektrik şebekelerindeki trafo merkezlerini, kesicileri ve ölçümleri uzaktan gerçek zamanlı izleme ve kumanda etme (Supervisory Control and Data Acquisition) sistemi."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Türkiye'de AG, OG, YG ve ÇYG şebekelerinin gerilim sınırları ve standart değerleri nelerdir?",
+      "back": "AG ≤ 1 kV (230/400 V); 1 kV < OG ≤ 35 kV (standart 33 kV); 35 kV < YG ≤ 154 kV (standart 154 kV, yalnız iletim); ÇYG > 154 kV (standart 380 kV)."
+    },
+    {
+      "front": "TS 3394 şebeke kodlamasında TN-C, TN-S ve TT harfleri ne anlama gelir?",
+      "back": "TN-C: Kaynak topraklı, gövdeler birleşik PEN iletkenine bağlı. TN-S: Kaynak topraklı, N ve PE tamamen ayrı. TT: Hem kaynak hem cihaz gövdeleri ayrı yerel topraklayıcılara bağlı."
+    },
+    {
+      "front": "IT şebeke tipi hangi özel tesislerde neden tercih edilir?",
+      "back": "Hastane ameliyathaneleri, yoğun bakım ve kritik proseslerde tercih edilir; çünkü ilk faz-gövde yalıtım hatasında büyük arıza akımı akmaz ve enerji hemen kesilmeden alarm verilerek müdahale imkânı sağlanır."
+    },
+    {
+      "front": "Dallı (radyal) şebeke ile ring (halka) şebeke arasındaki en temel işletme farkı nedir?",
+      "back": "Dallı şebekede ana hattaki bir arıza sonraki tüm aboneleri enerjisiz bırakır; ring şebekede ise arızalı bölüm izole edilerek diğer tüm aboneler halkanın ters yönünden kesintisiz beslenir."
+    },
+    {
+      "front": "Türkiye ulusal enterkonnekte şebekesi hangi uluslararası ağ ile senkron paralel çalışmaktadır?",
+      "back": "Avrupa Elektrik İletim Sistemi İşletmecileri Ağı (ENTSO-E) ile senkron paralel çalışmaktadır."
+    },
+    {
+      "front": "Mikro şebekenin iki temel çalışma modu nelerdir?",
+      "back": "Şebekeye bağlı mod (on-grid) ve ana şebekeden ayrılarak kendi kaynaklarıyla çalıştığı bağımsız / ada modu (off-grid)."
+    },
+    {
+      "front": "Akıllı şebekeyi klasik şebekeden ayıran üç temel özellik nedir?",
+      "back": "1) Çift yönlü enerji ve veri akışı, 2) Dağıtık yenilenebilir üretim ve depolama entegrasyonu, 3) Sensör/SCADA tabanlı kendi kendini iyileştirme ve uzaktan sayaç/talep yönetimi."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Yüksek gerilim (YG) şebekeleri (66 kV ve 154 kV) hem enerji iletiminde hem de doğrudan şehir içi abone dağıtımında kullanılır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Yüksek gerilim şebekeleri yalnızca enerji iletiminde kullanılır; abonelere dağıtım OG (≤36 kV) ve AG (230/400 V) şebekeleri üzerinden yapılır."
+    },
+    {
+      "statement": "TS 3394'e göre TN-C-S sisteminde şebekeden PEN olarak gelen iletken bina ana panosunda N ve PE olarak ikiye ayrılır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. TN-C-S'te giriş bölümü birleşik (C = PEN), bina içi dağıtım bölümü ayrı (S = N ve PE) olarak tesis edilir."
+    },
+    {
+      "statement": "Ring (halka) şebekelerde iletken kesiti, kaynaktan uzaklaştıkça inceltilerek maliyetten tasarruf edilir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Halkanın bir noktasında kopma olduğunda tüm yük diğer koldan besleneceği için ring şebekede tüm halka boyunca aynı iletken kesiti kullanılır."
+    },
+    {
+      "statement": "Gözlü (ağ) şebekeler enerji sürekliliği en yüksek dağıtım topolojisi olmakla birlikte kurulum ve kısa devre koruma maliyeti en yüksek yapıdır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Çoklu besleme ve kapalı gözler sayesinde kesinti riski minimumdur ancak kısa devre akımları büyük ve yatırım maliyeti yüksektir."
+    },
+    {
+      "statement": "Mikro şebekeler ana şebekede arıza oluştuğunda ortak bağlantı noktasından ayrılarak ada modunda (off-grid) çalışmaya devam edebilir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Mikro şebeke kontrolörü PCC anahtarını açarak yerel DER ve ESS kaynaklarıyla kritik yükleri beslemeyi sürdürür."
+    },
+    {
+      "statement": "Klasik elektrik şebekelerinde enerji ve bilgi akışı çift yönlü, akıllı şebekelerde ise tek yönlüdür.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; tam tersidir. Klasik şebekede tek yönlü, akıllı şebekede ise hem enerji hem veri akışı çift yönlüdür."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Türkiye'de iletimde standart gerilimler ____ kV ve 380 kV, orta gerilim dağıtımda ise 33 kV olarak belirlenmiştir.",
+      "answer": "154",
+      "acceptableAnswers": ["154", "154 kV"],
+      "explanation": "Türkiye ulusal şebekesinde standart iletim gerilimleri 154 kV (YG) ve 380 kV (ÇYG), standart dağıtım gerilimi ise 33 kV'tur."
+    },
+    {
+      "prompt": "TN-C alçak gerilim şebekesinde nötr ve koruma toprağı işlevlerini tek iletkende birleştiren hatta ____ iletkeni denir.",
+      "answer": "PEN",
+      "acceptableAnswers": ["PEN", "pen", "PEN iletkeni"],
+      "explanation": "PEN (Protective Earth and Neutral) iletkeni TN-C şebekesinde hem nötr hem de koruma toprağı görevini birlikte üstlenir."
+    },
+    {
+      "prompt": "Bir veya paralel çalışan birden çok trafodan çıkıp yükleri dolaşarak tekrar kaynağa dönen kapalı şebekeye ____ şebeke denir.",
+      "answer": "ring",
+      "acceptableAnswers": ["ring", "Ring", "halka", "Halka"],
+      "explanation": "Ring (halka) şebeke çift yönlü besleme sağlayarak arıza durumunda enerji sürekliliğini korur."
+    },
+    {
+      "prompt": "Türkiye'nin ulusal ____ şebekesi, Avrupa elektrik ağı ENTSO-E ile senkron paralel olarak çalışmaktadır.",
+      "answer": "enterkonnekte",
+      "acceptableAnswers": ["enterkonnekte", "Enterkonnekte"],
+      "explanation": "Enterkonnekte şebeke tüm santralleri ve tüketim bölgelerini yüksek/çok yüksek gerilim hatlarıyla birbirine bağlar."
+    },
+    {
+      "prompt": "Mikro şebekelerde yenilenebilir kaynakların kesintili üretimini dengelemek için kullanılan batarya, volan veya pompaj HES gibi yapılara enerji ____ sistemleri (ESS) denir.",
+      "answer": "depolama",
+      "acceptableAnswers": ["depolama", "Depolama"],
+      "explanation": "ESS (Energy Storage Systems) üretimin fazla olduğu anlarda enerjiyi saklayıp ihtiyaç anında mikro şebekeye geri verir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "AG Şebekesi (≤ 1 kV)",
+      "right": "Türkiye'de 230/400 V, 50 Hz abone dağıtımı"
+    },
+    {
+      "left": "ÇYG Şebekesi (> 154 kV)",
+      "right": "Türkiye'de 380 kV ana iletim omurgası"
+    },
+    {
+      "left": "TT Şebeke Tipi",
+      "right": "Kaynak ve cihaz gövdeleri ayrı yerel topraklayıcılara bağlı"
+    },
+    {
+      "left": "IT Şebeke Tipi",
+      "right": "Kaynak topraktan izole; hastane ameliyathanelerinde kullanılır"
+    },
+    {
+      "left": "Dallı (Radyal) Şebeke",
+      "right": "En ucuz kurulum; tek arızada sonraki tüm aboneler kesilir"
+    },
+    {
+      "left": "Akıllı Şebeke (Smart Grid)",
+      "right": "Çift yönlü enerji/veri akışı ve kendi kendini iyileştirme"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi Türkiye'de orta gerilim (OG) şebekelerinde kullanılan gerilim değerlerinden biri DEĞİLDİR?",
+      "options": [
+        "6,3 kV",
+        "15 kV",
+        "33 kV",
+        "154 kV"
+      ],
+      "correctIndex": 3,
+      "explanation": "OG şebekeleri 1 kV ile 35 kV arasındadır (Türkiye'de 6,3; 10,5; 15; 33 kV). 154 kV yüksek gerilim (YG) iletim seviyesidir."
+    },
+    {
+      "question": "TS 3394'e göre bir AG şebeke tipinin harf kodunda birinci ve ikinci harfler sırasıyla neyi ifade eder?",
+      "options": [
+        "Faz sayısını — frekans değerini",
+        "Güç kaynağının topraklanma durumunu — cihaz gövdelerinin topraklanma durumunu",
+        "İletken kesitini — kablo yalıtım türünü",
+        "Trafo gücünü — kısa devre akımını"
+      ],
+      "correctIndex": 1,
+      "explanation": "TS 3394'te 1. harf güç kaynağının (T: topraklı, I: izole), 2. harf cihaz gövdelerinin (T: yerel topraklı, N: kaynak nötrüne bağlı) durumunu gösterir."
+    },
+    {
+      "question": "Nötr (N) ve koruma toprağı (PE) iletkenlerinin transformatör çıkışından itibaren tüketiciye kadar tamamen ayrı çekildiği şebeke tipi hangisidir?",
+      "options": [
+        "TN-C",
+        "TN-S",
+        "TT",
+        "IT"
+      ],
+      "correctIndex": 1,
+      "explanation": "TN-S (Separated) sisteminde nötr (N) ve koruma iletkeni (PE) baştan sona birbirinden ayrı olarak tesis edilir."
+    },
+    {
+      "question": "Büyük şehirlerde ve organize sanayi bölgelerinde arıza anında diğer yönden kesintisiz besleme sağlayabilmek için tüm halka boyunca aynı iletken kesitiyle kurulan şebeke hangisidir?",
+      "options": [
+        "Dallı (radyal) şebeke",
+        "Ring (halka) şebeke",
+        "Tek fazlı kırsal şebeke",
+        "İzole ada şebekesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ring (halka) şebekelerde kapalı döngü sayesinde çift yönlü besleme yapılır; arıza anında tam yükün diğer koldan akabilmesi için kesit sabit tutulur."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi bir mikro şebekenin (microgrid) temel bileşenlerinden biri DEĞİLDİR?",
+      "options": [
+        "Dağıtık enerji kaynakları (DER < 10 MW)",
+        "Enerji depolama sistemleri (ESS)",
+        "Mikro şebeke kontrolörü ve ortak bağlantı noktası (PCC)",
+        "380 kV uluslararası çok yüksek gerilim iletim hatları"
+      ],
+      "correctIndex": 3,
+      "explanation": "380 kV hatlar ulusal enterkonnekte iletim sistemine aittir; mikro şebekeler yerel ölçekte DER (<10 MW), ESS, yükler ve kontrolörden oluşur."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi akıllı şebekelerin (Smart Grid) klasik şebekelere göre sunduğu üstünlüklerden biri DEĞİLDİR?",
+      "options": [
+        "Arızaları sensörlerle algılayıp otomatik anahtarlama ile kendi kendini iyileştirme",
+        "Tüketicilerin çatı GES ile şebekeye enerji verebilmesi (çift yönlü akış)",
+        "Siber güvenlik risklerinin tamamen sıfırlanması",
+        "Akıllı sayaçlarla uzaktan okuma ve aktif talep yönetimi"
+      ],
+      "correctIndex": 2,
+      "explanation": "Akıllı şebekeler dijital haberleşme ağlarına dayandığından siber güvenlik riskleri sıfırlanmaz; aksine siber güvenlik en kritik koruma alanı hâline gelir."
+    },
+    {
+      "question": "İlk faz-gövde yalıtım arızasında besleme enerjisinin derhâl kesilmemesi gereken hastane ameliyathanelerinde hangi AG şebeke tipi tercih edilir?",
+      "options": [
+        "TN-C",
+        "TN-C-S",
+        "TT",
+        "IT"
+      ],
+      "correctIndex": 3,
+      "explanation": "IT şebekesinde kaynak topraktan izole olduğundan ilk yalıtım hatasında büyük kısa devre akımı akmaz; yalıtım izleme cihazı alarm verirken hayati cihazlar çalışmayı sürdürür."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Santralde üretilen elektrik enerjisinin aboneye ulaşana kadar geçtiği gerilim kademelerini (Türkiye standartlarına göre) sıraya diziniz.",
+      "items": [
+        "Santral generatör çıkışından yükseltici transformatörle 380 kV ÇYG iletim hattına çıkış",
+        "Ana indirici trafo merkezinde 380 kV gerilimin 154 kV YG iletim seviyesine düşürülmesi",
+        "Bölge trafo merkezinde 154 kV gerilimin 33 kV OG dağıtım seviyesine düşürülmesi",
+        "Şehir içi dağıtım transformatöründe 33 kV gerilimin 400/230 V AG seviyesine düşürülmesi",
+        "AG şebekesi ve abone panosu üzerinden son tüketicilere enerji verilmesi"
+      ]
+    },
+    {
+      "prompt": "Bir mikro şebekenin ana şebeke kesintisinde ada moduna (off-grid) geçiş ve geri dönüş adımlarını sıraya diziniz.",
+      "items": [
+        "Ortak bağlantı noktasındaki (PCC) sensörlerin ana şebeke gerilim/frekans kesintisini algılaması",
+        "Mikro şebeke kontrolörünün PCC kesicisini açarak yerel ağı ana şebekeden izole etmesi",
+        "Yerel DER (GES/jeneratör) ve ESS (batarya) sistemlerinin yerel gerilim ve frekansı oluşturması",
+        "Kritik yerel yüklerin kesintisiz olarak ada modunda beslenmeye devam etmesi",
+        "Ana şebeke normale döndüğünde senkronizasyon sağlanarak PCC kesicisinin yeniden kapatılması"
+      ]
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Kırsal Dallı Hattan Organize Sanayi Ring Şebekesine Dönüşüm",
+      "scenario": "Yeni kurulan bir sanayi bölgesinde ilk etapta 8 fabrika tek bir 33 kV dallı (radyal) havai hat üzerinden beslenmektedir. İkinci fabrikaya yakın bir direkte izolatör kırılması yaşandığında 2. ile 8. fabrikalar arasındaki tüm üretim hatları 6 saat boyunca durmuş ve büyük ekonomik kayıp oluşmuştur.",
+      "question": "Bu geniş kesintinin önüne geçmek için şebeke topolojisi nasıl dönüştürülmeli ve iletken kesiti nasıl seçilmelidir?",
+      "options": [
+        "Hat 230 V AG seviyesine düşürülerek aynı dallı yapıda bırakılmalıdır.",
+        "Son fabrikadan trafo merkezine dönüş hattı eklenerek eşit iletken kesitli kapalı Ring (Halka) şebekeye geçilmeli ve her düğüme ayırıcı/kesici hücreleri konulmalıdır.",
+        "Halka kurulmalı ancak 5. fabrikadan sonra iletken kesiti yarıya indirilerek tasarruf edilmelidir.",
+        "İzolatörler tamamen metal çubuklarla değiştirilmelidir."
+      ],
+      "correctIndex": 1,
+      "explanation": "Dallı şebekede tek bir ana hat arızası sonraki tüm aboneleri keser. Eşit kesitli kapalı Ring şebekeye geçildiğinde arızalı bölüm iki uçtan izole edilir ve kalan tüm fabrikalar halkanın ters yönünden dakikalar içinde yeniden beslenir."
+    },
+    {
+      "title": "Bina Ana Panosunda TN-C-S Topraklama Bağlantı Hatası",
+      "scenario": "Yeni bir iş merkezine dağıtım şebekesinden 3 faz + PEN (4 iletkenli TN-C) besleme kablosu gelmektedir. Elektrik tesisatçısı ana panoda PEN barasını N ve PE olarak ayırmış, ancak 3. kat tali panosunda nötr ile toprak baralarını yanlışlıkla bir köprü kablo ile yeniden birleştirmiştir.",
+      "question": "TS 3394 TN-C-S kurallarına göre bu bağlantı neden tehlikelidir ve nasıl düzeltilmelidir?",
+      "options": [
+        "Normal bir bağlantıdır; her kat panosunda N ve PE yeniden köprülenmelidir.",
+        "PEN iletkeni ana panoda N ve PE olarak ayrıldıktan sonra bir daha asla birleştirilmemelidir; 3. kattaki köprü nötr akımının PE ve metal gövdelerden akmasına ve kaçak akım rölelerinin hatalı açmasına yol açtığından derhâl sökülmelidir.",
+        "Ana panodaki PE barası tamamen iptal edilip yalnız fazlar çekilmelidir.",
+        "Bu bağlantı yalnız 380 kV iletim hatlarında geçerlidir."
+      ],
+      "correctIndex": 1,
+      "explanation": "TN-C-S sisteminde PEN hattı ayrıldıktan sonra tesisatın devamı tam TN-S olarak kalmalıdır; tali panoda N-PE yeniden birleştirilirse kaçak akım rölesi sağlıklı çalışamaz ve gövdelerde tehlikeli gerilim oluşur."
+    }
+  ]
+}

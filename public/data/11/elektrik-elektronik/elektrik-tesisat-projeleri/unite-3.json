@@ -1,0 +1,389 @@
+{
+  "id": "11-elektrik-elektronik-elektrik-tesisat-projeleri-u3",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Elektrik Tesisat Projeleri",
+  "subjectSlug": "elektrik-tesisat-projeleri",
+  "unitNumber": 3,
+  "title": "Aydınlatma Simülasyonu",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Elektrik Tesisat Projeleri 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/ELEKTRİK TESİSAT PROJELERİ-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "132-173",
+    "chapter": "3. Öğrenme Birimi: Aydınlatma Simülasyonu"
+  },
+  "summaryCards": [
+    {
+      "heading": "Aydınlatma Simülasyonu Kavramı, Avantajları ve Yazılım Seçimi",
+      "coreIdea": "Aydınlatma simülasyonu; mimari mekânlarda gerçek fotometrik (kandela, lümen) lamba verileriyle 3B ışık dağılımı ve enerji analizi yaparak elle hesaplamaya göre çok daha optimize ve hatasız armatür yerleşimi sağlar.",
+      "detailedExplanation": "Enerji verimliliği hedefleri, karmaşık mimari geometriler ve güncel aydınlatma standartları nedeniyle yalnızca klasik elle yapılan aydınlatma hesapları ortama en uygun armatür tasarımını oluşturmakta yetersiz kalır. Mimari projelere uygulanacak aydınlatma tasarımının, lambaların gerçek fotometrik değerleri (candela, lümen, ışık dağılım eğrisi) kullanılarak sanal ortamda üç boyutlu olarak modellenmesi ve analiz edilmesine aydınlatma simülasyonu denir. Simülasyon yazılımları; mekânda az ve çok aydınlanan noktaları renk haritalarıyla ortaya koyar, tasarım hatalarını uygulama öncesinde zaman ve maliyet kaybı olmadan düzeltme imkânı sunar ve enerji tüketimi analizini otomatik üretir. Ders kitabındaki 60 m × 20 m × 7,5 m ölçülerinde ve 350 lüks hedefli örnek karşılaştırmada, elle hesaplamada 252 lamba (84 armatür, 10,87 W/m²) gerekirken, simülasyon yazılımlarıyla aynı aydınlık hedefi 141–144 lamba (47–48 armatür, 5,72–9,8 W/m²) ile çok daha yüksek verimde (0,41–0,91) karşılanmıştır. Piyasada Luxuswin, Thorlux Lighting Design, Prolite ve Calculux gibi basit düzey yazılımların yanında Agi32, Relux, Dialux ve Lightscape gibi ileri düzey yazılımlar bulunur. Özellikle Dialux EVO; ücretsiz olması, Türkçe dâhil 26 dil desteği, CAD (*.dwg/*.dxf) ve IFC içe aktarma özelliği, iç-dış ve acil aydınlatma hesaplama yeteneği ve geniş üretici katalogları sebebiyle mesleki eğitimde ve sektörde yaygın biçimde tercih edilir.",
+      "bulletPoints": [
+        "Aydınlatma simülasyonu; gerçek fotometrik verilerle iç, dış ve acil aydınlatma tasarımını 3B ortamda analiz eder.",
+        "Elle hesaplamaya kıyasla daha optimal armatür sayısı ve daha düşük birim güç yoğunluğu (W/m²) elde edilir.",
+        "Basit düzey yazılımlar: Luxuswin, Thorlux Lighting Design, Prolite, Calculux; ileri düzey yazılımlar: Agi32, Relux, Dialux, Lightscape.",
+        "IES (Illumination Engineering Society) aydınlatma standartlarını ve fotometrik veri formatlarını belirleyen kuruluştur.",
+        "Simülasyonun 7 adımlı iş akışı: Tasarımı başlat → Alan ölçümü/gözlem → Kriter belirleme → Parametre tanımlama → 3B modele armatür yerleştirme → Simülasyon → Rapor sunumu."
+      ],
+      "examTip": "Basit (Luxuswin, Prolite, Calculux) ve ileri düzey (Dialux, Relux, Agi32, Lightscape) simülasyon yazılımlarının ayrımını ve IES kuruluşunun fotometrik standart rolünü iyi bil.",
+      "commonMistakes": [
+        "Elle aydınlatma hesabının her zaman simülasyondan daha az armatür ve daha kesin sonuç verdiğini sanmak.",
+        "Aydınlatma simülasyonunun yalnızca iç mekânlar için kullanıldığını düşünmek (yol, cadde, dış cephe ve acil aydınlatma da analiz edilir)."
+      ],
+      "realWorldExample": "1.200 m²'lik bir fabrika holünde (350 lx hedefi) elle yapılan kaba hesap 84 armatür çıkarırken, Dialux EVO ile gerçek armatür ışıklık dosyası kullanıldığında 47 armatürle 360 lx elde edilerek yaklaşık %44 ilk yatırım ve enerji tasarrufu sağlanır.",
+      "textDiagram": "AYDINLATMA SİMÜLASYONU SÜREÇ AKIŞI\n[1. Tasarım Başlatma] -> [2. Alan Ölçüm & Gözlem] -> [3. Aydınlatma Kriterleri]\n                                                              |\n[7. PDF Rapor Sunumu] <- [6. Simülasyon Hesabı] <- [5. 3B Armatür Yerleşimi] <- [4. Parametreler]"
+    },
+    {
+      "heading": "Işıklık Dosyaları (*.ULD, *.LDT, *.IES) ve Karşılama Ekranı Seçenekleri",
+      "coreIdea": "Simülasyonun gerçeğe uygun sonuç vermesi için üreticilerin *.ULD, *.LDT (kitapta *.LTD) veya *.IES uzantılı fotometrik ışıklık dosyaları LUMsearch kataloglarından indirilerek projeye yüklenir.",
+      "detailedExplanation": "Aydınlatma simülasyon yazılımında gerçekçi fotometrik analiz yapabilmek için armatür üreticilerinin laboratuvar ölçümleriyle hazırladığı ışıklık dosyaları kullanılır. Bu dosyalar; armatürün ışık akısı, güç tüketimi, renk sıcaklığı, 3B boyutları ve C-γ ışık dağılım eğrisi verilerini barındırır. Yaygın ışıklık dosya uzantıları *.ULD (tüm lamba ve geometri verilerini içeren kapsamlı dosya), *.LDT / *.LTD (EULUMDAT standardı) ve *.IES (Illumination Engineering Society standardı) şeklindedir. Üretici kataloglarına yazılım içindeki 'Markalar' sekmesinden veya web tabanlı LUMsearch arama motorundan güç (ör. 50W), montaj biçimi (tavana gömme, tavan yüzeyi, sarkıt, duvar, direk tipi) ve iç/dış aydınlatma filtreleriyle ulaşılıp indirilir. Yazılım açıldığında üç sütunlu karşılama ekranı görünür: Sol sütunda yeni proje oluşturma seçenekleri, orta sütunda kayıtlı *.evo projeleri, sağ sütunda üretici/katalog bağlantıları yer alır. Sol sütundaki beş proje başlangıç modu şunlardır: (1) Dış ve Bina Aydınlatması (kapsamlı bina içi ve çevre tasarımı), (2) Plan veya IFC İçe Aktar (CAD *.dwg/*.dxf veya BIM *.ifc referans planı üzerinden tasarım), (3) Mekân Planlaması (en, boy, yükseklik, duvar kalınlığı ve oda türüyle boş dikdörtgen mekân oluşturma), (4) Yol Aydınlatması (yol sınıflarına göre sokak/cadde hesabı) ve (5) Basit İç Mekân Planlaması (hızlı temel oda analizi).",
+      "bulletPoints": [
+        "Işıklık dosyaları üretici kataloglarından veya LUMsearch üzerinden indirilir; uzantıları *.ULD, *.LDT (*.LTD) ve *.IES şeklindedir.",
+        "Proje kayıt dosyası Dialux EVO ortamında *.evo uzantısıyla, sonuç raporu ise *.pdf formatında saklanır.",
+        "İç aydınlatma montaj türleri: tavana gömme, tavan yüzeyi, tavana sarkıt, duvara gömme, duvar yüzeyi ve yere gömme.",
+        "Dış aydınlatma direk türleri: direk tipi montaj, direk tip entegre, direğe monte edilmiş ve direk yansıtma tipi.",
+        "Karşılama ekranında 5 proje modu vardır: Dış ve Bina, Plan/IFC İçe Aktar, Mekân Planlaması, Yol Aydınlatması ve Basit İç Mekân."
+      ],
+      "examTip": "Ünite sonu değerlendirme sorularında aydınlatma simülasyonuna ait dosya uzantısı (*.ltd / *.ldt, *.uld, *.ies) ve geri alma işlemini iptal eden araç ('Yeniden Yap') doğrudan sorulur.",
+      "commonMistakes": [
+        "Simülasyonun ışıklık dosyası indirmeden standart jenerik simgelerle gerçekçi lüks hesabı yapabileceğini sanmak.",
+        "*.dwg CAD proje uzantısı ile *.ies / *.uld / *.ldt fotometrik ışıklık dosyası uzantılarını birbirine karıştırmak."
+      ],
+      "realWorldExample": "Bir salon simülasyonu için LUMsearch üzerinden 'TCS460 2XTL5-32W' özellikli '30155.ldt' ışıklık dosyası indirilip programa aktarıldığında armatürün 2×32 W güç, ışık akısı ve gerçek yarı-direkt dağılım eğrisi doğrudan hesaba katılır.",
+      "textDiagram": "DOSYA UZANTILARI VE GÖREVLERİ\n+--------------+----------------------------------------------------------+\n| Uzantı       | Aydınlatma Simülasyonundaki Görevi                       |\n+--------------+----------------------------------------------------------+\n| *.ULD        | Tüm lamba, 3B geometri ve fotometrik verileri tutar      |\n| *.LDT/*.LTD  | Avrupa (EULUMDAT) fotometrik ışıklık veri dosyası        |\n| *.IES        | IES (Kuzey Amerika/Uluslararası) fotometrik veri dosyası |\n| *.DWG / *.DXF| CAD yazılımından içe aktarılan 2B mimari plan dosyası    |\n| *.EVO        | Dialux EVO proje çalışma dosyası                         |\n| *.PDF        | Dokümantasyon çıktısı ve teknik aydınlatma raporu        |\n+--------------+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Simülasyon Yazılımı Menüleri, Konstrüksiyon ve Görselleştirme Araç Çubukları",
+      "coreIdea": "Dialux EVO arayüzü; Dosya/İşle/Ekle/Görünüm üst menüleri ile Proje, Konstrüksiyon, Işık, Hesap Nesnesi, Dışarı Aktar ve Dokümantasyon çalışma sekmelerinden oluşur.",
+      "detailedExplanation": "Yazılımın üst menü çubuğunda beş temel menü bulunur: Dosya (yeni proje, kaydet, farklı kaydet, içe aktar, yazdırma, ayarlar), İşle (geri al, yeniden yap, kes, kopyala, sil), Ekle (ışıklık dosyası, çatı, duvar, mobilya/nesne ekleme), Görünüm (ekran görünümü) ve '?' (yardım). Ana iş akışı soldan sağa dizili mod sekmeleriyle ilerler: (1) Proje (proje açıklaması ve katılımcı bilgileri), (2) Konstrüksiyon (Planlar, Alan, Kat ve Bina Konstrüksiyonu, Bina Açıklıkları — kapı/pencere, Cephe Elemanları, Bölgeler, Oda Elemanları — kolon/basamak/rampa, Çatılar, Tavanlar — asma tavan, Kesit, Mobilyalar ve Objeler, Malzemeler — boya ve yansıma faktörü), (3) Işık (Işıklıklar, Lambalar, Bağlantı Noktalarını İşleme, Süzgeç — renk sıcaklığı, Işık Çevreleri/Senaryolar, Bakım Katsayıları, Enerji Tüketimi ve sensörler, Acil Durum Aydınlatma Armatürü), (4) Hesap Nesnesi (tüm mekân yerine belirli bir kesit/masa düzlemi için bölgesel aydınlık hesabı), (5) Dışarı Aktar ve (6) Dokümantasyon. Üst kısımdaki Gösterge Seçenekleri ise analizi doğrulamak için kritik araçlar sunar: Koordinat Sistemi (x,y,z), Tel Kafes Görünümü, Işık Dağılım Eğrilerini Göster, LEO Hizalaması (armatür merkezinden zemine düşey eksen çizgisi), Grafiksel Sonuçlar (izoliüks çizgileri ve sayısal değerler), Yanlış Renkleri Göster (false colors — aşırı/yetersiz aydınlanan bölgelerin renk skalasıyla tespiti) ve Enerji Tüketimini Göster.",
+      "bulletPoints": [
+        "Geri Alım son işlemi iptal ederken, Yeniden Yap (Redo) geri alınan işlemi tekrar uygular.",
+        "Konstrüksiyon sekmesinde kapı/pencere için 'Bina Açıklıkları', kolon/basamak için 'Oda Elemanları', asma tavan için 'Tavanlar', duvar rengi ve yansıma oranı için 'Malzemeler' kullanılır.",
+        "Hesap Nesnesi aracı tüm bina yerine odanın sadece belirli bir çalışma kesitinin aydınlık analizini yapmaya yarar.",
+        "Yanlış Renkleri Göster (False Color) modu, mekândaki aydınlık şiddeti dağılımını renk geçişleriyle göstererek karanlık veya kamaşma yapan bölgeleri anında ortaya çıkarır.",
+        "Ölçü Bandı aracı proje üzerindeki iki nokta arasındaki gerçek mesafeyi metre cinsinden ölçer."
+      ],
+      "examTip": "Konstrüksiyon alt araçlarının görevlerini (Bölgeler, Cephe Elemanları, Oda Elemanları, Çatılar, Tavanlar, Mobilyalar ve Objeler) ve 'Işık Dağılım Eğrilerini Göster / Yanlış Renkleri Göster / LEO Hizalaması' seçeneklerini mutlaka eşleştirebil.",
+      "commonMistakes": [
+        "Kolon, basamak ve rampaları 'Bina Açıklıkları' aracından eklemeye çalışmak (kapı ve pencere Bina Açıklıkları'ndan, kolon ve basamak Oda Elemanları'ndan eklenir).",
+        "Yüzey renklerini sadece estetik sanıp Malzemeler sekmesinde yansıma derecesini (%) ayarlamayı atlamak."
+      ],
+      "realWorldExample": "Tavanı RAL 9010 saf beyaz (%80 yansıma), duvarları RAL 9001 krem beyazı (%70 yansıma), zemini RAL 8008 zeytin kahverengisi (%5 yansıma) seçilen bir odada 'Yanlış Renkleri Göster' açıldığında köşe bölgelerin 97 lx, armatür altlarının ise 301 lx olduğu renk skalasından hemen görülür.",
+      "textDiagram": "ANA ÇALIŞMA SEKMELERİ (SOLDAN SAĞA İŞ AKIŞI)\n[Proje] -> [Konstrüksiyon] -> [Işık] -> [Hesap Nesnesi] -> [Dışarı Aktar] -> [Dokümantasyon]\n                  |               |                                                |\n        Alan, Bina, Kat,     Işıklıklar,                                    Ağaç Görünümü,\n        Kapı/Pencere, Çatı,  Süzgeç, Senaryo,                               Sayfa Seçimi,\n        Tavan, Malzeme (%)   Bakım, Acil Arm.                               PDF / Yazıcı"
+    },
+    {
+      "heading": "Sıfırdan 3B Mekân Modelleme, Yüzey Yansımaları ve Sonuç Karşılaştırma",
+      "coreIdea": "Sıfırdan mekân modellemede dış cephe, taban, duvar kalınlığı düşülmüş iç oda alanı, açıklıklar, yüzey yansıma katsayıları ve armatür yerleşimi tanımlanıp analiz sonuçları Emin, Eort, Emax ve düzgünlük açısından değerlendirilir.",
+      "detailedExplanation": "Ders kitabındaki örnek salon uygulamasında (en 4 m, boy 8 m, yükseklik 4,2 m, duvar kalınlığı 0,2 m, çalışma düzlemi 0,8 m, armatür sarkıtma yüksekliği 0,3 m) modelleme adımları belirli bir mühendislik sırasıyla yürütülür: İlk olarak Mekân Planlaması penceresinden bina dış ölçüleri ve kullanım sınıfı (ör. ofis) tanımlanır. Ardından 'Yeni bina çiz' ile 8 m × 4 m dış cephe ve taban çizilir. İç oda alanı ('Bölgeler → Dikdörtgen alan çiz') oluşturulurken her iki taraftaki 0,2 m duvar kalınlığı düşülerek iç net ölçüler 4 - 0,2 - 0,2 = 3,6 m ve 8 - 0,2 - 0,2 = 7,6 m olarak girilir; çalışma düzlemi yüksekliği 0,8 m ayarlanır. 'Bina Açıklıkları' ile pencereler (kesim derinliği 0,2 m) ve kapı yerleştirilir; 'Malzemeler' kataloğundan gerçek RAL renkleri ve yansıma faktörleri atanır (ör. tavan %80, duvar %70, pencere %19, zemin %5, kapı %5, çatı %10). Çatı, asma tavan ve mobilyalar eklendikten sonra 'Işıklıklar → Dikdörtgen düzen çiz' ile armatürler X:2, Y:1 düzeninde ve 0,3 m sarkıtma ile konumlandırılır. Hesaplama sonucunda Tablo 3.2'de görüldüğü gibi tek armatürlü sistemde Eort = 125 lx ve Emin = 18,8 lx (Emin/Eort = 0,15 — yetersiz homojenlik) çıkarken, iki armatürlü sistemde Eort = 221 lx (elle hesap 227 lx), Emin = 97,1 lx, Emax = 301 lx, Emin/Eort = 0,44 ve enerji tüketimi 390 kWh/ay olarak belirlenir. Böylece yalnızca ortalama lüks değil, minimum aydınlık ve düzgünlük oranı da birlikte değerlendirilir.",
+      "bulletPoints": [
+        "İç mekân net boyutları hesaplanırken bina dış ölçülerinden karşılıklı iki duvar kalınlığı çıkarılır: En_iç = 4 - 2×0,2 = 3,6 m, Boy_iç = 8 - 2×0,2 = 7,6 m.",
+        "Simülasyonda yüzeylerin RAL renk koduyla birlikte yansıma katsayısı (%) mutlaka tanımlanmalıdır (tavan %80, duvar %70, koyu zemin %5).",
+        "Armatür yerleşimi 'Dikdörtgen düzen çiz' (adete veya mesafeye göre X×Y matris), 'Alanlar için otomatik düzenleme' veya 'Münferit lamba konumlandır' yöntemleriyle yapılır.",
+        "Analiz değerlendirmesinde Eort tek başına yeterli değildir; Emin, Emax, Emin/Eort düzgünlük oranı ve aylık enerji tüketimi (kWh/ay) birlikte incelenir.",
+        "Farklı lamba modellerinde lüx değerleri değişebilir; uygulamada ±%20 altındaki sapmalar kabul edilebilir tolerans içinde değerlendirilir."
+      ],
+      "examTip": "Duvar kalınlığı düşülerek iç oda net ölçüsü bulma (L_net = L_dış - 2·d_duvar) ve tek vs. iki armatür karşılaştırmasında neden iki armatürün seçildiğini (tek armatürde Emin = 18,8 lx ve Emin/Eort = 0,15 çok düşük kaldığı için) kavra.",
+      "commonMistakes": [
+        "Bina dış ölçülerini (8 m × 4 m) duvar kalınlığını düşmeden doğrudan iç çalışma alanı olarak çizmek.",
+        "Tek armatürle elde edilen Eort = 125 lx değerine bakıp Emin = 18,8 lx karanlık bölge oluşumunu göz ardı etmek."
+      ],
+      "realWorldExample": "8 m × 4 m'lik bir salonda 2×32 W floresan armatürden 1 adet yerine 2 adet kullanıldığında aylık enerji tüketimi 200 kWh'ten 390 kWh'e çıksa da, odadaki en karanlık noktanın aydınlığı 18,8 lüksten 97,1 lükse yükselerek güvenli ve homojen bir görüş ortamı elde edilir.",
+      "codeExample": "Örnek Salon Analiz Karşılaştırması (4 m x 8 m, h = 4,2 m):\nParametre          | Elle Hesap  | 1 Armatür (Sim.) | 2 Armatür (Sim.)\n-------------------+-------------+------------------+-----------------\nLamba / Armatür    | 4 / 2       | 2 / 1            | 4 / 2\nE_min (lx)         | 100 lx      | 18,8 lx (Düşük!) | 97,1 lx (Uygun)\nE_ort (lx)         | 227 lx      | 125 lx           | 221 lx\nE_max (lx)         | 151 lx      | 243 lx           | 301 lx\nDüzgünlük Emin/Eort| 0,66        | 0,15 (Zayıf)     | 0,44\nEnerji (kWh/ay)    | -           | 200 kWh/ay       | 390 kWh/ay"
+    },
+    {
+      "heading": "CAD (*.DWG/*.DXF) Planlarını İçe Aktarma, Ölçek Düzeltme ve Yol Simülasyonu",
+      "coreIdea": "Hazır CAD mimari planları Dialux EVO'ya iki yoldan aktarılıp başlangıç koordinatı ve ölçek birimi (metre) doğrulanarak 3B binaya dönüştürülür; yol aydınlatmasında ise profil, direk düzeni ve otomatik optimizasyon kullanılır.",
+      "detailedExplanation": "Karmaşık konut, laboratuvar veya cadde projelerini sıfırdan çizmek yerine AutoCAD gibi CAD yazılımlarında hazırlanmış *.dwg veya *.dxf dosyaları aydınlatma simülasyonuna aktarılabilir. İçe aktarma iki yolla yapılır: (1) Karşılama ekranından 'Plan veya IFC İçe Aktar', (2) açık proje içinde sol üstteki 'Planlar' aracından. CAD dosyası yüklendiğinde ilk kritik işlem mimari planın X-Y başlangıç köşesinin seçilmesi (Z otomatik atanır) ve ölçü biriminin 'metre' olarak doğrulanmasıdır. Örneğin CAD dosyasında santimetre/desimetre kaynaklı 10 kat büyük çizilmiş bir kenar 42,071 m görünüyorsa, ölçek düzeltme kutusuna gerçek değer olan 4,2071 m yazıldığında yazılım tüm çizimi otomatik olarak ×0,1 oranında ölçekler. Katmanlar (Layer) bölmesinden gereksiz mimari çizgiler kapatılabilir. Ardından 'Yeni bina çiz' ile dış sınır, 'Yeni iç mekân konturları çiz' ile her odanın kapalı poligonu oluşturulur, 'Bölgeler' ile odalara isim verilir, tavanlar (ör. bina 3,2 m, kat 3,0 m, asma tavan ham zemin mesafesi 2,9 m), kapı/pencereler ve boya renkleri eklenir. Yol aydınlatması projelerinde ise karşılama ekranından 'Yol Aydınlatması' seçilir, yol profili (şerit sayısı, kaldırım, orta refüj) tanımlanır, yol kenarı ve orta şerit düzeni ('taşıyıcı kol eğimi' ör. 15°, 'bir direkteki kol sayısı' ör. 2) ayarlanır ve 'Tüm değişkenleri optimize et' komutuyla en uygun direk aralığı ve armatür yerleşimi hesaplanır. Son aşamada 'Dokümantasyon' sekmesinden yalnızca gerekli rapor sayfaları seçilerek PDF çıktısı alınır ve hata kontrol sütunundaki onay (√) işaretleri doğrulanır.",
+      "bulletPoints": [
+        "CAD (*.dwg, *.dxf) planları karşılama ekranından ('Plan veya IFC İçe Aktar') veya proje içindeki 'Planlar' sekmesinden aktarılır.",
+        "CAD aktarımı sonrası en kritik iki adım: X-Y orijin (başlangıç) noktası seçimi ve metre cinsinden gerçek ölçek kontrolüdür.",
+        "Oda konturları çizilirken her odanın kapalı bir alan oluşturması için başlanan noktada bitirilmesi gerekir.",
+        "Yol aydınlatmasında 'Sokak aydınlatma aygıtı ekle', 'orta şerit düzeni' (kol eğimi ve kol sayısı) ve 'Tüm değişkenleri optimize et' araçları kullanılır.",
+        "Dokümantasyon sekmesinde 'İşle' düğmesiyle rapora girecek sayfalar filtrelenir, sonuçlar PDF olarak kaydedilir ve onay (√) işaretleri kontrol edilir."
+      ],
+      "examTip": "CAD planı içe aktarıldığında ölçek hatasını düzeltme mantığını (42,071 m -> 4,2071 m yazınca ×0,1 ölçekleme) ve yol simülasyonunda 'Tüm değişkenleri optimize et' ile onay (√) kontrolünü unutma.",
+      "commonMistakes": [
+        "CAD çizimini içe aktardıktan sonra ölçü birimini/ölçeğini kontrol etmeden 10 kat büyük bir binada simülasyon çalıştırıp gerçek dışı lüks sonuçları almak.",
+        "İç mekân konturu çizerken çokgeni başlangıç noktasına kapatmadan bırakmak.",
+        "Dokümantasyon sekmesinde sayfa filtrelemesi ('İşle') yapmadan yüzlerce sayfalık gereksiz çıktı almak."
+      ],
+      "realWorldExample": "Bir caddenin DWG planı Dialux EVO'ya aktarıldığında 10 kat büyük gelen 42,071 m uzunluk 4,2071 m olarak ölçeklenir; orta refüje 15° eğimli çift kollu (2 kol) LED yol armatürleri yerleştirilip 'Tüm değişkenleri optimize et' çalıştırıldığında tüm yol sınıfı kriterlerinin (√) sağlandığı PDF raporuyla belgelenir.",
+      "textDiagram": "CAD -> SİMÜLASYON DÖNÜŞÜM ADIMLARI\n[1. DWG/DXF İçe Aktar] -> [2. X-Y Orijin & Metre Ölçeği Doğrula]\n           |\n           v\n[3. Dış Bina + Oda Konturları] -> [4. Oda İsimleri + Tavan + Kapı/Pencere]\n           |\n           v\n[5. Boya & Yansıma %] -> [6. Işıklık Yerleştir + Hesapla] -> [7. PDF Dokümantasyon]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Aydınlatma Simülasyonu",
+      "definition": "Mimari projelere uygulanacak aydınlatma tasarımının, lambaların gerçek fotometrik değerleri kullanılarak bilgisayar ortamında 3B modellenmesi ve analiz edilmesidir.",
+      "note": "Dialux EVO, Relux ve Agi32 yaygın ileri düzey yazılımlardır."
+    },
+    {
+      "term": "IES (Illumination Engineering Society)",
+      "definition": "Aydınlatma standartlarını ve fotometrik veri dosyası (*.ies) biçimini oluşturan uluslararası aydınlatma mühendisleri topluluğudur.",
+      "note": "Gerçekçi simülasyon sonuçları IES/EULUMDAT standart verilerine dayanır."
+    },
+    {
+      "term": "Işıklık Dosyası (*.ULD, *.LDT, *.IES)",
+      "definition": "Armatür üreticilerinin laboratuvar ölçümleriyle hazırladığı; ışık akısı, güç, boyut ve ışık dağılım eğrisini içeren dijital fotometrik veri dosyasıdır.",
+      "note": "LUMsearch veya üretici kataloglarından indirilir."
+    },
+    {
+      "term": "LUMsearch",
+      "definition": "Dialux ortamında çeşitli aydınlatma üreticilerinin armatür ve ışıklık dosyalarını güç, montaj tipi veya anahtar kelimeyle arayıp indirmeye yarayan çevrim içi katalog motorudur."
+    },
+    {
+      "term": "Yanlış Renkler (False Colors)",
+      "definition": "Simülasyon sonucunda mekân yüzeylerindeki lüks (lx) veya parıltı (cd/m²) dağılımını renk skalasıyla görselleştirerek yetersiz veya aşırı aydınlanan bölgeleri gösteren analiz modudur."
+    },
+    {
+      "term": "Hesap Nesnesi",
+      "definition": "Aydınlatma simülasyonunda tüm bina yerine bir odanın yalnızca belirli bir çalışma yüzeyi veya kesiti için özel aydınlık hesabı tanımlamaya yarayan araçtır."
+    },
+    {
+      "term": "LEO Hizalaması",
+      "definition": "Simülasyon sahnesinde yerleştirilen armatürlerin merkez noktasından zemine doğru dik hizalama çizgisi indiren görselleştirme seçeneğidir."
+    },
+    {
+      "term": "IFC (Industry Foundation Classes)",
+      "definition": "Mimari ve yapı bilgi modelleme (BIM) projelerinin aydınlatma simülasyonu yazılımlarına doğrudan 3B geometriyle aktarılmasını sağlayan açık dosya formatıdır."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Aydınlatma simülasyonu yazılımlarında kullanılan başlıca fotometrik ışıklık dosyası uzantıları nelerdir?",
+      "back": "*.ULD, *.LDT (kitapta *.LTD) ve *.IES",
+      "hint": "Üç farklı standart uzantı vardır.",
+      "tag": "Dosya Biçimleri"
+    },
+    {
+      "front": "İleri düzey ve basit düzey aydınlatma simülasyonu yazılımlarına ikişer örnek veriniz.",
+      "back": "İleri düzey: Dialux (EVO), Relux, Agi32, Lightscape. Basit düzey: Luxuswin, Prolite, Calculux, Thorlux Lighting Design.",
+      "hint": "Ders kitabında Dialux EVO incelenmiştir.",
+      "tag": "Yazılımlar"
+    },
+    {
+      "front": "Dış ölçüleri 4 m × 8 m ve duvar kalınlığı 0,2 m olan bir binanın iç oda net ölçüleri nasıl hesaplanır?",
+      "back": "En = 4 - 0,2 - 0,2 = 3,6 m; Boy = 8 - 0,2 - 0,2 = 7,6 m.",
+      "hint": "Karşılıklı iki duvar kalınlığı çıkarılır.",
+      "tag": "Modelleme"
+    },
+    {
+      "front": "Dialux EVO'da geri alma (Undo) işlemini iptal eden araç çubuğu hangisidir?",
+      "back": "Yeniden Yap (Redo)",
+      "hint": "Sakla ve Geri Alım araçlarının hemen yanındadır.",
+      "tag": "Arayüz"
+    },
+    {
+      "front": "CAD (*.dwg) çizimi programa aktarıldığında 10 kat büyük görünüyorsa (ör. 42,071 m yerine 4,2071 m) ne yapılmalıdır?",
+      "back": "Ölçü birimi metre seçilip gerçek uzunluk 4,2071 m olarak düzeltilir; program tüm çizimi ×0,1 oranında yeniden ölçekler.",
+      "hint": "İçe aktarma sihirbazında ölçek kontrolü yapılır.",
+      "tag": "CAD Aktarımı"
+    },
+    {
+      "front": "Simülasyon sonuçlarında Emin/Eort oranı neyi ifade eder ve tek armatürlü salonda neden sorun çıkmıştır?",
+      "back": "Aydınlatma düzgünlüğünü (homojenliğini) ifade eder. Tek armatürlü salonda Emin = 18,8 lx ve Emin/Eort = 0,15 çıktığı için mekânda karanlık bölgeler oluşmuştur.",
+      "hint": "Tablo 3.2 karşılaştırmasını hatırla.",
+      "tag": "Analiz"
+    },
+    {
+      "front": "Simülasyon yazılımında kapı/pencere hangi araçtan, kolon ve basamaklar hangi araçtan eklenir?",
+      "back": "Kapı ve pencereler 'Bina Açıklıkları' aracından; kolon, basamak ve rampalar 'Oda Elemanları' aracından eklenir.",
+      "hint": "Her ikisi de Konstrüksiyon sekmesindedir.",
+      "tag": "Konstrüksiyon"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Aydınlatma simülasyonu yazılımları, elle yapılan aydınlatma hesabına göre genellikle daha optimal armatür sayısı ve daha gerçekçi ışık dağılımı sunar.",
+      "isTrue": true,
+      "explanation": "Tablo 3.1'de de gösterildiği gibi simülasyon yazılımları gerçek fotometrik eğrileri ve yansımaları 3B hesaplayarak elle hesaba göre çok daha optimal sonuç verir."
+    },
+    {
+      "statement": "*.ULD, *.LDT ve *.IES dosyaları yalnızca CAD çizimlerinin katman bilgilerini saklar, ışık dağılım verisi içermez.",
+      "isTrue": false,
+      "explanation": "Tam tersine *.ULD, *.LDT ve *.IES dosyaları armatürlerin gerçek fotometrik (lümen, kandela, ışık dağılım eğrisi) verilerini içeren ışıklık dosyalarıdır."
+    },
+    {
+      "statement": "CAD (*.dwg veya *.dxf) dosyaları aydınlatma simülasyonu yazılımına aktarıldığında X-Y başlangıç koordinatı ve ölçü birimi (metre) mutlaka kontrol edilmelidir.",
+      "isTrue": true,
+      "explanation": "Yanlış ölçek veya birim (ör. cm yerine m) 10 veya 100 kat hatalı bina boyutlarına ve tamamen yanlış lüks hesaplarına yol açar."
+    },
+    {
+      "statement": "Simülasyon yazılımında 'Hesap Nesnesi' aracı, tüm bina yerine yalnızca seçilen küçük bir kesitin özel aydınlık hesabını yapmak için kullanılır.",
+      "isTrue": true,
+      "explanation": "Hesap Nesnesi, odadaki bir çalışma masası veya belirli bir bölgenin ayrıntılı lüks analizini yapmak için kullanılır."
+    },
+    {
+      "statement": "Yol aydınlatması simülasyonunda armatürlerin yalnızca yolun sağ kenarına yerleştirilmesi mümkündür; orta refüje çift kollu direk yerleştirilemez.",
+      "isTrue": false,
+      "explanation": "Yol aydınlatmasında 'orta şerit düzeni' seçilerek taşıyıcı kol eğimi (ör. 15°) ve bir direkteki kol sayısı (2) ayarlanabilir."
+    },
+    {
+      "statement": "Aydınlatma simülasyonu tamamlandıktan sonra Dokümantasyon sekmesinden gereksiz sayfalar çıkarılarak PDF formatında teknik rapor oluşturulabilir.",
+      "isTrue": true,
+      "explanation": "Dokümantasyon bölümündeki 'İşle' komutuyla raporda yer alacak bölümler seçilip PDF olarak kaydedilebilir veya yazdırılabilir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Aydınlatma standartlarını ve yaygın fotometrik veri dosyası biçimini oluşturan uluslararası topluluğun kısaltması ____ şeklindedir.",
+      "answer": "IES",
+      "acceptableAnswers": ["IES", "Illumination Engineering Society"],
+      "hint": "Üç harfli İngilizce kısaltma (I... E... S...).",
+      "explanation": "IES (Illumination Engineering Society), aydınlatma standartlarını ve *.ies fotometrik veri biçimini oluşturur."
+    },
+    {
+      "prompt": "Dialux ortamında üretici firmaların armatür ve ışıklık dosyalarını aramak için kullanılan katalog arama bölümüne ____ denir.",
+      "answer": "LUMsearch",
+      "acceptableAnswers": ["LUMsearch", "lumsearch", "Lumsearch"],
+      "hint": "Işık (LUM) + arama (search) kelimelerinin birleşimi.",
+      "explanation": "LUMsearch üzerinden güç, montaj biçimi veya anahtar kelimeyle üretici ışıklık dosyaları aranıp indirilir."
+    },
+    {
+      "prompt": "Aydınlatma simülasyonu yazılımında yapılan geri alma işlemini iptal eden araç çubuğu ____ olarak adlandırılır.",
+      "answer": "Yeniden Yap",
+      "acceptableAnswers": ["Yeniden Yap", "yeniden yap", "Redo"],
+      "hint": "Geri Alım aracının tersi işlemdir.",
+      "explanation": "'Yeniden Yap' aracı, projede yapılan geri alma işlemini iptal eder."
+    },
+    {
+      "prompt": "Mimari bina planına kapı ve pencere eklemek için Konstrüksiyon sekmesindeki ____ aracı kullanılır.",
+      "answer": "Bina Açıklıkları",
+      "acceptableAnswers": ["Bina Açıklıkları", "bina açıklıkları"],
+      "hint": "Duvar üzerinde açılan boşlukları ifade eder.",
+      "explanation": "Kapı ve pencere gibi yapı elemanları 'Bina Açıklıkları' aracından eklenir ve kesim derinliği ayarlanır."
+    },
+    {
+      "prompt": "Hesaplama sonucunda mekândaki yetersiz veya aşırı aydınlanan bölgeleri renk skalası ile gösteren görünüm seçeneği ____ olarak adlandırılır.",
+      "answer": "Yanlış Renkleri Göster",
+      "acceptableAnswers": ["Yanlış Renkleri Göster", "yanlış renkleri göster", "False Colors"],
+      "hint": "Türkçe arayüzde 'Yanlış ...' şeklinde geçer.",
+      "explanation": "'Yanlış Renkleri Göster' aracı, lüks seviyelerini renk haritasına dönüştürerek hatalı/dengesiz aydınlatmayı görünür kılar."
+    },
+    {
+      "prompt": "Dialux EVO ile hazırlanan aydınlatma simülasyonu proje dosyaları ____ uzantısıyla kaydedilir.",
+      "answer": ".evo",
+      "acceptableAnswers": [".evo", "*.evo", "evo"],
+      "hint": "Yazılımın sürüm adından gelir.",
+      "explanation": "Dialux EVO proje dosyaları proje1.evo, villa.evo, yol.evo gibi *.evo uzantısıyla kaydedilir."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "*.ULD / *.LDT / *.IES", "right": "Armatür fotometrik ışıklık veri dosyaları", "hint": "LUMsearch'ten indirilir" },
+    { "left": "Konstrüksiyon -> Bölgeler", "right": "Oda içi kısmi alan tanımlama ve adlandırma", "hint": "Dikdörtgen/poligonal alan" },
+    { "left": "Konstrüksiyon -> Oda Elemanları", "right": "Kolon, basamak, rampa ve düz tavan ekleme", "hint": "İç yapı engelleri" },
+    { "left": "Konstrüksiyon -> Malzemeler", "right": "Boya/doku atama ve yüzey yansıma oranı (%) ayarı", "hint": "Tavan %80, duvar %70" },
+    { "left": "LEO Hizalaması", "right": "Armatür orta noktasından zemine hiza çizgisi indirme", "hint": "Görselleştirme aracı" },
+    { "left": "Ölçü Bandı", "right": "Sahnedeki iki nokta arası mesafeyi metre olarak ölçme", "hint": "Hızlı mesafe kontrolü" }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıda verilen dosya uzantılarından hangisi aydınlatma simülasyonu yazılımında ışıklık (fotometrik) verisi olarak kullanılır?",
+      "options": ["*.docx", "*.xlsx", "*.ldt (*.ltd)", "*.exe"],
+      "correctIndex": 2,
+      "explanation": "Aydınlatma simülasyonu yazılımlarında üretici armatür verileri *.uld, *.ldt (*.ltd) veya *.ies uzantılı ışıklık dosyalarıyla yüklenir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi ileri düzey aydınlatma simülasyonu yazılımlarından biri DEĞİLDİR?",
+      "options": ["Dialux", "Relux", "Agi32", "Calculux"],
+      "correctIndex": 3,
+      "explanation": "Ders kitabına göre Agi32, Relux, Dialux ve Lightscape ileri düzey; Luxuswin, Thorlux Lighting Design, Prolite ve Calculux ise basit düzey aydınlatma yazılımlarıdır."
+    },
+    {
+      "question": "Dış ölçüleri 6 m × 10 m ve duvar kalınlığı 0,25 m olan dikdörtgen bir odanın simülasyonda çizilecek net iç taban ölçüleri kaç metredir?",
+      "options": ["5,75 m × 9,75 m", "5,50 m × 9,50 m", "6,00 m × 10,00 m", "5,25 m × 9,25 m"],
+      "correctIndex": 1,
+      "explanation": "İki karşılıklı duvar kalınlığı çıkarılır: En = 6 - 2×0,25 = 5,50 m, Boy = 10 - 2×0,25 = 9,50 m."
+    },
+    {
+      "question": "CAD (*.dwg) çizimi Dialux EVO'ya aktarıldığında 4,20 m olması gereken bir duvar 42,0 m olarak görünüyorsa doğru düzeltme hangisidir?",
+      "options": [
+        "Armatür gücünü 10 kat artırmak",
+        "Ölçek düzeltme alanına 4,20 m girerek çizimi ×0,1 oranında ölçeklemek",
+        "Sadece tavan yüksekliğini 10 kat küçültmek",
+        "Yansıma faktörünü %10'a düşürmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "İçe aktarma ayarında birim metre seçilip referans ölçü 4,20 m girildiğinde yazılım tüm CAD çizimini ×0,1 katsayısıyla gerçek boyutuna getirir."
+    },
+    {
+      "question": "Bir salonda yapılan tek ve iki armatürlü simülasyon karşılaştırmasında tek armatürlü çözümün yetersiz bulunmasının temel nedeni nedir?",
+      "options": [
+        "Aylık enerji tüketiminin daha yüksek olması",
+        "Lamba sayısının daha fazla olması",
+        "Emin değerinin 18,8 lx'e düşerek düzgünlük oranının (0,15) çok zayıf kalması",
+        "Tavan yansıma oranının %80 olması"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tek armatürde ortalama aydınlık 125 lx görünse de köşelerde Emin = 18,8 lx'e düşerek Emin/Eort = 0,15 gibi zayıf bir homojenlik oluşturur."
+    },
+    {
+      "question": "Dialux EVO'da bir odanın tamamı yerine sadece çalışma masası veya belirli bir bölümünün aydınlık hesabını yapmak için hangi araç kullanılır?",
+      "options": ["Hesap Nesnesi", "Gök Dokusu Göster", "Kuzey Oku Göster", "Cephe Elemanları"],
+      "correctIndex": 0,
+      "explanation": "Hesap Nesnesi aracı, tüm mekân yerine odanın belirli bir kesiti veya çalışma alanı için özel aydınlık analizi yapılmasını sağlar."
+    },
+    {
+      "question": "Yol aydınlatması simülasyonunda armatür yerleşimi ve direk aralıklarının en uygun değerlere otomatik ayarlanması için hangi seçenek kullanılır?",
+      "options": ["Sonuçları At", "Tüm değişkenleri optimize et", "Işık Dokularını Kapat", "Tel Kafes Görünümü"],
+      "correctIndex": 1,
+      "explanation": "'Tüm değişkenleri optimize et' komutu seçilen yol profili ve armatür verilerine göre en uygun yerleşimi otomatik hesaplar ve onay (√) kontrolü sunar."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Aydınlatma simülasyonu tasarım sürecinin 7 temel aşamasını doğru sıraya diziniz.",
+      "items": [
+        "Tasarım sürecinin başlatılması",
+        "Alanın tespit edilmesi, ölçüm ve gözlemlerin yapılması",
+        "Aydınlatma kriterlerinin belirlenmesi",
+        "Uygun aydınlatma parametrelerinin tanımlanması",
+        "Seçilen armatürlerin üç boyutlu modele yerleştirilmesi",
+        "Aydınlatma simülasyonunun yapılması ve sonuçların sunulması"
+      ],
+      "explanation": "Doğru simülasyon sırası ölçüm/kriter tespitiyle başlar, 3B modelleme ve armatür yerleşiminin ardından hesaplama ve raporlama ile tamamlanır."
+    },
+    {
+      "prompt": "CAD (*.dwg) çizim dosyasından aydınlatma simülasyonu oluşturma işlem basamaklarını doğru sıraya diziniz.",
+      "items": [
+        "CAD (*.dwg) dosyasını programa aktarıp X-Y orijin ve metre ölçeğini doğrula",
+        "Dış cepheyi (Yeni bina çiz) ve her odanın kapalı iç mekân konturlarını çiz",
+        "Odaları adlandır; asma tavan, kapı, pencere ve yüzey boya/yansıma (%) ayarlarını yap",
+        "Üretici ışıklık dosyalarını indirip odalara armatürleri yerleştir",
+        "Simülasyonu başlat, sonuçları değerlendir ve PDF dokümantasyon çıktısı al"
+      ],
+      "explanation": "Mimari geometri ve yüzey yansımaları tanımlanmadan yapılan armatür yerleşimi doğru fotometrik sonuç üretmez."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "DWG Ölçek Hatası ve Aşırı Düşük Lüks Sonucu",
+      "scenario": "Bir öğrenci, AutoCAD'de santimetre olarak çizilmiş 6 m × 8 m boyutlarındaki bilgisayar laboratuvarı planını Dialux EVO'ya aktarmıştır. Ölçek kontrolünü yapmadan 400 lx hedefiyle 6 adet 36 W LED armatür yerleştirip simülasyonu çalıştırdığında ortalama aydınlık şiddetini sadece 3,8 lx olarak görmüştür.",
+      "question": "Bu olağan dışı düşük aydınlık değerinin en olası nedeni ve çözümü nedir?",
+      "options": [
+        "LED armatürlerin gücü yanlış yazılmıştır; 3.600 W armatür seçilmelidir",
+        "CAD planı metre yerine santimetre ölçeğinde (10–100 kat büyük) aktarılmıştır; 'Planlar' sekmesinden gerçek duvar ölçüsü metre olarak düzeltilmelidir",
+        "Tavan rengi saf beyaz seçildiği için ışık kaybolmuştur; siyah boya seçilmelidir",
+        "Hesaplama ayarı hızlı modda kaldığı için sonuç 100'e bölünmüştür"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bina boyutları 10 kat büyük aktarıldığında alan 100 kat büyür; E = Φ / A bağıntısı gereği aynı ışık akısı 100 kat büyük alana dağıldığı için lüks değeri yaklaşık 1/100'üne düşer."
+    },
+    {
+      "title": "Konut Planında Oda Bazlı Aşırı Aydınlık Optimizasyonu",
+      "scenario": "Çok odalı bir konutun Dialux EVO simülasyonunda salon, mutfak, banyo ve koridor hedef lüks değerlerini sağlarken; küçük metrekareli WC ve lavaboda 39 W (4.100 lm) armatür kullanıldığı için aydınlık şiddeti gereğinden çok yüksek çıkmış, oturma odasında ise 54 W lambalar fazla aydınlık üretmiştir.",
+      "question": "Enerji verimliliği ve görsel konfor açısından mühendislik yaklaşımı nasıl olmalıdır?",
+      "options": [
+        "Salon ve mutfak dâhil tüm odalardaki armatürler sökülüp tek tip 10 W lamba takılmalıdır",
+        "Hedefi aşan oturma odasında 54 W yerine ~40 W, WC ve lavaboda ise 39 W yerine daha düşük güçlü/lümenli uygun ışıklık dosyası seçilip analiz tekrarlanmalıdır",
+        "WC duvarları %5 yansıtmalı siyah boya ile boyanarak fazla ışık emdirilmelidir",
+        "Yüksek lüks her zaman iyi olduğu için hiçbir değişiklik yapılmadan rapor teslim edilmelidir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aşırı aydınlık hem gereksiz enerji tüketimine hem kamaşmaya yol açar. Oda gereksinimine göre daha düşük güçlü armatür/lamba seçilerek yeni fotometrik analiz yapılmalıdır."
+    }
+  ]
+}

@@ -1,0 +1,372 @@
+{
+  "id": "12-elektrik-elektronik-coklu-ortam-sistemleri-u5",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Çoklu Ortam Sistemleri",
+  "subjectSlug": "coklu-ortam-sistemleri",
+  "branches": [
+    "goruntu-ve-ses-sistemleri",
+    "haberlesme-sistemleri"
+  ],
+  "unitNumber": 5,
+  "title": "Ev Sinema Sistemleri",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Çoklu Ortam Sistemleri 12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/ÇOKLU ORTAM SİSTEMLERİ 12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "182-215",
+    "chapter": "5. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Hoparlörler ve Kulaklıkların Yapısı, Empedansı ve Çalışma İlkesi",
+      "coreIdea": "Hoparlör ve kulaklıklar elektrik enerjisini ses enerjisine dönüştüren elektroakustik dönüştürücülerdir; çoğu sabit mıknatıs içinde hareket eden ses bobini (dinamik tip) ilkesiyle çalışır.",
+      "detailedExplanation": "Hoparlörler ve kulaklıklar, amplifikatörden gelen değişken elektrik akımını hava titreşimine (ses dalgalarına) çeviren dönüştürücülerdir. En yaygın dinamik hoparlör yapısında; güçlü bir sabit mıknatıs, mıknatıs boşluğunda hareket eden silindirik ses bobini (voice coil), bobine bağlı kâğıt/polipropilen koni (diyafram), merkezleyici örümcek (spider) ve esnek süspansiyon körüğü bulunur. Bobinden ses frekansında AC akım geçtiğinde oluşan değişken manyetik alan sabit mıknatısla etkileşir ve diyaframı ileri-geri titreştirerek ses üretir. Hoparlörler frekans aralıklarına göre üçe ayrılır: Woofer (alçak bas frekanslar: 20-500 Hz), Midrange (orta insan sesi frekansları: 500 Hz-4 kHz) ve Tweeter (yüksek tiz frekanslar: 4-20 kHz); çok yollu kabinlerde sinyali frekanslara ayırmak için Crossover (frekans bölücü) devresi kullanılır. Hoparlörlerin nominal empedansı genellikle 4 Ω, 6 Ω veya 8 Ω; kulaklıkların empedansı ise 16–32 Ω (taşınabilir) veya 250–600 Ω (stüdyo) arasındadır.",
+      "bulletPoints": [
+        "Dinamik hoparlör elektrik akımını manyetik kuvvetle mekanik koni titreşimine dönüştürür.",
+        "Frekans bantları: Woofer (Bas), Midrange (Orta) ve Tweeter (Tiz) hoparlörler.",
+        "Crossover (frekans bölücü) devresi bas, orta ve tiz sinyalleri ilgili hoparlörlere yönlendirir.",
+        "Hoparlör bağlantısında polarite (+ kırmızı / - siyah) tüm kanallarda aynı olmalıdır; ters bağlanırsa faz iptali ve bas zayıflaması olur.",
+        "Kulaklıklar kulağa yakın düşük güçle çalışan minyatür hoparlörlerdir; yüksek ses düzeyi işitme kaybına yol açabilir."
+      ],
+      "examTip": "Üç hoparlör bandını (Woofer = Bas, Midrange = Orta, Tweeter = Tiz) ve bunları ayıran devrenin 'Crossover (Frekans Bölücü)' olduğunu unutma.",
+      "commonMistakes": [
+        "Stereo veya ev sinema hoparlörlerinden birinin (+) ve (-) kablosunu ters bağlayıp bas seslerin birbirini sönümlemesine (faz hatası) yol açmak.",
+        "Tweeter hoparlörü crossover kondansatörü olmadan doğrudan tam bant bas sinyale bağlayıp yakmak."
+      ],
+      "realWorldExample": "İki yollu bir kitaplık hoparlör kabininde gelen ses sinyali içindeki bobin ve kondansatörlü pasif crossover'dan geçerek alçak frekanslar woofer'a, yüksek frekanslar ise tweeter'a iletilir.",
+      "textDiagram": "  [Amfi Cikisi] -> [Crossover] --(Alcak Frekans)--> [Woofer (Bas)]\n                       |\n                       +---------(Yuksek Frekans)-> [Tweeter (Tiz)]"
+    },
+    {
+      "heading": "Ev Sinema Sistemlerinin Yapısı, Çeşitleri (2.1, 5.1, 7.1) ve Blok Şeması",
+      "coreIdea": "Ev sinema sistemleri, dinleyiciyi çevreleyen çok kanallı ses (Surround) ve ayrı bas kanalı (LFE Subwoofer) ile sinema salonu deneyimi sunan ses-görüntü sistemleridir.",
+      "detailedExplanation": "Ev sinema sistemleri, standart iki kanallı (2.0) stereo sesin ötesine geçerek sesi izleyicinin önünden, merkezinden ve arkasından/yanlarından veren çok kanallı (Surround) sistemlerdir. Kanal adlandırmasında noktadan önceki sayı tam bant uydu hoparlör sayısını, noktadan sonraki '.1' ise yalnızca derin bas efektlerini (20-120 Hz LFE) veren aktif/pasif Subwoofer sayısını ifade eder: 2.1 sistem (Sol, Sağ + Subwoofer), 5.1 sistem (Ön Sol, Ön Sağ, Merkez/Center, Arka Sol/Sağ Surround + Subwoofer), 7.1 sistem (5.1'e ek olarak 2 adet yan/arka surround kanal) ve Dolby Atmos/DTS:X sistemleri (tavan/yükseklik kanalları eklenmiş 5.1.2 / 7.1.4). Sistemin merkezinde AV Receiver (AVR - Ses/Video Alıcısı) veya tümleşik Blu-Ray/Soundbar ana ünitesi bulunur; Blu-Ray, uydu alıcı, oyun konsolu gibi kaynaklardan HDMI ile gelen dijital ses-görüntüyü çözer, görüntüyü HDMI ARC/eARC üzerinden TV/projeksiyona gönderir ve çözülen kanalları kendi iç amplifikatörleriyle hoparlörlere dağıtır.",
+      "bulletPoints": [
+        "5.1 sistemde: 2 Ön (FL/FR) + 1 Merkez (Center) + 2 Arka (SL/SR) + 1 Subwoofer (.1) bulunur.",
+        "Merkez (Center) hoparlör filmdeki diyalogların net duyulmasını sağlar ve ekranın tam altına/üstüne konur.",
+        "Subwoofer (.1 LFE kanalı) 20–120 Hz arası derin bas ve patlama efektlerini üretir.",
+        "AV Receiver (AVR) tüm kaynakları HDMI ile toplayan, Dolby/DTS çözen ve hoparlörleri süren ana merkezdir.",
+        "Soundbar sistemler, kablo kalabalığı olmadan kompakt tek gövde + kablosuz subwoofer ile sanal surround sunar."
+      ],
+      "examTip": "5.1 sistemdeki hoparlör dağılımını ezberle: Ön Sol, Ön Sağ, Merkez (diyalog), Arka Sol, Arka Sağ ve '.1' Subwoofer.",
+      "commonMistakes": [
+        "5.1 ifadesini toplam 5 hoparlör sanmak (5 uydu + 1 subwoofer = toplam 6 hoparlördür).",
+        "Merkez (Center) hoparlörün bağlantısını unutup film izlerken müziklerin yüksek, konuşmaların çok kısık gelmesine şaşırmak."
+      ],
+      "realWorldExample": "Bir oturma odasında kurulan 5.1 AV Receiver sisteminde TV'nin hemen altına Merkez hoparlör, yanlara Ön Sol/Sağ, koltuğun iki yan arkasına Surround hoparlörler ve köşeye aktif Subwoofer yerleştirilir.",
+      "textDiagram": "        [Front L]     [TV / Merkez (C)]     [Front R]\n         \\               |                     /\n          \\          [Subwoofer .1]           /\n           \\                                 /\n            +--------> [DINLEYICI] <--------+\n           /                                 \\\n     [Surround L]                       [Surround R]"
+    },
+    {
+      "heading": "Ev Sinema Bağlantıları, İleri Ses Sistemleri (Dolby, DTS, ARC) ve Ayarlar",
+      "coreIdea": "Ev sinema sistemlerinde yüksek kaliteli çok kanallı ses için HDMI (ARC/eARC) veya optik bağlantılar kullanılır; Dolby Digital, DTS ve oda kalibrasyonu ile ses gecikmesi/seviyesi ayarlanır.",
+      "detailedExplanation": "Ev sinema sistemlerinin kaynaklarla ve televizyonla bağlantısında en verimli yöntem HDMI'dır. Modern TV ve AV Receiver'larda bulunan HDMI ARC (Audio Return Channel) ve gelişmiş eARC (Enhanced ARC) portu, TV'nin kendi uygulamalarından gelen çok kanallı sesi ekstra optik kablo gerektirmeden aynı HDMI kablosu üzerinden geriye AV Receiver'a iletir. Alternatif dijital ses bağlantıları Optik (TOSLINK) ve Koaksiyel SPDIF çıkışlarıdır. İleri ses formatları arasında Dolby Digital (AC-3), kayıpsız Dolby TrueHD, DTS, DTS-HD Master Audio ve nesne tabanlı 3 boyutlu ses sunan Dolby Atmos yer alır. Kurulum ve ayar aşamasında; hoparlörlerin dinleyiciye olan mesafeleri (milisaniye gecikme/delay ayarı), her kanalın desibel (dB) ses seviyesi dengesi ve hoparlör boyut ayarı (Small/Large + Subwoofer kesim frekansı, ör. 80 Hz) yapılır; gelişmiş AV Receiver'larda kalibrasyon mikrofonu kullanılarak oda akustiği otomatik ölçülüp dengelenir.",
+      "bulletPoints": [
+        "HDMI ARC / eARC, TV'deki sesi ekstra kablo olmadan tek HDMI üzerinden ses sistemine geri gönderir.",
+        "Dolby Digital ve DTS en yaygın çok kanallı dijital sinema ses kodlama standartlarıdır.",
+        "Dolby Atmos, kanallara ek olarak sesi 3 boyutlu uzayda (yukarıdan tavan yansımalı/hoparlörlü) konumlandırır.",
+        "Kurulumda hoparlör mesafe ve dB seviye ayarları tüm seslerin dinleyiciye aynı anda ve dengede ulaşmasını sağlar.",
+        "Aktif Subwoofer üzerinde kendi güç kablosu, ses seviyesi (Gain), faz (0°/180°) ve frekans kesim (Crossover) ayarı bulunur."
+      ],
+      "examTip": "HDMI ARC (Audio Return Channel) özelliğinin TV'den ses sistemine tek kabloyla geri ses gönderdiğini ve Subwoofer için AVR'de genellikle 80 Hz kesim frekansı kullanıldığını bil.",
+      "commonMistakes": [
+        "TV'den amfiye ses almak için HDMI kablosunu TV'nin ARC yazmayan normal HDMI portuna takmak.",
+        "Aktif Subwoofer'ın yalnızca sinyal kablosunu takıp kendi elektrik fişini prize takmayı veya ses düğmesini açmayı unutmak."
+      ],
+      "realWorldExample": "Akıllı TV'deki bir film uygulamasından 5.1 ses almak için TV'nin 'HDMI ARC' portu ile AV Receiver'ın 'HDMI Out (ARC)' portu bağlanır ve TV ses çıkış ayarı 'PCM' yerine 'Otomatik / Bitstream' yapılır.",
+      "textDiagram": "+----------------------------------------------------------+\n|           EV SINEMA BAGLANTI VE SES FORMATLARI           |\n+----------------------------------------------------------+\n| [Blu-Ray] --(HDMI)--> [AV Receiver] <--(HDMI ARC)-- [TV] |\n|                             |                            |\n|                  (Dolby / DTS / Atmos)                   |\n|                             v                            |\n|               [5.1 / 7.1 Hoparlor + Subwoofer]           |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Ev Sinema Sistemlerinin Bakım ve Onarımı",
+      "coreIdea": "Ev sinema sistemlerinde arıza giderme; hoparlör kablo polarite/empedans kontrolü, ses kanalı testi (Test Tone), termal koruma ve HDMI/optik ayar doğrulamasıyla yapılır.",
+      "detailedExplanation": "Ev sinema sistemlerinin bakımında AV Receiver'ın üst havalandırma deliklerinin kapatılmaması gerekir; çünkü 5 veya 7 adet güç amplifikatörü kanalı aynı anda çalışırken ciddi ısı üretir ve hava alamazsa cihaz 'Protect' (Koruma) moduna geçip kapanır. Hoparlör bakımlarında toz alırken koni ve yumuşak tweeter kubbesine bastırılmamalı, kablo uçlarının klemenslerde birbirine kısa devre yapacak şekilde saçaklanmamasına dikkat edilmelidir (tek bir bakır telin diğer terminale değmesi amplifikatörü korumaya geçirir veya yakar). Arıza durumunda sistemin dâhili 'Test Tone' (pembe gürültü) özelliği açılarak her hoparlörün (FL, C, FR, SR, SL, SW) doğru yerden ses verip vermediği kontrol edilir. Eğer yalnızca Subwoofer'dan ses gelmiyorsa LFE/RCA kablosu, Subwoofer güç anahtarı, AVR menüsünde Subwoofer 'ON' ayarı ve hoparlörlerin 'Small' seçilip seçilmediği kontrol edilir.",
+      "bulletPoints": [
+        "Hoparlör klemenslerinde tek bir bakır kıl telin bile kısa devre yapması amfiyi 'Protect' moduna sokar.",
+        "AV Receiver üstü kapalı dar raf içine konmamalı, soğutma hava boşluğu bırakılmalıdır.",
+        "Dâhili 'Test Tone' özelliği her kanalın doğru bağlandığını ve ses seviyesini hızlıca test eder.",
+        "Hoparlör koni ve tweeter kubbesi çok hassastır; temizlikte basınçlı hava veya sert cisimle bastırılmaz.",
+        "Sadece stereo (2.0) ses gelip arka hoparlörler çalmıyorsa kaynak içerik veya ses modu (Surround/Dolby) kontrol edilmelidir."
+      ],
+      "examTip": "AV Receiver açılır açılmaz 'PROTECT' yazıp kapanıyorsa ilk bakılacak yer arka paneldeki hoparlör klemenslerinde kısa devre yapmış (birbirine değen) bakır kablo telleridir!",
+      "commonMistakes": [
+        "Normal 2 kanallı müzik dinlerken arka surround hoparlörlerden ses gelmemesini arıza sanmak (stereo kaynakta 2 kanal çalar; tüm kanallar için All-Channel Stereo veya Dolby Pro Logic açılmalıdır).",
+        "Tweeter'ın ortasındaki kubbe içine parmakla bastırıp ezmek."
+      ],
+      "realWorldExample": "Bir kullanıcı hoparlörleri bağladıktan sonra AV Receiver'ı açtığında cihaz 2 saniye sonra 'PROTECT' hatası verip kapanıyorsa, arka klemensler incelenir ve Ön Sağ (+) ile (-) uçları arasında birbirine değen ince bakır tel düzeltilir.",
+      "textDiagram": "+----------------------------------------------------------+\n|           EV SINEMA SISTEMI ARIZA KONTROL                |\n+------------------------+---------------------------------+\n| 'PROTECT' Hatasi       | Hoparlor kablo kisa devresi/isi |\n| Arka Hoparlor Yok      | Stereo kaynak / Surround modu   |\n| Subwoofer Calismiyor   | Guc fisi, Gain, AVR SW=ON ayari |\n| TV'den Ses Gelmiyor    | HDMI ARC portu & Bitstream ayari|\n+------------------------+---------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Woofer / Midrange / Tweeter",
+      "definition": "Sırasıyla alçak (bas), orta ve yüksek (tiz) ses frekanslarını üretmek üzere tasarlanmış hoparlör birimleri."
+    },
+    {
+      "term": "Crossover (Frekans Bölücü)",
+      "definition": "Amplifikatörden gelen ses sinyalini frekans bantlarına ayırarak woofer, midrange ve tweeter hoparlörlere dağıtan filtre devresi."
+    },
+    {
+      "term": "Subwoofer (.1 LFE)",
+      "definition": "Ev sinema sistemlerinde 20–120 Hz arasındaki çok düşük bas ve efekt frekanslarını üreten özel bas hoparlörü."
+    },
+    {
+      "term": "AV Receiver (AVR)",
+      "definition": "Çoklu görüntü/ses kaynaklarını HDMI ile toplayan, Dolby/DTS kodlarını çözen ve çok kanallı hoparlörleri süren ana merkez cihaz."
+    },
+    {
+      "term": "HDMI ARC / eARC",
+      "definition": "Televizyondaki ses sinyalinin ekstra ses kablosuna gerek kalmadan aynı HDMI kablosu üzerinden ses sistemine geri aktarılmasını sağlayan özellik."
+    },
+    {
+      "term": "Dolby Digital / DTS",
+      "definition": "Ev sinema sistemlerinde 5.1 ve üzeri çok kanallı çevresel ses (Surround) sağlayan dijital ses sıkıştırma standartları."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "5.1 ev sinema sistemindeki '5' ve '.1' sayıları hangi hoparlörleri ifade eder?",
+      "back": "5 adet tam bant hoparlör (Ön Sol, Ön Sağ, Merkez, Arka Sol, Arka Sağ) + 1 adet Subwoofer (derin bas LFE).",
+      "hint": "Toplam 6 hoparlör",
+      "tag": "Sistem"
+    },
+    {
+      "front": "Ev sinema sisteminde filmlerdeki insan konuşmalarının (diyalogların) net çıkmasını sağlayan hoparlör hangisidir?",
+      "back": "Merkez (Center) hoparlör; ekranın tam altına veya üstüne yerleştirilir.",
+      "hint": "Ekran ortası",
+      "tag": "Yerleşim"
+    },
+    {
+      "front": "Çok yollu hoparlör kabininde bas, orta ve tiz sinyalleri ilgili hoparlörlere ayıran devre nedir?",
+      "back": "Crossover (Frekans Bölücü) devresi.",
+      "hint": "Bobin ve kondansatör içerir",
+      "tag": "Hoparlör"
+    },
+    {
+      "front": "HDMI ARC (Audio Return Channel) özelliğinin temel görevi nedir?",
+      "back": "TV'den gelen ses sinyalini ek optik/RCA kablosuna gerek kalmadan aynı HDMI kablosuyla AV Receiver'a geri göndermek.",
+      "hint": "Ses dönüş kanalı",
+      "tag": "Bağlantı"
+    },
+    {
+      "front": "Bir AV Receiver açıldığında ekranda 'PROTECT' uyarısı verip kendini kapatıyorsa ilk kontrol edilecek nokta neresidir?",
+      "back": "Arka paneldeki hoparlör klemenslerinde (+) ve (-) uçların birbirine değip kısa devre yapıp yapmadığı.",
+      "hint": "Saçaklanmış bakır tel",
+      "tag": "Arıza"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Bir hoparlör kabininde düşük bas frekansları Tweeter, yüksek tiz frekansları ise Woofer hoparlör üretir.",
+      "isTrue": false,
+      "explanation": "Tam tersidir: Woofer bas (alçak) frekansları, Tweeter ise tiz (yüksek) frekansları üretir."
+    },
+    {
+      "statement": "5.1 ev sinema sisteminde toplam 5 uydu hoparlör ve 1 adet Subwoofer olmak üzere 6 hoparlör bulunur.",
+      "isTrue": true,
+      "explanation": "Ön sol/sağ, merkez, arka sol/sağ ve .1 subwoofer birleşiminden oluşur."
+    },
+    {
+      "statement": "Hoparlör bağlantılarında bir hoparlörün (+) ve (-) uçlarının ters bağlanması ses kalitesini hiç etkilemez.",
+      "isTrue": false,
+      "explanation": "Ters polarite faz uyumsuzluğuna yol açarak özellikle bas frekansların birbirini sönümlemesine neden olur."
+    },
+    {
+      "statement": "HDMI ARC bağlantısı sayesinde televizyonun kendi uygulamalarından gelen ses aynı HDMI kablosuyla AV Receiver'a aktarılabilir.",
+      "isTrue": true,
+      "explanation": "ARC (Audio Return Channel) çift yönlü ses dönüşü sağlar."
+    },
+    {
+      "statement": "Ev sinema sisteminde her hoparlörün doğru kanaldan ses verip vermediğini kontrol etmek için AV Receiver'ın 'Test Tone' özelliği kullanılabilir.",
+      "isTrue": true,
+      "explanation": "Test Tone sırayla her kanala test sinyali göndererek yerleşim ve seviye kontrolü yapılmasını sağlar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Hoparlör kabinlerinde alçak bas frekansları ____, yüksek tiz frekansları ise ____ hoparlör üretir.",
+      "answer": "woofer",
+      "acceptableAnswers": [
+        "Woofer"
+      ],
+      "hint": "Bas hoparlörüdür, tiz olan tweeter'dır.",
+      "explanation": "Woofer bas sesleri, Tweeter tiz sesleri üretir."
+    },
+    {
+      "prompt": "Amplifikatörden gelen ses sinyalini bas, orta ve tiz bantlara ayırarak hoparlörlere dağıtan devreye ____ (frekans bölücü) denir.",
+      "answer": "crossover",
+      "acceptableAnswers": [
+        "Crossover"
+      ],
+      "hint": "İngilizce kökenli filtre devresi terimidir.",
+      "explanation": "Crossover hoparlörlerin yalnızca kendi frekans bandında çalışmasını sağlar."
+    },
+    {
+      "prompt": "5.1 ev sinema sistemindeki '.1' ifadesi derin bas efektlerini üreten ____ hoparlörünü temsil eder.",
+      "answer": "Subwoofer",
+      "acceptableAnswers": [
+        "subwoofer",
+        "bas"
+      ],
+      "hint": "LFE kanalını çalar.",
+      "explanation": "Subwoofer 20-120 Hz arasındaki düşük frekanslı sinema efektlerini üretir."
+    },
+    {
+      "prompt": "Ev sinema sistemlerinde tüm HDMI kaynakları toplayan, Dolby/DTS çözen ve hoparlörleri süren ana cihaza ____ (AVR) denir.",
+      "answer": "AV Receiver",
+      "acceptableAnswers": [
+        "av receiver",
+        "amfi",
+        "receiver"
+      ],
+      "hint": "Audio/Video Alıcısı",
+      "explanation": "AV Receiver ev sinema sisteminin kontrol ve güç merkezidir."
+    },
+    {
+      "prompt": "Televizyondan ses sistemine tek HDMI kablosu üzerinden geriye ses aktarmayı sağlayan özelliğe HDMI ____ denir.",
+      "answer": "ARC",
+      "acceptableAnswers": [
+        "arc",
+        "eARC",
+        "earc"
+      ],
+      "hint": "Audio Return Channel",
+      "explanation": "HDMI ARC/eARC ekstra optik kablo ihtiyacını ortadan kaldırır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Woofer",
+      "right": "Alçak frekanslı bas sesler (20-500 Hz)",
+      "hint": "Büyük konili hoparlör"
+    },
+    {
+      "left": "Tweeter",
+      "right": "Yüksek frekanslı tiz sesler (4-20 kHz)",
+      "hint": "Küçük kubbeli hoparlör"
+    },
+    {
+      "left": "Merkez (Center)",
+      "right": "Film diyalogları (ekran altı/üstü)",
+      "hint": "5.1 sistemin ortası"
+    },
+    {
+      "left": "Subwoofer (.1)",
+      "right": "Derin bas ve LFE patlama efektleri",
+      "hint": "Oda köşesi"
+    },
+    {
+      "left": "HDMI ARC",
+      "right": "TV'den AV Receiver'a ses dönüş kanalı",
+      "hint": "Tek kablo"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Dinamik bir hoparlörde elektrik akımını mekanik harekete dönüştürerek koninin titreşmesini sağlayan iki temel parça hangileridir?",
+      "options": [
+        "Sabit mıknatıs ve ses bobini (voice coil)",
+        "Lazer diyot ve fotodiyot",
+        "DMD yongası ve renk tekerleği",
+        "Step motor ve triger kayış"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ses bobininden geçen değişken akım, sabit mıknatısın manyetik alanı içinde itme-çekme kuvveti oluşturarak koniyi titreştirir."
+    },
+    {
+      "question": "5.1 ev sinema sisteminde film izlerken oyuncuların konuşma seslerinin neredeyse tamamı hangi hoparlörden gelir?",
+      "options": [
+        "Subwoofer",
+        "Merkez (Center) hoparlör",
+        "Arka Sağ Surround",
+        "Tavan Tweeter"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sinema miksajında diyaloglar ekranla bütünleşmesi için Merkez (Center) kanala atanır."
+    },
+    {
+      "question": "Bir ev sinema kurulumunda hoparlör kabloları bağlandıktan sonra AV Receiver açıldığında birkaç saniye içinde 'PROTECT' yazıp kapanıyorsa en olası sebep nedir?",
+      "options": [
+        "Hoparlör klemenslerinden birinde (+) ve (-) bakır tellerin birbirine değerek kısa devre yapması",
+        "Subwoofer'ın oda köşesine konması",
+        "HDMI kablosunun ARC portuna takılması",
+        "Test Tone ayarının açılması"
+      ],
+      "correctIndex": 0,
+      "explanation": "Çıkış katında kısa devre veya aşırı düşük empedans algılandığında amplifikatör kendini yakmamak için Protect moduna geçer."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi ileri çok kanallı ses sistemlerinde tavandan/yukarıdan da ses algısı oluşturarak 3 boyutlu ses alanı yaratan teknolojidir?",
+      "options": [
+        "Mono AM radyo",
+        "Dolby Atmos",
+        "Kompozit RCA",
+        "VGA ses"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dolby Atmos nesne tabanlı ses yaklaşımıyla yatay kanallara yükseklik (tavan) boyutunu ekler."
+    },
+    {
+      "question": "İki hoparlörün aynı odada (+) ve (-) kablolarından birinin ters bağlanması durumunda hangi ses sorunu ortaya çıkar?",
+      "options": [
+        "Faz iptali nedeniyle özellikle bas seslerin zayıflaması ve ses sahnesinin bozulması",
+        "Sesin iki kat güçlenmesi",
+        "Tiz seslerin sadece subwoofer'dan çıkması",
+        "Hiçbir değişiklik olmaması"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bir hoparlör ileri iterken diğerinin geri çekmesi (180° faz farkı) alçak frekans dalgalarını birbirini sönümleyecek şekilde bozar."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "5.1 ev sinema sisteminin kurulum ve kalibrasyon adımlarını doğru sıraya diziniz.",
+      "items": [
+        "5 uydu hoparlörü (FL, C, FR, SL, SR) dinleyici etrafına ve Subwoofer'ı uygun köşeye yerleştir.",
+        "Tüm hoparlör kablolarını polaritesine (+ kırmızı, - siyah) dikkat ederek kısa devresiz bağla.",
+        "Blu-Ray/TV ile AV Receiver arasında HDMI (ARC) bağlantısını yap.",
+        "Test Tone veya kalibrasyon mikrofonu ile mesafe ve desibel (dB) ayarlarını tamamla."
+      ],
+      "explanation": "Yerleşim -> Polariteli kablolama -> HDMI ARC bağlantısı -> Test Tone kalibrasyonu sırası izlenir."
+    },
+    {
+      "prompt": "Ses sinyalinin çok yollu bir hoparlör kabini içinde izlediği yolu sıraya koyunuz.",
+      "items": [
+        "AV Receiver güç katından gelen tam bant ses sinyali kabin terminaline girer.",
+        "Pasif Crossover devresi sinyali frekans bantlarına (bas, orta, tiz) ayırır.",
+        "Alçak frekanslar Woofer'a, yüksek frekanslar Tweeter'a yönlendirilir.",
+        "Her hoparlör konisi kendi bandındaki elektrik akımını ses dalgasına dönüştürür."
+      ],
+      "explanation": "Giriş -> Crossover ayrımı -> İlgili sürücülere yönlendirme -> Akustik dönüşüm gerçekleşir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Diyalogların Duyulmadığı 5.1 Ev Sinema Sistemi",
+      "scenario": "Bir evde 5.1 ev sinema sistemi kurulmuş, aksiyon filmlerinde patlama ve müzik sesleri çok güçlü çıkmasına rağmen karakterlerin konuşma sesleri (diyaloglar) neredeyse hiç duyulmamaktadır.",
+      "question": "Bu sorunun en muhtemel kaynağı nedir?",
+      "options": [
+        "Merkez (Center) hoparlörün kablosu çıkmış/bağlanmamıştır veya ses seviyesi menüden çok kısık bırakılmıştır",
+        "Subwoofer fişi takılı değildir",
+        "Arka surround hoparlörler ters bağlanmıştır",
+        "HDMI kablosu 4K değildir"
+      ],
+      "correctIndex": 0,
+      "explanation": "5.1 filmlerde konuşma kanalı Merkez (Center) hoparlöre gider; kablosu kopuksa veya menüde kapalıysa diyaloglar duyulmaz."
+    },
+    {
+      "title": "Yeni Kablolama Sonrası 'PROTECT' Hatası Veren Amfi",
+      "scenario": "Öğrenci atölyede AV Receiver'a 5 hoparlörü bağlamış, cihazı açtığında röle sesi geldikten 2 saniye sonra ekranda 'PROTECT' yazıp cihaz kapanmıştır.",
+      "question": "Arızayı bulmak için ilk yapılacak pratik kontrol nedir?",
+      "options": [
+        "Tüm hoparlör klemenslerini söküp cihazı boşta açmak, ardından kabloları tek tek inceleyerek (+) ve (-) uçlarda kısa devre yapan tel saçaklarını düzeltmek",
+        "Cihazı doğrudan 400 V şebekeye bağlamak",
+        "Subwoofer'ın gain düğmesini sona getirmek",
+        "TV'nin parlaklığını azaltmak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Klemenslerde dışarı taşan tek bir bakır tel kısa devreye neden olup koruma devresini tetikler; kabloları tek tek test ederek hatalı hat bulunur."
+    }
+  ]
+}

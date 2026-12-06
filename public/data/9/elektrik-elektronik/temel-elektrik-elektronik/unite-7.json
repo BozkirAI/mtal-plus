@@ -1,0 +1,448 @@
+{
+  "id": "9-elektrik-elektronik-temel-elektrik-elektronik-u7",
+  "grade": 9,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Temel Elektrik-Elektronik",
+  "subjectSlug": "temel-elektrik-elektronik",
+  "unitNumber": 7,
+  "title": "Elektronik Devre Uygulamaları",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Temel Elektrik-Elektronik 9",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TEMEL ELEKTRİK-ELEKTRONİK_9 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "224-273",
+    "chapter": "7. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Elektronik Devre Çizim Kuralları, Kondansatörler ve Bobinler",
+      "coreIdea": "Devre şemaları ANSI/DIN/IEC standartlarına göre 90° hatlarla çizilir; kondansatör (C, Farad) elektrik yükü depolar (paralelde C artar, seride azalır), bobin (L, Henri) manyetik enerji depolar (seride L artar, paralelde azalır).",
+      "detailedExplanation": "Elektronik devre şemaları ANSI (ABD), DIN (Almanya) ve uluslararası IEC standart sembolleriyle soldan sağa veya yukarıdan aşağıya okunacak biçimde, 90° yatay-dikey hatlarla çizilir; elemanlar ardışık isimlendirilir (R1, R2, C1...), değerleri yanına yazılır, elektriksel birleşim yerleri nokta (•) ile gösterilir ve bağlantısız kesişimler noktasız bırakılır.\n\nKondansatör (C, Farad F), aralarında yalıtkan (dielektrik) bulunan iki iletken levhadan oluşur ve enerjiyi elektrik yükü biçiminde depolar (1 mF = 10^-3 F, 1 µF = 10^-6 F, 1 nF = 10^-9 F, 1 pF = 10^-12 F; ör. 470 nF = 0,47 µF, 1 nF = 1000 pF). Kutuplu (elektrolitik, eksi ucu gövdede şeritli; ters bağlanırsa veya gerilim sınırı aşılırsa şişer/patlar) ve kutupsuz (seramik, plastik film) çeşitleri vardır. Kutupsuz kondansatör kodlamaları: 3 haneli kod pF cinsindendir (103 = 10 × 10^3 pF = 10.000 pF = 10 nF); noktalı kod µF (0.1 = 0,1 µF); harfli kod ondalık ayracıdır (5n6 = 5,6 nF, 47p = 47 pF). Bağlantılar dirençlerin tam tersidir: Paralel bağlantıda C = C1 + C2 + C3 (kapasite artar, gerilim sabit), seri bağlantıda 1/C = 1/C1 + 1/C2 + 1/C3 (kapasite azalır, çalışma gerilimi artar: U = U1 + U2).\n\nBobin (L, Henri H; 1 mH = 10^-3 H, 1 µH = 10^-6 H; ör. 470 µH = 0,47 mH), hava, ferrit veya demir çekirdek üzerine iletken tel sarılarak yapılır. Bağlantıları direnç gibidir: Seride L = L1 + L2 + L3 (endüktans artar), paralelde 1/L = 1/L1 + 1/L2 + 1/L3 (endüktans azalır). Hem kondansatör hem bobin LCR metre ile ölçülmeden önce devreden tamamen ayrılmalı, özellikle kondansatör üzerindeki yük mutlaka güvenli biçimde deşarj edilmelidir.",
+      "bulletPoints": [
+        "Devre şemalarında IEC/ANSI/DIN sembolleri kullanılır; bağlı kesişim noktalı (•), bağlantısız kesişim noktasız çizilir.",
+        "Kondansatör kutupsuz kodları: 103 = 10 nF (10.000 pF), 0.1 = 0,1 µF, 5n6 = 5,6 nF; elektrolitik kondansatör ters bağlanırsa patlar.",
+        "Kondansatörlerde paralelde kapasite toplanır (C = C1+C2), seride azalır (1/C = 1/C1+1/C2) fakat gerilim dayanımı artar.",
+        "Bobinlerde (L, Henri) seride endüktans toplanır (L = L1+L2), paralelde azalır (1/L = 1/L1+1/L2).",
+        "LCR metre ölçümünden önce eleman devreden sökülmeli ve kondansatördeki artık yük mutlaka boşaltılmalıdır."
+      ],
+      "examTip": "Bağlantı formüllerini tek cümlede tut: Direnç (R) ve Bobin (L) aynı davranır (seride toplanır); Kondansatör (C) tam tersidir (paralelde toplanır)!",
+      "commonMistakes": [
+        "103 kodlu kondansatörü 103 pF sanmak (son rakam sıfır sayısıdır: 10 + üç sıfır = 10.000 pF = 10 nF).",
+        "LCR metre ile kondansatör veya bobin ölçümünü kart üzerinden sökmeden ve kondansatörü boşaltmadan yapmaya çalışmak."
+      ],
+      "realWorldExample": "Uygulama 7.2'de iki adet 100 nF kondansatör paralel bağlandığında LCR metrede 200 nF (0,2 µF), seri bağlandığında ise 50 nF (0,05 µF) ölçülür; iki adet 10 mH bobin ise seride 20 mH, paralelde 5 mH verir.",
+      "textDiagram": "  SERİ / PARALEL KARŞILAŞTIRMASI\n  +-------------+------------------------+------------------------+\n  | Eleman      | SERİ BAĞLANTI          | PARALEL BAĞLANTI       |\n  +-------------+------------------------+------------------------+\n  | Kondansatör | 1/C = 1/C1 + 1/C2 (↓)  | C = C1 + C2        (↑) |\n  | Bobin       | L   = L1 + L2     (↑)  | 1/L = 1/L1 + 1/L2  (↓) |\n  +-------------+------------------------+------------------------+"
+    },
+    {
+      "heading": "Diyot Çeşitleri (Kristal, Zener, LED) ve Sağlamlık Kontrolü",
+      "coreIdea": "Diyot akımı tek yönde (anottan katoda) geçiren yarıiletken elemandır; kristal diyot doğrultmada, zener diyot ters polarmada gerilim sabitlemede, LED ise doğru polarmada seri ön dirençle ışık yaymada kullanılır.",
+      "detailedExplanation": "Diyot (D), elektrik akımının tek yönde geçmesini sağlayan anot (+) ve katot (-) uçlu yarıiletken devre elemanıdır; gövde üzerindeki çizgi katot (-) ucunu gösterir. Anot (+) ve katot (-) kutba bağlandığında doğru polarma (iletken), ters bağlandığında ters polarma (yalıtkan) olur.\n\nBaşlıca üç diyot türü şunlardır:\n1) Kristal Diyot (PN birleşimli, ör. 1N4001: 1 A / 50 V, 1N4007, 1N4148): Adaptör, güç kaynağı ve doğrultma devrelerinde kullanılır. Katalog akım veya ters kırılma gerilimi aşılırsa arızalanır.\n2) Zener Diyot: Normal diyotlardan farklı olarak TERS POLARMA altında çalışır. Uygulanan gerilim kırılma (zener) gerilimine (3,3 V, 5,1 V, 9,1 V, 12 V; kodlama ör. 5V1 = 5,1 V) ulaşınca iletime geçer ve uçlarındaki gerilimi sabit tutarak regülasyon ve koruma sağlar.\n3) LED (Işık Yayan Diyot): Doğru polarmada elektrik enerjisini ışığa dönüştürür. Çalışma gerilimi renge göre değişir (Tablo 7.12, 10–20 mA): Kırmızı 1,8–2,2 V, Sarı 2,0–2,4 V, Yeşil 2,0–3,0 V, Mavi ve Beyaz 3,0–3,3 V. Aşırı akımdan yanmaması için mutlaka seri bir ön dirençle (ör. 5 V için kırmızı LED'de 150–330 Ω) kullanılır.\n\nMultimetre diyot test kademesinde sağlamlık kontrolü yapılırken diyodun en az bir ucu devreden ayrılır: Kırmızı (+) prob anoda, siyah (-) prob katoda değdirildiğinde ekranda iletim gerilimi (yaklaşık 500–700 mV) görünmeli; problar ters çevrildiğinde ise ekran değer göstermemelidir (OL/sonsuz). Her iki yönde 0 (kısa devre) veya her iki yönde sonsuz (açık devre) okunuyorsa diyot arızalıdır.",
+      "bulletPoints": [
+        "Diyot gövdesindeki çizgili uç katot (-), diğer uç anottur (+); akım doğru polarmada anottan katoda akar.",
+        "Kristal diyot (1N4001/1N4007) doğrultmada, zener diyot ters polarmada gerilim sabitlemede kullanılır.",
+        "Zener diyot üzerindeki '5V1' kodu 5,1 V kırılma/regülasyon gerilimini ifade eder.",
+        "LED çalışma gerilimi renge göre değişir (Kırmızı ~2 V, Mavi/Beyaz ~3,0–3,3 V) ve daima seri ön direnç gerektirir.",
+        "Sağlam diyot diyot test kademesinde yalnızca doğru polarmada değer gösterir, ters polarmada sonsuz (OL) verir."
+      ],
+      "examTip": "Zener diyodun devreye TERS polarma (katodu +, anodu -) ile bağlandığını ve LED'in mutlaka seri ön dirençle korunduğunu asla unutma!",
+      "commonMistakes": [
+        "Zener diyodu normal diyot gibi doğru polarmada bağlayıp 5,1 V regülasyon yapmasını beklemek (doğru polarmada 0,7 V düşüm yapar).",
+        "LED'i ön dirençsiz doğrudan 5 V veya 12 V güç kaynağına bağlayarak anında yakmak."
+      ],
+      "realWorldExample": "12 V DC kaynakla çalışan bir regüle devresinde 5,1 V zener diyot ters polarmalı ve seri 1 kΩ ön dirençle bağlandığında çıkış ucu 5,1 V sabit değerde kalır.",
+      "textDiagram": "  DİYOT POLARMA VE SAĞLAMLIK TESTİ\n  Doğru Polarma (İletim):  (+) ---[A >| K]--- (-)   Multimetre: ~0,5–0,7 V (Sağlam)\n  Ters Polarma (Yalıtım):  (-) ---[A >| K]--- (+)   Multimetre: OL / Sonsuz (Sağlam)\n  Zener Regülasyon      :  (+) ---[R_ön]---+---[K |< A (Ters)]---(-)  --> U_çıkış = U_zener"
+    },
+    {
+      "heading": "BJT Transistörler, Uç Tespiti ve Elektromanyetik Röleli Devreler",
+      "coreIdea": "Transistör zayıf sinyalleri yükselten ve elektronik anahtarlama yapan üç bacaklı (B, C, E) yarıiletkendir; röle ise küçük kontrol akımıyla bobin manyetik alanı üzerinden COM-NO-NC kontaklarını anahtarlayarak yüksek güçlü yükleri yalıtımlı sürer.",
+      "detailedExplanation": "Transistör, anahtarlama ve sinyal yükseltme yapan üç bacaklı yarıiletken devre elemanıdır. BJT (akım kontrollü; NPN ve PNP) ile FET (gerilim kontrollü) olmak üzere iki ana ailesi vardır. BJT transistörün üç ucu Beyz (B), Kollektör (C) ve Emiter (E)'dir. Su musluğu benzetmesinde beyz akımı vanayı, kollektör-emiter yolu ise ana su akışını temsil eder. NPN transistörün (ör. BC547: 45 V, 100 mA; BC237) iletime geçmesi için beyz ve kollektör (+), emiter (-) polarmalanmalı ve silisyum transistörde beyz-emiter eşik gerilimi en az 0,7 V (germanyumda 0,3 V) olmalıdır. PNP transistörde ise kutuplar tam tersidir.\n\nMultimetre diyot kademesinde BJT uç ve sağlamlık tespiti (Tablo 7.17): İki farklı ayağa karşı da değer gösteren sabit ortak uç BEYZ'dir. Bu ölçümde sabit duran prob KIRMIZI (+) ise transistör NPN, SİYAH (-) ise PNP'dir. Beyz sabitken okunan iki değerden KÜÇÜK olan uç KOLLEKTÖR (ör. 503), BÜYÜK olan uç EMİTER'dir (ör. 552). Kollektör-emiter arası her iki yönde de sonsuz (OL) olmalıdır; 0 Ω veya buzzer öterse kısa devre arızası vardır.\n\nRöle, bobin (a1–a2) ve kontaklardan (COM ortak, NO normalde açık, NC normalde kapalı) oluşan küçük güçlü elektromanyetik anahtardır. Bobine 5/12/24 V DC gerilim verildiğinde oluşan manyetik alan kontakları çeker: NC açılır, NO kapanır. Enerji kesilince eski konumuna döner. Röle, düşük güçlü kontrol devresiyle (transistör) yüksek güçlü yük devresi arasında elektriksel yalıtım sağlar. Sağlamlık testinde sağlam bobinde belirli bir direnç (ör. 50 Ω – 1 kΩ) okunur; enerjisizken COM–NC 0 Ω ve COM–NO sonsuz (OL), enerjiliyken tam tersi okunmalıdır.",
+      "bulletPoints": [
+        "BJT akımla, FET gerilimle kontrol edilir; silisyum BJT iletim eşiği V_BE >= 0,7 V (germanyum 0,3 V).",
+        "Multimetre diyot testinde: Sabit prob = Beyz | Kırmızı sabit = NPN, Siyah sabit = PNP | Küçük değer = Kollektör, Büyük değer = Emiter.",
+        "Röle bobin uçları a1–a2, kontak uçları COM (ortak), NO (normalde açık) ve NC (normalde kapalı) olarak adlandırılır.",
+        "Röle enerjilenince COM-NC açılır, COM-NO kapanır; kontrol devresiyle güç devresi arasında elektriksel izolasyon sağlar.",
+        "Transistörlü röle devresinde bobine ters paralel bağlanan 1N4001 diyot, bobin enerjisi kesildiğinde oluşan ters indüksiyon geriliminden transistörü korur."
+      ],
+      "examTip": "BJT uç bulma kısayolunu unutma: Sabit prob = Beyz; Kırmızı(+) sabit -> NPN; Küçük direnç/değer = Kollektör (C), Büyük değer = Emiter (E)!",
+      "commonMistakes": [
+        "BJT ölçümünde kollektör ile emiteri ters adlandırmak (B-E birleşimi B-C'den hafifçe daha yüksek değer gösterir: büyük değer = Emiter).",
+        "Röle enerjisizken COM-NO arasından kısa devre (0 Ω) okunmasını normal sanmak (enerjisizken kapalı olan COM-NC'dir)."
+      ],
+      "realWorldExample": "Uygulama 7.5'te 10 kΩ potansiyometre çevrildiğinde BC237 NPN transistörün beyz gerilimi 0,7 V'u aşınca transistör iletime geçer, 12 V DC röle bobinini çeker ve röle kontağı üzerinden LED/yük devresini çalıştırır.",
+      "textDiagram": "  BJT DİYOT TESTİ (NPN ÖRNEĞİ)              RÖLE KONTAK DURUMLARI\n  (+) Prob -> B (Sabit) --> Kırmızı = NPN   Bobin Enerjisiz: COM---NC (0 Ω) | COM  NO (OL)\n  (-) Prob -> C : 503 (Küçük = Kollektör)   Bobin Enerjili : COM   NC (OL)  | COM--NO (0 Ω)\n  (-) Prob -> E : 552 (Büyük = Emiter)\n  C <-> E her iki yönde: OL (Sonsuz)"
+    },
+    {
+      "heading": "Osiloskop Kontrolleri ve AC/DC Gerilim ile Frekans Hesaplamaları",
+      "coreIdea": "Osiloskop devreye paralel bağlanarak sinyallerin zamana bağlı dalga şeklini gösterir; dikey eksen (VOLTS/DIV) gerilimi (Utt, Umax = Utt/2, U = 0,707·Umax), yatay eksen (TIME/DIV) periyodu (T) ve frekansı (f = 1/T) verir.",
+      "detailedExplanation": "Osiloskop, elektriksel sinyallerin (sinüs, kare, üçgen, DC) zamana göre değişimini kareli ızgara (grid) ekranında görselleştiren ve devreye voltmetre gibi PARALEL bağlanan ölçü aletidir. Dikey (Y) eksen genliği (gerilimi), yatay (X) eksen zamanı temsil eder. Temel kontrolleri: VOLTS/DIV (her dikey karenin V/mV değeri), TIME/DIV (her yatay karenin s/ms/µs değeri), Variable (hassas ayar; doğru ölçüm için CAL konumunda olmalı), AC/GND/DC giriş seçicisi (AC sadece AC bileşeni, DC hem AC+DC'yi, GND ise 0 V referans çizgisini gösterir), X-POS/Y-POS (konum), Tetikleme (Trigger: dalgayı ekranda sabitler) ve BNC problardır (1x doğrudan aktarır, 10x sinyali 10 kat zayıflatır ve kare dalga kalibrasyon ucundan ayarlanır).\n\nOsiloskop ölçüm formülleri ve çözümlü örnekler:\n1) DC Gerilim: U = (Dikey kare sayısı) × (VOLTS/DIV). Örnek: 1,8 kare × 5 V/div = 9 V DC.\n2) AC Gerilim: Tepeden tepeye gerilim Utt = (Dikey kare) × (VOLTS/DIV); Maksimum gerilim Umax = Utt / 2; Etkin (voltmetrenin ölçtüğü) gerilim U = 0,707 × Umax. Kitap örneği: Dikey yükseklik 6 kare, VOLTS/DIV = 2 V/div ise Utt = 6 × 2 = 12 V, Umax = 12 / 2 = 6 V ve U_etkin = 6 × 0,707 ≈ 4,24 V (voltmetre bu değeri gösterir!).\n3) Periyot ve Frekans: T = (1 periyot yatay kare sayısı) × (TIME/DIV) [s]; f = 1 / T [Hz]. Kitap örneği: 1 periyot 3 kare ve TIME/DIV = 0,1 ms/div ise T = 3 × 0,1 ms = 0,3 ms = 0,0003 s => f = 1 / 0,0003 ≈ 3333 Hz ≈ 3,33 kHz. Bir başka örnek: 10 kare × 2 ms/div => T = 20 ms = 0,02 s => f = 1 / 0,02 = 50 Hz.",
+      "bulletPoints": [
+        "Osiloskop devreye voltmetre gibi paralel bağlanır; dikey eksen VOLTS/DIV (gerilim), yatay eksen TIME/DIV (zaman).",
+        "AC/GND/DC anahtarı: GND sıfır referans çizgisini hizalar, AC sadece AC bileşeni, DC ise toplam gerçek sinyali gösterir.",
+        "AC gerilim zinciri: Utt = Kare × (VOLTS/DIV) -> Umax = Utt / 2 -> U_etkin = 0,707 × Umax.",
+        "Frekans zinciri: T = (1 periyot yatay kare) × (TIME/DIV) [saniye] -> f = 1 / T [Hz].",
+        "10x prob sinyali 10 kat zayıflatır; doğru ölçüm öncesi kare dalga kalibrasyon çıkışından prob ayarı yapılır."
+      ],
+      "examTip": "Voltmetre ile osiloskop neden farklı değer gösterir? Çünkü voltmetre ETKİN (RMS) değeri (U = 0,707·Umax), osiloskop ise doğrudan tepeden tepeye (Utt) ve tepe (Umax) dalgasını gösterir!",
+      "commonMistakes": [
+        "f = 1 / T hesabında milisaniye (ms) veya mikrosaniyeyi (µs) saniyeye (10^-3 veya 10^-6 s) çevirmeden doğrudan 1'e bölmek.",
+        "10x prob kullanılırken okunan VOLTS/DIV sonucunu 10 ile çarpmayı unutmak veya Variable düğmesini CAL konumundan kaydırmak."
+      ],
+      "realWorldExample": "Bir osiloskopta 50 Hz şebeke trafosu çıkışı TIME/DIV = 5 ms/div kademesinde incelendiğinde bir tam sinüs dalgası yatayda tam 4 kare (T = 4 × 5 ms = 20 ms = 0,02 s -> f = 1/0,02 = 50 Hz) kaplar.",
+      "textDiagram": "  OSİLOSKOP EKRAN OKUMA FORMÜLLERİ\n      ^  (Dikey: VOLTS/DIV)                 Gerilim (AC):\n      |    /\\      /\\                       Utt   = Dikey Kare x (VOLTS/DIV)\n      |   /  \\    /  \\   <-- Utt (alt-üst)  Umax  = Utt / 2\n  ----+--/----\\--/----\\----> (Yatay: t)     U_etk = 0,707 x Umax\n      |        \\/      \\/                   \n      |  |<-- T -->| (1 Periyot = Yatay Kare x TIME/DIV)  ==>  f = 1 / T"
+    },
+    {
+      "heading": "DC Güç Kaynağı Katları: Doğrultma, Filtreleme ve Regüle Devreleri",
+      "coreIdea": "230 V AC şebeke gerilimi 4 aşamada kararlı DC'ye dönüştürülür: Transformatör (gerilimi düşürür) -> Doğrultmaç (yarım/tam dalga AC->DC) -> Filtre (kondansatör/Pi dalgalanmayı azaltır) -> Regülatör (78xx/79xx/LM317 sabit DC üretir).",
+      "detailedExplanation": "Elektronik cihazların çoğu sabit ve kararlı DC gerilimle çalışır; bu nedenle 230 V AC şebeke gerilimi dört ardışık kattan geçirilir: Transformatör -> Doğrultma -> Filtre -> Regüle.\n\n1) Doğrultma (Doğrultmaç) Devreleri: AC'yi dalgalı DC'ye çevirir. (a) Yarım dalga doğrultmaç: 1 diyot kullanır, sadece pozitif alternansı geçirir, basittir ama verimi düşüktür. (b) Orta uçlu trafolu tam dalga doğrultmaç: 2 diyot ve orta uçlu trafo (ör. 2×12 V) kullanır, her iki alternansı geçirir ancak özel orta uçlu trafo gerektirir. (c) Köprü tipi tam dalga doğrultmaç: 4 diyot (veya tek köprü diyot paketi) kullanır, orta uçlu trafo gerektirmez, her iki yarı periyotta ikişer diyot (D1-D2 ve D3-D4) sırayla iletime geçer ve güç kaynaklarında en yaygın kullanılan devredir.\n\n2) Filtre Devreleri: Doğrultmaç çıkışındaki dalgalı DC'yi düzleştirir. Kondansatörlü filtrede yüke paralel bağlı elektrolitik kondansatör (ör. 470 µF veya 1000 µF) tepe noktada şarj olur, gerilim düşerken deşarj olarak dalgalanmayı (ripple) azaltır; kapasite büyüdükçe (470 µF -> 1000 µF) çıkış daha düzleşir. Pi (π) tipi filtrede iki kondansatör ve bir seri bobin (C1-L-C2) bulunur; çok düşük dalgalanma verir ancak bobin nedeniyle daha büyük ve maliyetlidir.\n\n3) Regüle (Regülasyon) Devreleri: Giriş gerilimi veya yük değişse bile çıkış DC gerilimini sabit tutar. Transistörlü seri regülede zener diyot sabit referans verir, seri transistör yük akımını taşır. Entegreli regülatörler: 78xx serisi sabit pozitif (+5 V..+24 V; ör. 7805 = +5 V, 7812 = +12 V), 79xx serisi sabit negatif (-5 V..-24 V; ör. 7905 = -5 V), LM317 ayarlanabilir pozitif (+1,25 V..+37 V) ve LM337 ayarlanabilir negatif (-1,25 V..-37 V) çıkış sağlar; ayarlanabilir tiplerde çıkış potansiyometre ile ayarlanır.",
+      "bulletPoints": [
+        "AC -> DC dönüşüm sırası: Transformatör -> Doğrultma (Diyotlar) -> Filtre (Kondansatör/Pi) -> Regüle (Zener/Entegre).",
+        "Yarım dalga 1 diyot, orta uçlu tam dalga 2 diyot + orta uçlu trafo, köprü tam dalga 4 diyot (orta uçsuz) kullanır.",
+        "Filtre kondansatörünün kapasitesi arttıkça (ör. 470 µF -> 1000 µF) çıkış gerilimindeki dalgalanma azalır.",
+        "Pi (π) tipi filtrede 2 kondansatör ve 1 bobin bulunur; hassas devrelerde çok temiz DC sağlar.",
+        "Regülatör entegreleri: 78xx (sabit +), 79xx (sabit -), LM317 (ayarlı +1,25..37 V), LM337 (ayarlı -1,25..-37 V)."
+      ],
+      "examTip": "Regülatör kodlarını eşleştir: 7805 = Sabit +5 V | 7905 = Sabit -5 V | LM317 = Ayarlı Pozitif | LM337 = Ayarlı Negatif!",
+      "commonMistakes": [
+        "78xx ile 79xx serilerinin işaretini karıştırmak (78 pozitif +, 79 negatif - çıkış verir).",
+        "Köprü doğrultmaç çıkışının kondansatör ve regülatör olmadan tam düz DC olduğunu sanmak (köprü çıkışı hâlâ dalgalı DC'dir)."
+      ],
+      "realWorldExample": "Bir 5 V laboratuvar besleme kartında 230 V/12 V trafo gerilimi düşürür, 4×1N4007 köprü diyot tam dalga doğrultur, 1000 µF/25 V elektrolitik kondansatör filtreler ve 7805 entegresi çıkışı sabit +5 V DC'de tutar.",
+      "textDiagram": "  DOĞRUSAL DC GÜÇ KAYNAĞI BLOK DİYAGRAMI\n  [230V AC] -> [Trafo] -> [Köprü Doğrultmaç] -> [Filtre (C / π)] -> [Regülatör (7805/LM317)] -> [Sabit DC]\n   (Sinüs)     (12V AC)   (Dalgalı Tam DC)      (Az Dalgalı DC)      (Kararlı Düz DC)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Kondansatör (Kapasite)",
+      "definition": "İki iletken levha arasına dielektrik yalıtkan yerleştirilerek elektrik yükü depolayan, kapasitesi Farad (F) ile ölçülen pasif devre elemanı.",
+      "note": "Paralelde kapasiteler toplanır, seride azalır."
+    },
+    {
+      "term": "Bobin (Endüktans)",
+      "definition": "İletken telin hava, ferrit veya demir çekirdek üzerine sarılmasıyla oluşturulan, manyetik enerji depolayan ve endüktansı Henri (H) ile ölçülen eleman.",
+      "note": "Seride endüktanslar toplanır, paralelde azalır."
+    },
+    {
+      "term": "Polarma",
+      "definition": "Diyot veya transistör gibi yarıiletken elemanların çalışması için uçlarına doğru veya ters yönde DC gerilim uygulanması işlemi.",
+      "note": "Kristal diyot ve LED doğru, zener diyot ters polarmada çalışır."
+    },
+    {
+      "term": "Zener Diyot",
+      "definition": "Ters polarma altında belirli kırılma gerilimine ulaşıldığında iletime geçerek uçlarındaki gerilimi sabit tutan özel diyot.",
+      "note": "5V1 kodu 5,1 V kırılma gerilimini gösterir."
+    },
+    {
+      "term": "BJT Transistör",
+      "definition": "Emiter (E), Beyz (B) ve Kollektör (C) uçlu, akımla kontrol edilen, anahtarlama ve yükseltme yapan NPN veya PNP tipi yarıiletken eleman.",
+      "note": "Silisyum BJT eşik gerilimi V_BE ≈ 0,7 V'tur."
+    },
+    {
+      "term": "Elektromanyetik Röle",
+      "definition": "Bobin (a1–a2) enerjilendiğinde manyetik alanla COM, NO ve NC kontaklarını hareket ettirerek yalıtımlı anahtarlama yapan eleman.",
+      "note": "Kontrol devresiyle yük devresi arasında elektriksel izolasyon sağlar."
+    },
+    {
+      "term": "Osiloskop",
+      "definition": "Elektriksel sinyallerin zamana bağlı dalga şekillerini, genliğini (VOLTS/DIV) ve periyodunu (TIME/DIV) ekranda gösteren paralel ölçü aleti.",
+      "note": "Utt = Dikey Kare × VOLTS/DIV; Umax = Utt / 2; U_etkin = 0,707 × Umax."
+    },
+    {
+      "term": "Doğrultma Devresi (Doğrultmaç)",
+      "definition": "Alternatif akımı (AC) diyotlar yardımıyla yarım dalga veya tam dalga (orta uçlu ya da köprü) dalgalı DC'ye dönüştüren devre.",
+      "note": "Köprü doğrultmaçta 4 diyot kullanılır ve orta uçlu trafo gerekmez."
+    },
+    {
+      "term": "Pi (π) Tipi Filtre",
+      "definition": "İki kondansatör ve bir seri bobinden oluşan, doğrultulmuş gerilimdeki dalgalanmaları yüksek oranda süzerek düzgün DC sağlayan filtre devresi.",
+      "note": "Hassas devrelerde tercih edilir."
+    },
+    {
+      "term": "Regüle Entegreleri (78xx / 79xx / LM317 / LM337)",
+      "definition": "Giriş gerilimi veya yük değişse bile çıkışta kararlı DC sağlayan entegreler; 78xx sabit (+), 79xx sabit (-), LM317 ayarlı (+), LM337 ayarlı (-) çıkış verir.",
+      "note": "Örneğin 7805 sabit +5 V DC üretir."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Üzerinde '103' yazan kutupsuz kondansatör ile '5n6' yazan kondansatörün kapasite değerleri nedir?",
+      "back": "103 = 10 × 10^3 pF = 10.000 pF = 10 nF. 5n6 = 5,6 nF.",
+      "hint": "3 rakamlı kod pF cinsinden olup 3. rakam sıfır sayısıdır.",
+      "tag": "Kondansatör"
+    },
+    {
+      "front": "100 nF değerinde iki kondansatör ve 10 mH değerinde iki bobin ayrı ayrı PARALEL bağlandığında eşdeğer değerleri ne olur?",
+      "back": "Paralel kondansatörler toplanır: C_eş = 100 + 100 = 200 nF. Paralel bobinler azalır: L_eş = 10 / 2 = 5 mH.",
+      "hint": "Kondansatör paralelde büyür, bobin paralelde küçülür.",
+      "tag": "Seri-Paralel"
+    },
+    {
+      "front": "Multimetre diyot testinde BJT transistörün sabit kırmızı (+) probu 2. bacakta iken 1. bacakta 503, 3. bacakta 552 okunuyorsa tipi ve uçları nedir?",
+      "back": "Tipi: NPN (kırmızı prob sabit). Uçları: 2 = Beyz (B), 1 = Kollektör (C, küçük değer), 3 = Emiter (E, büyük değer).",
+      "hint": "Sabit prob Beyz, küçük değer Kollektör, büyük değer Emiter.",
+      "tag": "Transistör"
+    },
+    {
+      "front": "Röle bobini enerjisizken ve enerjiliyken COM-NC ile COM-NO uçları arasında ohmmetrede ne okunmalıdır?",
+      "back": "Enerjisizken: COM-NC = 0–1 Ω (kapalı), COM-NO = OL (açık). Enerjiliyken: COM-NC = OL (açık), COM-NO = 0–1 Ω (kapalı).",
+      "hint": "NC = Normalde Kapalı, NO = Normalde Açık.",
+      "tag": "Röle"
+    },
+    {
+      "front": "Osiloskopta bir AC sinyali dikeyde 6 kare, VOLTS/DIV = 2 V/div ise Utt, Umax ve etkin gerilim (U) nedir?",
+      "back": "Utt = 6 × 2 = 12 V | Umax = 12 / 2 = 6 V | U_etkin = 6 × 0,707 ≈ 4,24 V.",
+      "hint": "Umax = Utt/2; U_etkin = 0,707·Umax.",
+      "tag": "Osiloskop"
+    },
+    {
+      "front": "Osiloskopta bir periyot yatayda 10 kare ve TIME/DIV = 2 ms/div ise sinyalin periyodu (T) ve frekansı (f) nedir?",
+      "back": "T = 10 × 2 ms = 20 ms = 0,02 s | f = 1 / 0,02 = 50 Hz.",
+      "hint": "ms'yi saniyeye (×10^-3) çevirmeyi unutma.",
+      "tag": "Osiloskop"
+    },
+    {
+      "front": "7805, 7905, LM317 ve LM337 regüle entegrelerinin görevlerini kısaca belirtiniz.",
+      "back": "7805: Sabit +5 V DC | 7905: Sabit -5 V DC | LM317: Ayarlanabilir pozitif (+1,25..+37 V) | LM337: Ayarlanabilir negatif (-1,25..-37 V).",
+      "hint": "78/317 pozitif, 79/337 negatif.",
+      "tag": "Güç Kaynağı"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Elektrolitik (kutuplu) kondansatörler devreye ters bağlanırsa veya üzerlerindeki gerilim sınırı aşılırsa ısınabilir, şişebilir ve patlayabilir.",
+      "isTrue": true,
+      "explanation": "Kutuplu kondansatörlerde gövdedeki şerit (-) ucu belirtir; ters polarma veya aşırı gerilim dielektrik yapıyı bozar ve patlamaya yol açar."
+    },
+    {
+      "statement": "Paralel bağlı kondansatörlerde toplam eşdeğer kapasite azalır, seri bağlı kondansatörlerde ise artar.",
+      "isTrue": false,
+      "explanation": "Tam tersidir: Paralel kondansatörlerde C = C1 + C2 (kapasite artar), seri bağlantıda ise 1/C = 1/C1 + 1/C2 (kapasite azalır)."
+    },
+    {
+      "statement": "Zener diyotlar gerilim sabitleme görevini yerine getirebilmek için devreye ters polarma altında bağlanır.",
+      "isTrue": true,
+      "explanation": "Zener diyot ters polarmada kırılma gerilimine ulaşınca iletime geçer ve uçlarındaki gerilimi sabit tutar."
+    },
+    {
+      "statement": "Silisyum tabanlı bir BJT transistörün iletime geçebilmesi için beyz-emiter arası gerilimin en az yaklaşık 0,7 V olması gerekir.",
+      "isTrue": true,
+      "explanation": "Silisyum yarıiletken eşik gerilimi yaklaşık 0,7 V (germanyumda 0,3 V) düzeyindedir."
+    },
+    {
+      "statement": "Köprü tipi tam dalga doğrultma devresinde 2 adet diyot ve mutlaka orta uçlu transformatör kullanılır.",
+      "isTrue": false,
+      "explanation": "Köprü tipi tam dalga doğrultmaçta 4 diyot kullanılır ve orta uçlu transformatöre gerek yoktur; 2 diyotlu devre orta uçlu trafo gerektirir."
+    },
+    {
+      "statement": "Osiloskopta bir AC sinyali için ölçülen etkin gerilim değeri, tepeden tepeye değerin yarısı olan Umax ile 0,707'nin çarpımına eşittir.",
+      "isTrue": true,
+      "explanation": "Sinüzoidal AC'de Umax = Utt / 2 ve etkin gerilim U = 0,707 · Umax bağıntısıyla hesaplanır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Kondansatörün elektrik yükü depolayabilme özelliğine ____ denir, C harfiyle gösterilir ve birimi Farad (F)'dır.",
+      "answer": "kapasite",
+      "acceptableAnswers": ["kapasite", "Kapasite", "kapasitans", "sığa"],
+      "hint": "C harfiyle gösterilen kondansatör büyüklüğü.",
+      "explanation": "Kapasite (C), kondansatörün depolayabileceği elektrik yükü miktarını belirler."
+    },
+    {
+      "prompt": "Ters polarma altında belirli kırılma geriliminden sonra iletime geçerek çıkış gerilimini sabit tutan özel diyota ____ diyot denir.",
+      "answer": "zener",
+      "acceptableAnswers": ["zener", "Zener"],
+      "hint": "5V1, 9V1 gibi kodlarla üretilen gerilim sabitleyici diyot.",
+      "explanation": "Zener diyotlar regülasyon ve aşırı gerilim koruma devrelerinde ters polarma ile kullanılır."
+    },
+    {
+      "prompt": "Küçük güçlü elektromanyetik anahtarlara ____ denir; bobin uçları a1–a2, kontak uçları ise COM, NO ve NC'dir.",
+      "answer": "röle",
+      "acceptableAnswers": ["röle", "Röle"],
+      "hint": "Kontrol devresiyle yük devresini manyetik alanla yalıtarak anahtarlar.",
+      "explanation": "Röle bobinine enerji verildiğinde manyetik alan kontakları çekerek NO'yu kapatır, NC'yi açar."
+    },
+    {
+      "prompt": "Osiloskop ekranında bir sinyalin genliğini ayarlamak için VOLTS/DIV, zaman ölçeğini ve periyot genişliğini ayarlamak için ____ düğmesi kullanılır.",
+      "answer": "TIME/DIV",
+      "acceptableAnswers": ["TIME/DIV", "Time/Div", "TIME / DIV", "Time / Div", "time/div"],
+      "hint": "Yatay eksen (zaman) bölme katsayısını belirleyen düğme.",
+      "explanation": "T = (1 periyot yatay kare) × (TIME/DIV) bağıntısıyla periyot ve f = 1/T ile frekans hesaplanır."
+    },
+    {
+      "prompt": "Giriş gerilimi veya yük değişse bile çıkışta +1,25 V ile +37 V arasında ayarlanabilir pozitif DC gerilim sağlayan popüler regüle entegresi ____ kodludur.",
+      "answer": "LM317",
+      "acceptableAnswers": ["LM317", "lm317", "LM 317"],
+      "hint": "Ayarlanabilir negatif muadili LM337'dir.",
+      "explanation": "LM317 haricî direnç ve potansiyometre ile ayarlanabilir pozitif DC gerilim üretir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Kondansatör (C, Farad)",
+      "right": "Elektrik yükü depolar; paralelde kapasite artar, seride azalır",
+      "hint": "103 = 10 nF"
+    },
+    {
+      "left": "Bobin (L, Henri)",
+      "right": "Manyetik enerji depolar; seride endüktans artar, paralelde azalır",
+      "hint": "Hava, ferrit veya demir çekirdekli"
+    },
+    {
+      "left": "Zener Diyot (ör. 5V1)",
+      "right": "Ters polarmada kırılma geriliminde gerilim sabitleme",
+      "hint": "Regülasyon ve koruma"
+    },
+    {
+      "left": "BJT Transistör (NPN / PNP)",
+      "right": "Akım kontrollü anahtarlama ve sinyal yükseltme (B, C, E)",
+      "hint": "Silisyum eşik gerilimi 0,7 V"
+    },
+    {
+      "left": "Köprü Tipi Tam Dalga Doğrultmaç",
+      "right": "4 diyotla orta uçlu trafo gerektirmeden tam dalga doğrultma",
+      "hint": "En yaygın güç kaynağı doğrultmacı"
+    },
+    {
+      "left": "Pi (π) Tipi Filtre",
+      "right": "İki kondansatör ve bir bobinle yüksek verimli dalgalanma süzme",
+      "hint": "C1 – L – C2 yapısı"
+    },
+    {
+      "left": "7805 / 7905 Regüle Entegresi",
+      "right": "Sırasıyla sabit +5 V ve sabit -5 V kararlı DC çıkış üretme",
+      "hint": "Sabit gerilim regülatörleri"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Üzerinde '103' kodu bulunan kutupsuz bir kondansatörün kapasite değeri kaç nF'tır?",
+      "options": [
+        "1,03 nF",
+        "10 nF",
+        "100 nF",
+        "103 nF"
+      ],
+      "correctIndex": 1,
+      "explanation": "Üç rakamlı kondansatör kodunda ilk iki rakam sayı, 3. rakam sıfır sayısı olup sonuç pF'tır: 103 = 10.000 pF = 10 nF."
+    },
+    {
+      "question": "İki adet 10 mH bobin SERİ bağlandığında ve iki adet 100 nF kondansatör PARALEL bağlandığında eşdeğer değerler sırasıyla ne olur?",
+      "options": [
+        "L_eş = 5 mH, C_eş = 50 nF",
+        "L_eş = 20 mH, C_eş = 200 nF",
+        "L_eş = 20 mH, C_eş = 50 nF",
+        "L_eş = 5 mH, C_eş = 200 nF"
+      ],
+      "correctIndex": 1,
+      "explanation": "Seri bobinler toplanır (10 + 10 = 20 mH) ve paralel kondansatörler toplanır (100 + 100 = 200 nF)."
+    },
+    {
+      "question": "Multimetre diyot kademesinde bir BJT transistör ölçülürken siyah (-) prob 2. bacakta sabit tutulduğunda 1. bacakta 610, 3. bacakta 645 okunmakta ve 1–3 arası her iki yönde OL çıkmaktadır. Bu transistörün tipi ve 3. bacağı nedir?",
+      "options": [
+        "NPN – Kollektör",
+        "NPN – Emiter",
+        "PNP – Emiter",
+        "PNP – Kollektör"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ortak sabit prob siyah (-) olduğu için transistör PNP tipidir (2 = Beyz). Beyze göre daha büyük değer (645 > 610) veren 3. bacak Emiter'dir."
+    },
+    {
+      "question": "Osiloskop ekranında bir AC sinyalinin tepe-tepe yüksekliği 4 kare ve VOLTS/DIV ayarı 5 V/div olarak ölçülmüştür. Sinyalin Utt, Umax ve etkin gerilim (U) değerleri nedir?",
+      "options": [
+        "Utt = 20 V, Umax = 10 V, U ≈ 7,07 V",
+        "Utt = 10 V, Umax = 5 V, U ≈ 3,54 V",
+        "Utt = 20 V, Umax = 20 V, U ≈ 14,14 V",
+        "Utt = 9 V, Umax = 4,5 V, U ≈ 3,18 V"
+      ],
+      "correctIndex": 0,
+      "explanation": "Utt = 4 × 5 = 20 V. Umax = Utt / 2 = 20 / 2 = 10 V. Etkin gerilim U = 0,707 × 10 = 7,07 V."
+    },
+    {
+      "question": "Osiloskop ekranında bir AC sinyalinin bir tam periyodu yatayda 4 kare kaplamakta ve TIME/DIV kademesi 5 µs/div konumundadır. Bu sinyalin frekansı kaç kHz'dir?",
+      "options": [
+        "5 kHz",
+        "20 kHz",
+        "50 kHz",
+        "200 kHz"
+      ],
+      "correctIndex": 2,
+      "explanation": "T = 4 × 5 µs = 20 µs = 20 × 10^-6 s. f = 1 / (20 × 10^-6) = 50.000 Hz = 50 kHz."
+    },
+    {
+      "question": "Bir güç kaynağında şebeke AC gerilimini kararlı +5 V DC'ye dönüştüren blokların doğru sırası ve kullanılacak sabit regülatör entegresi hangisidir?",
+      "options": [
+        "Filtre -> Regüle -> Trafo -> Doğrultma (LM337)",
+        "Trafo -> Doğrultma -> Filtre -> Regüle (7805)",
+        "Doğrultma -> Trafo -> Regüle -> Filtre (7905)",
+        "Trafo -> Filtre -> Doğrultma -> Regüle (7912)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Güç kaynağı zinciri daima Transformatör -> Doğrultmaç -> Filtre -> Regülatör sırasındadır; sabit +5 V DC için 7805 kullanılır."
+    },
+    {
+      "question": "Kondansatörlü filtre devresinde (Uygulama 7.7) aynı yük direnci altında 470 µF yerine 1000 µF filtre kondansatörü takıldığında çıkış geriliminde nasıl bir değişim gözlenir?",
+      "options": [
+        "Çıkış gerilimi tamamen sıfıra düşer",
+        "Kondansatör daha fazla yük depolayıp daha yavaş deşarj olduğundan çıkış gerilimindeki dalgalanma (ripple) azalır ve daha düz DC elde edilir",
+        "Çıkış gerilimi tekrar saf sinüs AC dalgasına döner",
+        "Köprü diyotlar ters polarmaya geçer"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kapasite değeri büyüdükçe (470 µF -> 1000 µF) kondansatörün enerji depolama kapasitesi artar ve doğrultulmuş DC üzerindeki dalgalanma azalır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Şebekeden alınan 230 V AC gerilimin elektronik devreler için kararlı +5 V DC gerilime dönüştürülme aşamalarını doğru sıraya diziniz.",
+      "items": [
+        "230 V AC şebeke gerilimi transformatör (ör. 230V/12V) ile alçaltılır.",
+        "Köprü diyotlu tam dalga doğrultmaç devresi AC sinyalin her iki alternansını dalgalı DC'ye çevirir.",
+        "Elektrolitik filtre kondansatörü (ör. 1000 µF) şarj-deşarj olarak gerilim dalgalanmalarını büyük ölçüde düzleştirir.",
+        "7805 pozitif regüle entegresi giriş veya yük değişimlerinden etkilenmeyen sabit +5 V DC çıkışı sağlar."
+      ],
+      "explanation": "Doğrusal güç kaynağı akışı: Transformatör -> Doğrultma -> Filtre -> Regüle."
+    },
+    {
+      "prompt": "Arızalı bir adaptörde elektrolitik kondansatörün kapasitesini LCR metre ile güvenli biçimde ölçme adımlarını sıraya diziniz.",
+      "items": [
+        "Adaptörün şebeke enerjisini tamamen kes ve kondansatörü devreden sök.",
+        "Kondansatör üzerinde kalmış olabilecek elektrik yükünü güvenli biçimde boşalt (deşarj et).",
+        "LCR metreyi aç ve kapasite (C) ölçüm modunu seç.",
+        "Kondansatör uçlarını (elle metal uçlara temas etmeden) LCR metre problarına bağlayarak ekrandaki değeri oku.",
+        "Okunan değeri kondansatör gövdesinde yazan nominal değerle karşılaştırıp sağlamlığını değerlendir."
+      ],
+      "explanation": "Enerjiyi kesip elemanı devreden ayırmadan ve yükünü boşaltmadan yapılan LCR ölçümü hem hatalı olur hem de cihaza zarar verir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Arızalı Dizüstü Bilgisayar Adaptörü İncelemesi",
+      "scenario": "Salih, çalışmayan bir dizüstü bilgisayar adaptörünü açtığında bazı elektrolitik kondansatörlerin üst metal kapaklarının şiştiğini ve bir filtre bobininin üzerinde yanık/kararma izi olduğunu görüyor. Ardından adaptör kartı üzerinden kondansatörleri ve bobini sökmeden doğrudan LCR metre problarını bacaklarına değdirerek ölçüm yapıyor.",
+      "question": "Şişen kondansatörler, yanık bobin ve Salih'in ölçüm yöntemi hakkında en doğru teknik değerlendirme hangisidir?",
+      "options": [
+        "Şişen kondansatörler sağlamdır; kart üzerinde sökmeden LCR ölçümü her zaman kesin değer verir",
+        "Şişmiş kondansatörler aşırı gerilim/ısınma veya yaşlanmayla iç basınç artarak bozulduğunu, yanık bobin aşırı akımdan yalıtım hasarı gördüğünü gösterir; ayrıca LCR ölçümünde paralel devre elemanları sonucu bozacağı için elemanlar devreden sökülüp kondansatör deşarj edildikten sonra ölçülmelidir",
+        "Bobin yanık olsa bile endüktansı değişmez; sadece adaptörü tekrar prize takmak yeterlidir",
+        "LCR metre yerine multimetrenin 10A kademesiyle kondansatör kapasitesi ölçülmelidir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Şişmiş elektrolitik kondansatörler ve yanık sargılı bobin kesin arıza belirtisidir. Ayrıca kart üzerinde paralel bağlı diğer elemanlar LCR ölçümünü bozacağından ve yüklü kondansatör LCR metreyi yakabileceğinden elemanlar mutlaka devreden sökülüp boşaltılarak ölçülmelidir."
+    },
+    {
+      "title": "Röle Kontaklarının Çekmemesi ve Kutuplu Eleman Kontrolü",
+      "scenario": "Uygulama 7.5'te transistörlü 12 V röle devresini kuran bir öğrenci potansiyometreyi sonuna kadar çevirmesine rağmen rölenin çekmediğini fark ediyor. Multimetre ile yaptığı kontrolde 12 V beslemenin olduğunu, ancak BC237 NPN transistörün kollektör ve emiter uçlarını ters taktığını ve röle bobinine paralel 1N4001 diyodunu da ters yerine doğru polarmada (kısa devre yapacak yönde) bağladığını tespit ediyor.",
+      "question": "Bu iki bağlantı hatası devreyi nasıl etkiler ve düzeltme nasıl yapılmalıdır?",
+      "options": [
+        "Her iki hata da devrenin daha verimli çalışmasını sağlar; sorun 12 V güç kaynağındadır",
+        "Röle bobinine doğru polarmada bağlanan diyot bobini kısa devre ederek akımı kendi üzerinden geçirir (röle çekmez ve diyot ısınır); ayrıca BJT uçları diyot testiyle doğrulanıp doğru (B, C, E) bağlanmalı ve koruma diyodu bobine ters paralel (katodu +12 V'a) bağlanmalıdır",
+        "Röle bobinine bağlanan diyot tamamen sökülüp yerine bir kondansatör takılmalıdır",
+        "NPN transistörün emiteri +12 V'a bağlandığında röle her zaman çeker"
+      ],
+      "correctIndex": 1,
+      "explanation": "Röle koruma diyodu normal çalışmada yalıtkan olması için bobine TERS paralel (katodu + beslemeye) bağlanmalıdır; doğru polarmada bağlanırsa bobin gerilimini ~0,7 V'ta kısadevre eder ve röle çekmez. BJT'nin de datasheet veya multimetre diyot testiyle B, C, E ayakları doğrulanmalıdır."
+    }
+  ]
+}

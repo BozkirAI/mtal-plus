@@ -1,0 +1,367 @@
+{
+  "id": "10-elektrik-elektronik-kucuk-ev-aletleri-atolyesi-u8",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Küçük Ev Aletleri Atölyesi",
+  "subjectSlug": "kucuk-ev-aletleri-atolyesi",
+  "branches": [
+    "elektrikli-ev-aletleri"
+  ],
+  "unitNumber": 8,
+  "title": "Kişisel Bakım Cihazları",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Küçük Ev Aletleri Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KÜÇÜK EV ALETLERİ ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "198-223",
+    "chapter": "8. Öğrenme Birimi: Kişisel Bakım Cihazları"
+  },
+  "summaryCards": [
+    {
+      "heading": "Saç Kurutma Makinelerinin Elektrik Devresi ve Bileşenleri",
+      "coreIdea": "Saç kurutma makineleri, seri/kademeli rezistans telinin bir bölümüne paralel bağlanan köprü diyot üzerinden düşük gerilimli DC motoru besleyerek sıcak hava üfler.",
+      "detailedExplanation": "Saç kurutma makinelerinde (fön) mika taşıyıcı üzerine sarılı çift veya üç kademeli açık nikel-krom rezistans telleri, 12–24 V DC fan motoru, 4 diyotlu köprü doğrultucu (örneğin 1N5404/1N4007), sıcaklık ve hız kademe anahtarları, bimetal termik koruma ve soğuk hava (cool shot) butonu bulunur. Şebeke gerilimini ayrıca bir trafoyla düşürmek yerine, ana rezistans telinin küçük bir kısmı gerilim bölücü (düşürücü direnç) olarak kullanılır ve buradan alınan yaklaşık 18–24 V AC gerilim köprü diyotla DC'ye çevrilerek fan motoruna verilir. Hava giriş ızgarası saç/toz ile tıkanırsa rezistans soğuyamaz ve mika üzerindeki bimetal termik devreye girerek ısıtıcıyı kapatır.",
+      "bulletPoints": [
+        "Temel elemanlar: Güç kablosu, hız/sıcaklık anahtarları, kademeli mika rezistans, köprü diyot (4 diyot), DC fan motoru, pervane ve bimetal termik.",
+        "Hız kademesinde genellikle seri 1N5404 gibi güçlü bir diyot kullanılarak yarım dalga doğrultma ile güç yarıya düşürülür.",
+        "Soğuk üfleme (cool) butonuna basıldığında rezistans kolu açılır, sadece fan motoru çalışmaya devam eder.",
+        "Motor pervanesi miline saç dolanması motoru yavaşlatır veya kilitler; bu durum rezistansın kızarıp termik atmasına yol açar."
+      ],
+      "examTip": "Saç kurutma makinesinde fan motoru hiç dönmüyor ama rezistans kızarıyorsa ilk kontrol edilecek parçalar motor uçlarındaki köprü diyot ve pervaneye dolanmış saçlardır.",
+      "commonMistakes": [
+        "DC fan motorunu test etmek için doğrudan 230 V AC şebekeye bağlamak (motor anında yanar).",
+        "Arka hava emiş filtresini temizlemeden yalnızca termik değiştirip cihazı teslim etmek."
+      ],
+      "realWorldExample": "Saç kurutma makinesinin rezistansı çok ısınıp bir süre sonra kendiliğinden kesiyorsa, arka ızgara tozla tıkanmış veya pervane miline saç dolanıp hız düşmüştür.",
+      "textDiagram": "230V AC ──► [Hız/Isı Anahtarı] ──► [Bimetal Termik] ──► [Kademeli Rezistans (Gerilim Bölücü)] ──► Nötr\n                                                                 │ (Ara Uç ~18V AC)\n                                                          [Köprü Diyot] ──► [DC Fan Motoru]"
+    },
+    {
+      "heading": "Saç Şekillendirici ve Düzleştirici Makineler",
+      "coreIdea": "Saç düzleştirici ve maşalar, seramik/turmalin kaplı ısıtıcı plakaları PTC ısıtıcı elemanlar veya NTC sensörlü elektronik kartlarla sabit sıcaklıkta tutar.",
+      "detailedExplanation": "Saç düzleştiriciler, maşalar ve hava üflemeli şekillendiriciler kontrollü ısı kullanarak saça form verir. Modern düzleştiricilerde geleneksel nikel-krom tel yerine PTC (Pozitif Sıcaklık Katsayılı) seramik ısıtıcı taşlar veya NTC sensörlü film rezistanslar kullanılır. PTC elemanlar sıcaklık arttıkça direnci hızla yükselen yarı iletken yapıda oldukları için kendi kendini sınırlayan (self-regulating) güvenli bir ısıtma sağlar. Elektronik göstergeli modellerde kontrol kartı NTC sensörden okuduğu değere göre triyak üzerinden ısıtıcıyı sürer. Cihaz sürekli bilek hareketiyle döndürüldüğü için güç kablosu 360° döner mafsal (swivel cord) üzerinden bağlanır; kesintili çalışmanın en büyük nedeni bu döner mafsaldaki kontak aşınmasıdır.",
+      "bulletPoints": [
+        "Temel elemanlar: 360° döner kablo mafsalı, elektronik kontrol kartı, PTC/rezistans ısıtıcı plakalar, NTC sensör ve termik sigorta.",
+        "PTC ısıtıcılar ısındıkça dirençleri arttığı için akımı otomatik düşürür.",
+        "Döner kablo mafsalı içindeki bakır halkalar ve yaylı kontaklar zamanla kararır veya temassızlık yapar.",
+        "Hava üflemeli şekillendiricilerde tıpkı fön makinelerindeki gibi fan motoru, pervane, doğrultucu ve termik bulunur."
+      ],
+      "examTip": "Saç düzleştirici veya maşada kablo döndürüldüğünde ekran gidip geliyorsa arıza 360° döner kablo mafsalı kontaklarındadır.",
+      "commonMistakes": [
+        "Düzleştirici plakaları metal tornavida ile zorlayarak seramik ısıtıcı taşını kırmak.",
+        "Kablo mafsalını sökmeden kablo ucundan kesip sabit bağlamaya çalışmak."
+      ],
+      "realWorldExample": "Saç düzleştiricinin sadece bir plakası ısınıp diğer plakası soğuk kalıyorsa soğuk taraftaki PTC ısıtıcı eleman çatlamış veya ona giden menteşe içi kablo kopmuştur.",
+      "textDiagram": "230V AC ──► [360° Döner Mafsal] ──► [Termik Sigorta] ──► [Triyaklı Kart + NTC] ─┬─► [Üst Plaka PTC]\n                                                                                 └─► [Alt Plaka PTC]"
+    },
+    {
+      "heading": "Elektrikli Tıraş Makineleri, Saç Kesme Makineleri ve Epilatörler",
+      "coreIdea": "Tıraş, saç kesme ve epilasyon cihazları DC motor (veya elektromanyetik vibrasyon motoru) ile hareketli bıçak/cımbız mekanizmasını tahrik eder.",
+      "detailedExplanation": "Kişisel bakım kesim cihazları kablolu (AC/DC adaptörlü veya doğrudan 230 V vibrasyonlu) ve şarjlı (Ni-MH / Li-Ion bataryalı) olarak üretilir. Şarjlı tıraş makineleri ve epilatörlerde küçük bir DC motorun milindeki eksantrik (kam) mekanizma, dönme hareketini kesici bıçakların ileri-geri doğrusal hareketine çevirir. Epilatörlerde ise dişli kutusu cımbızlı silindir tamburu döndürür. Kablolu klasik saç kesme makinelerinde ise bobinli elektromıknatıs (vibrasyon motoru) 50 Hz şebeke frekansıyla bıçağı titreştirir ve yan taraftaki ayar vidasıyla titreşim genliği ayarlanır. Kesim sonrası bıçak aralarında biriken kıl ve yağ temizlenip bıçak yağı sürülmezse motor zorlanır ve batarya hızla tükenir.",
+      "bulletPoints": [
+        "Şarjlı modellerde adaptör/şarj soketi, şarj kontrol kartı, batarya (Ni-MH veya Li-Ion), açma anahtarı ve DC motor bulunur.",
+        "Eksantrik (kam) pimi kırılırsa motor dönme sesi gelir ancak kesici bıçak hareket etmez.",
+        "Kablolu vibrasyonlu tıraş makinelerinde yan ayar vidası sıkışması vuruntulu sese ve kesim performansının düşmesine yol açar.",
+        "Bakımda bıçaklar küçük fırça ile temizlenmeli ve kesici yüzeylere özel ince bıçak yağı damlatılmalıdır."
+      ],
+      "examTip": "Tıraş makinesinde motor çalışıyor ama bıçak hareket etmiyorsa motor milindeki eksantrik tahrik pimi kırılmış veya bıçak yuvasından çıkmıştır.",
+      "commonMistakes": [
+        "Su geçirmez (IPX7) olmayan kablolu/şarjlı tıraş makinesini musluk altında yıkamak.",
+        "Bıçakları yağlamadan kuru çalıştırarak motor ve bataryayı aşırı zorlamak."
+      ],
+      "realWorldExample": "Şarjlı saç kesme makinesi tam şarjla sadece 2-3 dakika çalışıp duruyorsa ya bıçak dişleri kılla sıkışmıştır ya da Ni-MH/Li-Ion pil ömrünü tamamlamıştır.",
+      "textDiagram": "[Şarj Adaptörü] ──► [Şarj/Koruma Devresi] ──► [Batarya] ──► [Anahtar] ──► [DC Motor] ──► [Eksantrik Kam] ──► [Bıçak/Silindir]"
+    },
+    {
+      "heading": "Kişisel Bakım Cihazlarında Termik Testi ve Güvenlik",
+      "coreIdea": "Bimetal termik, köprü diyot, PTC ısıtıcı ve şarjlı batarya ölçümleri cihazın güvenli ve standartlara uygun onarılmasını sağlar.",
+      "detailedExplanation": "Kişisel bakım cihazları doğrudan insan cildine ve saça temas ettiği için elektriksel yalıtım ve sıcaklık koruması kritik önem taşır. Saç kurutma makinesindeki bimetal termik normal oda sıcaklığında kapalı devre (0 Ω'a yakın) göstermelidir; ısıtıldığında kontakları açılır ve soğuyunca tekrar kapanır. Köprü diyot ölçü aletinin diyot kademesinde tek yönlü iletim (yaklaşık 0,5–0,7 V) göstermelidir; kısa devre olmuş bir diyot DC motorun yanmasına veya şebeke sigortasının atmasına neden olur. Şarjlı tıraş ve epilasyon cihazlarında açma anahtarı altında oksitlenme veya su sızıntısı varsa devre kartı izopropil alkol ile temizlenmelidir.",
+      "bulletPoints": [
+        "Bimetal termik oda sıcaklığında iletimde olmalı, aşırı sıcaklıkta açılmalıdır; kontakları eriyip yapışmışsa değiştirilmelidir.",
+        "1N5404 gibi güç diyotları diyot kademesinde tek yönde ~0,5–0,7 V, ters yönde OL vermelidir.",
+        "Banyo gibi nemli ortamlarda kullanılan cihazlarda kablo izolasyonu çatlakları kesinlikle kabul edilmez.",
+        "Onarım sonrası tüm vidalar ve yalıtkan ayırıcılar eksiksiz yerleştirilmelidir."
+      ],
+      "examTip": "Saç kurutma makinesinde fan motoru yavaş dönüyor ve sıcak hava çok yakıcı geliyorsa köprü diyotlardan biri bozulmuş veya pervane miline saç dolanmıştır.",
+      "commonMistakes": [
+        "Diyot arızasında köprü diyot yönünü (anot-katot) ters bağlamak.",
+        "Bimetal termik koruma elemanını iptal ederek kısa devre yapmak."
+      ],
+      "realWorldExample": "Fön makinesinde kullanılan 4 diyottan biri kısa devre olduğunda motora AC bileşen geçer, motor titreyerek ısınır ve hızla bozulur.",
+      "textDiagram": "Diyot Testi: Prob (+ Anot) -> Prob (- Katot) = 0,5-0,7 V | Ters Bağlantı = OL (Açık Devre)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Köprü Diyot",
+      "definition": "Saç kurutma makinelerinde rezistanstan alınan düşük AC gerilimi DC motor için doğru akıma çeviren 4 diyotlu doğrultucu devre."
+    },
+    {
+      "term": "PTC Isıtıcı",
+      "definition": "Sıcaklık arttıkça elektriksel direnci yükselerek akımı kendi kendine sınırlayan seramik ısıtıcı eleman."
+    },
+    {
+      "term": "360° Döner Mafsal",
+      "definition": "Saç düzleştirici ve maşalarda kablonun dolanmasını önlemek için bilezik kontaklarla dönen güç bağlantısı."
+    },
+    {
+      "term": "Eksantrik Mekanizma",
+      "definition": "Tıraş makinelerinde DC motorun dairesel dönme hareketini kesici bıçağın ileri-geri doğrusal hareketine dönüştüren parça."
+    },
+    {
+      "term": "Bimetal Termik",
+      "definition": "Saç kurutma makinesinde hava akışı kesildiğinde ısıtıcı devresini açıp soğuyunca tekrar kapatan koruma elemanı."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Saç kurutma makinesinde DC fan motoru için gerekli düşük gerilim genellikle nasıl elde edilir?",
+      "back": "Ana rezistans telinin bir bölümü gerilim bölücü olarak kullanılır ve buradan alınan AC gerilim köprü diyotla DC'ye çevrilir."
+    },
+    {
+      "front": "Saç kurutma makinesinde motor çalışmıyor ama rezistans kızarıyorsa ilk ne kontrol edilir?",
+      "back": "Pervaneye dolanmış saç/pislik, köprü diyot elemanları ve DC motorun kendisi."
+    },
+    {
+      "front": "Saç düzleştiricilerde yaygın kullanılan ve ısındıkça direnci artan eleman hangisidir?",
+      "back": "PTC (Pozitif Sıcaklık Katsayılı) seramik ısıtıcı."
+    },
+    {
+      "front": "Saç düzleştirici kablosu döndürüldüğünde cihaz kapanıp açılıyorsa arıza nerededir?",
+      "back": "360° döner kablo mafsalındaki kontak bileziklerinde."
+    },
+    {
+      "front": "Tıraş makinesinde motor dönme sesi olduğu hâlde bıçak hareket etmiyorsa sebebi nedir?",
+      "back": "Motor milindeki eksantrik (kam) piminin kırılması veya bıçak yuvasından çıkması."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Saç kurutma makinelerindeki DC fan motoru doğrudan 230 V şebeke gerilimiyle beslenir.",
+      "isTrue": false,
+      "explanation": "Fan motoru 12–24 V DC ile çalışır; gerilim rezistans üzerinden düşürülüp köprü diyotla doğrultulur."
+    },
+    {
+      "statement": "Saç kurutma makinesinin arka hava emiş filtresi tıkanırsa rezistans aşırı ısınır ve bimetal termik devreyi keser.",
+      "isTrue": true,
+      "explanation": "Yeterli soğutma havası giremediği için gövde içi sıcaklık hızla yükselir ve termik atar."
+    },
+    {
+      "statement": "PTC ısıtıcı elemanlarda sıcaklık arttıkça elektriksel direnç düşer.",
+      "isTrue": false,
+      "explanation": "PTC (Pozitif Sıcaklık Katsayılı) elemanlarda sıcaklık arttıkça direnç artar; sıcaklıkla direnci düşen eleman NTC'dir."
+    },
+    {
+      "statement": "Tıraş makinelerinin kesici bıçaklarının düzenli temizlenip yağlanması motor ve pil ömrünü uzatır.",
+      "isTrue": true,
+      "explanation": "Sürtünme azaldığı için motor daha az akım çeker ve ısınmaz."
+    },
+    {
+      "statement": "Saç kurutma makinesinde soğuk hava (cool) butonuna basıldığında fan motoru durur, rezistans çalışmaya devam eder.",
+      "isTrue": false,
+      "explanation": "Tam tersine rezistans devresi kesilir, sadece fan motoru çalışarak soğuk hava üfler."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Saç kurutma makinesinde rezistanstan alınan AC gerilimi fan motoru için DC'ye çeviren devreye ____ diyot denir.",
+      "answer": "köprü",
+      "acceptableAnswers": [
+        "köprü",
+        "Köprü",
+        "doğrultucu"
+      ],
+      "hint": "4 diyottan oluşan tam dalga doğrultucu.",
+      "explanation": "Köprü diyot AC gerilimi DC motorun çalışabileceği doğru gerilime dönüştürür."
+    },
+    {
+      "prompt": "Saç düzleştiricilerde sıcaklık arttıkça direnci artarak kendini sınırlayan ____ ısıtıcılar kullanılır.",
+      "answer": "PTC",
+      "acceptableAnswers": [
+        "PTC",
+        "ptc"
+      ],
+      "hint": "Pozitif Sıcaklık Katsayılı eleman.",
+      "explanation": "PTC elemanlar aşırı ısınmayı önleyen güvenli ısıtma sağlar."
+    },
+    {
+      "prompt": "Tıraş makinelerinde motorun dönme hareketini bıçağın ileri-geri hareketine çeviren parçaya ____ mekanizma denir.",
+      "answer": "eksantrik",
+      "acceptableAnswers": [
+        "eksantrik",
+        "Eksantrik",
+        "kam"
+      ],
+      "hint": "Merkezkaç/kaçık merkezli tahrik pimi.",
+      "explanation": "Eksantrik pim bıçak kızağını sağa-sola hareket ettirir."
+    },
+    {
+      "prompt": "Saç düzleştirici ve maşalarda kablonun burkulmasını önleyen bağlantı noktasına 360° döner ____ denir.",
+      "answer": "mafsal",
+      "acceptableAnswers": [
+        "mafsal",
+        "Mafsal",
+        "kablo mafsalı"
+      ],
+      "hint": "Döner bilezikli kablo girişi.",
+      "explanation": "Döner mafsal kullanıcı rahatlığı sağlar ancak zamanla kontak aşınması yapabilir."
+    },
+    {
+      "prompt": "Saç kurutma makinesinde aşırı ısınma olduğunda devreyi geçici olarak açan koruma elemanı ____ termiktir.",
+      "answer": "bimetal",
+      "acceptableAnswers": [
+        "bimetal",
+        "Bimetal"
+      ],
+      "hint": "Soğuyunca tekrar kapanan koruma elemanı.",
+      "explanation": "Bimetal termik soğuduktan sonra devreyi yeniden kapatır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Köprü Diyot",
+      "right": "Fön makinesinde DC fan motorunu besler",
+      "hint": "4 diyotlu doğrultucu"
+    },
+    {
+      "left": "PTC Isıtıcı",
+      "right": "Sıcaklık arttıkça direnci yükselir",
+      "hint": "Düzleştirici ısıtma taşı"
+    },
+    {
+      "left": "Eksantrik Kam",
+      "right": "Tıraş makinesinde bıçağı ileri-geri sürer",
+      "hint": "Dönmeyi doğrusal harekete çevirir"
+    },
+    {
+      "left": "Bimetal Termik",
+      "right": "Hava akışı kesilince fön rezistansını açar",
+      "hint": "Otomatik resetli ısı koruması"
+    },
+    {
+      "left": "360° Döner Mafsal",
+      "right": "Maşa kablosunun dolanmasını önler",
+      "hint": "Döner kontaklı giriş"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Saç kurutma makinesinin rezistansı anında kıpkırmızı oluyor fakat fan pervanesi hiç dönmüyorsa en olası arıza nedir?",
+      "options": [
+        "Soğuk hava butonu basılı kalmıştır",
+        "Köprü diyot arızalıdır, pervane miline saç dolanmıştır veya DC motor bozuktur",
+        "Güç kablosu kopmuştur",
+        "Bimetal termik sürekli açıktır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Rezistansın ısınması ana beslemenin geldiğini gösterir; fanın dönmemesi doğrultucu, sıkışma veya motor arızasıdır."
+    },
+    {
+      "question": "Saç kurutma makinesinde 1. hız/ısı kademesinde seri bağlanan tek diyotun görevi nedir?",
+      "options": [
+        "Gerilimi 400 V'a çıkarmak",
+        "Yarım dalga doğrultma yaparak etkin gücü yarıya düşürmek",
+        "Motoru ters döndürmek",
+        "Statik elektriği toplamak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Seri diyot AC sinüs dalgasının yalnızca bir alternansını geçirerek gücü yaklaşık yarıya indirir."
+    },
+    {
+      "question": "Saç düzleştiricinin dijital ekranı ve ısınması kablo hafifçe çevrildiğinde gidip geliyorsa hangi parça arızalıdır?",
+      "options": [
+        "PTC ısıtıcı taşlar",
+        "360° döner kablo mafsalı kontakları",
+        "NTC sensörü",
+        "Plaka kilitleme mandalı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Döner mafsal içindeki yaylı kontaklar zamanla aşınıp gevşer ve kablo döndükçe temassızlık yapar."
+    },
+    {
+      "question": "Şarjlı tıraş makinesinde motor sesi normal geldiği hâlde bıçak kesim yapmıyor ve hareket etmiyorsa ne kontrol edilmelidir?",
+      "options": [
+        "Şarj adaptörü",
+        "Motor mili ucundaki eksantrik kam pimi ve bıçak yuvası",
+        "Açma-kapama butonu",
+        "Batarya hücre gerilimi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Motorun dönmesi elektrik ve pilin çalıştığını gösterir; mekanik aktarım eksantrik pimde kesilmiştir."
+    },
+    {
+      "question": "Saç kurutma makinesindeki bimetal termik elemanın sağlamlık testinde oda sıcaklığında ölçü aleti ne göstermelidir?",
+      "options": [
+        "Sonsuz direnç (açık devre)",
+        "0 Ω'a yakın direnç (kapalı devre / iletim)",
+        "230 V gerilim",
+        "100 MΩ"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bimetal termik normal sıcaklıkta kapalı devre olmalıdır ki rezistans çalışabilsin; ısınınca açılır."
+    },
+    {
+      "question": "Epilatör cihazının cımbızlı başlığı çok yavaş dönüyor ve çabuk ısınıyorsa ilk yapılacak bakım nedir?",
+      "options": [
+        "Cihazı suya batırmak",
+        "Başlığı söküp cımbız dişlilerine dolanmış kıl ve kirleri temizlemek",
+        "Dişlileri zımparalamak",
+        "Daha yüksek voltajlı adaptör takmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mekanik sıkışma motor akımını artırır; temizlik ve yağlama sonrası performans normale döner."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Saç kurutma makinesinin köprü diyot ve motor kontrol adımlarını sıraya koyunuz.",
+      "items": [
+        "Fişi çekip gövde vidalarını sökerek iç aksama ulaşmak",
+        "Pervane milinde saç dolanması ve mekanik sıkışma olup olmadığını kontrol etmek",
+        "Motor uçlarını devreden ayırıp köprü diyotun 4 diyodunu diyot kademesinde ölçmek",
+        "DC motoru harici uygun düşük voltajlı (12–18 V) DC güç kaynağıyla test etmek"
+      ],
+      "explanation": "Mekanik kontrol sonrası doğrultucu diyotlar ve izole edilmiş DC motor düşük gerilimle test edilir."
+    },
+    {
+      "prompt": "Arızalı bir şarjlı saç kesme makinesinin bakım sırasını oluşturunuz.",
+      "items": [
+        "Cihazı kapatıp bıçak başlığını sökerek kıl ve kalıntıları fırçalamak",
+        "Şarj adaptörü çıkış gerilimini ve cihaz batarya voltajını ölçmek",
+        "Eksantrik kam mekanizmasını ve anahtarı kontrol etmek",
+        "Bıçakları yerine takıp kesici yüzeylere birkaç damla bıçak yağı damlatarak test etmek"
+      ],
+      "explanation": "Önce temizlik, sonra elektriksel/mekanik kontrol ve son olarak yağlama ile test yapılır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Isınıp 15 Saniye Sonra Kapanan Fön Makinesi",
+      "scenario": "Kuaför salonundan getirilen saç kurutma makinesi açıldıktan 15 saniye sonra aşırı sıcak hava verip tamamen duruyor, 2 dakika soğuduktan sonra tekrar çalışıyor. Arka emiş ızgarasının yoğun toz ve saç tüyüyle kaplı olduğu görülüyor.",
+      "question": "Bu arızanın nedeni ve çözümü nedir?",
+      "options": [
+        "Köprü diyot yanmıştır",
+        "Hava girişi tıkandığı için motor soğuyamamış ve rezistans üzerindeki bimetal termik koruma amaçlı devreyi açmıştır; ızgara ve pervane temizlenmelidir",
+        "Güç kablosu kısa gelmiştir",
+        "Rezistans direnci artmıştır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Soğuyunca tekrar çalışması bimetal termiğin görevini yaptığını kanıtlar; sorun tıkanan hava akışındadır."
+    },
+    {
+      "title": "Dönmeyen Epilatör Başlığı",
+      "scenario": "Şarjlı bir epilatör çalıştırıldığında içindeki motor hızlı dönüyor ancak cımbızlı silindir başlık hiç dönmüyor.",
+      "question": "Teknisyen gövdeyi açtığında öncelikle nereye bakmalıdır?",
+      "options": [
+        "Şarj adaptörüne",
+        "Motor mili ile cımbız silindiri arasındaki aktarma dişlilerinin sıyrılıp sıyrılmadığına veya yerinden çıkıp çıkmadığına",
+        "Bimetal termiğe",
+        "PTC ısıtıcıya"
+      ],
+      "correctIndex": 1,
+      "explanation": "Motorun dönmesi pil ve motorun sağlam olduğunu gösterir; hareket aktarma dişlilerinde kayıp vardır."
+    }
+  ]
+}

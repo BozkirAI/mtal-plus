@@ -1,0 +1,373 @@
+{
+  "id": "12-elektrik-elektronik-dc-motor-sarim-teknikleri-u1",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "DC Motor Sarım Teknikleri",
+  "subjectSlug": "dc-motor-sarim-teknikleri",
+  "branches": [
+    "endustriyel-bakim-onarim"
+  ],
+  "unitNumber": 1,
+  "title": "Doğru Akım Motorları",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Dc Motor Sarım Teknikleri 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/DC MOTOR SARIM TEKNİKLERİ_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "18-50",
+    "chapter": "1. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "DC Motorların Çalışma İlkesi ve Temel Yapısı",
+      "coreIdea": "Doğru akım (DC) motorları, endüktör (stator) manyetik alanı içinde bulunan ve üzerinden akım geçirilen endüvi (rotor) iletkenlerine etki eden elektromanyetik kuvvetle mekanik dönme hareketi üretir.",
+      "detailedExplanation": "Doğru akım motorları elektrik enerjisini mekanik enerjiye dönüştüren döner elektrik makineleridir. Çalışma ilkesi Biot-Savart ve Lorentz kuvvet yasasına dayanır: manyetik alan içinde bulunan akım taşıyan bir iletkene B·I·L büyüklüğünde bir kuvvet etki eder ve yönü Fleming'in Sol El Kuralı ile belirlenir. DC motorun iki ana elektriksel bölümü vardır: 1) Endüktör (Stator - Duran Kısım): Gövde, kutup pabuçları ve ana manyetik alanı (Φ) oluşturan uyartım (ikaz) sargılarından (veya sabit mıknatıslardan) oluşur. 2) Endüvi (Rotor - Dönen Kısım): Silisli sac paketindeki oluklara yerleştirilen endüvi sargıları, uçlarının bağlandığı bakır dilimli Kolektör (komütatör) ve kolektör yüzeyine yay baskısıyla temas ederek dış devreyle akım alışverişi sağlayan karbon/bakır Fırçalardan oluşur. Kolektör-fırça düzeni her yarım turda endüvi sargısındaki akım yönünü tersleyerek tek yönlü sürekli dönme momenti sağlar.",
+      "bulletPoints": [
+        "DC motorun duran kısmına Endüktör (Stator), dönen kısmına Endüvi (Rotor) denir.",
+        "Endüvi sargı uçları bakır dilimlerden oluşan Kolektöre lehimlenir; akım Fırçalar üzerinden aktarılır.",
+        "Dönme kuvvetinin yönü Fleming'in Sol El Kuralı ile bulunur.",
+        "Dönen endüvi içinde hareket yönüne zıt yönde bir Zıt EMK (Ea = k·Φ·n) endüklenir.",
+        "Silisli sac paketleri fuko (girdap) akımı kayıplarını azaltmak için yalıtılarak preslenir."
+      ],
+      "examTip": "DC motorlarda sabit parçanın Endüktör (uyartım), dönen parçanın Endüvi (kolektörlü sargı) olduğunu ve kuvvet yönünün Sol El Kuralı ile bulunduğunu unutma.",
+      "commonMistakes": [
+        "AC asenkron motordaki stator-rotor kavramlarını DC motorda endüvi ile karıştırmak (DC'de kolektörlü dönen kısım endüvidir).",
+        "Zıt EMK'nın motoru durdurmaya çalışan bir arıza olduğunu sanmak (Zıt EMK endüvi akımını sınırlayan doğal elektromanyetik olaydır)."
+      ],
+      "realWorldExample": "Bir DC motor kalkış anında henüz dönmediği (n = 0) için Zıt EMK sıfırdır ve endüvi sargısından çok yüksek kalkış akımı çekilir; devir yükseldikçe Zıt EMK artar ve akım normal değerine düşer.",
+      "textDiagram": "+----------------------------------------------------------+\n|           DC MOTOR TEMEL YAPISI                          |\n+----------------------------------------------------------+\n|  [Govde & Enduktor Kutuplari (Manyetik Alan Φ)]          |\n|        |                                                 |\n|        v                                                 |\n|  [Firca (+)] -> [Kolektor] -> [Enduvi Sargisi] -> [Mil]  |\n|  [Firca (-)] <- [Kolektor] <---------+                   |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "DC Motor Çeşitleri, Bağlantıları ve Yol Verme Elemanları",
+      "coreIdea": "Uyartım sargısının endüviye bağlanma şekline göre DC motorlar Şönt (paralel), Seri, Kompunt (karışık) ve Yabancı Uyartımlı olarak ayrılır; kalkış akımını sınırlamak için yol verme reostaları kullanılır.",
+      "detailedExplanation": "DC motorlarda endüvi uçları A1-A2 (veya A-B), şönt uyartım sargısı E1-E2 (veya C-D), seri uyartım sargısı ise D1-D2 (veya E-F) harfleriyle kodlanır. 1) Şönt Motor: İnce kesitli-çok sipirli uyartım sargısı endüviye paralel bağlanır; devir sayısı yüke göre çok az değişir (kararlı hız, takım tezgâhları/konveyör). 2) Seri Motor: Kalın kesitli-az sipirli uyartım sargısı endüviye seri bağlanır; çok yüksek kalkış momenti üretir (vinç, tramvay, marş motoru) ancak yüksüz çalıştırılırsa devir tehlikeli biçimde sonsuza yaklaşır (asla yüksüz çalıştırılmaz!). 3) Kompunt (Karışık) Motor: Hem seri hem şönt uyartım sargısı içerir; yüksek kalkış momenti ve kararlı devir bir arada elde edilir. Kalkış anında Zıt EMK sıfır olduğu için endüvi akımını güvenli sınırda tutmak amacıyla endüviye seri kademeli yol verme reostası (veya elektronik DC sürücü) bağlanır; hız arttıkça reosta direnci kademeli olarak sıfırlanır.",
+      "bulletPoints": [
+        "Şönt motor: İnce telli paralel uyartım (E1-E2); devir kararlılığı yüksektir.",
+        "Seri motor: Kalın telli seri uyartım (D1-D2); çok yüksek kalkış momenti verir ama yüksüz çalıştırılmaz.",
+        "Kompunt motor: Seri ve şönt sargıyı birleştirir (eklemeli veya ters kompunt bağlanabilir).",
+        "Kalkış anında aşırı akımı önlemek için endüvi devresine seri yol verme reostası bağlanır.",
+        "Şönt motorda uyartım devresi koparsa akı sıfıra yaklaşır ve motor aşırı hızlanarak dağılma riskine girer."
+      ],
+      "examTip": "Seri DC motorun asla yüksüz çalıştırılmaması gerektiğini (aşırı devirden dağılır) ve Şönt motorda uyartım devresinin endüviye paralel (ince tel, çok sipir) olduğunu kesin bil.",
+      "commonMistakes": [
+        "Yol verme reostasını şönt uyartım sargısına seri bağlamak (uyartım zayıflar, kalkış momenti düşer ve hız aşırı artar; reosta endüviye seri bağlanır).",
+        "Seri motorun kayışını çıkarıp boşta test etmek."
+      ],
+      "realWorldExample": "Bir atölye köprü vincinde ağır yükü yerinden kaldırmak için yüksek kalkış momentli Seri (veya Kompunt) DC motor ve kademeli yol verme dirençleri kullanılır.",
+      "textDiagram": "  SONT MOTOR                 SERI MOTOR                KOMPUNT MOTOR\n  (+)---+---[A1-A2]          (+)--[D1-D2]--[A1-A2]     (+)--[D1-D2]-+-[A1-A2]\n        |                                                           |\n        +---[E1-E2]                                                 +-[E1-E2]\n  (-)---+                    (-)------------------     (-)----------+---------"
+    },
+    {
+      "heading": "DC Motorlarda Devir Sayısı Ayarlama Yöntemleri",
+      "coreIdea": "DC motorun devir sayısı n ≈ (U - Ia·Ra) / (k·Φ) bağıntısına göre endüvi gerilimi değiştirilerek, endüviye seri direnç bağlanarak veya uyartım akısı (alan zayıflatma) kontrol edilerek ayarlanır.",
+      "detailedExplanation": "DC motorların en büyük üstünlüğü hızlarının geniş bir aralıkta kolay ve hassas biçimde ayarlanabilmesidir. Temel hız denklemine göre devir sayısı (n), endüviye uygulanan gerilimle doğru, manyetik akıyla (Φ) ters orantılıdır. Başlıca devir ayar yöntemleri şunlardır: 1) Endüvi Gerilimini Değiştirme (PWM / DC Sürücü / Tristörlü Doğrultucu): Endüvi gerilimi sıfırdan nominal değere kadar artırıldıkça devir sayısı sıfırdan anma devrine kadar sabit momentle pürüzsüz yükselir; enerji kaybı en düşük ve en modern yöntemdir. 2) Endüviye Seri Direnç Bağlama: Direnç artırıldıkça endüvi gerilimi düşer ve hız azalır; ancak dirençte ısı kaybı oluştuğu için verimsizdir. 3) Uyartım Akısını Değiştirme (Alan Zayıflatma): Şönt uyartım sargısına seri bir alan reostası bağlanarak uyartım akımı azaltılır; manyetik akı (Φ) azaldığı için devir sayısı anma devrinin ÜZERİNE çıkar (ancak moment düşer). Modern endüstride ise DC motor hız sürücüleri (PWM kıyıcı veya kontrollü doğrultucular) ile kapalı çevrim hız kontrolü yapılır.",
+      "bulletPoints": [
+        "Endüvi gerilimini düşürmek devir sayısını nominal devrin ALTINA indirir (sabit moment bölgesi).",
+        "Uyartım akısını (akımını) azaltmak devir sayısını nominal devrin ÜZERİNE çıkarır (alan zayıflatma).",
+        "Endüviye seri direnç bağlamak hızı düşürür ancak dirençte yüksek ısı kaybı yaratır.",
+        "DC motor hız sürücüleri (PWM / SCR) yüksek verimli ve hassas devir ayarı sağlar.",
+        "Seri motorda devir ayarı genellikle besleme gerilimi veya sargıya paralel şönt direnç ile yapılır."
+      ],
+      "examTip": "Uyartım akımını AZALTTIĞINDA motorun devir sayısının ARTTIĞINI (n ~ 1/Φ) ve PWM/endüvi gerilimi kontrolünün anma devrinin altında yüksek verimli hız ayarı verdiğini unutma!",
+      "commonMistakes": [
+        "Şönt uyartım reostası ile uyartım akımını azaltınca motorun yavaşlayacağını sanmak (tam tersi akı azaldığı için hız artar!).",
+        "Hız ayarı için şönt uyartım devresini tamamen açmak (motor aşırı devirden yanar/dağılır)."
+      ],
+      "realWorldExample": "Bir haddehane veya sarıcı sistemde DC motorun nominal 1500 d/dk hızının altında çalışması için PWM sürücü ile endüvi gerilimi 220 V'tan 110 V'a düşürülür (~750 d/dk); 1800 d/dk'ya çıkmak içinse uyartım akımı hafifçe azaltılır.",
+      "textDiagram": "+----------------------------------------------------------+\n|           DC MOTOR DEVIR AYAR YONTEMLERI                 |\n+----------------------------------------------------------+\n|  Enduvi Gerilimi (PWM/Surucu) -> 0 .. Nominal Devir      |\n|  Uyartim Akisi Azaltma (Φ v)  -> Nominal Devir UZERI     |\n|  Enduviye Seri Direnc (R ^)   -> Nominal Devir ALTI (Kayip)\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "DC Motorların Devir Yönünü Değiştirme",
+      "coreIdea": "Bir DC motorun dönüş yönünü değiştirmek için ya yalnızca endüvi (A1-A2) uçlarının ya da yalnızca uyartım (E1-E2 / D1-D2) uçlarının kutupları ters çevrilir.",
+      "detailedExplanation": "DC motorlarda dönme yönü hem endüvi akımının yönüne hem de endüktör manyetik alanının (uyartım kutuplarının) yönüne bağlıdır. Bu nedenle dönüş yönünü terslemek için besleme uçlarının (+/-) ikisini birden çevirmek işe yaramaz; çünkü hem endüvi akımı hem uyartım akısı aynı anda terslenirse dönme yönü değişmez! Doğru kural: Şönt motorda ya yalnızca endüvi uçları (A1-A2) yer değiştirilir ya da yalnızca şönt uyartım uçları (E1-E2) yer değiştirilir (endüktansı daha küçük olduğu için uygulamada genellikle endüvi uçları terslenir). Seri motorda da yalnızca endüvi (A1-A2) veya yalnızca seri sargı (D1-D2) uçları ters çevrilir. Kompunt motorda ise hem seri hem şönt sargı aynı yönde manyetik alan üretmeye devam etmesi için yalnızca endüvi (A1-A2) uçlarının ters çevrilmesi en güvenli ve standart yöntemdir; aksi hâlde eklemeli kompunt motor ters kompunta dönüşür.",
+      "bulletPoints": [
+        "Dönüş yönünü değiştirmek için endüvi VEYA uyartım uçlarından YALNIZCA BİRİ ters çevrilir.",
+        "Kaynak (+) ve (-) uçlarını komple terslemek hem endüviyi hem uyartımı terslediği için yönü değiştirmez.",
+        "Kompunt motorda seri ve şönt alan bozulmaması için yalnızca endüvi (A1-A2) uçları terslenir.",
+        "Sabit mıknatıslı DC motorlarda alan yönü sabit olduğu için besleme (+/-) uçlarını çevirmek yönü değiştirir.",
+        "Kontaktörlü ileri-geri kumandada motor durdurulmadan ani ters yön verilmemelidir."
+      ],
+      "examTip": "Şönt, seri ve kompunt motorun tümünde dönüş yönünü değiştirmenin en temiz ve tek ortak kuralı: Yalnızca endüvi (A1-A2) uçlarını ters çevirmek! (Kaynak +/- çevrilirse yön değişmez.)",
+      "commonMistakes": [
+        "Şönt veya seri DC motorun şebeke (+) ve (-) kablolarını yer değiştirerek motorun ters döneceğini sanmak.",
+        "Kompunt motorda yalnızca şönt sargıyı tersleyip seri sargıyı bırakarak motoru ters kompunta çevirmek."
+      ],
+      "realWorldExample": "Bir DC konveyör motorunun sağa değil sola dönmesi istendiğinde kumanda panosunda endüviye giden A1 ve A2 kabloları yer değiştirilir; uyartım sargısı bağlantısına dokunulmaz.",
+      "textDiagram": "  ILERI YON                     GERI YON (A1-A2 Terslendi)\n  (+)---[A1 -> A2]---(-)        (+)---[A2 -> A1]---(-)\n  (+)---[E1 -> E2]---(-)        (+)---[E1 -> E2]---(-)\n  (Enduvi ters, uyartim ayni => YON DEGISIR!)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Endüktör (Stator)",
+      "definition": "DC motorun duran dış kısmı; kutup pabuçları ve ana manyetik alanı üreten uyartım sargılarını taşır."
+    },
+    {
+      "term": "Endüvi (Rotor)",
+      "definition": "DC motorun dönen kısmı; silisli sac oluklarındaki endüvi sargılarını ve kolektörü taşır."
+    },
+    {
+      "term": "Kolektör (Komütatör)",
+      "definition": "Endüvi sargı uçlarının bağlandığı, birbirinden mika ile yalıtılmış bakır dilimlerden oluşan ve akım yönünü çeviren parça."
+    },
+    {
+      "term": "Zıt EMK",
+      "definition": "Manyetik alan içinde dönen endüvi sargılarında besleme gerilimine zıt yönde endüklenen ve akımı sınırlayan gerilim."
+    },
+    {
+      "term": "Şönt DC Motor",
+      "definition": "Uyartım sargısı endüvi sargısına paralel bağlanan, devir kararlılığı yüksek doğru akım motoru."
+    },
+    {
+      "term": "Seri DC Motor",
+      "definition": "Uyartım sargısı endüviye seri bağlanan, çok yüksek kalkış momentine sahip ama yüksüz çalıştırılamayan motor."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "DC motorda duran (uyartım) ve dönen (kolektörlü) kısımların adları nelerdir?",
+      "back": "Duran kısım: Endüktör (Stator); Dönen kısım: Endüvi (Rotor).",
+      "hint": "Endüktör -> Endüvi",
+      "tag": "Yapı"
+    },
+    {
+      "front": "Seri DC motor neden kesinlikle yüksüz (boşta) çalıştırılmamalıdır?",
+      "back": "Yüksüzken endüvi ve uyartım akımı çok düşer, manyetik akı sıfıra yaklaşır ve devir sayısı tehlikeli biçimde artarak motoru dağıtır.",
+      "hint": "n ~ 1/Φ",
+      "tag": "Güvenlik"
+    },
+    {
+      "front": "Şönt DC motorda uyartım sargısına seri bağlı alan reostasının direnci artırılırsa (uyartım akımı azalırsa) devir sayısı nasıl değişir?",
+      "back": "Manyetik akı (Φ) azaldığı için devir sayısı nominal değerin ÜZERİNE çıkar (artar).",
+      "hint": "Alan zayıflatma",
+      "tag": "Hız Ayarı"
+    },
+    {
+      "front": "Şönt, seri veya kompunt bir DC motorun dönüş yönünü değiştirmek için ne yapılır?",
+      "back": "Ya yalnızca endüvi (A1-A2) uçları ya da yalnızca uyartım uçları ters çevrilir (kompunt motorda mutlaka yalnızca endüvi A1-A2 terslenir).",
+      "hint": "İkisini birden çevirme",
+      "tag": "Yön Değiştirme"
+    },
+    {
+      "front": "DC motora kalkış anında aşırı akım çekmesini önlemek için endüviye seri olarak ne bağlanır?",
+      "back": "Yol verme reostası (veya elektronik DC hız sürücüsü ile yumuşak kalkış).",
+      "hint": "Kalkışta Zıt EMK sıfırdır",
+      "tag": "Yol Verme"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "DC motorun duran manyetik alan kısmına endüktör, kolektörlü dönen kısmına ise endüvi adı verilir.",
+      "isTrue": true,
+      "explanation": "Endüktör uyartım alanını üretir, endüvi ise bu alan içinde dönerek tork üretir."
+    },
+    {
+      "statement": "Seri DC motor yüksüz durumda çalıştırılırsa devir sayısı çok düşer ve motor durur.",
+      "isTrue": false,
+      "explanation": "Yüksüzken akı çok küçüldüğü için seri motorun devri tehlikeli biçimde aşırı yükselir (kaçma yapar)."
+    },
+    {
+      "statement": "Bir şönt DC motorun besleme (+) ve (-) kutuplarını komple yer değiştirmek motorun dönüş yönünü tersine çevirir.",
+      "isTrue": false,
+      "explanation": "Besleme komple terslenirse hem endüvi hem uyartım akımı aynı anda terslenir ve dönüş yönü aynı kalır."
+    },
+    {
+      "statement": "DC motorda kalkış anında Zıt EMK sıfır olduğu için yol verme reostası kullanılmazsa yüksek kalkış akımı çekilir.",
+      "isTrue": true,
+      "explanation": "Durgun hâlde Zıt EMK olmadığı için akımı yalnızca küçük endüvi direnci sınırlar; reosta akımı düşürür."
+    },
+    {
+      "statement": "Kompunt motorda dönüş yönünü değiştirmek için yalnızca endüvi (A1-A2) uçlarını ters çevirmek en doğru yöntemdir.",
+      "isTrue": true,
+      "explanation": "Bu sayede seri ve şönt sargıların birbirine göre manyetik yönü (eklemeli kompunt özelliği) bozulmaz."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "DC motorun üzerinde kolektör ve sargıların bulunduğu dönen kısmına ____ denir.",
+      "answer": "endüvi",
+      "acceptableAnswers": [
+        "Endüvi",
+        "rotor",
+        "Rotor"
+      ],
+      "hint": "Endüktörün içindeki dönen kısımdır.",
+      "explanation": "Endüvi sargıları kolektör ve fırçalar üzerinden beslenerek tork üretir."
+    },
+    {
+      "prompt": "Endüvi sargı uçlarının bağlandığı, birbirinden yalıtılmış bakır dilimlerden oluşan dönen elemana ____ denir.",
+      "answer": "kolektör",
+      "acceptableAnswers": [
+        "Kolektör",
+        "komütatör",
+        "Komütatör"
+      ],
+      "hint": "Fırçaların sürtündüğü bakır silindirdir.",
+      "explanation": "Kolektör mekanik doğrultma/akım yönü değiştirme görevini yapar."
+    },
+    {
+      "prompt": "Uyartım sargısı ince kesitli-çok sipirli olup endüviye paralel bağlanan DC motor tipine ____ motor denir.",
+      "answer": "şönt",
+      "acceptableAnswers": [
+        "Şönt"
+      ],
+      "hint": "E1-E2 uçları A1-A2'ye paraleldir.",
+      "explanation": "Şönt motor sabit/kararlı hız gerektiren uygulamalarda kullanılır."
+    },
+    {
+      "prompt": "Bir DC motorun dönüş yönünü değiştirmek için endüvi (A1-A2) veya uyartım uçlarından ____ ters çevrilmelidir.",
+      "answer": "yalnızca biri",
+      "acceptableAnswers": [
+        "sadece biri",
+        "biri",
+        "yalnız biri"
+      ],
+      "hint": "İkisi birden çevrilirse yön değişmez.",
+      "explanation": "Kuvvet yönü akım ve alanın çarpımına bağlı olduğundan yalnızca birinin yönü değiştirilmelidir."
+    },
+    {
+      "prompt": "Şönt DC motorda uyartım akısını azaltarak motoru nominal devrinin üzerine çıkarma yöntemine ____ zayıflatma denir.",
+      "answer": "alan",
+      "acceptableAnswers": [
+        "Alan",
+        "uyartım"
+      ],
+      "hint": "Manyetik alan akısı düşürülür.",
+      "explanation": "Alan zayıflatma ile devir sayısı anma devrinin üzerine çıkarılır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Endüktör",
+      "right": "Duran uyartım (stator) kısmı",
+      "hint": "Manyetik alan üretir"
+    },
+    {
+      "left": "Endüvi",
+      "right": "Kolektörlü dönen (rotor) kısmı",
+      "hint": "Mekanik tork üretir"
+    },
+    {
+      "left": "Şönt Motor",
+      "right": "Paralel uyartım, kararlı devir",
+      "hint": "E1-E2 // A1-A2"
+    },
+    {
+      "left": "Seri Motor",
+      "right": "Yüksek kalkış momenti, yüksüz çalışmaz",
+      "hint": "Vinç / Cer motoru"
+    },
+    {
+      "left": "Kompunt Motor",
+      "right": "Hem seri hem şönt uyartım sargılı",
+      "hint": "Karışık uyartım"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdaki DC motor tiplerinden hangisi yüksüz (boşta) çalıştırıldığında devir sayısı tehlikeli biçimde aşırı yükselir?",
+      "options": [
+        "Şönt DC motor",
+        "Seri DC motor",
+        "Yabancı uyartımlı DC motor",
+        "Sabit mıknatıslı küçük DC motor"
+      ],
+      "correctIndex": 1,
+      "explanation": "Seri motorda yük azalınca akım ve manyetik akı sıfıra yaklaşır; n ~ 1/Φ gereği hız aşırı yükselir."
+    },
+    {
+      "question": "Şönt uyartımlı bir DC motorun dönüş yönünü tersine çevirmek isteyen bir öğrenci klemens kutusunda hangi değişikliği yapmalıdır?",
+      "options": [
+        "Yalnızca endüvi (A1-A2) uçlarını yer değiştirmelidir",
+        "Kaynak (+) ve (-) kablolarını komple yer değiştirmelidir",
+        "Hem endüvi hem de şönt uyartım uçlarını birlikte yer değiştirmelidir",
+        "Yol verme reostasını devreden çıkarmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sadece endüvi veya sadece uyartım uçları terslenmelidir; ikisi birden terslenirse yön değişmez."
+    },
+    {
+      "question": "DC motor çalışırken nominal devir sayısının ÜZERİNDE bir hız elde etmek için hangi hız ayar yöntemi uygulanır?",
+      "options": [
+        "Endüviye seri direnç bağlamak",
+        "Endüvi gerilimini yarıya düşürmek",
+        "Şönt uyartım akımını (manyetik akıyı) azaltmak (alan zayıflatma)",
+        "Motor miline mekanik fren sıkmak"
+      ],
+      "correctIndex": 2,
+      "explanation": "n ≈ (U - Ia·Ra) / (k·Φ) olduğundan uyartım akısı Φ azaltıldığında devir sayısı artar."
+    },
+    {
+      "question": "DC motorlarda kolektör ve fırça mekanizmasının temel görevi nedir?",
+      "options": [
+        "Dönen endüvi sargılarına akım aktarmak ve her yarım turda akım yönünü çevirerek tek yönlü tork sağlamak",
+        "Motor gövdesini soğutmak",
+        "Şebeke frekansını 50 Hz yapmak",
+        "Rulmanları yağlamak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kolektör-fırça sistemi mekanik komütasyon yaparak sürekli aynı yönde dönme momenti oluşturur."
+    },
+    {
+      "question": "Bir DC motora yol verme reostası bağlanırken reostanın konumu ve başlangıç ayarı nasıl olmalıdır?",
+      "options": [
+        "Endüviye seri bağlanmalı ve kalkışta tüm direnci devrede (maksimum değerde) olmalıdır",
+        "Uyartıma paralel bağlanmalı ve sıfır dirençte olmalıdır",
+        "Endüviye paralel bağlanmalıdır",
+        "Şönt sargıya seri bağlanmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kalkışta Zıt EMK sıfır olduğu için reosta endüviye seri ve maksimum dirençte başlar, motor hızlandıkça sıfırlanır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Yol verme reostalı bir şönt DC motoru güvenli çalıştırma adımlarını sıralayınız.",
+      "items": [
+        "Yol verme reostasını maksimum direnç konumuna, alan reostasını minimum direnç (tam uyartım) konumuna getir.",
+        "DC güç kaynağını açarak şönt uyartımın tam akı oluşturmasını ve endüvinin sınırlı akımla kalkmasını sağla.",
+        "Motor hızlandıkça yol verme reostasını kademeli olarak sıfıra indir.",
+        "Gerekirse alan veya sürücü üzerinden çalışma devrini ayarla."
+      ],
+      "explanation": "Tam uyartım + maksimum yol verme direnciyle kalkış yapılır, hız arttıkça yol verme direnci devreden çıkarılır."
+    },
+    {
+      "prompt": "Kompunt bir DC motorun dönüş yönünü değiştirme adımlarını sıraya diziniz.",
+      "items": [
+        "Motorun enerjisini kes ve milin tamamen durmasını bekle.",
+        "Klemens kutusunu açarak endüvi uçlarını (A1 ve A2) tespit et.",
+        "Seri (D1-D2) ve şönt (E1-E2) uçlarına dokunmadan yalnızca A1 ve A2 uçlarını yer değiştir.",
+        "Klemensi kapatıp enerji vererek yeni dönüş yönünü doğrula."
+      ],
+      "explanation": "Enerji kesme -> A1-A2 tespiti -> Yalnızca endüvi tersleme -> Test sırası izlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Yön Değiştirmeye Çalışırken Aynı Yönde Dönen Şönt Motor",
+      "scenario": "Atölyede bir öğrenci şönt DC motorun ters yönde dönmesini sağlamak için DC güç kaynağından gelen (+) ve (-) ana besleme kablolarını yer değiştirmiştir. Ancak enerji verdiğinde motorun yine aynı yönde döndüğünü görüp şaşırmıştır.",
+      "question": "Motorun yönünün değişmeme sebebi nedir?",
+      "options": [
+        "Ana kaynak uçları terslendiğinde hem endüvi hem de şönt uyartım akımı aynı anda ters yönlü olmuştur; yön değiştirmek için yalnızca endüvi (A1-A2) uçları yer değiştirilmelidir",
+        "DC motorlar sadece tek yönde döner",
+        "Fırçalar ters takılmıştır",
+        "Motor seri bağlıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "F = B·I·L olduğundan hem B (uyartım) hem I (endüvi) aynı anda işaret değiştirirse kuvvet yönü değişmez."
+    },
+    {
+      "title": "Uyartım Kablosu Kopan Şönt Motorun Aşırı Hızlanması",
+      "scenario": "Çalışmakta olan yüksüz bir şönt DC motorun klemensindeki ince E1 uyartım kablosu gevşeyip yerinden çıkmıştır. Motorun devri bir anda aşırı yükselmiş ve aşırı akım rölesi devreyi kesmiştir.",
+      "question": "Uyartım devresi açıldığında şönt motor neden aşırı hızlanmıştır?",
+      "options": [
+        "Uyartım akımı kesilince manyetik akı (Φ) artık mıknatıslık seviyesine düşmüş ve n ~ 1/Φ bağıntısı gereği devir tehlikeli biçimde fırlamıştır",
+        "Endüvi direnci sıfırlanmıştır",
+        "Kolektör dilimleri erimiştir",
+        "Zıt EMK iki katına çıkmıştır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Şönt motorda uyartım kesilirse akı çok küçülür ve Zıt EMK düştüğü için endüvi yüksek akım çekerek tehlikeli aşırı hıza ulaşır."
+    }
+  ]
+}

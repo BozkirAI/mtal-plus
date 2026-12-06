@@ -1,0 +1,309 @@
+{
+  "id": "12-elektrik-elektronik-pano-projeleri-cizimi-u3",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Pano Projeleri Çizimi",
+  "subjectSlug": "pano-projeleri-cizimi",
+  "branches": [
+    "elektrik-tesisatlari-ve-dagitim",
+    "endustriyel-bakim-onarim"
+  ],
+  "unitNumber": 3,
+  "title": "Kumanda Çizim Programında Eleman Yerleşimi ve Kablo Bağlantıları",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Pano Projeleri Çizimi 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/PANO PROJELERİ ÇİZİMİ_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "98-135",
+    "chapter": "3. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Güç Kaynağı, Sigorta, Kontaktör ve Aşırı Akım Rölesi Yerleşimi",
+      "coreIdea": "Çok hatlı şemada güç ve kumanda elemanları soldan sağa/yukarıdan aşağıya mantıksal enerji akışı sırasıyla yerleştirilir ve otomatik olarak IEC kodlarıyla numaralandırılır.",
+      "detailedExplanation": "Kumanda çizim programında eleman yerleştirme işlemi, sembol kütüphanesinden ilgili cihazın seçilip 4 mm ızgara üzerindeki uygun koordinata bırakılmasıyla yapılır. Güç devresi genellikle solda veya ilk sayfada dikey olarak çizilir: yukarıdan L1, L2, L3, N, PE bara/potansiyel hatları gelir; ardından sırasıyla Ana Şalter/Sigorta (-Q1 / -F1), Kontaktör Güç Kontakları (-K1: 1-2, 3-4, 5-6), Aşırı Akım (Termik) Rölesi (-F2: 1-2, 3-4, 5-6) ve Klemensler (-X1) üzerinden Üç Fazlı Motor (-M1) yerleştirilir. Kumanda devresinde ise 230 V AC veya 24 V DC Güç Kaynağı (-T1 / -G1), Kumanda Sigortası (-F3), Termik Röle 95-96 NC kontağı, Acil Stop ve Stop butonları (-S0, -S1), Start butonu (-S2) ve Mühürleme kontağı (-K1: 13-14) ile Kontaktör Bobini (-K1: A1-A2) yukarıdan aşağıya doğru hizalanır.",
+      "bulletPoints": [
+        "Güç devresinde eleman sırası: Şebeke/Sigorta -> Kontaktör Güç Kontakları -> Termik Röle -> Klemens -> Motor.",
+        "Her sembol yerleştirildiğinde açılan Özellikler penceresinden cihaz etiketi (DT) ve pin numaraları doğrulanır.",
+        "Kontaktör bobinine (A1-A2) verilen isim (-K1), güç ve yardımcı kontaklarına da (-K1) aynı şekilde verilmelidir.",
+        "Aşırı akım rölesinin güç kısmı (1-2, 3-4, 5-6) güç devresine, 95-96 NC kontağı kumanda devresine konur.",
+        "Butonların NC (1-2) ve NO (3-4) kontak numaraları IEC standardına uygun atanır."
+      ],
+      "examTip": "Kumanda devresinde aynı kontaktöre ait bobin, güç kontakları ve yardımcı kontakların birbirini tanıması için tümüne aynı cihaz etiketinin (ör. -K1) verilmesi gerektiğini unutma!",
+      "commonMistakes": [
+        "Güç devresindeki kontaktöre -K1, kumanda devresindeki bobinine -K2 adını verip birbirinden bağımsız iki cihaz oluşturmak.",
+        "Termik rölenin 95-96 NC kontağı yerine 97-98 NO kontağını kumanda bobini önüne seri bağlamak."
+      ],
+      "realWorldExample": "Programda önce güç sayfasına -Q1 sigorta, -K1 üçlü güç kontağı, -F2 termik güç elemanı ve -M1 motor dikey hizada konur; bağlantı hatları iki nokta hizalandığında program tarafından otomatik çizilir.",
+      "textDiagram": "  L1  L2  L3                      L1 (Kumanda)     N\n   |   |   |                       |               |\n  [Q1 Sigorta]                    [F3]             |\n   |   |   |                       |               |\n  [K1 Guc Kont.]                  [F2: 95-96 NC]   |\n   |   |   |                       |               |\n  [F2 Termik]                     [S1 Stop]        |\n   |   |   |                       |               |\n  [X1 Klemens]                    [S2 Start]--[K1:13-14]\n   |   |   |                       |               |\n   U1  V1  W1                     [K1 A1 ------ A2]+\n    [M1 Motor]"
+    },
+    {
+      "heading": "Motorlar, Butonlar, Klemens Yerleşimi ve Numaralandırma",
+      "coreIdea": "Pano içi ve pano dışı (saha) elemanlar arasındaki tüm bağlantılar numaralandırılmış Klemens grupları (-X1, -X2) üzerinden geçirilir.",
+      "detailedExplanation": "Gerçek bir pano imalatında motorlar, saha butonları, sınır anahtarları ve sensörler pano içindeki kontaktörlere doğrudan bağlanmaz; araya mutlaka ray klemensler (-X1 güç klemensi, -X2 kumanda klemensi) konur. Şemada motorun (-M1) veya saha butonunun önüne klemens sembolü yerleştirildiğinde program bunu otomatik olarak '-X1:1, -X1:2, -X1:3, -X1:PE' şeklinde numaralandırır. Üç fazlı asenkron motor sembolü yerleştirilirken U1-V1-W1 ve PE bağlantı uçları doğrulanır; PE (koruma toprağı) bağlantısı sarı-yeşil klemensle gösterilir. Klemens numaralandırma aracı sayesinde tüm klemens sırası yeniden düzenlenebilir, köprülenmiş klemensler (ör. ortak +24 V veya nötr dağıtım klemensleri) tek tıkla tanımlanabilir.",
+      "bulletPoints": [
+        "Pano dışına çıkan her kablo (motor, saha butonu, sensör) mutlaka klemens (-X1, -X2) üzerinden geçmelidir.",
+        "Güç klemensleri (-X1) ve kumanda klemensleri (-X2) ayrı gruplar hâlinde numaralandırılır.",
+        "Motor bağlantısında U1, V1, W1 uçlarının yanında PE topraklama klemensi de mutlaka yer alır.",
+        "Aynı potansiyeli dağıtan yan yana klemensler şemada 'köprü' sembolüyle birleştirilir.",
+        "Programın otomatik klemens numaralandırma aracı klemens sırasını hatasız düzenler."
+      ],
+      "examTip": "Pano içi ile pano dışı (saha) bağlantılarının ayrım noktasının 'Klemensler (-X1, -X2)' olduğunu ve motorun topraklama ucunun da (PE) klemense bağlandığını unutma!",
+      "commonMistakes": [
+        "Motor veya saha limit anahtarını arada klemens sembolü olmadan doğrudan kontaktöre bağlamak.",
+        "Üç fazlı motorda L1-L2-L3 bağlayıp PE topraklama bağlantısını şemada çizmemek."
+      ],
+      "realWorldExample": "Motor devresinde -F2 termik rölesi ile -M1 motoru arasına 4 adet klemens (-X1:1, 2, 3 ve PE) yerleştirilir; böylece Klemens Çizelgesi raporunda motorun hangi klemenslere bağlanacağı net olarak çıkar.",
+      "textDiagram": "  [F2 Termik: 2T1, 4T2, 6T3]     (PE Toprak Bara)\n         |     |     |                  |\n  ======[X1:1][X1:2][X1:3]============[X1:PE]====== (Pano Siniri)\n         |     |     |                  |\n        U1    V1    W1                 PE\n             [ M1: 3~ Motor ]"
+    },
+    {
+      "heading": "Kablolama, Tel Numaralandırma, Kesilme Noktaları ve Ek Yapma",
+      "coreIdea": "Çok sayfalı projelerde sayfa dışına devam eden hatlar Kesilme Noktaları (Interruption Points) ile bağlanır; kablo tanımlamaları ve T-düğüm noktaları bağlantı yönünü netleştirir.",
+      "detailedExplanation": "Kumanda çizim programında iki eleman aynı dikey veya yatay eksende yerleştirildiğinde bağlantı çizgisi otomatik oluşur; köşeli bağlantılarda ise açı/köşe elemanları ve akım yönünü gösteren T-düğümleri (T-Node) kullanılır. İki telin birbiriyle bağlantılı olduğu kesişimde mutlaka bağlantı noktası (nokta sembolü) bulunmalıdır; nokta yoksa teller elektriksel olarak birbirinin üzerinden atlıyor demektir. Birden fazla kabloyu tek bir çok damarlı kabloda toplamak için Kablo Tanım Çizgisi (Cable Definition Line) hatların üzerinden geçirilir (ör. -W1: 4×2,5 mm²). Devre tek sayfaya sığmadığında veya güç hattı 1. sayfadan 2. sayfaya devam ettiğinde Kesilme Noktaları (Interruption Points / Sayfalar Arası Oklar) kullanılır: 1. sayfadaki L1 hattının ucuna 'L1' adlı kesilme noktası konur, 2. sayfadaki başlangıca da 'L1' konduğunda program iki sayfayı elektriksel olarak birleştirir ve otomatik referans (ör. -> 2.1) yazar.",
+      "bulletPoints": [
+        "Kesişen iki telde bağlantı varsa nokta (T-düğüm) konur; nokta yoksa teller birbirine bağlı değildir.",
+        "Kablo tanım çizgisi (ör. -W1: 4G1,5 mm²) birden çok tekil hattı tek bir fiziksel kablo altında gruplar.",
+        "Kesilme noktaları (Interruption Points) enerji ve sinyal hatlarını sayfalar arasında kesintisiz taşır.",
+        "T-düğüm noktaları akımın hangi yöne öncelikli aktığını ve tel numaralandırma sırasını belirler.",
+        "Otomatik tel numaralandırma (Wire Numbering) her bağlantı segmentine benzersiz numara atar."
+      ],
+      "examTip": "Sayfalar arasında L1, L2, L3 veya +24 V gibi hatları birbirine bağlamak için kullanılan elemanın 'Kesilme Noktası (Interruption Point)' olduğunu kesinlikle unutma!",
+      "commonMistakes": [
+        "Sayfalar arası geçişte sadece basit metinle 'L1' yazıp Kesilme Noktası sembolü koymamak (program bağlantıyı devam ettirmez).",
+        "Kablo tanım çizgisini telin üzerinden geçirmeyi unutup Kablo Çizelgesi raporunun boş çıkmasına yol açmak."
+      ],
+      "realWorldExample": "1. sayfadaki ana sigorta çıkışındaki L1, L2, L3 hatlarına kesilme noktaları konur; 2. ve 3. sayfalardaki motor devrelerinin üstüne aynı isimli kesilme noktaları yerleştirilerek baralar tüm sayfalara dağıtılır.",
+      "textDiagram": "  Sayfa 1:  ---(L1)---> [Kesilme Noktasi: L1 -> /2.0]\n\n  Sayfa 2:  [Kesilme Noktasi: L1 <- /1.8] ---> (L1 Barasi)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Cihaz Etiketi (Device Tag / DT)",
+      "definition": "Şemadaki her elemana verilen benzersiz tanımlama kodu (ör. -K1, -F2, -M1, -X1); bobin ve kontakları eşleştirir."
+    },
+    {
+      "term": "Kesilme Noktası (Interruption Point)",
+      "definition": "Elektriksel hatların bir sayfadan başka bir sayfaya veya sayfanın diğer ucuna sanal olarak kesintisiz aktarılmasını sağlayan sembol."
+    },
+    {
+      "term": "Kablo Tanım Çizgisi",
+      "definition": "Şemada yan yana giden birden fazla iletkenin tek bir çok damarlı fiziksel kablo (ör. -W1 4×2,5 mm²) olduğunu belirten çizgi."
+    },
+    {
+      "term": "T-Düğüm Noktası",
+      "definition": "İki hattın birleştiği kavşakta elektriksel bağlantıyı ve tel numaralandırma/akım yönünü belirleyen bağlantı noktası."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Pano içi kontaktör/termik röle ile pano dışındaki motor/sensör arasına mutlaka hangi eleman yerleştirilir?",
+      "back": "Klemens grubu (-X1, -X2).",
+      "hint": "Pano sınırı",
+      "tag": "Klemens"
+    },
+    {
+      "front": "1. sayfadaki L1, L2, L3 faz hatlarını 2. sayfaya elektriksel olarak devam ettirmek için hangi sembol kullanılır?",
+      "back": "Kesilme Noktası (Interruption Point) sembolü.",
+      "hint": "Sayfalar arası bağlantı oku",
+      "tag": "Bağlantı"
+    },
+    {
+      "front": "Üç fazlı motorun şemada U1-V1-W1 hatlarını tek bir 4×2,5 mm² kablo olarak raporlamak için ne eklenir?",
+      "back": "Hatların üzerinden geçirilen Kablo Tanım Çizgisi (ör. -W1, 4G2,5 mm²).",
+      "hint": "Kablo çizelgesi için şart",
+      "tag": "Kablo"
+    },
+    {
+      "front": "Şemada birbirini dik kesen iki telin ortasında bağlantı noktası (düğüm) yoksa bu ne anlama gelir?",
+      "back": "İki tel elektriksel olarak birbirine bağlı değildir, sadece birbirinin üzerinden atlamaktadır.",
+      "hint": "Bağlantı vs Atlama",
+      "tag": "Şema"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Pano dışındaki bir motora giden kablolar klemens (-X1) kullanılmadan doğrudan kontaktör vidalarına bağlanmalıdır.",
+      "isTrue": false,
+      "explanation": "Saha bağlantıları bakım ve montaj kolaylığı için mutlaka klemens grupları üzerinden geçirilir."
+    },
+    {
+      "statement": "Kesilme noktaları (Interruption Points), güç ve kumanda hatlarının farklı şema sayfaları arasında elektriksel olarak devam etmesini sağlar.",
+      "isTrue": true,
+      "explanation": "Aynı ada sahip kesilme noktaları sayfalar arası otomatik referans ve bağlantı kurar."
+    },
+    {
+      "statement": "Kablo tanım çizgisi eklenmeden çizilen tekil hatlar, Kablo Çizelgesi raporunda çok damarlı tek bir kablo olarak listelenir.",
+      "isTrue": false,
+      "explanation": "Programın bunları tek bir kablo (-W1) olarak tanıması için Kablo Tanım Çizgisi yerleştirilmelidir."
+    },
+    {
+      "statement": "Aşırı akım rölesinin güç devresindeki elemanıyla kumanda devresindeki 95-96 kontağına aynı cihaz etiketi (ör. -F2) verilmelidir.",
+      "isTrue": true,
+      "explanation": "Aynı cihaz etiketi programın iki sembolü tek bir fiziksel ürün olarak tanımasını sağlar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Pano içi elemanlarla saha cihazları arasındaki bağlantıların yapıldığı terminal grubuna ____ (-X) denir.",
+      "answer": "klemens",
+      "acceptableAnswers": [
+        "Klemens"
+      ],
+      "hint": "X1, X2 ile kodlanır.",
+      "explanation": "Klemensler pano içi ve dışı kablolamayı düzenli şekilde ayırır."
+    },
+    {
+      "prompt": "Bir şema sayfasından başka bir sayfaya faz veya besleme hattını aktarmak için ____ noktası sembolü kullanılır.",
+      "answer": "kesilme",
+      "acceptableAnswers": [
+        "Kesilme"
+      ],
+      "hint": "Interruption Point",
+      "explanation": "Kesilme noktaları çok sayfalı projelerde hat sürekliliğini sağlar."
+    },
+    {
+      "prompt": "Birden çok tekil bağlantı hattını tek bir çok damarlı kablo (-W1) altında toplamak için ____ tanım çizgisi kullanılır.",
+      "answer": "kablo",
+      "acceptableAnswers": [
+        "Kablo"
+      ],
+      "hint": "Kablo Çizelgesi raporunu besler.",
+      "explanation": "Kablo tanım çizgisi damar sayısı ve kesit bilgisini taşır."
+    },
+    {
+      "prompt": "Şemada bir kontaktörün bobini ile tüm kontaklarının aynı cihaza ait olduğunu belirtmek için ortak ____ etiketi (DT) verilir.",
+      "answer": "cihaz",
+      "acceptableAnswers": [
+        "Cihaz"
+      ],
+      "hint": "Örneğin -K1.",
+      "explanation": "Ortak cihaz etiketi çapraz referans ve malzeme listesi doğruluğu sağlar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Kesilme Noktası",
+      "right": "Sayfalar arası hat devamlılığı",
+      "hint": "L1 -> /2.0"
+    },
+    {
+      "left": "Kablo Tanım Çizgisi",
+      "right": "Çok damarlı kablo (-W1) tanımlama",
+      "hint": "4×2,5 mm²"
+    },
+    {
+      "left": "Klemens (-X1)",
+      "right": "Pano içi ile saha cihazı bağlantı sınırı",
+      "hint": "Ray klemens"
+    },
+    {
+      "left": "T-Düğüm Noktası",
+      "right": "Kesişen tellerde elektriksel ek ve yön",
+      "hint": "Bağlantı noktası"
+    },
+    {
+      "left": "Ortak Cihaz Etiketi",
+      "right": "Bobin ve kontakları tek cihazda eşleştirme",
+      "hint": "-K1"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir pano şemasında 1. sayfadaki 24 V DC besleme hattını 2. ve 3. sayfalara elektriksel bağlantıyı koparmadan taşımak için hangi sembol kullanılmalıdır?",
+      "options": [
+        "Kesilme Noktası (Interruption Point)",
+        "Klemens sembolü",
+        "Acil stop butonu",
+        "Termik röle"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kesilme noktaları aynı isimle farklı sayfalara yerleştirildiğinde hatları birbirine bağlar ve sayfa referansı üretir."
+    },
+    {
+      "question": "Şemada -X1 klemensinden -M1 motoruna giden 4 adet hattın (U1, V1, W1, PE) tek bir 4G2,5 mm² kablo olduğunu belirtmek için ne yapılır?",
+      "options": [
+        "Hatların üzerinden geçecek şekilde Kablo Tanım Çizgisi çizilir",
+        "Hatlar silinip tek çizgi bırakılır",
+        "Motora 4 ayrı sigorta konur",
+        "Kesilme noktası eklenir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kablo Tanım Çizgisi kestiği tüm bağlantı hatlarını tek bir kablo (-W1) içinde damar olarak gruplar."
+    },
+    {
+      "question": "Güç devresinde çizilen bir aşırı akım rölesinin (-F2) kumanda devresinde yer alan 95-96 NC kontağına hangi cihaz etiketi verilmelidir?",
+      "options": [
+        "-F2",
+        "-K1",
+        "-S1",
+        "-M1"
+      ],
+      "correctIndex": 0,
+      "explanation": "Aynı fiziksel elemana ait tüm parçalar (güç + kumanda kontakları) aynı cihaz etiketini (-F2) almalıdır."
+    },
+    {
+      "question": "Pano projesinde motorun ve saha butonlarının bağlanacağı klemenslerin numaralandırılması ve gruplanması hangi harf kodu altında yapılır?",
+      "options": [
+        "X (ör. -X1, -X2)",
+        "M",
+        "H",
+        "Q"
+      ],
+      "correctIndex": 0,
+      "explanation": "IEC standardında tüm klemens ve soket bağlantıları X harfi ile kodlanır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Çok hatlı güç devresi şemasında elemanların yukarıdan aşağıya doğru yerleşim sırasını diziniz.",
+      "items": [
+        "L1, L2, L3, PE potansiyel hatları veya kesilme noktaları",
+        "Ana güç sigortası / devre kesici (-Q1)",
+        "Kontaktör güç kontakları (-K1) ve aşırı akım rölesi (-F2)",
+        "Güç klemensleri (-X1) ve üç fazlı motor (-M1)"
+      ],
+      "explanation": "Enerji akışı yukarıdan aşağıya Şebeke -> Koruma -> Anahtarlama -> Klemens -> Yük sırasıyla çizilir."
+    },
+    {
+      "prompt": "Şemada bir motor kablosunu (-W1) tanımlama adımlarını sıraya koyunuz.",
+      "items": [
+        "Klemens (-X1) ile motor (-M1) arasındaki U1, V1, W1 ve PE bağlantı hatlarını çiz.",
+        "Kablo Tanım Çizgisi aracını seçip bu 4 hattın üzerinden geçir.",
+        "Açılan pencerede kablo adını (-W1), kesitini (4G2,5 mm²) ve tipini (NYM/NYY) gir.",
+        "Kablo Çizelgesi raporunu güncelleyerek kablonun listede çıktığını doğrula."
+      ],
+      "explanation": "Hat çizimi -> Kablo tanım çizgisi -> Kesit/tip girişi -> Rapor güncelleme sırası izlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Malzeme Listesinde Çift Sayılan Termik Röle",
+      "scenario": "Bir öğrenci güç devresindeki termik röleye '-F2', kumanda devresindeki 95-96 NC kontağına ise yanlışlıkla '-F3' cihaz adını vermiştir. Malzeme Listesi çıkarıldığında panoda 1 adet olması gereken termik röleden 2 adet göründüğü fark edilmiştir.",
+      "question": "Bu hatanın sebebi ve çözümü nedir?",
+      "options": [
+        "Farklı cihaz etiketleri verildiği için program iki ayrı ürün saymıştır; 95-96 kontağının etiketi de '-F2' yapılmalıdır",
+        "95-96 kontağı tamamen silinmelidir",
+        "Kablo tanım çizgisi eklenmelidir",
+        "Kesilme noktası konmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Güç ve kumanda parçaları aynı fiziksel cihaza aitse birebir aynı cihaz etiketine (-F2) sahip olmalıdır."
+    },
+    {
+      "title": "2. Sayfaya Geçmeyen Faz Hattı",
+      "scenario": "Öğrenci 1. sayfadaki L1 hattını 2. sayfaya taşımak için 1. sayfanın sağına metin kutusuyla 'L1' yazmış, 2. sayfanın soluna da metin kutusuyla 'L1' yazmıştır. Ancak tel numaralandırmada ve potansiyel takibinde 2. sayfada L1 hattının enerjisiz göründüğü anlaşılmıştır.",
+      "question": "Metin kutusu yerine hangi şematik eleman kullanılmalıydı?",
+      "options": [
+        "Kesilme Noktası (Interruption Point) sembolü kullanılmalı ve her iki tarafta aynı isim verilmelidir",
+        "Klemens sembolü",
+        "Kara Kutu",
+        "Yıldız-üçgen zaman rölesi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Düz metin yalnızca görsel yazıdır; elektriksel süreklilik için Kesilme Noktası sembolü şarttır."
+    }
+  ]
+}

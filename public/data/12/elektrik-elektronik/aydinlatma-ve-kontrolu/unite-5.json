@@ -1,0 +1,374 @@
+{
+  "id": "12-elektrik-elektronik-aydinlatma-ve-kontrolu-u5",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Aydınlatma ve Kontrolü",
+  "subjectSlug": "aydinlatma-ve-kontrolu",
+  "branches": [
+    "elektrik-tesisatlari-ve-dagitim"
+  ],
+  "unitNumber": 5,
+  "title": "LED Teknolojisinin Aydınlatmada Kullanımı",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Aydınlatma Ve Kontrolü 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/AYDINLATMA VE KONTROLÜ 11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "196-335",
+    "chapter": "5. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "LED'in Yapısı, Ön Direnç Hesabı ve Avantajları",
+      "coreIdea": "LED (Light Emitting Diode), doğru polarma altında anottan katoda akım geçtiğinde ışık yayan yarı iletken bir diyottur ve akım sınırlaması için ön direnç veya sabit akım sürücüsü gerektirir.",
+      "detailedExplanation": "LED (Işık Yayan Diyot), P-N ekleminden oluşan yarı iletken bir devre elemanıdır. Anot (+) ve Katot (-) uçlarına doğru polarma uygulandığında elektron-oyuk birleşmesi gerçekleşir ve yarı iletken malzemeye bağlı dalga boyunda ışık yayılır (örneğin kırmızı ~1,8-2,2 V, beyaz/mavi ~3,0-3,4 V iletim gerilimine sahiptir). Sabit gerilimli bir DC kaynakta LED'den aşırı akım geçip bozulmasını önlemek için devreye seri bir ön direnç bağlanır: R_ön = (U_kaynak - n · U_LED) / I_LED (burada n seri LED sayısıdır). LED'lerin geleneksel lambalara göre başlıca avantajları; yüksek etkinlik faktörü (lm/W), 30.000-50.000+ saat uzun ömür, darbe/titreşime dayanıklılık, anında tam parlaklıkta yanma, cıva gibi zehirli gaz içermeme ve sık aç-kapadan etkilenmemedir. Dezavantajları ise yüksek ortam/jonksiyon sıcaklığına duyarlı olmaları, kaliteli sürücü ve soğutucu gerektirmeleri nedeniyle ilk yatırım maliyetinin yüksek olması ve renk/akı gruplaması (binning) yapılmazsa ton farkı oluşabilmesidir.",
+      "bulletPoints": [
+        "LED doğru polarmada (Anot +, Katot -) ışık verir; ters polarmada akım geçirmez ve yüksek ters gerilimde bozulabilir.",
+        "Ön direnç formülü: R_ön = (U_kaynak - n · U_LED) / I_LED; direncin gücü P = I² · R ile kontrol edilir.",
+        "Beyaz ve mavi LED'lerin çalışma gerilimi genellikle 3,0–3,4 V aralığındadır.",
+        "LED'ler cıva içermez, mekanik titreşime dayanıklıdır ve milisaniyeler içinde tam parlaklığa ulaşır.",
+        "Yüksek sıcaklık LED'in ışık akısını ve ömrünü hızla düşürdüğü için soğutma tasarımı kritik öneme sahiptir."
+      ],
+      "examTip": "Ön direnç hesabında seri bağlı LED sayısı kadar LED gerilimini kaynak geriliminden düşmeyi unutma: R = (Vs - n·Vled) / Iled.",
+      "commonMistakes": [
+        "LED'i doğrudan 12 V aküye ön dirençsiz bağlayarak anında yakmak.",
+        "Direnç değerini doğru hesaplayıp direncin Watt gücünü (ör. 0,25 W vs 1 W) kontrol etmeden küçük direnç takıp yakmak."
+      ],
+      "realWorldExample": "12 V DC kaynakla seri bağlı 3 adet beyaz LED (her biri 3,2 V, 20 mA) çalıştırılacaksa: R_ön = (12 - 3×3,2) / 0,02 = 2,4 / 0,02 = 120 Ω standart ön direnç kullanılır.",
+      "textDiagram": "  (+12V) ---[ R_on = 120 Ω ]---[>|]---[>|]---[>|]--- (GND)\n                              3,2V   3,2V   3,2V   (I = 20 mA)"
+    },
+    {
+      "heading": "LED Lamba ve Armatür Çeşitleri",
+      "coreIdea": "LED teknolojisi; şerit LED'lerden rustik filament ampullere, T8 LED barlardan panel, spot, etanj ve yüksek güçlü projektörlere kadar tüm geleneksel formlarda üretilir.",
+      "detailedExplanation": "Aydınlatma uygulamalarının çeşitliliğine göre LED'ler farklı mekanik ve optik yapılarda paketlenir. Şerit LED'ler (LED Çipli Lambalar) esnek PCB üzerinde 12 V veya 24 V DC ile çalışan, belirli kesim noktalarından (genellikle her 3 LED'de bir) bölünebilen dekoratif ve gizli aydınlatma ürünleridir (3528, 5050, 2835 SMD kılıflarıyla). Akkor tipli LED ampuller ve dekoratif görünümlü LED Filament (Rustik) ampuller mevcut E27/E14 duylara doğrudan uyum sağlar. LED Bar (T8) lambalar eski floresan armatürlerin yerini alır (tek taraflı veya çift taraflı besleme tiplerine dikkat edilmelidir). LED Torch yüksek lümenli ampuller, Mum (Candle) lambalar avizeler için, GU10/MR16 LED Spotlar vurgu aydınlatması için, 60×60 cm LED Paneller ofis asma tavanları için, Etanj LED armatürler tozlu/ıslak otopark ve fabrikalar için, LED Projektörler ise dış cephe ve saha aydınlatması için kullanılır.",
+      "bulletPoints": [
+        "Şerit LED'ler 12 V veya 24 V sabit gerilimle çalışır ve yalnızca işaretli makas çizgilerinden kesilir.",
+        "LED Filament (Rustik) ampuller çubuk şeklindeki LED dizileriyle klasik Edison ampul estetiği sunar.",
+        "LED T8 bar lambalarda mevcut floresan armatürdeki starter ve manyetik balastın devre dışı bırakılması gerekir.",
+        "LED Panel armatürler difüzör ve ışık yönlendirme plakası (LGP) sayesinde kamaşmasız homojen ışık verir.",
+        "LED Projektör ve Etanj armatürler dış ortam şartlarına uygun yüksek IP koruma sınıfında üretilir."
+      ],
+      "examTip": "Klasik floresan armatüre LED T8 tüp takılırken eski starterin çıkarılıp (veya LED starter köprüsü takılıp) balast bağlantısının şemaya göre düzenlenmesi gerektiğini unutma.",
+      "commonMistakes": [
+        "12 V şerit LED'i doğrudan 230 V AC prize bağlamak.",
+        "Şerit LED'i bakır kesim pedleri dışından keserek o bölgedeki 3'lü LED grubunu bozmak."
+      ],
+      "realWorldExample": "Bir ofiste eski 4×18 W floresan armatürler sökülerek yerlerine 40 W'lık 60×60 cm LED paneller takıldığında hem %45 enerji tasarrufu hem de titreşimsiz homojen aydınlatma elde edilir.",
+      "textDiagram": "+--------------------+-------------------------------------+\n| LED URUN TIPI      | KULLANIM ALANI                      |\n+--------------------+-------------------------------------+\n| Serit LED (12/24V) | Gizli tavan, vitrin, tezgah alti    |\n| Filament / Ampul   | Ev/ofis E27-E14 mevcut duylar       |\n| LED Panel (60x60)  | Ofis, okul, hastane asma tavanlari  |\n| LED Etanj & Proj.  | Otopark, fabrika, dis cephe/saha    |\n+--------------------+-------------------------------------+"
+    },
+    {
+      "heading": "LED'lerde Isı Yönetimi ve PCB Modülleri (CEM, FR4, Alüminyum, Esnek)",
+      "coreIdea": "LED elektrik enerjisinin yaklaşık %20'sini ısıya dönüştürdüğü için ısının hızla uzaklaştırılması gerekir; bu amaçla alüminyum PCB ve uygun kesitli soğutucular kullanılır.",
+      "detailedExplanation": "LED'ler her ne kadar akkor lambalar kadar ısı yaymasa da harcadıkları elektrik enerjisinin yaklaşık %20'sini jonksiyon noktasında ısıya dönüştürür. Bu ısı ortamdan uzaklaştırılmazsa jonksiyon sıcaklığı (Tj) yükselir; sonuçta LED'in ışık akısı düşer, renk kayması yaşanır ve ömrü kısalır. Isının dağıtıldığı ilk katman Baskı Devre Kartı (PCB) dır. Aydınlatmada dört temel PCB türü kullanılır: 1) CEM (Kompozit Epoksi Malzeme): Düşük güçlü gösterge ve ekonomik LED'lerde kullanılır. 2) FR4 (Cam Elyaf Epoksi): Elektronik devrelerde yaygındır, termal iletkenliği sınırlıdır. 3) Alüminyum PCB (MCPCB - Metal Çekirdekli PCB): İletken bakır yolların altında ince dielektrik tabaka ve kalın alüminyum altlık bulunur; ısıyı hızla soğutucu bloğa aktardığı için Power LED ve yüksek güçlü armatürlerde standarttır. 4) Esnek (Flex) PCB: Şerit LED'lerde bükülebilir montaj sağlar. Yüksek güçlü LED modüllerinde Alüminyum PCB, termal macun veya termal ped kullanılarak kanatçıklı alüminyum soğutucu gövdeye sıkıca monte edilir.",
+      "bulletPoints": [
+        "LED'de oluşan ısının dağıtıldığı ilk bileşen PCB'dir; ardından alüminyum soğutucuya aktarılır.",
+        "Alüminyum PCB (MCPCB), yüksek termal iletkenliği sayesinde Power LED modüllerinde en çok tercih edilen karttır.",
+        "CEM ve FR4 PCB'ler düşük güçlü ve ekonomik uygulamalarda kullanılır; ısı iletimi alüminyumdan düşüktür.",
+        "Esnek PCB'ler bükülebilir şerit LED uygulamalarında kullanılır.",
+        "LED PCB ile soğutucu arasında hava boşluğu bırakmamak için termal macun veya termal çift taraflı bant kullanılır."
+      ],
+      "examTip": "Power LED ve yüksek güçlü armatürlerde ısıyı en iyi ileten PCB türünün 'Alüminyum PCB (MCPCB)' olduğunu ve montajda hava boşluğunu gidermek için termal macun/ped kullanıldığını unutma.",
+      "commonMistakes": [
+        "Yüksek güçlü Power LED'i soğutucusuz veya sadece ince plastik gövde üzerinde çalıştırıp birkaç saatte yakmak.",
+        "Soğutucu yüzeyi ile Alüminyum PCB arasında termal macun/ped kullanmadan vidalamak (mikro hava boşlukları ısı geçişini engeller)."
+      ],
+      "realWorldExample": "50 W'lık bir sokak armatüründe SMD/Power LED'ler 1,6 mm kalınlığında Alüminyum PCB üzerine dizilir, arka yüzeye termal macun sürülerek kanatçıklı döküm alüminyum gövdeye vidalanır.",
+      "textDiagram": "   [Power LED Cipi] -> [Lehim] -> [Bakir Yol] -> [Dielektrik]\n                                                      |\n                                                      v\n   [Ortam Havasi] <--- [Kanatcikli Sogutucu] <--- [Aluminyum Taban]"
+    },
+    {
+      "heading": "LED Modül Bağlantıları, Gerilim Düşümü ve Nitelik Kontrolleri (Binning)",
+      "coreIdea": "LED modülleri sabit akımda seri, sabit gerilimde paralel/karışık bağlanır; uzun şeritlerde gerilim düşümü önlenmeli ve renk/akı homojenliği için binning gruplaması yapılmalıdır.",
+      "detailedExplanation": "LED modüllerinin elektriksel bağlantısı sürücü tipine göre planlanır. Sabit akım (ör. 350 mA, 700 mA) uygulamalarında LED'ler seri bağlanır; her LED'den aynı akım geçer ve toplam gerilim LED gerilimlerinin toplamıdır (bir LED açık devre olursa seri kol söner). Sabit gerilim (12 V / 24 V) uygulamalarında ise ön dirençli 3'lü/6'lı gruplar birbirine paralel bağlanır. Şerit-lineer LED modüllerde kablo ve PCB bakır yollarının iç direnci nedeniyle uzun metrajlarda gerilim düşümü (voltage drop) meydana gelir; örneğin 5 metreden uzun tek taraftan beslenen 12 V şerit LED'in sonuna doğru ışık zayıflar ve renk sararır. Bunu önlemek için şerit en fazla 5 metrede bir paralel besleme hattıyla (çift taraflı veya ara beslemeli) güçlendirilir ya da 24 V şerit tercih edilir. Ayrıca LED üretiminde aynı seriden çıkan çipler arasında küçük farklar olabileceği için nitelik kontrolü (Binning) yapılır: Renk gruplama (Kelvin/MacAdam adımları), Işık Akısı gruplama (lümen), Gerilim gruplama (Vf) ve Sıcaklık gruplama ile aynı armatürdeki LED'lerin birebir aynı tonda ve parlaklıkta yanması sağlanır.",
+      "bulletPoints": [
+        "Seri bağlantıda akım sabit kalır, gerilim toplanır; sabit akım sürücülerde kullanılır.",
+        "Paralel bağlantıda gerilim sabit kalır, akımlar toplanır; sabit gerilim (12/24 V) şeritlerde kullanılır.",
+        "Uzun şerit LED'lerde gerilim düşümünü önlemek için 5 m'den uzun hatlar uçtan ve ortadan paralel beslenir.",
+        "24 V şerit LED'ler aynı güçte 12 V şeritlere göre yarı akım çektiği için gerilim düşümüne daha az maruz kalır.",
+        "Binning (gruplama): Renk, ışık akısı, ileri gerilim (Vf) ve sıcaklık açısından homojen LED seçimi sağlar."
+      ],
+      "examTip": "10 metrelik 12 V şerit LED tek uçtan beslenirse sonlara doğru ışık zayıflar (gerilim düşümü); çözüm olarak şeridi 5'er metrelik paralel kollar hâlinde ayrı kablolarla beslemek gerekir.",
+      "commonMistakes": [
+        "İki adet 5 metrelik 12 V şerit LED'i uç uca lehimleyip tek bir güç kablosuyla 10 metre boyunca beslemek.",
+        "Farklı bin (renk grubu) kodlu LED modüllerini aynı tavan havuzuna yan yana takarak renk tonu farkı oluşturmak."
+      ],
+      "realWorldExample": "Bir mağaza vitrininde 12 metre gizli tavan aydınlatması yapılacaksa 24 V şerit LED seçilir ve sürücüden çıkan 2×1,5 mm² ana hattan her 5 metrede bir paralel besleme T-ek yapılır.",
+      "textDiagram": "  YANLIS (Tek Uctan 10m): [Surucu]=====[5m Parlak]=====[5m Sonuk]\n\n  DOGRU (Paralel Besleme): [Surucu]--+---[5m Parlak]\n                                     |\n                                     +---[5m Parlak]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "LED (Işık Yayan Diyot)",
+      "definition": "Doğru polarma altında anottan katoda akım geçtiğinde elektrolüminesan etkiyle ışık yayan yarı iletken devre elemanı."
+    },
+    {
+      "term": "Ön Direnç",
+      "definition": "Sabit gerilimli DC devrede LED'in üzerinden aşırı akım geçip bozulmasını önlemek amacıyla seri bağlanan akım sınırlama direnci."
+    },
+    {
+      "term": "Alüminyum PCB (MCPCB)",
+      "definition": "Yüksek termal iletkenliği sayesinde Power LED'lerin ürettiği ısıyı hızla soğutucuya aktaran metal çekirdekli baskı devre kartı."
+    },
+    {
+      "term": "Gerilim Düşümü (Voltage Drop)",
+      "definition": "Uzun şerit LED veya ince kesitli kablolarda iletken direnci nedeniyle hat sonuna doğru gerilimin ve ışık parlaklığının azalması."
+    },
+    {
+      "term": "Binning (Nitelik Gruplama)",
+      "definition": "Üretilen LED çiplerinin renk sıcaklığı, ışık akısı ve çalışma gerilimi bakımından homojen gruplara ayrılması işlemi."
+    },
+    {
+      "term": "LED Filament (Rustik)",
+      "definition": "Klasik akkor ampul görünümünü koruyarak çubuk LED dizileriyle yüksek verim sağlayan dekoratif LED ampul."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "12 V DC kaynakta, çalışma gerilimi 3 V ve akımı 20 mA olan tek bir LED için ön direnç değeri kaç Ohm olmalıdır?",
+      "back": "R_ön = (12 - 3) / 0,020 = 9 / 0,02 = 450 Ω (standart 470 Ω kullanılır).",
+      "hint": "R = (Vs - Vled) / Iled",
+      "tag": "Hesaplama"
+    },
+    {
+      "front": "Yüksek güçlü Power LED modüllerinde ısıyı en iyi uzaklaştıran PCB türü hangisidir?",
+      "back": "Alüminyum PCB (Metal Çekirdekli PCB / MCPCB).",
+      "hint": "CEM ve FR4'ten çok daha iletkendir",
+      "tag": "Isı Yönetimi"
+    },
+    {
+      "front": "10 metrelik 12 V şerit LED tek taraftan beslenirse neden uç kısma doğru sönük yanar?",
+      "back": "Şerit üzerindeki ince bakır yolların direnci nedeniyle hat boyunca gerilim düşümü oluşur.",
+      "hint": "5 metrede bir paralel besleme gerekir",
+      "tag": "Bağlantı"
+    },
+    {
+      "front": "Aynı armatürdeki LED'lerin farklı renk tonlarında yanmaması için üretimde yapılan gruplama işlemine ne denir?",
+      "back": "Binning (Nitelik / Renk ve Işık Akısı Gruplaması).",
+      "hint": "Renk, akı, gerilim, sıcaklık gruplama",
+      "tag": "Kalite"
+    },
+    {
+      "front": "LED'ler elektrik enerjisinin yaklaşık yüzde kaçını ısıya dönüştürür?",
+      "back": "Yaklaşık %20'sini ısıya dönüştürür (bu ısı PCB ve soğutucuyla atılmazsa ömür kısalır).",
+      "hint": "Akkora göre az ama kritik",
+      "tag": "Isı"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "LED'ler ters polarma altında (Anot -, Katot +) bağlandığında da aynı parlaklıkta ışık verir.",
+      "isTrue": false,
+      "explanation": "LED bir diyottur; yalnızca doğru polarmada (Anot +, Katot -) iletime geçip ışık verir."
+    },
+    {
+      "statement": "Alüminyum PCB, FR4 ve CEM kartlara göre ısıyı çok daha iyi ilettiği için yüksek güçlü LED armatürlerde tercih edilir.",
+      "isTrue": true,
+      "explanation": "Metal çekirdekli alüminyum taban ısıyı hızla soğutucu gövdeye aktarır."
+    },
+    {
+      "statement": "24 V şerit LED'ler aynı güçteki 12 V şerit LED'lere göre iki kat daha fazla akım çeker.",
+      "isTrue": false,
+      "explanation": "P = V · I olduğundan gerilim 2 katına (24 V) çıktığında aynı güç için çekilen akım yarıya düşer ve gerilim düşümü azalır."
+    },
+    {
+      "statement": "Şerit LED'ler yalnızca bakır pedlerin bulunduğu işaretli kesim noktalarından kesilmelidir.",
+      "isTrue": true,
+      "explanation": "İşaretli kesim çizgileri dışından kesilirse seri/paralel grup devresi bozulur ve o bölüm yanmaz."
+    },
+    {
+      "statement": "LED modülü ile alüminyum soğutucu arasına termal macun veya termal ped konulması ısı transferini iyileştirir.",
+      "isTrue": true,
+      "explanation": "Termal macun/ped iki metal yüzey arasındaki mikroskobik hava boşluklarını doldurarak ısı iletimini artırır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Sabit gerilimli bir DC kaynakta LED'in aşırı akımdan yanmasını önlemek için devreye seri olarak ____ bağlanır.",
+      "answer": "ön direnç",
+      "acceptableAnswers": [
+        "Ön direnç",
+        "direnç",
+        "Direnç"
+      ],
+      "hint": "Akım sınırlama elemanıdır.",
+      "explanation": "Ön direnç kaynak geriliminin fazlasını üzerine alarak LED akımını nominal değerde tutar."
+    },
+    {
+      "prompt": "Power LED'lerin ürettiği ısının soğutucuya hızla aktarılması için genellikle ____ tabanlı PCB modülleri kullanılır.",
+      "answer": "alüminyum",
+      "acceptableAnswers": [
+        "Alüminyum",
+        "MCPCB"
+      ],
+      "hint": "Hafif ve yüksek ısı iletkenli metaldir.",
+      "explanation": "Alüminyum PCB (MCPCB) yüksek ısıl iletkenliğiyle LED jonksiyon sıcaklığını düşürür."
+    },
+    {
+      "prompt": "Uzun şerit LED hatlarının sonuna doğru ışığın zayıflamasına ____ düşümü denir.",
+      "answer": "gerilim",
+      "acceptableAnswers": [
+        "Gerilim",
+        "voltaj",
+        "Voltaj"
+      ],
+      "hint": "Kablo ve bakır yol direncinden kaynaklanır.",
+      "explanation": "Gerilim düşümünü önlemek için uzun şeritler 5 metrede bir paralel beslenir."
+    },
+    {
+      "prompt": "Aynı armatürde kullanılan LED'lerin renk ve parlaklık açısından homojen olması için yapılan sınıflandırmaya ____ (gruplama) denir.",
+      "answer": "binning",
+      "acceptableAnswers": [
+        "Binning",
+        "renk gruplama",
+        "nitelik kontrolü"
+      ],
+      "hint": "İngilizce kökenli teknik terimdir.",
+      "explanation": "Binning işlemi renk tonu ve ışık akısı farklarını ortadan kaldırır."
+    },
+    {
+      "prompt": "LED'in ışık yayabilmesi için anot ucuna ____, katot ucuna ise ____ gerilim uygulanmalıdır.",
+      "answer": "pozitif",
+      "acceptableAnswers": [
+        "artı",
+        "+"
+      ],
+      "hint": "Doğru polarma şartıdır.",
+      "explanation": "Diyotun doğru polarması Anot (+), Katot (-) bağlantısıyla sağlanır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Alüminyum PCB",
+      "right": "Power LED'ler için yüksek ısı iletimi",
+      "hint": "MCPCB"
+    },
+    {
+      "left": "Esnek (Flex) PCB",
+      "right": "Bükülebilir şerit LED uygulamaları",
+      "hint": "Kavisli yüzeyler"
+    },
+    {
+      "left": "Seri LED Bağlantısı",
+      "right": "Sabit akım sürücü, gerilimler toplanır",
+      "hint": "350/700 mA"
+    },
+    {
+      "left": "Paralel Besleme (5 m'de bir)",
+      "right": "Şerit LED'de gerilim düşümünü önleme",
+      "hint": "Uçların sönük yanmaması"
+    },
+    {
+      "left": "Termal Macun / Ped",
+      "right": "PCB ile soğutucu arası hava boşluğunu giderme",
+      "hint": "Isı transferi"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "9 V DC güç kaynağıyla seri bağlı 2 adet kırmızı LED (her biri 2 V, 20 mA) çalıştırılmak isteniyor. Devreye bağlanacak ön direnç kaç Ohm olmalıdır?",
+      "options": [
+        "100 Ω",
+        "250 Ω",
+        "350 Ω",
+        "450 Ω"
+      ],
+      "correctIndex": 1,
+      "explanation": "R_ön = (9 - 2×2) / 0,020 = 5 / 0,020 = 250 Ω bulunur."
+    },
+    {
+      "question": "Aşağıdaki PCB türlerinden hangisi yüksek güçlü Power LED armatürlerinde ısı yönetimi için en uygundur?",
+      "options": [
+        "CEM-1 kart",
+        "Alüminyum PCB (MCPCB)",
+        "Bakelit plaket",
+        "Kağıt fenolik PCB"
+      ],
+      "correctIndex": 1,
+      "explanation": "Alüminyum tabanlı PCB ısıyı hızlıca soğutucuya ileterek LED'in aşırı ısınmasını engeller."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi LED'lerin diğer ışık kaynaklarına göre avantajlarından biri değildir?",
+      "options": [
+        "Uzun kullanım ömrü ve yüksek etkinlik faktörü",
+        "Cıva içermemesi ve darbelere dayanıklı olması",
+        "Sık aç-kapa döngülerinden olumsuz etkilenmemesi",
+        "Soğutucu ve sürücü gerektirmeden doğrudan 230 V AC ile tek başına çalışması"
+      ],
+      "correctIndex": 3,
+      "explanation": "Tek bir LED çipi düşük DC gerilimle çalışır; şebekede kullanılabilmesi için sürücü devre ve yüksek güçlerde soğutucu gerekir."
+    },
+    {
+      "question": "12 V bir şerit LED rulosunun 10 metre boyunca tek uçtan seri olarak eklenip beslenmesi durumunda hangi sorun ortaya çıkar?",
+      "options": [
+        "Şeridin sonlarına doğru gerilim düşümü nedeniyle ışık azalır ve renk kayar",
+        "Şeridin sonundaki LED'ler başındakilerden 2 kat parlak yanar",
+        "Şerit AC gerilime dönüşür",
+        "Güç faktörü 1'in üzerine çıkar"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bakır yol direnci nedeniyle hat sonunda gerilim 12 V'un belirgin biçimde altına düşer ve parlaklık azalır."
+    },
+    {
+      "question": "LED üretim ve seçiminde 'Renk Gruplama, Işık Akısı Gruplama, Gerilim Gruplama' işlemleri hangi amaçla yapılır?",
+      "options": [
+        "Armatür içindeki LED'lerin aynı renk tonu ve parlaklıkta homojen çalışmasını sağlamak",
+        "LED'lerin ters polarmada yanmasını sağlamak",
+        "Şebeke frekansını 60 Hz'e çıkarmak",
+        "Armatürün IK darbe kodunu yükseltmek"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nitelik kontrolü (binning) aynı armatürde veya yan yana panellerde ton ve parlaklık farkı oluşmasını engeller."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Sabit gerilim kaynağıyla çalışacak bir LED devresinde ön direnç hesaplama ve kurma adımlarını sıraya diziniz.",
+      "items": [
+        "Güç kaynağı gerilimini (Vs), LED ileri gerilimini (Vled) ve çalışma akımını (Iled) belirle.",
+        "R_ön = (Vs - n·Vled) / Iled formülüyle direnç değerini hesapla ve en yakın standart değeri seç.",
+        "Direncin harcayacağı gücü (P = I²·R) hesaplayıp uygun Watt değerli direnç seç.",
+        "Direnci LED'lerle seri bağlayıp polariteye (Anot +, Katot -) dikkat ederek enerji ver."
+      ],
+      "explanation": "Parametre tespiti -> Ohm hesabı -> Güç hesabı -> Seri bağlantı sırası izlenir."
+    },
+    {
+      "prompt": "Yüksek güçlü bir Power LED modülünün soğutucuya montaj adımlarını sıralayınız.",
+      "items": [
+        "Alüminyum PCB ve soğutucu temas yüzeylerini toz ve yağdan temizle.",
+        "Temas yüzeyine ince ve eşit tabaka hâlinde termal macun sür (veya termal ped yapıştır).",
+        "Alüminyum PCB'yi soğutucu gövdeye vida deliklerinden boşluk kalmayacak şekilde sabitle.",
+        "Çalıştırma sonrası soğutucu ve PCB sıcaklığını termometre ile kontrol et."
+      ],
+      "explanation": "Temizlik -> Termal arayüz malzemesi -> Mekanik sabitleme -> Sıcaklık doğrulaması yapılır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "10 Metrelik Vitrin Şerit LED'inde Parlaklık Kaybı",
+      "scenario": "Bir mağaza vitrininde 2 adet 5 metrelik 12 V şerit LED uç uca lehimlenerek 10 metre hâline getirilmiş ve sadece başlangıç ucundan 12 V DC adaptöre bağlanmıştır. Vitrinin sağ tarafı çok parlak yanarken sol tarafı oldukça sönük kalmıştır.",
+      "question": "Bu sorunun nedeni nedir ve nasıl düzeltilmelidir?",
+      "options": [
+        "10 metre boyunca şerit bakır yollarında gerilim düşümü oluşmuştur; ikinci 5 metrelik şerit paralel ayrı bir kablo ile doğrudan adaptörden beslenmelidir",
+        "Şerit LED ters bağlanmıştır",
+        "Adaptör yerine 230 V AC verilmelidir",
+        "Şerit üzerine termal macun sürülmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "5 metreyi aşan şerit LED'ler uç uca seri değil, adaptörden çekilen kalın kesitli ana hattan 5'er metrelik paralel kollarla beslenmelidir."
+    },
+    {
+      "title": "Yanlış Montaj Sonrası Hızla Kararan Power LED Armatür",
+      "scenario": "Atölyede toplanan 30 W'lık bir Power LED projektörde LED'lerin bağlı olduğu Alüminyum PCB, alüminyum soğutucu gövdeye ortasından tek vidayla ve termal macunsuz tutturulmuştur. Bir hafta sonra LED'lerin ışık şiddetinin yarıya düştüğü görülmüştür.",
+      "question": "Erken ışık kaybının (lümen düşüşünün) temel sebebi nedir?",
+      "options": [
+        "PCB ile soğutucu arasında hava boşluğu kaldığı için ısı atılamamış ve yüksek jonksiyon sıcaklığı LED çiplerine zarar vermiştir",
+        "Güç kaynağı 24 V yerine 23 V vermiştir",
+        "Projektörün camı şeffaftır",
+        "Alüminyum PCB yerine FR4 kullanılsaydı daha soğuk çalışırdı"
+      ],
+      "correctIndex": 0,
+      "explanation": "Termal macunsuz ve tek vidalı montajda PCB soğutucuya tam temas etmez; biriken ısı LED fosfora ve çipe kalıcı zarar verir."
+    }
+  ]
+}

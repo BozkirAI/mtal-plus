@@ -1,0 +1,327 @@
+{
+  "id": "11-elektrik-elektronik-test-uygulamalari-u3",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Test Uygulamaları",
+  "subjectSlug": "test-uygulamalari",
+  "branches": [
+    "savunma-elektronik",
+    "haberlesme-sistemleri",
+    "endustriyel-bakim-onarim"
+  ],
+  "unitNumber": 3,
+  "title": "Çevre Koşulları Testleri",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Test Uygulamaları 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TEST UYGULAMALARI_11 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "114-228",
+    "chapter": "3. Öğrenme Birimi: Çevre Koşulları Testleri"
+  },
+  "summaryCards": [
+    {
+      "heading": "Çevre Koşulları Test Türleri ve İklimlendirme Kabinleri",
+      "coreIdea": "Elektronik ve savunma cihazlarının gerçek saha koşullarına dayanıklılığı; sıcaklık, nem, sıcaklık şoku, titreşim ve toz/su testleriyle iklimlendirme kabinlerinde doğrulanır.",
+      "detailedExplanation": "Savunma, haberleşme ve endüstriyel elektronik cihazlar kutup soğuklarından çöl sıcağına, yüksek nemden şiddetli titreşime kadar zorlu ortamlarda çalışmak zorundadır. Çevre koşulları testleri (ör. MIL-STD-810, IEC 60068) bu dayanımı üretim veya tasarım aşamasında doğrular. Başlıca testler: Yüksek Sıcaklık (çalışma ve depolama), Düşük Sıcaklık (soğukta çalıştırma), Nem / Sıcaklık-Nem Çevrimi (korozyon ve yoğuşma kontrolü), Sıcaklık Şoku (iki odalı veya asansörlü kabinde ürünün -40 °C ile +85 °C arasında saniyeler içinde geçişi; lehim çatlaklarını ve genleşme uyumsuzluğunu ortaya çıkarır), Titreşim ve Mekanik Şok testleridir. İklimlendirme kabinleri ısıtıcı rezistanslar, soğutma kompresörü/kaskad soğutma, nem üretici (buhar/su banyosu), sirkülasyon fanı ve PLC kontrol panelinden oluşur.",
+      "bulletPoints": [
+        "İklimlendirme kabinlerinde nem üretimi için kireçlenmeyi önlemek amacıyla mutlaka saf/deiyonize su kullanılır.",
+        "Sıcaklık şoku testi ani genleşme-büzülme yaratarak soğuk lehim ve PCB delaminasyonunu hızla ortaya çıkarır.",
+        "Kabin kapısı yüksek/düşük sıcaklıkta açılmadan önce ortam sıcaklığına yaklaşması beklenir (yanma/donma ve yoğuşma riski).",
+        "Kabin içindeki hava sirkülasyonunun engellenmemesi için ürünler raf kapasitesini aşmayacak ve birbirini kapatmayacak şekilde dizilir."
+      ],
+      "examTip": "İklimlendirme test kabinlerinin nemlendirme sisteminde musluk suyu kullanılırsa kireç rezistans ve nozulları tıkar; mutlaka saf/demineralize su kullanılmalıdır!",
+      "commonMistakes": [
+        "Test kabini içinde ürünlerin hava menfezlerini kapatacak şekilde sıkışık yerleştirilmesi.",
+        "Sıcaklık +85 °C veya -40 °C iken kabin kapısını korumasız el ile açmak."
+      ],
+      "realWorldExample": "Bir telsiz modülü -30 °C ile +70 °C arasında 100 çevrimlik sıcaklık şoku testine sokularak lehim bağlantılarının termal yorgunluğa dayandığı kanıtlanır.",
+      "textDiagram": "Çevre Testleri: [Yüksek/Düşük Sıcaklık] + [Nem Çevrimi] + [Sıcaklık Şoku] + [Titreşim/Şok] ──► [MIL-STD-810 / IEC 60068]"
+    },
+    {
+      "heading": "Ürün Yerleştirme, Isı Sensörleri ve Test Arayüz Yazılımı",
+      "coreIdea": "İklimlendirme kabinine yerleştirilen ürüne termokupl ısı sensörleri kapton bantla tutturulur, kablolar yan geçiş portundan çıkarılır ve test profili yazılımla kaydedilir.",
+      "detailedExplanation": "Test edilecek ürün kabin içine yerleştirilirken hava akışını bozmamak için kabin duvarlarından en az 5–10 cm içeride tutulur. Ürün üzerindeki kritik bileşenlerin (işlemci, güç modülü, kasa yüzeyi) gerçek sıcaklığını kabin hava sıcaklığından bağımsız izlemek için Termokupl (ör. K tipi veya T tipi) veya PT100 ısı sensörleri yüksek ısıya dayanıklı kapton (poliimid) bant veya termal yapıştırıcıyla ürün yüzeyine sabitlenir. Ürün test sırasında çalışacaksa (çalışma testi) besleme ve izleme kabloları kabin yanındaki sızdırmaz kablo geçiş deliğinden (porthole) dışarı alınıp köpük tapayla kapatılır. Kontrol arayüz yazılımına sıcaklık-nem-zaman profili (rampa ve bekleme/soak süreleri) girilir ve tüm test boyunca grafikler kayıt altına alınır.",
+      "bulletPoints": [
+        "Kablo geçiş portu (porthole) test sırasında hava ve nem kaçışını önlemek için silikon/sünger tapayla mutlaka kapatılmalıdır.",
+        "Termokupl sensörler ürün üzerine yüksek ısıya dayanıklı kapton bantla sabitlenir (normal plastik bant erir).",
+        "Isıl denge (soak) süresi: Ürünün iç sıcaklığının kabin ortam sıcaklığına ulaşması için gereken bekleme süresidir.",
+        "Test sonunda ürünler kabinden çıkarılmadan önce yoğuşma (terleme) oluşmaması için kontrollü olarak oda sıcaklığına getirilir."
+      ],
+      "examTip": "Kabin sıcaklığı -40 °C'den çıkarılan soğuk bir ürün hemen oda sıcaklığındaki nemli havayla temas ederse üzerinde su yoğuşması (terleme) oluşur ve kısa devre yapabilir!",
+      "commonMistakes": [
+        "Termokupl sensörünü standart PVC elektrik bandıyla yapıştırmak (+85 °C'de eriyip düşer).",
+        "Soğuk testten çıkan cihazı nemi kurumadan ve oda sıcaklığına dengelenmeden hemen enerjilendirmek."
+      ],
+      "realWorldExample": "İklimlendirme kabininde 24 saatlik nemli sıcaklık (+55 °C, %95 RH) çevrimi çalıştırılırken bilgisayar arayüzünden hem kabin sıcaklığı hem de ürün üzerindeki 4 adet K-tipi termokupl verisi kaydedilir.",
+      "textDiagram": "[Test Ürünü + K-Tipi Termokupl (Kapton Bant)] ──(Porthole Tapa)──► [Test Yazılımı & Güç Kaynağı] ──► [Sıcaklık-Nem Raporu]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "İklimlendirme Test Kabini",
+      "definition": "Ürünleri kontrollü yüksek/düşük sıcaklık ve bağıl nem profillerine maruz bırakarak çevre koşulları testlerinin yapıldığı kapalı test odası."
+    },
+    {
+      "term": "Sıcaklık Şoku Testi",
+      "definition": "Ürünün çok kısa sürede (saniyeler içinde) aşırı soğuk ve aşırı sıcak ortamlar arasında geçirilerek termal genleşme dayanımının test edilmesi."
+    },
+    {
+      "term": "Termokupl",
+      "definition": "Farklı iki metalin birleşim noktasında sıcaklıkla orantılı milivolt gerilim üreten, kabin testlerinde ürün yüzeyi sıcaklığını ölçen sensör."
+    },
+    {
+      "term": "Kapton (Poliimid) Bant",
+      "definition": "Çok düşük ve çok yüksek sıcaklıklara (-269 °C ile +260 °C+) dayanabilen, test sensörlerini sabitlemede kullanılan amber renkli bant."
+    },
+    {
+      "term": "Porthole (Kablo Geçiş Portu)",
+      "definition": "İklimlendirme kabini yan duvarında bulunan, test edilen ürüne enerji ve ölçüm kablosu geçirmeye yarayan yalıtımlı geçiş deliği."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "İklimlendirme test kabininin nemlendirme deposunda neden musluk suyu yerine saf/deiyonize su kullanılır?",
+      "back": "Musluk suyundaki kireç ve mineraller ısıtıcı rezistansları, nem sensörünü ve püskürtme nozullarını tıkayıp bozduğu için."
+    },
+    {
+      "front": "Termokupl ısı sensörleri ürün üzerine neden normal elektrik bandıyla değil kapton bantla yapıştırılır?",
+      "back": "Normal PVC bant yüksek sıcaklıkta erir ve düşük sıcaklıkta yapışkanlığını kaybeder; kapton bant aşırı sıcak-soğuk aralığına dayanır."
+    },
+    {
+      "front": "Sıcaklık şoku testi elektronik kartlarda hangi gizli üretim hatalarını hızla ortaya çıkarır?",
+      "back": "Soğuk lehimleri, zayıf BGA/SMD lehim bağlantılarını ve PCB katman ayrılmalarını (delaminasyon)."
+    },
+    {
+      "front": "Kabin yanındaki kablo geçiş deliği (porthole) test sırasında neden tapayla kapatılmalıdır?",
+      "back": "Kabin içindeki sıcak/soğuk havanın ve nemin dışarı kaçmasını, dış ortam havasının içeri girip yoğuşma yapmasını önlemek için."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "İklimlendirme test kabinlerinin nem ünitesine temiz şebeke (musluk) suyu doldurulması cihaz bakımı için yeterlidir.",
+      "isTrue": false,
+      "explanation": "Mutlaka saf (distile/deiyonize) su kullanılmalıdır; musluk suyu kireç ve arızaya yol açar."
+    },
+    {
+      "statement": "Test edilen ürünler kabin içinde hava dolaşımını engellemeyecek şekilde birbirinden ve duvarlardan aralıklı yerleştirilmelidir.",
+      "isTrue": true,
+      "explanation": "Düzgün hava sirkülasyonu tüm ürünlerin aynı sıcaklık ve neme maruz kalması için şarttır."
+    },
+    {
+      "statement": "Sıcaklık şoku testinde sıcaklık çok yavaş (saatte 1 °C) değiştirilir.",
+      "isTrue": false,
+      "explanation": "Sıcaklık şoku testinde ürün aşırı soğuk ve aşırı sıcak bölgeler arasında saniyeler içinde hızlıca geçirilir."
+    },
+    {
+      "statement": "Düşük sıcaklık testinden (-40 °C) çıkarılan bir ürün üzerindeki yoğun terleme (yoğuşma) kurumadan hemen enerjilendirilmemelidir.",
+      "isTrue": true,
+      "explanation": "Yoğuşan su damlacıkları kart üzerinde kısa devreye yol açar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "İklimlendirme test kabinlerinin nemlendirme sisteminde kireçlenmeyi önlemek için ____ (deiyonize) su kullanılır.",
+      "answer": "saf",
+      "acceptableAnswers": [
+        "saf",
+        "Saf",
+        "deiyonize",
+        "distile"
+      ],
+      "hint": "Kireçsiz arıtılmış su.",
+      "explanation": "Saf su nozul ve buhar jeneratörünü korur."
+    },
+    {
+      "prompt": "Ürün yüzeyine termokupl sensörlerini sabitlemek için yüksek ısıya dayanıklı ____ bant kullanılır.",
+      "answer": "kapton",
+      "acceptableAnswers": [
+        "kapton",
+        "Kapton",
+        "poliimid"
+      ],
+      "hint": "Amber renkli ısıya dayanıklı bant.",
+      "explanation": "Kapton bant aşırı sıcak ve soğukta tutuculuğunu korur."
+    },
+    {
+      "prompt": "Ürünün saniyeler içinde -40 °C ile +85 °C gibi iki aşırı sıcaklık arasında geçirildiği teste ____ şoku testi denir.",
+      "answer": "sıcaklık",
+      "acceptableAnswers": [
+        "sıcaklık",
+        "termal",
+        "Sıcaklık"
+      ],
+      "hint": "Ani termal değişim testi.",
+      "explanation": "Sıcaklık şoku termal genleşme stresini test eder."
+    },
+    {
+      "prompt": "Test kabini yan duvarından kabloların geçirildiği yalıtımlı deliğe kablo geçiş ____ (porthole) denir.",
+      "answer": "portu",
+      "acceptableAnswers": [
+        "portu",
+        "deliği",
+        "porthole"
+      ],
+      "hint": "Kabin yan geçiş açıklığı.",
+      "explanation": "Porthole test sırasında sünger/silikon tapayla kapatılır."
+    },
+    {
+      "prompt": "Savunma sanayi çevre koşulları testlerinde en yaygın referans alınan askerî standart ____ standardıdır.",
+      "answer": "MIL-STD-810",
+      "acceptableAnswers": [
+        "MIL-STD-810",
+        "mil-std-810",
+        "MIL STD 810"
+      ],
+      "hint": "810 numaralı askerî çevre testi standardı.",
+      "explanation": "MIL-STD-810 sıcaklık, nem, şok, titreşim gibi çevre testlerini tanımlar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Sıcaklık Şoku Testi",
+      "right": "Ani sıcak-soğuk geçişiyle lehim dayanımını ölçer",
+      "hint": "İki odalı/asansörlü kabin"
+    },
+    {
+      "left": "Saf (Deiyonize) Su",
+      "right": "Nem kabininde kireç oluşumunu önler",
+      "hint": "Nemlendirme deposu"
+    },
+    {
+      "left": "Kapton Bant",
+      "right": "Termokupl sensörünü ürün yüzeyine sabitler",
+      "hint": "Yüksek ısı bandı"
+    },
+    {
+      "left": "Porthole Tapası",
+      "right": "Kabin yan kablo geçişinden ısı/nem kaçağını önler",
+      "hint": "Sünger/silikon tıpa"
+    },
+    {
+      "left": "MIL-STD-810",
+      "right": "Askerî çevre koşulları test standardı",
+      "hint": "Sıcaklık, nem, titreşim"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "İklimlendirme test kabininin nemlendirme haznesine yanlışlıkla musluk suyu doldurulursa ne sorun ortaya çıkar?",
+      "options": [
+        "Test daha hızlı biter",
+        "Kireç ve mineral birikimi buhar jeneratörü rezistanslarını ve nem sensörünü bozar",
+        "Sıcaklık -100 °C'ye düşer",
+        "Kapton bant erir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nem kabinlerinde yalnızca saf/deiyonize su kullanılmalıdır."
+    },
+    {
+      "question": "Bir elektronik kart -40 °C düşük sıcaklık testinden hemen çıkarılıp nemli oda havasında enerjilendirilirse hangi risk oluşur?",
+      "options": [
+        "Kart daha hızlı çalışır",
+        "Soğuk yüzeyde yoğunlaşan nem (terleme) nedeniyle kısa devre ve korozyon oluşur",
+        "Termokupl kopar",
+        "Hipot değeri artar"
+      ],
+      "correctIndex": 1,
+      "explanation": "Soğuk yüzeyde havadaki nem anında yoğuşup su damlacıklarına dönüşür."
+    },
+    {
+      "question": "İklimlendirme kabininde ürünlerin raflara yerleştirilmesinde uyulması gereken temel kural nedir?",
+      "options": [
+        "Ürünler hava üfleme menfezlerinin önüne yaslanmalıdır",
+        "Hava sirkülasyonunun engellenmemesi için duvarlardan ve birbirinden aralıklı yerleştirilmelidir",
+        "Tüm ürünler üst üste yığılmalıdır",
+        "Kabin kapağı açık bırakılmalıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Düzgün hava akışı olmadan ürünlerin hepsi hedeflenen sıcaklığa ulaşamaz."
+    },
+    {
+      "question": "Test kabini içinde ürün sıcaklığını ölçen termokupl sensörünü sabitlemek için hangi bant kullanılmalıdır?",
+      "options": [
+        "Kâğıt maskeleme bandı",
+        "Kapton (poliimid) yüksek ısı bandı",
+        "PVC elektrik bandı",
+        "Çift taraflı köpük bant"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kapton bant geniş sıcaklık aralığında erimez ve kopmaz."
+    },
+    {
+      "question": "Çalışır vaziyette (enerjili) sıcaklık testi yapılırken ürün kabloları kabinden dışarı nasıl çıkarılır?",
+      "options": [
+        "Kabin kapağının contasının arasından sıkıştırılarak",
+        "Kabin yan duvarındaki kablo geçiş portundan (porthole) geçirilip port tapayla kapatılarak",
+        "Kabin sacı delinerek",
+        "Kablolar kablosuz yapılır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kapı contasından geçirilirse hem kablo ezilir hem de kapı sızdırmazlığı bozulur."
+    },
+    {
+      "question": "Sıcaklık şoku testinin temel amacı aşağıdakilerden hangisidir?",
+      "options": [
+        "Cihazın rengini ölçmek",
+        "Ani ve büyük sıcaklık değişimlerinin yarattığı termal genleşme stresine karşı lehim ve malzeme dayanımını test etmek",
+        "Kablo empedansını ölçmek",
+        "Toprak direncini düşürmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Farklı genleşme katsayılı malzemeler ani sıcaklık şokunda çatlak ve kopmaları ortaya çıkarır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "İklimlendirme test kabininde sıcaklık-nem testi hazırlık ve yürütme adımlarını sıraya diziniz.",
+      "items": [
+        "Kabin bakımını ve saf su seviyesini kontrol edip ürünleri hava akışını kesmeyecek şekilde yerleştirmek",
+        "Ürün üzerine termokupl sensörlerini kapton bantla sabitleyip kabloları porthole'dan geçirerek tapalamak",
+        "Test arayüz yazılımından sıcaklık-nem-zaman profilini girip testi başlatmak",
+        "Test bitiminde kabini oda sıcaklığına getirip verileri raporlamak"
+      ],
+      "explanation": "Kabin/ürün yerleşimi -> Sensör/kablo -> Yazılım profili -> Oda dengesi ve raporlama."
+    },
+    {
+      "prompt": "Bir sıcaklık çevrimindeki (ör. yüksek sıcaklık) tipik profil aşamalarını sıraya koyunuz.",
+      "items": [
+        "Oda sıcaklığından hedef yüksek sıcaklığa rampa (artış) aşaması",
+        "Ürünün iç sıcaklığının ortamla eşitlenmesi için bekleme (soak) aşaması",
+        "Hedef sıcaklıkta fonksiyonel çalışma/ölçüm aşaması",
+        "Kontrollü soğuma ile oda sıcaklığına dönüş aşaması"
+      ],
+      "explanation": "Rampa -> Soak (denge) -> Fonksiyonel ölçüm -> Oda sıcaklığına dönüş."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Sıcaklık Ölçmeyen Termokupl",
+      "scenario": "+85 °C yüksek sıcaklık testi sırasında test arayüz yazılımında 3 nolu ürün sensörünün sıcaklığının +85 °C yerine +65 °C'de kaldığı görülüyor. Test sonunda kabin açıldığında normal plastik elektrik bandıyla yapıştırılan termokupl ucunun eriyip ürün üzerinden düştüğü fark ediliyor.",
+      "question": "Bu test hatasını önlemek için ne yapılmalıydı?",
+      "options": [
+        "Termokupl sensörü yüksek sıcaklığa dayanıklı kapton (poliimid) bant ile sabitlenmeliydi",
+        "Kabin sıcaklığı düşürülmeliydi",
+        "Porthole açık bırakılmalıydı",
+        "Saf su yerine musluk suyu konmalıydı"
+      ],
+      "correctIndex": 0,
+      "explanation": "Standart PVC bant yüksek sıcaklıkta yapışkanını kaybeder; çevre testlerinde kapton bant kullanılır."
+    },
+    {
+      "title": "Kabin Kapısı Buzlanan Nem Testi",
+      "scenario": "Test operatörü -30 °C testini yürütürken yan taraftaki kablo geçiş portuna (porthole) yalıtım süngeri/tapası takmayı unutuyor. Kısa süre sonra kabin içinde yoğun karlanma/buzlanma olduğu ve kompresörün aşırı yüklendiği görülüyor.",
+      "question": "Buzlanmanın sebebi nedir?",
+      "options": [
+        "Açık kalan kablo geçiş deliğinden dışarıdaki nemli oda havası kabin içine girip soğuk yüzeylerde donmaktadır",
+        "Saf su kullanılmıştır",
+        "Kapton bant yapıştırılmıştır",
+        "Ürünler aralıklı konmuştur"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kablo geçiş portu mutlaka yalıtım tapasıyla sıkıca kapatılmalıdır."
+    }
+  ]
+}

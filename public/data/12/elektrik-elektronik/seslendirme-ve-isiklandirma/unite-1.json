@@ -1,0 +1,335 @@
+{
+  "id": "12-elektrik-elektronik-seslendirme-ve-isiklandirma-u1",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Seslendirme ve Işıklandırma",
+  "subjectSlug": "seslendirme-ve-isiklandirma",
+  "branches": [
+    "goruntu-ve-ses-sistemleri"
+  ],
+  "unitNumber": 1,
+  "title": "Amplifikatörler",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Seslendirme Ve Işıklandırma 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/SESLENDİRME VE IŞIKLANDIRMA_11-12 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "16-51",
+    "chapter": "1. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Amplifikatör Çalışma Modları (Köprü/Bridge, Paralel, Stereo)",
+      "coreIdea": "Güç amplifikatörleri kullanım ihtiyacına göre iki bağımsız kanallı Stereo, yüksek gerilim/güç için Köprü (Bridge) ve düşük empedanslı yüksek akım için Paralel modlarda çalıştırılır.",
+      "detailedExplanation": "Profesyonel seslendirme amplifikatörlerinin arka panelinde genellikle çalışma modunu seçen bir anahtar (Mode Switch) bulunur: 1) Stereo (Dual Channel) Mod: Sol (CH1) ve Sağ (CH2) kanallar birbirinden tamamen bağımsız iki ayrı giriş ve çıkış olarak çalışır. 2) Köprü (Bridge / Bridged Mono) Mod: İki kanal tek bir yüksek güçlü mono kanala dönüştürülür; CH1 girişi kullanılır, CH2 girişi faz terslenerek (180° ters) iki kanalın (+) çıkış uçları arasına tek hoparlör bağlanır. Bu sayede hoparlör üzerindeki gerilim genliği iki katına, teorik çıkış gücü ise 4 katına (genellikle 8 Ω yükte iki kanal toplamının ~2-3 katı) çıkar. 3) Paralel (Parallel Mono) Mod: CH1 giriş sinyali her iki kanalın güç katına da paralel uygulanır ve farklı alanlardaki hoparlörler tek kontrolle sürülür (çıktılar birleştirilmez).",
+      "bulletPoints": [
+        "Stereo modda CH1 ve CH2 bağımsız iki kanal olarak ayrı hoparlörleri sürer.",
+        "Köprü (Bridge) modda hoparlör iki kanalın (+) terminalleri arasına bağlanır; yüksek güç (ör. Subwoofer) elde edilir.",
+        "Bridge modda izin verilen minimum hoparlör empedansı genellikle 8 Ω'dur (4 Ω bağlanırsa aşırı akımdan koruma atar).",
+        "Paralel modda tek bir giriş sinyali aynı anda iki kanala dağıtılır.",
+        "Mod anahtarı kesinlikle amplifikatör kapalıyken değiştirilmelidir."
+      ],
+      "examTip": "Bridge (Köprü) modda hoparlörün (+) ve (-) çıkışlarına değil, CH1(+) ile CH2(+) çıkışları arasına bağlandığını ve yüksek güç elde edildiğini unutma!",
+      "commonMistakes": [
+        "Amplifikatör açıkken arka paneldeki Stereo/Bridge mod anahtarını değiştirmek (hoparlörlere DC/darbe gider).",
+        "Bridge modda 2 Ω veya 4 Ω düşük empedanslı hoparlör bağlayıp çıkış transistörlerini yakmak."
+      ],
+      "realWorldExample": "Bir konferans salonunda 1000 W RMS'lik 8 Ω pasif bir Subwoofer'ı sürmek için 2×500 W (4 Ω) bir stereo amplifikatör Bridge moda alınır ve subwoofer kablosu CH1(+) ile CH2(+) klemenslerine bağlanır.",
+      "textDiagram": "  STEREO MOD:  CH1(+)---[Hop1]---CH1(-)  |  CH2(+)---[Hop2]---CH2(-)\n  BRIDGE MOD:  CH1(+)------------[Tek Yuksek Guclu Hop (8Ω)]------------CH2(+)"
+    },
+    {
+      "heading": "Amplifikatör Çalışmasını Etkileyen Faktörler (Empedans, Sıcaklık, Distorsiyon)",
+      "coreIdea": "Amplifikatör performansını ve güvenliğini; hoparlör empedans uyumu, ortam/soğutucu sıcaklığı, giriş sinyal seviyesi (Clipping) ve besleme kararlılığı belirler.",
+      "detailedExplanation": "Bir amplifikatörün temiz ve arızasız çalışması şu temel faktörlere bağlıdır: 1) Yük Empedansı (Ω): Hoparlör empedansı amplifikatörün minimum desteklediği değerin (ör. 4 Ω) altına düşerse çekilen akım aşırı artar ve çıkış katı yanar; çok yüksek empedans bağlanırsa çıkış gücü düşer. 2) Distorsiyon (Bozulma) ve Clipping: Giriş sinyali aşırı yükseltilirse amplifikatör besleme gerilimi sınırına çarpar ve sinüs dalgasının tepeleri düzleşir (Clipping). Kırpılmış kare dalgaya yakın bu sinyal yüksek harmonikler üretir ve özellikle Tweeter hoparlörlerini hızla yakar! 3) Sıcaklık ve Soğutma: Çıkış transistörleri ısındıkça akım artışı (termal kaçak) riski doğar; soğutucu fanlar ve hava kanalları açık tutulmalıdır. 4) Sinyal-Gürültü Oranı (SNR) ve Topraklama: Şase/toprak döngüleri 50 Hz uğultuya yol açar.",
+      "bulletPoints": [
+        "Toplam hoparlör empedansı amplifikatörün minimum çıkış empedansından küçük olmamalıdır.",
+        "Clipping (tepe kırpılması), sinyal aşırı açıldığında oluşur ve tweeter hoparlörlerini yakar.",
+        "Sıcaklık yükseldikçe termal koruma devresi devreyi keser; fan ve soğutucu temizliği şarttır.",
+        "Giriş kazancı (Gain) ayarı mikser çıkışıyla uyumlu tutulmalı, Clip LED'i sürekli yanmamalıdır.",
+        "Besleme gerilimindeki dalgalanmalar çıkışta uğultuya ve güç kaybına yol açar."
+      ],
+      "examTip": "Amplifikatörde 'Clip' (kırpılma) ışığının yanmasının sebebi giriş sinyalinin aşırı yüksek olmasıdır ve bu durumun özellikle Tiz (Tweeter) hoparlörlerini yaktığını unutma!",
+      "commonMistakes": [
+        "Amplifikatör 'Clip' ışığı sürekli kırmızı yanarken 'ses daha yüksek çıkıyor' diyerek ses seviyesini kısmamak.",
+        "İki adet 4 Ω hoparlörü paralel bağlayıp (2 Ω) minimum 4 Ω destekli amplifikatöre takmak."
+      ],
+      "realWorldExample": "Canlı müzikte sesçinin mikser çıkışını aşırı açmasıyla amplifikatör sürekli Clip uyarısı verirse 10 dakika içinde kabinlerin tiz (tweeter) bobinleri yanar.",
+      "textDiagram": "  Normal Sinus:   /\\    /\\       Clipping (Kirpilma):  /--\\  /--\\\n                 /  \\  /  \\                           |  |  |  |\n                     \\/                              /    \\/    \\ (Tweeter Yakar!)"
+    },
+    {
+      "heading": "Güç Amplifikatör Sınıfları ve Entegreli Amplifikatörler",
+      "coreIdea": "Güç amplifikatörleri çalışma noktalarına göre Sınıf A, B, AB, G/H ve PWM anahtarlamalı Sınıf D olarak ayrılır; kompakt cihazlarda TDA serisi gibi entegreli amfiler yaygındır.",
+      "detailedExplanation": "Güç amplifikatörleri çıkış elemanlarının (transistör/MOSFET) iletim açısına göre sınıflandırılır: Sınıf A (360° sürekli iletim, çok düşük verim ~%20-25, yüksek ısı), Sınıf B (180° iletim, push-pull çifti, ~%78 verim ama sıfır geçişinde crossover bozulması), Sınıf AB (sıfır geçiş bozulmasını önleyen küçük ön gerilimle ~%55-65 verim, kaliteli Hi-Fi ve PA amfilerde klasik standart), Sınıf G/H (sinyal genliğine göre besleme voltajını kademeli artırarak ısınmayı azaltan yüksek güçlü sahne amfileri) ve Sınıf D (yüksek frekanslı PWM anahtarlama + çıkış LC alçak geçiren filtresi ile ~%90 verim ve hafif tasarım). Orta/küçük güçlü seslendirme ve aktif hoparlörlerde ise içinde ön kat, güç katı, termal koruma ve kısa devre koruması barındıran TDA2030, TDA7294, LM3886 gibi Entegreli Güç Amplifikatörleri tercih edilir.",
+      "bulletPoints": [
+        "Sınıf A: En düşük verim (%20-25), sürekli akım çeker ve çok ısınır.",
+        "Sınıf B: Sıfır geçiş (crossover) bozulması yaptığı için ses sistemlerinde tek başına tercih edilmez.",
+        "Sınıf AB: Düşük bozulma ve orta-iyi verimle (%55-65) klasik ses amplifikatörlerinin temelidir.",
+        "Sınıf D: PWM anahtarlama ile ~%90 verimlilik sunar; hafif ve az ısınan modern sahne/oto amfileridir.",
+        "Entegreli amfiler (TDA7294, LM3886 vb.) az haricî elemanla kısa devre ve termal korumalı devre kurmayı sağlar."
+      ],
+      "examTip": "Sınıf B amplifikatördeki temel kusurun 'geçiş (crossover) distorsiyonu', Sınıf D amplifikatörün çıkışında ise PWM taşıyıcısını süzmek için 'LC alçak geçiren filtre' bulunduğunu unutma!",
+      "commonMistakes": [
+        "Entegreli güç amplifikatörünü (ör. TDA7294) alüminyum soğutucuya bağlamadan test edip saniyeler içinde termal korumaya sokmak veya yakmak.",
+        "Simetrik (+V, GND, -V) beslemeli bir amfi devresini tek kutuplu beslemeyle çalıştırmaya çalışmak."
+      ],
+      "realWorldExample": "Atölyede yapılan 2×70 W seslendirme amplifikatörü projesinde TDA7294 entegresi simetrik ±30 V DC güç kaynağıyla ve yalıtımlı soğutucuyla monte edilerek yüksek kaliteli ses elde edilir.",
+      "textDiagram": "+----------+-------------------+---------------------------+\n| SINIF    | VERIM             | TEMEL OZELLIK             |\n+----------+-------------------+---------------------------+\n| A        | %20 - %25         | 360° iletim, cok isinir   |\n| B        | ~%78              | Crossover distorsiyonu    |\n| AB       | %55 - %65         | Kaliteli, dengeli         |\n| D (PWM)  | ~%90              | Anahtarlamali + LC filtre |\n+----------+-------------------+---------------------------+"
+    },
+    {
+      "heading": "Güç Amplifikatörü Arızaları ve Giderme Yöntemleri",
+      "coreIdea": "Amplifikatör arızalarında ilk olarak güç kaynağı sigortaları ve simetrik DC besleme voltajları, ardından çıkışta DC kaçak, şişmiş kondansatör ve çıkış transistörü/entegresi kısa devresi kontrol edilir.",
+      "detailedExplanation": "Güç amplifikatörlerinde en sık karşılaşılan arızalar ve teşhis yöntemleri şunlardır: 1) Cihaz Hiç Açılmıyor / Sigorta Atıyor: Şebeke sigortası yanmışsa yenisi takılmadan önce köprü diyot ve çıkış güç transistörleri/MOSFET'leri kısa devre (buzzer) açısından ölçülmelidir; çıkış transistörü kısa devre olduysa yeni sigorta anında tekrar atar. 2) Protect (Koruma) Işığı Yanıyor ve Röle Çekmiyor: Çıkış katı arızalanıp hoparlör çıkışına DC voltaj (ör. +30 V) kaçırıyordur; hoparlör koruma rölesi hoparlörü yakmamak için devreyi açmaz. 3) Sürekli 50/100 Hz Uğultu: Doğrultucu katındaki büyük filtre elektrolitik kondansatörleri kurumuş/şişmiştir veya giriş sinyal kablosu şase (ekran) kopuktur. 4) Ses Kısık veya Bozuk (Cızırtılı): Bias (ön gerilim) ayarı bozulmuş, emiter dirençleri yanmış veya giriş potansiyometresi oksitlenmiştir.",
+      "bulletPoints": [
+        "Sigorta atmışsa yeni sigorta takmadan önce köprü diyot ve çıkış transistörlerinde kısa devre ölçülmelidir.",
+        "Hoparlör çıkışında DC gerilim (>100 mV) varsa koruma rölesi çekmez ve 'Protect' yanar.",
+        "Sürekli uğultu büyük besleme filtre kondansatörlerinin kuruduğunu veya kablo şase kopukluğunu gösterir.",
+        "Arıza tamirinden sonra ilk enerjilendirmede seri lamba düzeneği (veya akım sınırlı kaynak) kullanmak yanmayı önler.",
+        "Çıkış transistörleri değişirken yanındaki sürücü transistör ve emiter dirençleri (0,22-0,47 Ω) de kontrol edilmelidir."
+      ],
+      "examTip": "Tamir edilen bir güç amplifikatörüne ilk kez enerji verirken şebekeye seri bağlı 60-100 W akkor lamba (Seri Lamba Test Düzeneği) kullanmanın kısa devre anında çıkış elemanlarının yanmasını önlediğini unutma!",
+      "commonMistakes": [
+        "Atan cam sigortanın yerine bakır tel sarıp enerji vererek tüm PCB yollarını ve trafoyu yakmak.",
+        "Kısa devre olmuş çıkış transistörünü değiştirip yanmış 0,33 Ω emiter direncini ve sürücü transistörü kontrol etmeden enerji vermek."
+      ],
+      "realWorldExample": "Atölyeye gelen amfinin sigortası atıksa teknisyen önce çıkış transistörlerinin B-C-E bacaklarını diyot kademesinde ölçer; kısa devreli çifti değiştirdikten sonra seri lamba düzeneği üzerinden ilk enerjiyi vererek güvenli test yapar.",
+      "textDiagram": "  [Sigorta Atik] -> [Kopru Diyot & Cikis Transistörü Olc]\n                          |\n  [Seri Lamba Testi] <-- [Yanik Direnc & Surucu Degistir]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Bridge (Köprü) Mod",
+      "definition": "Stereo bir amplifikatörün iki kanalının ters fazda birleştirilerek tek bir hoparlöre çok daha yüksek çıkış gücü verdiği çalışma modu."
+    },
+    {
+      "term": "Clipping (Kırpılma)",
+      "definition": "Giriş sinyali aşırı yükseldiğinde çıkış sinyalinin besleme sınırına çarpıp tepelerinin düzleşmesi ve bozulması."
+    },
+    {
+      "term": "Crossover Distorsiyonu",
+      "definition": "Sınıf B amplifikatörlerde pozitif ve negatif alternans geçişinde transistörlerin geç iletime girmesinden kaynaklanan ses bozulması."
+    },
+    {
+      "term": "Hoparlör Koruma Rölesi",
+      "definition": "Açılış/kapanış darbesini önleyen ve amplifikatör çıkışında DC voltaj kaçağı oluştuğunda hoparlörü devreden ayıran koruma devresi."
+    },
+    {
+      "term": "Seri Lamba Test Düzeneği",
+      "definition": "Tamir edilen amplifikatöre ilk enerji verilirken şebekeye seri bağlanarak olası kısa devrede akımı sınırlayan güvenlik düzeneği."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Stereo bir amplifikatör Köprü (Bridge) moda alındığında hoparlör hangi çıkış terminallerine bağlanır?",
+      "back": "Kanal 1'in (+) ucu ile Kanal 2'nin (+) ucu arasına bağlanır.",
+      "hint": "İki artı uç arası",
+      "tag": "Modlar"
+    },
+    {
+      "front": "Amplifikatörde 'Clip' ışığının sürekli yanması hangi hoparlör birimine en hızlı zarar verir?",
+      "back": "Yüksek frekanslı harmonikler nedeniyle Tiz (Tweeter) hoparlörlerine.",
+      "hint": "Kare dalga harmonikleri",
+      "tag": "Koruma"
+    },
+    {
+      "front": "Sınıf A, Sınıf AB ve Sınıf D amplifikatörlerin yaklaşık verimleri nasıldır?",
+      "back": "Sınıf A: ~%20-25, Sınıf AB: ~%55-65, Sınıf D: ~%90.",
+      "hint": "En verimlisi D",
+      "tag": "Sınıflar"
+    },
+    {
+      "front": "Hoparlör koruma rölesinin çekmeyip amplifikatörün 'Protect' modunda kalmasının temel elektriksel nedeni nedir?",
+      "back": "Çıkış katında arıza olduğu için hoparlör çıkışında tehlikeli DC voltaj kaçağı bulunması (veya aşırı ısınma).",
+      "hint": "Hoparlörü DC'den korur",
+      "tag": "Arıza"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Amplifikatörün arka panelindeki Stereo/Bridge mod anahtarı cihaz tam güçte çalışırken de değiştirilebilir.",
+      "isTrue": false,
+      "explanation": "Mod anahtarı kesinlikle cihaz kapalıyken değiştirilmelidir; aksi hâlde çıkış katı ve hoparlör zarar görür."
+    },
+    {
+      "statement": "Sınıf D amplifikatörler PWM anahtarlama ile çalıştıkları için Sınıf A ve Sınıf AB'ye göre çok daha az ısınır ve daha hafiftir.",
+      "isTrue": true,
+      "explanation": "Yaklaşık %90 verimle çalıştıkları için büyük soğutuculara ihtiyaç duymazlar."
+    },
+    {
+      "statement": "Sigortası atmış bir güç amplifikatöründe kısa devre ölçümü yapmadan doğrudan daha yüksek amperli sigorta takmak doğru bir onarım yöntemidir.",
+      "isTrue": false,
+      "explanation": "Sigorta kısa devre nedeniyle atar; kontrol etmeden büyük sigorta veya tel takmak cihazı tamamen yakar."
+    },
+    {
+      "statement": "Clipping (tepe kırpılması) durumunda oluşan yüksek frekanslı harmonikler öncelikle tweeter hoparlörlerini yakar.",
+      "isTrue": true,
+      "explanation": "Kırpılmış sinyaldeki aşırı yüksek frekans enerjisi ince telli tweeter bobinini hızla ısıtıp yakar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "İki kanallı bir amplifikatörü tek bir yüksek güçlü mono kanala dönüştüren çalışma moduna ____ (Bridge) mod denir.",
+      "answer": "köprü",
+      "acceptableAnswers": [
+        "Köprü",
+        "bridge",
+        "Bridge"
+      ],
+      "hint": "İki kanalın (+) çıkışları kullanılır.",
+      "explanation": "Köprü (Bridge) mod gerilimi iki katına çıkararak yüksek güç sağlar."
+    },
+    {
+      "prompt": "Giriş sinyali aşırı açıldığında çıkış dalga formunun tepelerinin düzleşerek bozulmasına ____ (kırpılma) denir.",
+      "answer": "Clipping",
+      "acceptableAnswers": [
+        "clipping",
+        "kırpılma"
+      ],
+      "hint": "Amfide kırmızı Clip LED'ini yakar.",
+      "explanation": "Clipping ses kalitesini bozar ve hoparlörleri yakabilir."
+    },
+    {
+      "prompt": "Sınıf B amplifikatörlerde sıfır geçiş bölgesinde oluşan ses bozulmasına ____ distorsiyonu denir.",
+      "answer": "crossover",
+      "acceptableAnswers": [
+        "Crossover",
+        "geçiş"
+      ],
+      "hint": "Sınıf AB bu sorunu çözer.",
+      "explanation": "Sınıf AB'de küçük ön gerilim verilerek crossover bozulması giderilir."
+    },
+    {
+      "prompt": "Tamir edilen bir amplifikatöre ilk kez enerji verilirken olası kısa devrede parçaların yanmasını önlemek için ____ lamba test düzeneği kullanılır.",
+      "answer": "seri",
+      "acceptableAnswers": [
+        "Seri"
+      ],
+      "hint": "Şebekeye seri bağlanan akkor ampuldür.",
+      "explanation": "Kısa devre varsa seri lamba tam parlak yanarak akımı sınırlar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Bridge Mod",
+      "right": "CH1(+) ve CH2(+) arası tek yüksek güç",
+      "hint": "Subwoofer sürme"
+    },
+    {
+      "left": "Clipping",
+      "right": "Aşırı kazançla dalga tepesinin kırpılması",
+      "hint": "Tweeter yakar"
+    },
+    {
+      "left": "Sınıf D",
+      "right": "PWM anahtarlama + LC filtre (~%90 verim)",
+      "hint": "Yüksek verim"
+    },
+    {
+      "left": "Protect Modu",
+      "right": "Çıkışta DC voltaj kaçağı koruması",
+      "hint": "Röle çekmez"
+    },
+    {
+      "left": "Seri Lamba Testi",
+      "right": "Onarım sonrası güvenli ilk enerjilendirme",
+      "hint": "Akım sınırlama"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "2×400 W (4 Ω) stereo bir güç amplifikatöründen tek bir 8 Ω Subwoofer'ı beslemek için en yüksek gücü almak isteyen teknisyen hangi modu seçmeli ve hoparlörü nereye bağlamalıdır?",
+      "options": [
+        "Bridge (Köprü) mod seçilir, hoparlör CH1(+) ve CH2(+) terminalleri arasına bağlanır",
+        "Stereo mod seçilir, hoparlör CH1(-) ve CH2(-) arasına bağlanır",
+        "Paralel mod seçilir, hoparlör yalnızca CH1'e bağlanır",
+        "Mod anahtarı amfi açıkken ortaya getirilir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bridge modda iki kanal ters fazda çalışarak CH1(+) ve CH2(+) uçları arasında iki kat gerilim üretir."
+    },
+    {
+      "question": "Canlı etkinlikte ses teknisyeni amplifikatörün ön panelindeki kırmızı 'CLIP' LED'lerinin sürekli yandığını görmektedir. Bu durum devam ederse ilk olarak neyin bozulması beklenir?",
+      "options": [
+        "Hoparlör kabinlerindeki tiz (Tweeter) sürücülerinin yanması",
+        "Şebeke fişinin erimesi",
+        "Mikrofon kablosunun kısalması",
+        "Rulmanların dağılması"
+      ],
+      "correctIndex": 0,
+      "explanation": "Clipping oluşan karemsi dalga yoğun yüksek frekans harmonikleri içerir ve tweeter bobinini hızla yakar."
+    },
+    {
+      "question": "Sınıf B güç amplifikatörlerinin ses sistemlerinde doğrudan kullanılmayıp yerine Sınıf AB tercih edilmesinin temel nedeni nedir?",
+      "options": [
+        "Sınıf B'de sıfır geçiş noktasında 'crossover distorsiyonu' oluşması",
+        "Sınıf B'nin veriminin %1 olması",
+        "Sınıf B'nin yalnızca DC sinyalleri yükseltmesi",
+        "Sınıf AB'nin PWM ile çalışması"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sınıf AB küçük bir ön polarma akımıyla transistörlerin sıfır geçişindeki ölü bölge bozulmasını ortadan kaldırır."
+    },
+    {
+      "question": "Tamirden çıkan bir güç amplifikatörüne ilk kez şebeke enerjisi verilirken kısa devre durumunda çıkış transistörlerinin yeniden yanmasını önlemek için ne kullanılır?",
+      "options": [
+        "Şebeke girişine seri bağlı 60-100 W akkor ampullü Seri Lamba Test Düzeneği",
+        "Sigortanın yerine kalın bakır tel",
+        "Paralel 1000 µF kondansatör",
+        "Bridge anahtarı"
+      ],
+      "correctIndex": 0,
+      "explanation": "Devrede kısa devre varsa akım seri ampul üzerinden akar, ampul tam yanar ve transistörler zarar görmez."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Sigortası atmış bir güç amplifikatöründe güvenli arıza tespit ve onarım sırasını diziniz.",
+      "items": [
+        "Fişi çek ve büyük besleme kondansatörlerini deşarj et.",
+        "Köprü diyot ve çıkış güç transistörlerini multimetreyle kısa devre açısından ölç.",
+        "Arızalı çıkış elemanlarını, yanık emiter dirençlerini ve sigortayı yenile.",
+        "Seri lamba test düzeneği üzerinden ilk enerjiyi verip çıkışta DC kaçak olmadığını ölç."
+      ],
+      "explanation": "Deşarj -> Kısa devre ölçümü -> Parça değişimi -> Seri lamba ve DC kaçak testi sırası izlenir."
+    },
+    {
+      "prompt": "Bir amplifikatörü Stereo moddan Bridge (Köprü) moda güvenli geçiş sırasına diziniz.",
+      "items": [
+        "Amplifikatörün ses düğmelerini sıfıra indir ve cihazı tamamen kapat.",
+        "Arka paneldeki mod anahtarını 'Bridge' konumuna al.",
+        "Hoparlör kablosunu CH1(+) ve CH2(+) klemenslerine bağla.",
+        "Cihazı açıp yalnızca CH1 girişinden sinyal vererek ses seviyesini kontrol et."
+      ],
+      "explanation": "Kapatma -> Mod değişimi -> CH1(+)/CH2(+) bağlantısı -> CH1 girişinden test sırası izlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Tamir Sonrası Protect Modunda Kalan Amplifikatör",
+      "scenario": "Bir öğrenci bozuk amplifikatörün sigortasını değiştirip enerji vermiştir. Cihazın güç ışığı yanmakta ancak hoparlör koruma rölesi 'tık' diye çekmemekte ve kırmızı 'Protect' LED'i yanık kalmaktadır.",
+      "question": "Rölenin çekmeme sebebi multimetreyle nasıl doğrulanır?",
+      "options": [
+        "Röle öncesi çıkış transistörlerinin birleşim noktasında şaseye göre yüksek DC voltaj olup olmadığı ölçülür; DC kaçak varsa çıkış katı arızalıdır",
+        "Hoparlör kablosu kısa devre edilerek denenir",
+        "Bridge anahtarı çevrilir",
+        "Clip LED'i sökülür"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hoparlör koruma devresi çıkışta tehlikeli DC voltaj algıladığında hoparlörü korumak için röleyi açmaz."
+    },
+    {
+      "title": "Paralel Hoparlör Bağlantısı Sonrası Yanma",
+      "scenario": "Minimum 4 Ω yük destekleyen bir stereo amplifikatörün CH1 çıkışına iki adet 4 Ω'luk sahne hoparlörü paralel olarak bağlanmıştır. Yüksek seste 15 dakika çaldıktan sonra amplifikatör aşırı ısınıp kapanmıştır.",
+      "question": "Bu arızanın sebebi nedir?",
+      "options": [
+        "İki adet 4 Ω hoparlör paralel bağlandığında toplam empedans 2 Ω'a düşmüş ve amplifikatör aşırı akım çekerek termal korumaya/arızaya geçmiştir",
+        "Toplam empedans 8 Ω'a çıkmıştır",
+        "Sınıf D amplifikatör kullanılmıştır",
+        "Kablolar çok kalındır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Paralel bağlı iki eş direncin eşdeğeri yarıya düşer (4 Ω // 4 Ω = 2 Ω); minimum 4 Ω amfiye 2 Ω yük bağlanmamalıdır."
+    }
+  ]
+}

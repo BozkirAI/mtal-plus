@@ -1,0 +1,216 @@
+{
+  "id": "11-muhasebe-finansman-dis-ticarette-paket-programlar-u1",
+  "grade": 11,
+  "field": "muhasebe-finansman",
+  "fieldName": "Muhasebe ve Finansman",
+  "subject": "Dış Ticarette Paket Programlar",
+  "subjectSlug": "dis-ticarette-paket-programlar",
+  "branches": ["dis-ticaret-ofis-hizmetleri"],
+  "unitNumber": 1,
+  "title": "Programa Giriş ve Açılış Kayıtları",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Dış Ticarette Paket Programlar 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/DIŞ TİCARETTE PAKET PROGRAMLAR 11 (Muhasebe ve Finansman).pdf",
+    "pages": "16-41",
+    "chapter": "1. Öğrenme Birimi: Programa Giriş ve Açılış Kayıtları"
+  },
+  "summaryCards": [
+    {
+      "heading": "Programa Giriş, Şifre, Firma ve Ortak İşlemler",
+      "coreIdea": "Dış ticaret paket programlarında kullanıcı adı/şifreyle oturum açılır; işlem yapılacak firma, çalışma yılı, şube seçilir ve döviz kurları ile vekâlet süreleri sisteme tanımlanır.",
+      "detailedExplanation": "Dış ticaret ve gümrük otomasyon paket programları (Evrim, Bilsis, Bilge uyumlu yazılımlar vb.), ihracat-ithalat firmalarının ve gümrük müşavirliklerinin tüm beyanname, fatura, cari ve lojistik süreçlerini tek merkezden yönetmesini sağlar. Programa ilk girişte kullanıcı kodu, şifre ve çalışılacak firma/dönem seçimi yapılır. Yetki güvenliği için kullanıcı şifreleri ve modül erişim hakları tanımlanır. Programın ortak işlemler menüsünde: 'Firma Giriş İşlemleri' (vergi no, unvan, adres, gümrük kodu), 'Program Sürüm ve Lisans Bilgisi' (güncel tarife cetveli uyumu için önemlidir), 'Döviz Kurları' (TCMB günlük kurlarının otomatik veya manuel çekilmesi), 'Vekâlet Süreleri Takibi' (müşavirlik vekâletnamesinin bitiş tarihini izleyerek gümrükte ret yemeyi önler), 'Fazla Mesai Takibi' ve 'Genel Belge Arşivleme' (dijital evrak saklama) yer alır.",
+      "bulletPoints": [
+        "Çalışmaya başlamadan önce doğru firma ve mali yıl/dönem seçilmiş olmalıdır.",
+        "Döviz kurları (TCMB döviz alış/satış) beyanname ve fatura hesaplamalarının doğruluğu için günlük güncellenir.",
+        "Vekâlet süreleri takibi, süresi dolmuş vekâletname ile gümrük beyannamesi gönderilmesini engeller.",
+        "Genel belge arşivleme, fatura, konşimento ve beyannamelerin elektronik ortamda güvenle saklanmasını sağlar."
+      ],
+      "examTip": "Ortak işlemler arasında 'Döviz Kurları güncellemesi' ve 'Vekâlet Süreleri Takibi'nin amacı (süresi biten vekâletle beyanname tescil hatası almamak) sınavlarda sorulur.",
+      "commonMistakes": [
+        "Döviz kurlarını güncellemeden eski tarihli kurla beyanname hesaplaması yapmak.",
+        "Lisans ve sürüm güncellemesini ihmal ederek değişen GTİP/vergi oranlarını kaçırmak."
+      ],
+      "realWorldExample": "Gümrük müşavirliği ofisinde çalışan bir uzman, sabah ilk iş olarak paket programda 'TCMB Günlük Döviz Kurları'nı çeker ve süresi dolmak üzere olan müşteri vekâletnamelerini kontrol eder.",
+      "textDiagram": "PROGRAMA GİRİŞ & ORTAK İŞLEMLER\n  [Kullanıcı & Şifre] ---> [Firma & Dönem Seçimi]\n        ---> [Döviz Kurları] + [Vekâlet Takibi] + [Lisans/Sürüm] + [Belge Arşivi]"
+    },
+    {
+      "heading": "Kart Tanımlamaları ve Açılış İşlemleri",
+      "coreIdea": "Beyannamelerin hızlı ve hatasız düzenlenebilmesi için programda müşteri/alıcı, satıcı, banka, taşıyıcı, gümrük idaresi ve eşya (stok/GTİP) kartları önceden tanımlanır.",
+      "detailedExplanation": "Paket programlarda her beyannamede aynı firma veya ürün bilgilerini tek tek elle yazmak yerine 'Kart Tanımlamaları' yapılır. Başlıca kartlar: 'Firma/Müşteri Kartları' (ithalatçı, ihracatçı, yurt dışı alıcı/satıcı unvanı, vergi/EORI numarası, adresi), 'Stok/Eşya Kartları' (ürün kodu, Türkçe-İngilizce tanımı, 12 haneli GTİP kodu, birim ve menşe bilgisi), 'Banka ve Döviz Kartları', 'Gümrük İdaresi ve Antrepo Kartları' ile 'Nakliyeci/Taşıyıcı Kartları'. Bu kartlar tanımlandıktan sonra 'Açılış İşlem ve Kayıtları' bölümünden devreden cari bakiyeler, açık dosya numaraları ve parametre ayarları sisteme girilir. Böylece beyanname düzenlenirken yalnızca firma veya stok kodu seçilerek tüm bilgiler otomatik çağrılır.",
+      "bulletPoints": [
+        "Kart tanımlamaları veri giriş hızını artırır ve yazım/GTİP hatalarını en aza indirir.",
+        "Eşya kartında ürünün 12 haneli GTİP kodu ve ölçü birimi (adet, kg, m²) tanımlanır.",
+        "Müşteri kartında vergi numarası, adres ve ödeme/teslim şekli varsayılanları saklanır.",
+        "Açılış kayıtları önceki dönemden devreden bakiye ve dosyaların sisteme aktarılmasıdır."
+      ],
+      "examTip": "Kart tanımlamalarının temel amacı 'tekrarlanan veri girişini önlemek ve GTİP/vergi numarası gibi kritik alanlarda hata riskini sıfırlamaktır'.",
+      "commonMistakes": [
+        "Her beyannamede müşteri ve ürün bilgisini sıfırdan yazmaya çalışmak (kart sistemi bu yüzden vardır)."
+      ],
+      "realWorldExample": "İhracat departmanı yeni bir Alman müşteriyle anlaştığında önce 'Yurt Dışı Alıcı Kartı'nı açar; sonraki tüm fatura ve beyannamelerde bu kartı tek tıkla seçer.",
+      "textDiagram": "KART TANIMLAMALARI\n  |-- Firma / Müşteri Kartı (Vergi No, Adres)\n  |-- Eşya / Stok Kartı     (GTİP, Birim, Menşe)\n  |-- Banka & Gümrük Kartı  (IBAN, SWIFT, Gümrük Kodu)\n  +-- Açılış Kayıtları      (Devir Bakiyeler & Parametreler)"
+    },
+    {
+      "heading": "Yardımcı Programlar, E-İmza ve Online Gümrük Bağlantıları",
+      "coreIdea": "Dış ticaret paket programları tek başına çalışmaz; gümrük beyannamelerini resmî sistemlere (BİLGE, İhracatçı Birliği, VEDOP) iletmek için E-İmza ve online bağlantılarla entegre çalışır.",
+      "detailedExplanation": "Günümüzde gümrük ve dış ticaret işlemleri tamamen kağıtsız (elektronik) ortamda yürütüldüğünden paket programların 'Yardımcı Programlar ve Linkler' menüsü büyük önem taşır. En kritik bileşen 'E-İmza (Elektronik İmza / Nitelikli Elektronik Sertifika)'dır: 5070 sayılı Elektronik İmza Kanunu uyarınca gümrük beyannameleri, DİİB başvuruları ve TAREKS işlemleri ancak yetkili kişinin e-imzası ile imzalanarak Ticaret Bakanlığı'nın BİLGE (Bilgisayarlı Gümrük Etkinlikleri) sistemine gönderilebilir. Bunun yanında program içinde PDF görüntüleyici, Java/EDI eklentileri gibi yardımcı yazılımlar ile Ticaret Bakanlığı (E-Birlik, BİLGE, TPS-Tek Pencere Sistemi), Gelir İdaresi (GİB/e-Fatura) ve TCMB döviz kuru linklerine doğrudan erişim sağlanır.",
+      "bulletPoints": [
+        "E-İmza: Elektronik belgelerin ıslak imza ile aynı hukuki geçerlilikte imzalanmasını sağlar.",
+        "BİLGE: Ticaret Bakanlığı'nın gümrük beyannamelerini kabul ve tescil ettiği ana sistemdir.",
+        "E-Birlik: İhracat beyannamelerinin İhracatçı Birliklerince elektronik onaylandığı portaldır.",
+        "TPS (Tek Pencere Sistemi): Gümrükte gereken tüm kurum izinlerinin tek elektronik noktadan alınmasını sağlar."
+      ],
+      "examTip": "E-İmza, BİLGE (Gümrük sistemi), E-Birlik (İhracatçı Birliği onayı) ve TPS (Tek Pencere Sistemi) entegrasyonları dış ticaret otomasyonunun temel taşlarıdır.",
+      "commonMistakes": [
+        "Paket programın E-İmza olmadan beyannameyi doğrudan gümrüğe tescil edebileceğini sanmak (e-imza yasal olarak zorunludur)."
+      ],
+      "realWorldExample": "Hazırlanan ihracat beyannamesi paket programdan önce E-Birlik sistemine onaya gönderilir, ardından yetkili kişinin USB e-imza token'ı takılarak BİLGE sistemine tescil edilir.",
+      "textDiagram": "ONLINE ENTEGRASYON\n  [Paket Program] + [E-İmza] ---> [E-Birlik Onayı] ---> [BİLGE (Gümrük Tescili)] & [TPS / GİB]"
+    }
+  ],
+  "glossaryTerms": [
+    { "term": "E-İmza (Elektronik İmza)", "definition": "Elektronik ortamdaki belge ve beyannamelere ıslak imza ile aynı hukuki geçerliliği kazandıran güvenli dijital imza." },
+    { "term": "BİLGE Sistemi", "definition": "T.C. Ticaret Bakanlığı tarafından gümrük işlemlerinin gerçek zamanlı ve kağıtsız yürütüldüğü Bilgisayarlı Gümrük Etkinlikleri sistemi." },
+    { "term": "Kart Tanımlaması", "definition": "Firma, eşya (GTİP), banka ve gümrük bilgilerinin sürekli tekrarlanmasını önlemek amacıyla programa bir kez kaydedilmesi." },
+    { "term": "Vekâlet Takibi", "definition": "Gümrük müşavirliğine verilen müşteri vekâletnamelerinin geçerlilik ve bitiş tarihlerinin program üzerinden izlenmesi." },
+    { "term": "TPS (Tek Pencere Sistemi)", "definition": "Gümrük işlemlerinde farklı kurumlardan alınması gereken izin ve belgelerin tek elektronik portal üzerinden yürütülmesi." }
+  ],
+  "flashcards": [
+    { "front": "Paket programda 'Kart Tanımlamaları' (Firma, Eşya/GTİP, Banka) yapmanın temel faydası nedir?", "back": "Her beyannamede aynı bilgileri baştan yazmayı önler, işlem hızını artırır ve hatalı veri girişini engeller.", "hint": "Otomasyon ve doğruluk.", "tag": "Kartlar" },
+    { "front": "Gümrük beyannamelerinin elektronik ortamda BİLGE sistemine gönderilebilmesi için hangi yasal araç zorunludur?", "back": "E-İmza (Elektronik İmza).", "hint": "Islak imza yerine geçer.", "tag": "E-İmza" },
+    { "front": "Paket programda 'Vekâlet Süreleri Takibi' modülü neden önemlidir?", "back": "Süresi dolmuş bir vekâletname ile gümrük beyannamesi gönderilmesini ve işlem reddini önlemek için.", "hint": "Yetki süresi kontrolü.", "tag": "Ortak İşlemler" },
+    { "front": "Ticaret Bakanlığı'nın gümrük beyannamelerini kabul ettiği ana otomasyon sisteminin adı nedir?", "back": "BİLGE (Bilgisayarlı Gümrük Etkinlikleri) sistemi.", "hint": "5 harfli kısaltma.", "tag": "Online Sistem" },
+    { "front": "Programda günlük TCMB döviz kurlarının güncellenmesi neden kritiktir?", "back": "Beyanname tutarları, gümrük kıymeti ve vergi hesaplamaları işlem tarihindeki güncel kur üzerinden yapılır.", "hint": "Doğru vergi matrahı.", "tag": "Döviz Kuru" }
+  ],
+  "trueFalse": [
+    { "statement": "Dış ticaret paket programlarında eşya kartı tanımlanırken ürünün 12 haneli GTİP kodu da kaydedilir.", "isTrue": true, "explanation": "Stok/eşya kartına GTİP ve ölçü birimi girildiğinde beyannameye otomatik aktarılır." },
+    { "statement": "Gümrük beyannameleri E-İmza kullanılmadan da resmî BİLGE sistemine tescil edilebilir.", "isTrue": false, "explanation": "Resmî gümrük tescili ve onay işlemleri için nitelikli E-İmza zorunludur." },
+    { "statement": "Vekâlet süresi dolmuş bir müşterinin adına beyanname tescil edilmeye çalışılırsa gümrük sisteminde yetki hatası alınır.", "isTrue": true, "explanation": "Bu nedenle paket programlarda vekâlet bitiş tarihleri düzenli takip edilir." },
+    { "statement": "Programın sürüm ve lisans güncellemeleri değişen gümrük tarife ve vergi mevzuatına uyum için gereklidir.", "isTrue": true, "explanation": "Mevzuat ve GTİP güncellemeleri yazılım sürümleriyle programa yansıtılır." },
+    { "statement": "Açılış kayıtları yalnızca program kapatılırken en son yapılan işlemdir.", "isTrue": false, "explanation": "Açılış kayıtları çalışma dönemi başında devreden cari bakiye ve dosya bilgilerinin girilmesidir." }
+  ],
+  "fillBlanks": [
+    { "prompt": "Elektronik ortamdaki gümrük beyannamelerini hukuken geçerli biçimde imzalamak için ____ kullanılır.", "answer": "e-imza", "acceptableAnswers": ["E-imza", "E-İmza", "elektronik imza"], "hint": "USB token ile kullanılan dijital imza.", "explanation": "E-imza 5070 sayılı Kanun kapsamında ıslak imza hükmündedir." },
+    { "prompt": "T.C. Ticaret Bakanlığı'nın gümrük beyannamelerini kabul ve tescil ettiği sistemin kısa adı ____'dir.", "answer": "BİLGE", "acceptableAnswers": ["bilge", "Bilge"], "hint": "Bilgisayarlı Gümrük Etkinlikleri.", "explanation": "BİLGE sistemi tüm gümrük kapılarında kullanılan ana otomasyondur." },
+    { "prompt": "Fatura, gümrük beyannamesi ve vergi hesaplarının doğru çıkması için programda günlük TCMB ____ kurları güncellenmelidir.", "answer": "döviz", "acceptableAnswers": ["Döviz"], "hint": "USD, EUR vb. kurlar.", "explanation": "Güncel döviz kuru gümrük kıymeti ve vergi hesabında esastır." },
+    { "prompt": "Tekrarlanan firma ve ürün bilgilerini tek seferde tanımlamak için programda ____ tanımlamaları yapılır.", "answer": "kart", "acceptableAnswers": ["Kart"], "hint": "Müşteri/stok ___.", "explanation": "Kart tanımlamaları veri girişini hızlandırır ve standartlaştırır." },
+    { "prompt": "Gümrükte farklı kurumlardan alınması gereken izinlerin tek noktadan yürütüldüğü sistem ____ (Tek Pencere Sistemi) olarak adlandırılır.", "answer": "TPS", "acceptableAnswers": ["tps", "Tek Pencere Sistemi"], "hint": "Üç harfli kısaltma.", "explanation": "TPS gümrük izin süreçlerini dijitalleştirir." }
+  ],
+  "matchingPairs": [
+    { "left": "E-İmza", "right": "Beyannamelerin dijital ortamda hukuken imzalanması", "hint": "Islak imza eşdeğeri." },
+    { "left": "BİLGE", "right": "Ticaret Bakanlığı gümrük tescil otomasyonu", "hint": "Gümrük sistemi." },
+    { "left": "E-Birlik", "right": "İhracatçı Birlikleri elektronik onay sistemi", "hint": "İhracat onayı." },
+    { "left": "Kart Tanımlama", "right": "Firma, GTİP ve banka bilgilerinin önceden kaydedilmesi", "hint": "Hızlı veri girişi." },
+    { "left": "Vekâlet Takibi", "right": "Müşteri vekâletnamelerinin bitiş tarihini izleme", "hint": "Yetki kontrolü." }
+  ],
+  "quickCheck": [
+    {
+      "question": "Dış ticaret paket programında yeni çalışmaya başlarken veri giriş hızını artırmak ve GTİP hatasını önlemek için ilk olarak hangisi yapılmalıdır?",
+      "options": [
+        "Firma, müşteri ve eşya (stok/GTİP) kartlarını tanımlamak",
+        "Hemen kâğıt dosya yakmak",
+        "Döviz kurlarını silmek",
+        "Şifreyi herkesle paylaşmak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kart tanımlamaları sayesinde sonraki tüm belgelerde bilgiler otomatik ve hatasız çağrılır."
+    },
+    {
+      "question": "Paket programda hazırlanan bir gümrük beyannamesinin resmî olarak BİLGE sistemine gönderilebilmesi için aşağıdakilerden hangisi zorunludur?",
+      "options": [
+        "E-İmza",
+        "Posta pulu",
+        "Faks cihazı",
+        "Kâğıt mühür"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kağıtsız gümrük sisteminde resmî gönderim ve tescil için E-İmza şarttır."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi programın 'Ortak İşlemler' menüsünde yer alan ve gümrükte yetkisiz işlem yapılmasını önleyen özelliktir?",
+      "options": [
+        "Vekâlet Süreleri Takibi",
+        "Oyun menüsü",
+        "Kargo etiketi rengi",
+        "Ekran koruyucu"
+      ],
+      "correctIndex": 0,
+      "explanation": "Vekâlet Süreleri Takibi, süresi biten vekâletnameleri önceden uyararak gümrük reddini önler."
+    },
+    {
+      "question": "Gümrük işlemlerinde farklı bakanlık ve kurumlardan alınması gereken izinlerin tek elektronik portaldan yürütüldüğü sistem hangisidir?",
+      "options": [
+        "TPS (Tek Pencere Sistemi)",
+        "IBAN",
+        "SWIFT",
+        "CIF"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tek Pencere Sistemi (TPS) kurumlar arası izin belgelerini tek noktada toplar."
+    },
+    {
+      "question": "Paket programda 'Döviz Kurları' güncellenmezse hangi hata ortaya çıkar?",
+      "options": [
+        "Beyannamede gümrük kıymeti ve vergi tutarları yanlış hesaplanır",
+        "Bilgisayarın ekranı kararır",
+        "Eşyanın ağırlığı değişir",
+        "Vekâletname süresi uzar"
+      ],
+      "correctIndex": 0,
+      "explanation": "Döviz cinsinden faturaların TL karşılığı ve vergi matrahı güncel TCMB kuru üzerinden hesaplanır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Dış ticaret paket programında ilk kurulum ve işe başlama adımlarını mantıksal sıraya diziniz.",
+      "items": [
+        "1. Kullanıcı adı ve şifre ile programa giriş yapma ve çalışılacak firmayı seçme",
+        "2. Güncel TCMB döviz kurlarını çekme ve sürüm/lisans kontrolü yapma",
+        "3. Müşteri, banka, gümrük ve eşya (GTİP) kartlarını tanımlama",
+        "4. Dönem başı açılış kayıtlarını girerek beyanname/belge düzenlemeye hazır hâle gelme"
+      ],
+      "explanation": "Oturum ve firma seçimi -> kur/lisans -> kart tanımlama -> açılış kayıtları sırası izlenir."
+    },
+    {
+      "prompt": "Programda hazırlanan bir ihracat beyannamesinin yardımcı online sistemlerle gönderim sırasını diziniz.",
+      "items": [
+        "1. Paket programda beyannamenin hazırlanıp kontrol edilmesi",
+        "2. İhracatçı Birliği onayı için E-Birlik sistemine gönderilmesi",
+        "3. Yetkili kişinin E-İmza ile beyannameyi imzalaması",
+        "4. BİLGE gümrük sistemine aktarılarak tescil edilmesi"
+      ],
+      "explanation": "Hazırlık -> E-Birlik onayı -> E-İmza -> BİLGE tescili sırası uygulanır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Süresi Dolmuş Vekâletname Sorunu",
+      "scenario": "Bir gümrük müşavirliği ofisinde çalışan stajyer, müşterinin acil ithalat beyannamesini hazırlayıp BİLGE'ye göndermek istemiş ancak sistem 'Yetkisiz Temsilci / Vekâlet Süresi Dolmuş' hatası vermiştir.",
+      "question": "Bu aksaklığı önceden önlemek için paket programdaki hangi ortak işlem modülü düzenli kontrol edilmeliydi?",
+      "options": [
+        "Vekâlet Süreleri Takibi modülü",
+        "Fazla Mesai Takibi modülü",
+        "Cari İade Faturası modülü",
+        "Döviz Kuru grafiği"
+      ],
+      "correctIndex": 0,
+      "explanation": "Vekâlet Süreleri Takibi modülü bitiş tarihi yaklaşan vekâletnameleri önceden bildirir."
+    },
+    {
+      "title": "Eşya Kartında Yanlış GTİP Girişi",
+      "scenario": "Bir dış ticaret firması aynı ürünü ayda 20 kez ihraç etmektedir. Çalışan her seferinde GTİP kodunu elle yazdığı için bir seferinde son iki rakamı yanlış girmiş ve gümrükte düzeltme cezası çıkmıştır.",
+      "question": "Bu hatayı kalıcı olarak önlemek için programda ne yapılmalıdır?",
+      "options": [
+        "Ürünün doğru GTİP koduyla bir kez Eşya (Stok) Kartı tanımlanmalı ve her beyannamede bu kart seçilmelidir",
+        "GTİP kodu tamamen boş bırakılmalıdır",
+        "Her seferinde kâğıt hesap makinesi kullanılmalıdır",
+        "E-İmza iptal edilmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Stok/eşya kartı tanımlaması GTİP ve birim bilgilerinin her işlemde standart ve hatasız gelmesini sağlar."
+    }
+  ]
+}

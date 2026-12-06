@@ -1,0 +1,402 @@
+{
+  "id": "12-elektrik-elektronik-temel-robotik-uygulamalar-u10",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Temel Robotik Uygulamalar",
+  "subjectSlug": "temel-robotik-uygulamalar",
+  "unitNumber": 10,
+  "title": "Çeşitli Robot Projeleri",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Temel Robotik Uygulamalar 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TEMEL ROBOTİK UYGULAMALAR_11-12 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "268-321",
+    "chapter": "10. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Modüler Robotik Platformu: Tek Kart Bilgisayar, NEMA14 Step ve DRV8825 (1/32 Mikro Adım)",
+      "coreIdea": "Tek bir iki katlı 3B baskı dairesel şasi üzerinde Raspberry Pi (ARM Cortex-A53), 2×NEMA14 step motor, 2×DRV8825 sürücü ve 3S 18650 batarya ile donatılan modüler platform, yalnızca yazılım ve sensör seçimi değiştirilerek altı farklı robot projesini çalıştırır.",
+      "detailedExplanation": "Modüler robotik platformlar, her yeni görev için sıfırdan gövde ve elektronik kart tasarlamak yerine ortak bir mekanik ve elektronik omurga üzerinde farklı yazılım ve sensörlerle çok sayıda projeyi hayata geçirerek zaman ve maliyet tasarrufu sağlar. MEB 10. Öğrenme Birimi'ndeki modüler platform (200 mm çapında 2 katlı PLA 3B baskı şasi, ~700 g, max hız gereksinimi 0,3 m/s) iki ayrı PCB'den oluşur: Alt katta Güç Kartı (3×18650 Li-ion seri = 11,1 V / 2 Ah = 22,2 Wh; 1,5 A yükte P = 16,65 W ve çalışma süresi t = 22,2 / 16,65 ≈ 1,3 saat; 1,35 A PTC sigorta, 1N5822 Schottky ters kutup diyotu ve 2×DRV8825 sürücü) ile 2×NEMA14 (35HY34) bipolar step motor (1,8° = 200 tam adım/devir, 14 Ncm anma torku, 2,7 V / 1 A faz akımı, 65 mm tekerlek); üst katta ise Kontrol Kartı (LM2576-5 DC/DC 11 V -> 5 V anahtarlamalı regülatör, 1 GHz 4 çekirdekli ARM Cortex-A53 + 512 MB RAM + 2,4 GHz Wi-Fi/Bluetooth tek kart bilgisayar, CSI bağlantılı OV5647 5 MP kamera, HC-SR04 ultrasonik sensör ve MPU-9250 9-DOF IMU) yer alır. DRV8825 step sürücüsü 8,2–45 V arasında çalışır, soğutucuyla faz başı 2,2 A (soğutucusuz 1,5 A) sağlar ve PWM akım sınırlaması yaptığı için 2,7 V nominal gerilimli NEMA14 motorları 11,1 V bataryayla güvenle sürer (enerji verilmeden önce üzerindeki potansiyometreyle akım limiti mutlaka ayarlanmalıdır!). `M0=M1=M2=HIGH` yapılarak 1/32 mikro adım seçilir; böylece 1 tur = 200 × 32 = 6400 mikro adım olur ve motor çok sessiz, sarsıntısız çalışır. Kontrolcüden motor başına yalnızca `STEP` (darbe frekansı = hız) ve `DIR` (0/1 = yön) ile ortak aktif-LOW `ENABLE` (0 = çalışır, 1 = durur) pinleri sürülür.",
+      "bulletPoints": [
+        "3S 18650 batarya: 11,1 V × 2,0 Ah = 22,2 Wh; 1,5 A toplam yükte (16,65 W) çalışma süresi ≈ 1,3 saat.",
+        "NEMA14 step motor (1,8°, 200 adım/tur) + DRV8825 (M0=M1=M2=HIGH -> 1/32 mikro adım) => 1 tur = 6400 mikro adım.",
+        "DRV8825 üzerindeki akım sınırlama potansiyometresi enerji verilmeden önce mutlaka ayarlanmalıdır (aksi hâlde motor yanar).",
+        "Step sürücü kontrol pinleri: STEP1=GPIO18, DIR1=GPIO17, STEP2=GPIO19, DIR2=GPIO27, ENABLE=GPIO22 (aktif LOW: 0=çalış, 1=dur).",
+        "Tek kart bilgisayar: 1 GHz 4 çekirdekli ARM Cortex-A53, 512 MB RAM, 2,4 GHz Wi-Fi/BT, LM2576-5 ile 5 V besleme."
+      ],
+      "examTip": "DRV8825'in 3 kritik kuralını asla unutma: (1) M0=M1=M2=HIGH -> 1/32 mikro adım (200×32 = 6400 mikro adım/tur); (2) ENABLE aktif LOW'dur (`0` çalışır, `1` durur); (3) Akım potansiyometresi enerji verilmeden önce ayarlanır!",
+      "commonMistakes": [
+        "11,1 V bataryanın 2,7 V nominal gerilimli NEMA14 step motoru hemen yakacağını sanmak (DRV8825 PWM akım sınırlamalı sürücü olduğu için akım potansiyometresi doğru ayarlandığında yüksek besleme gerilimi normal ve verimlidir).",
+        "DRV8825'in ENABLE pinine `1` (HIGH) yazarak motorların çalışmasını beklemek (ENABLE aktif LOW'dur: `0` aktif eder, `1` motorları serbest bırakır/durdurur)."
+      ],
+      "realWorldExample": "Tekerlek çapı 65 mm (`çevre = π · 0,065 ≈ 0,204 m`) olan modüler robotta `v = 0,30 m/s` hız için gereken mikro adım frekansı `hz = (0,30 / 0,204) × 6400 ≈ 9402 Hz` olarak hesaplanır ve `pigpio` donanım dalga üreteciyle titreşimsiz üretilir.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      MODÜLER ROBOTİK PLATFORM MİMARİSİ (2 KATLI ŞASİ)        |\n+--------------------------------------------------------------+\n|  [ÜST KAT - KONTROL KARTI (5V LM2576-5)]                     |\n|   Raspberry Pi (ARM Cortex-A53, Wi-Fi/SSH, pigpiod)          |\n|    ├─ CSI: OV5647 Kamera (5MP, 640×480@60FPS, Picamera2)     |\n|    ├─ I2C: MPU-9250 (0x68) + AK8963 Pusula (0x0C)            |\n|    └─ GPIO: HC-SR04 (TRIG=16, ECHO=20 [5V->3,3V bölücü!])    |\n|                               │ (STEP1/2, DIR1/2, EN)        |\n|  [ALT KAT - GÜÇ KARTI (3×18650 = 11,1V, PTC, 1N5822)]        |\n|   2 × DRV8825 (1/32 Microstep) ──> 2 × NEMA14 Step Motor     |\n+--------------------------------------------------------------+",
+      "codeExample": "# MEB 10.3: Hedef lineer hizdan (m/s) step darbe frekansina (Hz) donusum\nimport math\ndef hizdan_hz(hiz_m_s, teker_cap_m=0.065, mikroadim_tur=6400):\n    teker_cevre = math.pi * teker_cap_m\n    tur_saniye = hiz_m_s / teker_cevre\n    return max(1, int(tur_saniye * mikroadim_tur))"
+    },
+    {
+      "heading": "Linux/SSH Kurulumu, pigpio Dalga Üreteci ve Donanım Birim Testleri",
+      "coreIdea": "Raspberry Pi OS headless (ekransız) SSH erişimi, `raspi-config` I2C aktivasyonu ve `pigpiod` arka plan servisiyle kurulur; ardından LED, step motor, ultrasonik, IMU ve kamera test kodlarıyla tüm donanım doğrulanır.",
+      "detailedExplanation": "Tek kart bilgisayar tabanlı modüler robotun yazılım altyapısı, monitör ve klavye bağlamadan tamamen kablosuz (headless) yönetilecek biçimde kurulur: Pi Imager ile Debian tabanlı Raspberry Pi OS (32-bit) SD karta yazılırken Wi-Fi bilgileri, kullanıcı adı (`robot`) ve SSH servisi etkinleştirilir. Yönlendiriciden statik IP (ör. `192.168.1.45`) atanarak bilgisayardan `ssh robot@192.168.1.45` komutuyla güvenli terminal bağlantısı kurulur. Sistem güncellenir (`sudo apt update && sudo apt upgrade -y`), `sudo systemctl enable ssh` ile SSH kalıcı yapılır, `sudo raspi-config` menüsünden I2C ve seri port aktif edilir. Python'un standart `time.sleep()` döngüleri Linux'ta milisaniye/mikrosaniye titreşimi (jitter) yarattığı için step motor darbeleri donanımsal hassasiyetli `pigpio` servisiyle (`sudo apt install pigpio python3-pigpio -y`, `sudo systemctl enable pigpiod`, `sudo systemctl start pigpiod`) üretilir; `pigpio.pulse` ve `wave_send_repeat()` CPU'yu yormadan kararlı kare dalga üretir. IDE ise 'Remote Python 3 (SSH)' üzerinden doğrudan robotun Python yorumlayıcısına bağlanır. Devreye alma öncesi beş temel birim test betiği çalıştırılır: (1) `led_test.py` (GPIO 12, `try-except-finally` içinde `GPIO.cleanup()`), (2) `stepmotor_test.py` (GPIO 17, 18, 19, 27 ile 3000 adım düz sürüş), (3) `ultrasonic_test.py` (TRIG=16, ECHO=20; ses hızı `34300 cm/s` -> `(end - start) * 34300 / 2` — DİKKAT: Raspberry Pi GPIO'ları 3,3 V olduğundan 5 V'luk HC-SR04 ECHO ucunda mutlaka 5 V -> 3,3 V gerilim seviye düşürücü direnç bölücü şarttır!), (4) `imu_test.py` (`smbus2`, I2C bus 1, `0x68` adresi, `PWR_MGMT_1 = 0x6B`'ye `0` yazarak uyandırma ve 16-bit ikiye tümleyen okuma), (5) `kamera_test.py` (`Picamera2` / `libcamera`).",
+      "bulletPoints": [
+        "SSH ile monitörsüz uzaktan erişim: `ssh robot@192.168.1.45`; I2C ve seri port `sudo raspi-config` ile açılır.",
+        "`pigpiod` arka plan servisi (`wave_send_repeat`) step motorlar için titreşimsiz mikrosaniye hassasiyetli STEP darbeleri üretir.",
+        "Tüm Python testlerinde `try-except-finally` ve `SIGINT/SIGTERM/atexit` yakalayıcılarıyla çıkışta `GPIO.cleanup()` ve motor durdurma garanti edilir.",
+        "Kritik donanım uyarısı: Raspberry Pi GPIO'su 3,3 V'tur; HC-SR04 ECHO pinine (5 V) mutlaka 5 V -> 3,3 V seviye düşürme uygulanmalıdır!",
+        "MPU-9250 I2C'de `0x68`, içindeki AK8963 manyetometre ise `0x0C` adresindedir (`PWR_MGMT_1 = 0x6B` ile uykudan uyandırılır)."
+      ],
+      "examTip": "Raspberry Pi + HC-SR04 bağlantı tuzağını asla unutma: Raspberry Pi GPIO pinleri 3,3 V toleranslıdır; 5 V çıkış veren HC-SR04 ECHO pini doğrudan bağlanırsa kartı yakar, mutlaka 5 V -> 3,3 V seviye düşürücü direnç bölücü gerekir!",
+      "commonMistakes": [
+        "`pigpiod` servisini (`sudo systemctl start pigpiod`) başlatmadan Python robot kodlarını çalıştırıp `pigpio çalışmıyor!` hatası almak.",
+        "Programı `Ctrl+C` ile sonlandırırken motor ENABLE pinini kapatmamak (step motorlar dururken akım çekip ısınmaya devam eder; `finally` / `atexit` ile `ENABLE = 1` yapılmalıdır)."
+      ],
+      "realWorldExample": "Geliştirici `ssh robot@192.168.1.45` ile robota bağlanıp `python3 imu_test.py` çalıştırır; robotu öne eğdiğinde `AX` değerinin işaret değiştirdiğini ve `Ctrl+C` yaptığında `bus.close()` ile bağlantının temiz kapandığını doğrular.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      RASPBERRY PI HEADLESS KURULUM VE 5 BİRİM TESTİ          |\n+--------------------------------------------------------------+\n|  [PC] ──(Wi-Fi / SSH: 192.168.1.45)──> [Raspberry Pi OS]     |\n|                                          ├─ pigpiod (Wave)   |\n|   1. led_test.py       (GPIO12)          ├─ I2C (raspi-conf) |\n|   2. stepmotor_test.py (17,18,19,27)     └─ Picamera2        |\n|   3. ultrasonic_test.py(TRIG16, ECHO20 [3,3V!])              |\n|   4. imu_test.py       (MPU9250: 0x68, PWR_MGMT_1=0x6B)      |\n|   5. kamera_test.py    (OV5647 CSI)                          |\n+--------------------------------------------------------------+",
+      "codeExample": "# MEB 10.1 pigpio ile donanimsal STEP kare dalga uretimi (titresimsiz)\ndef wave_baslat(pi, adim1, adim2, hz):\n    yarim_us = int(1_000_000 / int(hz) / 2)\n    maske = (1 << adim1) | (1 << adim2)\n    darbeler = [pigpio.pulse(maske, 0, yarim_us),\n                pigpio.pulse(0, maske, yarim_us)]\n    pi.wave_add_generic(darbeler)\n    wid = pi.wave_create()\n    pi.wave_send_repeat(wid)\n    return wid"
+    },
+    {
+      "heading": "Uzaktan (SSH), Bilgisayar (TCP Soket/Pygame) ve WebCam (HTTP/MJPEG) Kontrollü Robotlar",
+      "coreIdea": "Aynı modüler robot; SSH terminal yön tuşlarıyla (10.2), HTTP/MJPEG canlı video akışlı web arayüzüyle (10.4) ve TCP soket + Pygame masaüstü istemcisiyle (10.6) üç farklı ağ mimarisi üzerinden failsafe korumalı olarak yönetilir.",
+      "detailedExplanation": "MEB 10.2, 10.4 ve 10.6 projeleri, ağ tabanlı uzaktan robot kontrolünde kullanılan üç farklı iletişim protokolünü ve ortak güvenlik mekanizması olan 'Failsafe (Zaman Aşımı Durdurma)' prensibini öğretir: (1) Uzaktan Kontrollü Robot (`uzaktan_kontrollu_robot.py` — 10.2): SSH terminali ham moda (`tty.setraw`) alınır; klavye ok tuşları 3 baytlık kaçış dizisi (`ESC [ A` = ↑ İleri, `B` = ↓ Geri, `C` = → Sağ, `D` = ← Sol) olarak `select` ile bloklamadan okunur. Tuş bırakıldığında veya ağ geciktiğinde `DUR_ZAMAN_ASIMI = 0.50 s` dolunca motorlar otomatik durur. (2) WebCam Kameralı Robot (`webcam_robot.py` — 10.4): `Picamera2` ve `MJPEGEncoder` kullanılarak OV5647 CSI kameradan 640×480 çözünürlükte canlı JPEG kareleri (`FF D8` başlığıyla) yakalanır ve `ThreadedHTTPServer` üzerinden 8000 portunda `/stream.mjpg` (`multipart/x-mixed-replace`) adresinden tarayıcıya aktarılır. Aynı web sayfasındaki butonlara basılı tutulduğunda JavaScript her 100 ms'de bir `/cmd?c=ILERI` isteği gönderir; arka plandaki `failsafe_dongu()` thread'i `FAILSAFE_SURE = 0.6 s` boyunca yeni komut gelmezse bağlantının koptuğunu anlayıp motoru otomatik durdurur! (3) Bilgisayar Kontrollü Robot (`pc_kontrollu.py` sunucu + `pc_kontrol.py` istemci — 10.6): Robot 5005 portunda bir TCP soket sunucusu (`AF_INET, SOCK_STREAM`) açar; bilgisayardaki `pygame` uygulaması WASD/yön tuşlarını okuyup saniyede 12 kez (`saat.tick(12)`) TCP üzerinden `ILERI/GERI/SOL/SAG/DUR` metin komutlarını yollar. Bağlantı koparsa veya `FAILSAFE = 0.6 s` aşılırsa robot anında durur.",
+      "bulletPoints": [
+        "10.2 SSH Kontrolü: Terminalde ok tuşları `ESC [ A/B/C/D` olarak okunur; 0,50 s komut gelmezse otomatik durur.",
+        "10.4 WebCam Robot (Port 8000): `Picamera2` + `MJPEGEncoder` ile `/stream.mjpg` canlı görüntü ve `/cmd?c=...` web kontrolü.",
+        "10.6 PC Kontrollü Robot (Port 5005): Robot TCP Soket sunucusu, PC ise `pygame` WASD/ok tuşu istemcisidir (12 Hz).",
+        "Failsafe (0,5–0,6 s zaman aşımı): Wi-Fi kopsa veya istemci donarsa robotun kontrolsüz gidip çarpmasını önleyen hayati güvenlik mekanizmasıdır.",
+        "CSI kamera bağlantısı (OV5647), USB kameralara kıyasla daha düşük gecikme ve daha kararlı görüntü akışı sunar."
+      ],
+      "examTip": "Üç ağ projesinin protokollerini ve failsafe mantığını eşleştir: 10.2 = SSH terminal (`ESC [ A..D`), 10.4 = HTTP/MJPEG Web (`Port 8000`, `/stream.mjpg`), 10.6 = TCP Soket + Pygame (`Port 5005`). Failsafe = Komut kesilirse 0,6 sn içinde otomatik DUR!",
+      "commonMistakes": [
+        "WebCam veya TCP kontrolünde failsafe zaman aşımı olmadan sadece 'tuş bırakıldı' mesajına güvenmek (Wi-Fi tam ileri giderken koparsa 'DUR' paketi hiç ulaşmaz ve robot duvara çarpar!).",
+        "Tarayıcıda veya Pygame istemcisinde `PI_IP` adresini robotun gerçek yerel IP adresiyle güncellemeden bağlantı kurmaya çalışmak."
+      ],
+      "realWorldExample": "Koridorda 10 metre uzakta WebCam robotu sürerken Wi-Fi sinyali anlık koptuğunda, robot üzerindeki `failsafe_dongu()` thread'i 0,6 saniye sonra yeni `/cmd` paketi gelmediğini görür ve `motor.komut('DUR')` ile robotu kapıya çarpmadan durdurur.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      ÜÇ FARKLI AĞ KONTROL MİMARİSİ VE FAILSAFE KORUMA        |\n+--------------------------------------------------------------+\n|  10.2 SSH Terminal  : ESC [ A/B/C/D ──> pigpio (Timeout 0,5s)|\n|  10.4 WebCam HTTP   : Tarayıcı (:8000) <─ /stream.mjpg       |\n|                                        ─> /cmd?c=.. (0,6s FS)|\n|  10.6 PC TCP Soket  : Pygame WASD (:5005 TCP, 12Hz) (0,6s FS)|\n+--------------------------------------------------------------+",
+      "codeExample": "# MEB 10.4 / 10.6 Ortak Failsafe guvenlik dongusu (baglanti kopunca dur!)\nFAILSAFE_SURE = 0.6 # saniye\ndef failsafe_dongu():\n    while True:\n        if (time.time() - son_komut_zamani) > FAILSAFE_SURE:\n            motor.komut(\"DUR\") # ENABLE=1 yaparak motorlari guvenle kes\n        time.sleep(0.05)"
+    },
+    {
+      "heading": "Engel Algılayan (HC-SR04) ve Kamerayla Işığı Takip Eden (NumPy) Otonom Robotlar",
+      "coreIdea": "10.3 Engel Algılayan Robot 3 kademeli mesafe eşiği ve hız rampasıyla çarpışmasız gezinirken; 10.5 Işığı Takip Eden Robot OV5647 kameradan aldığı RGB görüntüyü gri seviyeye çevirip sol/sağ yarı parlaklık farkıyla ışığa yönelir.",
+      "detailedExplanation": "Modüler platform üzerindeki iki otonom algılama projesi, hem ultrasonik mesafe hem de kamera görüntü işleme tabanlı karar mekanizmalarını gösterir: (1) Engel Algılayan Robot (`engelden_kacan_robot.py` — 10.3): HC-SR04 sensörü `pigpio.callback(EITHER_EDGE)` kesmesiyle mikrosaniye hassasiyetinde okunur ve mesafe `sure_us / 58.2` ile santimetreye çevrilir (2–400 cm dışı hatalı okumalar elenir). Step motorların hız geçişlerinde adım kaçırmaması için 5 kademeli 0,25 saniyelik 'hız rampası' uygulanır. Üç kademeli mesafe eşiği karar ağacı çalışır: `mesafe >= 60 cm` (`uzak_cm`) -> hızlı ileri (`0,30 m/s`); `30 <= mesafe < 60 cm` (`orta_cm`) veya `18 < mesafe < 30 cm` -> yavaş ileri (`0,15 m/s`); `mesafe <= 18 cm` (`yakin_cm`) -> dur, 0,35 s geri git (`0,12 m/s`), dur, `random.choice` ile rastgele sağa veya sola 0,55 s yerinde dön ve yoluna devam et. (2) Işığı Takip Eden Robot (`isik_takip_eden.py` — 10.5): Klasik LDR fotodirenç yerine doğrudan OV5647 kamerayla bilgisayarlı görü (image processing) yaklaşımı kullanılır! `Picamera2` ile 320×240 RGB888 kareler saniyede 10 kez (`KONTROL_HZ = 10`) yakalanır. NumPy ile piksel ortalaması alınarak gri görüntü elde edilir (`gri = rgb.mean(axis=2)`), görüntü tam ortadan ikiye bölünerek `sol = gri[:, :w//2]` ve `sag = gri[:, w//2:]` ortalama parlaklıkları ile genel parlaklık `gen` hesaplanır. Ani ışık parlamalarını filtrelemek için üstel yumuşatma (`sol_f = 0.6 * sol_f + 0.4 * sol`) uygulanır: Eğer `gen < KARANLIK_ESIK` (45) ise ortam çok karanlıktır -> `DUR`; `abs(sag - sol) < FARK_ESIK` (10) ise ışık tam öndedir -> `ILERI`; `sag > sol` ise `SAG`, aksi hâlde `SOL` dönülür.",
+      "bulletPoints": [
+        "10.3 Engel Algılama eşikleri: ≥ 60 cm hızlı ileri (0,30 m/s); 18–60 cm yavaş ileri (0,15 m/s); ≤ 18 cm dur -> geri -> rastgele dön.",
+        "Step motorlarda hız değişiminde adım kaçırmayı (stall) önlemek için kademeli hız rampası (`rampa_sure = 0.25 s`, 5 kademe) uygulanır.",
+        "HC-SR04 ultrasonik sensör 2–400 cm arası ölçer (`sure_us / 58.2`); yumuşak/ses emici ve eğimli yüzeyler ölçüm hatası oluşturabilir.",
+        "10.5 Işık Takibi: 320×240 RGB görüntü `rgb.mean(axis=2)` ile griye çevrilir, sol ve sağ yarının ortalama parlaklığı karşılaştırılır.",
+        "Üstel yumuşatma (`YUMUSATMA = 0.6`) ve `FARK_ESIK = 10` ölü bölgesi robotun ışık karşısında titremesini önler; `gen < 45` ise durur."
+      ],
+      "examTip": "10.5 projesinin sürpriz detayı: Işığı takip etmek için LDR değil OV5647 KAMERA + NumPy görüntü işleme kullanılır! Görüntünün sol yarısı (`[:, :w//2]`) ile sağ yarısının (`[:, w//2:]`) ortalama parlaklığı karşılaştırılır.",
+      "commonMistakes": [
+        "Step motoru 0 Hz'den aniden çok yüksek step frekansına sıçratmanın sorun çıkarmayacağını sanmak (step motor ataletten dolayı adım kaçırır ve olduğu yerde vızıldayıp kalır; rampa gereklidir).",
+        "HC-SR04'ün perde, sünger veya 45° eğimli duvar gibi yüzeylerde her zaman milimetrik doğru ölçüm vereceğini varsaymak (yumuşak yüzeyler sesi emer, eğimli yüzeyler yankıyı yana saptırır)."
+      ],
+      "realWorldExample": "Karanlık odada el feneri robotun sağından tutulduğunda görüntünün sağ yarısının parlaklığı 140, sol yarısı 60 çıkar (`fark = +80 > 10`); robot sağa dönüp feneri tam ortaya aldığında (`abs(fark) < 10`) fenere doğru düz ilerler.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      10.3 ENGEL KAÇIŞ  &  10.5 KAMERALI IŞIK TAKİBİ          |\n+--------------------------------------------------------------+\n|  [10.3 HC-SR04] >=60cm -> Hızlı | 18-60cm -> Yavaş           |\n|                 <=18cm -> Dur -> Geri(0,35s) -> Rastgele Dön |\n+--------------------------------------------------------------+\n|  [10.5 Kamera]  320×240 RGB -> gri = (R+G+B)/3               |\n|                 ┌──────────┬──────────┐  gen < 45   -> DUR   |\n|                 │ SOL YARI │ SAĞ YARI │  |fark|<10  -> İLERİ |\n|                 │  :w//2   │  w//2:   │  sag > sol  -> SAĞ   |\n|                 └──────────┴──────────┘  sol > sag  -> SOL   |\n+--------------------------------------------------------------+",
+      "codeExample": "# MEB 10.5 Kamera goruntusunu ikiye bolup isik yonunu bulma (NumPy)\ndef parlaklik_hesapla(rgb):\n    gri = rgb.mean(axis=2)          # (R+G+B)/3 gri seviye\n    h, w = gri.shape\n    sol = gri[:, :w//2].mean()      # Sol yari ortalama parlaklik\n    sag = gri[:, w//2:].mean()      # Sag yari ortalama parlaklik\n    return float(sol), float(sag), float(gri.mean())"
+    },
+    {
+      "heading": "Yön Kontrollü Robot (MPU-9250 + AK8963 Pusula) ve Kapalı Çevrim Heading Kontrolü",
+      "coreIdea": "10.7 Yön Kontrollü Robot, MPU-9250 içindeki AK8963 manyetometreyi I2C bypass modunda okuyarak `atan2(my, mx)` ile baş açısını (heading) hesaplar ve kapalı çevrim geri bildirimle düz rotasını korur.",
+      "detailedExplanation": "MEB 10.7 projesi (`yon_kontrollu.py`), sensör geri bildirimiyle hata düzelten gerçek bir 'kapalı çevrim (closed-loop) kontrol' uygulamasıdır. MPU-9250 9-DOF ataletsel ölçüm birimi (IMU) tek pakette 3 eksen ivmeölçer, 3 eksen jiroskop ve 3 eksen AK8963 manyetometre (pusula) içerir. Jiroskop kısa sürede çok hassas açısal hız ölçse de uzun sürede kayma (drift) biriktirir; Dünya'nın manyetik alanını ölçen AK8963 pusula ise mutlak yön referansı verir. AK8963'e I2C üzerinden doğrudan erişmek için önce MPU-9250 (`0x68`) uykudan uyandırılır (`REG_PWR_MGMT_1 = 0x6B <- 0x00`), ardından I2C bypass modu açılır (`REG_INT_PIN_CFG = 0x37 <- 0x02`) ve AK8963 (`0x0C`) sürekli 100 Hz / 16-bit ölçüm moduna (`AK8963_CNTL1 = 0x0A <- 0x16`) alınır. Okunan `mx` ve `my` manyetik bileşenlerinden robotun baş açısı (heading, 0°–360°) `aci = math.degrees(math.atan2(my, mx))` (negatifse +360°) ile hesaplanır. Robot başlangıçta baktığı açıyı `hedef_heading` olarak kilitler. Çok önemli bir açı matematiği: 0° ile 360° geçişinde (ör. 358° -> 2°) yanlış yöne dönmemek için `aci_hatasi(hedef, anlik)` fonksiyonu farkı her zaman en kısa yol olan `-180°..+180°` aralığına indirger! Ayrıca `heading_yumusatma = 0.6` ile gürültü filtrelenir. Eğer `abs(hata) < 6.0°` (`ölü_bölge_derece`) ise robot düz `ILERI` gider; hata 6°'yi aşarsa oransal bir düzeltme süresiyle (`duzelt_ms = 35 + 6 * abs(hata)`, max 140 ms) hedef yöne dönüp tekrar ileri devam eder. Önemli saha uyarısı: Manyetometre Dünya'nın zayıf manyetik alanını ölçtüğünden metal masalar, hoparlörler veya büyük akım hatları pusulayı saptırır; test mutlaka metalden uzak düz zeminde yapılmalıdır.",
+      "bulletPoints": [
+        "MPU-9250 = 9-DOF IMU: 3 eksen ivmeölçer + 3 eksen jiroskop + 3 eksen AK8963 manyetometre (pusula).",
+        "I2C erişim sırası: MPU-9250 uyandır (0x68, 0x6B<-0x00) -> I2C Bypass aç (0x37<-0x02) -> AK8963 başlat (0x0C, 0x0A<-0x16).",
+        "Baş açısı (heading): `math.degrees(math.atan2(my, mx))` (0°–360°); en kısa dönüş hatası `-180°..+180°` aralığına çekilir.",
+        "Kapalı çevrim kontrol: `|hata| < 6°` ölü bölgesinde düz ileri; `|hata| >= 6°` ise hatayla orantılı süre (35–140 ms) düzeltme dönüşü.",
+        "Saha kuralı: Metal masalar ve ferromanyetik nesneler manyetometreyi bozar; test metalden uzak zeminde yapılmalıdır."
+      ],
+      "examTip": "Yön kontrolündeki 3 temel mühendislik kavramını bil: (1) MPU-9250 (0x68) içindeki AK8963 (0x0C) için I2C bypass (`0x37 <- 0x02`) açılır; (2) 0°/360° sıçramasını önlemek için hata `-180°..+180°` sarılır; (3) Metal ortamlar pusulayı bozar!",
+      "commonMistakes": [
+        "I2C bypass kaydını (`REG_INT_PIN_CFG = 0x37 <- 0x02`) açmadan doğrudan `0x0C` adresinden AK8963 pusulasını okumaya çalışmak (pusula I2C hattında görünmez).",
+        "355° hedef açı ile 5° anlık açı arasındaki farkı `355 - 5 = +350°` olarak alıp robotu kısa yoldan 10° yerine ters yönde 350° döndürmek (`aci_hatasi` mutlaka `-180..+180` aralığına sarmalıdır)."
+      ],
+      "realWorldExample": "Hedef yönü 10° olarak kilitleyip ilerleyen robot elle 350° yönüne çevrildiğinde `aci_hatasi(10, 350)` farkı `-340°` yerine `+20°` hesaplar; `|20°| >= 6°` olduğundan robot kısa yoldan 20° dönüp tekrar 10° rotasına oturur.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      MPU-9250 / AK8963 KAPALI ÇEVRİM YÖN KONTROLÜ (10.7)     |\n+--------------------------------------------------------------+\n|  [Hedef Açı] ──>(+)──> [aci_hatasi (-180..+180)]             |\n|                  ^                │                          |\n|                  │          |hata| < 6° ?                    |\n|            [AK8963 0x0C]      ├── EVET ─> İLERİ              |\n|           atan2(my, mx)       └── HAYIR -> Orantılı Düzeltme |\n|           (Yumuşatma 0,6)                  (35..140 ms Dön)  |\n+--------------------------------------------------------------+",
+      "codeExample": "# MEB 10.7 Pusula heading ve 0/360 gecisi kisa yol aci hatasi\nimport math\ndef heading_hesapla(mx, my):\n    aci = math.degrees(math.atan2(my, mx))\n    return aci + 360.0 if aci < 0 else aci\n\ndef aci_hatasi(hedef, anlik):\n    fark = hedef - anlik\n    while fark > 180:  fark -= 360\n    while fark < -180: fark += 360\n    return fark # Her zaman -180..+180 arasi en kisa donus yolu"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Modüler Robotik Platform",
+      "definition": "Aynı mekanik gövde ve ortak elektronik donanım üzerine yalnızca sensör ve yazılım değiştirilerek birden çok farklı robot görevinin kurulabildiği esnek sistem."
+    },
+    {
+      "term": "Mikro Adımlama (1/32 Microstep)",
+      "definition": "DRV8825 step sürücüde M0, M1, M2 pinleriyle bir tam adımın (1,8°) 32 alt adıma bölünmesi (6400 adım/tur); sessiz ve titreşimsiz hareket sağlar."
+    },
+    {
+      "term": "pigpio / pigpiod",
+      "definition": "Raspberry Pi'de GPIO pinlerinden mikrosaniye hassasiyetli donanımsal kare dalga (wave) ve kenar kesmesi üretmeye yarayan servis ve Python kütüphanesi."
+    },
+    {
+      "term": "Failsafe (Güvenli Durma)",
+      "definition": "Ağ veya uzaktan kumanda bağlantısı koptuğunda belirli bir zaman aşımı (0,5–0,6 s) sonunda motorları otomatik durduran güvenlik mekanizması."
+    },
+    {
+      "term": "MJPEG Akışı (`/stream.mjpg`)",
+      "definition": "Kameradan yakalanan JPEG karelerinin HTTP `multipart/x-mixed-replace` başlığıyla web tarayıcısına kesintisiz canlı video olarak aktarılması yöntemi."
+    },
+    {
+      "term": "MPU-9250 (9-DOF IMU)",
+      "definition": "Tek yongada 3 eksen ivmeölçer, 3 eksen jiroskop (I2C: 0x68) ve 3 eksen AK8963 manyetometre/pusula (I2C: 0x0C) barındıran ataletsel ölçüm birimi."
+    },
+    {
+      "term": "CSI (Camera Serial Interface)",
+      "definition": "OV5647 gibi kamera modüllerinin tek kart bilgisayara USB'ye kıyasla çok düşük gecikmeyle ve kararlı bağlandığı yüksek hızlı seri kamera arayüzü."
+    },
+    {
+      "term": "Hız Rampası",
+      "definition": "Step motorların yüksek hız geçişlerinde atalet nedeniyle adım kaçırmasını (stall) önlemek için darbe frekansının kademeli olarak artırılıp azaltılması."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "NEMA14 (1,8°) step motor DRV8825 ile 1/32 mikro adım modunda çalıştırıldığında 1 tam tur kaç mikro adım olur ve M0-M1-M2 nasıl bağlanır?",
+      "back": "200 × 32 = 6400 mikro adım/tur olur. 1/32 mikro adım için M0 = HIGH, M1 = HIGH, M2 = HIGH yapılır."
+    },
+    {
+      "front": "DRV8825 sürücüsünde enerji verilmeden önce yapılması zorunlu ayar nedir ve ENABLE pini nasıl çalışır?",
+      "back": "Üzerindeki akım sınırlama potansiyometresi motor faz akımına göre önceden ayarlanmalıdır (yoksa motor ısınır/yanar). ENABLE pini aktif LOW'dur (`0` = çalışır, `1` = durur)."
+    },
+    {
+      "front": "HC-SR04 ultrasonik sensör Raspberry Pi'ye bağlanırken ECHO ucunda hangi elektriksel koruma zorunludur?",
+      "back": "HC-SR04 ECHO pini 5 V çıkış verir, Raspberry Pi GPIO pinleri ise 3,3 V toleranslıdır; bu yüzden ECHO ucunda 5 V -> 3,3 V gerilim seviye düşürücü (direnç bölücü) kullanılması şarttır."
+    },
+    {
+      "front": "WebCam Robot (10.4) ve PC Kontrollü Robot (10.6) projelerinde kullanılan failsafe (0,6 s) mekanizmasının amacı nedir?",
+      "back": "Wi-Fi bağlantısı koptuğunda veya kontrol istemcisi kapandığında 0,6 saniye boyunca yeni komut gelmezse motorları otomatik durdurup (ENABLE=1) çarpışmayı önlemektir."
+    },
+    {
+      "front": "10.5 Işığı Takip Eden Robot ışığın yönünü hangi sensör ve hangi matematiksel yöntemle belirler?",
+      "back": "OV5647 kamera ve NumPy kullanır: 320×240 RGB görüntüyü `(R+G+B)/3` ile griye çevirir, görüntüyü dikeyde sol ve sağ yarıya bölüp ortalama parlaklık farkına (`sag - sol`) göre yönelir."
+    },
+    {
+      "front": "10.7 Yön Kontrollü Robotta MPU-9250 içindeki AK8963 pusulasına (0x0C) I2C ile erişmek için hangi ayar yapılmalıdır ve açı hatası hangi aralığa sarılır?",
+      "back": "MPU-9250 (0x68) uyandırıldıktan sonra `REG_INT_PIN_CFG (0x37)` kaydına `0x02` yazılarak I2C bypass açılır. 0°/360° geçişinde kısa yol dönüşü için açı hatası `-180°..+180°` aralığına indirgenir."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "DRV8825 step motor sürücüsünde M0, M1 ve M2 uçlarının tümü HIGH yapıldığında 1/32 mikro adım modu seçilir ve 1,8°'lik motor bir tam turu 6400 mikro adımda tamamlar.",
+      "isTrue": true,
+      "explanation": "Doğrudur. 360° / 1,8° = 200 tam adım; 1/32 mikro adımda 200 × 32 = 6400 mikro adım/tur elde edilir."
+    },
+    {
+      "statement": "DRV8825 sürücüsünün ENABLE pini aktif HIGH çalıştığından motorları çalıştırmak için ENABLE pinine `1`, durdurmak için `0` yazılır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; tam tersidir. DRV8825 ENABLE pini aktif LOW'dur (`0` = aktif/çalışır, `1` = pasif/durur)."
+    },
+    {
+      "statement": "HC-SR04 ultrasonik sensörün 5 V çıkış veren ECHO pini, 3,3 V lojik seviyeli Raspberry Pi GPIO girişine seviye düşürücü kullanılmadan doğrudan bağlanabilir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. MEB 10.3 kod yorumunda açıkça uyarılır: `5V -> 3.3V seviye düşürme şart!` Doğrudan 5 V bağlamak GPIO pinine zarar verir."
+    },
+    {
+      "statement": "10.4 WebCam Kameralı Robot projesinde OV5647 kamerası CSI arayüzü, Picamera2 ve MJPEGEncoder kullanarak tarayıcıya `/stream.mjpg` üzerinden canlı video aktarır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. CSI bağlantısı USB'ye göre daha düşük gecikmeli kararlı görüntü akışı sunar."
+    },
+    {
+      "statement": "10.5 Işığı Takip Eden Robot, iki adet LDR fotodirenç yerine OV5647 kamera görüntüsünün sol ve sağ yarılarının ortalama parlaklığını karşılaştırarak ışığa yönelir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. 320×240 RGB kare gri seviyeye dönüştürülüp `sol = gri[:, :w//2]` ve `sag = gri[:, w//2:]` ortalamaları karşılaştırılır."
+    },
+    {
+      "statement": "MPU-9250 ataletsel algılayıcısında yalnızca ivmeölçer ve jiroskop bulunur; manyetometre (pusula) özelliği yoktur.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. MPU-9250 9-DOF bir IMU'dur ve içinde I2C `0x0C` adresli AK8963 3 eksenli manyetometre (pusula) barındırır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "1,8° adım açılı NEMA14 step motor, DRV8825 ile 1/32 mikro adım modunda çalıştırıldığında bir tam tur için ____ mikro adım darbesi gerekir.",
+      "answer": "6400",
+      "acceptableAnswers": ["6400", "6.400"],
+      "explanation": "200 tam adım/tur × 32 mikro adım = 6400 mikro adım/tur."
+    },
+    {
+      "prompt": "Raspberry Pi üzerinde step motorlar için mikrosaniye hassasiyetinde donanımsal kare dalga (wave) üretmek amacıyla arka planda çalıştırılan servis ____ servisidir.",
+      "answer": "pigpiod",
+      "acceptableAnswers": ["pigpiod", "pigpio"],
+      "explanation": "`sudo systemctl start pigpiod` ile başlatılan `pigpio` servisi titreşimsiz STEP sinyalleri üretir."
+    },
+    {
+      "prompt": "Ağ tabanlı WebCam (10.4) ve PC kontrollü (10.6) robotlarda bağlantı kopması hâlinde 0,6 saniye içinde motorları otomatik durduran güvenlik mekanizmasına ____ denir.",
+      "answer": "failsafe",
+      "acceptableAnswers": ["failsafe", "Failsafe", "zaman aşımı"],
+      "explanation": "Failsafe mekanizması yeni komut gelmediğinde `motor.komut('DUR')` çağırarak kontrolsüz hareketi önler."
+    },
+    {
+      "prompt": "OV5647 kamera modülünün Raspberry Pi tek kart bilgisayarına USB'ye göre daha düşük gecikmeyle bağlandığı arayüz ____ (Kamera Seri Arayüzü) portudur.",
+      "answer": "CSI",
+      "acceptableAnswers": ["CSI", "csi"],
+      "explanation": "CSI (Camera Serial Interface) doğrudan kamera sensör verisini yüksek hızda işlemciye aktarır."
+    },
+    {
+      "prompt": "MPU-9250 (0x68) içinde bulunan ve Dünya'nın manyetik alanını ölçerek robotun baş açısını (heading) belirleyen 0x0C adresli pusula bileşeni ____ manyetometresidir.",
+      "answer": "AK8963",
+      "acceptableAnswers": ["AK8963", "ak8963"],
+      "explanation": "AK8963 manyetometresi I2C bypass açıldıktan sonra `0x0C` adresinden okunur."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "DRV8825 (STEP, DIR, EN)",
+      "right": "1/32 mikro adımlı, PWM akım sınırlamalı step motor sürücü"
+    },
+    {
+      "left": "10.2 Uzaktan Kontrollü Robot",
+      "right": "SSH terminal ham modunda `ESC [ A/B/C/D` yön tuşu kontrolü"
+    },
+    {
+      "left": "10.3 Engel Algılayan Robot",
+      "right": "HC-SR04 (60/30/18 cm eşikleri) + hız rampalı otonom kaçış"
+    },
+    {
+      "left": "10.4 WebCam Kameralı Robot",
+      "right": "HTTP Port 8000, `/stream.mjpg` canlı video ve `/cmd` kontrolü"
+    },
+    {
+      "left": "10.6 Bilgisayar Kontrollü Robot",
+      "right": "TCP Soket (Port 5005) sunucu + PC'de Pygame WASD istemci"
+    },
+    {
+      "left": "10.7 Yön Kontrollü Robot",
+      "right": "MPU-9250 + AK8963 pusula ile kapalı çevrim heading koruma"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "3 adet seri bağlı 18650 (3,7 V, 2000 mAh) Li-ion pille beslenen modüler robot platformu toplam 1,5 A akım çektiğinde teorik güç tüketimi ve yaklaşık çalışma süresi nedir?",
+      "options": [
+        "7,4 W ve 3,0 saat",
+        "16,65 W ve 1,33 saat",
+        "22,2 W ve 0,5 saat",
+        "33,3 W ve 2,6 saat"
+      ],
+      "correctIndex": 1,
+      "explanation": "V = 3 × 3,7 = 11,1 V; E = 11,1 × 2,0 = 22,2 Wh; P = 11,1 × 1,5 = 16,65 W; t = 22,2 / 16,65 ≈ 1,33 saat."
+    },
+    {
+      "question": "DRV8825 step motor sürücü devresine ilk kez enerji verilmeden önce yapılması ZORUNLU olan ayar aşağıdakilerden hangisidir?",
+      "options": [
+        "M0, M1, M2 pinlerini toprağa lehimlemek",
+        "Modül üzerindeki potansiyometreden motor faz akımına uygun üst akım sınırını ayarlamak",
+        "NEMA14 motorun 4 kablosunu birbirine kısa devre etmek",
+        "11,1 V bataryayı doğrudan Raspberry Pi 3,3 V pinine bağlamak"
+      ],
+      "correctIndex": 1,
+      "explanation": "DRV8825 11,1 V ile 2,7 V nominal step motoru PWM akım sınırlamasıyla sürer; potansiyometre önceden ayarlanmazsa motor sargıları aşırı akımdan yanar."
+    },
+    {
+      "question": "10.3 Engel Algılayan Robot kodunda HC-SR04 ultrasonik sensörü `14 cm` mesafe ölçtüğünde (`uzak=60`, `orta=30`, `yakin=18`) robot sırasıyla hangi manevrayı yapar?",
+      "options": [
+        "Hızlı ileri (0,30 m/s) devam eder",
+        "Yavaş ileri (0,15 m/s) devam eder",
+        "Durur, 0,35 s geri gider, durur ve rastgele sağa veya sola 0,55 s yerinde dönüp yoluna devam eder",
+        "Programı tamamen kapatır ve SSH bağlantısını keser"
+      ],
+      "correctIndex": 2,
+      "explanation": "14 cm <= 18 cm (`yakin_cm`) olduğundan acil kaçış bloğu çalışır: Dur -> geri git -> dur -> rastgele sağ/sol yerinde dönüş."
+    },
+    {
+      "question": "10.5 Işığı Takip Eden Robot kodunda `KARANLIK_ESIK = 45` ve `FARK_ESIK = 10` tanımlıdır. Kamera karesinden `sol = 82`, `sag = 124`, `gen = 103` hesaplandığında `karar_ver()` fonksiyonu hangi komutu döndürür?",
+      "options": [
+        "DUR",
+        "ILERI",
+        "SAG",
+        "SOL"
+      ],
+      "correctIndex": 2,
+      "explanation": "`gen = 103 >= 45` (karanlık değil). `fark = sag - sol = 124 - 82 = +42`. `|42| >= 10` ve `fark > 0` olduğundan sağ taraf daha parlaktır -> `SAG` döndürür."
+    },
+    {
+      "question": "10.6 Bilgisayar Kontrollü Robot projesinde PC üzerindeki `pygame` istemcisinin tuş basılı tutulurken saniyede 12 kez (`saat.tick(12)`) aynı komutu tekrar göndermesinin temel nedeni nedir?",
+      "options": [
+        "Motor hızını 12 katına çıkarmak",
+        "Sunucu tarafındaki 0,6 saniyelik failsafe zaman aşımının tetiklenip motoru durdurmasını önlemek ve bağlantının canlı olduğunu bildirmek",
+        "TCP portunu 5005'ten 8000'e değiştirmek",
+        "Kameranın FPS değerini düşürmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Robot sunucusu `FAILSAFE = 0.6 s` boyunca komut almazsa güvenlik gereği durur; istemcinin 12 Hz (~83 ms aralıkla) komut yenilemesi akıcı ve güvenli sürüş sağlar."
+    },
+    {
+      "question": "10.7 Yön Kontrollü Robot kodunda hedef baş açısı `hedef_heading = 5°`, robotun anlık baş açısı `anlik = 350°` olduğunda `aci_hatasi(5, 350)` fonksiyonu hangi değeri döndürür?",
+      "options": [
+        "-345°",
+        "+345°",
+        "+15°",
+        "-15°"
+      ],
+      "correctIndex": 2,
+      "explanation": "`fark = 5 - 350 = -345`. `fark < -180` olduğu için `fark += 360` yapılır ve kısa yol dönüş açısı `+15°` bulunur."
+    },
+    {
+      "question": "MPU-9250 + AK8963 pusula ile çalışan 10.7 Yön Kontrollü Robot neden metal masa veya hoparlör yakınında kararsız davranabilir?",
+      "options": [
+        "Step motorlar metal masa üstünde elektriksel olarak durur",
+        "Ferromanyetik metaller ve mıknatıslar Dünya'nın zayıf manyetik alanını bozarak AK8963 manyetometre (pusula) ölçümlerini saptırır",
+        "Raspberry Pi Wi-Fi sinyali metal masada 5 V'a çıkar",
+        "I2C adresi 0x68'den 0x99'a değişir"
+      ],
+      "correctIndex": 1,
+      "explanation": "AK8963 Dünya manyetik alanıyla yön bulduğu için çevredeki demir/çelik/mıknatıs kaynaklı manyetik bozulmalar baş açısını hatalı okutur; test metalden uzak zeminde yapılmalıdır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Tek kart bilgisayarlı modüler robotun ilk Linux/SSH kurulumundan ilk donanım testine kadar yazılım hazırlama adımlarını sıraya diziniz.",
+      "items": [
+        "Pi Imager ile Raspberry Pi OS (32-bit) yazarken Wi-Fi bilgilerini ve SSH erişimini önceden yapılandırmak",
+        "Robota statik IP (192.168.1.45) atayıp bilgisayardan `ssh robot@192.168.1.45` ile terminale bağlanmak",
+        "`sudo apt update && sudo apt upgrade -y` ile sistemi güncellemek ve `raspi-config` üzerinden I2C/seri portları açmak",
+        "`pigpio` ve `python3-pigpio` paketlerini kurup `sudo systemctl enable --now pigpiod` ile dalga üreteci servisini başlatmak",
+        "LED, step motor, HC-SR04, MPU-9250 ve Picamera2 birim test betiklerini sırayla çalıştırarak donanımı doğrulamak"
+      ],
+      "explanation": "OS/Wi-Fi/SSH hazırlığı -> SSH bağlantısı -> Güncelleme & raspi-config -> pigpiod kurulumu -> 5 birim testi."
+    },
+    {
+      "prompt": "10.7 Yön Kontrollü Robotta AK8963 manyetometre üzerinden kapalı çevrim yön koruma döngüsünün çalışma sırasını diziniz.",
+      "items": [
+        "MPU-9250'yi (0x68) uyandırmak, `0x37` kaydından I2C bypass açmak ve AK8963'ü (0x0C) 100 Hz sürekli ölçüme almak",
+        "Başlangıçta okunan `(mx, my)` verisinden `atan2(my, mx)` ile ilk hedef baş açısını (`hedef_heading`) kilitlemek",
+        "Her kontrol adımında yeni baş açısını okuyup üstel yumuşatma (`0,6`) ile filtrelemek",
+        "`aci_hatasi(hedef, anlik)` fonksiyonuyla `-180°..+180°` arasında en kısa yol açı hatasını hesaplamak",
+        "Hata `6°` ölü bölgesinin altındaysa düz ileri gitmek, üstündeyse hatayla orantılı süre (35–140 ms) dönüşle rotayı düzeltmek"
+      ],
+      "explanation": "I2C bypass & başlatma -> Hedef kilit -> Filtreli ölçüm -> Kısa yol hata hesabı -> Ölü bölge / orantılı düzeltme."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Engel Algılayan Robotta Step Motorların Kalkışta Vızıldayıp Yerinde Kalması",
+      "scenario": "10.3 Engel Algılayan Robot projesini çalıştıran bir öğrenci, robotun daha hızlı gitmesi için `hizli_hiz` değerini 0,30 m/s'den 1,50 m/s'ye çıkarmış ve `rampa = False` yapmıştır. Program çalıştırıldığında NEMA14 motorlar dönmek yerine tiz bir vızıldama sesi çıkarıp olduğu yerde kalmakta (adım kaçırmakta) ve DRV8825 sürücüleri hızla ısınmaktadır.",
+      "question": "Bu sorunun teknik nedeni nedir ve step motorların sarsıntısız çalışması için ne yapılmalıdır?",
+      "options": [
+        "Step motorlar yüksek hızda aniden (rampasız) başlatıldığında rotor ataleti nedeniyle manyetik adımı yakalayamaz ve adım kaçırır (stall); hedef hız platform sınırında (≤ 0,30 m/s) tutulmalı, `rampa = True` ile kademeli hızlanma açılmalı ve DRV8825 akım potansiyometresi ile soğutucusu kontrol edilmelidir.",
+        "DRV8825'in M0, M1, M2 uçları sökülüp motorlar doğrudan Raspberry Pi GPIO pinlerine bağlanmalıdır.",
+        "3S 18650 batarya yerine 1,5 V tek kalem pil takılmalıdır.",
+        "HC-SR04 ultrasonik sensörünün TRIG ve ECHO pinleri yer değiştirilmelidir."
+      ],
+      "correctIndex": 0,
+      "explanation": "Step motorların yüksek frekansta sıfırdan anında kalkış torku düşüktür; bu yüzden MEB 10.3 yazılımında `rampa_sure = 0.25 s`, `rampa_kademe = 5` yumuşak hız rampası ve 0,30 m/s tasarım sınırı kullanılmıştır."
+    },
+    {
+      "title": "WebCam Kameralı Robotta Tarayıcıdan Görüntü Gelirken Motorların Hareket Etmemesi",
+      "scenario": "10.4 WebCam Robot yazılımını (`webcam_robot.py`) çalıştıran bir öğrenci, tarayıcıdan `http://192.168.1.45:8000` adresini açtığında 640×480 canlı kamera görüntüsünü net biçimde izlemekte, ancak İleri butonuna basılı tuttuğunda motorlar hiç dönmemektedir. Terminal çıktısında program başlatılırken `'pigpio çalışmıyor!'` uyarısı verildiği veya ayrı bir testte `ENABLE` kablosunun koptuğu gözlenmiştir.",
+      "question": "Bu arızanın teşhisinde ilk kontrol edilmesi gereken yazılım servisi ve donanım sinyali hangileridir?",
+      "options": [
+        "`sudo systemctl status pigpiod` ile `pigpiod` arka plan servisinin çalıştığı doğrulanmalı; ardından DRV8825 `ENABLE` pininin (GPIO 22, aktif LOW = 0) ve 3S 18650 güç kartı anahtarı/PTC sigortasının sağlamlığı kontrol edilmelidir.",
+        "OV5647 kameranın CSI kablosu ters çevrilerek takılmalıdır.",
+        "HTTP portu 8000 yerine 22 (SSH portu) yapılmalıdır.",
+        "JavaScript kodundaki `setInterval` süresi 100 ms'den 5000 ms'ye çıkarılmalıdır."
+      ],
+      "correctIndex": 0,
+      "explanation": "Motorlar `pigpio` dalga üreteci ve DRV8825 aktif-LOW `ENABLE` (GPIO 22) ile sürülür; `pigpiod` servisi kapalıysa veya 11,1 V güç kartı/ENABLE hattında kesinti varsa kamera çalışsa bile motorlar dönmez."
+    }
+  ]
+}

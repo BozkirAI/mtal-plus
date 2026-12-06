@@ -1,0 +1,315 @@
+{
+  "id": "11-elektrik-elektronik-mikrodenetleyiciler-ve-guvenlik-atolyesi-u2",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Mikrodenetleyiciler ve Güvenlik Atölyesi",
+  "subjectSlug": "mikrodenetleyiciler-ve-guvenlik-atolyesi",
+  "branches": [
+    "guvenlik-sistemleri"
+  ],
+  "unitNumber": 2,
+  "title": "Mikrodenetleyici ve Programlama",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Mikrodenetleyiciler Ve Güvenlik Atölyesi 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/MİKRODENETLEYİCİLER VE GÜVENLİK ATÖLYESİ-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "67-167",
+    "chapter": "2. Öğrenme Birimi: Mikrodenetleyici ve Programlama"
+  },
+  "summaryCards": [
+    {
+      "heading": "Mikrodenetleyici Kart Donanımı, Editör ve Algoritma",
+      "coreIdea": "Arduino Uno (ATmega328P) kartı dijital G/Ç, PWM, analog giriş (ADC) ve seri port birimlerini içerir; programlar setup() ve loop() yapısıyla yazılır.",
+      "detailedExplanation": "Güvenlik ve otomasyon sistemlerinin kontrol merkezi olan mikrodenetleyici kartları (Arduino Uno vb.), üzerinde işlemci, bellekler (Flash, SRAM, EEPROM), 16 MHz kristal osilatör, voltaj regülatörü, 14 dijital G/Ç pini ve 6 adet 10-bit analog giriş (A0–A5) barındırır. Program geliştirmede önce algoritma ve akış şeması oluşturulur; Arduino IDE editöründe kod yazılır, Doğrula (Verify) ile derlenir ve USB üzerinden doğru Kart/COM Port seçilerek kartın Flash belleğine yüklenir. `setup()` bloğu açılışta bir kez çalışarak pin yönlerini (`pinMode`) ve seri iletişimi başlatır, `loop()` bloğu ise sistem çalıştığı sürece sürekli tekrar eder.",
+      "bulletPoints": [
+        "14 dijital pin: 0–13 (3, 5, 6, 9, 10, 11 PWM destekli; 2 ve 3 harici kesme; 0-RX ve 1-TX seri haberleşme).",
+        "6 analog giriş: A0–A5 (10-bit ADC -> 0–5 V arasını 0–1023 arası okur).",
+        "Değişkenler (`int`, `float`, `bool`, `String`), koşullar (`if/else`, `switch-case`) ve döngüler (`for`, `while`) C/C++ kurallarına göre yazılır.",
+        "`INPUT_PULLUP` modu harici dirence gerek kalmadan buton okumayı sağlar."
+      ],
+      "examTip": "Arduino kodunda `setup()` başlangıçta yalnızca 1 kez, `loop()` ise sonsuz döngüde sürekli çalışır; dijital pin akım sınırı (~20–40 mA) aşılmamalıdır.",
+      "commonMistakes": [
+        "Karşılaştırma operatörü `==` yerine atama operatörü `=` yazmak.",
+        "Yüksek akımlı siren veya kapı kilidini doğrudan MCU pinine bağlamak (transistör/röle modülü gerekir)."
+      ],
+      "realWorldExample": "Bir güvenlik paneli prototipinde kapı kontağı D2 pinine `INPUT_PULLUP` ile bağlanıp kapı açıldığında `digitalRead(2) == HIGH` okunarak buzzer çaldırılır.",
+      "textDiagram": "[USB / 7-12V Besleme] ─► [Regülatör 5V] ─► [ATmega328P: setup() -> loop()] ─► [Sensör & Aktüatörler]",
+      "codeExample": "const int kapiPin = 2;\nconst int buzzerPin = 8;\nvoid setup() {\n  pinMode(kapiPin, INPUT_PULLUP);\n  pinMode(buzzerPin, OUTPUT);\n}\nvoid loop() {\n  if (digitalRead(kapiPin) == HIGH) digitalWrite(buzzerPin, HIGH);\n  else digitalWrite(buzzerPin, LOW);\n}"
+    },
+    {
+      "heading": "Seri Port, Analog G/Ç (ADC/PWM) ve Kesme İşlemleri",
+      "coreIdea": "Seri port hata ayıklama ve veri aktarımı sağlar; analogRead/analogWrite sensör ve PWM kontrolü yapar; donanım kesmeleri (Interrupt) acil sinyalleri anında yakalar.",
+      "detailedExplanation": "Arduino IDE Seri Port Ekranı (`Serial.begin(9600)`) ile güvenlik sisteminden gelen sensör verileri bilgisayarda izlenebilir veya bilgisayardan komut gönderilebilir (`Serial.readString()`). Analog sensörlerden (ör. gaz, sıcaklık, LDR) gelen gerilimler `analogRead()` ile 0–1023 arasında okunur; `map()` ve `analogWrite()` ile 0–255 arası PWM sinyali üretilir. Güvenlik sistemlerinde zaman kritik bir tehlike (ör. cam kırılma veya acil panik butonu) `delay()` sırasında kaçırılmamalıdır; bunun için `attachInterrupt()` ile D2 veya D3 pinine donanım kesmesi tanımlanır ve kesme anında Kesme Hizmet Rutini (ISR) gecikmesiz çalışır.",
+      "bulletPoints": [
+        "`Serial.begin(9600)` ile seri port başlatılır; `Serial.println()` alt satıra geçerek veri yazar.",
+        "10-bit ADC (0–1023) ve 8-bit PWM (0–255) arasında dönüştürme `map(val, 0, 1023, 0, 255)` ile yapılır.",
+        "Kesme (Interrupt) pinleri Arduino Uno'da D2 ve D3'tür.",
+        "Kesme içinde paylaşılan değişkenler `volatile` anahtar kelimesiyle tanımlanır."
+      ],
+      "examTip": "Panik butonu gibi acil güvenlik girişleri `delay()` beklemelerinden etkilenmemesi için D2 veya D3 donanım kesme (Interrupt) pinine bağlanmalıdır.",
+      "commonMistakes": [
+        "Kesme fonksiyonu içinde `delay()` veya `Serial.print()` gibi uzun/kesme bağımlı komutlar kullanmak.",
+        "`analogWrite()` komutunu PWM desteği olmayan (ör. D8 veya D12) bir pine yazmak."
+      ],
+      "realWorldExample": "Panik butonu D3 kesme pinine `FALLING` moduyla bağlandığında sistem hangi alt programda olursa olsun butona basıldığı anda alarm bayrağı set edilir.",
+      "textDiagram": "[Panik Butonu -> D3 (FALLING Interrupt)] ──► [ISR: alarm = true] ──► [Ana Döngüde Siren & İkaz]",
+      "codeExample": "volatile bool panik = false;\nvoid panikISR() { panik = true; }\nvoid setup() {\n  pinMode(3, INPUT_PULLUP);\n  attachInterrupt(digitalPinToInterrupt(3), panikISR, FALLING);\n}\nvoid loop() {\n  if (panik) { /* Alarm çal */ }\n}"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Arduino IDE",
+      "definition": "Mikrodenetleyici kodlarının C/C++ tabanlı olarak yazıldığı, derlendiği ve USB üzerinden karta yüklendiği geliştirme ortamı."
+    },
+    {
+      "term": "Seri Port (UART)",
+      "definition": "Mikrodenetleyici ile bilgisayar arasında belirli baud hızında (ör. 9600 bps) metin ve veri alışverişi sağlayan iletişim kanalı."
+    },
+    {
+      "term": "Donanım Kesmesi (Interrupt)",
+      "definition": "D2/D3 pinlerindeki sinyal değişiminde ana programı durdurup acil fonksiyonu (ISR) anında çalıştıran yapı."
+    },
+    {
+      "term": "volatile Değişken",
+      "definition": "Kesme (ISR) içinde değiştirilen ve derleyicinin bellekte optimize ederek gözden kaçırmasını önleyen değişken niteleyicisi."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Arduino Uno'da `analogRead()` ve `analogWrite()` fonksiyonlarının sayısal sınırları nedir?",
+      "back": "`analogRead()`: 0–1023 (10-bit); `analogWrite()`: 0–255 (8-bit PWM)."
+    },
+    {
+      "front": "Arduino Uno'da harici donanım kesmesi (attachInterrupt) destekleyen pinler hangileridir?",
+      "back": "Dijital 2 (D2) ve Dijital 3 (D3) pinleri."
+    },
+    {
+      "front": "Bir pini harici direnç bağlamadan buton girişi yapmak için nasıl tanımlarız?",
+      "back": "`pinMode(pin, INPUT_PULLUP);`"
+    },
+    {
+      "front": "Kesme fonksiyonu (ISR) içinde değiştirilen bir global değişken nasıl tanımlanmalıdır?",
+      "back": "`volatile` anahtar kelimesiyle (ör. `volatile bool alarm = false;`)."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Arduino'da `setup()` bloğuna yazılan kodlar enerji verildiği sürece sonsuz döngüde sürekli çalışır.",
+      "isTrue": false,
+      "explanation": "`setup()` açılışta yalnızca bir kez çalışır; sürekli tekrar eden blok `loop()` bloğudur."
+    },
+    {
+      "statement": "Kesme (Interrupt) mekanizması, program `delay()` ile beklerken bile acil bir buton basımını anında yakalayabilir.",
+      "isTrue": true,
+      "explanation": "Donanım kesmesi ana akışı durdurup ISR'yi anında çalıştırır."
+    },
+    {
+      "statement": "10-bitlik ADC girişine 0 V uygulandığında `analogRead()` 0, 5 V uygulandığında 1023 değerini verir.",
+      "isTrue": true,
+      "explanation": "0–5 V aralığı 0–1023 arası tam sayılara bölünür."
+    },
+    {
+      "statement": "Arduino Uno'da D13 pini donanımsal PWM (~) çıkışı üretir.",
+      "isTrue": false,
+      "explanation": "PWM pinleri yalnızca 3, 5, 6, 9, 10 ve 11'dir; D13 normal dijital pindir (üzerinde dahili LED vardır)."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Arduino programında sürekli tekrar eden ana kontrol döngüsü ____() fonksiyonudur.",
+      "answer": "loop",
+      "acceptableAnswers": [
+        "loop",
+        "loop()"
+      ],
+      "hint": "setup() sonrası sonsuz çalışan blok.",
+      "explanation": "loop() ana kontrol algoritmasını sürekli çalıştırır."
+    },
+    {
+      "prompt": "Arduino Uno'da seri haberleşmeyi 9600 bps hızında başlatmak için Serial.____(9600); yazılır.",
+      "answer": "begin",
+      "acceptableAnswers": [
+        "begin"
+      ],
+      "hint": "Başlat anlamına gelen metot.",
+      "explanation": "Serial.begin(baud) seri portu başlatır."
+    },
+    {
+      "prompt": "Harici donanım kesmesi tanımlamak için ____() fonksiyonu kullanılır.",
+      "answer": "attachInterrupt",
+      "acceptableAnswers": [
+        "attachInterrupt",
+        "attachInterrupt()"
+      ],
+      "hint": "Kesme bağlama fonksiyonu.",
+      "explanation": "attachInterrupt(digitalPinToInterrupt(pin), ISR, mod) şeklinde kullanılır."
+    },
+    {
+      "prompt": "0–1023 arasındaki analog okuma değerini 0–255 PWM aralığına çevirmek için ____() fonksiyonu kullanılır.",
+      "answer": "map",
+      "acceptableAnswers": [
+        "map",
+        "map()"
+      ],
+      "hint": "Doğrusal ölçekleme fonksiyonu.",
+      "explanation": "map() iki aralık arası dönüşüm yapar."
+    },
+    {
+      "prompt": "Kesme fonksiyonu içinde değiştirilen değişkenlerin başına ____ anahtar kelimesi eklenir.",
+      "answer": "volatile",
+      "acceptableAnswers": [
+        "volatile"
+      ],
+      "hint": "Derleyici optimizasyonunu önleyen niteleyici.",
+      "explanation": "volatile değişkenlerin her okunuşta RAM'den güncellenmesini sağlar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "setup()",
+      "right": "Açılışta bir kez çalışır",
+      "hint": "Pin ve seri port ayarları"
+    },
+    {
+      "left": "loop()",
+      "right": "Sonsuz döngüde sürekli tekrar eder",
+      "hint": "Ana program"
+    },
+    {
+      "left": "INPUT_PULLUP",
+      "right": "Dahili dirençle girişi HIGH tutar",
+      "hint": "Harici dirençsiz buton"
+    },
+    {
+      "left": "attachInterrupt()",
+      "right": "D2/D3 pinindeki olaya anında tepki verir",
+      "hint": "Donanım kesmesi"
+    },
+    {
+      "left": "Serial.available()",
+      "right": "Seri portta okunacak veri var mı kontrol eder",
+      "hint": "UART tampon kontrolü"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Arduino Uno'da `analogRead(A0)` fonksiyonunun döndürebileceği en büyük değer nedir?",
+      "options": [
+        "255",
+        "512",
+        "1023",
+        "4095"
+      ],
+      "correctIndex": 2,
+      "explanation": "10-bit ADC 0 ile 1023 arası değer üretir."
+    },
+    {
+      "question": "Acil bir güvenlik kesme butonunu Arduino Uno'da hangi dijital pinlere bağlamak donanım kesmesi (Interrupt) kullanmayı sağlar?",
+      "options": [
+        "D0 veya D1",
+        "D2 veya D3",
+        "D12 veya D13",
+        "A4 veya A5"
+      ],
+      "correctIndex": 1,
+      "explanation": "ATmega328P tabanlı Uno'da harici kesme pinleri D2 ve D3'tür."
+    },
+    {
+      "question": "`analogWrite(6, 255);` komutu çalıştırıldığında 6 numaralı pinde ne oluşur?",
+      "options": [
+        "0 V sabit çıkış",
+        "%100 duty-cycle (tam +5 V sürekli HIGH) çıkış",
+        "%50 duty-cycle",
+        "Hata verir"
+      ],
+      "correctIndex": 1,
+      "explanation": "8-bit PWM'de 255 maksimum (%100) doluluk oranıdır."
+    },
+    {
+      "question": "Aşağıdaki komutlardan hangisi seri port ekranından tam bir metin satırı okumak için kullanılır?",
+      "options": [
+        "Serial.readString()",
+        "analogRead()",
+        "pinMode()",
+        "delay()"
+      ],
+      "correctIndex": 0,
+      "explanation": "Serial.readString() gelen karakterleri String olarak okur."
+    },
+    {
+      "question": "Program içinde `if (x = 10)` şeklinde tek eşittir (`=`) yazılması ne hatasına yol açar?",
+      "options": [
+        "Karşılaştırma yapmak yerine x değişkenine 10 değerini atar ve koşulu hep doğru sayar",
+        "Derleyici 10 V verir",
+        "Seri portu kapatır",
+        "Hiçbir sorun olmaz"
+      ],
+      "correctIndex": 0,
+      "explanation": "Eşitlik karşılaştırması için mutlaka çift eşittir `==` kullanılmalıdır."
+    },
+    {
+      "question": "Arduino IDE'de kodu karta yüklemeden önce yazım hatalarını kontrol etmek için hangi butona basılır?",
+      "options": [
+        "Doğrula (Verify / Derle)",
+        "Seri Çizici",
+        "Reset",
+        "Yeni Dosya"
+      ],
+      "correctIndex": 0,
+      "explanation": "Doğrula butonu kodu derleyip sözdizimi hatalarını bildirir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Seri porttan gelen komuta göre LED kontrol eden bir programın akışını sıraya diziniz.",
+      "items": [
+        "setup() içinde Serial.begin(9600) ve LED pinini OUTPUT olarak tanımlamak",
+        "loop() içinde Serial.available() > 0 ile veri gelip gelmediğini kontrol etmek",
+        "Serial.read() veya Serial.readString() ile gelen komutu okumak",
+        "Gelen komut 'A' veya 'yak' ise LED'i HIGH, değilse LOW yapmak"
+      ],
+      "explanation": "Başlatma -> Tampon kontrolü -> Okuma -> Koşullu çıkış."
+    },
+    {
+      "prompt": "Donanım kesmeli bir acil alarm sisteminin çalışma sırasını oluşturunuz.",
+      "items": [
+        "setup() içinde D2 pinini INPUT_PULLUP yapıp attachInterrupt() ile FALLING kesmesi bağlamak",
+        "Ana döngü normal izleme işlemlerini sürdürürken D2 pinindeki panik butonuna basılması",
+        "Ana döngünün durup ISR kesme fonksiyonunun volatile bayrağı true yapması",
+        "Ana döngüde bayrağın true olduğu görülerek alarm sireninin çalıştırılması"
+      ],
+      "explanation": "Tanımlama -> Düşen kenar tetiği -> ISR çalıştırma -> Alarm eylemi."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "delay() Nedeniyle Algılanmayan Panik Butonu",
+      "scenario": "Güvenlik paneli prototipinde `loop()` içinde her sensör okuması arasında `delay(5000)` kullanılmıştır. Panik butonuna kısa basıldığında sistem bazen 5 saniye boyunca tepki vermiyor veya basımı tamamen kaçırıyor.",
+      "question": "Bu yazılım sorunu nasıl çözülmelidir?",
+      "options": [
+        "Panik butonu D2/D3 kesme (Interrupt) pinine bağlanmalıdır (veya bloklayıcı `delay()` yerine `millis()` zamanlaması kullanılmalıdır)",
+        "delay(10000) yapılmalıdır",
+        "analogRead() kullanılmalıdır",
+        "Serial.begin() silinmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bloklayıcı delay() yerine donanım kesmesi veya millis() kullanıldığında buton basımları asla kaçırılmaz."
+    },
+    {
+      "title": "Kararsız Okunan Buton Girişi",
+      "scenario": "D5 pinine bağlanan kapı kontağı kablosu açıkken `digitalRead(5)` değerinin rastgele HIGH ve LOW arasında gidip geldiği ve yanlış alarm ürettiği görülüyor.",
+      "question": "Bu kararsızlığın sebebi ve çözümü nedir?",
+      "options": [
+        "Pin boşta (floating) kalmıştır; `pinMode(5, INPUT_PULLUP)` kullanılmalı veya harici 10 kΩ pull-down/pull-up direnci bağlanmalıdır",
+        "D5 pini PWM'dir",
+        "Baud hızı 9600'dür",
+        "Flash bellek doludur"
+      ],
+      "correctIndex": 0,
+      "explanation": "Referans direnci olmayan dijital giriş ortam gürültüsüyle rastgele 0/1 okur."
+    }
+  ]
+}

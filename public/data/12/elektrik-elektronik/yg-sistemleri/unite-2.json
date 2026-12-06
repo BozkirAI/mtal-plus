@@ -1,0 +1,491 @@
+{
+  "id": "12-elektrik-elektronik-yg-sistemleri-u2",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "YG Sistemleri",
+  "subjectSlug": "yg-sistemleri",
+  "unitNumber": 2,
+  "title": "Dağıtım ve Güç Transformatörleri",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "YG Sistemleri 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/YG SİSTEMLERİ_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "33-44",
+    "chapter": "2. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Dağıtım ve Güç Transformatörlerinin Yapısı ve Çeşitleri",
+      "coreIdea": "Transformatörler, alternatif akımın frekansını ve idealde gücünü değiştirmeden gerilim ve akım seviyelerini elektromanyetik endüksiyonla dönüştüren statik elektrik makineleridir.",
+      "detailedExplanation": "Santrallerde üretilen elektrik enerjisi uzak mesafelere düşük kayıpla iletilebilmesi için güç transformatörleri ile yüksek gerilime yükseltilir, yerleşim yerlerinin girişinde orta gerilime (OG) düşürülür ve son olarak dağıtım transformatörleri aracılığıyla alçak gerilime (AG) dönüştürülerek abonelere verilir. MEB ders materyaline göre standart dağıtım transformatörleri 25–2500 kVA güç ve 1–420 kV gerilim aralığında (dağıtım sınıfında yaygın olarak 36 kV'a kadar, güç transformatörleriyle 420 kV'a kadar) üretilir. Yapılarına göre üç temel dağıtım transformatörü tipi bulunur: Kuru tip transformatörlerin sargıları vakum altında epoksi reçine ile dökülür; patlama ve yanma riski taşımadığı için AVM, hastane, okul ve konut gibi insan yoğunluğu yüksek yerlerde tercih edilir; doğal hava (AN) veya fanlı soğutma (AF) ile kapasitesi artırılabilir. Genleşme depolu yağlı tip transformatörler atmosfere açık genleşme tankına sahiptir; aşırı yükte ısınan yağın hacim değişimini karşılayarak tehlikeli basınç oluşumunu engeller, bakım ve yağ takviyesine uygundur. Hermetik tip yağlı transformatörlerde ise genleşme deposu yoktur, tank tamamen kapalıdır; hava ile temas etmediği için yağ nem almaz, boyutları küçüktür ve uzun ömürlüdür ancak onarımı üretici fabrika veya yetkili servis tarafından yapılır.",
+      "bulletPoints": [
+        "Transformatör alternatif akımın frekansını değiştirmeden gerilim ve akımı dönüştürür (N1/N2 = V1/V2 = I2/I1).",
+        "Kuru tip trafolar reçine dökümlüdür, yanma-patlama riski yoktur ve insan kalabalığının yoğun olduğu kapalı alanlarda kullanılır.",
+        "Genleşme depolu yağlı tip trafolar atmosfere açıktır; ısınan yağın genleşmesini karşılayarak aşırı basıncı önler ve saha bakımına uygundur.",
+        "Hermetik tip trafolarda genleşme deposu yoktur, dış hava ile temas kesildiğinden yağ nem almaz ve kompakt hacimlidir.",
+        "Kuru tip trafolarda fanlı soğutma desteğiyle nominal yük taşıma kapasitesi artırılabilir."
+      ],
+      "examTip": "Kuru tip (kalabalık binalar, yangın güvenliği), genleşme depolu (atmosfere açık, silikajel ve yağ bakımı gerekir) ve hermetik tip (tam kapalı, nem almaz, fabrika bakımlı) ayrımını net tut.",
+      "commonMistakes": [
+        "Transformatörün doğru akımla (DC) da çalışabileceğini veya şebeke frekansını değiştirdiğini düşünmek.",
+        "Hermetik tip transformatörlerde genleşme deposu ve silikajel teneffüs cihazı bulunduğunu sanmak (hermetik tipler tamamen kapalıdır)."
+      ],
+      "realWorldExample": "Bir hastanenin zemin katındaki trafo odasında yangın güvenliği nedeniyle 1600 kVA kuru tip reçine dökümlü transformatör seçilirken, kırsal dağıtım hattında açık hava montajı için 400 kVA hermetik yağlı tip transformatör tercih edilir.",
+      "textDiagram": "ENERJİ ZİNCİRİNDE TRANSFORMATÖR GÖREVLERİ\n\n  [Santral] ──> [Yükseltici Güç Trafosu] ──> 154 / 380 kV İletim\n                                                     │\n  [Aboneler] <── [Dağıtım Trafosu] <── 34,5 kV OG <── [İndirici Güç Trafosu]\n    400/230 V     (Kuru / Genleşme / Hermetik)\n\n  Çevirme Oranı:  k = N1 / N2 = V1 / V2 = I2 / I1   (f = 50 Hz SABİT)"
+    },
+    {
+      "heading": "Transformatör Etiket Bilgileri ve Soğutma Kodları",
+      "coreIdea": "Transformatör etiketi; cihazın anma gücü, gerilim kademeleri, bağlantı grubu, kısa devre gerilimi (%Uk), boşta akımı (%I0) ve soğutma biçimi gibi işletme ve koruma için kritik tüm parametreleri içerir.",
+      "detailedExplanation": "Her dağıtım ve güç transformatörünün gövdesinde üretici tarafından basılmış metal bir etiket bulunur. Bu etikette marka, seri numarası, imal yılı ve üretim standardı (TS/IEC) yanında elektriksel ve ısıl işletme sınırları yer alır: Nominal güç (kVA/MVA), frekans (50 Hz), primer ve sekonder nominal akımları, kademe gerilimleri tablosu, YG izolasyon seviyesi (BIL) ve bağlantı grubu (ör. Dyn11). Nominal kısa devre gerilimi (%Uk), sekonder kısa devre edilip primerden anma akımı geçirildiğinde uygulanması gereken gerilimin anma gerilimine yüzdesidir; paralel bağlamada ve kısa devre akımı hesabında belirleyicidir. Maksimum kısa devre dayanma süresi trafonun kısa devre termik/dinamik zorlanmasına dayanabileceği süreyi gösterir. Boşta akım (I0), sekonder açıkken trafonun mıknatıslanma için çektiği akımın yüzdesidir. Soğutma şekli dört harfli uluslararası kodla yazılır: ONAN (Oil Natural Air Natural — yağ ve hava doğal dolaşımlı), ONAF (Oil Natural Air Forced — yağ doğal, hava fan ile cebri soğutmalı), OFAF (Oil Forced Air Forced — yağ pompa ile, hava fan ile cebri soğutmalı). Ayrıca fabrikada ölçülen izolasyon direnci test değerleri tablosu da etiket üzerinde yer alır.",
+      "bulletPoints": [
+        "ONAN: Yağ doğal, hava doğal (tabii) soğutma; ONAF: Yağ doğal, hava fanlı soğutma; OFAF: Yağ sirkülasyon pompalı, hava fanlı soğutma.",
+        "%Uk (Nominal kısa devre gerilimi): Paralel çalışma ve kısa devre akımı hesabında temel parametredir.",
+        "I0 (Boşta akım): Sekonder yüksüzken primerden çekilen akımı yüzde (%) olarak ifade eder.",
+        "Kademe etiketi: Her kademe konumuna karşılık gelen primer/sekonder gerilim değerlerini gösterir.",
+        "Etikette ayrıca TS standardı, YG izolasyon seviyesi ve fabrika izolasyon direnci test değerleri tablosu yer alır."
+      ],
+      "examTip": "Soğutma kısaltmalarını harf açılımıyla öğren: O = Oil (Yağ), A = Air (Hava), N = Natural (Doğal), F = Forced (Cebri/Fan veya Pompa). Örn: OFAF = Pompa + Fan!",
+      "commonMistakes": [
+        "ONAF ile OFAF soğutma kodlarını karıştırmak (ONAF'ta yağ doğal akar sadece fan vardır; OFAF'ta hem yağ sirkülasyon pompası hem fan bulunur).",
+        "Nominal güç biriminin kW olduğunu sanmak (transformatörler görünür güç birimi kVA veya MVA ile etiketlenir)."
+      ],
+      "realWorldExample": "İki 1000 kVA dağıtım transformatörünü paralel bağlayacak mühendis, etiketlerde gerilim oranlarının, bağlantı gruplarının (ör. Dyn11) ve %Uk kısa devre gerilimlerinin (ör. %6) eşleştiğini doğrular."
+    },
+    {
+      "heading": "YG ve AG Sargı Bağlantıları, Bağlantı Grupları ve Grup Açısı",
+      "coreIdea": "Üç fazlı transformatör sargıları yıldız (Y/y), üçgen (D/d) veya zikzak (z) bağlanır; primer ile sekonder arasındaki faz farkı (grup açısı) 30°'ye bölünerek saat sayısına dayalı bağlantı grubu belirlenir.",
+      "detailedExplanation": "Üç fazlı YG dağıtım transformatörlerinin primer (YG) sargıları büyük harfle (Y: Yıldız, D: Üçgen), sekonder (AG) sargıları ise küçük harfle (y: yıldız, d: üçgen, z: zikzak) gösterilir; yıldız veya zikzak bağlantının nötr ucu dışarı çıkarılmışsa 'n' harfi eklenir (ör. Dyn11). Yıldız bağlantıda ortak bir nötr noktası oluşur ve faz-nötr gerilimi alınabilir; üçgen bağlantıda ise nötr hattı yoktur ve üçüncü harmonikler sargı içinde dolaşarak şebekeye çıkmaz. Zikzak bağlantı, her faz sargısının iki eşit parçaya bölünüp farklı bacaklara ters seri sarılmasıyla elde edilir ve sekonderdeki dengesiz tek faz yüklerini dengelemek için kullanılır. Grup açısı, aynı fazın primer ve sekonderinde endüklenen gerilim vektörleri arasındaki faz farkıdır. Bu açı 30°'ye bölündüğünde 0 ile 11 arasında bağlantı grubu (saat rakamı) elde edilir: Örneğin Yy0'da primer ve sekonder yıldız olup grup açısı 0°'dir; Yz5'te 5 × 30° = 150°; Dy6'da 6 × 30° = 180°; Yd11 veya Dyn11'de ise 11 × 30° = 330° faz farkı vardır.",
+      "bulletPoints": [
+        "Büyük harf (Y, D) yüksek gerilim (primer), küçük harf (y, d, z) alçak gerilim (sekonder) bağlantı şeklini gösterir.",
+        "Üçgen (D/d) bağlantıda nötr hattı bulunmaz; yıldız (Y/y) ve zikzak (z) bağlantıda nötr noktası elde edilebilir.",
+        "Zikzak (z) bağlantı iki parçalı sekonder sarımı ile dengesiz faz yüklerini dengelemek için kullanılır.",
+        "Bağlantı Grubu Sayısı = Grup Açısı / 30° (ör. 330° / 30° = 11 -> Yd11; 150° / 30° = 5 -> Yz5).",
+        "Örnek gruplar: Yy0 (0°), Yz5 (150°), Dy6 (180°), Yd11 (330°)."
+      ],
+      "examTip": "Sınavda grup açısı sorulduğunda sayıyı 30° ile çarp; bağlantı grubu sorulduğunda açıyı 30°'ye böl! (11 × 30° = 330° -> Yd11).",
+      "commonMistakes": [
+        "Bağlantı grubunu hesaplarken grup açısını 30° yerine 60° veya 90°'ye bölmek.",
+        "Üçgen bağlantıda nötr ucunun bulunduğunu ve tek faz yüklerin doğrudan nötre bağlanabileceğini sanmak."
+      ],
+      "realWorldExample": "Türkiye şehir içi AG dağıtım şebekelerinde çoğunlukla Dyn11 (primer üçgen, sekonder yıldız nötr çıkışlı, 330° faz farkı) transformatörler kullanılarak abonelere hem 400 V üç faz hem 230 V tek faz enerji sağlanır.",
+      "textDiagram": "BAĞLANTI GRUPLARI VE SAAT YÖNTEMİ (1 SAAT = 30°)\n\n              12 (0° -> Yy0)\n          11      1\n       10    \\     2        Örnekler:\n      9       ●     3       • Yy0  -> 0 × 30°  =   0°\n       8           4        • Yz5  -> 5 × 30°  = 150°\n          7      5          • Dy6  -> 6 × 30°  = 180°\n              6 (180°->Dy6) • Yd11 -> 11 × 30° = 330°\n\n  Büyük Harf = YG (Primer) | Küçük Harf = AG (Sekonder)"
+    },
+    {
+      "heading": "Transformatör Bakımı, Buchholz Rölesi ve Meger Sargı Kontrolü",
+      "coreIdea": "Transformatörlerin uzun ömürlü ve arızasız çalışması için periyodik yağ, silikajel, Buchholz/hermetik röle, buşing, sıcaklık, topraklama ve meger sargı/yalıtım kontrolleri düzenli olarak enerjisiz ortamda yapılmalıdır.",
+      "detailedExplanation": "Transformatörler hareketli parçaları olmadığı için az bakım gerektirir ancak düzenli kontrol edilmezse iç arızalar büyük patlama ve yangınlara dönüşebilir. Bakım ve yakın kontrol kesinlikle trafo enerjisizken yapılır. Yağ seviyesi ve olası sızıntılar düzenli gözlenir; genleşme depolu tipte eksilen yağ aynı özellikte tasfiye edilmiş yağla tamamlanır, hermetik tipte kaçak varsa üreticiye bildirilir. Genleşme deposu ile ana kazan arasındaki boruda yer alan Buchholz rölesi (veya hermetik koruma rölesi) iç ark ve ısınma sonucu oluşan gaz birikimini algılar; gaz tespit edilirse nedeni araştırılıp fazla gaz tahliye edilir. Yağ sıcaklığı termometreden, toprak direnci yılda bir kez ölçümle izlenir; yıl boyu sıcaklık ve basınç değerleri hiç değişmiyorsa göstergelerin bozuk olduğu veya kayıtların hatalı tutulduğu anlaşılır. Buşingler temiz tutulmalı, çatlak varsa üretici bilgisiyle değiştirilmelidir. Basınç emniyet valfi kesinlikle boyanmamalıdır; boya pistonu yapıştırarak aşırı basınçta kazan patlamasına yol açabilir. Sargıların sağlamlık, gevşek bağlantı ve kısa devre kontrolü meger ile yapılır: YG sargılarının direnci iletken kesiti ve cinsine göre tipik olarak 3–8 Ω, AG sargılarının direnci ise 0,5–1 mΩ aralığında değerler alır.",
+      "bulletPoints": [
+        "Trafo enerjiliyken bakım ve yakın kontrol kesinlikle yapılmaz; topraklama direnci yılda en az bir kez ölçülür.",
+        "Buchholz veya hermetik koruma rölesinde gaz birikimi görülürse arıza nedeni araştırılmalı ve gaz tahliye edilmelidir.",
+        "Basınç emniyet valfi asla boyanmamalıdır; boyanın mekanizmayı yapıştırması yüksek basınçta tank hasarına neden olur.",
+        "Meger/direnç ölçümünde YG sargı direnci 3–8 Ω, AG sargı direnci ise 0,5–1 mΩ mertebesindedir.",
+        "Isı değişimleriyle sertleşen ve çatlayan contalar yenilenmeli; buşing yüzeyleri kir ve tozdan arındırılmalıdır."
+      ],
+      "examTip": "YG sargı direnci (3–8 Ω) ile AG sargı direncini (0,5–1 mΩ) ve 'basınç emniyet valfi neden boyanmaz?' sorusunun cevabını kesinlikle aklında tut.",
+      "commonMistakes": [
+        "AG sargı direncinin YG sargı direncinden daha büyük olduğunu sanmak (AG sargısı daha kalın kesitli ve az sarımlı olduğundan direnci çok küçüktür: 0,5–1 mΩ).",
+        "Trafo gövdesini boyarken korozyon korumasını artırmak için basınç emniyet valfini de boyamak."
+      ],
+      "realWorldExample": "Yıllık periyodik bakımda teknisyen, transformatörün kayıt defterindeki yağ sıcaklığının 6 aydır hep 42 °C yazıldığını fark edip termometre sensörünün arızalı olduğunu ortaya çıkarır ve sensörü değiştirir."
+    },
+    {
+      "heading": "İzolasyon Yağı Numune Alma, Delinme Testi ve Silikajel Değişimi",
+      "coreIdea": "Yağlı tip YG transformatörlerinde yağın yalıtım dayanımı periyodik delinme testi ile denetlenir (36 kV trafoda en az 40 kV); nem ve tozu tutan silikajel ise mavi renkten pembeye döndüğünde değiştirilir.",
+      "detailedExplanation": "Transformatör yağı hem sargılar arasında elektriksel yalıtım sağlar hem de oluşan ısıyı radyatörlere taşır. Zamanla nem, oksidasyon ve karbonlaşma yağın dielektrik dayanımını düşürür. En yaygın kontrol yöntemi yağ delinme testidir: Test makinesinde yaklaşık 1 litre yağ numunesi alınarak elektrotlar arasındaki gerilim yavaş yavaş artırılır ve yağın hangi kV değerinde delindiği tespit edilir. 36 kV sınıfındaki bir transformatörün izolasyon yağı delinme gerilimi en az 40 kV olmalıdır; değer düşükse yağ tasfiye edilir veya değiştirilir. Uygulamada sahadan yağ numunesi alırken koyu renkli cam şişe kullanılır: Numune vanası temiz bezle silinir, bir miktar yağ boş kaba akıtılarak vana içi yıkanır ve tekrar silinir, ardından en az 1,5 litre yağ elle temas etmeden ve şişede hiç hava kalmayacak şekilde ağzına kadar doldurulup sıkıca kapatılır. Üzerine numune adı, trafo gerilimi ve tarih yazılan etiket yapıştırılarak ısı ve ışıktan uzak muhafaza edilir. Genleşme depolu trafolarda atmosfere açılan teneffüs kabındaki silikajel kristalleri, yağ soğurken içeri çekilen havadaki nem ve tozu tutar. Sağlam silikajel mavi renklidir; nemle doydukça pembeye dönüşür ve rengi pembeleştiğinde vakit kaybetmeden yenilenmelidir.",
+      "bulletPoints": [
+        "36 kV işletme gerilimli bir transformatörün izolasyon yağının delinme dayanımı en az 40 kV olmalıdır.",
+        "Numune alırken koyu renkli cam şişe kullanılır, önce bir miktar yağ boşa akıtılır ve şişe hava kalmayacak şekilde en az 1,5 L doldurulur.",
+        "Numune etiketi üzerine numune adı, transformatör gerilimi ve numune alma tarihi yazılarak ısı ve ışıktan korunur.",
+        "Silikajel, genleşme depolu trafolarda havayla giren nem ve tozu tutar; sağlamken mavi, nem aldığında pembe renk alır.",
+        "Rengi pembeye dönen silikajel özelliğini kaybettiği için değiştirilmelidir; aksi hâlde yağ nemlenip delinme gerilimi düşer."
+      ],
+      "examTip": "36 kV trafo için minimum yağ delinme gerilimi = 40 kV, numune şişesi = koyu renkli cam şişe (>= 1,5 L, havasız), silikajel renk dönüşümü = Mavi -> Pembe!",
+      "commonMistakes": [
+        "Yağ numunesini şeffaf plastik şişeye yarım doldurarak almak (ışık ve şişede kalan nemli hava yağın test sonucunu bozar).",
+        "Pembe renkli silikajelin yeni ve aktif olduğunu düşünmek (mavi aktif/kuru, pembe nemli/doymuş demektir)."
+      ],
+      "realWorldExample": "Yağmurlu kış döneminden sonra trafo kontrolünde silikajel kabının tamamen pembeleştiği görülür; teknisyen teneffüs kabındaki silikajeli yeniler ve yağın nem alıp almadığını doğrulamak için 1,5 L numune alarak delinme testine gönderir."
+    },
+    {
+      "heading": "Ark Boynuzu, Kademe Ayarı ve Dengesiz AG Yüklerin Tespiti",
+      "coreIdea": "Ark boynuzları aşırı gerilimde arkı buşing izolatörlerinden uzaklaştırır; kademe değiştirici sekonder gerilimini ±%5 aralığında sabitler; akım trafoları ise sekonderdeki dengesiz yükleri tespit ederek aşırı ısınmayı önler.",
+      "detailedExplanation": "Ark boynuzları, buşing izolatörlerinin yanına yerleştirilen iki metal çubuktan oluşan koruyucu elektrotlardır. Yıldırım veya anahtarlama kaynaklı aşırı gerilimde elektrik arkının porselen izolatör yüzeyine zarar vermeden kontrollü hava aralığından atlamasını sağlar. Ark boynuzu açıklığı işletme gerilimine göre hassas ayarlanır (Tablo 2.2): 6 kV için 6 cm, 10 kV için 8,6 cm, 15 kV için 11,5 cm, 30 kV için 22 cm, 60 kV için 40 cm, 150 kV için 83 cm ve 380 kV için 230 cm. Dağıtım transformatörlerinde şebeke gerilimi değiştiğinde sekonder geriliminin tüketiciye zarar vermemesi için genellikle ±%5 ayar aralıklı kademe değiştirici bulunur. Boşta kademe değiştiriciler trafo enerjisizken ayarlanır (büyük güç trafolarında yük altında kademe değiştirici de vardır). Örnek bir 33 kV / 400 V trafoda 4. kademede 400 V alınırken sekonder gerilimi 400 V'un altına düşerse kademe düşürülerek (primer sarım sayısı azaltılarak) sekonder gerilimi yükseltilir; sekonder 400 V'tan fazla ise kademe artırılarak gerilim düşürülür. Ayrıca sekonderdeki AG yüklerinin üç faz arasında dengesiz dağılması trafonun manyetik devresinde dengesizlik, aşırı ısınma, ek kayıp ve ömür kısalmasına yol açar. Yüksek akım ve gerilimler doğrudan ölçülemeyeceği için fazlara bağlanan akım trafoları ve gerilim trafoları yardımıyla faz akımları izlenir ve dengesiz yükler tespit edilerek fazlara eşit dağıtılır.",
+      "bulletPoints": [
+        "Ark boynuzu açıklıkları: 6 kV -> 6 cm, 10 kV -> 8,6 cm, 15 kV -> 11,5 cm, 30 kV -> 22 cm, 60 kV -> 40 cm, 150 kV -> 83 cm, 380 kV -> 230 cm.",
+        "Standart dağıtım transformatörleri sekonder gerilimini sabitlemek için genellikle ±%5 gerilim kademe ayarına sahiptir.",
+        "Sekonder gerilimi nominal 400 V değerinden düşükse kademe düşürülür; 400 V'tan yüksekse kademe artırılır.",
+        "AG tarafındaki dengesiz yükler manyetik dengesizliğe, aşırı ısınmaya, verim düşüşüne ve trafo ömrünün kısalmasına yol açar.",
+        "Ölçü transformatörlerinden akım trafosu (AT) akımı, gerilim trafosu (GT) gerilimi güvenli seviyeye indirgeyerek ölçüm ve dengesizlik tespitini sağlar."
+      ],
+      "examTip": "Kademe ayarı mantığını formülden çıkar: V2 = V1 × (N2 / N1). Sekonder (V2) düşükse primer sarım sayısını (N1) azalt -> kademeyi düşür! V2 yüksekse N1'i artır -> kademeyi yükselt!",
+      "commonMistakes": [
+        "Boşta kademe değiştiricili bir dağıtım trafosunun kademe kolunu trafo enerjiliyken çevirmeye çalışmak (ağır ark ve kazan patlaması riski doğurur).",
+        "Sekonder gerilimi düştüğünde kademe numarasını artırarak gerilimi yükselteceğini sanmak (etikette yüksek kademe yüksek primer gerilimine karşılık geliyorsa kademe düşürülmelidir)."
+      ],
+      "realWorldExample": "Yaz aylarında klima yükleri nedeniyle 33 kV / 400 V trafonun sekonder gerilimi 380 V'a düştüğünde, ekip trafoyu enerjisizleştirip boşta kademe değiştiriciyi 4. kademeden 3. kademeye düşürerek tüketici gerilimini tekrar 400 V'a getirir.",
+      "textDiagram": "ARK BOYNUZU & KADEME AYARI REFERANS TABLOSU\n\n  İşletme Gerilimi (kV) │  6  │ 10  │  15  │ 30 │ 60 │ 150 │ 380\n  Ark Boynuzu (cm)      │  6  │ 8,6 │ 11,5 │ 22 │ 40 │  83 │ 230\n\n  KADEME AYARI KURALI (33 kV / 400 V, Nominal 4. Kademe):\n    V_sekonder < 400 V  ──> Kademeyi DÜŞÜR (N1 azalır -> V2 artar)\n    V_sekonder > 400 V  ──> Kademeyi ARTIR (N1 artar  -> V2 azalır)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Dağıtım Transformatörü",
+      "definition": "Orta gerilim (OG) seviyesindeki elektrik enerjisini tüketicilerin kullanacağı alçak gerilim (AG) seviyesine dönüştüren, tipik olarak 25–2500 kVA güç aralığındaki transformatör."
+    },
+    {
+      "term": "Hermetik Tip Transformatör",
+      "definition": "Yağ genleşme deposu bulunmayan, atmosfere tamamen kapalı olarak imal edilen, dış havadan nem almadığı için uzun ömürlü ve kompakt yağlı tip transformatör."
+    },
+    {
+      "term": "Silikajel",
+      "definition": "Genleşme depolu transformatörlerin teneffüs cihazında bulunan, tank içine giren havadaki nem ve tozu tutarak yağın yalıtım özelliğini koruyan nem alıcı madde.",
+      "note": "Kuru hâlde mavi, nemle doyduğunda pembe renk alır."
+    },
+    {
+      "term": "Grup Açısı",
+      "definition": "Üç fazlı bir transformatörün aynı fazındaki primer ve sekonder gerilimleri arasında oluşan faz farkı açısı.",
+      "note": "30°'ye bölünerek bağlantı grubu numarası elde edilir."
+    },
+    {
+      "term": "Buchholz Rölesi",
+      "definition": "Genleşme depolu yağlı transformatörlerde ana kazan ile genleşme deposu arasına bağlanan, iç arıza kaynaklı gaz birikimini ve ani yağ akışını algılayarak alarm/açma veren koruma rölesi."
+    },
+    {
+      "term": "Ark Boynuzu",
+      "definition": "Transformatör buşing izolatörlerinin yanına yerleştirilen ve aşırı gerilim anında oluşan arkı izolatör yüzeyinden uzaklaştıran iki metal elektrotlu koruma düzeneği."
+    },
+    {
+      "term": "Kademe Değiştirici",
+      "definition": "Şebeke gerilimindeki dalgalanmalara karşı transformatörün sekonder gerilimini sabit tutmak için primer sarım sayısını ±%5 aralığında değiştiren mekanizma."
+    },
+    {
+      "term": "Nominal Kısa Devre Gerilimi (%Uk)",
+      "definition": "Sekonderi kısa devre edilmiş bir transformatörün primerinden nominal akım geçirmek için uygulanması gereken gerilimin nominal primer gerilimine yüzde oranı."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Kuru tip, genleşme depolu ve hermetik tip dağıtım transformatörleri arasındaki temel fark nedir?",
+      "back": "Kuru tip reçine dökümlüdür ve yangın riski yoktur; genleşme depolu yağlı tip atmosfere açıktır ve silikajel/yağ bakımı gerektirir; hermetik tip ise tam kapalıdır, genleşme deposu yoktur ve nem almaz.",
+      "hint": "Üç farklı izolasyon ve sızdırmazlık yapısı",
+      "tag": "Trafo Tipleri"
+    },
+    {
+      "front": "ONAN, ONAF ve OFAF soğutma kısaltmalarının anlamları nelerdir?",
+      "back": "ONAN: Yağ doğal, hava doğal; ONAF: Yağ doğal, hava fanlı; OFAF: Yağ sirkülasyon pompalı, hava fanlı soğutma.",
+      "hint": "O=Yağ, A=Hava, N=Doğal, F=Cebri",
+      "tag": "Etiket Bilgisi"
+    },
+    {
+      "front": "Grup açısı 330° ve 150° olan transformatörlerin bağlantı grup numaraları kaçtır?",
+      "back": "330° / 30° = 11 (ör. Yd11) ve 150° / 30° = 5 (ör. Yz5).",
+      "hint": "Grup açısını 30°'ye böl.",
+      "tag": "Bağlantı Grubu"
+    },
+    {
+      "front": "36 kV seviyesindeki yağlı tip bir transformatörün izolasyon yağı delinme gerilimi en az kaç kV olmalıdır?",
+      "back": "En az 40 kV olmalıdır.",
+      "hint": "İşletme geriliminin üzerinde dielektrik güvenlik payı",
+      "tag": "Yağ Testi"
+    },
+    {
+      "front": "Silikajel hangi renk değişimini gösterdiğinde değiştirilmelidir?",
+      "back": "Normalde mavi renklidir; nem alarak pembeye döndüğünde özelliğini kaybetmiştir ve değiştirilmelidir.",
+      "hint": "Mavi -> Pembe",
+      "tag": "Bakım"
+    },
+    {
+      "front": "YG ve AG transformatör sargılarının tipik direnç değerleri hangi aralıklardadır?",
+      "back": "YG sargıları: 3–8 Ω arası; AG sargıları: 0,5–1 mΩ (miliohm) arası.",
+      "hint": "YG ince tel çok sarım, AG kalın tel az sarım",
+      "tag": "Ölçme"
+    },
+    {
+      "front": "30 kV ve 150 kV işletme gerilimlerinde ark boynuzu açıklıkları kaç cm olmalıdır?",
+      "back": "30 kV için 22 cm, 150 kV için 83 cm (Tablo 2.2).",
+      "hint": "Tablo 2.2: 6->6, 10->8.6, 15->11.5, 30->22, 60->40, 150->83, 380->230 cm",
+      "tag": "Ark Boynuzu"
+    },
+    {
+      "front": "Transformatör yağ numunesi hangi kaba, en az kaç litre ve nasıl doldurulmalıdır?",
+      "back": "Koyu renkli cam şişeye, en az 1,5 litre olacak şekilde, elle temas etmeden ve içinde hiç hava kalmayacak biçimde ağzına kadar doldurulmalıdır.",
+      "hint": "Işık ve hava nemi önlenmelidir.",
+      "tag": "Uygulama"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Kuru tip dağıtım transformatörleri patlama ve yanma riski taşımadığı için konut, AVM ve ticari binalar gibi insan kalabalığının fazla olduğu yerlerde tercih edilir.",
+      "isTrue": true,
+      "explanation": "Doğrudur; sargıları vakum altında reçine ile döküldüğü için yağ yangını ve patlama riski yoktur."
+    },
+    {
+      "statement": "Üçgen bağlantılı transformatör sargısında ortak bir nötr hattı çıkışı bulunur.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; üçgen (D/d) bağlantıda nötr noktası yoktur, nötr hattı yıldız veya zikzak bağlantılardan elde edilir."
+    },
+    {
+      "statement": "Genleşme depolu transformatörlerde kullanılan silikajel normalde pembe renklidir, nem aldıkça maviye döner.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; silikajelin kuru ve sağlam rengi mavidir, nem tuttukça rengi pembeye döner."
+    },
+    {
+      "statement": "Transformatör üzerindeki basınç emniyet valfi, korozyonu önlemek amacıyla periyodik bakımda boyanmalıdır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; basınç emniyet valfi kesinlikle boyanmamalıdır. Boya pistonu veya döner mili yapıştırarak aşırı basınçta valfin açılmasını engelleyebilir."
+    },
+    {
+      "statement": "Zikzak bağlantı, iki parçadan oluşan sekonder sargısına uygulanır ve sekondere bağlanan dengesiz faz yüklerini dengelemek için kullanılır.",
+      "isTrue": true,
+      "explanation": "Doğrudur; Z/z harfi ile gösterilen zikzak sarım dengesiz tek faz yük akımlarının oluşturduğu manyetik dengesizliği azaltır."
+    },
+    {
+      "statement": "Dağıtım transformatörünün sekonderindeki dengesiz AG yükleri, akım trafoları yardımıyla tespit edilebilir.",
+      "isTrue": true,
+      "explanation": "Doğrudur; yüksek akımlar doğrudan ölçülemeyeceğinden her faza bağlanan akım trafolarıyla faz yük dağılımı izlenir."
+    },
+    {
+      "statement": "Düzenli bakım ve periyodik testlerin yapılması transformatörün kullanım ömrünü uzatır ve arızaları önler.",
+      "isTrue": true,
+      "explanation": "Doğrudur; yağ, silikajel, conta, buşing ve röle kontrolleri transformatörün sağlıklı ve uzun ömürlü çalışmasını sağlar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Genleşme depolu transformatörlerde havayla birlikte içeri girmeye çalışan nem ve tozu tutarak yağın yalıtım özelliğini koruyan malzemeye ____ denir.",
+      "answer": "silikajel",
+      "acceptableAnswers": ["Silikajel", "silika jel", "Silika jel"],
+      "hint": "Maviden pembeye dönen nem alıcı kristaller.",
+      "explanation": "Silikajel, teneffüs cihazında havadaki nemi ve tozu tutarak izolasyon yağının bozulmasını önler."
+    },
+    {
+      "prompt": "Aşırı bir gerilim anında oluşabilecek arkı buşing izolatörlerinden uzaklaştıran iki metal çubuklu koruyucu elemana ____ denir.",
+      "answer": "ark boynuzu",
+      "acceptableAnswers": ["Ark boynuzu", "ark boynuzları"],
+      "hint": "İzolatör yanında belirli cm açıklıkla ayarlanır.",
+      "explanation": "Ark boynuzları yüksek gerilim darbesinde kontrollü atlama yolu oluşturarak izolatörün kırılmasını önler."
+    },
+    {
+      "prompt": "Şebeke gerilimi değiştiğinde transformatörün sekonder gerilimini ±%5 aralığında sabit tutmak için yapılan işleme ____ denir.",
+      "answer": "kademe ayarı",
+      "acceptableAnswers": ["Kademe ayarı", "kademe değiştirme"],
+      "hint": "Primer sarım kademesini değiştirme işlemi.",
+      "explanation": "Kademe ayarı, primer sarım sayısını değiştirerek sekonder gerilimini anma değerinde tutar."
+    },
+    {
+      "prompt": "Transformatör etiketinde yağın sirkülasyon pompası, havanın ise fan ile cebri soğutulduğunu gösteren soğutma kodu ____ şeklindedir.",
+      "answer": "OFAF",
+      "acceptableAnswers": ["ofaf"],
+      "hint": "Oil Forced Air Forced.",
+      "explanation": "OFAF kodu, hem yağın pompa ile hem de havanın fan ile zorlamalı (cebri) soğutulduğunu ifade eder."
+    },
+    {
+      "prompt": "Transformatörün bir fazındaki primer ve sekonderinde endüklenen gerilimler arasındaki faz farkına ____ denir.",
+      "answer": "grup açısı",
+      "acceptableAnswers": ["Grup açısı"],
+      "hint": "30°'ye bölünerek bağlantı grubu bulunur.",
+      "explanation": "Grup açısının 30°'ye bölünmesiyle transformatörün bağlantı grubu numarası (0–11) elde edilir."
+    },
+    {
+      "prompt": "Yağ genleşme deposu bulunmayan ve atmosfere tamamen kapalı olarak üretilen yağlı tip dağıtım transformatörüne ____ tip transformatör denir.",
+      "answer": "hermetik",
+      "acceptableAnswers": ["Hermetik"],
+      "hint": "Hava ile teması yoktur, nem almaz.",
+      "explanation": "Hermetik tip transformatörler tam kapalı yapıları sayesinde nem almaz ve kompakt ölçülere sahiptir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "ONAN",
+      "right": "Yağ doğal, hava doğal (tabii) soğutma",
+      "hint": "Fan ve pompa bulunmaz."
+    },
+    {
+      "left": "ONAF",
+      "right": "Yağ doğal, hava fan ile soğutma",
+      "hint": "Radyatörlerde soğutma fanı bulunur."
+    },
+    {
+      "left": "Yd11",
+      "right": "Primer yıldız, sekonder üçgen, grup açısı 330°",
+      "hint": "11 × 30° = 330°"
+    },
+    {
+      "left": "Yz5",
+      "right": "Primer yıldız, sekonder zikzak, grup açısı 150°",
+      "hint": "5 × 30° = 150°"
+    },
+    {
+      "left": "Dy6",
+      "right": "Primer üçgen, sekonder yıldız, grup açısı 180°",
+      "hint": "6 × 30° = 180°"
+    },
+    {
+      "left": "Silikajel",
+      "right": "Genleşme deposuna giren havanın nemini tutar (Mavi -> Pembe)",
+      "hint": "Teneffüs cihazında bulunur."
+    },
+    {
+      "left": "Buchholz Rölesi",
+      "right": "Yağlı trafoda iç arıza gaz birikimini algılar",
+      "hint": "Kazan ile genleşme deposu arasındaki borudadır."
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Grup açısı 330° olan, primeri yıldız ve sekonderi üçgen bağlı bir transformatörün bağlantı grubu aşağıdakilerden hangisidir?",
+      "options": [
+        "Yd5",
+        "Yd6",
+        "Yd11",
+        "Dy11"
+      ],
+      "correctIndex": 2,
+      "explanation": "Primer yıldız (Y), sekonder üçgen (d) ve grup numarası 330° / 30° = 11 olduğundan bağlantı grubu Yd11'dir."
+    },
+    {
+      "question": "36 kV seviyesindeki yağlı tip bir transformatörün izolasyon yağı delinme gerilimi en az kaç kV olmalıdır?",
+      "options": [
+        "20 kV",
+        "30 kV",
+        "36 kV",
+        "40 kV"
+      ],
+      "correctIndex": 3,
+      "explanation": "36 kV işletme gerilimli bir trafoda izolasyon yağının dielektrik güvenliği için delinme gerilimi en az 40 kV olmalıdır."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi YG dağıtım transformatörlerinin bakımında yapılması gereken işlemlerden biri DEĞİLDİR?",
+      "options": [
+        "Silikajelin rengi ve durumu kontrol edilmelidir.",
+        "Yağ seviyesi ve olası sızıntılar gözlenmelidir.",
+        "Trafonun bakımı, kesinti olmaması için trafo enerjiliyken yapılmalıdır.",
+        "Buchholz veya hermetik koruma rölesi düzenli kontrol edilmelidir."
+      ],
+      "correctIndex": 2,
+      "explanation": "Transformatör enerjiliyken kesinlikle bakım yapılmaz ve yakından kontrol edilmez; tüm bakım işlemleri enerji kesilip topraklama yapıldıktan sonra gerçekleştirilir."
+    },
+    {
+      "question": "Meger/direnç ölçümü yapılan sağlam bir YG dağıtım transformatörünün YG ve AG sargı dirençleri tipik olarak hangi değer aralıklarındadır?",
+      "options": [
+        "YG: 0,5–1 mΩ, AG: 3–8 Ω",
+        "YG: 3–8 Ω, AG: 0,5–1 mΩ",
+        "YG: 300–800 Ω, AG: 50–100 Ω",
+        "YG: 1–2 kΩ, AG: 10–20 Ω"
+      ],
+      "correctIndex": 1,
+      "explanation": "YG sargıları daha ince kesitli ve çok sarımlı olduğu için 3–8 Ω, AG sargıları daha kalın kesitli ve az sarımlı olduğu için 0,5–1 mΩ aralığında direnç gösterir."
+    },
+    {
+      "question": "33 kV / 400 V bir dağıtım transformatöründe 4. kademede 400 V alınmaktadır. Sekonder geriliminin 400 V'un altına düştüğü ölçülürse nasıl bir işlem yapılmalıdır?",
+      "options": [
+        "Trafo enerjiliyken kademe yükseltilmelidir.",
+        "Trafo enerjisizleştirilip kademe düşürülmelidir.",
+        "Trafo enerjisizleştirilip kademe artırılmalıdır.",
+        "Ark boynuzu açıklığı daraltılmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Sekonder gerilimi 400 V'tan düşükse primer sarım sayısını azaltarak çıkış gerilimini yükseltmek için kademe düşürülür; boşta kademe değiştiricili trafolarda bu işlem mutlaka trafo enerjisizken yapılır."
+    },
+    {
+      "question": "Tablo 2.2'ye göre 30 kV işletme gerilimindeki bir YG dağıtım transformatörünün ark boynuzu açıklığı kaç cm olmalıdır?",
+      "options": [
+        "11,5 cm",
+        "22 cm",
+        "40 cm",
+        "83 cm"
+      ],
+      "correctIndex": 1,
+      "explanation": "İşletme gerilimine göre ark boynuzu açıklıkları: 6 kV=6 cm, 10 kV=8,6 cm, 15 kV=11,5 cm, 30 kV=22 cm, 60 kV=40 cm, 150 kV=83 cm, 380 kV=230 cm'dir."
+    },
+    {
+      "question": "Yağlı tip YG transformatörlerinden numune yağ alma işleminde aşağıdakilerden hangisi YANLIŞTIR?",
+      "options": [
+        "Koyu renkli cam şişe kullanılmalıdır.",
+        "Önce bir miktar yağ boş kaba akıtılıp vana tekrar temiz bezle silinmelidir.",
+        "Numune kabı genleşme payı bırakmak için yarısına kadar doldurulmalıdır.",
+        "Etiket üzerine numune adı, transformatör gerilimi ve tarih yazılmalıdır."
+      ],
+      "correctIndex": 2,
+      "explanation": "Numune kabı içinde hava (ve nem) kalmayacak şekilde ağzına kadar (en az 1,5 litre) doldurulmalı ve ağzı sıkıca kapatılmalıdır."
+    },
+    {
+      "question": "Transformatörün sekonder devresindeki dengesiz AG yüklerinin en önemli olumsuz etkisi aşağıdakilerden hangisidir?",
+      "options": [
+        "Şebeke frekansını 50 Hz'den 60 Hz'e çıkarması",
+        "Manyetik dengesizlik, aşırı ısınma, kayıpların artması ve kullanım ömrünün azalması",
+        "Silikajelin renginin pembeden maviye dönmesi",
+        "YG izolatörlerinin mekanik mukavemetinin artması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dengesiz yükler transformatörün manyetik sisteminde dengesizliğe, aşırı ısınmaya, verim kaybına ve yalıtım yaşlanması sonucu ömür kısalmasına neden olur."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "YG yağlı tip transformatöründen izolasyon yağı numunesi alma (2.1 Uygulama) işlem basamaklarını doğru sıraya diziniz.",
+      "items": [
+        "İSG tedbirlerini al, KKD'leri giy ve koyu renkli cam numune şişesini hazırla.",
+        "Numune alınacak vanayı temiz bir bezle sil.",
+        "Vanadan bir miktar yağı boş bir kaba akıt ve vanayı temiz bezle tekrar sil.",
+        "Numune kabına elle temas ettirmeden, hava kalmayacak şekilde ağzına kadar en az 1,5 litre yağ doldur.",
+        "Şişenin ağzını sıkıca kapat, üzerine numune adı/gerilim/tarih bilgili etiket yapıştır ve ısı-ışıktan uzak muhafaza et."
+      ],
+      "explanation": "Vananın temizlenmesi ve ilk akışın boşa alınması tortu/nem bulaşmasını engeller; şişenin havasız doldurulması ve ışıktan korunması test doğruluğunu sağlar."
+    },
+    {
+      "prompt": "Yağlı tip yüksek gerilim transformatörünün kapsamlı yağ numunesi/bakım hazırlığı aşamalarını sıraya diziniz.",
+      "items": [
+        "Transformatörün enerjisini kes, toprakla ve yağ radyatörlerini soğutan fanı sök.",
+        "Radyatörlere ve silikajel tanklarına ait yağ vanalarını kapatarak bunları vakum altında sök.",
+        "Yağ genleşme tankını, trafo koruyucu rölelerini ve nem almayacak şekilde akım trafolarını sök.",
+        "Kademe değiştirici kontaktör tankındaki yağı numune için boşalt ve kimyasal/delinme testine tabi tut.",
+        "Test sonucuna göre yağ özelliği bozulmuşsa yağı değiştir, yalnızca eksiklik varsa aynı özellikte tasfiye edilmiş yağ takviyesi yap."
+      ],
+      "explanation": "Bölüm 2.6'da verilen vakum altında söküm, numune alma ve test sonucuna göre takviye/değişim sırası izlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Genleşme Depolu Trafoda Pembe Silikajel ve Düşük Yağ Testi",
+      "scenario": "36 kV'luk genleşme depolu bir dağıtım transformatörünün yıllık kontrolünde teknisyen, teneffüs cihazındaki silikajelin tamamen pembeye döndüğünü ve 1 litrelik yağ numunesinin delinme testinde 28 kV seviyesinde delindiğini tespit ediyor. Ayrıca gövde boyaması sırasında basınç emniyet valfinin üzerine kalın kat boya sürüldüğünü görüyor.",
+      "question": "Bu bulgular karşısında ekip hangi işlemleri birlikte ve öncelikli olarak gerçekleştirmelidir?",
+      "options": [
+        "28 kV yeterlidir; yalnızca silikajel fırınlanıp geri takılmalıdır.",
+        "36 kV trafoda yağ delinme dayanımı en az 40 kV olmalı; yağ tasfiye edilmeli/değiştirilmeli, pembe silikajel yenilenmeli ve boyanan basınç emniyet valfi temizlenip işlev kontrolünden geçirilmelidir.",
+        "Sadece biraz taze yağ takviyesi yapılıp trafo hemen devreye alınmalıdır.",
+        "Basınç emniyet valfinin üzerine bir kat daha koruyucu boya atılmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "36 kV trafo yağı en az 40 kV delinme dayanımında olmalıdır; 28 kV ciddi nem ve yalıtım bozulması gösterir. Pembe silikajel doyduğu için nem girişine sebep olmuştur, yenilenmelidir. Boyanmış basınç emniyet valfi ise sıkışma tehlikesi taşıdığından mutlaka temizlenmeli veya değiştirilmelidir."
+    },
+    {
+      "title": "Sanayi Sitesinde Aşırı Isınan Transformatör",
+      "scenario": "1000 kVA Dyn11 dağıtım transformatörünün yağ sıcaklığı normalin çok üzerine çıkıyor. Teknisyen, AG panosundaki üç faz akım trafolarından aldığı ölçümlerde L1 fazında 1350 A, L2 fazında 620 A ve L3 fazında 580 A akım çekildiğini görüyor.",
+      "question": "Transformatördeki aşırı ısınmanın temel nedeni ve kalıcı çözümü aşağıdakilerden hangisidir?",
+      "options": [
+        "Yüksek gerilim sargı direnci 3–8 Ω olduğu için ısınma normaldir, müdahale gerekmez.",
+        "Sekonder devredeki ciddi faz yük dengesizliği manyetik dengesizliğe ve aşırı ısınmaya yol açmıştır; tek faz yükler L1, L2 ve L3 fazlarına dengeli biçimde yeniden dağıtılmalıdır.",
+        "Bağlantı grubu Yd11'den Yy0'a çevrilmelidir.",
+        "Ark boynuzu açıklığı artırılırsa faz akımları otomatik eşitlenir."
+      ],
+      "correctIndex": 1,
+      "explanation": "L1 fazının diğer fazların iki katından fazla yüklenmesi manyetik dengesizlik, aşırı sargı ısınması ve verim kaybı oluşturur. Akım trafolarıyla tespit edilen bu dengesizlik, AG çıkış yüklerinin fazlara dengeli paylaştırılmasıyla giderilir."
+    },
+    {
+      "title": "Düşük Abone Gerilimi ve Kademe Ayarı Kararı",
+      "scenario": "Kırsal bir mahallede 33 kV / 400 V, ±%5 boşta kademe ayarlı dağıtım trafosu 4. kademede çalışırken hat sonundaki abonelere giden gerilimin 375 V seviyesine düştüğü ölçülüyor. Ekip trafonun kademesini değiştirmeye karar veriyor.",
+      "question": "Doğru ve güvenli kademe ayarı işlemi nasıl yapılmalıdır?",
+      "options": [
+        "Trafo enerjiliyken kademe kolu 5. kademeye alınır.",
+        "Trafo enerjiliyken kademe kolu 3. kademeye alınır.",
+        "Trafonun önce AG sonra YG enerjisi kesilip topraklanır, ardından kademe 4'ten 3'e düşürülerek sekonder gerilimi yükseltilir.",
+        "Trafonun enerjisi kesilip kademe 4'ten 5'e yükseltilerek sekonder gerilimi yükseltilir."
+      ],
+      "correctIndex": 2,
+      "explanation": "Boşta kademe değiştiricili transformatörlerde kademe ayarı kesinlikle enerji kesilip topraklama yapıldıktan sonra yapılır. 4. kademede sekonder 400 V'tan düşükse (375 V) kademe düşürülerek primer sarım sayısı azaltılır ve sekonder gerilimi 400 V'a çıkarılır."
+    }
+  ]
+}

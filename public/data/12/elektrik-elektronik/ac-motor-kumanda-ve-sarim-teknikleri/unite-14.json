@@ -1,0 +1,401 @@
+{
+  "id": "12-elektrik-elektronik-ac-motor-kumanda-ve-sarim-teknikleri-u14",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "AC Motor Kumanda ve Sarım Teknikleri",
+  "subjectSlug": "ac-motor-kumanda-ve-sarim-teknikleri",
+  "unitNumber": 14,
+  "title": "Servo Motorun Mekanik Bakımı",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "AC Motor Kumanda ve Sarım Teknikleri 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/AC MOTOR KUMANDA VE SARIM TEKNİKLERİ_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "327-339",
+    "chapter": "14. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Servo Motorun Güvenli Sökülme Sırası ve Kapak Demontajı",
+      "coreIdea": "Servo motor sökümü geleneksel motorlara benzese de hassas enkoder ünitesi nedeniyle mutlaka arka enkoder kapağından başlanarak bölmeli vida kutuları ve uygun çektirme kullanılarak yapılmalıdır.",
+      "detailedExplanation": "Servo motorun mekanik sökümü genel hatlarıyla diğer elektrik motorlarının sökümüne benzer; ancak servo motorların bünyesinde hassas bir geri besleme ünitesi (enkoder) ile bazı modellerde elektromanyetik fren ve haricî soğutma düzeneği bulunduğundan çok daha titiz bir sıralama gerektirir. Söküme başlamadan önce teknik dokümanlar okunmalı, İSG tedbirleri alınmalı ve sökülen farklı boyutlardaki vidalarla küçük parçaların karışmasını ya da kaybolmasını önlemek için mutlaka bölmeli kutular hazırlanmalıdır. Söküm kesinlikle rotordan değil, arka taraftaki koruyucu kapaktan başlatılır: ilk olarak servo motorun arka enkoder kapağının vidaları sökülüp kapak çıkarılır ve enkoderin fiziksel durumu gözlemlenir. İkinci adımda hassas enkoder ünitesi darbeye ve elektrostatik deşarja maruz bırakılmadan dikkatlice yerinden sökülür. Üçüncü adımda enkoderin altında yer alan arka kapak vidaları sökülerek arka kapak gövdeden ayrılır. Dördüncü adımda ön kapağın vidaları sökülüp ön kapak çıkarılır. Son aşamada ise rotor, sabit mıknatısların statora şiddetle yapışmasını ve sürtünmesini önleyecek biçimde uygun bir çektirme yardımıyla gövdeden düzgünce çıkarılır.",
+      "bulletPoints": [
+        "Sökümden önce farklı vida ve küçük parçaların kaybolmaması için bölmeli parça kutuları kullanılmalıdır.",
+        "Söküm sırası: Arka enkoder kapağı → Enkoder → Arka kapak → Ön kapak → Çektirme ile rotor çıkarma.",
+        "Geri besleme ünitesi (enkoder) çok hassas olduğundan sökümde mekanik darbeden ve statik elektrikten (ESD) korunmalıdır.",
+        "Bazı servo motorlarda arka kısımda elektromanyetik tutma freni ve soğutma fanı da yer alır.",
+        "Rotor gövdeden çıkarılırken stator sargılarına ve sabit mıknatıslara zarar vermemek için çektirme kullanılır."
+      ],
+      "examTip": "Sınavda en sık sorulan D/Y sorusu: 'Servo motorun sökümünde ilk olarak rotor sökülmelidir' ifadesi YANLIŞTIR! İlk olarak arka enkoder kapağı ve enkoder sökülür, rotor en son çıkarılır.",
+      "commonMistakes": [
+        "Enkoderi sökmeden arka veya ön kapağı zorlayarak hassas optik diski ya da enkoder mil bağlantısını kırmak.",
+        "Sökülen kapak ve enkoder vidalarını tek bir yere yığıp montaj sırasında uzun vidayı yanlış yuvaya sıkarak sargıları zedelemek."
+      ],
+      "realWorldExample": "ECMA-C20604RS AC servo motorun bakımını yapan teknisyen, bölmeli kutusunu açıp önce arka kapağı ve enkoderi numaralandırarak söker, ardından ön ve arka gövde kapaklarını ayırıp çektirmeyle mıknatıslı rotoru güvenle çıkarır.",
+      "textDiagram": "SERVO MOTOR DOĞRU SÖKÜM SIRASI\n\n  [1. Bölmeli Kutu & İSG] -> [2. Arka Enkoder Kapağı] -> [3. Enkoder Sökümü]\n                                                                 |\n                                                                 v\n  [6. Çektirme ile Rotor] <- [5. Ön Kapak Sökümü]   <- [4. Enkoder Altı Vidalar\n      (En Son Çıkarılır)                                   & Arka Kapak]"
+    },
+    {
+      "heading": "Rulman (Yatak) Sökümü, Arıza Belirtileri ve Kontrol Yöntemleri",
+      "coreIdea": "Yük aktarımını sağlayan bilyeli rulmanlar servo motorlarda en sık arızalanan mekanik parçalardır; gürültü, sıcaklık ve titreşim cihazlarıyla izlenmeli ve çektirme, hidrolik veya ısı uygulamasıyla değiştirilmelidir.",
+      "detailedExplanation": "Servo motorlarda dönen milin yük aktarımını en az sürtünmeyle sağlayan elemanlar rulmanlardır (yataklar) ve genellikle bilyeli rulmanlar tercih edilir. Rulman arızaları servo motorlarda en sık karşılaşılan mekanik sorunların başında gelir. Arızalanmaya başlayan bir rulmanın ilk belirtisi normalin dışında gürültülü çalışmasıdır. Rulman bakımı düzenli yapılmaz veya arızalı rulman zamanında değiştirilmezse motor mili sıkışabilir; bu durum rotorun stator iç yüzeyine sürtmesine yol açarak hem rotorun hem de stator sargılarının ağır hasar görmesine neden olur. Rulmanların sağlıklı olup olmadığını denetlemek için üç temel ölçüm cihazı kullanılır: anormal mekanik sesler için gürültü dinleme cihazı (stetoskop/akustik dinleyici), ısınma için sıcaklık ölçüm cihazı (termometre/termal kamera) ve yatak boşluğu/aşınma için titreşim (vibrasyon) ölçüm aleti. Arızalı rulman rotor milinden sökülürken üç yöntem uygulanabilir: mekanik çektirme ile sökme, hidrolik sistemler (hidrolik pres/çektirme) ile sökme veya kontrollü ısı uygulayarak sökme. Ayrıca kir ve yağın rulman içine sızmasını önleyen sızdırmazlık/izolasyon keçeleri de periyodik olarak kontrol edilip yenilenmelidir.",
+      "bulletPoints": [
+        "Motorlarda yük aktarımını sağlayan parça rulmandır ve servo motorlarda genellikle bilyeli rulman kullanılır.",
+        "Arızalı rulman gürültülü çalışır; değiştirilmezse mil sıkışır ve rotor stator iç yüzeyine sürterek ağır arıza oluşturur.",
+        "Rulman söküm yöntemleri: mekanik çektirme, hidrolik sistemler veya ısı uygulaması.",
+        "Rulman test yöntemleri: gürültü dinleme cihazı, sıcaklık ölçüm cihazı ve titreşim (vibrasyon) ölçüm aleti.",
+        "Rulmanlar kirden, yağdan ve darbelerden korunmalı; sızdırmazlık contaları üretici periyotlarına göre yenilenmelidir."
+      ],
+      "examTip": "Rulman arızasının zincirleme hasar etkisini unutma: Bozuk rulman → Gürültü/titreşim → Mil sıkışması → Rotorun statora sürtmesi → Rotor ve stator sargı hasarı!",
+      "commonMistakes": [
+        "Yeni rulmanı çekiçle doğrudan dış bileziğine veya bilya kafesine vurarak takıp montaj anında yeni rulmanı bozmak.",
+        "Gürültü yapan rulmanı yağlayıp geçiştirmek; aşınmış servo rulmanı mutlaka üretici standardındaki yenisiyle değiştirilmelidir."
+      ],
+      "realWorldExample": "CNC tezgâhının X ekseni servo motorundan uğultu geldiğini fark eden bakım mühendisi, vibrasyon ve sıcaklık ölçümlerinde arka yatakta aşırı titreşim ve +78 °C ısı görür; motoru söküp çektirmeyle bozuk rulmanı yenisiyle değiştirerek statorun sürtünüp yanmasını önler.",
+      "textDiagram": "RULMAN ARIZA KONTROL VE DEĞİŞİM YÖNTEMLERİ\n\n  Teşhis Cihazları   : [Gürültü Dinleme] + [Sıcaklık Ölçüm] + [Titreşim (Vibrasyon)]\n  Söküm Yöntemleri   : [Mekanik Çektirme] / [Hidrolik Sistem] / [Kontrollü Isı]\n\n  İhmal Zinciri: Aşınmış Rulman -> Gürültü/Isı -> Mil Sıkışması -> Rotor-Stator Sürtmesi!"
+    },
+    {
+      "heading": "DC ve AC Servo Stator Gövdesi, Sargılar ve Rotorun Kontrolü",
+      "coreIdea": "Sargılar avometre ile kontrol edilir; fırçalı DC'de fırça-kollektör, fırçasız DC'de sabit mıknatıs ve Hall/foto sensörler, AC servoda ise yüksek dirençli/üç fazlı sargılar ile rotor mıknatıs sağlamlığı denetlenir.",
+      "detailedExplanation": "Servo motor söküldükten sonra stator gövdesi, sargılar ve rotor titizlikle incelenmelidir. Rotorun statora sürtünmesi, güç dengesizliği, yetersiz izolasyon veya aşırı yüklenme sonucu stator sargıları yanabilir; sargı sürekliliği ve direnç dengesi avometre (ve yalıtım için megger) ile kontrol edilir. DC servo motorlarda tipine göre farklı kontroller gerekir: fırçalı DC servo motorlarda en sık arıza yapan parçalar fırça ve kollektörlerdir, bu nedenle düzenli temizlik ve değişim şarttır. Fırçasız DC servo motorlarda ise rotor özel bileşimli sabit mıknatıslıdır ve mil konumunu algılamak için foto sensörler veya alan etkili (Hall) sensörler kullanılır; bu sensörler arızalandığında tamiri genellikle mümkün olmadığından yenisiyle değiştirilir. AC servo motorlar iki fazlı ve üç fazlı olarak ikiye ayrılır ve rotorları sabit mıknatıstan (iki fazlı sincap kafesli tip hariç) meydana gelir. İki fazlı AC servo motorların yüksek dirençli statoru referans sargısı ve kontrol sargısından oluşur. Üç fazlı AC servo motorlarda ise yıldız veya üçgen bağlantı doğrudan sargı içinde yapılır ve sargılar avometre ile kontrol edilir. Rotor kontrolünde ise rotora yapışmış toz ve yabancı cisimler balans (denge) bozukluğuna ve hava sirkülasyonunu engelleyerek aşırı ısınmaya yol açar; ayrıca sabit mıknatıslı rotorlarda mıknatıs çatlaması veya kırılması motor milinin tamamen kilitlenmesine sebep olabilir.",
+      "bulletPoints": [
+        "Stator sargılarının sağlamlığı ve faz direnç dengesi avometre ile kontrol edilir.",
+        "Fırçalı DC servoda en çok arızalanan parçalar fırça ve kollektörlerdir; düzenli bakım ister.",
+        "Fırçasız DC servoda şaft konumunu algılayan foto sensör veya alan etkili (Hall) sensörler arızalanınca yenisiyle değiştirilir.",
+        "İki fazlı AC servo statoru referans ve kontrol sargılarından oluşur; üç fazlı AC servoda Y/Δ bağlantı doğrudan sargı içinde yapılır.",
+        "Rotordaki tozlar balans ve soğutma (ısınma) sorunu yaratır; rotor mıknatısının kırılması ise motor milini kilitler."
+      ],
+      "examTip": "AC servo motorların rotorları sabit mıknatıstan meydana gelir; sökülen rotorda mutlaka toz, kırık, çatlak ve ezik kontrolü yapılmalıdır!",
+      "commonMistakes": [
+        "Fırçasız DC servodaki arızalı alan etkili (Hall) sensörü onarmaya çalışıp zaman kaybetmek (genellikle değişim gerekir).",
+        "Rotora yapışmış ince metal/toz parçacıklarını temizlemeden motoru toplayıp hava aralığında sürtünme ve balans bozukluğu bırakmak."
+      ],
+      "realWorldExample": "Aniden kilitlenip hiç dönmeyen bir AC servo motoru söken teknisyen, rulmanların sağlam olduğunu ancak rotor yüzeyindeki bir sabit mıknatıs parçasının çatlayıp koparak stator hava aralığını sıkıştırdığını tespit eder.",
+      "textDiagram": "STATOR VE ROTOR KONTROL NOKTALARI\n\n  +-------------------------+-----------------------------------------------+\n  | Motor / Parça           | Kritik Kontrol ve Tipik Arıza                 |\n  +-------------------------+-----------------------------------------------+\n  | Fırçalı DC Servo        | Fırça aşınması, kollektör yanığı/temizliği    |\n  | Fırçasız DC Servo       | Foto / Hall sensör sağlamlığı (değiştirilir)  |\n  | 2 Fazlı AC Servo        | Yüksek dirençli referans + kontrol sargısı    |\n  | 3 Fazlı AC Servo        | İç Y/Δ sargı omaj dengesi (avometre)          |\n  | Sabit Mıknatıslı Rotor  | Toz (balans/ısınma), kırık mıknatıs (kilit!)  |\n  +-------------------------+-----------------------------------------------+"
+    },
+    {
+      "heading": "Servo Motorlarda Sık Karşılaşılan Arızalar ve Kök Nedenleri",
+      "coreIdea": "Isınma, aşırı akım, kirlenme, titreşim, fren aşınması, mıknatıslanma kaybı ve elektrostatik (ESD) hasarı servo motorlarda en yaygın arızalardır; sürücü hata kodları mutlaka kılavuzdan okunmalıdır.",
+      "detailedExplanation": "Servo motorlar hassas konumlama görevleri üstlendiği için sağlık durumlarının periyodik olarak izlenmesi gerekir. En sık karşılaşılan belirtiler aşırı ısınma, aşırı akım çekme, kirlenme, gürültü, koku yayılması ve kararsız/titreşimli çalışmadır. Her belirtinin arkasında belirli bir teknik kök neden yatar: Fren arızaları, duruş-kalkış sürtünmeleri ve çevresel etkenlerle aşınmadan kaynaklanır ve doğrudan pozisyonlama hatalarına yol açar. Sargı arızaları güç dengesizliği, yetersiz izolasyon, hatalı onarım veya kalitesiz malzeme kullanımından doğar. Kirlenme (yağ, kir, toz) özellikle optik enkoder disklerini kirleterek geri besleme arızası üretir. Aşırı yüklenme, servo rotorundaki sabit mıknatısların manyetiklenme özelliğini yitirmesine (mıknatıslanma arızası) neden olabilir. Elektrostatik (ESD) arızaları ise montaj ve demontaj sırasında gövde topraklaması yapılmadığında sürücü ve geri besleme elektroniğine kalıcı zarar verir. Aşırı ısınma ve yanık kokusu genellikle aşırı yüklenme, yetersiz soğutma/havalandırma veya bozuk rulmandan kaynaklanır. Modern servo sürücüler olağan dışı durumlarda ekranda arıza/hata kodu üretir; teknisyen tahmin yürütmek yerine mutlaka üretici kılavuzundaki hata kodu tablosuna ve önerilen bakım periyotlarına başvurmalıdır.",
+      "bulletPoints": [
+        "Fren aşınması → pozisyonlama hatalarına; kir/yağ/toz girişi → enkoder arızalarına neden olur.",
+        "Aşırı yüklenme → motorun aşırı ısınmasına ve rotor sabit mıknatıslarının mıknatıslanma özelliğini kaybetmesine yol açar.",
+        "Elektrostatik (ESD) arızaları önlemek için montaj ve demontajda gövde topraklaması mutlaka kontrol edilmelidir.",
+        "Koku yayılması aşırı ısınma veya bozuk rulman belirtisidir; havalandırma/soğutma ve rulmanlar derhâl incelenmelidir.",
+        "Servo sürücünün ürettiği hata kodları mutlaka üretici kılavuzundan okunmalı ve bakım takvimine uyulmalıdır."
+      ],
+      "examTip": "Pozisyonlama hatası görülüyorsa ilk akla gelecek mekanik kontrollerden biri FREN aşınması, geri besleme hatası görülüyorsa ENKODER kirlenmesi ve ESD hasarıdır!",
+      "commonMistakes": [
+        "Sürücü hata kodu verdiğinde kılavuza bakmadan sürekli reset atıp motoru zorlayarak sargı ve mıknatıs hasarını büyütmek.",
+        "Enkoder veya sürücüye çıplak elle topraklamasız dokunarak elektrostatik deşarj (ESD) hasarı oluşturmak."
+      ],
+      "realWorldExample": "Dikey eksenli bir yükleme robotu durduğunda hedef noktasının 2 mm altına kaymaya başlayınca, bakım ekibi sürücü kaydını inceler ve motor arka kısmındaki tutma freninin balatalarının aşındığını tespit ederek freni değiştirir.",
+      "textDiagram": "SERVO MOTOR ARIZA – KÖK NEDEN EŞLEŞTİRME HARİTASI\n\n  [Pozisyonlama Hatası] -----> Fren aşınması / Kirli enkoder\n  [Gürültü & Koku]      -----> Rulman arızası / Aşırı ısınma & yetersiz soğutma\n  [Sürücü/Enkoder Yanığı] ---> Elektrostatik deşarj (ESD - topraklama eksikliği)\n  [Tork Düşüşü / Aşırı Akım]-> Mıknatıslanma kaybı (aşırı yük) / Sargı yalıtım hatası"
+    },
+    {
+      "heading": "Güç ve Sinyal Soketlerinin Bakımı, Onarım Adımları ve Son Testler",
+      "coreIdea": "Servo motor bakımında ilk adım görsel ve fiziksel kontroldür; güç soketlerinde gevşeklik ark ve yanmaya, sinyal soketlerinde ise pin eğilmesine yol açar; onarım sonrası manyetik, elektriksel ve dinamik yük testleri şarttır.",
+      "detailedExplanation": "Arızalı bir servo motorun onarımına başlarken ilk yapılması gereken işlem, motoru sökmeden önce kapsamlı bir fiziksel ve görsel kontroldür. Gövdede kırık veya çatlak olup olmadığı ve bağlantı soketlerinin durumu incelenir. Servo motor soket arızaları iki farklı karakter gösterir: Güç soketlerinde en sık görülen sorun, bağlantı yerlerinin gevşek kalması sonucu yüksek akım geçişiyle ark oluşması ve soketin yanmasıdır. Sinyal (enkoder) soketlerinde ise arıza olasılığı daha düşüktür; ancak soketin dikkatsiz takılıp çıkarılması sırasında ince pinlerin eğilmesi ya da kırılması görülebilir. Ayrıca gevşek bırakılmış her iki soket de çalışma titreşimiyle yerinden çıkabilir; hasarlı soketler onarılmalı veya yenisiyle değiştirilmelidir. Onarım sürecinde sırasıyla dinamik/elektriksel ön testler, rotor-stator-rulman kontrolleri, motor iç temizliği, toplama sonrası kalibrasyon ayarları, toplama sonrası elektriksel testler ve dış temizlik uygulanır. Bakım veya onarım tamamlandığında motor son aşamada mutlaka üç grup testten geçirilir: manyetik testler, elektriksel testler ve dinamik yük testleri. Bu testlerde motorun etiket değerine uygun tork ve moment gücünü sorunsuz üretip üretmediği doğrulanmadan bakım işlemi kapatılmaz.",
+      "bulletPoints": [
+        "Servo motor bakımında İLK yapılması gereken işlem fiziksel ve görsel kontroldür (gövde çatlağı, soket hasarı).",
+        "Güç soketlerinde gevşek bağlantı ark ve yanmaya; sinyal soketlerinde dikkatsiz tak-çıkar pin eğilmesi/kırılmasına yol açar.",
+        "Motor geri toplandıktan sonra özellikle enkoder söküldüyse gerekli kalibrasyon ayarları mutlaka yapılmalıdır.",
+        "Onarım sonrası üç temel son test yapılır: manyetik testler, elektriksel testler ve dinamik yük testleri.",
+        "Dinamik yük testinde motorun etiket değerine uygun tork ve moment gücünü ürettiği doğrulanınca onarım sonlandırılır."
+      ],
+      "examTip": "MEB değerlendirme sorusu: 'Servo motorun bakımında ilk yapılması gereken nedir?' Cevap kesinlikle 'Görsel ve fiziksel kontrol yapılmalıdır'!",
+      "commonMistakes": [
+        "Enkoderi söküp tekrar taktıktan sonra enkoder faz/sıfır noktası kalibrasyonunu yapmadan motoru sahaya göndermek.",
+        "Onarım sonrası motoru yalnızca boşta (yüksüz) döndürüp dinamik yük altında etiket tork/moment testini atlamak."
+      ],
+      "realWorldExample": "Gevşek güç soketi nedeniyle pinleri kararan ve ark yapan bir AC servo motorun soketini yenileyen bakım teknisyeni, motoru topladıktan sonra enkoder kalibrasyonunu yapar; dinamik yük test düzeneğinde etiket torkunu sorunsuz verdiğini doğrulayarak teslim eder.",
+      "textDiagram": "SERVO MOTOR ONARIM VE SON TEST PROSEDÜRÜ\n\n  [1. Görsel & Fiziksel Kontrol] -> [2. Gövde & Güç/Sinyal Soket Kontrolü]\n                                                  |\n                                                  v\n  [4. İç Temizlik & Parça]       <- [3. Ön Testler + Rotor, Stator & Rulman]\n      Değişimi + Toplama\n             |\n             v\n  [5. Kalibrasyon Ayarları] -> [6. Son Testler: Manyetik + Elektriksel + Dinamik Yük]\n                               (Etiket tork/moment doğrulaması + Dış temizlik)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Rulman (Yatak)",
+      "definition": "Servo motor milinin yük aktarımını en az sürtünmeyle gerçekleştiren, genellikle bilyeli yapıda olan ve düzenli titreşim/sıcaklık kontrolü gerektiren mekanik elemandır."
+    },
+    {
+      "term": "Çektirme",
+      "definition": "Rotorun ve mil üzerine sıkı geçirilmiş rulmanların mekanik darbe ve hasar oluşturmadan düzgün biçimde sökülmesini sağlayan mekanik veya hidrolik el aletidir."
+    },
+    {
+      "term": "Elektrostatik (ESD) Arızası",
+      "definition": "Montaj ve demontaj sırasında yeterli topraklama yapılmadığında biriken statik elektriğin boşalarak sürücü ve enkoder gibi hassas elektronik bileşenlere zarar vermesidir."
+    },
+    {
+      "term": "Mıknatıslanma Arızası",
+      "definition": "Aşırı yüklenme ve buna bağlı aşırı ısınma sonucunda servo motor rotorundaki sabit mıknatısların manyetik özelliklerini kaybetmesidir."
+    },
+    {
+      "term": "Vibrasyon (Titreşim) Kontrolü",
+      "definition": "Rulman aşınması ve rotor balans bozukluklarını erken aşamada tespit etmek amacıyla titreşim ölçüm cihazlarıyla yapılan periyodik mekanik denetimdir."
+    },
+    {
+      "term": "Güç ve Sinyal Soketleri",
+      "definition": "Güç soketi motor sargılarına enerji taşır (gevşeklikte ark/yanma riski); sinyal soketi ise enkoder verilerini taşır (dikkatsiz montajda pin eğilme/kırılma riski)."
+    },
+    {
+      "term": "Kalibrasyon Ayarı",
+      "definition": "Bakım veya enkoder sökümü sonrası geri toplanan servo motorda enkoder sıfır/faz açısının stator manyetik ekseniyle yeniden hizalanması işlemidir."
+    },
+    {
+      "term": "Dinamik Yük Testi",
+      "definition": "Onarımı tamamlanan servo motorun çalışma koşulları altında etiket değerine uygun tork ve moment gücünü üretip üretmediğini doğrulayan son aşama testidir."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Servo motor sökülürken ilk ve son sökülen mekanik parçalar hangileridir?",
+      "back": "İlk olarak arka enkoder kapağı ve enkoder sökülür; ardından arka ve ön kapaklar alınır, en son çektirme yardımıyla rotor çıkarılır."
+    },
+    {
+      "front": "Servo motor rulmanları hangi üç yöntemle sökülebilir ve hangi üç cihazla test edilir?",
+      "back": "Söküm: çektirme, hidrolik sistemler veya ısı uygulaması. Test: gürültü dinleme cihazı, sıcaklık ölçüm cihazı ve titreşim (vibrasyon) ölçüm aleti."
+    },
+    {
+      "front": "Arızalı bir rulman zamanında değiştirilmezse servo motorda ne tür ağır hasar oluşur?",
+      "back": "Motor mili sıkışabilir ve rotor stator iç yüzeyine sürterek hem rotorun hem de stator sargılarının hasar görmesine yol açar."
+    },
+    {
+      "front": "Servo motor rotorunda toz birikmesi ve mıknatıs kırılması hangi sorunlara yol açar?",
+      "back": "Tozlar balans (denge) bozukluğuna ve hava sirkülasyonunu bozarak aşırı ısınmaya yol açar; mıknatıs kırılması ise motor milini kilitleyebilir."
+    },
+    {
+      "front": "Güç soketi ile sinyal (enkoder) soketinde en sık karşılaşılan arıza farkı nedir?",
+      "back": "Güç soketinde gevşek bağlantı sonucu ark ve yanma oluşur; sinyal soketinde ise takıp çıkarırken pinlerin eğilmesi veya kırılması görülür."
+    },
+    {
+      "front": "Servo motor bakımında ilk yapılması gereken işlem nedir?",
+      "back": "Fiziksel ve görsel kontrol yapılmalıdır (gövde çatlak/kırık ve soket durumu kontrolü)."
+    },
+    {
+      "front": "Onarımı tamamlanan servo motora hangi üç son test uygulanır?",
+      "back": "Manyetik testler, elektriksel testler ve dinamik yük testleri (etiket değerine uygun tork ve moment doğrulaması)."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Servo motorun sökülme işlemi genel hatlarıyla diğer elektrik motorlarının sökülme işlemine benzerlik gösterir.",
+      "isTrue": true,
+      "explanation": "Doğrudur; ancak ek olarak geri besleme ünitesi (enkoder), fren ve soğutma düzeneği sökümünde özel dikkat gerekir."
+    },
+    {
+      "statement": "Servo motorun sökümünde ilk olarak rotor gövdeden çekilip sökülmelidir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; ilk olarak arka enkoder kapağı ve enkoder sökülür, ardından arka ve ön kapaklar ayrılır ve rotor en son çektirme ile çıkarılır."
+    },
+    {
+      "statement": "Servo motorda arızalı rulman normalin dışında gürültülü çalışmaya yol açar.",
+      "isTrue": true,
+      "explanation": "Doğrudur; rulman arızası gürültü, titreşim ve sıcaklık artışıyla kendini gösterir."
+    },
+    {
+      "statement": "Fırçasız DC servo motorlarda konum algılayan foto sensörler veya alan etkili sensörler arızalandığında kolayca tamir edilerek tekrar kullanılır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; bu elektronik sensörlerin tamiri pek mümkün değildir, genellikle yenisi ile değiştirilmeleri gerekir."
+    },
+    {
+      "statement": "Aşırı yüklenme sonucu servo motor rotorundaki sabit mıknatıslar mıknatıslanma özelliğini kaybedebilir.",
+      "isTrue": true,
+      "explanation": "Doğrudur; aşırı yüklenme ve ısınma mıknatısların demanyetize olmasına (mıknatıslanma arızasına) neden olabilir."
+    },
+    {
+      "statement": "Üç fazlı AC servo motorlarda yıldız ve üçgen bağlantı genellikle doğrudan sargı içerisinde yapılır.",
+      "isTrue": true,
+      "explanation": "Doğrudur; üç fazlı AC servolarda Y veya Δ bağlantı sargı içerisinde kalıcı olarak yapılır ve uçlar güç soketine çıkarılır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Servo motorlarda dönen milin yük aktarımını en az sürtünme ile sağlayan parçalara ____ denir.",
+      "answer": "rulman",
+      "acceptableAnswers": ["rulman", "Rulman", "rulmanlar", "yatak"],
+      "explanation": "Rulmanlar (genellikle bilyeli rulmanlar) motorlarda yük aktarımını sağlar ve düzenli vibrasyon/sıcaklık kontrolü gerektirir."
+    },
+    {
+      "prompt": "AC servo motorların rotorları genellikle ____ meydana gelir.",
+      "answer": "sabit mıknatıstan",
+      "acceptableAnswers": ["sabit mıknatıstan", "sabit mıknatıs", "mıknatıstan", "mıknatıs"],
+      "explanation": "AC servo motorların rotorları sabit mıknatıstan oluşur (iki fazlı sincap kafesli tip hariç) ve kırılma/çatlama açısından kontrol edilmelidir."
+    },
+    {
+      "prompt": "Servo motor milinin açısal konumunun ve hızının bilgisini sürücüye aktaran geri besleme parçasına ____ denir.",
+      "answer": "enkoder",
+      "acceptableAnswers": ["enkoder", "Enkoder", "encoder", "Encoder"],
+      "explanation": "Enkoder, milin açısal konum ve hız bilgisini dijital sinyallere dönüştürüp sürücüye aktarır."
+    },
+    {
+      "prompt": "Servo motor montaj ve demontajı sırasında sürücü ve geri besleme ünitesinin statik enerjiden zarar görmemesi için gövde ____ kontrol edilmelidir.",
+      "answer": "topraklamasının",
+      "acceptableAnswers": ["topraklamasının", "topraklaması", "topraklama"],
+      "explanation": "Elektrostatik (ESD) arızaları önlemek için montaj/demontaj esnasında gövde topraklaması mutlaka kontrol edilir."
+    },
+    {
+      "prompt": "Servo motorların güç soketlerinde bağlantı gevşekliği sonucu oluşan ____ soketlerin yanmasına sebep olur.",
+      "answer": "arklar",
+      "acceptableAnswers": ["arklar", "ark", "kıvılcım"],
+      "explanation": "Gevşek güç bağlantıları yüksek akım altında ark oluşturarak soket terminallerini eritir ve yakar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Fren aşınması",
+      "right": "Duruş-kalkış sonrası pozisyonlama hataları"
+    },
+    {
+      "left": "Kir, toz ve yağ girişi",
+      "right": "Enkoder arızası, balans ve soğutma bozukluğu"
+    },
+    {
+      "left": "Gevşek güç soketi",
+      "right": "Ark oluşumu ve soket yanması"
+    },
+    {
+      "left": "Dikkatsiz sinyal soketi tak-çıkar",
+      "right": "Konnektör pinlerinin eğilmesi veya kırılması"
+    },
+    {
+      "left": "Mıknatıs kırılması (rotor)",
+      "right": "Motor milinin kilitlenip dönmemesi"
+    },
+    {
+      "left": "Topraklamasız demontaj",
+      "right": "Elektrostatik (ESD) elektronik kart hasarı"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi muhtemel servo motor arızalarından biri DEĞİLDİR?",
+      "options": [
+        "Gürültülü çalışma",
+        "Kararsız çalışma",
+        "Sessiz çalışma",
+        "Aşırı akım çekme"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sessiz çalışma servo motorun sağlıklı ve istenen bir özelliğidir; gürültülü çalışma, kararsız çalışma, enkoder arızası ve aşırı akım çekme ise arıza belirtileridir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi bir servo motorun parçalarından biri DEĞİLDİR?",
+      "options": [
+        "Enkoder",
+        "Rotor",
+        "Rulman",
+        "Krank mili"
+      ],
+      "correctIndex": 3,
+      "explanation": "Enkoder, rotor, stator ve rulman servo motorun temel parçalarıdır; krank mili içten yanmalı motorlara aittir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi servo motorun arızalanmasına yol açan sebeplerden biri DEĞİLDİR?",
+      "options": [
+        "Temiz ve uygun havalandırmalı ortamda çalıştırmak",
+        "Periyodik bakımlarını yapmadan çalıştırmak",
+        "Tozlu ve kirli ortamda çalıştırmak",
+        "Tamirinde kalitesiz malzeme kullanmak veya düzensiz akım altında çalıştırmak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Temiz ortamda çalıştırmak arızaya yol açmaz; aksine kirlenme ve enkoder/rulman arızalarını önler."
+    },
+    {
+      "question": "Arızalı bir servo motorun bakım ve onarımında İLK yapılması gereken işlem aşağıdakilerden hangisidir?",
+      "options": [
+        "Rotoru hemen çektirmeyle sökmek",
+        "Fiziksel ve görsel kontrol yapmak",
+        "Rulmanları ısıtarak çıkarmak",
+        "Motor sargılarını yeniden sarmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bakım ve onarım prosedürünün ilk adımı fiziksel ve görsel kontroldür (gövde hasarı, kırık/çatlak ve soket incelemesi)."
+    },
+    {
+      "question": "İki fazlı AC servo motorun stator sargıları hangi iki sargıdan oluşur?",
+      "options": [
+        "Yıldız ve üçgen sargıları",
+        "Referans sargısı ve kontrol sargısı",
+        "Fırça sargısı ve kollektör sargısı",
+        "Fren sargısı ve enkoder sargısı"
+      ],
+      "correctIndex": 1,
+      "explanation": "İki fazlı AC servo motorlar yüksek dirençli statora sahiptir ve referans sargısı ile kontrol sargısından oluşur."
+    },
+    {
+      "question": "Servo motorun gövdesi geri toplandıktan sonra özellikle enkoder sökülüp takılmışsa son testlerden önce hangi işlem mutlaka yapılmalıdır?",
+      "options": [
+        "Gerekli kalibrasyon ayarları yapılmalıdır",
+        "Rulmanlar tekrar sökülüp yağsız bırakılmalıdır",
+        "Güç soketi gevşetilerek hava alması sağlanmalıdır",
+        "Topraklama kablosu iptal edilmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gövde geri toplandıktan sonra gerekli kalibrasyon ayarları yapılır, ardından elektriksel, manyetik ve dinamik yük testlerinden geçirilir."
+    },
+    {
+      "question": "Servo motordan yanık kokusu yayılması aşağıdakilerden hangi iki arızanın güçlü belirtisidir?",
+      "options": [
+        "Sessiz çalışma ve düşük titreşim",
+        "Aşırı ısınma (soğutma/havalandırma sorunu) veya bozuk rulman",
+        "Temiz ortamda çalışma ve yüksek verim",
+        "Sinyal soketinin sıkı takılmış olması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Koku yayılması aşırı ısınmaya (havalandırma/soğutma arızası) veya aşırı sürtünen/sıkışan bozuk rulmanlara işaret eder."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Arızalı rulmanı değiştirmek için servo motorun sökülmesi ve toplanması adımlarını doğru sıraya diziniz:",
+      "items": [
+        "İSG tedbirlerini alıp bölmeli kutu hazırlamak ve servo motorun arka enkoder kapağını vidalarını sökerek çıkarmak",
+        "Enkoderi dikkatlice söküp altındaki vidaları ve arka kapağı çıkarmak",
+        "Servo motorun ön kapağını söküp rotoru çektirme yardımıyla gövdeden çıkarmak",
+        "Arızalı rulmanı rotor milinden söküp yerine uygun yeni rulmanı monte etmek",
+        "Söküm işlemini tersten uygulayarak motoru toplamak, kalibrasyon ve son testleri yapmak"
+      ],
+      "explanation": "Arka enkoder kapağı ve enkoderle başlayan söküm, ön/arka kapak ve çektirme ile rotor çıkarma sonrası rulman değişimiyle tamamlanır ve ters sırayla toplanır."
+    },
+    {
+      "prompt": "Arızalı bir servo motorun kapsamlı bakım ve onarım prosedürünü doğru sıraya diziniz:",
+      "items": [
+        "Motor gövdesi ile güç ve sinyal soketlerinin fiziksel ve görsel kontrolünü yapmak",
+        "Söküm öncesi dinamik ve elektriksel ön testleri gerçekleştirmek",
+        "Motoru sökerek rotor, stator sargıları, rulman ve iç hasar kontrollerini ile iç temizliğini yapmak",
+        "Arızalı parçaları onarıp/değiştirip motoru toplamak ve gerekli kalibrasyon ayarlarını yapmak",
+        "Manyetik, elektriksel ve dinamik yük son testlerini tamamlayıp dış temizliği yapmak"
+      ],
+      "explanation": "Görsel/fiziksel kontrolle başlayan süreç ön testler, iç kontrol/temizlik, toplama ve kalibrasyon ile son yük testleriyle tamamlanır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Enkoder Sökülmeden Yapılan Zorlamalı Demontaj ve Topraklama İhmali",
+      "scenario": "Rulman sesi yapan bir AC servo motorun bakımını aceleyle yapmak isteyen yeni teknisyen, arka enkoder kapağını açmadan doğrudan ön kapak vidalarını söküp rotoru çekerek çıkarmaya çalışır; ayrıca tezgâhta gövde topraklaması ve ESD önlemi almamıştır. Zorlama sırasında arka taraftan kırılma sesi gelir ve motor rulmanı değiştirilip toplandığında sürücü sürekli enkoder haberleşme hatası vermeye başlar.",
+      "question": "Bu bakımda yapılan iki temel teknik hata nedir?",
+      "options": [
+        "Bilyeli rulman yerine burç takmamış olması ve motoru yıkamamış olması",
+        "İlk olarak arka enkoder kapağı ve enkoderi sökmeden rotoru çıkarmaya çalışması ve ESD/topraklama tedbiri almaması",
+        "Motorun dış temizliğini sökümden önce yapmamış olması",
+        "Güç soketine 220 V yerine 24 V uygulamış olması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Servo motor sökümü her zaman arka enkoder kapağı ve enkoderin dikkatle sökülmesiyle başlar; rotor zorlanırsa enkoder mekanik olarak kırılır. Ayrıca gövde topraklaması olmadan yapılan müdahale ESD hasarına yol açar."
+    },
+    {
+      "title": "Gevşek Güç Soketi ve Yetersiz Onarım Sonrası Test",
+      "scenario": "Bir paketleme makinesindeki AC servo motor çalışma sırasında aniden durmuş ve gövde kenarındaki güç konnektöründen yanık kokusu gelmiştir. Yapılan incelemede gevşek bırakılan güç soketinde ark oluştuğu ve pinlerin eridiği görülür. Teknisyen soketi yenisiyle değiştirir, motoru yalnızca yüksüz olarak birkaç saniye döndürür ve makineye takar; ancak yük altında motor yine aşırı akım hatasına düşer.",
+      "question": "Teknisyenin soketi değiştirdikten sonra atladığı ve aşırı akım hatasının kök nedenini gözden kaçırmasına yol açan aşama hangisidir?",
+      "options": [
+        "Gevşek güç soketini bantla sarmak yerine değiştirmesi",
+        "Onarım sonrası sargı omaj/yalıtım kontrolü ile manyetik, elektriksel ve dinamik yük (etiket tork/moment) testlerini yapmaması",
+        "Enkoder soketindeki sağlam pinleri eğerek düzeltmemesi",
+        "Motorun rotorundaki sabit mıknatısları çıkarmaması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Soket yanmasına yol açan ark veya önceki aşırı yüklenme sargı izolasyonuna ya da mıknatıslara da zarar vermiş olabilir. Onarım sonrası mutlaka elektriksel, manyetik ve etiket değerine uygun dinamik yük testleri yapılmalıdır."
+    }
+  ]
+}

@@ -1,0 +1,444 @@
+{
+  "id": "9-elektrik-elektronik-temel-elektrik-elektronik-u5",
+  "grade": 9,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Temel Elektrik-Elektronik",
+  "subjectSlug": "temel-elektrik-elektronik",
+  "unitNumber": 5,
+  "title": "Elektrik Tesisat Uygulamaları",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Temel Elektrik-Elektronik 9",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TEMEL ELEKTRİK-ELEKTRONİK_9 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "114-195",
+    "chapter": "5. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "İletkenler, Kablo Çeşitleri ve İletken Kesit Seçimi",
+      "coreIdea": "İletken ile onu saran yalıtım tabakası damarı, bir veya birden fazla damarlı dış kılıflı yapı ise kabloyu oluşturur; kablo tipi ve kesiti (mm²) ortam şartlarına ve taşınacak akım miktarına göre seçilir.",
+      "detailedExplanation": "Elektrik akımını ileten tel veya tel demetlerine iletken (bakır, alüminyum), akımı iletmeyen koruyucu malzemelere ise yalıtkan (PVC, kauçuk, cam) denir. İletkenler tek telli (sabit tesisatlarda) veya çok telli (daha esnek yapı gerektiren yerlerde) olarak üretilir. Bir iletken ve onu saran yalıtım katmanı 'damar' adını alır; üzeri yalıtım kılıfıyla kaplanmış bir ya da daha fazla damarlı yapıya ise 'kablo' denir. İletkenlerin toplam kesit alanı mm² cinsinden ifade edilir ve kesit arttıkça kablonun güvenle taşıyabileceği akım miktarı artar.\n\nTesisat uygulamalarında standart kablo çeşitleri kullanım alanına göre ayrılır:\n- Zil telleri (0,50–0,75 mm²): Zil ve kapı otomatiği gibi zayıf akım devrelerinde.\n- Kordon kablolar (NYFAZ, 0,50–1,5 mm²): Çok telli, esnek, taşınabilir küçük cihazlarda.\n- Tek damarlı sabit kablolar (NYA, 1,5–6 mm²): Tek telli PVC yalıtımlı, boru içinde sıva altı/sıva üstü sabit tesisatlarda.\n- Tek damarlı çok telli kablolar (NYAF, 0,50–16 mm²+): Yüksek esnekliği sayesinde pano içi bağlantılarda ve dar alanlarda.\n- TTR çok damarlı kablolar (NYMHY, 0,75–6 mm²): Çok damarlı-çok telli esnek PVC dış kılıflı, hareketli cihazlar ve uzatma kablolarında.\n- Antigron kablolar (NYM, 1,5–25 mm²+): Çift kat PVC izoleli dış kılıflı, özellikle nemli ortamlarda.\n- Haberleşme ve veri kabloları: Ses/görüntü için koaksiyel kablo (iç iletken + dielektrik + örgü ekran + dış kılıf), diyafon için DT8 (8×0,22 mm²) ve DT12 (12×0,22 mm²), bilgisayar ağları için bükümlü çift yapılı CAT5e/CAT6 data kabloları.",
+      "bulletPoints": [
+        "İletken kesiti (mm²) büyüdükçe kablonun taşıyabileceği akım kapasitesi artar.",
+        "NYA tek telli sabit boru içi tesisatta, NYAF çok telli esnek pano içi bağlantılarda, NYM (Antigron) ise nemli yerlerde kullanılır.",
+        "NYMHY (TTR) çok damarlı esnek kablodur; DT8/DT12 diyafon, CAT5e/CAT6 ise bilgisayar ağ kablosudur.",
+        "Standart renk kodları: Faz = kahverengi / siyah / gri, Nötr = mavi, Toprak (PE) = sarı-yeşil.",
+        "İletken kesme/soymada yan keski, kablo soyucu, krimp pensesi ve kontrol kalemi amacına uygun kullanılır."
+      ],
+      "examTip": "Harf kodlarını çöz: NYA = sabit tek telli, sonundaki 'F' (NYAF) = esnek (fleksibl/çok telli), NYM = nemli yer (antigron), DT8 = 8 damarlı diyafon kablosu!",
+      "commonMistakes": [
+        "Nemli ortam (etanj) tesisatında dış kılıfsız tek damarlı NYA kablo kullanmak (NYM antigron kablo kullanılmalıdır).",
+        "Kablo soyarken yan keskiyle bakır iletkeni çentiklemek (kesit daralır, ısınma ve kopma meydana gelir)."
+      ],
+      "realWorldExample": "Bir elektrik panosunun iç kablolamasında esnek büküm kolaylığı için NYAF kablo, duvar içi PVC boru aydınlatma hatlarında NYA kablo, nemli bodrum katında ise sıva üstü NYM antigron kablo tercih edilir.",
+      "textDiagram": "  KABLO ÇEŞİTLERİ HIZLI EŞLEŞTİRME\n  +---------------+--------------------+----------------------------------+\n  | Kod / Tür     | Yapı               | Tipik Kullanım Yeri              |\n  +---------------+--------------------+----------------------------------+\n  | NYA           | Tek damar, tek tel | Sıva altı/üstü boru içi tesisat  |\n  | NYAF          | Tek damar, çok tel | Pano içi esnek bağlantılar       |\n  | NYM (Antigron)| Çok damar, dış kıl.| Nemli ortam tesisatları          |\n  | NYMHY (TTR)   | Çok damar, çok tel | Uzatma kablosu, hareketli cihaz  |\n  | DT8 / DT12    | 8-12 x 0,22 mm²    | Bina diyafon haberleşme sistemi  |\n  | CAT5e / CAT6  | 8 damar bükümlü    | Bilgisayar ağı / internet (RJ45) |\n  +---------------+--------------------+----------------------------------+"
+    },
+    {
+      "heading": "İletken Ekleri, Klemensler, Yüksük-Pabuç ve Haberleşme Konnektörleri",
+      "coreIdea": "İletkenler düz, çift düz, T, düğümlü T ve çift T eklerle veya klemens, kablo yüksüğü ve pabuçlarla düşük dirençli bağlanır; ekler izole bant veya ısıyla daralan makaronla yalıtılır, gevşek bağlantılar ark ve yangın doğurur.",
+      "detailedExplanation": "İki veya daha fazla iletkenin elektriksel sürekliliği sağlayacak şekilde birleştirilmesine ek denir. Gevşek yapılan iletken ekleri yüksek temas direnci nedeniyle akım geçişinde ark (kıvılcım) oluşmasına, aşırı ısınmaya ve elektrik yangınlarına yol açar. Temel ek çeşitleri şunlardır: (1) Düz ek: Aynı doğrultudaki iki iletkenin uç uca karşılıklı sarılması. (2) Çift düz ek: İki damarlı kabloda ek yerlerinin aynı hizaya gelip kısa devre yapmaması için bir telin diğerinden yaklaşık 2 cm uzun bırakılarak kademeli eklenmesi. (3) T ek: Ana hattan dik açıyla ek alma. (4) Düğümlü T ek: Çekme kuvvetinin yüksek olduğu yerlerde ana iletkene düğümlenerek sarılan sağlam T ek. (5) Çift T ek: Ana hattan iki ayrı yönde ek alma.\n\nModern tesisatlarda ekleme yerine düzenli, düşük dirençli ve sökülebilir bağlantılar için klemensler (vidalı sıra klemens, yaylı klemens, DIN ray tipi klemens) tercih edilir. Çok telli (NYAF/TTR) iletkenlerin klemens vidası altında dağılıp kopmasını önlemek ve temas yüzeyini artırmak için uçlarına kablo yüksüğü veya kablo pabucu takılıp krimp (sıkma) pensesiyle sıkılır. Eklerin yalıtımında elektrik izole bandı ya da ısı uygulanınca daralarak iletkeni saran ısıyla daralan makaronlar (2–12 mm) kullanılır.\n\nHaberleşme ve veri hatlarında standart konnektörler krimp pensesiyle takılır: Televizyon/uydu koaksiyel kablolarında F konnektörü, telefon kablolarında RJ11 konnektörü, CAT5e/CAT6 ağ kablolarında ise RJ45 konnektörü kullanılır. CAT6 RJ45 sonlandırmasında T568B renk sırası soldan sağa (tırnak altta): Turuncu-Beyaz, Turuncu, Yeşil-Beyaz, Mavi, Mavi-Beyaz, Yeşil, Kahverengi-Beyaz, Kahverengi şeklindedir.",
+      "bulletPoints": [
+        "Gevşek ek ve bağlantılar ark oluşumuna, aşırı ısınmaya ve yangın riskine yol açar.",
+        "Çift düz ekte kısa devre riskini önlemek için iki damarın ek noktaları aynı hizaya getirilmez (kademeli yapılır).",
+        "Çok telli kablolar klemense bağlanmadan önce uçlarına krimp pensesiyle kablo yüksüğü veya pabucu sıkılır.",
+        "Isıyla daralan makaron ve izole bant açık iletkenleri kapatarak kısa devre ve çarpılma riskini önler.",
+        "Konnektörler: Koaksiyel -> F konnektör | Telefon -> RJ11 | CAT6 Ağ -> RJ45 (T568B standardı)."
+      ],
+      "examTip": "CAT6 T568B renk sırasını ezberle: 1-Turuncu/Beyaz, 2-Turuncu, 3-Yeşil/Beyaz, 4-Mavi, 5-Mavi/Beyaz, 6-Yeşil, 7-Kahve/Beyaz, 8-Kahve (sıra bozulursa iletişim kopar veya parazit artar).",
+      "commonMistakes": [
+        "Klemens veya priz bağlantılarında kablo yalıtkanını gereğinden fazla soyup çıplak bakırın dışarı taşmasına ve kısa devreye yol açmak.",
+        "Çift düz ekte iki kablonun ek yerini yan yana aynı hizada bırakmak (bant aşınırsa doğrudan kısa devre olur)."
+      ],
+      "realWorldExample": "Bir uzatma kablosu yapılırken 3×2,5 mm² kablo uçlarına yüksük sıkılır, faz-nötr-toprak terminallere doğru bağlanır ve kablo asıldığında terminallerin çıkmaması için fiş/priz içindeki kablo tutucu kelepçe mutlaka sıkılır.",
+      "textDiagram": "  BAĞLANTI VE KONNEKTÖR EŞLEŞTİRMESİ        ÇİFT DÜZ EK (KADEMELİ)\n  Koaksiyel --> F Konnektör (TV/Uydu)       Damar 1: ====[EK-1]============\n  Telefon   --> RJ11 (2-4 damar)            Damar 2: ============[EK-2]====\n  CAT6 Ağ   --> RJ45 (T568B, 8 damar)                 (Aynı hizada DEĞİL!)"
+    },
+    {
+      "heading": "Zayıf Akım Tesisatları: Zil, Kapı Otomatiği, Diyafon ve Şema Çizimi",
+      "coreIdea": "Zayıf akım tesisatları 0–50 V (yaygın 12/24/48 V) düşük gerilimle haberleşme ve çağrı sağlar; zil trafosu 230 V'u düşürür, devreler önce açık şema (her iletken ayrı) sonra kapalı şema (kesik tek hat) olarak çizilir.",
+      "detailedExplanation": "Elektrik tesisatları çalışma gerilimine ve amacına göre kuvvetli akım (aydınlatma, priz, motor) ve zayıf akım (haberleşme, çağırma, bildirim, alarm, internet, telefon, kamera) olmak üzere ikiye ayrılır. Zayıf akım tesisatları genellikle 0–50 V aralığında (en sık 12 V, 24 V, 48 V) çalıştığı için insan hayatı açısından düşük risklidir ve güç aktarımından çok sinyal/veri iletimi amaçlar.\n\nZil ve diyafon devrelerinin temel elemanları şunlardır:\n- Zil trafosu: Primer (giriş) ve sekonder (çıkış) sargıları ile sac nüveden oluşur; elektromanyetik indüksiyonla 230 V AC şebeke gerilimini 3-5-8 V, 4-8-12 V veya 24 V'a düşürür (5–50 W). Zayıf akım girişi 6–10 A otomatik sigorta ile korunur.\n- Zil butonu (veya light buton): Basıldığında devreyi kapatan ani temaslı anahtardır.\n- Elektronik (melodili) zil: Zayıf akım tesisatının sesli bildirim alıcısıdır.\n- Kapı otomatiği: Genellikle 12 V ile çalışan bobin ve kurma mekanizmasından oluşur; butona basılınca bobindeki manyetik alan kilidi açar.\n- Diyafon sistemi: Merkezî santral, kapı konuşma ünitesi (kamera dahil olabilir) ve daire içi şube diyafonlardan oluşur; butona basıldığında konuşma, bırakıldığında dinleme moduna geçer.\n\nTesisat projelerinde iki şema çizilir: (1) Açık şema: Her bir iletken ayrı çizilir (önce enerji-sigorta-trafo, sonra faz butonlara, buton çıkışları alıcılara, alıcı çıkışları ortak nötre). (2) Kapalı şema: Tek hat üzerinde gösterilir; zayıf akımda kesik çizgi (kuvvetli akımda düz sürekli çizgi) kullanılır. Hat üzerindeki eğik çizgiler borudaki iletken sayısını (yatayda 60°, dikeyde 30°; 3 ve fazlasında tek çizgi üstüne rakam), etiketler ise iletken kesiti ve boru çapını (ör. 0,5 NV / 14 PVC) gösterir. Sembol çizgileri hat çizgilerinden daha ince çizilir.",
+      "bulletPoints": [
+        "Zayıf akım tesisatları 0–50 V aralığında (yaygın 12/24/48 V) haberleşme, zil, diyafon, telefon, internet ve alarm için kurulur.",
+        "Zil trafosunun giriş sargısı primer (230 V), çıkış sargısı sekonderdir (4-8-12 V veya 24 V); girişi 6–10 A sigortayla korunur.",
+        "Kapı otomatiği genellikle 12 V'la çalışır; butona basıldığında bobinin oluşturduğu manyetik alan kilidi açar.",
+        "Açık şemada her iletken ayrı gösterilir; kapalı şemada zayıf akım hatları kesik tek çizgiyle, kuvvetli akım düz çizgiyle çizilir.",
+        "Kapalı şemada borudan geçen iletken sayısı yatayda 60°, dikeyde 30° eğik çizgiyle (3+ ise üzerine rakam yazarak) gösterilir."
+      ],
+      "examTip": "Çizim ayrımını unutma: Zayıf akım kapalı şeması KESİK çizgi, kuvvetli akım kapalı şeması DÜZ (sürekli) çizgidir; ayrıca semboller her zaman hat çizgilerinden daha ince çizilir!",
+      "commonMistakes": [
+        "Zil trafosunun primer (230 V) ve sekonder (12 V) uçlarını ters bağlamak (hem tehlikeli yüksek gerilim hem de kısa devre/yanma doğurur).",
+        "Kapalı şemada önce kapalı şemayı çizip sonra açık şemayı çizmeye çalışmak (kural: önce açık şema, sonra hizalı biçimde kapalı şema çizilir)."
+      ],
+      "realWorldExample": "Bir apartman zil ve kapı otomatiği devresinde 230 V/12 V zil trafosunun sekonder faz çıkışı tüm daire butonlarına dağıtılır; buton dönüşleri ilgili daire zillerine ve kapı otomatiğine gider, tüm alıcıların ikinci uçları ortak dönüş hattıyla trafonun diğer sekonder ucuna bağlanır.",
+      "textDiagram": "  ZİL TESİSATI AÇIK ŞEMA MANTIĞI\n  230V AC --[6A Sigorta]--[Zil Trafosu 230V/12V]--(+12V)--[Zil Butonu]--[Elektronik Zil]--+\n                                                \\                                          |\n                                                 +----------------(Ortak Dönüş)------------+"
+    },
+    {
+      "heading": "Kuvvetli Akım Tesisatı Bölümleri, Kablo Kesitleri, Sigortalar ve KAKR",
+      "coreIdea": "Kuvvetli akım tesisatı ana kolon -> kolon -> linye -> sorti sırasıyla dağılır; aydınlatmada en az 1,5 mm² (10 A, maks. 9 sorti), prizde en az 2,5 mm² (16 A) kullanılır; can güvenliği için 30 mA, yangın için 300 mA KAKR şarttır.",
+      "detailedExplanation": "Kuvvetli akım tesisatları enerji girişinden son alıcıya kadar dört yapısal kademede kurulur: (1) Ana kolon hattı: Bina enerji girişinden elektrik sayaçlarına kadar olan ana besleme hattı. (2) Kolon hattı: Sayaçtan daire dağıtım tablosuna (panoya) kadar olan hat. (3) Linye hattı: Dağıtım panosundan çıkarak aydınlatma veya priz gruplarını besleyen hat. (4) Sorti hattı: Linye hattındaki buattan ayrılarak doğrudan lambaya veya prize ulaşan son bağlantı hattı.\n\nElektrik İç Tesisleri Yönetmeliği standartlarına göre:\n- Aydınlatma linye ve sortileri: En az 1,5 mm² bakır iletken ve genellikle 6 A–10 A otomatik sigorta kullanılır; bir aydınlatma linyesine EN FAZLA 9 aydınlatma sortisi bağlanabilir.\n- Priz linye ve sortileri: En az 2,5 mm² izoleli bakır iletken ve genellikle 16 A otomatik sigorta kullanılır.\n\nAnahtarlı otomatik sigortalar açma karakteristiğine göre sınıflandırılır: L (B) tipi ani açmalı sigortalar aydınlatma ve priz tesisatlarında aşırı akımda beklemeden açarak hattı korur. G (C) tipi gecikmeli sigortalar ise ilk kalkışta kısa süreli yüksek akım çeken motor devrelerinde tercih edilir. Küçük elektronik devrelerde cam sigorta, büyük sanayi güç devrelerinde ise NH (bıçaklı) sigorta kullanılır.\n\nKaçak Akım Koruma Rölesi (KAKR), tesisata giren faz akımı ile dönen nötr akımının normalde birbirine eşit olması ilkesiyle çalışır. Yalıtım hatası veya insan temasıyla toprağa kaçak akım aktığında giren-dönen akım dengesi bozulur ve KAKR milisaniyeler içinde enerjiyi keser. İnsan hayatını (can güvenliğini) korumak için 30 mA, tesisatı ve yangın riskini korumak için 300 mA eşikli KAKR seçilir.",
+      "bulletPoints": [
+        "Dağıtım hiyerarşisi: Ana Kolon (giriş->sayaç) -> Kolon (sayaç->pano) -> Linye (pano->grup) -> Sorti (buat->alıcı).",
+        "Aydınlatma: En az 1,5 mm² bakır, 10 A sigorta, bir linyede en fazla 9 sorti; Priz: En az 2,5 mm² bakır, 16 A sigorta.",
+        "L (B) tipi sigortalar aydınlatma/prizde ani açma, G (C) tipi sigortalar motorlarda kalkış akımına karşı gecikmeli açma sağlar.",
+        "KAKR fazdan giden akımla nötrden dönen akım farkını algılayarak devreyi açar.",
+        "KAKR eşikleri: 30 mA insan hayatı (hayat koruma), 300 mA tesisat ve yangın koruma."
+      ],
+      "examTip": "Standart sayıları tek blokta ezberle: Aydınlatma = 1,5 mm² / 10 A / maks. 9 sorti | Priz = 2,5 mm² / 16 A | KAKR = 30 mA (can) ve 300 mA (yangın) | B tipi = aydınlatma-priz, C tipi = motor.",
+      "commonMistakes": [
+        "Priz linyesine 1,5 mm² kablo çekip 16 A sigorta bağlamak (1,5 mm² kablo 16 A yükte aşırı ısınır; prizde en az 2,5 mm² zorunludur).",
+        "300 mA kaçak akım rölesinin insan hayatını çarpılmadan koruyacağını sanmak (insan hayatı için mutlaka 30 mA gereklidir)."
+      ],
+      "realWorldExample": "Bir konut dağıtım panosunda (TD1) 25 A ana sigorta ve 30 mA kaçak akım koruma rölesinden sonra aydınlatma linyesi B10 A (1,5 mm² NYA), iki ayrı priz linyesi ise B16 A (2,5 mm² NYA) sigortalarla beslenir.",
+      "textDiagram": "  KUVVETLİ AKIM TESİSAT HİYERARŞİSİ\n  [Bina Girişi] ==Ana Kolon==> [Sayaç] ==Kolon==> [Dağıtım Panosu: Ana Sig. + 30mA KAKR]\n                                                            |\n                      +--(B10 A, 1,5 mm²)-------------------+--(B16 A, 2,5 mm²)----+\n                      v                                                            v\n           [Aydınlatma Linyesi]                                             [Priz Linyesi]\n           |--Sorti 1..9 (<=9)                                              |--Priz Sortileri"
+    },
+    {
+      "heading": "Aydınlatma Anahtarları, Duy Güvenliği, İmpuls Röle ve Topraklama Sistemleri",
+      "coreIdea": "Aydınlatma kontrolünde adi, komütatör, vaviyen, dimmer, light anahtar ve impuls röle kullanılır; faz ucu daima duyun orta kontağına bağlanır; topraklama ise koruma, işletme ve fonksiyon olmak üzere üçe ayrılır.",
+      "detailedExplanation": "Aydınlatma tesisatlarında kontrol ihtiyacına göre farklı anahtarlar seçilir:\n- Adi (tekli) anahtar: Tek kutupludur, bir lamba veya lamba grubunu tek yerden açıp kapatır.\n- Komütatör (ikili/üçlü) anahtar: İki (veya üç) ayrı lambayı ya da avize kollarını tek noktadan ayrı ayrı veya birlikte yakıp söndürür.\n- Vaviyen anahtar: Üç kutuplu konum değiştiricidir; bir lambayı koridor başı-sonu gibi iki ayrı noktadan yakıp söndürmeyi sağlar.\n- Dimmer anahtar: Döner yapısıyla lambanın ışık şiddetini kademesiz ayarlar (faz ↓ ucuna, lamba ↑ ucuna bağlanır).\n- Light (aydınlatma) butonu ve İmpuls (darbe akım) rölesi: Bir lambayı ikiden fazla noktadan (ör. uzun koridor, büyük salon, merdiven holü) kontrol etmek için kullanılır. Butona her basışta röleye gelen darbe akımı kontağın konumunu değiştirerek lambayı yakar veya söndürür; vaviyen işlevini çok noktada pratik biçimde yerine getirir.\n\nDuy ve priz güvenliği kritik önem taşır: Anahtardan gelen faz iletkeni MUTLAKA duyun orta (dip/iç) kontağına, nötr ise dış vidalı kısma bağlanmalıdır. Böylece ampul değiştirilirken parmak duyun kenarına temas etse bile elektrik çarpması riski önlenir. Prizler sıva altı, sıva üstü, topraklı, topraksız, UPS ve nemli yerler için suya-toza dayanıklı etanj (antigron) tiplerde üretilir.\n\nTopraklama, aktif olmayan metal gövdelerin topraklayıcı (çubuk, şerit veya levha) ve sarı-yeşil topraklama iletkeni (standart kesitler: bakır 16 mm², alüminyum 35 mm², çelik 50 mm²) aracılığıyla toprağa bağlanmasıdır. Üç amacı vardır: (1) Koruma topraklaması: İnsanları gövde kaçağı çarpmasından korur. (2) İşletme topraklaması: Trafo ve jeneratör gibi aktif işletme kısımlarının normal çalışması için yapılır. (3) Fonksiyon topraklaması: Bilgisayar, telekomünikasyon ve haberleşme sistemlerinin parazitsiz çalışmasını sağlar.",
+      "bulletPoints": [
+        "Adi anahtar 1 yerden 1 grup, komütatör 1 yerden 2 grup, vaviyen 2 ayrı yerden 1 grup, impuls röle ise 2'den fazla yerden kontrol sağlar.",
+        "Güvenlik için anahtardan gelen FAZ iletkeni daima duyun ORTA (iç) kontağına bağlanır.",
+        "Nemli ortamlarda suya ve toza dayanıklı muhafazalı etanj (antigron) priz ve armatür kullanılır.",
+        "Topraklama iletkeni rengi sarı-yeşildir; ana topraklama kesitleri bakırda 16 mm², alüminyumda 35 mm², çelikte 50 mm²'dir.",
+        "Topraklama türleri: Koruma (can güvenliği), İşletme (trafo/jeneratör aktif kısmı), Fonksiyon (bilgisayar/telekom)."
+      ],
+      "examTip": "İki klasik sınav sorusu: (1) Faz ucu duyun neresine bağlanır? -> ORTA kontağına! (2) 3 veya daha fazla yerden aydınlatma kontrolü için ne kullanılır? -> Light butonlar + İmpuls (darbe akım) rölesi!",
+      "commonMistakes": [
+        "Nötr hattını anahtardan geçirip fazı doğrudan duya bağlamak (anahtar kapalı olsa bile duyda sürekli 230 V canlı faz kalır; ölümcül hatadır!).",
+        "Koruma topraklaması ile işletme topraklamasının tanımlarını karıştırmak (insanı koruyan gövde topraklaması = koruma; trafo yıldız noktası = işletme)."
+      ],
+      "realWorldExample": "Uzun bir okul koridorunda 4 ayrı kapı girişinden aynı tavan LED armatürlerini açıp kapatmak için paralel bağlı 4 adet light buton, dağıtım panosundaki impuls röleyi tetikler; her basışta lambalar durum değiştirir.",
+      "textDiagram": "  DUY GÜVENLİ BAĞLANTISI                  TOPRAKLAMA TÜRLERİ\n  Faz (L) -> [Sigorta] -> [Anahtar] -> [Duy ORTA Kontak]    1) Koruma    : Metal gövde -> Can güvenliği\n  Nötr (N) --------------------------> [Duy DIŞ Vidalı]     2) İşletme   : Trafo/Jeneratör aktif ucu\n  (Ampul değiştirirken kenarda faz YOK!)                    3) Fonksiyon : Bilgisayar / Telekom parazitsiz"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Damar ve Kablo",
+      "definition": "Bir iletken ve onu saran yalıtım tabakasına damar; bir veya birden fazla damarın dış yalıtım kılıfıyla kaplanmış bütününe kablo denir.",
+      "note": "Kablo akım kapasitesi mm² cinsinden iletken kesitine bağlıdır."
+    },
+    {
+      "term": "NYA / NYAF / NYM Kablolar",
+      "definition": "NYA tek telli sabit tesisat kablosu, NYAF çok telli esnek pano kablosu, NYM (Antigron) ise dış kılıflı nemli yer kablosudur.",
+      "note": "Ortam şartı ve mekanik esneklik ihtiyacına göre seçilir."
+    },
+    {
+      "term": "Klemens ve Kablo Yüksüğü",
+      "definition": "Klemens iletkenleri vidalı/yaylı sıkıştırarak güvenle birleştiren eleman; kablo yüksüğü ise çok telli uçların dağılmadan klemense oturmasını sağlayan metal kılıftır.",
+      "note": "Kablo yüksük ve pabuçları krimp pensesiyle sıkılır."
+    },
+    {
+      "term": "Zil Trafosu",
+      "definition": "Primer sargısına uygulanan 230 V AC gerilimi elektromanyetik indüksiyonla sekonder sargısında 4–8–12 V veya 24 V zayıf akım seviyesine düşüren transformatör.",
+      "note": "Zil, kapı otomatiği ve diyafon sistemlerini besler."
+    },
+    {
+      "term": "Ana Kolon / Kolon / Linye / Sorti",
+      "definition": "Bina girişinden sayaca ana kolon, sayaçtan panoya kolon, panodan yük grubuna linye, buattan tek alıcıya uzanan son kola sorti hattı denir.",
+      "note": "Bir aydınlatma linyesine en fazla 9 sorti bağlanabilir."
+    },
+    {
+      "term": "Kaçak Akım Koruma Rölesi (KAKR)",
+      "definition": "Fazdan giden akımla nötrden dönen akım arasında fark (toprağa kaçak) oluştuğunda devreyi otomatik kesen koruma cihazı.",
+      "note": "30 mA insan hayatı koruması, 300 mA yangın ve tesisat koruması içindir."
+    },
+    {
+      "term": "Vaviyen Anahtar ve İmpuls Röle",
+      "definition": "Vaviyen bir lambayı iki ayrı noktadan, impuls (darbe akım) rölesi ise butonlarla ikiden fazla noktadan kontrol eden anahtarlama elemanlarıdır.",
+      "note": "İmpuls röle her buton darbesinde kontak konumunu tersine çevirir."
+    },
+    {
+      "term": "Açık ve Kapalı Tesisat Şeması",
+      "definition": "Açık şema her iletkenin ayrı gösterildiği detaylı şema; kapalı şema ise hatların tek çizgi (zayıf akımda kesik, kuvvetlide düz) üzerinde iletken sayılarıyla gösterildiği özet şemadır.",
+      "note": "Önce açık şema, ardından ona hizalı kapalı şema çizilir."
+    },
+    {
+      "term": "Koruma, İşletme ve Fonksiyon Topraklaması",
+      "definition": "Koruma topraklaması insan güvenliği için gövdeleri, işletme topraklaması trafo/jeneratör aktif noktalarını, fonksiyon topraklaması ise iletişim/bilgisayar sistemlerini topraklar.",
+      "note": "Topraklama iletkeni rengi standart olarak sarı-yeşildir."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "NYA, NYAF ve NYM (Antigron) kabloların temel kullanım alanları nelerdir?",
+      "back": "NYA: Boru içi sıva altı/üstü sabit tesisat (tek telli). NYAF: Pano içi esnek bağlantılar (çok telli). NYM: Dış kılıflı, nemli ortam tesisatları.",
+      "hint": "F = fleksibl (esnek), M = mantolu (nemli yer).",
+      "tag": "Kablolar"
+    },
+    {
+      "front": "CAT6 ağ kablosuna RJ45 konnektör takılırken T568B standardı renk sıralaması nedir?",
+      "back": "1: Turuncu-Beyaz, 2: Turuncu, 3: Yeşil-Beyaz, 4: Mavi, 5: Mavi-Beyaz, 6: Yeşil, 7: Kahverengi-Beyaz, 8: Kahverengi.",
+      "hint": "Turuncu ile başlar, mavi ortadadır, kahverengi ile biter.",
+      "tag": "Konnektörler"
+    },
+    {
+      "front": "Aydınlatma ve priz linyelerinde minimum bakır iletken kesiti ve standart sigorta akımı nedir?",
+      "back": "Aydınlatma: En az 1,5 mm² bakır, 10 A (maks. 9 sorti). Priz: En az 2,5 mm² bakır, 16 A.",
+      "hint": "1,5 mm² -> 10 A; 2,5 mm² -> 16 A.",
+      "tag": "Kuvvetli Akım"
+    },
+    {
+      "front": "30 mA ve 300 mA Kaçak Akım Koruma Röleleri (KAKR) hangi amaçlarla kullanılır?",
+      "back": "30 mA KAKR insan hayatını elektrik çarpmasına karşı korumak için, 300 mA KAKR ise tesisat yalıtım hatalarına ve yangına karşı koruma için kullanılır.",
+      "hint": "Küçük akım canı, büyük akım binayı/yangını korur.",
+      "tag": "Koruma"
+    },
+    {
+      "front": "Otomatik sigortalarda L (B) tipi ile G (C) tipi arasındaki fark nedir?",
+      "back": "L (B) tipi ani açmalı olup aydınlatma ve priz devrelerinde kullanılır; G (C) tipi ise kalkışta yüksek akım çeken motor devreleri için gecikmeli açma yapar.",
+      "hint": "B = Aydınlatma/Priz (Ani), C = Motor (Gecikmeli).",
+      "tag": "Sigortalar"
+    },
+    {
+      "front": "Anahtardan gelen faz iletkeni lamba duyunun hangi kontağına bağlanmalıdır ve neden?",
+      "back": "Duyun ORTA (iç/dip) kontağına bağlanmalıdır; böylece ampul takıp çıkarırken duyun dış metal dişli kısmında canlı faz bulunmaz ve çarpılma riski azalır.",
+      "hint": "Parmakla temas edilebilecek dış vidada nötr olmalıdır.",
+      "tag": "Aydınlatma Güvenliği"
+    },
+    {
+      "front": "İç tesisatlarda faz, nötr ve koruma (toprak) iletkenlerinin standart renkleri nelerdir?",
+      "back": "Faz: Kahverengi, siyah veya gri | Nötr: Mavi | Koruma (Topraklama / PE): Sarı-yeşil.",
+      "hint": "Mavi daima nötr, sarı-yeşil daima topraktır.",
+      "tag": "Renk Kodları"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "İletken eklerinin gevşek bırakılması, akım geçişinde ark oluşmasına ve aşırı ısınma sonucu yangına yol açabilir.",
+      "isTrue": true,
+      "explanation": "Gevşek bağlantıda temas direnci yükselir; ark ve aşırı ısınma meydana gelerek izolasyonu eritip yangın çıkarabilir."
+    },
+    {
+      "statement": "Zayıf akım tesisatları genellikle 0–50 V aralığında çalışır ve telefon, internet, zil ile diyafon sistemleri bu gruba girer.",
+      "isTrue": true,
+      "explanation": "Zayıf akım sistemleri düşük gerilimle (yaygın 12/24/48 V) haberleşme, çağırma ve sinyal aktarımı sağlar."
+    },
+    {
+      "statement": "Elektrik İç Tesisleri Yönetmeliği'ne göre priz linye ve sortilerinde 1,5 mm² kesitli bakır iletken kullanılması yeterlidir.",
+      "isTrue": false,
+      "explanation": "1,5 mm² kesit aydınlatma devreleri içindir; priz linye ve sortilerinde en az 2,5 mm² izoleli bakır iletken zorunludur."
+    },
+    {
+      "statement": "300 mA eşikli kaçak akım koruma rölesi insan hayatını elektrik çarpmasına karşı korumak için tek başına yeterlidir.",
+      "isTrue": false,
+      "explanation": "İnsan hayatı koruması için mutlaka 30 mA KAKR gerekir; 300 mA röle tesisat ve yangın koruması amaçlıdır."
+    },
+    {
+      "statement": "Kuvvetli akım tesisatlarının kapalı şemalarında hatlar düz (sürekli) çizgiyle, zayıf akım tesisatlarının kapalı şemalarında ise kesik çizgiyle gösterilir.",
+      "isTrue": true,
+      "explanation": "Projelerde iki tesisatı hızla ayırt edebilmek için zayıf akım kapalı şeması kesik çizgi, kuvvetli akım kapalı şeması sürekli düz çizgi ile çizilir."
+    },
+    {
+      "statement": "Aydınlatma tesisatında anahtardan gelen faz iletkeni duyun dış vidalı kısmına, nötr ise orta kontağına bağlanmalıdır.",
+      "isTrue": false,
+      "explanation": "Tam tersidir: Ampul değiştirirken çarpılma riskini önlemek için faz ucu daima duyun ORTA (iç) kontağına bağlanmalıdır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Çok telli kabloların klemens vidası altında dağılmasını önlemek ve sağlam temas sağlamak için kablo ucuna krimp pensesiyle ____ takılır.",
+      "answer": "kablo yüksüğü",
+      "acceptableAnswers": ["kablo yüksüğü", "yüksük", "Kablo yüksüğü", "kablo pabucu"],
+      "hint": "Kablo ucunu toparlayan küçük metal terminal kılıfı.",
+      "explanation": "Kablo yüksüğü ve kablo pabucu temas yüzeyini artırarak gevşeme ve ısınma riskini azaltır."
+    },
+    {
+      "prompt": "Elektrik İç Tesisleri Yönetmeliği'ne göre bir aydınlatma linyesine en fazla ____ adet aydınlatma sortisi bağlanabilir.",
+      "answer": "9",
+      "acceptableAnswers": ["9", "dokuz"],
+      "hint": "10'dan bir eksik tek basamaklı sayı.",
+      "explanation": "Bir aydınlatma linyesi en az 1,5 mm² kesit ve genellikle 10 A sigorta ile en fazla 9 aydınlatma sortisini besleyebilir."
+    },
+    {
+      "prompt": "Elektrik tesisatında bir fazdan giden akımla nötrden dönen akım farkını algılayıp insan hayatını 30 mA eşiğinde koruyan elemana ____ denir.",
+      "answer": "kaçak akım koruma rölesi",
+      "acceptableAnswers": ["kaçak akım koruma rölesi", "KAKR", "kaçak akım rölesi", "Kaçak akım koruma rölesi"],
+      "hint": "Kısaltması KAKR olan pano koruma cihazı.",
+      "explanation": "KAKR, yalıtım hatası veya insan teması sonucu toprağa kaçak oluştuğunda devreyi otomatik olarak keser."
+    },
+    {
+      "prompt": "Bir lambayı veya lamba grubunu ikiden fazla noktadan butonlarla kontrol etmeye yarayan darbe akım rölesine ____ denir.",
+      "answer": "impuls röle",
+      "acceptableAnswers": ["impuls röle", "İmpuls röle", "darbe akım rölesi"],
+      "hint": "Her buton darbesiyle kontak konumunu değiştiren röle.",
+      "explanation": "İmpuls röle merdiven boşlukları ve uzun koridorlarda çok noktalı aydınlatma kontrolünü sağlar."
+    },
+    {
+      "prompt": "Elektrik iç tesisatlarında koruma (topraklama) iletkeni rengi standart olarak ____, nötr iletkeni rengi ise mavidir.",
+      "answer": "sarı-yeşil",
+      "acceptableAnswers": ["sarı-yeşil", "yeşil-sarı", "Sarı-yeşil", "Yeşil-sarı"],
+      "hint": "İki renkten oluşan çizgili yalıtım rengi.",
+      "explanation": "Yönetmelik gereği koruma (PE) iletkeni sarı-yeşil, nötr mavi, faz ise kahverengi/siyah/gridir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "F Konnektörü",
+      "right": "TV ve uydu koaksiyel kablolarında sinyal bağlantısı",
+      "hint": "Koaksiyel anten kablosu"
+    },
+    {
+      "left": "RJ45 Konnektörü (T568B)",
+      "right": "CAT5e / CAT6 ağ kablolarında 8 damarlı veri iletimi",
+      "hint": "Bilgisayar ağı / internet"
+    },
+    {
+      "left": "Zil Trafosu (230V / 12V)",
+      "right": "Şebeke gerilimini zayıf akım zil ve kapı otomatiği seviyesine düşürme",
+      "hint": "Primer ve sekonder sargılı"
+    },
+    {
+      "left": "Vaviyen Anahtar",
+      "right": "Bir lambayı iki ayrı noktadan açıp kapatma (3 kutuplu)",
+      "hint": "Koridor veya oda çift girişi"
+    },
+    {
+      "left": "İmpuls Röle",
+      "right": "Bir lambayı butonlarla ikiden fazla noktadan kontrol etme",
+      "hint": "Darbe akım rölesi"
+    },
+    {
+      "left": "30 mA KAKR",
+      "right": "Faz-nötr akım dengesizliğinde insan hayatını çarpılmadan koruma",
+      "hint": "300 mA olanı yangın içindir"
+    },
+    {
+      "left": "G (C) Tipi Otomatik Sigorta",
+      "right": "Kalkış akımı yüksek motor devrelerinde gecikmeli açma koruması",
+      "hint": "L (B) tipi ani açmalıdır"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi zayıf akım tesisatına örnektir?",
+      "options": [
+        "Üç fazlı asenkron motor kuvvet panosu",
+        "Konut aydınlatma ve priz linyesi",
+        "İnternet, telefon ve görüntülü diyafon tesisatı",
+        "Asansör ana motor besleme devresi"
+      ],
+      "correctIndex": 2,
+      "explanation": "İnternet, telefon, zil, diyafon, alarm ve güvenlik kamerası tesisatları 0–50 V aralığında çalışan zayıf akım tesisatlarıdır."
+    },
+    {
+      "question": "Bina girişinden elektrik sayaçlarına kadar uzanan hat ile sayaçtan daire dağıtım panosuna kadar uzanan hat sırasıyla nasıl adlandırılır?",
+      "options": [
+        "Linye hattı – Sorti hattı",
+        "Ana kolon hattı – Kolon hattı",
+        "Sorti hattı – Ana kolon hattı",
+        "Kolon hattı – Linye hattı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dağıtım sırası: Bina girişi -> Ana kolon -> Sayaç -> Kolon -> Dağıtım panosu -> Linye -> Buat -> Sorti -> Alıcı."
+    },
+    {
+      "question": "Bir konutta aydınlatma ve priz linyeleri için standart minimum bakır kablo kesitleri ve sigorta anma akımları hangi seçenekte doğru verilmiştir?",
+      "options": [
+        "Aydınlatma: 0,75 mm² / 6 A – Priz: 1,5 mm² / 10 A",
+        "Aydınlatma: 1,5 mm² / 10 A – Priz: 2,5 mm² / 16 A",
+        "Aydınlatma: 2,5 mm² / 16 A – Priz: 1,5 mm² / 10 A",
+        "Aydınlatma: 4 mm² / 25 A – Priz: 2,5 mm² / 10 A"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yönetmelik ve ders kitabına göre aydınlatma linyesinde en az 1,5 mm² (10 A, maks. 9 sorti), priz linyesinde en az 2,5 mm² (16 A) kullanılır."
+    },
+    {
+      "question": "Çekme kuvvetinin yüksek olduğu bir hatta ana iletkenden dik yönde sağlam bir branşman (ek) almak için hangi ek yöntemi tercih edilmelidir?",
+      "options": [
+        "Basit düz ek",
+        "Düğümlü T ek",
+        "RJ11 konnektör",
+        "F konnektör"
+      ],
+      "correctIndex": 1,
+      "explanation": "Düğümlü T ekte ek yapılan iletken ana iletkene düğümlenerek sarıldığı için çekme kuvvetine karşı normal T ekten çok daha dayanıklıdır."
+    },
+    {
+      "question": "İnsan hayatını elektrik çarpmasından korumak amacıyla konut dağıtım panosuna takılacak Kaçak Akım Koruma Rölesi (KAKR) kaç mA seçilmelidir?",
+      "options": [
+        "30 mA",
+        "300 mA",
+        "10 A",
+        "16 A"
+      ],
+      "correctIndex": 0,
+      "explanation": "30 mA KAKR insan hayatını koruma (hayat koruma), 300 mA KAKR ise tesisat ve yangın koruma amaçlı kullanılır."
+    },
+    {
+      "question": "Tek bir tavan lambasını üç farklı kapı girişinden açıp kapatmak isteyen elektrik teknisyeni hangi kontrol düzeneğini kurmalıdır?",
+      "options": [
+        "Tek adet adi anahtar",
+        "Bir adet komütatör anahtar",
+        "Light (aydınlatma) butonları ve impuls (darbe akım) rölesi",
+        "Bir adet dimmer anahtar"
+      ],
+      "correctIndex": 2,
+      "explanation": "İkiden fazla noktadan aydınlatma kontrolü için paralel bağlı light butonlar ve her darbede konum değiştiren impuls (darbe akım) rölesi kullanılır."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi 'İşletme Topraklaması' tanımına uygundur?",
+      "options": [
+        "Çamaşır makinesinin metal gövdesinin insan güvenliği için toprağa bağlanması",
+        "Trafo ve jeneratör gibi işletme araçlarının aktif kısımlarının tesisin normal çalışması için topraklanması",
+        "Bilgisayar ve telefon santrallerinin iletişim parazitini önlemek için topraklanması",
+        "Kablo ek yerlerinin ısıyla daralan makaronla kapatılması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Metal gövdeler -> Koruma topraklaması; trafo/jeneratör aktif kısımları -> İşletme topraklaması; bilgisayar/telekom -> Fonksiyon topraklamasıdır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "CAT6 ağ kablosuna RJ45 konnektör takma (T568B) işlem adımlarını doğru sıraya diziniz.",
+      "items": [
+        "CAT6 kablosunun dış yalıtkanını yaklaşık 1,5 cm soy, orta plastik ayırıcıyı ve ipliği kes.",
+        "8 damarı T568B sırasına göre (Turuncu-Beyaz, Turuncu, Yeşil-Beyaz, Mavi, Mavi-Beyaz, Yeşil, Kahve-Beyaz, Kahve) hizala.",
+        "Damar uçlarını yan keskiyle düz ve eşit uzunlukta kes.",
+        "Sıralamayı bozmadan tırnak kısmı alta gelecek şekilde RJ45 konnektörüne sonuna kadar yerleştir ve krimp pensesiyle sık.",
+        "Konnektörü hafifçe çekerek mekanik sağlamlığını ve kablo test cihazıyla 8 hattın sinyal doğruluğunu test et."
+      ],
+      "explanation": "Doğru renk dizilimi, eşit uç kesimi, sıkı krimp baskısı ve test cihazıyla doğrulama hatasız veri iletimi sağlar."
+    },
+    {
+      "prompt": "Konut elektrik enerjisinin bina girişinden priz veya lamba alıcısına ulaşma yolunu (kuvvetli akım dağıtım sırası) doğru diziniz.",
+      "items": [
+        "Enerji bina giriş noktasından ana kolon hattı ile sayaç panosuna gelir.",
+        "Sayaç panosunda elektrik sayacı tüketimi ölçer ve sigorta/KAKR korumasından geçer.",
+        "Sayaçtan çıkan enerji kolon hattı üzerinden daire dağıtım tablosuna (TD1) ulaşır.",
+        "Dağıtım tablosundaki B10 A / B16 A sigortalardan çıkan linye hatları ilgili buatlara dağıtılır.",
+        "Buatlardan ayrılan sorti hatları (aydınlatma 1,5 mm², priz 2,5 mm²) doğrudan lamba veya prizlere ulaşır."
+      ],
+      "explanation": "Kuvvetli akım hiyerarşisi daima Ana Kolon -> Sayaç -> Kolon -> Dağıtım Tablosu -> Linye -> Sorti -> Alıcı sırasını izler."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Atölye Tesisatında Gevşek Bağlantı ve Eksik Sigorta Vakası",
+      "scenario": "Bir öğrenci plançete üzerinde kuvvetli akım priz ve lamba devresi kurarken şu hataları yapmıştır: (1) Buat içindeki klemens vidalarını yeterince sıkmadan gevşek bırakmış ve iletken uçlarını gereğinden 2 cm fazla soymuştur, (2) Devrede enerji varken anahtar bağlantısını değiştirmeye çalışmıştır, (3) Priz devresine sigorta bağlamadan doğrudan şebekeye bağlamıştır.",
+      "question": "Bu üç hatanın doğuracağı teknik tehlikeler aşağıdakilerden hangisinde doğru özetlenmiştir?",
+      "options": [
+        "Yalnızca lamba biraz sönük yanar; başka bir tehlike yoktur",
+        "Gevşek klemens ve fazla soyulmuş çıplak uçlar ark, aşırı ısınma ve kısa devre yangınına; enerjili müdahale elektrik çarpmasına; sigortasız bağlantı ise kısa devrede kablo yanmasına ve yangına yol açar",
+        "Kabloların uzun soyulması soğumayı hızlandırdığı için faydalıdır; sadece sigorta takılması yeterlidir",
+        "Enerji varken anahtar değiştirmek sigortanın test edilmesi için gereklidir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gevşek bağlantılar temas direncini yükseltip ark/yangın çıkarır, fazla soyulan çıplak uçlar kısa devre ve çarpılma oluşturur, enerjili çalışma ölümcül şok riski taşır, sigortasız devre ise aşırı akımda kesilemeyeceği için tesisatı yakar."
+    },
+    {
+      "title": "Yeni Takılan Topraklı Prizde KAKR Atması",
+      "scenario": "Bir dairede elektrik tesisatı yenilendikten sonra çamaşır makinesi fişi topraklı prize takılıp çalıştırıldığı anda panodaki 30 mA Kaçak Akım Koruma Rölesi (KAKR) devreyi kesiyor. Teknisyen panodaki 16 A otomatik sigortanın atmadığını, yalnızca 30 mA KAKR'nin attığını gözlemliyor.",
+      "question": "16 A sigorta atmadığı hâlde 30 mA KAKR'nin atmasının en olası teknik nedeni nedir?",
+      "options": [
+        "Çamaşır makinesi 16 A'in çok üzerinde kısa devre akımı çekmektedir",
+        "Makinede veya priz bağlantısında 30 mA'i aşan bir gövde/toprak kaçağı (yalıtım hatası) vardır; fazdan giden akımla nötrden dönen akım eşit olmadığı için KAKR insan hayatını korumak amacıyla devreyi kesmiştir",
+        "KAKR arızalıdır; sökülüp yerine 300 mA röle takılmalıdır",
+        "Priz linyesinde 2,5 mm² kablo kullanıldığı için KAKR atmıştır"
+      ],
+      "correctIndex": 1,
+      "explanation": "16 A sigorta aşırı akım/kısa devrede atar; 30 mA KAKR ise faz-nötr akım dengesini bozan küçük ama insan için ölümcül toprak kaçaklarında (yalıtım arızasında) devreyi keser. KAKR kesinlikle iptal edilmemeli, kaçak kaynağı tespit edilip giderilmelidir."
+    }
+  ]
+}

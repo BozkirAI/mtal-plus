@@ -1,0 +1,407 @@
+{
+  "id": "12-elektrik-elektronik-aydinlatmada-guvenlik-ve-verim-u1",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Aydınlatmada Güvenlik ve Verim",
+  "subjectSlug": "aydinlatmada-guvenlik-ve-verim",
+  "branches": [
+    "elektrik-tesisatlari-ve-dagitim"
+  ],
+  "unitNumber": 1,
+  "title": "Aydınlatma Donanımında Standartlar ve Yönetmelikler",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Aydınlatmada Güvenlik Ve Verim 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/AYDINLATMADA GÜVENLİK VE VERİM 11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "18-61",
+    "chapter": "1. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Elektromanyetik Uyumluluk Yönergesi (EMC: EMI ve EMS)",
+      "coreIdea": "EMC (Elektromanyetik Uyumluluk), aydınlatma cihazlarının çevresindeki diğer cihazları bozacak girişim yaymamasını (EMI) ve dış elektromanyetik etkilere karşı bağışık kalmasını (EMS) güvence altına alır.",
+      "detailedExplanation": "Elektromanyetik Uyumluluk Yönergesi (EMU / EMC - 2014/30/AB), anahtarlamalı güç kaynakları (SMPS), LED sürücüler ve elektronik balastlar içeren aydınlatma ürünlerinin elektromanyetik ortamda sorunsuz çalışmasını düzenler. EMC testinin iki temel bileşeni vardır: 1) EMI (Electromagnetic Interference - Elektromanyetik Girişim/Yayılım): Cihazın şebeke kablosu üzerinden (iletimle) veya hava yoluyla (ışıma ile) etrafa yaydığı elektromanyetik gürültünün standart sınır değerlerin altında kalmasını denetler; aksi hâlde yakındaki radyo, TV, tıbbi cihaz veya haberleşme sistemlerinde parazit oluşur. 2) EMS (Electromagnetic Susceptibility - Elektromanyetik Duyarlılık/Bağışıklık): Aydınlatma cihazının dışarıdan gelen elektrostatik boşalma (ESD), yıldırım/şebeke ani gerilim darbeleri (Surge/Burst) ve RF alanlar karşısında arızalanmadan veya titreşmeden çalışabilme yeteneğini ölçer. LED sürücülerin girişinde bulunan X/Y tipi filtre kondansatörleri, ortak mod şok bobinleri (common-mode choke) ve metal ekranlama EMC uyumluluğunu sağlar.",
+      "bulletPoints": [
+        "EMC (Elektromanyetik Uyumluluk) iki ana ayaktan oluşur: EMI (Yayılım/Girişim) ve EMS (Duyarlılık/Bağışıklık).",
+        "EMI testleri cihazın şebekeye ve havaya yaydığı parazit dalgalarının sınırları aşmadığını doğrular.",
+        "EMS testleri cihazın dış ESD, şebeke darbesi (surge) ve RF sinyallere karşı dayanımını ölçer.",
+        "LED sürücü girişlerindeki EMC filtre devresi (bobin + X/Y kondansatör) parazit yayılımını bastırır.",
+        "EMC uyumluluğu sağlanmayan armatürler CE işareti taşıyamaz ve piyasaya arz edilemez."
+      ],
+      "examTip": "EMI'nin cihazın dışarıya yaydığı parazit (Emisyon/Girişim), EMS'nin ise dışarıdan gelen etkilere karşı bağışıklık (Immunity) olduğunu karıştırma!",
+      "commonMistakes": [
+        "EMC testinin yalnızca kablosuz Wi-Fi/Bluetooth cihazlar için yapıldığını sanmak (tüm anahtarlamalı LED sürücü ve balastlar EMC'ye tabidir).",
+        "EMI filtresini sadece yüksek gerilim sigortası zannetmek."
+      ],
+      "realWorldExample": "Ucuz ve EMC filtresiz bir LED projektör çalıştırıldığında yakındaki FM radyonun cızırtı yapması yüksek EMI yayılımına örnektir; kaliteli EMC filtreli sürücüde bu parazit oluşmaz.",
+      "textDiagram": "+----------------------------------------------------------+\n|           EMC (ELEKTROMANYETIK UYUMLULUK)                |\n+----------------------------+-----------------------------+\n| EMI (Girisim / Yayilim)    | EMS (Duyarlilik / Bagisiklik|\n| Cihaz -> Cevreye parazit   | Cevre -> Cihaza etki        |\n| Sinir degeri asmamali      | ESD, Surge, RF'e dayanmali  |\n+----------------------------+-----------------------------+"
+    },
+    {
+      "heading": "Alçak Gerilim Yönergesi (LVD) ve Temel Güvenlik Testleri",
+      "coreIdea": "Alçak Gerilim Yönergesi (LVD - 2014/35/AB), 50-1000 V AC ve 75-1500 V DC aralığında çalışan elektrikli aydınlatma donanımlarının can ve mal güvenliğini sağlar.",
+      "detailedExplanation": "Alçak Gerilim Yönergesi (LVD - Low Voltage Directive), 50 V – 1000 V AC veya 75 V – 1500 V DC gerilim sınırları içinde çalışan tüm elektrikli ekipmanları (aydınlatma armatürleri, LED sürücüler, balastlar dâhil) kapsar. LVD'nin temel amacı; elektrik çarpması, yüksek sıcaklık/yangın riski, mekanik yaralanma ve radyasyon tehlikelerine karşı kullanıcıyı korumaktır. Üreticiler LVD kapsamında risk değerlendirmesi yapar, teknik dosya hazırlar ve AB Uygunluk Beyanı düzenler. LVD kapsamında uygulanan başlıca laboratuvar testleri şunlardır: Yalıtım Direnci Testi (meger ile canlı uçlar-gövde arası MΩ ölçümü), Yüksek Gerilim (Dielektrik Dayanım / Hi-Pot) Testi, Topraklama Sürekliliği Testi (Sınıf I gövdelerde düşük direnç), Kaçak Akım Testi, Isınma/Termal Test (anormal çalışma dâhil) ve Kızaran Tel (Glow-Wire) Alev Dayanım Testi. Aydınlatma armatürlerinde temel LVD güvenlik standardı TS EN 60598 serisidir.",
+      "bulletPoints": [
+        "LVD kapsamı: 50–1000 V AC ve 75–1500 V DC arası çalışan elektrikli donanımlar.",
+        "Temel amaçları: Elektrik çarpmasını, aşırı ısınma/yangını ve mekanik tehlikeleri önlemek.",
+        "Başlıca LVD testleri: Yalıtım direnci, dielektrik dayanım (Hi-Pot), topraklama sürekliliği, kaçak akım ve ısınma testleri.",
+        "Üretici risk değerlendirmesi yaparak teknik dosya ve Uygunluk Beyanı oluşturur.",
+        "Aydınlatma armatürlerinin temel güvenlik standardı EN 60598 serisidir."
+      ],
+      "examTip": "LVD gerilim sınırlarını ezberle: 50–1000 V AC ve 75–1500 V DC. Ayrıca EMC'nin elektromanyetik paraziti, LVD'nin ise elektriksel/termal can güvenliğini denetlediğini bil.",
+      "commonMistakes": [
+        "LVD'nin yalnızca 24 V altı çok düşük gerilimleri kapsadığını sanmak (tam tersi 50-1000 V AC / 75-1500 V DC şebeke gerilimi aralığını kapsar).",
+        "LVD testlerinin sadece kısa devre kontrolünden ibaret olduğunu düşünmek."
+      ],
+      "realWorldExample": "Bir LED sokak armatürü LVD onayından geçerken 2U + 1000 V dielektrik dayanım testine, 55 °C ortamda ısınma testine ve plastik aksamının yanmazlık (kızaran tel) testine tabi tutulur.",
+      "textDiagram": "+----------------------------------------------------------+\n|           LVD (ALCak GERILIM YONERGESI) KAPSAMI          |\n+----------------------------------------------------------+\n| Gerilim Araligi : 50 - 1000 V AC  |  75 - 1500 V DC      |\n| Testler         : Yalitim, Hi-Pot, Topraklama, Isinma    |\n| Hedef           : Elektrik carpmasi ve yangini onleme    |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Eko Tasarım (ErP) ve Enerji Etiketlemesi Yönergesi",
+      "coreIdea": "Eko Tasarım (Ecodesign) çevreye duyarlı ve verimli ürün tasarım şartlarını belirlerken, Enerji Etiketlemesi tüketicinin ürünün verimlilik sınıfını (A-G) kolayca görmesini sağlar.",
+      "detailedExplanation": "Avrupa Birliği ve Türkiye mevzuatında aydınlatma ürünlerinin enerji tüketimini azaltmak için iki tamamlayıcı düzenleme uygulanır: Eko Tasarım (Ecodesign / ErP) Yönergesi ve Enerji Etiketlemesi Yönergesi. Eko Tasarım Yönergesi, piyasaya sürülecek lamba, LED modül ve sürücülerin karşılaması gereken asgari verimlilik (lm/W), bekleme (standby) güç sınırı, güç faktörü (PF), renksel geri verim (CRI >= 80), titreme (flicker/PstLM) ve ömür/lümen koruma şartlarını zorunlu kılar; bu şartları sağlamayan verimsiz akkor veya yüksek kayıplı balastların satışı yasaklanır. Enerji Etiketlemesi ise ürün ambalajı üzerinde yer alan renkli enerji sınıfı etiketidir. Güncel A'dan G'ye yeniden ölçeklendirilmiş (rescaled) enerji etiketinde ürünün 1000 saatlik kullanımda tükettiği enerji (kWh/1000h), enerji verimlilik sınıfı ve QR kod bilgisi yer alır. Sürücü ve armatür verimliliği hesaplanırken kaynak ışık akısı, şebeke gücü ve sürücü verimi esas alınır.",
+      "bulletPoints": [
+        "Eko Tasarım (ErP): Asgari enerji verimi, standby güç sınırı, PF ve ömür şartlarını zorunlu tutar.",
+        "Verimsiz lambaların (ör. akkor flamanlı) piyasaya arzı Eko Tasarım kurallarıyla sınırlandırılmıştır.",
+        "Enerji Etiketlemesi: Tüketiciye ürünün enerji sınıfını (A-G) ve 1000 saatlik kWh tüketimini gösterir.",
+        "Etiket üzerindeki QR kod üzerinden ürünün resmi teknik veri tabanı bilgilerine erişilebilir.",
+        "Sürücü verimliliği ve kontrol ekipmanlarının bekleme kayıpları da Eko Tasarım kapsamındadır."
+      ],
+      "examTip": "Eko Tasarımın 'üreticiye zorunlu minimum performans/çevre şartı' getirdiğini, Enerji Etiketlemesinin ise 'tüketiciye şeffaf karşılaştırma bilgisi' sunduğunu ayırt et.",
+      "commonMistakes": [
+        "Eko Tasarımın sadece geri dönüşümle ilgili olduğunu sanmak (ürünün kullanım ömrü boyunca harcadığı enerjiyi ve bekleme kayıplarını azaltmayı hedefler).",
+        "Enerji etiketindeki kWh/1000h değerini 1 saatlik tüketim sanmak."
+      ],
+      "realWorldExample": "9 W gücünde bir LED ampulün enerji etiketinde 1000 saatlik tüketimi 9 kWh/1000h olarak yazılır ve etkinlik faktörüne göre güncel A-G skalasındaki enerji sınıfı gösterilir.",
+      "textDiagram": "+----------------------------------------------------------+\n|      EKO TASARIM (ErP) & ENERJI ETIKETLEMESI             |\n+----------------------------+-----------------------------+\n| Eko Tasarim (Uretici)      | Enerji Etiketi (Tuketici)   |\n| - Min lm/W, PF, CRI>=80    | - A..G Verim Sinifi         |\n| - Standby guc siniri       | - kWh / 1000 saat tuketim   |\n| - Titreme/Omur standartlari| - QR kodlu resmi urun kaydi |\n+----------------------------+-----------------------------+"
+    },
+    {
+      "heading": "Aydınlatma Donanımında CE ve TSE İşaretlemesi",
+      "coreIdea": "CE işareti ürünün ilgili AB güvenlik ve çevre yönetmeliklerine uygunluğunu beyan eden zorunlu pasaport; TSE işareti ise Türk Standartlarına uygunluğu belgeleyen kalite markasıdır.",
+      "detailedExplanation": "Aydınlatma donanımlarının piyasada serbestçe dolaşabilmesi için zorunlu olan CE (Conformité Européenne) işareti, ürünün başta LVD, EMC, Eko Tasarım ve RoHS (Tehlikeli Maddelerin Kısıtlanması) olmak üzere tüm ilgili yönergelere uygun üretildiğini gösterir. CE bir kalite ödülü değil, yasal güvenlik pasaportudur; üretici ürün için teknik dosya (elektrik şemaları, risk analizi, test raporları, kullanım kılavuzu) hazırlar, AB Uygunluk Beyanı imzalar ve ürüne okunaklı, silinmez biçimde CE işaretini iliştirir. TSE işareti ise Türk Standardları Enstitüsü tarafından verilen, ürünün ilgili Türk Standartlarına (TS EN) uygunluğunu ve fabrika üretim kontrolünün denetlendiğini gösteren gönüllü (bazı kamu ihalelerinde zorunlu aranan) bir kalite ve güven markasıdır. Teknik dosya veya belge numarası üzerinden ürünün CE ve TSE onaylarının doğruluğu resmî sistemlerden sorgulanabilir.",
+      "bulletPoints": [
+        "CE işareti yasal zorunluluktur; ürünün LVD, EMC, ErP ve RoHS direktiflerine uygunluğunu gösterir.",
+        "CE belgelendirmesi için teknik dosya (şemalar, test raporları, risk analizi) ve Uygunluk Beyanı şarttır.",
+        "TSE markası ürünün Türk Standartlarına uygun üretildiğini ve denetlendiğini gösteren güven belgesidir.",
+        "CE işareti yalnızca ürünün üzerine değil ambalajına ve belgelerine de orantılı boyutlarda basılır.",
+        "Sahte CE (China Export benzeri dar aralıklı) işaretlerine karşı teknik dosya ve beyan sorgulaması yapılmalıdır."
+      ],
+      "examTip": "CE'nin yasal bir zorunluluk (LVD+EMC+ErP uygunluğu), TSE'nin ise Türk Standartlarına uygunluğu denetleyen kalite belgelendirmesi olduğunu unutma.",
+      "commonMistakes": [
+        "CE işaretinin yalnızca 'Avrupa'da üretilmiştir' anlamına geldiğini sanmak (AB direktiflerine uygunluk beyanıdır).",
+        "Teknik dosya ve test raporu olmadan ürünün üzerine keyfi CE logosu basılabileceğini düşünmek."
+      ],
+      "realWorldExample": "Bir kamu hastanesi aydınlatma ihalesinde teknik şartname hem yasal zorunluluk olan CE uygunluk beyanını (LVD+EMC raporlu) hem de TS EN 60598 standardına göre TSE belgesini talep eder.",
+      "textDiagram": "+----------------------------------------------------------+\n|           CE ISARETI VE TSE BELGELENDIRME                |\n+----------------------------+-----------------------------+\n| CE (Zorunlu Yasal Pasaport)| TSE (Standart Kalite Belgesi|\n| - LVD + EMC + ErP + RoHS   | - TS EN standart uyumu      |\n| - Teknik Dosya + Beyan     | - Fabrika denetim & test    |\n+----------------------------+-----------------------------+"
+    },
+    {
+      "heading": "Akredite Laboratuvar ve Ölçü Aletlerinin Kalibrasyonu",
+      "coreIdea": "Aydınlatma test ve saha ölçümlerinin uluslararası geçerliliği için testlerin akredite laboratuvarlarda yapılması ve ölçü aletlerinin güncel kalibrasyonlu olması şarttır.",
+      "detailedExplanation": "EMC, LVD, fotometrik (entegre küre/gonyofotometre) ve saha aydınlık ölçümlerinin güvenilir olması için Akredite Laboratuvarlar (Türkiye'de TÜRKAK tarafından ISO/IEC 17025 standardına göre yetkilendirilmiş laboratuvarlar) görev yapar. Akreditasyon, laboratuvarın teknik yeterliliğinin ve tarafsızlığının resmî onaylı olduğunu gösterir. Benzer şekilde sahada kullanılan lüksmetre, multimetre, meger ve pens ampermetre gibi ölçü aletlerinin de belirli periyotlarla Kalibrasyonu yapılmalıdır. Kalibrasyon, ölçü aletinin gösterdiği değerlerin bilinen bir referans standartla karşılaştırılarak ölçüm hatasının (sapmasının) tespit edilip sertifikalandırılmasıdır. Kalibrasyonu yapılmış cihazın üzerinde kalibrasyon tarihi ve geçerlilik süresini gösteren etiket bulunur ve detaylı kalibrasyon raporu saklanır. Kalibrasyonsuz veya süresi geçmiş ölçü aletleriyle yapılan ölçümlerde yanlış değer okunabilir; bu durum aydınlatma projesinde yetersiz ışık düzeyine, hatalı enerji verimi hesabına veya iş güvenliği risklerine ve hukuki geçersizliğe yol açar.",
+      "bulletPoints": [
+        "Akredite laboratuvarlar (TÜRKAK / ISO 17025), test ve kalibrasyon sonuçlarının uluslararası geçerliliğini sağlar.",
+        "Kalibrasyon, ölçü aletinin referans cihaza göre doğruluk ve sapma kontrolüdür (tamir değildir).",
+        "Kalibrasyon etiketi cihaz üzerinde geçerlilik tarihini gösterir; detaylı sapma verileri kalibrasyon raporundadır.",
+        "Kalibrasyonsuz lüksmetre veya meger ile yapılan ölçümler resmi denetimlerde geçersiz sayılır.",
+        "Hatalı ölçüm aleti hem enerji israfına hem de iş sağlığı güvenliği ihlallerine neden olabilir."
+      ],
+      "examTip": "Akredite laboratuvarların ISO/IEC 17025 standardına göre TÜRKAK tarafından yetkilendirildiğini ve kalibrasyonsuz cihazla yapılan ölçümlerin resmi geçerliliği olmadığını unutma.",
+      "commonMistakes": [
+        "Kalibrasyonu cihazın bozulan parçasını onarmak (tamir) ile karıştırmak.",
+        "Sıfır kutudan yeni çıkmış her ölçü aletinin ömür boyu kalibrasyonlu kalacağını sanmak (zamanla sensör ve elektronik kayma olur, periyodik yenilenmelidir)."
+      ],
+      "realWorldExample": "Bir fabrikanın iş güvenliği denetiminde çalışma masalarındaki aydınlık düzeyi ölçülürken TÜRKAK akrediteli laboratuvarda 3 ay önce kalibre edilmiş ve sertifikalı lüksmetre kullanılır.",
+      "textDiagram": "  [Akredite Lab (TURKAK)] -> [Referans Standart] <-> [Olcu Aleti]\n                                                        |\n                                          [Kalibrasyon Etiketi & Raporu]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "EMC (Elektromanyetik Uyumluluk)",
+      "definition": "Elektrikli cihazların çevreye zararlı elektromanyetik girişim yaymadan (EMI) ve dış etkilere karşı bağışık (EMS) şekilde çalışması."
+    },
+    {
+      "term": "EMI (Elektromanyetik Girişim)",
+      "definition": "Bir cihazın iletim veya ışıma yoluyla çevresindeki diğer elektronik cihazları bozacak elektromanyetik gürültü yayması."
+    },
+    {
+      "term": "EMS (Elektromanyetik Bağışıklık)",
+      "definition": "Cihazın dışarıdan gelen ESD, gerilim darbesi ve RF alanlara karşı arızalanmadan çalışabilme dayanımı."
+    },
+    {
+      "term": "LVD (Alçak Gerilim Yönergesi)",
+      "definition": "50–1000 V AC ve 75–1500 V DC gerilim aralığındaki cihazların elektriksel ve termal güvenliğini düzenleyen AB direktifi."
+    },
+    {
+      "term": "Eko Tasarım (ErP)",
+      "definition": "Aydınlatma ürünlerinin asgari enerji verimliliği, bekleme gücü, ömür ve çevre şartlarını zorunlu kılan yönetmelik."
+    },
+    {
+      "term": "CE İşareti",
+      "definition": "Ürünün ilgili tüm AB güvenlik, sağlık ve çevre direktiflerine uygun olduğunu gösteren zorunlu yasal uygunluk işareti."
+    },
+    {
+      "term": "Akredite Laboratuvar",
+      "definition": "Test ve kalibrasyon hizmetlerinin uluslararası standartlara (ISO/IEC 17025) uygunluğunu TÜRKAK gibi yetkili kurumca onaylatmış laboratuvar."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "EMC testinin iki ana bileşeni olan EMI ve EMS neyi ölçer?",
+      "back": "EMI cihazın dışarıya yaydığı elektromanyetik paraziti; EMS ise cihazın dış elektromanyetik etkilere karşı bağışıklığını ölçer.",
+      "hint": "Yayılım vs Bağışıklık",
+      "tag": "EMC"
+    },
+    {
+      "front": "Alçak Gerilim Yönergesi (LVD) hangi AC ve DC gerilim aralıklarını kapsar?",
+      "back": "50–1000 V AC ve 75–1500 V DC aralığını kapsar.",
+      "hint": "Şebeke gerilimi bu aralıktadır",
+      "tag": "LVD"
+    },
+    {
+      "front": "Eko Tasarım (ErP) Yönergesi ile Enerji Etiketlemesi arasındaki temel fark nedir?",
+      "back": "Eko Tasarım üreticiye asgari verimlilik ve tasarım şartı getirir; Enerji Etiketlemesi tüketiciye ürünün enerji sınıfını (A-G) gösterir.",
+      "hint": "Zorunlu sınır vs Bilgilendirme etiketi",
+      "tag": "Verimlilik"
+    },
+    {
+      "front": "CE işaretinin aydınlatma ürünlerindeki anlamı nedir?",
+      "back": "Ürünün LVD, EMC, Eko Tasarım ve RoHS gibi ilgili yönergelerin temel güvenlik ve çevre şartlarına uygun üretildiğini gösteren yasal beyandır.",
+      "hint": "Kalite markası değil yasal pasaport",
+      "tag": "Belgelendirme"
+    },
+    {
+      "front": "Kalibrasyonsuz bir lüksmetre ile saha ölçümü yapmanın riski nedir?",
+      "back": "Hatalı değer okunmasına, yetersiz/aşırı aydınlatma tasarımına ve ölçüm raporunun resmi denetimlerde geçersiz sayılmasına yol açar.",
+      "hint": "Doğruluk ve yasal geçerlilik",
+      "tag": "Kalibrasyon"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "EMC (Elektromanyetik Uyumluluk) yalnızca cihazın dışarıya yaydığı paraziti (EMI) kapsar, dışarıdan gelen etkilere bağışıklığı kapsamaz.",
+      "isTrue": false,
+      "explanation": "EMC hem EMI (yayılım/girişim) hem de EMS (duyarlılık/bağışıklık) testlerini birlikte kapsar."
+    },
+    {
+      "statement": "Alçak Gerilim Yönergesi (LVD) 50–1000 V AC ve 75–1500 V DC gerilim aralığındaki elektrikli donanımları kapsar.",
+      "isTrue": true,
+      "explanation": "230 V / 400 V şebekeyle çalışan aydınlatma armatürleri ve sürücüler LVD kapsamındadır."
+    },
+    {
+      "statement": "CE işareti yalnızca isteğe bağlı bir kalite ödülüdür, Türkiye ve AB pazarında zorunlu değildir.",
+      "isTrue": false,
+      "explanation": "CE işareti ilgili yönetmelikler kapsamındaki ürünlerin piyasaya arzı için yasal bir zorunluluktur."
+    },
+    {
+      "statement": "TSE işareti, ürünün ilgili Türk Standartlarına uygun üretildiğini ve denetlendiğini belgeleyen markadır.",
+      "isTrue": true,
+      "explanation": "TSE belgesi Türk Standardları Enstitüsü denetimiyle verilen standart uygunluk belgesidir."
+    },
+    {
+      "statement": "Ölçü aletlerinin kalibrasyonu yalnızca bir kez fabrikada yapılır, sonrasında tekrarlanmasına gerek yoktur.",
+      "isTrue": false,
+      "explanation": "Ölçü aletleri zamanla ve kullanımla sapma gösterebileceğinden genellikle yılda bir periyodik kalibrasyona gönderilir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Bir cihazın diğer cihazları bozmayacak şekilde elektromanyetik dalga yayması ve dış dalgalardan etkilenmeden çalışmasına ____ uyumluluk (EMC) denir.",
+      "answer": "elektromanyetik",
+      "acceptableAnswers": [
+        "Elektromanyetik"
+      ],
+      "hint": "EMI ve EMS'i kapsar.",
+      "explanation": "Elektromanyetik uyumluluk (EMC) elektronik cihazların bir arada sorunsuz çalışmasını sağlar."
+    },
+    {
+      "prompt": "50–1000 V AC ve 75–1500 V DC aralığındaki elektrikli donanımların güvenliğini düzenleyen yönergeye ____ (Alçak Gerilim Yönergesi) denir.",
+      "answer": "LVD",
+      "acceptableAnswers": [
+        "lvd"
+      ],
+      "hint": "Low Voltage Directive kısaltmasıdır.",
+      "explanation": "LVD yönergesi elektrik çarpması ve yangın risklerine karşı testler gerektirir."
+    },
+    {
+      "prompt": "Aydınlatma ürünlerinin asgari enerji verimliliği ve çevreye duyarlı tasarım şartlarını belirleyen düzenleme ____ (ErP) yönergesidir.",
+      "answer": "Eko Tasarım",
+      "acceptableAnswers": [
+        "eko tasarım",
+        "Ecodesign",
+        "ecodesign"
+      ],
+      "hint": "Verimsiz lambaların satışını sınırlar.",
+      "explanation": "Eko Tasarım yönergesi enerji verimsiz ürünlerin piyasaya çıkışını engeller."
+    },
+    {
+      "prompt": "Ürünün ilgili AB direktiflerine uygun üretildiğini gösteren zorunlu uygunluk işaretine ____ işareti denir.",
+      "answer": "CE",
+      "acceptableAnswers": [
+        "ce"
+      ],
+      "hint": "İki harfli yasal işarettir.",
+      "explanation": "CE işareti teknik dosya ve uygunluk beyanı ile desteklenmelidir."
+    },
+    {
+      "prompt": "Ölçü aletinin doğruluk kontrolünün yapılıp belgelendiği yetkili kuruma ____ laboratuvar denir.",
+      "answer": "akredite",
+      "acceptableAnswers": [
+        "Akredite"
+      ],
+      "hint": "TÜRKAK tarafından yetkilendirilir.",
+      "explanation": "Akredite laboratuvarlar ISO/IEC 17025 standardına göre hizmet verir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "EMI Testi",
+      "right": "Cihazın dışarıya yaydığı elektromanyetik girişim",
+      "hint": "Parazit yayılımı"
+    },
+    {
+      "left": "EMS Testi",
+      "right": "Dış elektrostatik/RF etkilere bağışıklık",
+      "hint": "Dayanıklılık"
+    },
+    {
+      "left": "LVD Yönergesi",
+      "right": "50-1000 V AC can ve yangın güvenliği",
+      "hint": "Hi-Pot, yalıtım, ısınma"
+    },
+    {
+      "left": "Eko Tasarım (ErP)",
+      "right": "Minimum verim ve standby güç sınırı",
+      "hint": "Enerji tasarrufu"
+    },
+    {
+      "left": "CE İşareti",
+      "right": "Teknik dosya ve uygunluk beyanı pasaportu",
+      "hint": "Zorunlu"
+    },
+    {
+      "left": "Kalibrasyon",
+      "right": "Ölçü aletinin referansla sapma kontrolü",
+      "hint": "Etiket ve rapor"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir LED sürücünün çalışırken yakındaki kablosuz haberleşme cihazlarında parazit oluşturması hangi EMC bileşenindeki başarısızlığı gösterir?",
+      "options": [
+        "EMI (Elektromanyetik Girişim ve Yayılım)",
+        "LVD Kızaran Tel Testi",
+        "IP68 sızdırmazlık testi",
+        "IK10 darbe testi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cihazın etrafa istenmeyen elektromanyetik gürültü yayması EMI sınırlarının aşıldığını gösterir."
+    },
+    {
+      "question": "Alçak Gerilim Yönergesi (LVD) kapsamında bir aydınlatma armatürüne uygulanan testler arasında aşağıdakilerden hangisi yer almaz?",
+      "options": [
+        "Yalıtım direnci (meger) testi",
+        "Dielektrik dayanım (yüksek gerilim) testi",
+        "Topraklama sürekliliği ve ısınma testi",
+        "Armatürün ambalaj rengi beğeni anketi"
+      ],
+      "correctIndex": 3,
+      "explanation": "LVD yalnızca elektriksel, termal ve mekanik güvenlik testlerini kapsar; ambalaj estetiği LVD konusu değildir."
+    },
+    {
+      "question": "Aydınlatma ürünlerinin enerji etiketinde yer alan 'kWh/1000h' ifadesi neyi belirtir?",
+      "options": [
+        "Lambanın 1000 saat çalıştığında tüketeceği elektrik enerjisi miktarını",
+        "Lambanın maksimum ömrünün 1000 saat olduğunu",
+        "Lambanın 1000 lümen ışık verdiğini",
+        "Lambanın 1000 V gerilimle çalıştığını"
+      ],
+      "correctIndex": 0,
+      "explanation": "Enerji etiketinde tüketicinin karşılaştırma yapabilmesi için 1000 saatlik çalışma başına kWh tüketimi yazılır."
+    },
+    {
+      "question": "Aydınlatma ürününün CE uygunluğunu teknik dosya üzerinden doğrulamak isteyen bir denetçi hangi belgeleri kontrol etmelidir?",
+      "options": [
+        "AB Uygunluk Beyanı, LVD/EMC test raporları, risk analizi ve devre şemaları",
+        "Yalnızca ürünün satış faturası",
+        "Sadece kutu üzerindeki barkod",
+        "Mağaza vitrin fotoğrafı"
+      ],
+      "correctIndex": 0,
+      "explanation": "CE teknik dosyası; tasarım çizimleri, risk değerlendirmesi, akredite LVD/EMC/ErP test raporları ve Uygunluk Beyanını içerir."
+    },
+    {
+      "question": "Kalibrasyon süresi dolmuş bir meger (izolasyon test cihazı) ile üretim onayı vermenin temel sakıncası nedir?",
+      "options": [
+        "Ölçüm değerinin hatalı çıkması ve yalıtım kaçağı olan bir armatürün güvenli sanılarak piyasaya sürülmesi",
+        "Cihazın pilinin daha hızlı dolması",
+        "Armatürün ışık renginin maviye dönmesi",
+        "Kabloların kalınlaşması"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kalibrasyonsuz cihaz yanlış MΩ değeri gösterebilir; bu da elektrik çarpması riski taşıyan ürünün onaylanmasına neden olabilir."
+    },
+    {
+      "question": "Dışarıdan gelen elektrostatik boşalma (ESD) veya şebeke ani gerilim darbesi karşısında bir LED sürücünün bozulmadan çalışabilmesi hangi testle ölçülür?",
+      "options": [
+        "EMS (Elektromanyetik Duyarlılık/Bağışıklık) testi",
+        "Lümen ölçüm testi",
+        "IK05 darbe testi",
+        "Kablo kesit ölçümü"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dış elektromanyetik darbe ve parazitlere karşı dayanıklılık EMS (bağışıklık) testleriyle doğrulanır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir aydınlatma üreticisinin ürününe CE işareti iliştirme sürecini doğru sıraya diziniz.",
+      "items": [
+        "Ürünün tabi olduğu yönergeleri (LVD, EMC, Eko Tasarım, RoHS) belirle.",
+        "Akredite laboratuvarlarda ilgili güvenlik ve EMC testlerini yaptır.",
+        "Risk analizi, şemalar ve test raporlarını içeren Teknik Dosyayı hazırla.",
+        "AB Uygunluk Beyanı'nı imzala ve ürüne CE işaretini kalıcı olarak yerleştir."
+      ],
+      "explanation": "Yönerge tespiti -> Testler -> Teknik dosya -> Uygunluk beyanı ve CE işaretlemesi sırası izlenir."
+    },
+    {
+      "prompt": "Saha ölçümünde kullanılacak bir lüksmetrenin kalibrasyon doğrulama adımlarını sıralayınız.",
+      "items": [
+        "Cihaz üzerindeki kalibrasyon etiketinin geçerlilik tarihini kontrol et.",
+        "Süresi dolmuşsa TÜRKAK akrediteli bir kalibrasyon laboratuvarına gönder.",
+        "Gelen kalibrasyon sertifikasındaki ölçüm sapma (belirsizlik) değerlerini incele.",
+        "Güncel kalibrasyonlu cihazla saha ölçümünü yapıp sertifika numarasını rapora ekle."
+      ],
+      "explanation": "Etiket kontrolü -> Akredite kalibrasyon -> Rapor inceleme -> Saha ölçümü adımları izlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Hastane Koridorunda Telsiz Paraziti Yapan LED Armatürler",
+      "scenario": "Yeni kurulan bir poliklinik koridorunda 40 adet ekonomik LED panel açıldığında, hemşire çağrı sisteminde ve kablosuz telsizlerde yoğun parazit/cızırtı başladığı tespit edilmiştir.",
+      "question": "Bu problemin teknik kaynağı ve çözümü nedir?",
+      "options": [
+        "LED sürücülerde EMC (EMI) filtresi bulunmadığı için şebekeye ve havaya yüksek frekanslı parazit yayılmaktadır; EMC belgeli ve filtreli sürücülerle değiştirilmelidir",
+        "Armatürlerin IP sınıfı IP68 yapılmalıdır",
+        "Lüks değeri artırılmalıdır",
+        "Topraklama kablosu sökülmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "EMC standartlarını karşılamayan sürücüler yüksek EMI yayarak hassas haberleşme ve medikal cihazları etkiler."
+    },
+    {
+      "title": "İhalede Sahte CE İşaretli Ürün Tespiti",
+      "scenario": "Okul tadilatı için alınan etanj armatürlerin kutusunda CE logosu yer almasına rağmen üreticiden teknik dosya ve LVD/EMC test raporları istendiğinde hiçbir belge sunulamadığı görülmüştür.",
+      "question": "Bu durumda denetim ekibi nasıl hareket etmelidir?",
+      "options": [
+        "Teknik dosya ve test raporu olmayan ürünlerin CE işareti geçersizdir; ürünler kabul edilmemeli ve uygun belgeli ürün talep edilmelidir",
+        "Kutuda logo olduğu için ürünler kabul edilmelidir",
+        "Sadece renk sıcaklığına bakılarak onay verilmelidir",
+        "TSE damgası elle çizilmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "CE işareti ancak arkasında geçerli test raporları, teknik dosya ve imzalı Uygunluk Beyanı varsa hukuken geçerlidir."
+    }
+  ]
+}

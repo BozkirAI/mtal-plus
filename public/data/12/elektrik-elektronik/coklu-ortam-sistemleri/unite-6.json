@@ -1,0 +1,370 @@
+{
+  "id": "12-elektrik-elektronik-coklu-ortam-sistemleri-u6",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Çoklu Ortam Sistemleri",
+  "subjectSlug": "coklu-ortam-sistemleri",
+  "branches": [
+    "goruntu-ve-ses-sistemleri",
+    "haberlesme-sistemleri"
+  ],
+  "unitNumber": 6,
+  "title": "Televizyon",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Çoklu Ortam Sistemleri 12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/ÇOKLU ORTAM SİSTEMLERİ 12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "216-270",
+    "chapter": "6. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "LCD ve LED TV'lerin Yapısı ve Çalışma İlkesi",
+      "coreIdea": "LCD ve LED TV'ler sıvı kristal hücrelerin ışığı geçirip kesmesiyle görüntü oluşturur; aralarındaki temel fark arka aydınlatma (backlight) kaynağının CCFL floresan yerine LED olmasıdır.",
+      "detailedExplanation": "LCD (Liquid Crystal Display - Sıvı Kristal Ekran) televizyonlar kendi başına ışık yaymayan pasif panellerdir; bu nedenle panelin arkasında güçlü bir arka aydınlatma (backlight) katmanı bulunur. Klasik LCD TV'lerde arka aydınlatma olarak yüksek gerilimli (inverter ile sürülen) ince CCFL soğuk katotlu floresan tüpler kullanılırken, günümüzdeki LED TV'lerde arka aydınlatma olarak düşük gerilimli ve uzun ömürlü LED çubukları (Edge-LED kenardan aydınlatmalı veya Direct-LED doğrudan arkadan aydınlatmalı) kullanılır. Sıvı kristal tabaka, ön ve arka polarize filtreler ile RGB renk filtresi arasında yer alır; TFT (Thin Film Transistor) matrisi her alt piksele uygulanan gerilimi değiştirerek sıvı kristallerin dizilimini büker ve arka ışıktan gelen ışığın ne kadarının geçeceğini belirler. Böylece milyonlarca renk ve yüksek çözünürlük (Full HD 1920×1080, 4K UHD 3840×2160) elde edilir.",
+      "bulletPoints": [
+        "LCD ve LED TV'lerin görüntü oluşturan ön paneli aynı sıvı kristal (TFT-LCD) teknolojisine dayanır.",
+        "Klasik LCD TV'de arka aydınlatma CCFL floresan (yüksek gerilimli inverterli); LED TV'de ise LED çubuklarıdır.",
+        "Edge-LED kenardan ışık verir (ince tasarım); Direct-LED tüm panel arkasından ışık verir (homojen parlaklık).",
+        "LED TV'ler klasik LCD TV'lere göre daha ince, daha az enerji tüketen, daha yüksek kontrastlı ve cıvasızdır.",
+        "4K UHD çözünürlük 3840×2160 pikselden oluşur (Full HD'nin 4 katı piksel)."
+      ],
+      "examTip": "Piyasada 'LED TV' olarak adlandırılan cihazların aslında 'LED arka aydınlatmalı LCD TV' olduğunu (OLED'den farklı olarak kendi ışığını üretmediğini) kesinlikle unutma!",
+      "commonMistakes": [
+        "LED TV'de her pikselin kendi başına ışık yayan bir LED olduğunu sanmak (o teknoloji OLED/MicroLED'dir; LED TV'de arka aydınlatma LED, ön katman sıvı kristaldir).",
+        "Kırık veya sıvı temaslı LCD panelin basitçe lehimle tamir edilebileceğini düşünmek."
+      ],
+      "realWorldExample": "Bir televizyonun ön ekranına hafifçe fenerle bakıldığında görüntü silik olarak görülüyor ama ekran karanlıksa, sıvı kristal panel ve ana kart çalışıyor, yalnızca LED arka aydınlatma (backlight) arızalıdır.",
+      "textDiagram": "+----------------------------------------------------------+\n|           LED TV PANEL KATMAN YAPISI                     |\n+----------------------------------------------------------+\n| [Arka LED Barlar] -> [Difuzor] -> [Arka Polarizator]     |\n|       -> [TFT + Sivi Kristal] -> [RGB Filtre] -> [On Pol.]\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "LCD/LED TV Blok Şeması: Besleme, Ana Kart, T-Con ve Backlight",
+      "coreIdea": "Modern bir LCD/LED TV dört ana elektronik bloktan oluşur: Güç Kartı (PSU), Ana Kart (Mainboard), Zamanlama Kontrol Kartı (T-Con) ve Arka Aydınlatma Sürücüsü (LED Driver / Inverter).",
+      "detailedExplanation": "Televizyonun iç mimarisi modüler dört ana kart üzerine kuruludur: 1) Güç Kartı (Power Supply Unit - PSU): 230 V AC şebeke gerilimini doğrultup ana kart için 3,3 V / 5 V / 12 V DC ve arka aydınlatma sürücüsü için daha yüksek DC gerilim üretir; açılış için ana karttan gelen PS-ON sinyalini bekler. 2) Ana Kart (Mainboard): HDMI, USB, RF Tuner (DVB-T2/S2), Wi-Fi/Ethernet girişlerini işler, ses amplifikatörünü barındırır ve görüntü verisini LVDS veya eDP kablosuyla T-Con kartına gönderir. 3) T-Con (Timing Controller) Kartı: Ana karttan gelen dijital görüntü sinyallerini panelin satır (Gate) ve sütun (Source) sürücü COF entegrelerinin anlayacağı zamanlama sinyallerine dönüştürür. 4) Arka Aydınlatma Sürücüsü (LCD'de yüksek gerilimli Inverter, LED TV'de sabit akım LED Driver): Ekranın arkasındaki CCFL veya LED şeritlerini besler.",
+      "bulletPoints": [
+        "Güç Kartı (PSU): Standby (5 V / 3,3 V) gerilimini sürekli üretir; ana kart PS-ON verince diğer voltajları açar.",
+        "Ana Kart (Mainboard): Tuner, HDMI/USB portları, akıllı TV işlemcisi (Smart) ve ses katını içerir.",
+        "T-Con Kartı: Ana kart ile LCD cam panel arasındaki LVDS zamanlama köprüsüdür.",
+        "LED Driver / Inverter: Arka aydınlatma LED barlarını veya CCFL floresanları besler.",
+        "Ses var ama görüntü tamamen karanlıksa sorun büyük olasılıkla LED bar veya LED Driver katındadır."
+      ],
+      "examTip": "TV bloklarının görevlerini eşleştir: Güç Kartı = Voltaj üretir, Ana Kart = HDMI/Tuner/Ses işler, T-Con = Panel zamanlama sinyali üretir, LED Driver = Arka ışığı yakar.",
+      "commonMistakes": [
+        "Ses var, arka ışık var ama ekranda hiç görüntü/menü yoksa sorunu LED barlarda aramak (arka ışık yanıyorsa sorun T-Con, LVDS kablosu veya paneldedir).",
+        "TV açılmadığında ana karttan PSU'ya giden PS-ON tetik sinyalini ölçmeden tüm güç kartını değiştirmek."
+      ],
+      "realWorldExample": "TV açıldığında ses geliyor, fenerle ekrana yakından bakıldığında görüntü seçiliyor ama ekran karanlık kalıyorsa arıza ana kart veya T-Con'da değil, LED arka aydınlatma şeritlerindedir.",
+      "textDiagram": "  [230V AC] -> [Guc Karti (PSU)] --(5V/12V)--> [Ana Kart (Main)]\n                     |                             | (LVDS)\n              (Yuksek V/A)                         v\n                     v                     [T-Con Karti]\n             [LED Driver / Barlar]                 |\n                     |                             v\n                     +-----> [LCD PANEL CAMI] <----+"
+    },
+    {
+      "heading": "TV Bağlantıları, Menü Ayarları ve Akıllı TV (Smart) Özellikleri",
+      "coreIdea": "Televizyonlar karasal/uydu anten (DVB-S2), HDMI, USB ve ağ (Wi-Fi/Ethernet) üzerinden içerik alır; kanal tarama (TKGS), görüntü/ses modu ve enerji tasarrufu ayarlarıyla yapılandırılır.",
+      "detailedExplanation": "Modern LED TV'lerin arka ve yan bağlantı panellerinde; uydu çanak anteni için F-konnektörlü LNB girişi (dâhili DVB-S2 uydu alıcı), karasal/kablo anten girişi, birden fazla HDMI (biri ARC/eARC destekli), USB medya/kayıt portları, optik ses çıkışı ve internet için RJ45 Ethernet portu bulunur. Kurulum sırasında uydu seçimi (ör. Türksat 42° E, DiSEqC 1.0/1.1 merkezi sistem ayarları) yapılıp TKGS (Türksat Kanal Güncelleme Sistemi) veya kör tarama ile kanallar yüklenir. Görüntü menüsünde; parlaklık, kontrast, arka ışık (backlight) şiddeti, renk sıcaklığı ve görüntü modları (Standart, Sinema, Dinamik, Oyun) ayarlanır. Dinamik mod mağaza teşhiri için aşırı parlaktır ve hem gözü yorar hem enerji tüketimini artırır; evde Standart veya Sinema modu ile arka ışık seviyesi dengelenmelidir. Smart TV'lerde ise işletim sistemi güncellemeleri, ağ bağlantısı ve ekran yansıtma (Miracast/Chromecast) ayarları yapılandırılır.",
+      "bulletPoints": [
+        "Dâhili DVB-S2 uydu alıcılı TV'lerde Türksat 42° E ve merkezi sistemler için DiSEqC ayarları yapılır.",
+        "TKGS (Türksat Kanal Güncelleme Sistemi) uydu frekans değişikliklerini otomatik günceller.",
+        "HDMI ARC portu ses sistemine tek kabloyla dijital ses aktarımı sağlar.",
+        "Arka ışık (Backlight) seviyesini %100'den %65-%75'e indirmek hem enerji tasarrufu sağlar hem LED bar ömrünü uzatır.",
+        "Güncel Smart TV yazılımları ağ üzerinden güncellenerek uygulama kararlılığı korunur."
+      ],
+      "examTip": "TV'de 'Arka Işık (Backlight)' ayarını %100 yerine makul seviyede (%70) tutmanın doğrudan LED barların ısınmasını azaltıp ömrünü iki katına çıkardığını unutma!",
+      "commonMistakes": [
+        "Merkezi uydu sistemli bir apartmanda DiSEqC port ayarını yapmadan 'Sinyal Yok' hatası almak.",
+        "TV ekranını alkol veya cam silici kimyasalla doğrudan sıkarak temizlemek (sıvı alt çerçeveden sızıp COF film şeritlerini yakar!)."
+      ],
+      "realWorldExample": "Yeni alınan bir 4K LED TV'de kanal kurulumunda apartman merkezi santrali için LNB ayarında DiSEqC A (1/4) seçilip TKGS otomatik tarama başlatılarak tüm HD kanallar sıralı yüklenir.",
+      "textDiagram": "+----------------------------------------------------------+\n|              TV BAGLANTI VE KURULUM REHBERI              |\n+----------------------------------------------------------+\n|  Anten (LNB) -> DVB-S2 / DiSEqC / TKGS Kanal Kurulumu    |\n|  HDMI (ARC)  -> Ev Sinema / Soundbar / Blu-Ray           |\n|  Wi-Fi / LAN -> Smart TV Uygulama & Yazilim Guncelleme   |\n|  Backlight   -> %65-75 ayari ile uzun LED bar omru       |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "LCD/LED TV Montajı, Bakımı ve Yaygın Arıza Tespiti",
+      "coreIdea": "TV montajında VESA askı standardına ve ekran temizlik kurallarına uyulmalıdır; ses var görüntü yok, dikey çizgiler ve standby kalma gibi arızalar kart bazlı analiz edilir.",
+      "detailedExplanation": "LCD/LED TV'lerin duvara montajında uluslararası VESA vida deliği standardı (ör. 200×200 mm, 400×400 mm) ve duvar yapısına uygun dübel kullanılır; TV'nin alt ve arka havalandırma kanalları kapatılmamalıdır. Bakımda en kritik kural ekran temizliğidir: ekrana asla doğrudan sıvı püskürtülmez! Alt çerçeve kenarından içeri sızan tek bir damla su/cam temizleyici, panel altındaki mikroskobik COF (Chip on Film) sürücü şeritlerini oksitleyerek ekranda dikey çizgilere ve kalıcı panel arızasına yol açar; ekran kapalı ve soğukken kuru veya çok hafif nemli mikrofiber bezle silinir. Yaygın arızalar: 1) Standby LED yanıyor ama TV açılmıyor: PSU çıkış voltajları, şişmiş kondansatörler veya ana kart yazılım/EEPROM arızası. 2) Ses var, görüntü karanlık (fenerle silik görüntü var): LED arka aydınlatma şeritlerinden biri açık devre yanmış (seri bağlı oldukları için tüm arka ışık söner) veya LED Driver arızalıdır. 3) Arka ışık yanıyor (ekran hafif gri parlıyor) ama görüntü/yazı yok: T-Con kartı sigortası, LVDS kablo temassızlığı veya panel kısa devresi.",
+      "bulletPoints": [
+        "Duvar montajında TV ağırlığına ve VESA ölçüsüne uygun askı aparatı kullanılır.",
+        "Ekran temizliğinde sprey sıvı doğrudan cama sıkılmaz; sıvı sızıntısı alt COF şeritlerini bozar.",
+        "Ses var + fenerle silik görüntü var = LED arka aydınlatma (LED bar) veya LED Driver arızası.",
+        "Ses var + arka ışık yanıyor ama resim/menü yok = T-Con kartı veya LVDS kablo sorunu.",
+        "Hiç ışık yok (Standby LED sönük) = Şebeke kablosu, PSU ana sigortası veya güç kartı arızası."
+      ],
+      "examTip": "TV arıza üçlüsünü ezberle: 1) Ses var + Ekran karanlık (fenerle silik görüntü) = LED Bar/Backlight arızası; 2) Arka ışık var + Görüntü yok = T-Con/LVDS; 3) Standby ışığı yok = Güç Kartı (PSU).",
+      "commonMistakes": [
+        "Tek bir LED bar yandığı için tüm arka ışık söndüğünde sadece o tek LED'i değiştirip diğer yorgun LED'leri bırakmak (kısa sürede yeniden patlar; komple takım LED bar seti değiştirilir).",
+        "TV çalışırken T-Con veya LVDS kablosunu söküp takmaya çalışmak."
+      ],
+      "realWorldExample": "4 yıllık bir LED TV'de ses normal geliyor ancak ekran tamamen siyahsa, teknisyen karanlık odada telefon fenerini ekrana tutar ve logoyu silik olarak görür; arka kapağı açıp tüm LED bar takımını yenileyerek TV'yi onarır.",
+      "textDiagram": "+----------------------------------------------------------+\n|           LED TV HIZLI ARIZA TANI MATRISI                |\n+-----------------------------+----------------------------+\n| BELIRTI                     | OLASI ARIZALI KAT          |\n+-----------------------------+----------------------------+\n| Standby LED yok, acilmiyor  | Guc Karti (PSU) / Sigorta  |\n| Ses var, fenerle silik gor. | LED Barlar / LED Driver    |\n| Arka isik var, goruntu yok  | T-Con Karti / LVDS / Panel |\n| Ekranda ince dikey cizgiler | Panel COF / Sivi temasi    |\n+-----------------------------+----------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "LCD / LED TV",
+      "definition": "Görüntüyü sıvı kristal (TFT-LCD) panelle oluşturan; klasik modelde CCFL floresan, LED TV'de ise LED arka aydınlatma kullanan televizyon."
+    },
+    {
+      "term": "T-Con (Timing Controller)",
+      "definition": "Ana karttan LVDS/eDP kablosuyla gelen dijital görüntü verisini LCD panel sürücülerinin zamanlama sinyallerine çeviren kontrol kartı."
+    },
+    {
+      "term": "Backlight (Arka Aydınlatma)",
+      "definition": "Kendi ışığını üretmeyen sıvı kristal panelin arkasından veya kenarlarından homojen beyaz ışık sağlayan CCFL veya LED katmanı."
+    },
+    {
+      "term": "TKGS",
+      "definition": "Türksat Kanal Güncelleme Sistemi; uydu üzerindeki TV kanal frekans değişikliklerini otomatik olarak güncelleyen sistem."
+    },
+    {
+      "term": "VESA Standardı",
+      "definition": "Televizyon ve monitörlerin arka duvar askı aparatı vida delik aralıklarını (ör. 200×200, 400×400 mm) belirleyen uluslararası standart."
+    },
+    {
+      "term": "COF (Chip on Film)",
+      "definition": "LCD panel camının alt ve yan kenarlarına bağlanan, pikselleri süren esnek mikroçipli film şeritleri."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Klasik LCD TV ile LED TV arasındaki temel teknik fark nedir?",
+      "back": "Her ikisi de sıvı kristal (LCD) panel kullanır; klasik LCD TV arka aydınlatmada CCFL floresan, LED TV ise LED çubukları kullanır.",
+      "hint": "Arka aydınlatma farkı",
+      "tag": "Teknoloji"
+    },
+    {
+      "front": "Bir LED TV'nin sesinin normal gelmesi ancak ekranın karanlık olması (fener tutunca silik görüntü görülmesi) hangi arızayı gösterir?",
+      "back": "LED arka aydınlatma (LED barlar) veya LED Driver devresi arızalıdır.",
+      "hint": "Fener testi",
+      "tag": "Arıza"
+    },
+    {
+      "front": "TV'de ana kart ile LCD cam panel arasında köprü görevi gören zamanlama kontrol kartının adı nedir?",
+      "back": "T-Con (Timing Controller) kartı.",
+      "hint": "LVDS kablosuyla bağlanır",
+      "tag": "Donanım"
+    },
+    {
+      "front": "Televizyon ekranını temizlerken neden doğrudan cama cam silici sıvı püskürtülmemelidir?",
+      "back": "Sıvı alt çerçeveden sızarak panelin altındaki esnek COF sürücü şeritlerini oksitler ve ekranda kalıcı dikey çizgilere yol açar.",
+      "hint": "COF sıvı teması",
+      "tag": "Bakım"
+    },
+    {
+      "front": "4K UHD çözünürlük kaç pikselden oluşur ve Full HD'nin kaç katıdır?",
+      "back": "3840 × 2160 piksel; Full HD'nin (1920 × 1080) 4 katıdır.",
+      "hint": "2 kat en × 2 kat boy",
+      "tag": "Çözünürlük"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "LED TV'ler de görüntü oluşturma katmanı olarak sıvı kristal (LCD) panel kullanır; yalnızca arka aydınlatma kaynakları LED'dir.",
+      "isTrue": true,
+      "explanation": "LED TV teknik olarak LED arka aydınlatmalı LCD TV'dir."
+    },
+    {
+      "statement": "Ses var ancak fenerle yakından bakıldığında bile görüntü seçilemiyor ve arka ışık yanıyorsa sorun LED barlarda değil T-Con veya paneldedir.",
+      "isTrue": true,
+      "explanation": "Arka ışık yanıyorken ekranda resim yoksa T-Con, LVDS veya panel arızası söz konusudur."
+    },
+    {
+      "statement": "TV ekranını parlatmak için cam temizleme spreyini doğrudan ekranın alt kenarına sıkmak güvenlidir.",
+      "isTrue": false,
+      "explanation": "Alt çerçeveden sızan sıvı COF film şeritlerinde kısa devreye ve kalıcı dikey çizgilere yol açar."
+    },
+    {
+      "statement": "VESA standardı televizyonların duvar askı aparatı vida aralıklarını tanımlar.",
+      "isTrue": true,
+      "explanation": "VESA ölçüleri (ör. 200×200, 400×400 mm) uyumlu askı aparatı seçilmesini sağlar."
+    },
+    {
+      "statement": "TV menüsünden arka ışık (Backlight) seviyesini %100'den %70'e düşürmek LED barların ısınmasını azaltarak ömrünü uzatır.",
+      "isTrue": true,
+      "explanation": "Daha düşük akımda çalışan LED barlar daha az ısınır ve daha uzun süre arızasız çalışır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Klasik LCD TV'lerde arka aydınlatma için yüksek gerilimli inverter ile sürülen ____ floresan tüpler kullanılır.",
+      "answer": "CCFL",
+      "acceptableAnswers": [
+        "ccfl",
+        "soğuk katot"
+      ],
+      "hint": "Cold Cathode Fluorescent Lamp",
+      "explanation": "CCFL lambalar LED arka aydınlatmadan önce standart olarak kullanılıyordu."
+    },
+    {
+      "prompt": "Ana karttan LVDS kablosuyla gelen görüntü verisini panel sürücülerine aktaran karta ____ (Timing Controller) kartı denir.",
+      "answer": "T-Con",
+      "acceptableAnswers": [
+        "t-con",
+        "tcon"
+      ],
+      "hint": "Zamanlama kontrol kartıdır.",
+      "explanation": "T-Con kartı panelin satır ve sütun tarama zamanlamasını yönetir."
+    },
+    {
+      "prompt": "Televizyonların duvar askı aparatı vida deliği ölçülerini belirleyen uluslararası standarda ____ denir.",
+      "answer": "VESA",
+      "acceptableAnswers": [
+        "vesa"
+      ],
+      "hint": "Dört harfli standarttır.",
+      "explanation": "VESA ölçüsü askı aparatı uyumluluğunu garanti eder."
+    },
+    {
+      "prompt": "Türksat uydusundaki kanal frekans değişikliklerini otomatik olarak güncelleyen sisteme ____ denir.",
+      "answer": "TKGS",
+      "acceptableAnswers": [
+        "tkgs"
+      ],
+      "hint": "Türksat Kanal Güncelleme Sistemi",
+      "explanation": "TKGS kullanıcıyı manuel frekans girme zahmetinden kurtarır."
+    },
+    {
+      "prompt": "3840 × 2160 piksel çözünürlüğe sahip televizyon standardı ____ (UHD) olarak adlandırılır.",
+      "answer": "4K",
+      "acceptableAnswers": [
+        "4k",
+        "Ultra HD"
+      ],
+      "hint": "Full HD'nin 4 katı piksel içerir.",
+      "explanation": "4K UHD yüksek detay ve keskinlik sunar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "PSU (Güç Kartı)",
+      "right": "230 V AC'den 5 V / 12 V DC üretme",
+      "hint": "Standby ve güç"
+    },
+    {
+      "left": "Ana Kart (Mainboard)",
+      "right": "HDMI, Tuner, Smart işlemci ve ses katı",
+      "hint": "Beyin kart"
+    },
+    {
+      "left": "T-Con Kartı",
+      "right": "LVDS sinyali panel zamanlamasına çevirme",
+      "hint": "Görüntü köprüsü"
+    },
+    {
+      "left": "LED Driver + Barlar",
+      "right": "Ekran arka aydınlatmasını (Backlight) sağlama",
+      "hint": "Fener testi"
+    },
+    {
+      "left": "VESA",
+      "right": "Duvar askı aparatı vida ölçüsü standardı",
+      "hint": "Montaj"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir LED TV'de ses normal şekilde duyulmakta ancak ekran tamamen siyah görünmektedir. Karanlıkta ekrana fener tutulduğunda görüntünün silik olarak hareket ettiği fark edilmiştir. Arıza hangi bölümde aranmalıdır?",
+      "options": [
+        "LED arka aydınlatma (LED barlar) veya LED Driver devresi",
+        "Ses amplifikatörü entegresi",
+        "Uzaktan kumanda alıcı gözü",
+        "DVB-S2 uydu anteni"
+      ],
+      "correctIndex": 0,
+      "explanation": "Fenerle silik görüntü görülmesi LCD camın, T-Con'un ve ana kartın çalıştığını, yalnızca arka ışığın (LED bar/sürücü) yanmadığını gösterir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi klasik LCD TV ile LED TV arasındaki temel farkı doğru açıklar?",
+      "options": [
+        "Klasik LCD TV arka aydınlatmada CCFL floresan kullanırken LED TV LED şerit/bar kullanır",
+        "LED TV'lerde sıvı kristal panel bulunmaz",
+        "Klasik LCD TV'ler HDMI desteklemez",
+        "LED TV'ler sadece DC aküyle çalışır"
+      ],
+      "correctIndex": 0,
+      "explanation": "İkisi de sıvı kristal (LCD) panel teknolojisine sahiptir; fark arka aydınlatma ışık kaynağındadır."
+    },
+    {
+      "question": "TV'nin arka kapağı açıldığında ana kart ile LCD panel arasında ince bir LVDS şerit kabloyla bağlanan küçük ara kartın adı nedir?",
+      "options": [
+        "T-Con (Timing Controller) kartı",
+        "Frekans bölücü (Crossover)",
+        "DiSEqC santrali",
+        "Inverter trafosu"
+      ],
+      "correctIndex": 0,
+      "explanation": "T-Con kartı ana karttan gelen LVDS sinyallerini LCD panelin satır/sütun sürücülerine uygun forma çevirir."
+    },
+    {
+      "question": "Evde kullanılan bir LED TV'nin ekranı temizlenirken alt çerçeve arasına cam silici sıvı kaçması sonucu ekranda kalıcı dikey renkli çizgiler oluşmuştur. Bu hasar hangi bileşende meydana gelmiştir?",
+      "options": [
+        "Panel alt kenarındaki COF (Chip on Film) sürücü şeritlerinde",
+        "230 V şebeke fişinde",
+        "Duvar VESA askı aparatında",
+        "Wi-Fi anten modülünde"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sıvı yerçekimiyle alt çerçeveden sızarak hassas COF filmlerini oksitler ve dikey hat arızalarına neden olur."
+    },
+    {
+      "question": "LED TV'lerde arka aydınlatma LED barlarının ömrünü uzatmak için kullanıcı menüsünden hangi ayar yapılmalıdır?",
+      "options": [
+        "Arka Işık (Backlight) seviyesini %100 yerine %65-%75 civarında kullanmak",
+        "Sürekli Dinamik (Mağaza) modunda bırakmak",
+        "Havalandırma deliklerini bantla kapatmak",
+        "Ekran çözünürlüğünü düşürmek"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dinamik modda %100 akımla sürülen LED'ler aşırı ısınır; arka ışığı %70 civarında tutmak ömrü ciddi oranda uzatır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Görüntüsü olmayan bir LED TV'de arıza tespit adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Standby LED'inin yanıp yanmadığını ve TV'den ses gelip gelmediğini kontrol et.",
+        "Ses varsa karanlıkta ekrana fener tutarak panelde silik görüntü olup olmadığına bak.",
+        "Silik görüntü varsa LED Driver çıkış gerilimini ve LED barları test et.",
+        "Arka ışık yanıyor ama görüntü yoksa T-Con kartını ve LVDS kablosunu kontrol et."
+      ],
+      "explanation": "Standby/Ses -> Fener testi -> Backlight vs T-Con ayrımı en hızlı tanı yöntemidir."
+    },
+    {
+      "prompt": "Yeni alınan bir LED TV'nin güvenli duvar montajı ve kurulum adımlarını sıralayınız.",
+      "items": [
+        "TV'nin VESA ölçüsüne ve ağırlığına uygun askı aparatını duvara sağlam dübellerle sabitle.",
+        "Anten (LNB), HDMI (ARC) ve güç bağlantılarını yap; havalandırma boşluklarını kontrol et.",
+        "TV'yi açıp uydu/DiSEqC ve TKGS ayarlarıyla kanalları yükle.",
+        "Görüntü modunu Standart/Sinema ve Backlight seviyesini %70 civarına ayarla."
+      ],
+      "explanation": "Mekanik montaj -> Kablolama -> Kanal kurulumu -> Görüntü/tasarruf ayarı sırası izlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Fener Testiyle Tespit Edilen LED Bar Arızası",
+      "scenario": "Bir müşteri televizyonunun bir anda ekranının karardığını ancak kanalların sesinin normal şekilde gelmeye devam ettiğini söylemiştir. Teknisyen ekrana yakından el feneri tuttuğunda görüntüdeki spikerin silik biçimde hareket ettiğini görmüştür.",
+      "question": "Bu teşhisin ardından teknisyen hangi işlemi yapmalıdır?",
+      "options": [
+        "Paneli dikkatlice sökerek yanmış LED arka aydınlatma barlarını komple takım hâlinde yenisiyle değiştirmeli ve menüden backlight seviyesini düşürmelidir",
+        "Ana kartı değiştirmelidir",
+        "T-Con kartını sökmelidir",
+        "TV'ye yeni uydu anteni bağlamalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Silik görüntü LCD ve T-Con'un sağlam olduğunu kanıtlar; takım LED bar değişimi tekrar arızayı önler."
+    },
+    {
+      "title": "Cam Temizleyici Sonrası Ekranda Dikey Çizgiler",
+      "scenario": "Bir okul toplantı salonundaki büyük ekran LED TV, temizlik sırasında ekrana doğrudan cam silici sıkılarak silinmiştir. Ertesi gün TV açıldığında ekranın sağ tarafında baştan aşağı kalın renkli dikey şeritler oluştuğu görülmüştür.",
+      "question": "Bu kalıcı arızanın sebebi nedir?",
+      "options": [
+        "Aşağı süzülen temizlik sıvısı alt çerçeveden girerek panelin COF (Chip on Film) sürücü şeritlerini yakmış/oksitlemiştir",
+        "HDMI kablosu ters takılmıştır",
+        "TKGS güncellemesi başarısız olmuştur",
+        "Uzaktan kumanda pili akmıştır"
+      ],
+      "correctIndex": 0,
+      "explanation": "TV ekranları asla doğrudan sıvı püskürtülerek silinmemelidir; alt COF filmleri sıvıya karşı son derece hassastır."
+    }
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "id": "11-elektrik-elektronik-mikrodenetleyici-ve-kodlama-u2",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Mikrodenetleyici ve Kodlama",
+  "subjectSlug": "mikrodenetleyici-ve-kodlama",
+  "branches": [
+    "otomasyon-sistemleri",
+    "guvenlik-sistemleri",
+    "savunma-elektronik"
+  ],
+  "unitNumber": 2,
+  "title": "Mikroişlemciler ve Mikrodenetleyiciler",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Mikrodenetleyici Ve Kodlama 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/MİKRODENETLEYİCİ VE KODLAMA-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "67-167",
+    "chapter": "2. Öğrenme Birimi: Mikroişlemciler ve Mikrodenetleyiciler"
+  },
+  "summaryCards": [
+    {
+      "heading": "Mikrodenetleyici Donanım Yapısı ve Arduino Mimarisi",
+      "coreIdea": "Mikrodenetleyici (MCU); CPU, RAM, Flash/EEPROM bellek, zamanlayıcılar, ADC ve G/Ç portlarını tek çipte toplar; Arduino Uno'da ATmega328P mikrodenetleyicisi kullanılır.",
+      "detailedExplanation": "Mikroişlemci (CPU) yalnızca işlem birimi içerip RAM, ROM ve çevre birimlerini dışarıdan isterken; Mikrodenetleyici (MCU) tüm bu birimleri tek bir entegre kılıf içinde barındıran kompakt bir kontrol bilgisayarıdır. MEB müfredatında yaygın kullanılan Arduino Uno kartı üzerinde 8 bitlik ATmega328P mikrodenetleyicisi, 16 MHz kristal osilatör, USB-Seri dönüştürücü çipi, 5 V / 3,3 V voltaj regülatörleri, 14 adet dijital G/Ç pini (D0–D13; ~ işareti olan 3, 5, 6, 9, 10, 11 pinleri 8-bit PWM destekli) ve 6 adet 10-bit analog giriş pini (A0–A5) bulunur. Bellek türleri: Flash (program kodu kalıcı saklanır), SRAM (çalışma sırasında değişkenler tutulur, enerji gidince silinir) ve EEPROM (kalıcı küçük ayar verileri).",
+      "bulletPoints": [
+        "ATmega328P özellikleri: 32 KB Flash, 2 KB SRAM, 1 KB EEPROM, 16 MHz saat hızı.",
+        "Dijital pinler 0–13 arasıdır; D0 (RX) ve D1 (TX) seri haberleşme pinleridir.",
+        "Analog girişler A0–A5 arası 10-bit çözünürlüklüdür (0–5 V arasını 0–1023 değerine çevirir).",
+        "Her dijital G/Ç pininden çekilebilecek maksimum güvenli akım ~20–40 mA'dir; doğrudan röle veya motor bağlanmaz (transistör/sürücü gerekir)."
+      ],
+      "examTip": "Arduino Uno üzerindeki 10-bit ADC 0–5 V gerilimi 0–1023 arası tam sayıya çevirir; PWM çıkışları ise (~) işaretli 3, 5, 6, 9, 10, 11 pinlerinden 0–255 arası 8-bit değerle üretilir.",
+      "commonMistakes": [
+        "Mikrodenetleyici pinine doğrudan akım sınırlama direnci olmadan LED bağlamak veya yüksek akımlı röle/motor bağlayıp pini yakmak.",
+        "Program yüklerken D0 (RX) ve D1 (TX) pinlerine bağlı donanımı çıkarmayı unutup yükleme hatası almak."
+      ],
+      "realWorldExample": "Potansiyometre A0 pinine bağlandığında 2,5 V okunuyorsa `analogRead(A0)` fonksiyonu yaklaşık 512 değerini döndürür.",
+      "textDiagram": "MCU (ATmega328P): [CPU] + [Flash (Kod)] + [SRAM (Değişken)] + [10-bit ADC (A0-A5)] + [14 Dijital G/Ç (6 PWM)]",
+      "codeExample": "void setup() {\n  pinMode(13, OUTPUT);\n  pinMode(2, INPUT_PULLUP);\n}\nvoid loop() {\n  if (digitalRead(2) == LOW) digitalWrite(13, HIGH);\n  else digitalWrite(13, LOW);\n}"
+    },
+    {
+      "heading": "Algoritma, Akış Şeması ve Temel Programlama Yapıları",
+      "coreIdea": "Programlamada önce algoritma ve akış şeması hazırlanır; Arduino kodunda setup() bir kez çalışır, loop() ise sonsuz döngüde tekrarlanır.",
+      "detailedExplanation": "Mikrodenetleyiciye program yazmadan önce problemin çözüm adımları Algoritma ve standart geometrik şekillerden oluşan Akış Şeması (Elips: Başla/Bitir, Dikdörtgen: İşlem, Eşkenar Dörtgen: Karar/Koşul, Paralelkenar: Giriş/Çıkış) ile tasarlanır. Arduino C/C++ programında iki zorunlu fonksiyon vardır: `setup()` (pin modları `pinMode()`, seri haberleşme `Serial.begin(9600)` gibi başlangıç ayarları için enerji verildiğinde yalnızca 1 kez çalışır) ve `loop()` (ana kontrol kodunun sürekli tekrar ettiği sonsuz döngü). Değişken tipleri (`int`, `float`, `byte`, `boolean`, `char`, `String`), koşul ifadeleri (`if / else`, `switch-case`) ve döngüler (`for`, `while`) ile program akışı yönetilir.",
+      "bulletPoints": [
+        "Akış şeması sembolleri: Elips (Başla/Bitir), Dikdörtgen (İşlem), Eşkenar Dörtgen (Karar/Eğer), Ok (Akış yönü).",
+        "`pinMode(pin, OUTPUT / INPUT / INPUT_PULLUP)` pinin giriş mi çıkış mı olacağını tanımlar.",
+        "`INPUT_PULLUP` dahili ~20–50 kΩ direnci aktif ederek harici pull-up direncine gerek kalmadan buton okumayı sağlar (basılınca LOW okunur).",
+        "Her C/C++ komut satırının sonuna noktalı virgül (`;`) konur ve büyük/küçük harf duyarlılığı vardır."
+      ],
+      "examTip": "Akış şemasında karar/koşul sorma işlemi (ör. 'Butona basıldı mı?') daima Eşkenar Dörtgen sembolü içinde gösterilir.",
+      "commonMistakes": [
+        "`if (a = 5)` yazıp karşılaştırma (`==`) yerine atama (`=`) yapmak.",
+        "Buton okurken pull-up veya pull-down direnci bağlamayıp pinin havada (floating) kararsız 0/1 okumasına neden olmak."
+      ],
+      "realWorldExample": "Bir butona basılınca LED'i 5 kez yakıp söndürmek için `for (int i = 0; i < 5; i++)` döngüsü kullanılır.",
+      "textDiagram": "Akış: [Elips: Başla] ─► [setup(): 1 Kez] ─► [loop(): Sonsuz Döngü] ─► <Eşkenar Dörtgen: Koşul?>",
+      "codeExample": "int sayac = 0;\nvoid setup() { Serial.begin(9600); }\nvoid loop() {\n  for (int i = 0; i < 5; i++) {\n    Serial.println(i);\n    delay(500);\n  }\n}"
+    },
+    {
+      "heading": "Seri Port, Analog G/Ç (ADC/PWM) ve Kesmeler (Interrupt)",
+      "coreIdea": "Seri port bilgisayarla veri alışverişi yapar; analogRead() 0–1023 okurken analogWrite() 0–255 PWM üretir; Kesmeler (Interrupt) ise acil olaylara anında tepki verir.",
+      "detailedExplanation": "Mikrodenetleyici ile bilgisayar arasındaki haberleşme `Serial.begin(9600)` ile başlatılır; `Serial.print()` / `Serial.println()` veri gönderir, `Serial.available()` ve `Serial.read()` / `Serial.readString()` gelen karakter/metin verisini okur. Analog giriş `analogRead(A0)` 0–5 V'u 0–1023 (10-bit) olarak okurken, analog çıkış gibi davranan `analogWrite(pin, deger)` fonksiyonu (~ işaretli PWM pinlerinde) 0–255 (8-bit) arasında darbe genişlik modülasyonu (PWM) üretir; `map(deger, 0, 1023, 0, 255)` ile iki aralık kolayca ölçeklenir. Normal `loop()` içinde `delay()` beklerken acil bir butonu kaçırmamak için Donanım Kesmesi (`attachInterrupt(digitalPinToInterrupt(pin), ISR, RISING/FALLING/CHANGE)`) kullanılır; kesme oluştuğunda ana program durup anında Kesme Hizmet Rutini (ISR) çalıştırılır.",
+      "bulletPoints": [
+        "10-bit ADC adım çözünürlüğü (5 V referansta): 5 V / 1024 ≈ 4,88 mV/adım.",
+        "`analogWrite(9, 127)` 9 numaralı pinden %50 duty-cycle PWM üretir (ortalama ~2,5 V).",
+        "Kesme (Interrupt) modları: RISING (0->1), FALLING (1->0), CHANGE (her değişim), LOW.",
+        "Kesme fonksiyonu (ISR) içinde `delay()` kullanılmaz ve `volatile` değişkenler tercih edilir."
+      ],
+      "examTip": "A0'dan okunan 0–1023 değerini PWM çıkışına (0–255) aktarmak için `map(okunan, 0, 1023, 0, 255)` fonksiyonu kullanılır; D2 ve D3 Arduino Uno'nun harici kesme (interrupt) pinleridir.",
+      "commonMistakes": [
+        "`analogWrite()` fonksiyonunu PWM desteği olmayan bir pinde (ör. D4 veya D7) kullanmaya çalışmak.",
+        "Kesme (ISR) fonksiyonunun içine `delay(1000)` yazıp sistemin kilitlenmesine neden olmak."
+      ],
+      "realWorldExample": "Acil durdurma butonu D2 kesme pinine `FALLING` moduyla bağlandığında, ana döngüde uzun bir işlem sürerken bile butona basıldığı milisaniyede motorlar durdurulur.",
+      "textDiagram": "[Potansiyometre 0-5V] ─► analogRead(A0) [0-1023] ─► map() ─► analogWrite(D9) [0-255 PWM] ─► [LED/Motor]",
+      "codeExample": "volatile bool acil = false;\nvoid durdur() { acil = true; }\nvoid setup() {\n  pinMode(2, INPUT_PULLUP);\n  attachInterrupt(digitalPinToInterrupt(2), durdur, FALLING);\n}\nvoid loop() {\n  int val = analogRead(A0);\n  analogWrite(9, map(val, 0, 1023, 0, 255));\n}"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Mikrodenetleyici (MCU)",
+      "definition": "CPU, RAM, Flash bellek, zamanlayıcılar, ADC ve giriş/çıkış portlarını tek bir entegre içinde barındıran kontrol birimi."
+    },
+    {
+      "term": "PWM (Darbe Genişlik Modülasyonu)",
+      "definition": "Sabit frekanslı dijital darbenin yüksek (HIGH) kalma süresini (0–255 arası) değiştirerek ortalama gerilimi ayarlama tekniği."
+    },
+    {
+      "term": "ADC (Analog-Dijital Çevirici)",
+      "definition": "0–5 V arasındaki sürekli analog gerilimi Arduino'da 10-bit çözünürlükle 0–1023 arası sayısal değere dönüştüren birim."
+    },
+    {
+      "term": "Kesme (Interrupt)",
+      "definition": "Mikrodenetleyicinin normal program akışını geçici olarak durdurup harici bir olaya (ör. acil buton) anında tepki vermesini sağlayan mekanizma."
+    },
+    {
+      "term": "INPUT_PULLUP",
+      "definition": "Dijital giriş pininin mikrodenetleyici içindeki dahili dirençle +5 V'a çekilmesi; harici dirençsiz buton bağlamayı sağlar."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Arduino programında `setup()` ve `loop()` fonksiyonları arasındaki çalışma farkı nedir?",
+      "back": "`setup()` enerji verildiğinde yalnızca 1 kez çalışır (ayarlar yapılır); `loop()` ise enerji kesilene kadar sürekli tekrar eder."
+    },
+    {
+      "front": "Arduino Uno'da `analogRead()` ve `analogWrite()` fonksiyonlarının ürettiği/aldığı sayısal aralıklar nelerdir?",
+      "back": "`analogRead()` 10-bit: 0–1023; `analogWrite()` 8-bit PWM: 0–255."
+    },
+    {
+      "front": "Arduino Uno'da hangi dijital pinler PWM (~) çıkışı verir ve hangileri harici kesme (Interrupt) destekler?",
+      "back": "PWM pinleri: 3, 5, 6, 9, 10, 11; Harici kesme pinleri: D2 ve D3."
+    },
+    {
+      "front": "`Serial.begin(9600);` komutu ne işe yarar?",
+      "back": "Mikrodenetleyici ile bilgisayar/harici cihaz arasında saniyede 9600 bit (baud rate) hızında seri haberleşmeyi başlatır."
+    },
+    {
+      "front": "Donanım kesmesi (ISR) fonksiyonu içinde neden `delay()` kullanılmamalıdır?",
+      "back": "Kesme içinde zamanlayıcı kesmeleri devre dışı olduğu için `delay()` düzgün çalışmaz ve sistemi kilitleyebilir."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Arduino'da `setup()` fonksiyonu her saniye bir kez, `loop()` fonksiyonu ise yalnızca başlangıçta bir kez çalışır.",
+      "isTrue": false,
+      "explanation": "Tam tersidir: `setup()` açılışta 1 kez, `loop()` ise sürekli tekrar ederek çalışır."
+    },
+    {
+      "statement": "10-bitlik ADC girişine 5 V uygulandığında `analogRead()` fonksiyonu 1023 değerini döndürür.",
+      "isTrue": true,
+      "explanation": "2¹⁰ - 1 = 1023 maksimum dijital okuma değeridir."
+    },
+    {
+      "statement": "`analogWrite()` komutu Arduino Uno'daki tüm dijital pinlerden (D0'dan D13'e kadar) gerçek PWM çıkışı üretebilir.",
+      "isTrue": false,
+      "explanation": "Yalnızca üzerinde `~` işareti bulunan 3, 5, 6, 9, 10 ve 11 numaralı pinler donanımsal PWM üretir."
+    },
+    {
+      "statement": "Mikrodenetleyici çıkış pinine doğrudan yüksek güçlü bir DC motor veya röle bobini bağlamak pini yakabilir.",
+      "isTrue": true,
+      "explanation": "MCU pinleri yalnızca ~20–40 mA verebilir; motor ve röleler transistör, MOSFET veya sürücü entegreyle sürülmelidir."
+    },
+    {
+      "statement": "`pinMode(2, INPUT_PULLUP);` tanımlı bir pine bağlı buton GND'ye basıldığında `digitalRead(2)` değeri `LOW` okunur.",
+      "isTrue": true,
+      "explanation": "Dahili pull-up pini normalde HIGH tutar; buton GND'ye çektiğinde LOW okunur."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Arduino programında açılışta yalnızca bir kez çalışan ve pin ayarlarının yapıldığı fonksiyon ____() fonksiyonudur.",
+      "answer": "setup",
+      "acceptableAnswers": [
+        "setup",
+        "setup()"
+      ],
+      "hint": "Başlangıç kurulum fonksiyonu.",
+      "explanation": "setup() tek seferlik başlatma kodlarını içerir."
+    },
+    {
+      "prompt": "10-bit analog girişten okunan 0–1023 değerini 0–255 PWM aralığına oranlamak için ____() fonksiyonu kullanılır.",
+      "answer": "map",
+      "acceptableAnswers": [
+        "map",
+        "map()"
+      ],
+      "hint": "Aralık dönüştürme fonksiyonu.",
+      "explanation": "map(deger, 0, 1023, 0, 255) doğrusal ölçekleme yapar."
+    },
+    {
+      "prompt": "Acil bir dış sinyale ana döngüyü beklemeden anında tepki vermek için ____ (Interrupt) kullanılır.",
+      "answer": "kesme",
+      "acceptableAnswers": [
+        "kesme",
+        "Kesme",
+        "interrupt"
+      ],
+      "hint": "attachInterrupt() ile tanımlanan mekanizma.",
+      "explanation": "Kesmeler zaman kritik olayları kaçırmadan yakalar."
+    },
+    {
+      "prompt": "Arduino Uno'da 0–5 V analog giriş gerilimi 10-bit ADC ile 0 ile ____ arasında tam sayıya dönüştürülür.",
+      "answer": "1023",
+      "acceptableAnswers": [
+        "1023"
+      ],
+      "hint": "2¹⁰ - 1.",
+      "explanation": "1024 adım (0'dan 1023'e) vardır."
+    },
+    {
+      "prompt": "Akış şemasında 'Sıcaklık > 30 °C mi?' gibi koşul/karar sorguları ____ şekli içinde gösterilir.",
+      "answer": "eşkenar dörtgen",
+      "acceptableAnswers": [
+        "eşkenar dörtgen",
+        "baklava",
+        "Eşkenar dörtgen"
+      ],
+      "hint": "Evet/Hayır dallanma şekli.",
+      "explanation": "Eşkenar dörtgen karar noktalarını gösterir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "setup()",
+      "right": "Açılışta bir kez çalışır (pinMode, Serial.begin)",
+      "hint": "Başlangıç bloğu"
+    },
+    {
+      "left": "loop()",
+      "right": "Enerji kesilene kadar sürekli tekrar eder",
+      "hint": "Ana döngü"
+    },
+    {
+      "left": "analogRead(A0)",
+      "right": "0–5 V gerilimi 0–1023 arası sayıya çevirir",
+      "hint": "10-bit ADC"
+    },
+    {
+      "left": "analogWrite(9, 127)",
+      "right": "9 nolu pinden %50 duty-cycle PWM üretir",
+      "hint": "8-bit PWM"
+    },
+    {
+      "left": "attachInterrupt()",
+      "right": "D2/D3 pinindeki değişimde anında fonksiyon çağırır",
+      "hint": "Donanım kesmesi"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "A0 analog girişine 2,5 V DC gerilim uygulandığında (5 V referansla) `analogRead(A0)` fonksiyonunun döndüreceği değer yaklaşık kaçtır?",
+      "options": [
+        "128",
+        "255",
+        "512",
+        "1023"
+      ],
+      "correctIndex": 2,
+      "explanation": "2,5 V, 5 V'un yarısı olduğu için 1023'ün yarısı olan ~511–512 okunur."
+    },
+    {
+      "question": "Aşağıdaki Arduino pin gruplarından hangisinin tamamı donanımsal PWM (~) çıkışı verebilir?",
+      "options": [
+        "2, 4, 7, 8",
+        "3, 5, 6, 9, 10, 11",
+        "0, 1, 12, 13",
+        "A0, A1, A2, A3"
+      ],
+      "correctIndex": 1,
+      "explanation": "Arduino Uno'da PWM destekleyen 6 dijital pin 3, 5, 6, 9, 10 ve 11'dir."
+    },
+    {
+      "question": "Harici direnç kullanmadan bir butonu D4 pinine bağlamak için en doğru kod hangisidir?",
+      "options": [
+        "pinMode(4, OUTPUT);",
+        "pinMode(4, INPUT_PULLUP);",
+        "analogWrite(4, 255);",
+        "Serial.begin(4);"
+      ],
+      "correctIndex": 1,
+      "explanation": "INPUT_PULLUP dahili direnci aktif ederek butonu GND'ye bağlayıp güvenle okumayı sağlar."
+    },
+    {
+      "question": "Seri port ekranından bilgisayardan gelen verinin mevcut olup olmadığını kontrol etmek için hangi fonksiyon kullanılır?",
+      "options": [
+        "Serial.available()",
+        "Serial.print()",
+        "digitalRead()",
+        "analogRead()"
+      ],
+      "correctIndex": 0,
+      "explanation": "Serial.available() tamponda okunmayı bekleyen bayt sayısını döndürür."
+    },
+    {
+      "question": "Mikrodenetleyicide enerji kesildiğinde içeriği silinen çalışma belleği hangisidir?",
+      "options": [
+        "Flash bellek",
+        "EEPROM",
+        "SRAM",
+        "SD Kart"
+      ],
+      "correctIndex": 2,
+      "explanation": "SRAM geçici değişkenleri tutar ve enerji kesilince silinir; Flash ve EEPROM kalıcıdır."
+    },
+    {
+      "question": "D2 pinine bağlı buton yüksekten (HIGH) alçağa (LOW) düştüğü anda kesme tetiklemek için `attachInterrupt` modu ne olmalıdır?",
+      "options": [
+        "RISING",
+        "FALLING",
+        "HIGH",
+        "OUTPUT"
+      ],
+      "correctIndex": 1,
+      "explanation": "FALLING (düşen kenar) sinyalin HIGH'dan LOW'a geçtiği anda tetiklenir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Arduino IDE ile mikrodenetleyiciye program yazıp yükleme adımlarını sıraya diziniz.",
+      "items": [
+        "Problemin algoritmasını ve akış şemasını çıkarmak",
+        "setup() ve loop() fonksiyonlarını yazıp sözdizimini Doğrula (Verify/Derle) ile kontrol etmek",
+        "Araçlar menüsünden doğru Kart (Arduino Uno) ve COM Portunu seçmek",
+        "Yükle (Upload) butonuna basıp kodu Flash belleğe yazarak devreyi test etmek"
+      ],
+      "explanation": "Algoritma -> Kodlama/Derleme -> Kart/Port seçimi -> Yükleme ve test."
+    },
+    {
+      "prompt": "Potansiyometre ile LED parlaklığını ayarlama kodunun çalışma akışını sıraya koyunuz.",
+      "items": [
+        "A0 pinindeki 0–5 V gerilimin analogRead(A0) ile 0–1023 olarak okunması",
+        "map() fonksiyonu ile 0–1023 değerinin 0–255 aralığına dönüştürülmesi",
+        "analogWrite(9, parlaklik) ile 9 nolu pinden PWM sinyali üretilmesi",
+        "Direnç üzerinden bağlı LED parlaklığının PWM oranına göre değişmesi"
+      ],
+      "explanation": "ADC Okuma -> map() ölçekleme -> PWM Çıkışı -> LED tepkisi."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "D0-D1 Pinleri Yüzünden Yüklenmeyen Kod",
+      "scenario": "Bir öğrenci Bluetooth modülünün TX ve RX uçlarını Arduino Uno'nun D0 ve D1 pinlerine bağlı bırakarak USB'den yeni kod yüklemeye çalışıyor. Arduino IDE 'avrdude: stk500_recv(): programmer is not responding' hatası veriyor.",
+      "question": "Yükleme hatasının sebebi nedir ve nasıl çözülür?",
+      "options": [
+        "D0 (RX) ve D1 (TX) pinleri USB programlama seri hattını da kullandığı için bağlı modül yüklemeyi engellemektedir; yükleme sırasında D0-D1 bağlantıları çıkarılmalıdır",
+        "A0 pini bozuktur",
+        "PWM frekansı yanlıştır",
+        "Flash bellek silinmiştir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Arduino Uno'da D0/D1 USB-UART köprüsüyle ortaktır; kod yüklerken bu pinler boşta olmalıdır."
+    },
+    {
+      "title": "Röle Bağlanınca Resetlenen Arduino",
+      "scenario": "Öğrenci 5 V'luk bir elektromekanik röle bobinini transistör ve diyot kullanmadan doğrudan Arduino'nun D8 pinine bağlıyor. Çıkış HIGH yapıldığında röle çekmiyor ve Arduino sürekli reset atıyor.",
+      "question": "Bu donanım hatasının nedeni nedir?",
+      "options": [
+        "Röle bobini MCU pininin verebileceği akımın (20–40 mA) çok üzerinde akım çektiği ve ters EMK oluşturduğu için besleme çökmektedir; araya NPN transistör + serbest geçiş diyodu (1N4007) konmalıdır",
+        "D8 pini PWM değildir",
+        "Serial.begin(9600) yazılmamıştır",
+        "EEPROM dolmuştur"
+      ],
+      "correctIndex": 0,
+      "explanation": "Yüksek akımlı ve endüktif röle/motor yükleri mutlaka transistör/MOSFET ve koruma diyodu ile sürülmelidir."
+    }
+  ]
+}

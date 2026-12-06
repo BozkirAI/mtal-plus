@@ -1,0 +1,317 @@
+{
+  "id": "11-elektrik-elektronik-sogutucular-ve-klimalar-u1",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Soğutucular ve Klimalar",
+  "subjectSlug": "sogutucular-ve-klimalar",
+  "branches": [
+    "elektrikli-ev-aletleri"
+  ],
+  "unitNumber": 1,
+  "title": "Elektrik Kumanda Devreleri",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Soğutucular Ve Klimalar 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/SOĞUTUCULAR VE KLİMALAR-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "16-85",
+    "chapter": "1. Öğrenme Birimi: Elektrik Kumanda Devreleri"
+  },
+  "summaryCards": [
+    {
+      "heading": "Soğutma ve Klima Panolarında Kumanda ve Koruma Elemanları",
+      "coreIdea": "Soğutma kompresörleri ve fan motorları; butonlar, pako şalter, kontaktör, termik aşırı akım rölesi, zaman rölesi, faz koruma ve PTC termistör rölesiyle güvenli şekilde yönetilir.",
+      "detailedExplanation": "Büyük kapasiteli soğutucu ve klima sistemlerinde kompresör, kondenser fanı ve evaporatör fan motorlarını korumak ve yönetmek için endüstriyel kumanda devreleri kullanılır. Temel kumanda ve koruma elemanları: Başlatma (NO) ve Durdurma (NC) butonları, Paket (Pako) ve Enversör şalterler (devir yönü değiştirme), Kontaktörler (A1-A2 bobin, güç ve yardımcı kontaklar), Aşırı Akım Rölesi (95-96 NC, 97-98 NO), Zaman Rölesi (defrost veya kompresör gecikmeli devreye alma için), Motor/Faz Koruma ve Faz Sırası Rölesi (üç fazlı scroll/pistonlu kompresörlerin ters dönmesini önler), Gerilim/Frekans Koruma Rölesi ve Kaçak Akım Rölesi. Ayrıca kompresör sargılarının içine gömülü PTC termistörlere bağlanan Termistör Koruma Rölesi, sargı sıcaklığı sınırı aştığında motoru doğrudan durdurur.",
+      "bulletPoints": [
+        "Faz sırası rölesi üç fazlı scroll kompresörlerde ters dönüşü ve mekanik hasarı önlemek için zorunludur.",
+        "Termistör koruma rölesi kompresör sargısı içindeki PTC sensörden gelen direnç artışıyla motoru aşırı ısınmaya karşı korur.",
+        "Zaman rölesi kompresör durduktan sonra basınçların eşitlenmesi için hemen tekrar kalkış yapmasını (kısa çevrim) engeller.",
+        "Pako şalter kontak konumları multimetre ile ölçülerek kapalı/açık kontak tablosu çıkarılır."
+      ],
+      "examTip": "Üç fazlı scroll kompresörlerde faz sırası ters olursa kompresör ters yöne dönüp sıkıştırma yapamaz ve hasar görür; bunu önlemek için Faz Sırası / Faz Koruma Rölesi kullanılır.",
+      "commonMistakes": [
+        "Faz koruma rölesi hatasını görmezden gelip kontaktörü elle basarak kompresörü ters yönde çalıştırmak.",
+        "Kompresör durduktan hemen sonra basınç farkı varken zaman gecikmesiz tekrar kalkış yaptırmak."
+      ],
+      "realWorldExample": "Bir soğuk hava deposu panosunda faz sırası rölesi, termistör koruma rölesi ve defrost zaman rölesi birlikte çalışarak kompresörü tüm elektriksel ve termal risklerden korur.",
+      "textDiagram": "[3~ Giriş] ─► [Faz Koruma Rölesi] ─► [Termik 95-96] ─► [Termistör Rölesi] ─► [Zaman Rölesi] ─► [Kompresör Kontaktörü]"
+    },
+    {
+      "heading": "Asenkron Motor Kumanda Devreleri ve Koruma Bağlantıları",
+      "coreIdea": "Soğutma sistemlerinde kesik/sürekli çalıştırma, çok yerden kumanda, ileri-geri (enversör) kontrol ve faz/termistör korumalı otomatik durdurma devreleri uygulanır.",
+      "detailedExplanation": "Asenkron motor kumanda devrelerinde kesik çalıştırma mühürlemesiz, sürekli çalıştırma ise Start butonuna paralel bağlanan kontaktör 13-14 NO kontağıyla (mühürleme) kurulur. Birden çok merkezden kumanda için Start butonları paralel, Stop butonları seri bağlanır. Üç fazlı motorlarda dönüş yönünü değiştirmek için enversör pako şalter veya elektriksel kilitlemeli iki kontaktör (iki fazın yeri değiştirilir) kullanılır. Soğutma kompresörü devresinde tüm koruma kontakları (Faz Koruma Rölesi kontağı, Yüksek/Alçak Basınç Presostatı, Termik Röle 95-96 ve Termistör Rölesi kontağı) kontaktör bobininin önüne seri bağlanır; bunlardan herhangi biri açtığında kompresör derhal durur.",
+      "bulletPoints": [
+        "Sürekli çalışma: Start // K1(13-14) mühürleme; Çok yerden: Start'lar paralel, Stop'lar seri.",
+        "Enversör şalter ile üç fazlı motorun iki fazı yer değiştirilerek devir yönü kolayca terslenir.",
+        "Koruma kontakları (Faz rölesi, Termistör rölesi, Termik 95-96, Presostat) kumanda devresine seri bağlanır.",
+        "Pano montajında tüm kablolar yüksüklenip numaralandırılır ve enerji öncesi kısa devre testi yapılır."
+      ],
+      "examTip": "Kumanda devresinde bütün güvenlik ve koruma kontakları (termik, faz koruma, termistör rölesi, basınç anahtarları) kontaktör bobinine SERİ bağlanır.",
+      "commonMistakes": [
+        "Koruma röle kontaklarını bobine paralel bağlayıp kısa devreye yol açmak.",
+        "Pako şalterde jumper köprülerini şemaya göre kontrol etmeden bağlamak."
+      ],
+      "realWorldExample": "Soğutma fanı yönü ters dönüyorsa enversör/kontaktör çıkışındaki iki fazın yeri değiştirilerek doğru hava üfleme yönü sağlanır.",
+      "textDiagram": "L1 ─► [Sigorta] ─► [Faz Rölesi NC/NO] ─► [Termistör Rölesi] ─► [Termik 95-96] ─► [Stop] ─► [Start // K1] ─► [K1 Bobin] ─► N"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Faz Sırası Rölesi",
+      "definition": "Üç fazlı sistemde L1-L2-L3 faz sırası doğru değilse veya faz eksikse kumanda devresini açarak motorun ters dönmesini ve yanmasını önleyen röle."
+    },
+    {
+      "term": "Termistör Koruma Rölesi",
+      "definition": "Kompresör sargıları içindeki PTC sıcaklık sensörünün direncini izleyerek aşırı ısınmada motoru durduran elektronik koruma rölesi."
+    },
+    {
+      "term": "Enversör Şalter",
+      "definition": "Üç fazlı motorlarda iki fazın yerini mekanik kontaklarla değiştirerek dönüş yönünü tersleyen paket şalter."
+    },
+    {
+      "term": "Kısa Çevrim (Short Cycling)",
+      "definition": "Kompresör durduktan sonra sistem basınçları eşitlenmeden hemen tekrar çalıştırılması durumu; zaman rölesiyle önlenir."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Üç fazlı bir soğutma kompresöründe faz sırası rölesinin kullanılma amacı nedir?",
+      "back": "Faz sırası ters olduğunda veya fazlardan biri kesildiğinde devreyi açarak kompresörün ters dönmesini ve yanmasını önlemek."
+    },
+    {
+      "front": "Kompresör sargısı içine yerleştirilen PTC sensörünü okuyan koruma elemanı hangisidir?",
+      "back": "Termistör koruma rölesi."
+    },
+    {
+      "front": "Soğutma panosunda kompresör durduktan sonra zaman rölesinin 3–5 dakika bekleme yapmasının sebebi nedir?",
+      "back": "Yüksek ve alçak basınç hatlarının eşitlenmesini sağlayarak kompresörün yüksek karşı basınç altında zorlanıp yanmasını önlemek."
+    },
+    {
+      "front": "Enversör pako şalter motorun dönüş yönünü nasıl değiştirir?",
+      "back": "1 ve 2 konumları arasında motora giden üç fazdan ikisinin yerini değiştirerek."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Termistör koruma rölesi kompresör motorunun sargı sıcaklığını içindeki PTC sensör üzerinden doğrudan izler.",
+      "isTrue": true,
+      "explanation": "Sargı sıcaklığı eşiği aşınca PTC direnci hızla artar ve röle devreyi keser."
+    },
+    {
+      "statement": "Faz sırası rölesi tek fazlı 230 V devrelerde faz sırasını kontrol etmek için kullanılır.",
+      "isTrue": false,
+      "explanation": "Faz sırası yalnızca üç fazlı (L1-L2-L3) sistemlerde anlamlıdır."
+    },
+    {
+      "statement": "Tüm koruma rölelerinin açma kontakları kumanda devresinde kontaktör bobinine seri bağlanır.",
+      "isTrue": true,
+      "explanation": "Herhangi bir koruma açtığında bobinin enerjisi kesilmelidir."
+    },
+    {
+      "statement": "Mühürlemeli bir devrede Stop butonuna basıldıktan sonra elektrik kesilip gelirse motor kendiliğinden tekrar çalışır.",
+      "isTrue": false,
+      "explanation": "Mühürleme bozulduğu için Start'a tekrar basılmadan motor çalışmaz."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Üç fazlı kompresörlerin ters yönde dönmesini ve faz kaybında yanmasını önleyen elemana ____ rölesi denir.",
+      "answer": "faz koruma",
+      "acceptableAnswers": [
+        "faz koruma",
+        "faz sırası",
+        "Faz koruma"
+      ],
+      "hint": "L1-L2-L3 sırasını denetleyen röle.",
+      "explanation": "Faz koruma/sırası rölesi üç fazlı kompresörleri korur."
+    },
+    {
+      "prompt": "Kompresör sargısı içindeki PTC sıcaklık sensörüne bağlanarak aşırı ısınmada motoru durduran röleye ____ rölesi denir.",
+      "answer": "termistör",
+      "acceptableAnswers": [
+        "termistör",
+        "Termistör",
+        "termistör koruma"
+      ],
+      "hint": "PTC direncini ölçen koruma rölesi.",
+      "explanation": "Termistör rölesi doğrudan sargı içi sıcaklığı korur."
+    },
+    {
+      "prompt": "Üç fazlı motorun dönüş yönünü iki fazı değiştirerek tersleyen döner şaltere ____ şalter denir.",
+      "answer": "enversör",
+      "acceptableAnswers": [
+        "enversör",
+        "Enversör"
+      ],
+      "hint": "1-0-2 yön değiştirici pako şalter.",
+      "explanation": "Enversör şalter ileri-dur-geri konumları sunar."
+    },
+    {
+      "prompt": "Kompresörün durduktan hemen sonra tekrar kalkmasını (kısa çevrimi) önlemek için ____ rölesi kullanılır.",
+      "answer": "zaman",
+      "acceptableAnswers": [
+        "zaman",
+        "Zaman"
+      ],
+      "hint": "Gecikme sağlayan röle.",
+      "explanation": "Zaman rölesi basınçların eşitlenmesi için bekleme süresi tanır."
+    },
+    {
+      "prompt": "Motor kumanda devresinde Start butonunun basılı tutulmadan devreyi sürdürmesi için paralel bağlanan kontağa ____ kontağı denir.",
+      "answer": "mühürleme",
+      "acceptableAnswers": [
+        "mühürleme",
+        "Mühürleme"
+      ],
+      "hint": "Kontaktörün 13-14 NO kontağı.",
+      "explanation": "Mühürleme kontağı sürekli çalışmayı sağlar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Faz Sırası Rölesi",
+      "right": "Üç fazlı kompresörün ters dönmesini önler",
+      "hint": "L1-L2-L3 denetimi"
+    },
+    {
+      "left": "Termistör Rölesi",
+      "right": "Sargı içi PTC sensörüyle aşırı ısınmayı keser",
+      "hint": "Doğrudan sargı koruması"
+    },
+    {
+      "left": "Enversör Şalter",
+      "right": "İki fazın yerini değiştirerek yönü tersler",
+      "hint": "1-0-2 pako şalter"
+    },
+    {
+      "left": "Zaman Rölesi",
+      "right": "Kompresör kalkış gecikmesi veya defrost yönetir",
+      "hint": "Kısa çevrimi önler"
+    },
+    {
+      "left": "Termik Röle (95-96)",
+      "right": "Aşırı akımda kumanda devresini açar",
+      "hint": "Bobine seri bağlanır"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Üç fazlı bir soğuk oda kompresörü panosunda faz sırası rölesinin görevini yapmaması durumunda ne tehlike oluşur?",
+      "options": [
+        "Kompresör ters yöne dönerek mekanik hasar görebilir veya tek faza kalarak sargıları yanabilir",
+        "Işıklar daha parlak yanar",
+        "Gaz basıncı artar",
+        "Hiçbir sorun olmaz"
+      ],
+      "correctIndex": 0,
+      "explanation": "Scroll kompresörler ters yönde sıkıştırma yapamaz ve yağlama bozulur."
+    },
+    {
+      "question": "Kompresör sargılarına gömülü PTC termistör sensörü hangi koruma rölesine bağlanır?",
+      "options": [
+        "Zaman rölesine",
+        "Termistör koruma rölesine",
+        "Kaçak akım rölesine",
+        "Enversör şaltere"
+      ],
+      "correctIndex": 1,
+      "explanation": "Termistör rölesi PTC direnci yüksek eşiğe çıkınca çıkış kontağını açar."
+    },
+    {
+      "question": "Kumanda devresinde pako şalterin kontak konumlarını tespit etmek için hangi ölçü aleti kademesi kullanılır?",
+      "options": [
+        "AC Ampermetre",
+        "Ohmmetre / Süreklilik (Buzzer) kademesi (enerjisizken)",
+        "Frekansmetre",
+        "Basınç manometresi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Enerji yokken her konumda hangi kontakların iletime geçtiği buzzer/ohm kademesiyle bulunur."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi soğutma kumanda devresinde kontaktör bobinine SERİ bağlanan elemanlardan biri değildir?",
+      "options": [
+        "Termik röle 95-96 NC kontağı",
+        "Faz koruma rölesi kontağı",
+        "Stop butonu",
+        "Arıza sinyal lambası (97-98 kontağı)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Arıza lambası ve termik 97-98 kontağı paralel ikaz kolunda yer alır; bobine seri bağlanmaz."
+    },
+    {
+      "question": "Bir kompresör motorunu iki farklı noktadan başlatıp iki farklı noktadan durdurabilmek için butonlar nasıl bağlanmalıdır?",
+      "options": [
+        "Start'lar seri, Stop'lar paralel",
+        "Start'lar paralel, Stop'lar seri",
+        "Hepsi seri",
+        "Hepsi paralel"
+      ],
+      "correctIndex": 1,
+      "explanation": "Start butonları paralel (VEYA), Stop butonları seri (VE) bağlanır."
+    },
+    {
+      "question": "Enversör şalter 1 konumundayken kondenser fanı ters yönde üflüyorsa çözüm nedir?",
+      "options": [
+        "Şalter çıkışındaki iki fazın yerini değiştirmek",
+        "Termik akımını düşürmek",
+        "Zaman rölesini sökmek",
+        "Nötrü kesmek"
+      ],
+      "correctIndex": 0,
+      "explanation": "Üç fazlı motorun herhangi iki fazı yer değiştirilirse dönüş yönü düzelir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Pako şalterin kontak konumlarını ölçü aletiyle tespit etme adımlarını sıraya diziniz.",
+      "items": [
+        "Şalterin enerjisiz olduğundan emin olup klemens numaralarını not etmek",
+        "Ölçü aletini süreklilik (buzzer) veya ohm kademesine almak",
+        "Şalteri 0, 1, 2 konumlarına çevirip her konumda hangi uçların iletimde olduğunu tabloya yazmak",
+        "Oluşturulan kontak tablosuna göre devre bağlantısını yapmak"
+      ],
+      "explanation": "Enerji kontrolü -> Ölçüm kademesi -> Konum bazlı tablo -> Bağlantı."
+    },
+    {
+      "prompt": "Faz ve termistör korumalı kompresör panosunun çalışma sırasını oluşturunuz.",
+      "items": [
+        "Faz koruma rölesinin L1-L2-L3 faz sırasını ve gerilimini onaylaması",
+        "Termistör rölesinin ve termik 95-96 kontağının sargı/akım durumunu normal görmesi",
+        "Start/Termostat komutuyla zaman rölesi gecikmesi sonrası kontaktörün çekmesi",
+        "Aşırı ısınma veya faz hatasında ilgili koruma kontağının açılarak kompresörü durdurması"
+      ],
+      "explanation": "Faz kontrolü -> Termal kontrol -> Kalkış -> Koruma açması."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Faz Değişikliği Sonrası Çalışmayan Soğuk Oda",
+      "scenario": "Bir marketin elektrik tesisatında bakım yapıldıktan sonra soğuk hava deposunun kompresörü çalışmıyor. Panoya bakıldığında faz sırası rölesi üzerindeki arıza LED'inin yandığı görülüyor.",
+      "question": "Teknisyen ne yapmalıdır?",
+      "options": [
+        "Faz rölesini köprülemelidir",
+        "Ana şalteri kapatıp pano girişindeki üç fazdan ikisinin (ör. L1 ve L3) yerini değiştirerek faz sırasını düzeltmelidir",
+        "Termik röleyi sökmelidir",
+        "Enversör şalteri kırmalıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dış şebeke/pano müdahalesinde faz sırası değişmişse faz koruma rölesi kompresörü korumak için açar; iki faz düzeltilince sistem çalışır."
+    },
+    {
+      "title": "Termistör Rölesi ile Duran Kompresör",
+      "scenario": "Kondenser fanı durduğu için aşırı ısınan yarı hermetik kompresörde akım henüz termiği attırmadan panodaki Termistör Koruma Rölesi devreyi açıyor.",
+      "question": "Termistör rölesinin devreyi açmasının sebebi nedir?",
+      "options": [
+        "Kompresör sargısı içindeki PTC sensörünün direnci aşırı ısınma nedeniyle eşik değerin üzerine çıkmıştır; önce kondenser fanı arızası giderilmelidir",
+        "Şebeke frekansı 60 Hz olmuştur",
+        "Kaçak akım rölesi atmıştır",
+        "Start butonu bozuktur"
+      ],
+      "correctIndex": 0,
+      "explanation": "Termistör rölesi doğrudan sargı sıcaklığını izleyerek motoru yanmadan durdurur."
+    }
+  ]
+}

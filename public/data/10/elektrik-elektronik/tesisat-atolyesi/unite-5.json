@@ -1,0 +1,473 @@
+{
+  "id": "10-elektrik-elektronik-tesisat-atolyesi-u5",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Tesisat Atölyesi",
+  "subjectSlug": "tesisat-atolyesi",
+  "unitNumber": 5,
+  "title": "Akıllı Ev Tesisatları",
+  "sourceBook": {
+    "title": "Tesisat Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TESİSAT ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "123-180",
+    "chapter": "5. Öğrenme Birimi"
+  },
+  "estimatedMinutes": 45,
+  "summaryCards": [
+    {
+      "id": "sc-1",
+      "heading": "Akıllı Ev Sistemleri ve Bina Otomasyon Haberleşme Protokolleri",
+      "coreIdea": "Akıllı ev sistemleri; aydınlatma, iklimlendirme, perde-panjur, güvenlik ve enerji yönetimini ortak bir haberleşme protokolü (KNX, DALI, Modbus, BACnet, M-Bus, SMI vb.) altında bütünleştirerek konfor ve enerji tasarrufu sağlar.",
+      "detailedExplanation": "Binalarda aydınlatma, ısıtma-soğutma-havalandırma (HVAC), güvenlik, yangın alarmı, interkom ve perde-panjur gibi elektrikli cihazların belirli bir program ve senaryolar dâhilinde denetlenip işletilmesine akıllı ev sistemi denir. Cihazların karşılıklı veri alışverişi yapabilmesi için aynı kurallar dizisini, yani aynı protokolü kullanması zorunludur. Başlıca bina otomasyonu protokolleri şunlardır: (1) KNX: EHS, BatiBUS ve EIB standartlarının birleştirilmesiyle oluşturulmuş açık kaynaklı çatı protokoldür; üreticilerden lisans ücreti alınmaz, farklı markaların KNX logolu ürünleri birbirleriyle tam uyumlu çalışır ve ağ geçidi (gateway) aracılığıyla DALI, Modbus, VRF gibi sistemlerle haberleşir. İki telli çift bükümlü kablo (TP), güç hattı (PL/X10), radyo frekansı (RF), kızılötesi (IR) ve Ethernet/IP ortamlarını destekler. (2) DALI (EN 62386): Dijital adreslenebilir aydınlatma protokolüdür; iki telli veri kablosuyla tek ana modül üzerinden 64 adreslenebilir elektronik balast ve 16 farklı grup yönetilir, parlaklık (dim) ile lamba ömrü/arıza bilgisi izlenir. (3) DyNet: Aydınlatma kontrolünde kullanılır. (4) Modbus: PLC'lerden doğmuş açık istemci-sunucu protokolüdür; 1 istemci ile 247 sunucu cihaz bağlanabilir, kısa mesafede RS232, uzun mesafede RS485 kullanır. (5) BACnet (ISO 16484-5): ASHRAE tarafından geliştirilen küresel bina otomasyon standardıdır (HVAC, aydınlatma, asansör, yangın; RS485). (6) M-Bus (EN 13757): Elektrik, su, doğal gaz ve ısı sayaçlarının iki telli polaritesiz hatla veya kablosuz uzaktan okunması için geliştirilmiştir. (7) SMI (Standard Motor Interface): Perde-panjur motorlarını tek hattan 16 adede kadar paralel kontrol eder (5×1,5 mm² NYM: siyah 1 I+, siyah 2 I-, kahverengi L, mavi N, yeşil-sarı PE; düşük gerilimli türü SMI LoVo). Kablosuz protokoller arasında ise EnOcean (çok düşük güç), ZigBee (IEEE 802.15.4) ve Z-Wave (~900 MHz) öne çıkar.",
+      "bulletPoints": [
+        "KNX (EHS + BatiBUS + EIB birleşimi) açık çatı protokoldür; TP, PL, RF, IR ve IP veri ortamlarını destekler.",
+        "DALI (EN 62386) ve DyNet aydınlatma protokolleridir; DALI 64 balast ve 16 grup yönetir.",
+        "Modbus (1 istemci + 247 sunucu, RS232/RS485) endüstride; BACnet (ISO 16484-5) bina HVAC/otomasyonunda yaygındır.",
+        "M-Bus sayaçları uzaktan okur; SMI ise tek hattan 16 adede kadar perde-panjur motorunu kontrol eder (düşük gerilimlisi SMI LoVo).",
+        "EnOcean, ZigBee (IEEE 802.15.4) ve Z-Wave (~900 MHz) kablosuz bina otomasyonu protokolleridir."
+      ],
+      "examTip": "Protokol–görev eşleşmelerini (DALI/DyNet → aydınlatma, M-Bus → sayaç okuma, SMI → perde-panjur, EnOcean/ZigBee/Z-Wave → kablosuz, KNX → çatı protokol ve TP/PL/RF/IP desteği) tablodan eksiksiz ezberleyin.",
+      "commonMistakes": [
+        "M-Bus protokolünü aydınlatma kontrol protokolü sanmak (M-Bus 'Meter-Bus' olup elektrik/su/gaz sayaçlarını uzaktan okumak içindir).",
+        "KNX'in yalnızca iki telli kabloyla çalıştığını sanmak (en yaygın ortam TP olmakla birlikte RF, PL ve Ethernet/IP ortamlarını da destekler)."
+      ],
+      "realWorldExample": "Akıllı bir ofis binasında ana omurga KNX ile kurulur; tavan LED armatürleri KNX–DALI ağ geçidi (gateway) üzerinden 64 balastlık gruplarla karartılır, cephe jaluzileri SMI aktüatörle güneş açısına göre ayarlanır ve kat elektrik/su sayaçları M-Bus ile merkeze raporlanır.",
+      "textDiagram": "                   [ KNX Cati Protokolu (ETS5) ]\n          +---------------+------+------+---------------+\n          |               |             |               |\n    [DALI Gateway]  [SMI Aktuator] [VRF Gateway]  [M-Bus / Modbus]\n          |               |             |               |\n   64 Balast/16 Grup  16 Panjur      RS485 HVAC    Sayac & Endustri"
+    },
+    {
+      "id": "sc-2",
+      "heading": "KNX Sistem Bileşenleri, Kablolama ve Klasik Tesisatla Karşılaştırma",
+      "coreIdea": "KNX donanımları temel sistem bileşenleri, sensörler ve aktüatörler olarak üçe ayrılır; anahtar ve sensörlerde 230 V yerine 29 V DC veri hattı (BUS) taşındığı için yüksek güvenlik ve tadilatsız esneklik sağlanır.",
+      "detailedExplanation": "Akıllı ev donanımları üç ana grupta incelenir: (1) Temel Sistem Bileşenleri: Güç kaynakları (160 mA, 320 mA, 640 mA; her KNX cihazı ortalama ~10 mA çeker, örneğin 40 cihaz için 40×10 = 400 mA gerekir ve bir üst standart olan 640 mA güç kaynağı seçilir), hat/alan bağlayıcıları, USB/IP arayüz modülleri, farklı protokolleri birleştiren ağ geçitleri (gateway) ve mantık/karşılaştırma yapan lojik modüller. (2) Sensörler: Ortamdaki fiziksel değişimleri elektrik sinyaline çevirip veri hattına bildiren elemanlardır (otomasyon anahtarları, dijital giriş modülleri, varlık/hareket, ışık, su basma, gaz/duman sensörleri ve hava durumu istasyonları). (3) Aktüatörler (Sürücüler): Sensörlerden gelen komutlara göre alıcıları fiziksel olarak süren elemanlardır — yük türüne göre omik (akkor), endüktif (balastlı floresan) veya kapasitif (LED) seçilen 6–20 A aç/kapa aktüatörler, dim aktüatörleri, aşağı-yukarı aynı anda faz gitmesini engelleyen kilitlemeli perde-panjur aktüatörleri ve fan-coil aktüatörleri. Klasik tesisatta anahtarlar alıcıya seri bağlanır ve anahtar kasasında sürekli 230 V AC bulunur; KNX tesisatında ise kontrol hattı (BUS) ile 230 V güç hattı tamamen ayrıdır. Veri hattında yeşil dış kılıflı (kırmızı yangın kablosuyla karışmaması için) 2×2×0,8 mm² çift bükümlü kablo kullanılır, yalnızca kırmızı (+) ve siyah (–) damarlar bağlanır ve aynı hat üzerinden hem haberleşme hem 29 V DC cihaz beslemesi taşınır. Her alıcının güç kablosu panoya ayrı gittiği için ilk kablolama maliyeti yaklaşık %25 yüksek olsa da vaviyen/komütatör ara kablolaması ortadan kalkar ve çalışma mantığı kablo kırmadan yalnızca yazılımla değiştirilebilir. Klasik mekanik anahtarlar kullanılmak istendiğinde kasaya yerleştirilen dijital giriş modülleri veya panodaki giriş/çıkış modülleri maliyeti düşürür.",
+      "bulletPoints": [
+        "Üç donanım grubu: temel sistem bileşenleri (güç kaynağı, bağlayıcı, gateway), sensörler (algılar) ve aktüatörler (sürer).",
+        "KNX BUS kablosu yeşil dış kılıflı 2×2×0,8 mm²'dir; sadece kırmızı ve siyah damar bağlanır, 29 V DC gerilim taşır.",
+        "Her KNX cihazı ~10 mA çeker; güç kaynağı (160/320/640 mA) toplam cihaz akımının üzerinde seçilir.",
+        "Aç/kapa aktüatörler yük türüne göre seçilir: LED için kapasitif, balastlı floresan için endüktif, akkor için omik.",
+        "Perde-panjur aktüatörleri aşağı ve yukarı yön uçlarına aynı anda faz verilmesini engelleyen kilitleme korumasına sahiptir."
+      ],
+      "examTip": "Sensör ile aktüatör ayrımını ('sensör fiziksel değişimi algılar, aktüatör alıcıyı kontrol eder/sürer'), KNX kablo kesiti ve gerilimini (2×2×0,8 mm² yeşil, 29 V DC) ve güç kaynağı hesabını (cihaz sayısı × 10 mA) kesinlikle unutmayın.",
+      "commonMistakes": [
+        "Aktüatörlerin ortamdaki fiziksel değişimleri algıladığını söylemek (algılayan sensördür; aktüatör lamba, motor veya vanayı süren çıkış elemanıdır).",
+        "40 adet KNX cihazı olan sistemde 320 mA güç kaynağı seçmek (40 × 10 mA = 400 mA olduğu için 320 mA yetmez, 640 mA seçilmelidir)."
+      ],
+      "realWorldExample": "Bir villada 28 adet KNX sensör ve aktüatör kullanıldığında toplam BUS akımı 28 × 10 = 280 mA hesaplanır ve güvenlik payı ile 320 mA (genişleme payı istenirse 640 mA) 30 V DC KNX güç kaynağı seçilir.",
+      "textDiagram": "  [Pano: 230 V AC Guc Hatti]           [KNX BUS Hatti: 29 V DC, 2x2x0,8 Yesil]\n  [Sigorta] -> [Ac/Kapa Aktuator] <====(Kirmizi/Siyah)====> [Otomasyon Anahtari]\n                     |                                      [Varlik Sensoru]\n               (230 V AC Faz)                               [Isik Sensoru]\n                     v\n             [Aydinlatma Armaturu]     * Anahtarda 230 V YOK -> 29 V DC guvenli!"
+    },
+    {
+      "id": "sc-3",
+      "heading": "İklimlendirme (Fan-Coil ve VRF/VRV), Güvenlik ve Oda Kontrol Modülleri",
+      "coreIdea": "KNX sistemi iklimlendirmede mekanik otomasyona müdahale etmeden fan-coil (2/4 borulu) ve VRF/VRV (2/3 borulu) ünitelerini yönetir; güvenlik sisteminde sonlandırma dirençli sensörler ve ayrı KGK kullanılır.",
+      "detailedExplanation": "Akıllı binalarda iklimlendirme iki temel sistemle yürütülür: (1) Fan-Coil Sistemleri: Bina içinde sıcak/soğuk su dolaştırılarak iç ünitedeki fan hızı ve su vanaları (kademeli veya 0–10 V oransal) fan-coil aktüatörleriyle kontrol edilir. İki borulu fan-coil (1 gidiş, 1 dönüş) aynı anda ya yalnızca ısıtma ya da yalnızca soğutma yapabilir; maliyeti düşüktür ama mevsim geçişlerinde konforu sınırlıdır. Dört borulu fan-coil sisteminde sıcak ve soğuk su hatları ayrı olduğundan farklı odalarda eş zamanlı ısıtma ve soğutma yapılabilir. (2) VRF/VRV (Değiştirilebilir Gaz Akışı/Debisi) Sistemleri: Su yerine bakır borularla soğutucu gaz taşır, daha az yer kaplar ve oda bazlı enerji gider paylaşımı sunar. İki borulu VRF aynı anda yalnızca ısıtma veya soğutma yaparken, üç borulu VRF eş zamanlı ısıtma ve soğutma yapabilir. KNX ile VRF dış ünitesi bir VRF ağ geçidi (gateway) üzerinden haberleşir; dış ünite ile iç üniteler RS485 hattı üzerinden bağlanır. (3) Güvenlik Sistemleri: Güvenlik modülü (sadece KNX bus'a bağlı), güvenlik terminali (hem KNX bus hem 12 V DC beslemeli; sensörleri izler), 12/24 V DC çok tonlu sirenler ve aç/kapa aktüatörlerden oluşur. Enerji kesintilerine karşı KNX ve güvenlik sistemi için ayrı kesintisiz güç kaynakları (KGK) kullanılır; sensör ve buton kontaklarına paralel sonlandırma direnci bağlanarak hatta kopma veya kısa devre sürekli denetlenir. (4) Oda Kontrol Modülleri: Otel odası, ofis ve küçük dairelerde aydınlatma, priz, perde, fan-coil, kart okuyucu ve pencere kontağını tek cihazda toplar; pencere açılınca klimayı kapatıp tasarruf sağlar. Valf çıkışları (O-P-Q-R) çok sık açılıp kapandığı için mekanik röle yerine uzun ömürlü yarı iletken anahtarlarla sürülür.",
+      "bulletPoints": [
+        "Aynı anda yalnızca ısıtma VEYA soğutma yapanlar: İki borulu fan-coil ve iki borulu VRF/VRV sistemleridir.",
+        "Eş zamanlı ısıtma VE soğutma yapanlar: Dört borulu fan-coil ve üç borulu VRF/VRV sistemleridir.",
+        "Fan-coil su dolaştırır, VRF/VRV bakır borularla soğutucu gaz taşır; VRF dış/iç üniteleri RS485 ile haberleşir.",
+        "Güvenlik sisteminde hat kopması/kısa devre izlemesi için kontaklara sonlandırma direnci bağlanır; ayrı KGK kullanılır.",
+        "Oda kontrol modülünde valf çıkışları çok sık anahtarlandığından mekanik kontak yerine yarı iletken elemanlarla kontrol edilir."
+      ],
+      "examTip": "Sınav sorusu garantisi: 'Aynı anda sadece ısıtma ya da soğutma yapanlar' → İki borulu fan-coil ve iki borulu VRF. 'Eş zamanlı ısıtma ve soğutma yapanlar' → Dört borulu fan-coil ve üç borulu VRF.",
+      "commonMistakes": [
+        "Üç borulu VRF sistemini sadece ısıtma ya da soğutma yapan sistem sanmak (üç borulu VRF eş zamanlı ısıtma ve soğutma yapabilir; iki borulu olanlar yapamaz).",
+        "Oda kontrol modülünde valf çıkışlarının neden yarı iletken olduğunu unutmak (sık açma-kapama mekanik kontağı hızla aşındırır; yarı iletkenin anahtarlama ömrü çok uzundur)."
+      ],
+      "realWorldExample": "Bir otel odasında misafir balkon kapısını açtığında manyetik pencere kontağı oda kontrol modülüne sinyal gönderir; modül yarı iletken valf çıkışını kapatıp fan-coil'i durdurarak gereksiz iklimlendirme kaybını önler.",
+      "textDiagram": "  Iklimlendirme Karsilastirmasi:\n  +---------------------+-------------------+----------------------------+\n  | Sistem              | Akiskan           | Es Zamanli Isitma+Sogutma  |\n  +---------------------+-------------------+----------------------------+\n  | 2 Borulu Fan-Coil   | Su                | HAYIR (Ya isitma ya sog.)  |\n  | 4 Borulu Fan-Coil   | Su                | EVET                       |\n  | 2 Borulu VRF/VRV    | Sogutucu Gaz      | HAYIR (Ya isitma ya sog.)  |\n  | 3 Borulu VRF/VRV    | Sogutucu Gaz      | EVET                       |\n  +---------------------+-------------------+----------------------------+"
+    },
+    {
+      "id": "sc-4",
+      "heading": "KNX Topoloji Kuralları, Fiziksel Adresleme ve Proje Katmanları",
+      "coreIdea": "KNX topolojisinde en küçük birim hattır (en fazla 64 cihaz); 15 hat bir alanı, 15 alan bir omurgayı oluşturur ve her cihazın 'Alan.Hat.Cihaz' biçiminde benzersiz bir fiziksel adresi vardır.",
+      "detailedExplanation": "KNX sisteminin hiyerarşik ağ yapısı (topolojisi) şu sayılara dayanır: En küçük birim 'hat'tır ve bir hatta en fazla 64 cihaz bağlanabilir (alt-ağda adresleme kapasitesi 1–255 arası 255 cihazdır, 0 cihaz numarası alınamaz). 15 adet hat, hat bağlayıcılarla birleştirilerek 1 'alan' oluşturur; 15 adet alan da alan bağlayıcılarla bir 'omurga' (backbone) üzerinde birleştirilir. Toplam teorik cihaz sayısı 15 alan × 15 hat × 64 cihaz = 14.400 (tekrarlayıcılarla daha fazla) düzeyine ulaşır. KNX veri yolu (BUS) kurulurken altı altın mesafe ve bağlantı kuralına uyulması zorunludur: (1) Veri kablosu aynı anda iki hattın veri yoluna bağlanmaz. (2) Veri yolu içinde kesinlikle kapalı döngü (ring) oluşturulmaz. (3) Güç kaynağı ile en uzak cihaz arasındaki mesafe en fazla 350 m olmalıdır. (4) Aynı hattaki iki cihaz arasındaki mesafe en fazla 700 m olmalıdır. (5) Bir hattaki toplam kablo uzunluğu 1000 m'yi aşmamalıdır. (6) Aynı hatta iki güç kaynağı kullanılıyorsa aralarındaki en küçük mesafe 200 m olmalıdır. Her KNX cihazına topolojide tek olan 'Alan.Hat.Cihaz' biçiminde bir fiziksel adres verilir; örneğin '1.2.27' adresi 1. alan, 2. hat, 27 numaralı cihazı gösterir. Akıllı ev projesi okunabilirlik için beş ayrı katmanda çizilir: Priz ve anahtar yerleşim planı (otomasyon dışı bir priz linyesinde en fazla 7 priz sortisi; ıslak zemin ve <100 cm yükseklikte kapaklı priz; beyaz eşyaya ayrı linye), Panjur ve VRF/Fan-Coil planı, Aydınlatma planı, Otomasyon planı ve Kanal/boru planı (veri kabloları kuvvet kablolarından ayrı borudan taşınır); bunlara Otomasyon Tek Hat Şeması, Kuvvet Tek Hat Planı (30 mA KAR can güvenliği, 300 mA KAR yangın/cihaz koruması, AOS sigortalar) ve Pano Ön Görünüşü eklenir.",
+      "bulletPoints": [
+        "KNX topolojisi: En küçük birim Hat (≤64 cihaz) → 15 Hat = 1 Alan (hat bağlayıcı) → 15 Alan = 1 Omurga (alan bağlayıcı).",
+        "BUS mesafe sınırları: Güç kaynağı–cihaz ≤350 m, iki cihaz arası ≤700 m, hat toplam kablo ≤1000 m, iki güç kaynağı arası ≥200 m.",
+        "BUS hattında kesinlikle kapalı döngü (ring) oluşturulmaz ve veri kablosu iki farklı hatta bağlanmaz.",
+        "Fiziksel adres 'Alan.Hat.Cihaz' biçimindedir (ör. 1.2.27 → 1. alan, 2. hat, 27. cihaz; 0 cihaz no alınamaz).",
+        "Kuvvet tek hat şemasında 30 mA KAR can güvenliği, 300 mA KAR cihaz/yangın koruması içindir."
+      ],
+      "examTip": "KNX topoloji sayıları (64 cihaz/hat, 15 hat/alan, 15 alan/omurga) ve mesafe limitleri (350 m, 700 m, 1000 m, 200 m) ile fiziksel adres okuma (1.2.27) hem boşluk doldurma hem test sorularında doğrudan sorulur.",
+      "commonMistakes": [
+        "KNX BUS hattını yedeklilik olsun diye başı ile sonunu birleştirip kapalı halka (döngü) yapmak (BUS hattında döngü kesinlikle yasaktır; haberleşmeyi çökertir).",
+        "30 mA ile 300 mA kaçak akım rölelerinin görevini karıştırmak (30 mA insan hayatını korumak, 300 mA cihaz/yangın koruması için kolon hattında kullanılır)."
+      ],
+      "realWorldExample": "İki katlı bir akıllı villa projesinde zemin kat ve 1. kat tek bir hatta (≤64 cihaz) bağlanır; toplam yeşil KNX kablosu 420 m (<1000 m) ve güç kaynağına en uzak bahçe sensörü 85 m (<350 m) mesafede olduğundan tek 640 mA güç kaynağıyla tüm topoloji şartları sağlanır.",
+      "textDiagram": "  Omurga (Backbone) ---[Alan Baglayici]---> Alan 1 .. Alan 15\n                                              |\n                             [Hat Baglayici]--+--> Hat 1 .. Hat 15\n                                                     |\n                                              Max 64 Cihaz (1..255)\n  Mesafe Kurallari: GK-Cihaz <=350m | Cihaz-Cihaz <=700m | Toplam <=1000m\n                    Iki GK Arasi >=200m | DONGU (RING) YASAK!"
+    },
+    {
+      "id": "sc-5",
+      "heading": "ETS5 ile Programlama, Grup Adresleri, Senaryo ve Devreye Alma",
+      "coreIdea": "Tüm KNX logolu cihazlar üreticiden bağımsız olarak ETS5 yazılımıyla programlanır; birlikte çalışacak sensör ve aktüatör kanallarına 'Ana/Orta/Alt' biçiminde aynı grup adresi atanıp USB/IP üzerinden cihazlara indirilir.",
+      "detailedExplanation": "Akıllı ev sisteminde belirli koşullar altında cihazların nasıl davranacağının tanımlanmasına senaryo denir (örneğin odada belirli süre hareket algılanmazsa aydınlatmanın karartılıp iklimlendirmenin ekonomi moduna geçmesi). Mobil cihazlardan internet üzerinden uzaktan erişim için sisteme IP/Router modülü eklenir. Tüm KNX sertifikalı ürünler KNX organizasyonunun sağladığı ETS (Engineering Tool Software — ders kitabında ETS5) yazılımıyla programlanır; demo sürümüyle 5 cihaza kadar programlama yapılabilir. ETS5 açılış ekranında dört ana sekme yer alır: Genel Bakış, Bus, Kataloglar ve Ayarlar (Türkçe dil, kısayol ve online katalog ayarları buradan yapılır). Programlama iş akışı sırasıyla şöyledir: (1) Üretici sitelerinden indirilen cihaz veri tabanı dosyaları 'Kataloglar → İçe Aktar' ile ETS5'e yüklenir. (2) 'Genel Bakış → +' ile yeni proje oluşturulup iletişim ortamı seçilir (2×2×0,8 mm² kablo için TP, güç hattı için PL, radyo frekansı için RF, Ethernet için IP). (3) 'Binalar' panelinden önce Ana Bina, sonra katlar (Zemin Kat, 1. Kat), odalar ve Ana Pano oluşturulur; güç kaynağı ve aktüatörler panoya, anahtar ve sensörler odalara katalogdan eklenir. (4) Birlikte çalışacak cihazlar aynı 'Grup Adresi' verilerek ilişkilendirilir (bir projede en fazla 32.768 grup adresi; en az iki cihaza atanır). Grup adresi '/' ile ayrılan üç düzeylidir: Ana grup (0–15 arası 16 adres; ör. Merkezi, Zemin Kat, 1. Kat), Orta grup (0–7 arası 8 adres; ör. Aydınlatma, Karartma, Perde, Fan-Coil) ve Alt grup (0–255 arası 256 adres; ör. Oda 1 Aydınlatma Armatürü 1). Örneğin '2/0/0' adresi 1. Kat (2) / Aydınlatma (0) / Oda 1 Armatür 1 (0) demektir ve hem ilgili otomasyon anahtarının kanalına hem aktüatörün A kanalına sürükle-bırakla atanır. (5) 'Parametreler' sekmesinden cihaz davranışları ayarlanır. (6) 'Hepsini İndir' seçilip fiziksel cihaz üzerindeki programlama düğmesine basılarak (LED yanar) program cihazlara yüklenir ve sistem devreye alınır.",
+      "bulletPoints": [
+        "Tüm KNX logolu cihazlar ETS (ETS5) yazılımıyla programlanır; demo sürümü 5 cihaza kadar destekler.",
+        "ETS5 topoloji/ortam kodları: TP (çift bükümlü kablo), PL (güç hattı), RF (radyo frekansı), IP (Ethernet).",
+        "Birlikte çalışacak cihazlar aynı grup adresiyle ilişkilendirilir (en fazla 32.768 grup adresi, en az 2 cihaza verilir).",
+        "Grup adresi yapısı: Ana Grup (0–15) / Orta Grup (0–7) / Alt Grup (0–255) — örneğin 2/0/0.",
+        "Program indirilirken 'Hepsini İndir' komutunun ardından fiziksel KNX cihazındaki programlama düğmesine basılır."
+      ],
+      "examTip": "Fiziksel adres (noktalı: Alan.Hat.Cihaz → 1.2.27) ile Grup adresi (eğik çizgili: Ana/Orta/Alt → 2/0/0) arasındaki farkı ve ETS5 ortam kısaltmalarını (TP, PL, RF, IP) mutlaka ayırt edin.",
+      "commonMistakes": [
+        "Fiziksel adres (1.2.27) ile grup adresini (2/0/0) karıştırmak (fiziksel adres cihazın topolojideki yerini belirtir ve tektir; grup adresi cihazları işlevsel olarak birbirine bağlar ve en az iki cihaza verilir).",
+        "ETS5'te 'Hepsini İndir' dedikten sonra cihazın fiziksel programlama butonuna basmayı unutmak (fiziksel adres yüklenirken cihazın programlama moduna alınması gerekir)."
+      ],
+      "realWorldExample": "Atölye panosunda 30 V 160 mA güç kaynağı, 4 kanallı aç/kapa aktüatör, 3 otomasyon anahtarı ve KNX USB arayüzü bağlandıktan sonra ETS5'te 1/0/0 grup adresi hem 1. anahtar kanalına hem aktüatörün A kanalına sürüklenip program indirildiğinde anahtar 1. armatürü kontrol eder.",
+      "textDiagram": "  Fiziksel Adres (Tekil Konum)   :  Alan . Hat . Cihaz   -->  1.2.27\n  Grup Adresi (Islevsel Bag)     :  Ana  / Orta / Alt    -->  2/0/0\n                                    (0-15) (0-7) (0-255)\n\n  [Otomasyon Anahtari (1.1.2)] ---(Grup Adresi: 1/0/0)---> [Aktuator Kanal A (1.1.1)]\n                                                                    |\n                                                              [Oda 1 Armatur 1]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Protokol",
+      "definition": "Otomasyon cihazlarının birbirleriyle hatasız haberleşebilmesi için veri formatlarını ve iletişim zamanlamasını düzenleyen kurallar dizisi."
+    },
+    {
+      "term": "KNX",
+      "definition": "EHS, BatiBUS ve EIB standartlarının birleştirilmesiyle oluşturulmuş, marka bağımsız, açık kaynaklı uluslararası akıllı bina otomasyon protokolü."
+    },
+    {
+      "term": "DALI (EN 62386)",
+      "definition": "Tek bir kontrol modülüyle 64 adreslenebilir balast ve 16 grubun açma-kapama, karartma ve arıza izlemesini sağlayan dijital aydınlatma protokolü."
+    },
+    {
+      "term": "Gateway (Ağ Geçidi)",
+      "definition": "KNX ile DALI, Modbus veya VRF/VRV gibi iki farklı haberleşme protokolüne sahip cihazların birbiriyle veri alışverişi yapmasını sağlayan modül."
+    },
+    {
+      "term": "Aktüatör (Sürücü)",
+      "definition": "Sensörlerden gelen komutlara göre aydınlatma armatürü, perde-panjur motoru veya fan-coil vanası gibi yükleri fiziksel olarak süren çıkış modülü."
+    },
+    {
+      "term": "SMI (Standard Motor Interface)",
+      "definition": "Tek bir hattan 16 adede kadar perde-panjur motorunu paralel olarak kontrol edebilen ve konum bilgisi alabilen motor arayüz protokolü."
+    },
+    {
+      "term": "ETS5",
+      "definition": "KNX organizasyonu tarafından sağlanan, farklı markalardaki tüm KNX logolu cihazların projelendirildiği, grup adresleriyle ilişkilendirildiği ve programlandığı yazılım."
+    },
+    {
+      "term": "Grup Adresi",
+      "definition": "ETS5'te birbirleriyle birlikte çalışacak sensör ve aktüatör kanallarını ilişkilendirmek için 'Ana/Orta/Alt' (ör. 2/0/0) biçiminde atanan ortak haberleşme adresi."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "fc-1",
+      "front": "KNX topolojisinde bir hatta en fazla kaç cihaz, bir alanda kaç hat ve bir omurgada kaç alan bulunabilir?",
+      "back": "Bir hatta en fazla 64 cihaz (alt-ağ adresleme 1–255), bir alanda 15 hat (hat bağlayıcı ile) ve bir omurgada 15 alan (alan bağlayıcı ile) bulunabilir.",
+      "category": "KNX Topoloji"
+    },
+    {
+      "id": "fc-2",
+      "front": "KNX BUS hattının 4 temel mesafe sınırı nedir?",
+      "back": "Güç kaynağı–cihaz arası ≤ 350 m, iki cihaz arası ≤ 700 m, bir hattaki toplam kablo uzunluğu ≤ 1000 m ve iki güç kaynağı arası ≥ 200 m olmalıdır.",
+      "category": "KNX Topoloji"
+    },
+    {
+      "id": "fc-3",
+      "front": "Fiziksel adres (1.2.27) ile Grup adresi (2/0/0) arasındaki fark nedir?",
+      "back": "Fiziksel adres (Alan.Hat.Cihaz) her cihaz için topolojide tektir; Grup adresi (Ana/Orta/Alt) birlikte çalışacak en az iki cihaz kanalını işlevsel olarak birbirine bağlar.",
+      "category": "Programlama"
+    },
+    {
+      "id": "fc-4",
+      "front": "Hangi iklimlendirme sistemleri aynı anda sadece ısıtma ya da soğutma yapabilir, hangileri eş zamanlı yapabilir?",
+      "back": "İki borulu fan-coil ve iki borulu VRF yalnızca ısıtma VEYA soğutma yapabilir; dört borulu fan-coil ve üç borulu VRF ise eş zamanlı ısıtma VE soğutma yapabilir.",
+      "category": "İklimlendirme"
+    },
+    {
+      "id": "fc-5",
+      "front": "KNX güç kaynağı kapasitesi nasıl hesaplanır? 45 adet KNX cihazı için hangi standart güç kaynağı seçilir?",
+      "back": "Her KNX cihazı yaklaşık 10 mA akım çeker; 45 × 10 = 450 mA gerekir. Standart değerler (160, 320, 640 mA) arasından 640 mA güç kaynağı seçilir.",
+      "category": "Donanım Seçimi"
+    },
+    {
+      "id": "fc-6",
+      "front": "Perde-panjur aktüatörünün standart aç/kapa aktüatöründen temel farkı nedir?",
+      "back": "Perde-panjur motorunun yanmasını önlemek için aşağı ve yukarı yön uçlarına aynı anda faz verilmesini engelleyen elektriksel/yazılımsal kilitleme korumasına sahiptir.",
+      "category": "Donanım"
+    },
+    {
+      "id": "fc-7",
+      "front": "Akıllı ev güvenlik sistemlerinde sensör ve buton kontaklarına neden sonlandırma direnci bağlanır?",
+      "back": "Hattın en uç noktasına paralel bağlanan sonlandırma direnci sayesinde güvenlik kablosunda kopma veya kısa devre sabotajı olup olmadığı sürekli denetlenir.",
+      "category": "Güvenlik"
+    }
+  ],
+  "trueFalse": [
+    {
+      "id": "tf-1",
+      "statement": "M-Bus protokolü elektrik, su, doğal gaz sayaçları ve ısıölçerlerin değerlerini uzaktan okumak için geliştirilmiştir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. M-Bus (Meter-Bus, EN 13757), tüketim sayaçlarının iki telli kabloyla veya kablosuz olarak uzaktan okunması için geliştirilmiş Avrupa standardıdır."
+    },
+    {
+      "id": "tf-2",
+      "statement": "SMI protokolü perde-panjur motorlarını tek hattan paralel olarak (16 adede kadar) kontrol etmek için geliştirilmiştir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. SMI (Standard Motor Interface), 16 adede kadar perde-panjur motorunu paralel bağlayarak kontrol etmeyi ve konum bilgisi almayı sağlar."
+    },
+    {
+      "id": "tf-3",
+      "statement": "Aktüatörler, ortamdaki fiziksel değişimleri algılayarak otomasyon sistemine bildiren elemanlardır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Ortamdaki fiziksel değişimleri algılayıp sisteme aktaran elemanlar sensörlerdir; aktüatörler (sürücüler) aydınlatma, motor ve vana gibi alıcıları kontrol eder."
+    },
+    {
+      "id": "tf-4",
+      "statement": "Ağ geçitleri (gateway), iki farklı haberleşme protokolüne sahip cihazların birbiriyle haberleşmesini sağlamak için kullanılır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Örneğin KNX sisteminin DALI aydınlatma veya VRF/VRV iklimlendirme sistemleriyle haberleşmesi gateway modülleriyle sağlanır."
+    },
+    {
+      "id": "tf-5",
+      "statement": "Akıllı ev sistemleri ile enerji tüketimleri, çalışma süreleri ve sistemde oluşan arızalar izlenip raporlanabilir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. KNX ve DALI gibi sistemler üzerinden cihazların çalışma durumu, tüketimi ve arıza bilgileri merkezî olarak izlenebilir."
+    },
+    {
+      "id": "tf-6",
+      "statement": "KNX veri yolu (BUS) kablolamasında güvenilirliği artırmak için hattın başı ile sonu birleştirilerek kapalı bir döngü oluşturulmalıdır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. KNX BUS kurallarına göre veri yolu içerisinde kesinlikle kapalı döngü (ring) oluşturulmamalıdır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "id": "fb-1",
+      "prompt": "KNX sisteminde bir hatta en fazla ____ cihaz bağlanabilir.",
+      "answer": "64",
+      "acceptableAnswers": [
+        "64",
+        "altmış dört"
+      ],
+      "hint": "DALI'deki maksimum balast sayısıyla aynı olan 2⁶ değeri"
+    },
+    {
+      "id": "fb-2",
+      "prompt": "KNX sisteminde 15 adet hat, hat bağlayıcılarla birleştirilerek bir ____ oluşturulur.",
+      "answer": "alan",
+      "acceptableAnswers": [
+        "alan",
+        "Alan"
+      ],
+      "hint": "Fiziksel adresteki ilk rakamın temsil ettiği topoloji düzeyi"
+    },
+    {
+      "id": "fb-3",
+      "prompt": "KNX topolojisinde en fazla ____ adet alan bir omurga (backbone) üzerinden birleştirilebilir.",
+      "answer": "15",
+      "acceptableAnswers": [
+        "15",
+        "on beş"
+      ],
+      "hint": "Bir alandaki maksimum hat sayısıyla aynı değer"
+    },
+    {
+      "id": "fb-4",
+      "prompt": "Otomasyon sisteminde birbirleriyle çalışacak cihaz kanallarına aynı ____ verilerek cihazlar birbirleriyle ilişkilendirilir.",
+      "answer": "grup adresi",
+      "acceptableAnswers": [
+        "grup adresi",
+        "Grup adresi"
+      ],
+      "hint": "ETS5'te Ana/Orta/Alt (ör. 2/0/0) biçiminde tanımlanan adres"
+    },
+    {
+      "id": "fb-5",
+      "prompt": "ETS5'te grup adresleri oluşturulurken ____ grup, orta grup ve alt grup olmak üzere üç düzey oluşturulur.",
+      "answer": "ana",
+      "acceptableAnswers": [
+        "ana",
+        "Ana"
+      ],
+      "hint": "0 ile 15 arasında 16 farklı değer alabilen en üst grup düzeyi"
+    },
+    {
+      "id": "fb-6",
+      "prompt": "Akıllı ev sisteminde tüm KNX logolu ürünlerin programlanması ve devreye alınması için ____ yazılımı kullanılır.",
+      "answer": "ETS5",
+      "acceptableAnswers": [
+        "ETS5",
+        "ETS",
+        "ets5",
+        "ets"
+      ],
+      "hint": "KNX organizasyonu tarafından sağlanan mühendislik programı"
+    }
+  ],
+  "matchingPairs": [
+    {
+      "id": "mp-1",
+      "left": "DALI protokolü",
+      "right": "64 adreslenebilir balast ve 16 grupla dijital aydınlatma kontrolü"
+    },
+    {
+      "id": "mp-2",
+      "left": "M-Bus protokolü",
+      "right": "Elektrik, su, doğal gaz ve ısı sayaçlarının uzaktan okunması"
+    },
+    {
+      "id": "mp-3",
+      "left": "SMI protokolü",
+      "right": "Tek hattan 16 adede kadar perde-panjur motorunun kontrolü"
+    },
+    {
+      "id": "mp-4",
+      "left": "EnOcean / ZigBee / Z-Wave",
+      "right": "Kablosuz bina otomasyonu haberleşme protokolleri"
+    },
+    {
+      "id": "mp-5",
+      "left": "IP/Router modülü",
+      "right": "Akıllı ev sistemine internet ve mobil cihazlarla uzaktan erişim sağlar"
+    },
+    {
+      "id": "mp-6",
+      "left": "Dijital giriş modülü",
+      "right": "Klasik mekanik anahtar veya kuru kontak sensörleri KNX hattına bağlar"
+    }
+  ],
+  "quickCheck": [
+    {
+      "id": "qc-1",
+      "question": "Aşağıdakilerden hangilerinin tamamı kablosuz haberleşme protokolüdür?",
+      "options": [
+        "EnOcean, ZigBee ve Z-Wave",
+        "DALI, Modbus ve SMI",
+        "M-Bus, BACnet ve 1-Wire",
+        "KNX TP, SMI LoVo ve RS485"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tablo 5.1'e göre EnOcean (düşük güçlü kablosuz), ZigBee (IEEE 802.15.4) ve Z-Wave (~900 MHz RF) üçü de kablosuz bina otomasyon protokolüdür."
+    },
+    {
+      "id": "qc-2",
+      "question": "Aşağıdaki protokol çiftlerinden hangisi özellikle aydınlatma sistemlerinin kontrolü için geliştirilmiştir?",
+      "options": [
+        "M-Bus ve SMI",
+        "DALI ve DyNet",
+        "Modbus ve M-Bus",
+        "BACnet ve SMI LoVo"
+      ],
+      "correctIndex": 1,
+      "explanation": "DALI (EN 62386) ve DyNet aydınlatma kontrol sistemleri için geliştirilmiş protokollerdir; M-Bus sayaç okuma, SMI ise perde-panjur motor kontrolü içindir."
+    },
+    {
+      "id": "qc-3",
+      "question": "KNX protokolünde aşağıdaki veri iletim ortamlarından hangileri desteklenir?",
+      "options": [
+        "Yalnızca çift bükümlü kablo (TP)",
+        "Yalnızca Ethernet (IP) ve radyo frekansı (RF)",
+        "Çift bükümlü kablo (TP), güç kabloları (PL), radyo frekansı (RF) ve Ethernet (IP) hepsi",
+        "Yalnızca kızılötesi (IR) ve RS232"
+      ],
+      "correctIndex": 2,
+      "explanation": "KNX en yaygın olarak çift bükümlü kablo (TP) kullansa da güç kabloları (PL/X10), radyo frekansı (RF), kızılötesi (IR) ve Ethernet/IP ortamlarının tamamını destekler."
+    },
+    {
+      "id": "qc-4",
+      "question": "KNX topolojisinde en küçük tesisat birimi aşağıdakilerden hangisidir?",
+      "options": [
+        "Alan",
+        "Hat",
+        "Omurga",
+        "Sorti"
+      ],
+      "correctIndex": 1,
+      "explanation": "KNX topolojisinin en küçük birimi 'hat'tır; bir hatta en fazla 64 cihaz bağlanır, 15 hat bir alanı, 15 alan bir omurgayı oluşturur."
+    },
+    {
+      "id": "qc-5",
+      "question": "Aşağıdaki iklimlendirme sistemlerinden hangileri aynı anda yalnızca ısıtma ya da yalnızca soğutma yapabilir?",
+      "options": [
+        "İki borulu fan-coil sistemi ve iki borulu VRF sistemi",
+        "Dört borulu fan-coil sistemi ve üç borulu VRF sistemi",
+        "İki borulu fan-coil sistemi ve üç borulu VRF sistemi",
+        "Dört borulu fan-coil sistemi ve iki borulu VRF sistemi"
+      ],
+      "correctIndex": 0,
+      "explanation": "İki borulu fan-coil ve iki borulu VRF sistemleri aynı anda ya ısıtma ya da soğutma yapabilir. Dört borulu fan-coil ve üç borulu VRF sistemleri ise farklı odalarda eş zamanlı ısıtma ve soğutma sağlayabilir."
+    },
+    {
+      "id": "qc-6",
+      "question": "35 adet KNX cihazının bulunduğu bir hatta her cihaz ortalama 10 mA akım çektiğine göre standart değerler arasından hangi güç kaynağı seçilmelidir?",
+      "options": [
+        "160 mA",
+        "320 mA",
+        "640 mA",
+        "50 mA"
+      ],
+      "correctIndex": 2,
+      "explanation": "Toplam akım ihtiyacı 35 × 10 mA = 350 mA'dir. 320 mA güç kaynağı yetersiz kalacağından standart KNX güç kaynakları (160, 320, 640 mA) arasından 640 mA seçilmelidir."
+    },
+    {
+      "id": "qc-7",
+      "question": "ETS5 yazılımında '1.2.27' olarak tanımlanan adres ile '2/0/0' olarak tanımlanan adres sırasıyla neyi ifade eder?",
+      "options": [
+        "Grup adresi – Fiziksel adres",
+        "Fiziksel adres (1. alan, 2. hat, 27. cihaz) – Grup adresi (Ana:2 / Orta:0 / Alt:0)",
+        "IP adresi – MAC adresi",
+        "Sigorta akımı – Kablo kesiti"
+      ],
+      "correctIndex": 1,
+      "explanation": "KNX'te noktayla ayrılan 'Alan.Hat.Cihaz' (1.2.27) cihazın benzersiz fiziksel adresini; eğik çizgiyle ayrılan 'Ana/Orta/Alt' (2/0/0) ise cihaz kanallarını ilişkilendiren grup adresini gösterir."
+    }
+  ],
+  "ordering": [
+    {
+      "id": "ord-1",
+      "prompt": "ETS5 yazılımında yeni bir KNX akıllı ev projesinin oluşturulup cihazlara indirilme sırasını belirleyiniz.",
+      "items": [
+        "Kullanılacak KNX cihazlarının üretici veri tabanı kataloglarını 'Kataloglar → İçe Aktar' ile ETS5'e yüklemek",
+        "'Genel Bakış' sekmesinden yeni proje oluşturup iletişim ortamını (TP, PL, RF veya IP) seçmek",
+        "'Binalar' panelinden Ana Bina, katlar, odalar ve Ana Pano yapısını oluşturup cihazları eklemek",
+        "'Grup Adresleri' panelinde Ana/Orta/Alt grup adreslerini oluşturup birlikte çalışacak sensör ve aktüatör kanallarına sürükle-bırakla atamak",
+        "Cihaz parametrelerini ayarlayıp 'Hepsini İndir' komutuyla cihaz üzerindeki programlama düğmesine basarak yazılımı yüklemek"
+      ]
+    },
+    {
+      "id": "ord-2",
+      "prompt": "Akıllı ev tesisatı projelendirme sürecinde hazırlanan katman ve şemaların mantıksal sırasını belirleyiniz.",
+      "items": [
+        "Mimari plan üzerinde semboller tablosu ile Priz ve Anahtar Yerleşim Planını ölçülendirerek çizmek",
+        "Aydınlatma Planı ile Panjur ve VRF/Fan-Coil Planında tüm linye numaralarını belirlemek",
+        "Otomasyon Planında cihazların fiziksel adreslerini ve KNX veri kablosu güzergâhlarını göstermek",
+        "Kanal ve Boru Planında veri ve kuvvet kablolarını ayrı borularla projelendirmek",
+        "Otomasyon Tek Hat Şeması, Kuvvet Tek Hat Planı (KAR/AOS) ve ölçekli Pano Ön Görünüşünü tamamlamak"
+      ]
+    }
+  ],
+  "caseStudies": [
+    {
+      "id": "cs-1",
+      "title": "KNX BUS Hattı Haberleşme Arızası ve Topoloji Hatası",
+      "scenario": "Yeni kurulan bir akıllı ofis katında 42 adet KNX cihazı tek bir hatta bağlanmıştır. Teknisyen panoya 320 mA güç kaynağı takmış ve 'bir yerden kablo koparsa diğer taraftan beslensin' düşüncesiyle yeşil 2×2×0,8 mm² KNX kablosunun son ucunu tekrar panodaki güç kaynağı klemensine bağlayarak kapalı halka (döngü) yapmıştır. Devreye alma sırasında ETS5 cihazları kararlı görememektedir.",
+      "question": "Bu kurulumdaki iki kritik KNX kuralı ihlali nedir ve nasıl düzeltilmelidir?",
+      "options": [
+        "Kırmızı-siyah yerine sarı-beyaz teller bağlanmalıdır",
+        "42 cihaz yaklaşık 420 mA çektiğinden 320 mA yerine 640 mA güç kaynağı takılmalı ve KNX BUS hattındaki kapalı döngü (ring) kesinlikle açılarak doğrusal/ağaç topolojiye dönülmelidir",
+        "Her cihazın yanına 230 V transformatör konulmalıdır",
+        "Cihaz sayısı 64'e tamamlanmadan KNX çalışmaz"
+      ],
+      "correctIndex": 1,
+      "explanation": "42 × 10 mA = 420 mA akım ihtiyacı 320 mA güç kaynağını aşırı yükler; 640 mA güç kaynağı kullanılmalıdır. Ayrıca KNX BUS kurallarına göre veri yolunda kapalı döngü (ring) oluşturulması sinyal yansıması ve çarpışmasına yol açarak haberleşmeyi bozar; döngü mutlaka açılmalıdır."
+    },
+    {
+      "id": "cs-2",
+      "title": "Mevsim Geçişlerinde Otel İklimlendirme ve Aydınlatma Verimliliği",
+      "scenario": "Güneş gören güney cepheli ve gölgede kalan kuzey cepheli odalara sahip 60 odalı bir otelde, bahar aylarında güney odaların soğutma, kuzey odaların ise aynı anda ısıtma talep ettiği görülmektedir. Ayrıca otel koridorlarındaki 50 adet LED armatürün gün ışığına göre karartılması ve arızalı lambaların resepsiyona bildirilmesi istenmektedir.",
+      "question": "Bu otel için en uygun iklimlendirme ve aydınlatma otomasyonu mimarisi hangisidir?",
+      "options": [
+        "İki borulu fan-coil ve klasik mekanik komütatör anahtarlar",
+        "Eş zamanlı ısıtma-soğutma için dört borulu fan-coil (veya üç borulu VRF/VRV) sistemi, oda kontrol modülleri ve koridor LED'leri için KNX–DALI ağ geçidi (50 ≤ 64 balast, karartma ve arıza raporlama)",
+        "İki borulu VRF ve yalnızca M-Bus sayaç modülü",
+        "Klasik aç/kapa omik aktüatör ve iki borulu fan-coil"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aynı anda farklı odalarda ısıtma ve soğutma yapabilmek için dört borulu fan-coil veya üç borulu VRF/VRV zorunludur. Koridordaki 50 LED armatür tek bir DALI hattının 64 balast kapasitesi içine sığar; KNX–DALI ağ geçidi ile hem ışık sensörüne bağlı karartma hem de lamba arıza/ömür raporlaması sağlanır."
+    }
+  ]
+}

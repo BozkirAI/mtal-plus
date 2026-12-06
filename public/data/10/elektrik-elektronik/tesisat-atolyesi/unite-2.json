@@ -1,0 +1,477 @@
+{
+  "id": "10-elektrik-elektronik-tesisat-atolyesi-u2",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Tesisat Atölyesi",
+  "subjectSlug": "tesisat-atolyesi",
+  "unitNumber": 2,
+  "title": "Boru, Kanal ve Taşıyıcı Tesisatlar",
+  "sourceBook": {
+    "title": "Tesisat Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TESİSAT ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "47-78",
+    "chapter": "2. Öğrenme Birimi"
+  },
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "id": "sc-1",
+      "heading": "Sıva Üstü Tesisat Elemanları: Kanallar, Dönüş Parçaları ve Separatör",
+      "coreIdea": "Sıva üstü tesisat, kabloları dış etkenlerden ve elektrik çarpmasından koruyan PVC/metal kanallar, dönüş elemanları, borular ve kroşelerle yapıya zarar vermeden ve sonradan kolayca müdahale edilebilecek biçimde döşenir.",
+      "detailedExplanation": "Kablo kanalı veya kroşe yardımıyla sıva üzerinden döşenen tesisata sıva üstü tesisat denir. Maliyeti düşük, yapıya zarar vermeyen ve gerektiğinde ekleme-bakım yapılabilen bu yöntemde mümkünse zayıf akım (telefon, TV, güvenlik) tercih edilir; kuvvetli akım çekilecekse canlıların kolayca ulaşamayacağı yüksekliğe monte edilir. Kullanılan başlıca kanal türleri düz kanal, yapışkanlı kanal, delikli pano kanalı, balık sırtı zemin kanalı, trunking kablo kanalı, süpürgelik kanalı, hareketli kablo taşıyıcı, tel örgü kablo kanalı ve enerji odası ile kablo bacalarında dikey kullanılan (kabloların plastik kablo bağıyla sabitlendiği) kablo merdivenidir. Fiziksel köşelerde kabloların açıkta kalmaması için PVC iç/dış sabit veya hareketli köşe, L köşe ile metal 90° dönüş, T dönüş, dörtlü dönüş, iç/dış bükey ve dikey T dönüş elemanları kullanılır. Yatay, dikey ve yükseklik seviye değiştirme elemanları, redüksiyonlar, kanal sonlandırıcılar ve tek kanal içinde kuvvetli akım ile zayıf akım/veri kablolarını ayrı bölmelerde tutarak elektromanyetik girişimi önleyen separatörler sistemin modüler parçalarıdır. Kanal tavalarının tavana montajında her 1,5 metrede en az 1 sabitleme elemanı (tij, askı aparatı, tavan profili ve çelik dübel) kullanılır. Örneğin 12 m uzunluğunda tavana asılacak bir metal kablo kanalı için 12 / 1,5 + 1 = 9 adet tavan askı konsolu planlanır; kablo sayısı ve üretici katalog ağırlığına göre kanal genişliği, kenar yüksekliği ve et kalınlığı seçilir.",
+      "bulletPoints": [
+        "Sıva üstü tesisat yapıya zarar vermez, bakım ve ekleme kolaydır; kuvvetli akım ulaşamayacak yüksekliğe döşenir.",
+        "Kablo merdiveni enerji odası ve kablo bacalarında dikey kullanılır, kablolar plastik kablo bağıyla sabitlenir.",
+        "Separatör aynı kanal içinde kuvvetli akım ile zayıf akım/data kablolarını ayrı bölmelerde tutarak paraziti önler.",
+        "Tavana asılan metal kanal tavalarında her 1,5 metre için 1 adet sabitleme/askı elemanı kullanılır.",
+        "Kanal uçlarındaki açıklıklar mutlaka kanal sonlandırıcı parça ile kapatılır."
+      ],
+      "examTip": "Separatörün görevi (zayıf/kuvvetli akımı ayırmak), tavan askı aralığı (1,5 m'de 1 adet), kablo merdiveninin kullanım yeri (enerji odası/kablo bacası) ve kanal sonlandırıcı sınavlarda doğrudan sorulur.",
+      "commonMistakes": [
+        "Aynı metal veya PVC kanal içinde 230 V enerji kablosu ile CAT 6 data kablosunu separatörsüz yan yana yatırmak (elektromanyetik girişim veri iletişimini bozar).",
+        "Sıva üstü kanal için duvara delik açarken mevcut sıva altı hatlarını kontrol etmemek (duvar kablo dedektörü kullanılmadan delmek kısa devre ve çarpılma riski doğurur)."
+      ],
+      "realWorldExample": "Bir bilgisayar laboratuvarında duvar boyunca 50×100 mm PVC trunking kanal lazer hizalama cihazıyla düz biçimde monte edilir; kanal ortasına separatör takılarak alt bölmeden 3×2,5 mm² NVV priz hattı, üst bölmeden CAT 6 data ve telefon hatları çekilip 45×45 mm modüler prizler takılır.",
+      "textDiagram": "  Tavan (Celik Dubel + Tij + Aski Aparati - Her 1,5 m'de 1 adet)\n    |                                         |\n  [======= Metal Kablo Kanali (Tava) =======]---> [90° Donus]\n  Kesit Gorunumu:\n  +---------------------+---------------------+\n  | Kuvvetli Akim       | Zayif Akim / Data   |\n  | (3x2,5 mm2 NVV)     | (CAT 6 / Telefon)   |\n  +---------------------+---------------------+\n                        ^\n                    Separator"
+    },
+    {
+      "id": "sc-2",
+      "heading": "Buat, Kasa, Kroşe, Dübel Montajı ve RJ11/RJ45 Konnektör Bağlantısı",
+      "coreIdea": "İç Tesisat Yönetmeliği gereği bütün kablo ekleri buat içinde yapılır; kroşe mesafeleri, dübel-matkap çap uyumu ve T568A/B konnektör standartlarına uyulması tesisatın mekanik ve elektriksel güvenliğini sağlar.",
+      "detailedExplanation": "Elektrik tesisatında iletkenlerin birbirine eklendiği kutuya buat, priz ve anahtarların sabitlendiği kutuya ise kasa denir. İç Tesisat Yönetmeliği'ne göre bütün eklerin buat içinde yapılması zorunludur; boru veya kasa içinde ek yapılmaz ve kasadan kasaya geçiş yerine buattan kasaya tesisat çekilir. Nemli ortamlar için kare/dairesel antigron buatlar, dış mekânlar için hava şartlarına dayanıklı (ancak darbeye duyarlı) harici tip alüminyum buatlar kullanılır. Kabloları duvara sabitleyen kroşeler kablo kesitine uygun seçilir (beton çivili, antigron, ray, yapışkanlı pano, vidalı, dübelli, cımbız, baston, boru kroşesi). Yatay döşenen kroşelerde çivi aşağıya bakacak şekilde çakılır ve kroşe aralığı 30–60 cm olur; dikey döşenen kroşelerde çiviler sağlı-sollu çakılır ve aralık 40–60 cm tutulur. Kroşeler buat ve kasaya en fazla 10 cm mesafede olmalıdır. Sabitlemede kullanılan dübellerin (plastik, çakmalı çelik, roket, tuğla boşluk, alçıpan, gaz beton) çapı matkap ucu çapıyla eşit seçilir, matkap derinlik stoperiyle dübel boyu kadar darbeli modda delinir ve delik içi temizlendikten sonra dübel yerleştirilir. PVC kanal üzerine monte edilen data (RJ45) ve telefon (RJ11) prizlerinde CAT 6 kablonun dış kılıfı 4–5 cm (telefonda 2–3 cm) soyulur, teller T568A veya T568B renk düzenine göre konnektör yuvalarına krone bıçağıyla çakılır, fazlalıklar kesilip kapak kilitlenir ve çekme testiyle sağlamlığı doğrulanır.",
+      "bulletPoints": [
+        "Bütün kablo ekleri buat içinde yapılır; boru veya kasa içinde ek yapılmaz ve kasadan kasaya bağlantı çekilmez.",
+        "Yatay kroşelerde çivi aşağı bakar (30–60 cm aralık), dikey kroşelerde sağlı-sollu çakılır (40–60 cm aralık).",
+        "Kroşeler buat ve kasalara en fazla 10 cm uzaklıkta sabitlenir; nemli ortamlarda antigron kroşe kullanılır.",
+        "Dübel çapı ile matkap ucu çapı eşit olmalı, delik derinlik stoperiyle açılıp tozu temizlenmelidir.",
+        "Sıva üstü kanal prizlerinde RJ45 (T568A/B) ve RJ11 bağlantıları krone bıçağı ile yapılıp çekme testi uygulanır."
+      ],
+      "examTip": "Kroşe mesafelerini (yatay 30–60 cm çivi aşağı, dikey 40–60 cm sağlı-sollu, buat/kasaya ≤10 cm), buat–kasa farkını ve dübel–matkap çap eşitliğini ezberleyin.",
+      "commonMistakes": [
+        "8 mm dübel için 10 mm matkap ucuyla delik açmak (dübel delikte boşa döner ve konsolu taşımaz).",
+        "Yatay kabloda kroşe çivisini yukarıdan aşağı değil de kablonun üstüne çakmak (kablonun ağırlığı zamanla kroşeyi aşağı çekip gevşetir)."
+      ],
+      "realWorldExample": "Bir bodrum deposunda antigron NYM (NVV) kabloyla sıva üstü priz hattı çekilirken nemli ortam nedeniyle antigron buat ve antigron kroşeler seçilir; buattan 8 cm uzaktan başlayarak yatayda 45 cm aralıkla çivisi aşağı bakacak şekilde montaj tamamlanır.",
+      "textDiagram": "  Yatay Krose (30-60 cm)         Dikey Krose (40-60 cm)\n  ======================         |\n  [Buat]<=10cm (civi asagi)      o (sol)  | (sag) o\n                 |               |\n                 v               | <=10cm\n              (tutar)          [Kasa]\n\n  Matkap Ucu Capi = Dubel Capi  |  Derinlik = Dubel Boyu (Stoper ile)"
+    },
+    {
+      "id": "sc-3",
+      "heading": "Yer Döşeme Altı Tesisatları: Şap Altı ve Yükseltilmiş Döşeme",
+      "coreIdea": "Ofis, hastane, toplantı salonu ve AVM'lerde kullanılan yer döşeme altı tesisatları şap altı ve yükseltilmiş döşeme olarak ikiye ayrılır; kablo karmaşasını gizler, antistatik ve halojensiz yapıyla güvenlik sağlar.",
+      "detailedExplanation": "Yer döşeme altı elektrik tesisatları özellikle açık ofis, toplantı salonu, hastane ve alışveriş merkezlerinde zeminin ortasındaki çalışma masalarına temiz biçimde enerji, data ve telefon ulaştırmak için uygulanır. İki ana türü vardır: (1) Şap altı tesisat: Betonarme zemin üzerine şap dökülmeden önce metal/PVC kanallar ve şap altı çıkış buatları yerleştirilip seviye ayar elemanlarıyla hizalanır, ardından şap dökülür ve çıkış buatlarının içine çıkış (priz) kutuları monte edilir. (2) Yükseltilmiş döşeme altı tesisat: Mevcut zemin üzerine ayaklar/yükseltme elemanları yardımıyla ikinci bir sökülebilir panel zemin oluşturulur; alttaki boşluktan boru, kanal veya busbar geçirilir ve buat çıkış kutusuna gerek kalmadan panellerden doğrudan priz kutuları çıkarılır. Yükseltilmiş döşeme; şap altına göre kurulum maliyeti daha uygun, sonradan bakım/arıza müdahalesi çok daha kolay ve ofis yerleşim değişikliklerine hızla adapte olabilen bir sistemdir. Her iki sistemin avantajları; görüntü kirliliğini ve kablo karışıklığını ortadan kaldırması, hızlı montajı, antistatik plakaların statik elektrik birikimini önlemesi ve kauçuk yapılı plakaların yangına dayanım sağlamasıdır. Panel üst yüzeyleri antistatik PVC, laminat, granit, seramik, halı, kauçuk, beton özlü veya enkapsül (galvaniz) malzemeden üretilir. Çıkış kutularında 2'li, 3'lü ve 4'lü modüler priz kasaları kullanılarak dikey dizilimde 8, 12 veya 16; yatay dizilimde 12, 18 veya 24 adet priz (şebeke, USB, HDMI, VGA, data, telefon) ile sigorta/kaçak akım rölesi yerleştirilebilir. Kabloları zeminden masaya estetik taşıyan omurga kanalı, bürotik priz blokları, kablo düzenleyici ve çıkış penceresi tamamlayıcı elemanlardır.",
+      "bulletPoints": [
+        "Döşeme altı tesisat şap altı ve yükseltilmiş döşeme altı olmak üzere ikiye ayrılır; ofis, hastane ve AVM'lerde yaygındır.",
+        "Yükseltilmiş döşeme, şap altına göre daha esnek, bakımı daha kolay ve yer değişikliklerine uyumludur.",
+        "Çıkış buatı yalnızca şap altı tesisatta kullanılır; yükseltilmiş döşemede buat çıkış kutusuna gerek yoktur.",
+        "Modüler priz kasalarıyla dikey 8/12/16, yatay 12/18/24 priz ve sigorta/KAR modülleri konumlandırılabilir.",
+        "Döşeme altı tesisatta halojensiz (halogen-free) alev dayanımlı malzemeler, su geçirmez kapaklar ve kesilen metal kanal uçlarında galvaniz boya kullanılır."
+      ],
+      "examTip": "Şap altı ile yükseltilmiş döşeme farklarını (çıkış buatı sadece şap altında, yükseltilmişte bakım/adaptasyon kolay), panel yüzey malzemelerini (antistatik PVC, granit, halı, beton özlü vb. — çim gibi çeldiricilere dikkat!) ve halogen-free şartını iyi bilin.",
+      "commonMistakes": [
+        "Yükseltilmiş döşeme kanalını yükseltme ayakları yerine doğrudan beton zemine serbest bırakmak (su ve mekanik hasara açık kalır; yükseltme elemanlarına oturtulmalıdır).",
+        "Kesilen galvanizli metal döşeme kanalının kesim kenarını boyamadan bırakmak (korozyon ve paslanma başlar; galvaniz boya ile boyanmalıdır)."
+      ],
+      "realWorldExample": "Yeni bir hastane poliklinik katında yükseltilmiş antistatik PVC kaplı döşeme sistemi kurulur; zemin altında 2 gözlü metal kanalların ayrı bölmelerinden 3×2,5 mm² NVV enerji ve CAT 6 ağ kabloları geçirilip her doktor masasına su geçirmez kapaklı 12'li çıkış kutusu ve omurga kanalıyla bağlantı sağlanır.",
+      "textDiagram": "  +---- Ust Panel (Antistatik PVC / Granit / Hali) ----+\n  |                 [Cikis Priz Kutusu]                |\n  |                   |             |                  |\n  |  [Ayak]    [2 Gozlu Metal Kanal / Busbar]   [Ayak] |\n  +----------------------------------------------------+\n  =================== Beton Zemin ======================\n  Sap Alti: Cikis Buati VAR | Yukseltilmis Doseme: Cikis Buati YOK"
+    },
+    {
+      "id": "sc-4",
+      "heading": "Sıva Altı Tesisat Aşamaları, Malzemeleri ve Boru Çapı Seçimi",
+      "coreIdea": "Sıva altı tesisat, tuğla örümü sonrası sıva öncesi döşenir; beton kısımlarda sert PVC boru ve paspayı, duvarlarda kangal/spiral boru kullanılır ve boru çapı içinden geçecek iletken sayısı ile kesitine göre seçilir.",
+      "detailedExplanation": "Sıva altı tesisatlar binanın kaba inşaatıyla paralel yürür: önce temel demirleri üzerinde temel topraklaması yapılır, kat tabliye ve perde duvar betonları dökülmeden önce kalıp içine sert PVC beton boruları ve beton paspayları yerleştirilerek kolon/linye hatları beton içine alınır. Tuğla duvarlar örüldükten sonra sıva atılmadan önce kasa ve buat yerleri matkap ucuna takılan panç ya da murç-keski-çekiçle, boru kanalları ise tercihen toz tutma hazneli kanal açma makinesiyle açılır. Kasa ve buatlar alçı/harçla sabitlenir, borular yatay ve dikey doğrultuda tel/çivilerle tutturulur ve harç girmemesi için kasa/buat içleri kâğıtla doldurulur. Sıva öncesi kabloların çekilmesi tıkanıklık riskini önler; sıva ve boya bittikten sonra anahtar, priz ve armatür montajı tamamlanır. Boru seçiminde beton baskısına dayanıklı sert PVC boru beton içinde, esnek polietilen kangal boru duvarlarda, kolay bükülen spiral boru ise yalnızca kıvrımı çok olan duvarlarda kullanılır — spiral boru tavan tesisatında kesinlikle kullanılmaz. Yangında alevi iletmeyen ve zehirli gaz çıkarmayan halojensiz borular tercih edilir. Buat türleri norm, tünel ve çoklu bağlantılar için kare buattır; kasa türleri ise norm, mantolamalı duvarlarda dışarı pay bırakılan tespitli geçmeli tünel kasa ve alçıpan kasadır. Tablo 2.1'e göre boru çapı içindeki NV iletken sayısı ve kesitine göre belirlenir: örneğin 1,5 mm² ve 2,5 mm² NV iletkenden 3 adede kadar 14 mm boru yeterliyken 4 adet için 18 mm boru gerekir; 4 mm²'de 2 iletken 14 mm, 3 iletken 18 mm, 4 iletken 26 mm; 6 mm²'de 2 iletken 18 mm, 3–4 iletken 26 mm; 10 mm²'de 2–3 iletken 26 mm, 4 iletken 32 mm boru seçilir.",
+      "bulletPoints": [
+        "Beton kısımlarda sert PVC boru ve beton paspayı, duvarlarda yumuşak kangal (polietilen) boru kullanılır.",
+        "Spiral boru tavan tesisatında kullanılmaz; yalnızca kıvrımın çok olduğu duvar tesisatlarında kullanılabilir.",
+        "Halojensiz (halogen-free) borular yangında alevi iletmez ve etrafa zehirli gaz yaymaz.",
+        "Sıva altı borular mutlaka yatay ve dikey döşenir; çapraz (diyagonal) borulama yapılmaz.",
+        "Boru çapı (14, 18, 26, 32 mm) içinden geçecek iletken kesiti ve sayısına göre Tablo 2.1'den seçilir."
+      ],
+      "examTip": "Duvar borusunun yumuşak (kangal), beton borusunun sert (PVC) olması; spiral borunun tavanda kullanılmaması ve halojensiz boruların yangın güvenliği avantajı mutlaka sorulur.",
+      "commonMistakes": [
+        "Beton tabliye dökümünde yumuşak kangal veya spiral boru kullanmak (betonun ağırlığı boruyu ezer ve kablo çekilemez).",
+        "Duvarda kabloyu kısaltmak için buat ile kasa arasına çapraz (diyagonal) kanal açmak (sonradan duvara çivi/dübel çakılırken kablo delinir; hatlar daima yatay ve dikey olmalıdır)."
+      ],
+      "realWorldExample": "Bir dairenin 4 mm² NV iletkenli üç fazlı ankastre fırın linyesinde (L1, N, PE = 3 iletken) Tablo 2.1'e göre 14 mm yerine 18 mm boru seçilerek kablonun kılavuzla sürtünmeden çekilmesi ve ısınmaması sağlanır.",
+      "textDiagram": "  Tablo 2.1 Ozet (NV Kablo - Boru Nominal Capi mm):\n  +---------------+--------+--------+--------+--------+\n  | Kesit (mm2)   | 1 tel  | 2 tel  | 3 tel  | 4 tel  |\n  +---------------+--------+--------+--------+--------+\n  | 1,5 veya 2,5  |  14    |  14    |  14    |  18    |\n  | 4             |  14    |  14    |  18    |  26    |\n  | 6             |  14    |  18    |  26    |  26    |\n  | 10            |  14    |  26    |  26    |  32    |\n  | 16            |  14    |  26    |  32    |  32    |\n  +---------------+--------+--------+--------+--------+"
+    },
+    {
+      "id": "sc-5",
+      "heading": "İç Tesisat Kuralları, Kılavuzla Kablo Çekimi ve Buat İçi Bağlantılar",
+      "coreIdea": "Sıva altı tesisatta baca, kiriş ve kolonlardan geçilmez; nemli yerlerde antigron elemanlar kullanılır, uzun borulardan kılavuz (susta) ve sıvı sabunla kablo çekilip buat içinde fare kuyruğu eki + klemens ile bağlantı yapılır.",
+      "detailedExplanation": "Elektrik İç Tesisleri Yönetmeliği, sıva altı tesisatın güvenliği için kesin yerleşim ve bağlantı kuralları koyar: (1) Yapıların taşıyıcı kiriş ve kolonlarının zayıflamaması için bu elemanlara kasa ve buat konulmaz. (2) Bacaların duvarları üzerinden kesinlikle herhangi bir elektrik tesisatı geçirilmez (ısı yalıtımı bozar ve yangın riski doğurur). (3) Mutfak, banyo ve balkon gibi nemli alanlarda antigron (etanj) kapaklı elemanlar kullanılır ve bu alanlarda buat bırakılmaz. (4) Anahtar kasaları kapı arkalarına yerleştirilmez; aydınlatma buatları ile priz buatları birbirinden ayrı olur ve buatlar standart yükseklikte (tavandan ~30–40 cm aşağıda, zeminden ~220–240 cm civarında — 200 cm değil) projeye göre konumlandırılır. (5) Çamaşır makinesi, bulaşık makinesi, fırın, kombi ve klima gibi yüksek güç çeken sabit alıcılar için panodan ayrı tek linye çekilir. (6) Uzun hatlarda borudan kablo geçirmek için 15–20 m boyunda kılavuz (susta) kullanılır: önce buattan dağıtım panosuna doğru kılavuza sıvı sabun sürülerek gönderilir, kabloların uçları 5–6 cm soyulup penseyle sıkıca sarılarak kılavuz ucuna bağlanır ve diğer uçtan çekilir. Kasa ve buatlarda bağlantı payı olarak yaklaşık 15 cm kablo uzunluğu bırakılır. (7) Buat içi bağlantılarda aynı renkteki iletkenler fare kuyruğu eki ile burularak birleştirilir ve her grup klemensin tek tarafına sıkıca vidalanır. Aydınlatma devresi genelde 1,5 mm² NV kablo ve 6 A/10 A sigorta ile, priz devresi ise 2,5 mm² NV kablo ve 16 A sigorta ile beslenir.",
+      "bulletPoints": [
+        "Taşıyıcı kiriş/kolonlara kasa-buat konulmaz; baca duvarlarından kesinlikle elektrik tesisatı geçirilmez.",
+        "Banyo, mutfak ve balkon gibi nemli yerlerde antigron (etanj) kapaklı ürünler kullanılır ve buat konulmaz.",
+        "Aydınlatma buatı ile priz buatı ayrı tutulur; yüksek güçlü sabit cihazlara (fırın, çamaşır, klima) ayrı tek linye çekilir.",
+        "Uzun borularda kılavuz (susta) + sıvı sabunla kablo çekilir, kasa ve buatlarda ~15 cm bağlantı payı bırakılır.",
+        "Buat içinde aynı renk kablolar fare kuyruğu ekiyle birleştirilip klemens içine sıkıca sabitlenir."
+      ],
+      "examTip": "Tesisat geçirilmeyecek yerler (baca, kiriş, kolon), nemli yer kuralı (antigron malzeme, buat yok), uzun hatta kullanılan araç (kılavuz/susta) ve buat içi bağlantı (fare kuyruğu + klemens) en kritik sınav noktalarıdır.",
+      "commonMistakes": [
+        "Aydınlatma ve priz linyelerini aynı buatta birleştirmek (İç Tesisat Yönetmeliği gereği aydınlatma ve priz buatları ayrı olmalıdır).",
+        "Kablo çekimi kolaylaşsın diye boru içine makine yağı dökmek (mineral yağ PVC izolasyonu zamanla bozar; yalnızca sıvı sabun veya kablo çekme jeli kullanılır)."
+      ],
+      "realWorldExample": "Bir konutun salonunda komütatör anahtar tesisatı (1,5 mm² NV, 6 A sigorta) ile iki topraklı priz hattı (2,5 mm² NV, 16 A sigorta) ayrı buatlara çekilir; buatlarda 15 cm pay bırakılıp aynı renk iletkenler fare kuyruğu eki ve klemensle bağlanarak temiz bir devre elde edilir.",
+      "textDiagram": "  [Dagitim Panosu]\n     |--(16 A, 3x2,5 mm2 NV)--> [Priz Buati] ---------> [Priz 1] & [Priz 2]\n     |                           (Fare Kuyrugu + Klemens)\n     |--(6 A,  2x1,5 mm2 NV)--> [Aydinlatma Buati] ---> [Komutator Anahtar]\n                                     |                     |\n                                     +-----> [Lamba 1] <---+---> [Lamba 2]\n  YASAK BOLGELER: Baca Duvari | Tasiyici Kiris/Kolon | Nemli Yerde Buat"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Sıva Üstü Tesisat",
+      "definition": "Kablo kanalı veya kroşe yardımıyla duvar/tavan sıvası üzerinden döşenen, yapıya zarar vermeden kolay müdahale ve ekleme imkânı sunan tesisat türü."
+    },
+    {
+      "term": "Separatör",
+      "definition": "Tek bir kablo kanalı içinde kuvvetli akım, zayıf akım ve veri kablolarını ayrı bölmelere ayırarak elektriksel güvenliği ve parazit önlemeyi sağlayan ayırıcı profil."
+    },
+    {
+      "term": "Buat",
+      "definition": "Elektrik tesisatlarında iletkenlerin birbirine ek yapıldığı ve kolların dağıtıldığı bağlantı kutusu (norm, tünel, kare, antigron, alüminyum)."
+    },
+    {
+      "term": "Kasa",
+      "definition": "Elektrik tesisatlarında anahtar ve priz mekanizmalarının içine sabitlendiği kutu (norm, tünel, alçıpan, sıva üstü kasa)."
+    },
+    {
+      "term": "Kroşe",
+      "definition": "Sıva üstü kabloları ve tesisat borularını duvara belirli aralıklarla sabitlemeye yarayan bağlantı elemanı."
+    },
+    {
+      "term": "Yükseltilmiş Döşeme Altı Tesisatı",
+      "definition": "Mevcut beton zemin üzerine ayaklarla ikinci bir sökülebilir panel zemin kurularak alttaki boşluktan enerji, data ve telefon hatlarının geçirildiği sistem."
+    },
+    {
+      "term": "Halojen Free (Halojensiz) Malzeme",
+      "definition": "Yangın esnasında alevi iletmeyen ve klor/brom gibi zehirli halojen gazları açığa çıkarmayan kablo borusu, kanal ve tesisat malzemesi."
+    },
+    {
+      "term": "Kılavuz (Susta)",
+      "definition": "Sıva altı tesisat borularının içinden elektrik kablolarını kolayca çekmek için kullanılan esnek tel veya fiber çubuk."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "fc-1",
+      "front": "Tavana monte edilen metal kablo kanallarında sabitleme (askı) elemanları kaç metre arayla yerleştirilir?",
+      "back": "Kanal tavalarının tavana montajında her 1,5 metre için 1 adet sabitleme elemanı kullanılır.",
+      "category": "Sıva Üstü"
+    },
+    {
+      "id": "fc-2",
+      "front": "Yatay ve dikey kroşe montajında aralıklar ve çivi yönleri nasıl olmalıdır?",
+      "back": "Yatayda 30–60 cm aralıkla çivi aşağı bakacak şekilde; dikeyde 40–60 cm aralıkla çivi sağlı-sollu çakılır. Buat ve kasalara en fazla 10 cm uzakta olmalıdır.",
+      "category": "Sıva Üstü"
+    },
+    {
+      "id": "fc-3",
+      "front": "Şap altı tesisat ile yükseltilmiş döşeme altı tesisatı arasındaki 3 temel fark nedir?",
+      "back": "Yükseltilmiş döşeme altı tesisatın kurulum maliyeti daha uygundur, arıza-bakım onarımı daha kolaydır, yer değişikliklerine kolayca adapte olur ve çıkış buatı gerektirmez.",
+      "category": "Döşeme Altı"
+    },
+    {
+      "id": "fc-4",
+      "front": "Sıva altı tesisatta duvar, beton ve kıvrımlı duvar için hangi boru tipleri seçilir?",
+      "back": "Beton kısımlarda sert PVC boru (paspayı ile), duvarlarda yumuşak kangal (polietilen) boru, kıvrımın çok olduğu duvarlarda spiral boru kullanılır; tavan tesisatında spiral boru kullanılmaz.",
+      "category": "Sıva Altı"
+    },
+    {
+      "id": "fc-5",
+      "front": "Döşeme altı çıkış kutularında modüler priz kasalarıyla kaç adet priz elde edilebilir?",
+      "back": "2'li, 3'lü ve 4'lü modüler kasalar kullanılarak dikey dizilimde 8, 12 veya 16; yatay dizilimde 12, 18 veya 24 adet priz sayısına ulaşılabilir.",
+      "category": "Döşeme Altı"
+    },
+    {
+      "id": "fc-6",
+      "front": "Sıva altı tesisatta hangi yapı bölümlerinden elektrik tesisatı geçirilmez veya kasa-buat konulmaz?",
+      "back": "Baca duvarlarından hiçbir elektrik tesisatı geçirilmez; taşıyıcı kiriş ve kolonlara kasa-buat konulmaz; nemli ortamlarda (banyo vb.) buat kullanılmaz.",
+      "category": "Yönetmelik"
+    },
+    {
+      "id": "fc-7",
+      "front": "Kılavuz (susta) ile kablo çekerken sürtünmeyi azaltmak için ne sürülür ve kasa/buattan kaç cm pay bırakılır?",
+      "back": "Kılavuza sıvı sabun sürülür ve kasa ile buatlardan çıkan kabloların yaklaşık 15 cm uzunlukta bırakılmasına dikkat edilir.",
+      "category": "Uygulama"
+    }
+  ],
+  "trueFalse": [
+    {
+      "id": "tf-1",
+      "statement": "Elektrik malzemelerini duvar, zemin veya tavana sabitlemek için kullanılan tırnaklı bağlantı parçasına dübel denir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Matkapla açılan deliğe yerleştirilen plastik veya çelik dübel, tırnaklı yapısıyla delikten çıkmayı önleyerek malzemeyi sabitler."
+    },
+    {
+      "id": "tf-2",
+      "statement": "Hastane, ofis ve alışveriş merkezi gibi yerlerde yer döşeme altı tesisatı kullanımı uygun değildir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Yer döşeme altı tesisatları ofis, toplantı salonu, hastane ve alışveriş merkezlerinde sıklıkla tercih edilen sistemlerdir."
+    },
+    {
+      "id": "tf-3",
+      "statement": "Halojensiz (halogen-free) borular yangın anında risk oluşturduğu için kullanılması tavsiye edilmez.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Halojensiz borular yangında alevi iletmedikleri ve zehirli gaz yaymadıkları için özellikle tercih edilir ve tavsiye edilir."
+    },
+    {
+      "id": "tf-4",
+      "statement": "Sıva altı tesisatlarda borular mutlaka yatay ve dikey doğrultuda döşenmelidir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Sıva sonrası gizlenen hatların yerinin öngörülebilmesi ve çivi/matkap kazalarının önlenmesi için borular yatay ve dikey döşenir."
+    },
+    {
+      "id": "tf-5",
+      "statement": "Spiral boru bükülmesi kolay olduğu için özellikle tavan tesisatlarında tercih edilmelidir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Spiral boru tavan tesisatında kesinlikle kullanılmamalıdır; yalnızca kıvrımın çok olduğu duvar tesisatlarında kullanılabilir."
+    },
+    {
+      "id": "tf-6",
+      "statement": "İç Tesisat Yönetmeliği'ne göre tüm kablo ekleri buat içinde yapılmalı, boru veya kasa içinde ek yapılmamalıdır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Kablo eklerinin güvenli ve erişilebilir olması için yalnızca buat içerisinde yapılması zorunludur."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "id": "fb-1",
+      "prompt": "Kabloların duvar üzerinden kanallar veya kroşeler aracılığıyla geçirilmesi şeklinde yapılan tesisata ____ denir.",
+      "answer": "sıva üstü tesisat",
+      "acceptableAnswers": [
+        "sıva üstü tesisat",
+        "sıva üstü",
+        "siva ustu tesisat"
+      ],
+      "hint": "Duvarı kırmadan dış yüzeyden yapılan tesisat türü"
+    },
+    {
+      "id": "fb-2",
+      "prompt": "Mutfak, banyo ve balkon gibi nemli yerlerde ____ (etanj) malzemeler kullanılır.",
+      "answer": "antigron",
+      "acceptableAnswers": [
+        "antigron",
+        "Antigron"
+      ],
+      "hint": "Nem ve suya dayanıklı, kapalı contalı tesisat malzeme sınıfı"
+    },
+    {
+      "id": "fb-3",
+      "prompt": "Tesisatın sona erdiği kısımda kanal açıklığını kapatmak için ____ elemanı montajı yapılmalıdır.",
+      "answer": "kanal sonlandırıcı",
+      "acceptableAnswers": [
+        "kanal sonlandırıcı",
+        "sonlandırıcı",
+        "kanal sonlandirici"
+      ],
+      "hint": "Kanalın açık ucunu kapatan modüler kapak parçası"
+    },
+    {
+      "id": "fb-4",
+      "prompt": "Sıva altı tesisatta duvar boruları kangal (yumuşak) yapıda, beton boruları ise ____ yapıda olmalıdır.",
+      "answer": "sert PVC",
+      "acceptableAnswers": [
+        "sert PVC",
+        "sert",
+        "sert plastik",
+        "PVC"
+      ],
+      "hint": "Betonun ağırlığına ve basıncına ezilmeden dayanan boru yapısı"
+    },
+    {
+      "id": "fb-5",
+      "prompt": "Uzun hatlarda sıva altı boruların içerisinden kablo çekmek için ____ (susta) kullanılır.",
+      "answer": "kılavuz",
+      "acceptableAnswers": [
+        "kılavuz",
+        "kilavuz",
+        "susta"
+      ],
+      "hint": "15–20 metre uzunluğunda esnek kablo çekme aracı"
+    },
+    {
+      "id": "fb-6",
+      "prompt": "Aynı kablo kanalı içinde zayıf akım ve kuvvetli akım kablolarını ayrı bölmelere ayırmak için ____ kullanılır.",
+      "answer": "separatör",
+      "acceptableAnswers": [
+        "separatör",
+        "seperatör",
+        "separator"
+      ],
+      "hint": "Kanal içi ayırıcı bölme elemanı"
+    }
+  ],
+  "matchingPairs": [
+    {
+      "id": "mp-1",
+      "left": "Kablo merdiveni",
+      "right": "Enerji odası ve kablo bacalarında dikey taşımada kullanılır"
+    },
+    {
+      "id": "mp-2",
+      "left": "Omurga kanalı",
+      "right": "Kabloları yer çıkış kutusundan çalışma masasına estetik taşır"
+    },
+    {
+      "id": "mp-3",
+      "left": "Duvar kablo dedektörü",
+      "right": "Sıva üstü delik açarken duvar içi gizli faz hatlarını tespit eder"
+    },
+    {
+      "id": "mp-4",
+      "left": "Tünel kasa",
+      "right": "Mantolama yapılacak duvarlarda kasanın uygun hizada kalmasını sağlar"
+    },
+    {
+      "id": "mp-5",
+      "left": "Beton paspayı",
+      "right": "Beton dökümünde tesisat borusunu koruyup ezilmesini önler"
+    },
+    {
+      "id": "mp-6",
+      "left": "Krone bıçağı",
+      "right": "CAT 6 data/telefon tellerini modüler priz konnektör yuvasına çakar"
+    }
+  ],
+  "quickCheck": [
+    {
+      "id": "qc-1",
+      "question": "Elektrik tesisatlarında anahtar ve priz mekanizmaları hangi elemanın içine sabitlenir?",
+      "options": [
+        "Buat",
+        "Kasa",
+        "Dönüş elemanı",
+        "Separatör"
+      ],
+      "correctIndex": 1,
+      "explanation": "Anahtar ve prizlerin sabitlendiği kutuya kasa, iletken eklerinin yapıldığı kutuya ise buat denir."
+    },
+    {
+      "id": "qc-2",
+      "question": "Sıva üstü tesisatlarda aşağıdakilerden hangi kanal türü tercih edilmez?",
+      "options": [
+        "Balık sırtı plastik kanal",
+        "Yapışkanlı plastik kanal",
+        "Patlamalı metal kanal",
+        "Pano plastik kanalı"
+      ],
+      "correctIndex": 2,
+      "explanation": "Patlamalı metal kanal sıva üstü tesisatta değil, yer döşeme altı (şap altı) tesisatlarda zemin içi kablo dağıtımı için kullanılan bir kanal türüdür."
+    },
+    {
+      "id": "qc-3",
+      "question": "Aşağıdakilerden hangisi döşeme altı tesisatlarda kullanılan panel üst yüzeyi malzemelerinden biri değildir?",
+      "options": [
+        "Antistatik PVC",
+        "Beton özlü panel",
+        "Granit",
+        "Doğal çim"
+      ],
+      "correctIndex": 3,
+      "explanation": "Döşeme altı panel üst yüzeyleri antistatik PVC, laminat, granit, seramik, halı, kauçuk, beton özlü veya enkapsül (galvaniz) malzemeden üretilir."
+    },
+    {
+      "id": "qc-4",
+      "question": "Elektrik İç Tesisleri Yönetmeliği'ne göre aşağıdaki yapı bölümlerinden hangisinin duvarı üzerinden kesinlikle elektrik tesisatı geçirilmemelidir?",
+      "options": [
+        "Baca duvarı",
+        "Mutfak duvarı",
+        "Koridor duvarı",
+        "Balkon duvarı"
+      ],
+      "correctIndex": 0,
+      "explanation": "Baca duvarları yüksek ısıya maruz kaldığı ve yangın riski taşıdığı için baca duvarları üzerinden herhangi bir elektrik tesisatı geçirilmemelidir."
+    },
+    {
+      "id": "qc-5",
+      "question": "Aşağıdakilerden hangisi sıva altı buat ve kasa çeşitlerinden biri değildir?",
+      "options": [
+        "Tünel buat",
+        "Kare buat",
+        "Norm kasa",
+        "Deliksiz buat"
+      ],
+      "correctIndex": 3,
+      "explanation": "Sıva altı tesisatlarda norm buat, tünel buat, kare buat ile norm kasa, tespitli geçmeli tünel kasa ve alçıpan kasa kullanılır; 'deliksiz buat' diye bir standart çeşit yoktur."
+    },
+    {
+      "id": "qc-6",
+      "question": "Tablo 2.1'e göre 4 mm² kesitli 3 adet NV iletkenin geçirileceği sıva altı tesisat borusunun en küçük nominal çapı kaç mm olmalıdır?",
+      "options": [
+        "14 mm",
+        "18 mm",
+        "26 mm",
+        "32 mm"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tablo 2.1'e göre 4 mm² NV kabloda 1–2 iletken için 14 mm, 3 iletken için 18 mm, 4 iletken için 26 mm nominal çaplı boru seçilir."
+    },
+    {
+      "id": "qc-7",
+      "question": "Tavana monte edilecek 9 metre uzunluğundaki bir metal kablo kanalı için en az kaç adet tavan askı/sabitleme elemanı kullanılmalıdır?",
+      "options": [
+        "2 adet",
+        "3 adet",
+        "6–7 adet (her 1,5 m'de 1 adet)",
+        "18 adet"
+      ],
+      "correctIndex": 2,
+      "explanation": "Metal kablo kanallarının tavana montajında her 1,5 metre için 1 sabitleme elemanı kullanılır; 9 m hat için 9 / 1,5 = 6 aralık yani uçlarla birlikte 6–7 adet askı elemanı gerekir."
+    }
+  ],
+  "ordering": [
+    {
+      "id": "ord-1",
+      "prompt": "Sıva altı tesisatta projeye göre duvar kanallarının açılması ve boruların döşenmesi sırasını belirleyiniz.",
+      "items": [
+        "Elektrik tesisat projesini inceleyip aydınlatma ve priz kasa-buat yerlerini tespit etmek",
+        "Panç veya murç-keski-çekiç ile kasa ve buat yuvalarını açıp alçı/harçla sabitlemek",
+        "Kanal açma makinesiyle buat ve kasa aralarına yatay ve dikey boru kanalları açmak",
+        "Boru çapı tablosuna uygun boruları kasa ve buatlara bağlayıp tel ve çivilerle duvara sabitlemek",
+        "Sıva harcı girmemesi için kasa ve buat içlerini kâğıtla koruyup çalışma alanını temizlemek"
+      ]
+    },
+    {
+      "id": "ord-2",
+      "prompt": "Şap altı döşeme tesisatında kanal ve priz kutusu montaj aşamalarını sıraya koyunuz.",
+      "items": [
+        "Tesisat güzergâhını zemine çizip iki gözlü metal kanalları ek ve seviye ayar elemanlarıyla birleştirmek",
+        "Çıkış buatının separatör sacını büküp metal kanalı buat girişine takarak su terazisiyle seviye ayarı yapmak",
+        "Enerji (3×2,5 mm² NVV) ve data/telefon (CAT 6) kablolarını metal kanalın ayrı gözlerinden çıkış buatına çıkarmak",
+        "Şap dökümü tamamlandıktan sonra modüler şebeke prizlerini ve RJ45/RJ11 konnektörlerini bağlamak",
+        "Hazırlanan modüler priz (çıkış) kutusunu şap altı çıkış buatının içine yerleştirip sabitlemek"
+      ]
+    }
+  ],
+  "caseStudies": [
+    {
+      "id": "cs-1",
+      "title": "Açık Ofiste Esnek Zemin Tesisatı ve Veri Paraziti Önleme",
+      "scenario": "300 m² bir yazılım ofisinde masaların yerleşimi proje ekiplerine göre yılda iki kez değişmektedir. Yüklenici firma şap altı tesisat yapmayı ve tek gözlü plastik kanaldan hem 230 V priz kablolarını hem CAT 6 ağ kablolarını birlikte geçirmeyi teklif etmiştir.",
+      "question": "Bu ofis için yüklenicinin teklifindeki iki temel hata nedir ve doğru çözüm ne olmalıdır?",
+      "options": [
+        "Teklif tamamen doğrudur; şap altı tesisat sık yer değişikliği için idealdir",
+        "Sık yer değişikliği ve kolay bakım için yükseltilmiş döşeme altı (antistatik panelli) tesisat seçilmeli; enerji ve CAT 6 kabloları separatörlü/çift gözlü kanalda ayrı bölmelerden geçirilmelidir",
+        "Ofis tavanından kroşeyle kablo sarkıtılmalıdır",
+        "Yalnızca şap altı spiral boru kullanılmalıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sık yerleşim değişikliği olan ofislerde şap altı tesisat kırma-dökme gerektirdiği için uygun değildir; yükseltilmiş döşeme altı tesisat hızlı adaptasyon, kolay bakım ve antistatik koruma sunar. Ayrıca enerji ve CAT 6 kabloları elektromanyetik girişimi önlemek için separatörle ayrılmış bölmelerden çekilmelidir."
+    },
+    {
+      "id": "cs-2",
+      "title": "Sıva Altı İnşaat Kontrolünde Tespit Edilen 3 Yönetmelik İhlali",
+      "scenario": "Yeni yapılan bir konutun kaba inşaat denetiminde şu üç uygulama görülmüştür: (1) Salon tavanındaki beton tabliyede yumuşak spiral boru döşenmiştir. (2) Banyo duvarının içine ek buatı konulmuştur. (3) Mutfak aspiratör hattı baca duvarı üzerinden çapraz olarak geçirilmiştir.",
+      "question": "Elektrik İç Tesisleri Yönetmeliği'ne göre bu üç uygulama nasıl düzeltilmelidir?",
+      "options": [
+        "Yalnızca banyo buatına silikon sıkılması yeterlidir",
+        "Tavan betonunda sert PVC boru ve paspayı kullanılmalı, banyodan buat kaldırılıp nemli yerler için antigron kapaklı elemanlar seçilmeli ve baca duvarı üzerinden geçen çapraz hat baca dışındaki duvara yatay-dikey olarak taşınmalıdır",
+        "Spiral boru betonun içinde daha sağlam olduğu için kalmalı, sadece baca hattı düzeltilmelidir",
+        "Tüm tesisat sıva üstü yapışkanlı kanala çevrilmelidir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Beton tabliyede spiral boru ezileceğinden kesinlikle kullanılmaz, sert PVC boru ve beton paspayı şarttır. Nemli yerlerde (banyo) buat bırakılmaz ve antigron kapaklı elemanlar kullanılır. Baca duvarlarından tesisat geçirilmesi ve çapraz borulama yönetmeliğe aykırıdır; hat baca dışına yatay-dikey güzergâhla alınmalıdır."
+    }
+  ]
+}

@@ -1,0 +1,515 @@
+{
+  "id": "11-elektrik-elektronik-otomasyon-atolyesi-u5",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Otomasyon Atölyesi",
+  "subjectSlug": "otomasyon-atolyesi",
+  "unitNumber": 5,
+  "title": "Frekans İnvertörleri",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Otomasyon Atölyesi 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/OTOMASYON ATÖLYESİ-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "202-223",
+    "chapter": "5. Öğrenme Birimi: Frekans İnvertörleri"
+  },
+  "summaryCards": [
+    {
+      "heading": "Frekans İnvertörü (VFD) Tanımı, İç Yapısı ve Devir Formülü",
+      "coreIdea": "Frekans invertörü (VFD / AC motor sürücüsü), üç fazlı asenkron motorların besleme frekansını ve gerilimini birlikte değiştirerek hassas devir ve yön kontrolü yapan güç elektroniği cihazıdır.",
+      "detailedExplanation": "Üç fazlı asenkron motorların senkron devir sayısı n_s = (60 × f) / p (p: kutup çifti sayısı; toplam kutup sayısı P = 2p alındığında n_s = 120 × f / P) formülü ile belirlenir. Motorun kutup sayısı imalat sırasında sabitlendiğinden, çalışma anında devir sayısını geniş ve kesintisiz bir aralıkta değiştirmenin en verimli yolu şebeke frekansını (f) değiştirmektir. Bu görevi yerine getiren cihazlara frekans invertörü, AC sürücü, konvertör veya driver denir.\n\nÖrneğin 50 Hz şebekede 1 kutup çiftli (2 kutuplu) bir asenkron motorun senkron devri n_s = (60 × 50) / 1 = 3.000 devir/dakika (kayma nedeniyle etiket devri yaklaşık 2.800 RPM) iken, sürücü çıkış frekansını 25 Hz'e düşürdüğünde senkron devir 1.500 devir/dakikaya iner.\n\nBir frekans invertörünün iç yapısı dört temel katmandan oluşur:\n1. Doğrultucu Katı (Rectifier): Tek fazlı veya üç fazlı AC şebeke gerilimini doğrultma diyotları yardımıyla DC gerilime dönüştürür.\n2. DC Bara ve Filtre Katı: Doğrultulan gerilimdeki dalgalanmaları (ripple) süzmek ve enerji depolamak için bobin ve yüksek kapasiteli elektrolitik kondansatörler içerir.\n3. Evirici / İnvertör Katı: Yüksek hızda anahtarlama yapan IGBT transistörler aracılığıyla DC bara geriliminden istenen frekans ve genlikte darbe genişlik modülasyonlu (PWM) üç fazlı AC çıkış üretir.\n4. Kontrol Katı (Mikroişlemci): Parametreleri işler, koruma fonksiyonlarını denetler ve seçilen kontrol algoritmasına göre transistörlerin tetikleme sinyallerini üretir.",
+      "bulletPoints": [
+        "Frekans invertörü motorun kutup sayısını değil, çıkış frekansını ve gerilimini değiştirerek devir kontrolü yapar.",
+        "Senkron devir formülü: n_s = (60 × f) / p (p = kutup çifti) veya n_s = (120 × f) / P (P = toplam kutup sayısı).",
+        "İç yapısında doğrultucu diyotlar, filtre bobin/kondansatörleri, evirici transistörler (IGBT) ve mikroişlemci bulunur.",
+        "Kontaktör, frekans invertörünün iç donanım bileşeni değildir.",
+        "Yumuşak kalkış ve yavaşlama sağlayarak demeraj akımını sınırlar ve mekanik darbe aşınmasını azaltır."
+      ],
+      "examTip": "Sınavda 'Sürücüler motorun kutup sayısını değiştirir' ifadesi her zaman YANLIŞTIR; sürücü frekansı (ve gerilimi) değiştirir. Ayrıca 'kontaktör' sürücünün iç yapısında bulunmayan elemandır.",
+      "commonMistakes": [
+        "n_s = (60 × f) / p formülündeki p değerini toplam kutup sayısı sanmak (p kutup çiftidir; 4 kutuplu motorda p = 2 alınır, yani n_s = 1.500 RPM).",
+        "Sürücünün yalnızca frekansı değiştirip gerilimi sabit tuttuğunu düşünmek."
+      ],
+      "realWorldExample": "Bir fabrikanın havalandırma fanında 0,37 kW, 2.800 RPM asenkron motor 50 Hz yerine gece vardiyasında sürücü ile 30 Hz'de (yaklaşık 1.680 RPM) çalıştırılarak büyük oranda elektrik enerjisi tasarrufu sağlanır.",
+      "textDiagram": "  AC Şebeke       [1. Doğrultucu]     [2. DC Bara / Filtre]     [3. Evirici / IGBT]      3~ Motor\n  L1,L2,L3 -----> | Diyot Köprüsü |--->| Bobin + Kondansatör |--->| PWM Transistörler |---> U, V, W\n  (50 Hz Sabit)   +---------------+    +---------------------+    +---------+---------+   (Değişken f & V)\n                                                                            ^\n                                                                 +----------+----------+\n                                                                 | 4. Mikroişlemci     |\n                                                                 | (V/f, Vektör, FOC)  |\n                                                                 +---------------------+"
+    },
+    {
+      "heading": "Sürücü Kontrol Algoritmaları: V/f, Vektör ve FOC Kontrol",
+      "coreIdea": "Asenkron motorda frekans düşürülürken manyetik akıyı sabit tutmak için gerilim de orantılı değiştirilir; yük karakteristiğine göre V/f, Vektör veya Gelişmiş Vektör (FOC) algoritmaları seçilir.",
+      "detailedExplanation": "Asenkron motorlarda stator sargılarında oluşan manyetik akı yaklaşık olarak gerilim/frekans oranıyla (Φ ∝ V/f) orantılıdır. Eğer sürücü devri düşürmek için frekansı azaltır ancak gerilimi düşürmezse, motor çekirdeği manyetik doymaya girer, aşırı mıknatıslama akımı çeker ve sargılar hızla ısınır. Tersine gerilim gereğinden fazla düşürülürse manyetik akı zayıflar ve motor yeterli moment (tork) üretemez. Bu nedenle sürücü, frekansı değiştirirken gerilimi de seçilen kontrol algoritmasına göre düzenler.\n\nEndüstride kullanılan temel sürücü kontrol algoritmaları şunlardır:\n1. V/f (Skaler) Kontrol: Gerilim ile frekans arasındaki oranı (örneğin 230 V / 50 Hz = 4,6 V/Hz veya 400 V / 50 Hz = 8 V/Hz) sabit tutar. Yapısı sadedir, ekstra motor modellemesi gerektirmez ve fan, santrifüj pompa, basit konveyör gibi SABİT veya öngörülebilir yüklerde kullanılır.\n2. Vektör Kontrol: Motor akımını tork üreten ve manyetik akı üreten bileşenlerine ayırarak denetler. Yük aniden değiştiğinde bile devir sayısını kararlı tutar; DEĞİŞKEN yüklerde (vinç, ekstrüder, karıştırıcı vb.) tercih edilir.\n3. Gelişmiş Vektör Kontrol (FOC — Field Oriented Control / Alan Yönlendirmeli Kontrol): En yüksek dinamik yanıtı ve düşük hızlarda dahi yüksek kalkış torkunu sunan, değişken yükler için geliştirilmiş ileri düzey vektör algoritmasıdır.\n4. Özel Uygulama Algoritmaları: Örneğin güneş panellerinden gelen değişken DC gerilimle beslenen tarımsal sulama sürücülerinde, panel gerilimine göre çıkış frekansını ayarlayan Maksimum Güç Noktası Takibi (MPPT) algoritması kullanılır.",
+      "bulletPoints": [
+        "Manyetik akıyı sabit tutmak ve motorun aşırı ısınmasını önlemek için frekansla birlikte gerilim de değiştirilir.",
+        "V/f kontrol algoritması sabit yük uygulamalarında (fan, pompa, hafif konveyör) kullanılır.",
+        "Vektör kontrol ve gelişmiş vektör (FOC) kontrol algoritmaları değişken yüklerde kararlı hız ve yüksek tork sağlar.",
+        "Güneş enerjili (solar) sürücülerde değişken DC gerilime göre frekans ayarlayan maksimum güç takip (MPPT) algoritması kullanılır.",
+        "Anma frekansının (50 Hz) üzerindeki hızlarda gerilim artık artırılamayacağından motor alan zayıflatma (sabit güç) bölgesine geçer."
+      ],
+      "examTip": "Eşleştirmeyi kesin bil: Sabit yükler = V/f kontrol; Değişken yükler = Vektör kontrol ve Gelişmiş Vektör (FOC) kontrol.",
+      "commonMistakes": [
+        "V/f oranını ters yazarak F/V veya V/L seçenekleriyle karıştırmak.",
+        "V/f kontrolün her yük tipinde (ağır vinç veya ani darbeli yüklerde) vektör kontrol kadar hassas tork üreteceğini sanmak."
+      ],
+      "realWorldExample": "Bir çimento fabrikasında konveyör bandına aniden tonlarca malzeme döküldüğünde motor devrinin düşmemesi için sürücü V/f yerine Vektör (FOC) kontrol modunda çalıştırılır.",
+      "textDiagram": "  Gerilim (V)\n  230 V |                 +----------- (Alan Zayıflatma Bölgesi)\n        |               / |\n        |  Sabit V/f  /   |\n        |  (Sabit   /     |  Örnek: 230 V / 50 Hz = 4,6 V/Hz\n        |   Akı)  /       |         115 V / 25 Hz = 4,6 V/Hz\n    0 V +--------+--------+----------> Frekans (Hz)\n        0 Hz   25 Hz    50 Hz    75 Hz"
+    },
+    {
+      "heading": "Frekans İnvertörü Güç ve Kumanda Klemens Bağlantıları",
+      "coreIdea": "Sürücüler 1 fazlı (L1, L2/N) veya 3 fazlı (L1, L2, L3) beslenip motoru U-V-W uçlarından sürer; dijital terminallere buton/sensör/PLC çıkışı, analog terminallere ise potansiyometre veya 0–10 V kaynak bağlanır.",
+      "detailedExplanation": "Frekans invertörlerinin bağlantıları güç terminalleri ve kontrol (kumanda) terminalleri olmak üzere iki ana gruba ayrılır:\n\n1. Güç Bağlantıları: Sürücüler şebeke girişine göre 1 fazlı veya 3 fazlı üretilir. Bir fazlı girişli sürücülerde şebeke fazı L1, nötr ise L2/N klemensine; üç fazlı sürücülerde şebeke fazları L1, L2 ve L3 klemenslerine uygun sigorta (örneğin 2×16 A C tipi) üzerinden bağlanır. Çıkış bağlantısı her iki sürücü tipinde de aynıdır: Üç fazlı asenkron motorun sargı uçları sürücünün U, V ve W çıkış klemenslerine bağlanır. Elektriksel güvenlik ve elektromanyetik gürültünün (EMI) bastırılması için hem sürücü gövdesi hem de motor gövdesi topraklama iletkeni (PE) ile mutlaka topraklanmalıdır.\n\nKritik Kural: Bir fazlı (230 V) beslemeli bir sürücünün çıkışında fazlar arası en fazla 230 V üç fazlı gerilim elde edilir. Bu nedenle etiketi 'Δ 230 V / Y 400 V' olan üç fazlı asenkron motor yıldız (Y) bağlı ise klemens köprüleri mutlaka ÜÇGEN (Δ) bağlantıya dönüştürülmelidir; aksi hâlde motor nominal torkunun yalnızca üçte birini üretebilir.\n\n2. Kumanda (Kontrol) Terminalleri:\n- Dijital Girişler (DI1, DI2, DI3, DI4, ortak uç DIC, +24V/0V): Ani temaslı veya kalıcı butonlar, anahtarlar, dijital sensörler ve PLC dijital çıkışları bağlanır.\n- Analog Girişler (+10V, AI1, 0V): Haricî potansiyometre (genellikle 5 kΩ veya 10 kΩ; uçları +10V ve 0V'a, orta ucu AI1'e) veya analog sensör / PLC 0–10 V analog çıkış modülü bağlanır.\n- Dijital ve Analog Çıkışlar: Sürücünün çalıştığını, arıza durumunu veya anlık frekansını haricî lamba, röle ya da PLC'ye bildirmek için kullanılır.",
+      "bulletPoints": [
+        "1 fazlı sürücülerde L1 ve L2/N, 3 fazlı sürücülerde L1, L2, L3 girişleri; motor tarafında her ikisinde de U, V, W çıkışları kullanılır.",
+        "1 faz beslemeli (230 V) sürücüye bağlanan 230/400 V motor yıldız bağlıysa mutlaka ÜÇGEN (Δ) bağlantıya çevrilmelidir.",
+        "Sürücü ve motor gövdeleri mutlaka PE (Protective Earth) topraklama hattına bağlanmalıdır.",
+        "Butonlar ve dijital sensörler dijital girişlere (DI), potansiyometre ve 0–10 V sinyaller ise analog girişe (AI1) bağlanır.",
+        "5 kΩ veya 10 kΩ potansiyometrenin sabit uçları +10V ve 0V'a, hareketli orta ucu AI1 terminaline bağlanır."
+      ],
+      "examTip": "Sık sorulan tuzak: 'Butonlar sürücüde analog girişlere bağlanır' ifadesi YANLIŞTIR (butonlar dijital girişlere bağlanır). Ayrıca topraklama harfleri PE'dir ve 1 fazlı sürücüde motor üçgen (Δ) bağlanır.",
+      "commonMistakes": [
+        "Şebeke besleme kablolarını yanlışlıkla motor çıkış klemenslerine (U, V, W) bağlamak (sürücü evirici IGBT katını anında yakar).",
+        "1 fazlı 230 V sürücüye 230/400 V motoru yıldız bağlı bırakarak düşük tork ve aşırı akım hatası yaşamak.",
+        "Potansiyometrenin orta ucunu +10V klemensine bağlayıp kısa devre oluşturmak."
+      ],
+      "realWorldExample": "Atölye Temrin 1'de 230 V tek fazlı şebekeden 2×16 A sigorta ile beslenen AC sürücüye, üçgen (Δ 230 V) bağlı 0,37 kW 2.800 RPM asenkron motor bağlanır; DI1/DI2'ye ileri-geri butonları, +10V/AI1/0V uçlarına 10 kΩ potansiyometre bağlanarak hız ve yön kontrolü yapılır.",
+      "textDiagram": "  L1 ---[2x16A]---+--> [ L1   ]     AC MOTOR SÜRÜCÜ     [ U ]---+\n  N  ---[Sig. ]---+--> [ L2/N ]                         [ V ]---+--> (M 3~)\n  PE ----------------> [ PE   ]                         [ W ]---+   Δ 230V\n                                                        [PE ]---+   0,37 kW\n  +24V --+--[İleri]---> [ DI1 ]      +10V ---+\n         +--[Geri ]---> [ DI2 ]              [10kΩ Pot]---> [ AI1 ]\n  0V -----------------> [ DIC ]      0V   ---+------------> [ 0V  ]"
+    },
+    {
+      "heading": "Sürücü Kontrol Paneli (Keypad) ve Temel Parametre Ayarları",
+      "coreIdea": "Sürücü parametreleri üzerindeki sabit/taşınabilir panel (M, OK, ↑, ↓ tuşları) veya PC/tablet üzerinden girilir; devreye alma fabrika sıfırlaması, motor etiket verileri ve rampa süreleriyle başlar.",
+      "detailedExplanation": "Frekans invertörünün motoru güvenli ve istenen performansla sürebilmesi için parametre değerlerinin doğru ayarlanması gerekir. Parametre girişi sürücü üzerindeki sabit panelden, pano kapağına takılan taşınabilir operatör panelinden (keypad) ya da kablolu/kablosuz PC veya tablet bağlantısıyla yapılır.\n\nKontrol paneli üzerindeki temel tuşların görevleri:\n- M tuşu: Menüler arasında geçiş yapar.\n- OK tuşu: Seçilen parametreyi veya değiştirilen değeri onaylar.\n- ↑ ve ↓ tuşları: Parametre numaraları ve değerleri arasında artış/azalış sağlar.\n- Basma süresi kuralı: Tuşa 2 saniyeden az basmak 'kısa basma', 2 saniyeden fazla basmak ise 'uzun basma' olarak adlandırılır ve farklı menü seviyelerine erişim sağlar.\n\nDers kitabındaki SINAMICS tabanlı standart devreye alma parametreleri şunlardır:\n- Erişim ve Fabrika Ayarı: P0003 = 3 tüm parametrelere erişim açar; P0010 = 30 ve P0970 = 1 girildiğinde sürücü tüm parametrelerini fabrika varsayılan değerlerine sıfırlar.\n- Motor Etiket Verileri: P0304 (anma gerilimi, ör. 220/230 V), P0305 (anma akımı, ör. 1,9 A), P0307 (anma gücü, ör. 0,37 kW), P0308 (güç katsayısı cosφ, ör. 0,75), P0310 (anma frekansı, 50 Hz) ve P0311 (anma devri, 2.800 RPM).\n- Kalkış/Durma Rampaları ve Yön: P1120 kalkış hızlanma süresini (sn.), P1121 durma yavaşlama süresini (sn.) belirler. P1032 = 0 girilerek ters yön engellemesi kaldırılır ve motorun ileri-geri çalışmasına izin verilir.",
+      "bulletPoints": [
+        "Kontrol panelinde menü geçişi M tuşu, onaylama OK tuşu, değer değiştirme ↑ ve ↓ tuşları ile yapılır.",
+        "Kısa basma 2 saniyeden az, uzun basma 2 saniyeden fazla sürelidir.",
+        "P0010 = 30 ve P0970 = 1 parametreleri sürücüyü fabrika varsayılan ayarlarına döndürür.",
+        "Motor etiket verileri (P0304 gerilim, P0305 akım, P0307 güç, P0308 cosφ, P0310 frekans, P0311 devir) bağlantı tipine (Y/Δ) göre eksiksiz girilmelidir.",
+        "P1120 hızlanma (kalkış) rampasını, P1121 yavaşlama (durma) rampasını saniye cinsinden belirler; P1032 = 0 ters yön engelini kaldırır."
+      ],
+      "examTip": "Kısa/uzun basma eşiği (2 saniye), menü geçiş tuşu (M) ve fabrika sıfırlama parametreleri (P0010=30, P0970=1) ile rampa parametrelerini (P1120/P1121) karıştırma.",
+      "commonMistakes": [
+        "Motor üçgen (230 V) bağlı olmasına rağmen P0304 ve P0305 parametrelerine yıldız (400 V) etiket değerlerini girmek.",
+        "Yavaşlama rampası P1121'i yüksek ataletli yüklerde çok kısa (ör. 0,1 sn) ayarlayıp DC bara aşırı gerilim (F0002 / overvoltage) hatası almak.",
+        "İleri-geri uygulamasında P1032 parametresini 0 yapmayı unutup motorun geri yönde dönmemesine şaşırmak."
+      ],
+      "realWorldExample": "Yeni bir atölye deneyine başlamadan önce önceki grubun bıraktığı bilinmeyen ayarları temizlemek için P0010=30 ve P0970=1 ile fabrika sıfırlaması yapılır; ardından 0,37 kW motorun etiket bilgileri ve P1120=2 sn, P1121=3 sn rampa süreleri girilir.",
+      "codeExample": "// Örnek Sürücü Temel Devreye Alma Parametre Listesi (0,37 kW Δ 220/230V Motor)\nP0003 = 3      // Uzman seviyesi: tüm parametrelere erişim\nP0010 = 30     // Fabrika ayarları modu\nP0970 = 1      // Fabrika ayarlarını başlat\n\n// Motor Etiket Verileri (Y / Δ bağlantıya göre)\nP0304 = 220    // Motor anma gerilimi (V)\nP0305 = 1.9    // Motor anma akımı (A)\nP0307 = 0.37   // Motor anma gücü (kW)\nP0308 = 0.75   // Güç katsayısı (cosφ)\nP0310 = 50     // Motor anma frekansı (Hz)\nP0311 = 2800   // Motor anma devir sayısı (RPM)\n\n// Rampa ve Yön Ayarları\nP1120 = 2      // Kalkış hızlanma süresi (sn)\nP1121 = 3      // Durma yavaşlama süresi (sn)\nP1032 = 0      // Ters yön engelini kaldır (İleri/Geri aktif)"
+    },
+    {
+      "heading": "Komut Kaynağı (P0700), Hız Referansı (P1000) ve Hazır Makrolar",
+      "coreIdea": "Sürücüye başlatma/durdurma ve hız bilgisi keypad, klemens, haberleşme veya karma yöntemle verilebilir; hazır bağlantı makroları (Cn002, Cn003) onlarca parametreyi tek seferde otomatik ayarlar.",
+      "detailedExplanation": "Frekans invertörüne çalışma, durma, dönüş yönü ve devir sayısı bilgilerinin aktarılması dört farklı yolla yapılabilir: (1) Sürücü üzerindeki tuş takımından (Keypad), (2) Dijital ve analog terminallerden (klemensler), (3) Haberleşme portundan (Modbus, CANbus, PROFINET, EtherCAT vb.) veya (4) Karma yöntemle (bu yöntemlerden ikisinin birlikte kullanılması, örneğin klemenslerden start/stop verip hız bilgisini keypad veya haberleşmeden almak).\n\nBu seçimler iki ana parametre ile belirlenir:\n- P0700 (Başlangıç Komut Kaynağı): 1 = Keypad, 2 = Haricî klemens terminalleri (buton veya PLC dijital çıkışları). P0700 = 2 seçildiğinde her dijital girişin görevi P0701 (DI1), P0702 (DI2), P0703 (DI3) ve P0704 (DI4) ile tanımlanır (örneğin 1 = ON/OFF1, 2 = ON ters yön/OFF1, 9 = Hata onay, 10 = Jog Forward, 12 = Ters yön, 15/16/17 = Sabit hız bitleri 0/1/2).\n- P1000 (Frekans / Hız Bilgisi Ayar Kaynağı): 1 = Keypad (MOP) ayar noktası, 2 = Analog giriş (AI1 — potansiyometre veya 0–10 V PLC çıkışı), 3 = Dijital girişlerden seçilen sabit frekanslar (P1001, P1002, P1003…).\n\nHazır Makrolar (Connection Macros): Çok sayıda giriş-çıkış parametresini tek tek girerken yapılabilecek hataları önlemek ve devreye alma süresini kısaltmak için üreticiler hazır makrolar sunar. Örneğin:\n- Cn002 Makrosu: Haricî klemens kontrolü + Analog girişten (0–10 V) hız ayarı için P0700=2, P1000=2, P0701=1 (ON/OFF), P0702=12 (Ters yön), P0703=9 (Hata onay), P0704=10 (Jog), P0771=21 (Analog çıkış=anlık frekans) ve dijital çıkışları otomatik ayarlar.\n- Cn003 Makrosu: Sabit hız (multi-speed) uygulaması için P0700=2, P1000=3, P0701=1 (ON/OFF), P0702/03/04=15/16/17 (DI2/DI3/DI4 sabit hız bitleri), P1016=1, P1020..1022 eşleştirmeleri ile P1001=10 Hz, P1002=15 Hz, P1003=25 Hz sabit frekanslarını otomatik yapılandırır.",
+      "bulletPoints": [
+        "Sürücü kontrol yolları: Tuş takımı (Keypad), Dijital/Analog klemensler, Haberleşme (Modbus/PROFINET vb.) ve Karma yöntem.",
+        "P0700 = 2 haricî klemens komut kaynağını seçer; dijital giriş görevleri P0701–P0704 ile atanır.",
+        "P1000 = 1 Keypad hızını, P1000 = 2 Analog giriş (AI1) hızını, P1000 = 3 Dijital sabit frekansları seçer.",
+        "Cn002 makrosu analog hız + haricî klemens kontrolü parametrelerini tek adımda otomatik yükler.",
+        "Cn003 makrosu DI2/DI3/DI4 sabit hız bitleri (P1001=10 Hz, P1002=15 Hz, P1003=25 Hz) ile kademeli hız parametrelerini otomatik yükler."
+      ],
+      "examTip": "P0700'ün komut kaynağı (Start/Stop/Yön), P1000'in ise hız (frekans) referans kaynağı olduğunu ve hazır makroların (Cn002/Cn003) devreye alma hızı ile hatasızlık sağladığını bil.",
+      "commonMistakes": [
+        "Potansiyometre bağlayıp P1000 parametresini varsayılan 1'de (Keypad) bırakmak ve potansiyometre çevrildiğinde hızın neden değişmediğini bulamamak.",
+        "P0700 ile P1000'in görevlerini karıştırmak."
+      ],
+      "realWorldExample": "Bir fabrika bakım teknisyeni arızalanan 12 adet konveyör sürücüsünü değiştirirken her birinde 15'er parametreyi tek tek girmek yerine Cn003 makrosunu seçerek tüm klemens ve sabit hız ayarlarını 2 dakika içinde hatasız tamamlar.",
+      "codeExample": "// Hazır Makro Karşılaştırması\n// --- Cn002 (Haricî Klemens + Analog 0-10V Hız) ---\nP0700 = 2      // Komut: Klemens       | P1000 = 2  // Hız: Analog AI1\nP0701 = 1      // DI1: ON/OFF1         | P0702 = 12 // DI2: Ters Yön\nP0703 = 9      // DI3: Hata Onay       | P0704 = 10 // DI4: Jog Forward\n\n// --- Cn003 (Haricî Klemens + Dijital Sabit Hızlar) ---\nP0700 = 2      // Komut: Klemens       | P1000 = 3  // Hız: Sabit Frekanslar\nP0701 = 1      // DI1: ON/OFF1         | P0702 = 15 // DI2: Sabit Hız Bit 0 (P1001=10 Hz)\nP0703 = 16     // DI3: Sabit Hız Bit 1 (P1002=15 Hz)\nP0704 = 17     // DI4: Sabit Hız Bit 2 (P1003=25 Hz)"
+    },
+    {
+      "heading": "PLC Dijital Çıkışları ile Periyodik Çalışma, Yön ve Kademeli Hız Kontrolü",
+      "coreIdea": "PLC ve sürücünün birlikte çalıştığı sistemlerde buton/sensörler PLC girişlerine, PLC dijital çıkışları (DQ) ise sürücünün DI1–DI4 girişlerine bağlanarak periyodik çalışma, yön değişimi ve çok kademeli hız kontrolü yapılır.",
+      "detailedExplanation": "Küçük sistemlerde sürücüler bağımsız çalışabilirken, yapısında PLC ve HMI bulunan otomasyon sistemlerinde karar mekanizması PLC'ye devredilir. Bu mimaride Start (%I0.1), Stop (%I0.0) ve saha sensörleri PLC dijital girişlerine (DI); PLC'nin transistör çıkışları (%Q0.0, %Q0.1, %Q0.2, %Q0.3) ise sürücünün dijital girişlerine (DI1, DI2, DI3, DI4) bağlanır. PLC'nin 0V referansı ile sürücünün DIC/0V ucu ortaklanır.\n\nKitaptaki üç temel PLC dijital kontrol uygulaması şunlardır:\n1. Periyodik Çalıştırma (Temrin 2): PLC'deki zamanlayıcılar (Timer 1 ve Timer 2) sayesinde %Q0.0 (Motor_Start → DI1) çıkışı belirlenen süre boyunca aktif olup ardından belirlenen süre pasif kalır. Sürücüde P0700=2, P0701=1, P1000=1 (Keypad hızı), P1120=2 sn, P1121=5 sn ayarlanır. Motor periyodik olarak yumuşak hızlanıp yavaşlayarak çalışır.\n2. Periyodik Devir Yönü Değiştirme (Temrin 3): PLC çıkışları %Q0.0 (Motor_Sag → DI1) ve %Q0.1 (Motor_Sol → DI2) dört adet zamanlayıcı ile sıralanır: İleri çalışma → Durma/bekleme → Geri çalışma → Durma/bekleme. Sürücüde P1032=0 ile ters yön engeli kaldırılır. Yön değiştirmeden önce yavaşlama rampasına uygun bekleme süresi bırakılması mekanik zorlanmayı önler.\n3. Kademeli Hız Kontrolü (Temrin 4): Cn003 makrosu ile sürücü DI1'e %Q0.0 (Start_Rolesi), DI2'ye %Q0.1 (Düşük Hız = 10 Hz), DI3'e %Q0.2 (Orta Hız = 15 Hz) ve DI4'e %Q0.3 (Yüksek Hız = 25 Hz) bağlanır. Start'a basıldığında motor önce düşük hızda başlar, Timer 1 sonunda orta hıza, Timer 2 sonunda yüksek hıza geçer; benzer şekilde kademeli yavaşlama da programlanabilir.",
+      "bulletPoints": [
+        "PLC-sürücü entegrasyonunda giriş elemanları (buton, sensör) PLC girişlerine, PLC çıkışları ise sürücü girişlerine bağlanır.",
+        "Periyodik çalışma ve yön değiştirme süreleri PLC programındaki zamanlayıcı (Timer) değerleriyle kolayca değiştirilir.",
+        "Kademeli hız kontrolünde PLC'nin 4 dijital çıkışı (%Q0.0–%Q0.3), sürücünün DI1–DI4 girişlerini (Cn003 makrosu) sürer.",
+        "Sabit frekans bitleri (P1001=10 Hz, P1002=15 Hz, P1003=25 Hz) ile ek analog modüle gerek kalmadan çoklu hız elde edilir.",
+        "PLC çıkışları ile sürücü DI girişlerinin sağlıklı algılanması için 0V/DIC ortak referans bağlantısı mutlaka yapılmalıdır."
+      ],
+      "examTip": "PLC ve sürücünün birlikte çalıştığı devrede hangi ucun nereye bağlandığı sık sorulur: 'Buton/sensör → PLC girişi (DI)', 'PLC çıkışı (DQ) → Sürücü girişi (DI1..DI4)'.",
+      "commonMistakes": [
+        "PLC ile sürücü arasında 0V – DIC ortak referans kablosunu bağlamayı unutmak (PLC çıkışı aktif olsa bile sürücü komutu algılamaz).",
+        "Dijital sabit hız kontrolünde motorun aynı anda hem düşük hem yüksek hız bitini aktif bırakarak frekansların toplanmasına (veya istenmeyen kombinasyona) yol açmak."
+      ],
+      "realWorldExample": "Endüstriyel çamaşır yıkama makinelerinde PLC zamanlayıcıları sürücünün DI1 ve DI2 uçlarını periyodik tetikleyerek tamburu 30 sn sağa, 5 sn durma, 30 sn sola döndürür; sıkma aşamasında ise DI4 sabit yüksek hız bitini aktif eder.",
+      "codeExample": "// Temrin 4: PLC Dijital Çıkışlarla Kademeli Hız Kontrolü (ST Özet)\n// %I0.0: Stop (NC), %I0.1: Start (NO)\n// %Q0.0 -> DI1 (ON/OFF), %Q0.1 -> DI2 (10 Hz), %Q0.2 -> DI3 (15 Hz), %Q0.3 -> DI4 (25 Hz)\n\nIF %I0.1 THEN %Q0.0 := TRUE; END_IF;\nIF NOT %I0.0 THEN %Q0.0 := FALSE; END_IF;\n\nTON_1(IN := %Q0.0, PT := T#5S);          // 5 sn sonra Orta Hız\nTON_2(IN := TON_1.Q, PT := T#5S);        // 5 sn sonra Yüksek Hız\n\n%Q0.1 := %Q0.0 AND NOT TON_1.Q;          // 0-5 sn: Düşük Hız (10 Hz)\n%Q0.2 := TON_1.Q AND NOT TON_2.Q;        // 5-10 sn: Orta Hız (15 Hz)\n%Q0.3 := TON_2.Q;                        // 10 sn+: Yüksek Hız (25 Hz)"
+    },
+    {
+      "heading": "PLC Analog Çıkış Modülü (0–10 V) ve HMI ile Hız ve Yön Kontrolü",
+      "coreIdea": "PLC'ye eklenen 0–10 V analog çıkış modülü (%QW80) ve Ethernet bağlantılı HMI sayesinde, operatör panelinden girilen %0–%100 hız değeri kademesiz ve hassas olarak sürücünün AI1 girişine aktarılır.",
+      "detailedExplanation": "Dijital sabit hız yöntemi yalnızca önceden belirlenmiş birkaç hız kademesi (ör. 10, 15, 25 Hz) sunar. Hızın kesintisiz ve istenen herhangi bir değerde (örneğin %10, %37, %50, %85) ayarlanabilmesi için PLC'ye 0–10 V analog çıkış modülü (Analog Board) eklenir ve sistem 7 inç Ethernetli HMI ile bütünleştirilir.\n\nTemrin 5'teki donanım ve etiket mimarisi şu şekildedir:\n- HMI ↔ PLC (Cat6 LAN): Operatör ekranındaki buton ve veri alanları PLC hafıza adreslerine bağlanır: Stop_Butonu (%M0.0), Start_Butonu (%M0.1), Ters_Yon_Butonu (%M0.2) ve hız yüzdesi girişi Motor_Hizi_Ham (%MW10).\n- PLC Dijital Çıkışlar → Sürücü: %Q0.0 (Start_Rolesi → DI1 ON/OFF) ve %Q0.1 (Motor_Ters_Yon → DI2 Ters Yön).\n- PLC Analog Çıkış → Sürücü: Analog çıkış kartının O ve 0M uçları, sürücünün AI1 ve 0V analog giriş klemenslerine bağlanır. PLC'de analog çıkış kelimesi %QW80 (Motor_Hizi) adresidir.\n- Sürücü Parametreleri: Cn002 makrosu seçilerek P0700=2 (klemens), P1000=2 (analog giriş AI1), P0701=1 (ON/OFF) ve P0702=12 (ters yön) aktif edilir.\n\nÇalışma Mantığı: PLC programında HMI'dan %MW10'a girilen %0–%100 hız değeri, analog çıkışın sayısal aralığına (Siemens S7-1200'de 0–27.648 → 0–10 V) ölçeklenerek (NORM_X / SCALE_X veya çarpma ile) %QW80'e yazılır. Sürücü 50 Hz üst sınırına göre 0–10 V gerilimi doğrusal olarak 0–50 Hz çıkış frekansına çevirir. Örneğin HMI'dan %10 girildiğinde analog çıkış 1 V üretir ve sürücü ekranında 5,00 Hz görünür; %50 girildiğinde 5 V üretilir ve sürücü 25,00 Hz'de döner. Analog modül kullanmadan aynı hassas hız ayarı Modbus RTU, PROFINET veya EtherCAT gibi endüstriyel haberleşme protokolleriyle de gerçekleştirilebilir.",
+      "bulletPoints": [
+        "0–10 V analog çıkış modülü, dijital sabit hızların aksine 0–50 Hz arasında kademesiz ve hassas hız ayarı sağlar.",
+        "HMI'dan %MW10'a girilen %0–%100 hız bilgisi PLC'de ölçeklenip %QW80 analog çıkış kanalına aktarılır.",
+        "50 Hz anma frekansında %10 hız komutu 1 V (5,00 Hz), %50 hız komutu 5 V (25,00 Hz), %100 ise 10 V (50,00 Hz) üretir.",
+        "Motor çalışırken HMI'dan ters yön (%M0.2 → %Q0.1 → DI2) aktif edildiğinde motor önce rampayla yavaşlayıp durur, sonra ters yöne hızlanır.",
+        "Analog modül olmadan hassas hız ayarı yapmak için PLC ile sürücü arasında PROFINET, Modbus veya EtherCAT haberleşmesi kullanılabilir."
+      ],
+      "examTip": "Doğrusal oran hesaplarına dikkat: 0–10 V = 0–50 Hz = %0–%100 ise her %10 hız artışı 1 V ve 5 Hz artışa karşılık gelir (ör. %50 = 5 V = 25 Hz).",
+      "commonMistakes": [
+        "HMI'dan girilen 0–100 ham sayısını doğrudan %QW80'e (0–27.648 aralığına) ölçeklemeden yazmak (motor neredeyse 0 Hz'de kalır).",
+        "Analog çıkışın 0M referansını sürücünün 0V ucuna bağlamamak veya parazitli ortamlarda blendajlı kablo kullanmamak."
+      ],
+      "realWorldExample": "Bir tekstil boyama makinesinde kumaş gerginliğine göre operatör HMI ekranından hat hızını %42 olarak girer; PLC analog modülü 4,2 V sinyali sürücünün AI1 girişine iletir ve motor tam 21,00 Hz frekansta kararlı döner.",
+      "textDiagram": "  [7\" HMI Panel] ---(Cat6 LAN)---> [PLC CPU + 0-10V Analog Board]\n   %M0.1 Start                       | %Q0.0 ---------> DI1 (ON/OFF)\n   %M0.0 Stop                        | %Q0.1 ---------> DI2 (Ters Yön)\n   %M0.2 Yön                         | %QW80 (0-10V) -> AI1 / 0V\n   %MW10 Hız (%)                     v\n                            [AC Motor Sürücü (Cn002)] ---> [3~ ASM (U,V,W)]",
+      "codeExample": "// Temrin 5: HMI Hız Yüzdesini (%MW10: 0..100) Analog Çıkışa (%QW80: 0..27648) Ölçekleme\n// Örnek: %MW10 = 50 (%) -> 50 / 100.0 = 0.5 -> 0.5 * 27648 = 13824 -> 5.0 V -> 25.00 Hz\n\nNorm_Deger := NORM_X(MIN := 0, VALUE := %MW10, MAX := 100);\n%QW80      := SCALE_X(MIN := 0, VALUE := Norm_Deger, MAX := 27648);\n\n// Start/Stop ve Yön Kontrolü:\nIF %M0.1 THEN %Q0.0 := TRUE; END_IF;\nIF %M0.0 THEN %Q0.0 := FALSE; END_IF;\n%Q0.1 := %M0.2;   // DI2 (P0702 = 12: Ters Yön)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Frekans İnvertörü (VFD)",
+      "definition": "Asenkron motorların besleme frekansını ve gerilimini değiştirerek devir sayısını, yönünü ve kalkış/duruş rampalarını kontrol eden elektronik cihaz.",
+      "note": "Sürücü, AC drive veya konvertör olarak da adlandırılır."
+    },
+    {
+      "term": "Senkron Devir (n_s)",
+      "definition": "Stator döner manyetik alanının dakika başına devir sayısı; n_s = (60 × f) / p formülüyle hesaplanır.",
+      "note": "Asenkron motorun gerçek mil devri kayma nedeniyle n_s'den biraz düşüktür."
+    },
+    {
+      "term": "V/f (Skaler) Kontrol",
+      "definition": "Motorun manyetik akısını sabit tutmak için çıkış gerilimi ile frekans oranını sabit tutan ve sabit yüklerde kullanılan sürücü kontrol algoritması.",
+      "note": "Fan ve pompa uygulamalarında yaygındır."
+    },
+    {
+      "term": "Vektör / FOC Kontrol",
+      "definition": "Motor akımının tork ve akı bileşenlerini bağımsız denetleyerek değişken yüklerde dahi kararlı hız ve yüksek kalkış torku sağlayan ileri kontrol algoritması.",
+      "note": "FOC: Field Oriented Control (Alan Yönlendirmeli Kontrol)."
+    },
+    {
+      "term": "DC Bara (DC Bus)",
+      "definition": "Frekans invertöründe doğrultucu çıkışı ile evirici (IGBT) girişi arasında bulunan, bobin ve kondansatörlerle filtrelenmiş doğru gerilim katı.",
+      "note": "Ani yavaşlamada motor rejeneratif enerji üreterek DC bara gerilimini yükseltebilir."
+    },
+    {
+      "term": "Hızlanma / Yavaşlama Rampası (P1120 / P1121)",
+      "definition": "Motorun durgun hâlden hedef frekansa çıkma süresini (P1120) ve hedef frekanstan sıfır hıza inme süresini (P1121) saniye cinsinden tanımlayan parametreler.",
+      "note": "Yumuşak kalkış ve mekanik koruma sağlar."
+    },
+    {
+      "term": "Bağlantı Makrosu (Cn002 / Cn003)",
+      "definition": "Belirli bir uygulama senaryosu (analog hız, sabit hızlar vb.) için çok sayıda sürücü giriş-çıkış parametresini tek komutla otomatik tanımlayan hazır ayar paketi.",
+      "note": "Devreye alma süresini kısaltır ve parametre hatasını azaltır."
+    },
+    {
+      "term": "PE (Koruma Topraklaması)",
+      "definition": "Sürücü ve motor gövdelerini elektrik kaçağına ve yüksek frekanslı elektromanyetik parazitlere karşı toprağa bağlayan güvenlik iletkeni.",
+      "note": "Sürücü güç bağlantısında zorunludur."
+    },
+    {
+      "term": "Analog Giriş (AI1)",
+      "definition": "Sürücüye 0–10 V (veya 4–20 mA) sürekli gerilim/akım sinyali ile kademesiz hız referansı vermek için kullanılan terminal.",
+      "note": "Potansiyometre veya PLC analog çıkış modülü bağlanır."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Asenkron motorun senkron devir formülü nedir ve 4 kutuplu (p=2) bir motor 50 Hz'de kaç RPM senkron devirle döner?",
+      "back": "n_s = (60 × f) / p → (60 × 50) / 2 = 1.500 devir/dakika.",
+      "hint": "4 kutup = 2 kutup çifti (p=2).",
+      "tag": "Formül"
+    },
+    {
+      "front": "Frekans invertörünün iç yapısındaki 4 ana katman nelerdir?",
+      "back": "1) Doğrultucu (diyotlar), 2) DC Bara/Filtre (bobin ve kondansatörler), 3) Evirici/İnvertör (IGBT transistörler), 4) Mikroişlemci kontrol katı.",
+      "hint": "AC → DC → Filtre → Değişken AC.",
+      "tag": "İç Yapı"
+    },
+    {
+      "front": "Bir fazlı (230 V) beslemeli sürücüye bağlanacak 230/400 V üç fazlı asenkron motor yıldız bağlıysa ne yapılmalıdır?",
+      "back": "Motor klemens bağlantısı mutlaka ÜÇGEN (Δ 230 V) bağlantıya dönüştürülmelidir.",
+      "hint": "1 fazlı sürücü çıkışında fazlar arası maks. 230 V üretilir.",
+      "tag": "Bağlantı"
+    },
+    {
+      "front": "Sürücü kontrol panelinde menü geçişi, onaylama ve uzun/kısa basma eşiği nedir?",
+      "back": "Menü geçişi: M tuşu; Onaylama: OK tuşu; Kısa basma < 2 sn, Uzun basma > 2 sn.",
+      "hint": "2 saniye eşiği kritiktir.",
+      "tag": "Kontrol Paneli"
+    },
+    {
+      "front": "Sürücüyü fabrika varsayılan ayarlarına döndürmek için hangi parametreler girilir?",
+      "back": "P0010 = 30 ve ardından P0970 = 1 girilir.",
+      "hint": "Yeni devreye almadan önce ilk adımdır.",
+      "tag": "Parametreler"
+    },
+    {
+      "front": "P0700 = 2 ve P1000 = 2 ayarları sürücüye ne söyler?",
+      "back": "P0700 = 2: Başlatma/durdurma komutları haricî klemenslerden (DI) gelecek; P1000 = 2: Hız (frekans) referansı analog girişten (AI1) alınacak.",
+      "hint": "P0700 = Komut kaynağı, P1000 = Hız kaynağı.",
+      "tag": "Parametreler"
+    },
+    {
+      "front": "Sabit yüklerde ve değişken yüklerde hangi sürücü kontrol algoritmaları tercih edilir?",
+      "back": "Sabit yüklerde V/f kontrol; değişken yüklerde Vektör kontrol veya Gelişmiş Vektör (FOC) kontrol kullanılır.",
+      "hint": "Fan/pompa vs ağır değişken yük.",
+      "tag": "Algoritmalar"
+    },
+    {
+      "front": "Hazır makrolardan Cn002 ile Cn003 arasındaki temel fark nedir?",
+      "back": "Cn002 haricî klemens + analog giriş (0–10 V) hız kontrolünü; Cn003 ise haricî klemens + dijital sabit frekans bitleriyle (DI2/DI3/DI4) kademeli hız kontrolünü otomatik ayarlar.",
+      "hint": "Analog vs Sabit Hızlar.",
+      "tag": "Makrolar"
+    },
+    {
+      "front": "50 Hz ayarlı bir sürücüde PLC 0–10 V analog çıkışına HMI'dan %40 hız değeri girilirse çıkış gerilimi ve motor frekansı kaç olur?",
+      "back": "Analog çıkış gerilimi 4 V ve sürücü çıkış frekansı 20,00 Hz olur.",
+      "hint": "%100 = 10 V = 50 Hz.",
+      "tag": "Hesaplama"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Frekans invertörleri asenkron motorun hızını değiştirmek için motorun kutup sayısını değiştirir.",
+      "isTrue": false,
+      "explanation": "Motorun kutup sayısı mekanik yapıda sabittir; frekans invertörü motorun besleme frekansını ve gerilimini değiştirerek devir ayarı yapar."
+    },
+    {
+      "statement": "Sürücüler sabit ve değişken yük karakteristiğine göre V/f, vektör veya FOC gibi farklı kontrol algoritmaları kullanır.",
+      "isTrue": true,
+      "explanation": "Sabit yüklerde V/f, değişken yüklerde ise vektör ve gelişmiş vektör (FOC) kontrol algoritmaları tercih edilir."
+    },
+    {
+      "statement": "Frekans invertörleri hem bir faz girişli hem de üç faz girişli olarak üretilir; ancak her ikisinin motor çıkışı üç fazlı (U, V, W) olur.",
+      "isTrue": true,
+      "explanation": "Tek fazlı şebekeden beslenen sürücüler de doğrultucu + DC bara + üç fazlı evirici sayesinde çıkışta üç faz (U, V, W) üretir."
+    },
+    {
+      "statement": "Kumanda butonları ve dijital sensörler sürücü terminallerinde analog girişlere (AI1) bağlanır.",
+      "isTrue": false,
+      "explanation": "Butonlar ve dijital sensörler dijital girişlere (DI1..DI4); potansiyometre ve 0–10 V analog kaynaklar ise analog girişlere (AI1) bağlanır."
+    },
+    {
+      "statement": "Sürücüye çalışma, durma, yön ve devir sayısı bilgileri Modbus, PROFINET veya EtherCAT gibi haberleşme portları üzerinden de aktarılabilir.",
+      "isTrue": true,
+      "explanation": "Sürücüler tuş takımı, klemensler, haberleşme portları veya karma yöntemle kontrol edilebilir."
+    },
+    {
+      "statement": "P1032 = 0 parametresi ayarlanarak sürücünün ters yön engellemesi kaldırılır ve ileri-geri çalışmaya izin verilir.",
+      "isTrue": true,
+      "explanation": "Ters yön engelleme parametresi (P1032) 0 yapıldığında motor her iki yönde de dönebilir."
+    },
+    {
+      "statement": "Sürücü kontrol panelinde bir tuşa 2 saniyeden fazla basmak kısa basma, 2 saniyeden az basmak uzun basma olarak adlandırılır.",
+      "isTrue": false,
+      "explanation": "Tam tersidir: 2 saniyeden az basmak kısa basma, 2 saniyeden fazla basmak uzun basma olarak tanımlanır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Frekans invertörlerinin temel görevi üç fazlı asenkron motorların ____ kontrol etmektir.",
+      "answer": "devir sayısını",
+      "acceptableAnswers": ["hızını", "devrini", "devir sayısını (hızını)"],
+      "hint": "Frekans ve gerilim değişimiyle ayarlanan büyüklük.",
+      "explanation": "Sürücüler frekans ve gerilimi değiştirerek asenkron motorların devir sayısını ve yönünü kontrol eder."
+    },
+    {
+      "prompt": "Frekans invertörlerinin giriş katında AC şebeke gerilimini DC gerilime çevirmek için doğrultma ____ kullanılır.",
+      "answer": "diyotları",
+      "acceptableAnswers": ["diyot", "diyot köprüsü"],
+      "hint": "Tek yönlü akım geçiren yarı iletken eleman.",
+      "explanation": "Tek veya üç fazlı doğrultma diyotları AC şebeke gerilimini DC bara gerilimine dönüştürür."
+    },
+    {
+      "prompt": "Sürücü kontrol panelinde menüler arasında geçişler ____ tuşuyla, onaylama ise OK tuşuyla gerçekleştirilir.",
+      "answer": "M",
+      "acceptableAnswers": ["m", "M tuşu"],
+      "hint": "Menü kelimesinin baş harfi.",
+      "explanation": "M tuşu menüler arası geçişi, OK tuşu ise değer onaylamayı sağlar."
+    },
+    {
+      "prompt": "PLC ve sürücünün birlikte çalıştığı uygulamalarda butonlar PLC girişine, PLC çıkışları ise ____ girişine bağlanır.",
+      "answer": "sürücü",
+      "acceptableAnswers": ["invertör", "sürücünün", "motor sürücü"],
+      "hint": "DI1, DI2, DI3 terminallerinin bulunduğu cihaz.",
+      "explanation": "PLC çıkışları (DQ) sürücünün dijital girişlerine (DI) bağlanarak motoru kumanda eder."
+    },
+    {
+      "prompt": "Bir faz beslemeli (230 V) sürücülerde kullanılacak 230/400 V motor yıldız bağlıysa ____ bağlantıya dönüştürülmelidir.",
+      "answer": "üçgen",
+      "acceptableAnswers": ["Üçgen", "delta", "Δ"],
+      "hint": "Δ sembolüyle gösterilen motor klemens bağlantısı.",
+      "explanation": "Tek fazlı sürücü çıkışında fazlar arası 230 V ürettiği için motorun üçgen (Δ 230 V) bağlanması gerekir."
+    },
+    {
+      "prompt": "Sürücü parametrelerinde kalkış hızlanma rampası ____ parametresi ile, durma yavaşlama rampası ise P1121 ile ayarlanır.",
+      "answer": "P1120",
+      "acceptableAnswers": ["p1120"],
+      "hint": "P1121'den bir önceki parametre numarası.",
+      "explanation": "P1120 motorun ayarlanan devire ulaşma (hızlanma) süresini saniye cinsinden belirler."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "V/f Kontrol", "right": "Sabit yükler (fan, pompa) için skaler kontrol", "hint": "Gerilim/frekans oranı sabit" },
+    { "left": "Vektör / FOC Kontrol", "right": "Değişken yükler için yüksek torklu dinamik kontrol", "hint": "Alan yönlendirmeli kontrol" },
+    { "left": "P0010 = 30 ve P0970 = 1", "right": "Sürücüyü fabrika varsayılan ayarlarına sıfırlama", "hint": "İlk devreye alma adımı" },
+    { "left": "P0304 – P0311", "right": "Motor etiket verileri (gerilim, akım, güç, cosφ, Hz, RPM)", "hint": "Motor tanıtım grubu" },
+    { "left": "P1120 / P1121", "right": "Motor kalkış hızlanma ve durma yavaşlama rampa süreleri", "hint": "Saniye cinsinden ayar" },
+    { "left": "Cn002 Makrosu", "right": "Haricî klemens komutu + 0–10 V analog hız kontrolü", "hint": "P0700=2, P1000=2" },
+    { "left": "Cn003 Makrosu", "right": "Haricî klemens komutu + DI2/DI3/DI4 dijital sabit hızlar", "hint": "P0700=2, P1000=3" }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi sabit yüklerde kullanılan frekans invertörü kontrol algoritmasıdır?",
+      "options": [
+        "V/f",
+        "F/V",
+        "V/L",
+        "FOC"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sabit yüklerde V/f kontrol algoritması kullanılır; FOC ve Vektör kontrol ise değişken yükler içindir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi bir frekans invertörünün iç donanım yapısında BULUNMAZ?",
+      "options": [
+        "Doğrultucu diyotlar",
+        "Filtre kondansatör ve bobinleri",
+        "Kontaktör",
+        "Mikroişlemci ve IGBT transistörler"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sürücü içinde diyotlar, filtre bobin/kondansatörleri, anahtarlama transistörleri ve mikroişlemci bulunur; mekanik kontaktör sürücünün iç elemanı değildir."
+    },
+    {
+      "question": "Sürücü gövdesi ve motor topraklama iletkenini temsil eden standart klemens harfleri hangisidir?",
+      "options": [
+        "L1",
+        "N",
+        "DIC",
+        "PE"
+      ],
+      "correctIndex": 3,
+      "explanation": "PE (Protective Earth), koruma topraklama iletkeninin uluslararası sembolüdür."
+    },
+    {
+      "question": "2 kutuplu (p = 1 kutup çifti) üç fazlı bir asenkron motor, frekans invertörü ile 25 Hz frekansta beslendiğinde senkron devir sayısı kaç devir/dakika olur?",
+      "options": [
+        "750 RPM",
+        "1.500 RPM",
+        "2.800 RPM",
+        "3.000 RPM"
+      ],
+      "correctIndex": 1,
+      "explanation": "n_s = (60 × f) / p = (60 × 25) / 1 = 1.500 RPM bulunur."
+    },
+    {
+      "question": "Sürücüye haricî potansiyometre veya 0–10 V PLC analog çıkış modülü ile hız bilgisi vermek için P1000 parametresi hangi değere ayarlanmalıdır?",
+      "options": [
+        "P1000 = 1 (Keypad)",
+        "P1000 = 2 (Analog giriş AI1)",
+        "P1000 = 3 (Sabit frekanslar)",
+        "P1000 = 0 (Hız kaynağı yok)"
+      ],
+      "correctIndex": 1,
+      "explanation": "P1000 = 2 seçildiğinde sürücü hız (frekans) referansını AI1 analog giriş terminalinden alır."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi sürücüye parametre girişi yapmak için kullanılan cihazlardan biri DEĞİLDİR?",
+      "options": [
+        "Sabit kontrol paneli",
+        "Taşınabilir keypad",
+        "Bilgisayar veya tablet",
+        "Asenkron motor"
+      ],
+      "correctIndex": 3,
+      "explanation": "Parametre girişi sabit panel, keypad, bilgisayar veya tablet ile yapılır; motor parametre giriş cihazı değil sürülen yüktür."
+    },
+    {
+      "question": "PLC dijital çıkışları ile kademeli hız kontrolünde Cn003 makrosu seçilmesinin temel faydası nedir?",
+      "options": [
+        "Motorun kutup sayısını otomatik iki katına çıkarır.",
+        "Sabit hız bitleri (DI2/DI3/DI4) ve ilgili tüm giriş-çıkış parametrelerini tek seferde otomatik olarak ayarlar.",
+        "Şebeke gerilimini 230 V'tan 400 V'a yükseltir.",
+        "PLC programını otomatik olarak yazar ve yükler."
+      ],
+      "correctIndex": 1,
+      "explanation": "Hazır makrolar (Cn002, Cn003 vb.) ilgili uygulama için gereken onlarca sürücü parametresini tek adımda hatasız olarak tanımlar."
+    },
+    {
+      "question": "Maksimum frekansı 50 Hz ayarlı bir sürücüye PLC 0–10 V analog modülü bağlıdır. Operatör HMI ekranından motor hızını %60 olarak girdiğinde analog modül kaç Volt üretir ve sürücü kaç Hz gösterir?",
+      "options": [
+        "3,0 V — 15,00 Hz",
+        "5,0 V — 25,00 Hz",
+        "6,0 V — 30,00 Hz",
+        "8,0 V — 40,00 Hz"
+      ],
+      "correctIndex": 2,
+      "explanation": "%60 oranında: 10 V × 0,60 = 6,0 V analog sinyal üretilir ve 50 Hz × 0,60 = 30,00 Hz frekans elde edilir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir frekans invertörünün ilk kez devreye alınması ve temel parametre girişi adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Motor bağlantısını (1 faz sürücü için Δ 230 V), güç (L1, L2/N, U, V, W, PE) ve kumanda kablolarını yap.",
+        "Öğretmen/yetkili kontrolünde enerji verip P0010=30 ve P0970=1 ile fabrika ayarlarına döndür.",
+        "Motor etiket değerlerini (P0304 gerilim, P0305 akım, P0307 güç, P0308 cosφ, P0310 frekans, P0311 devir) gir.",
+        "Kalkış/duruş rampa sürelerini (P1120, P1121) ile komut/hız kaynaklarını (P0700, P1000 veya makro) ayarla.",
+        "Düşük hızda test startı vererek dönüş yönünü, rampa süresini ve akım çekişini gözlemle."
+      ],
+      "explanation": "Güvenli devreye almada önce bağlantılar ve topraklama tamamlanır, ardından fabrika sıfırlaması, motor etiket verileri, kumanda/rampa ayarları ve test aşaması izlenir."
+    },
+    {
+      "prompt": "Şebekeden alınan sabit frekanslı AC elektriğin frekans invertörü içinde değişen frekanslı motor çıkışına dönüşme sırasını diziniz.",
+      "items": [
+        "Şebeke AC gerilimi doğrultucu diyot köprüsünde DC gerilime çevrilir.",
+        "Doğrultulan gerilim DC bara bobin ve kondansatörlerinde filtrelenerek düzeltilir.",
+        "Mikroişlemci, seçilen kontrol algoritmasına (V/f veya Vektör) göre PWM tetikleme sinyallerini hesaplar.",
+        "Evirici katındaki IGBT transistörler anahtarlanarak U-V-W çıkışlarından değişken frekanslı 3~ AC üretilir."
+      ],
+      "explanation": "VFD enerji akışı sırasıyla Doğrultucu → DC Bara Filtre → Mikroişlemci PWM Kontrolü → Evirici (IGBT) → Motor şeklindedir."
+    },
+    {
+      "prompt": "PLC analog çıkış modülü ve HMI kullanarak asenkron motorun hız kontrolünü devreye alma sırasını diziniz.",
+      "items": [
+        "Sürücü, PLC, 0–10 V analog board ve HMI'ın güç, kumanda ve Cat6 LAN bağlantılarını yap.",
+        "Sürücüde fabrika sıfırlaması yapıp motor etiket verilerini ve Cn002 makrosunu (P0700=2, P1000=2) ayarla.",
+        "Hız ölçekleme ve start/stop/yön lojiğini içeren PLC programını hazırlayıp PLC'ye yükle.",
+        "Butonlar ve %0–%100 hız I/O alanını içeren HMI ekranını tasarlayıp panele yükle.",
+        "HMI'dan Start vererek %10 ve %50 hız değerlerinde sürücü frekansını (5 Hz ve 25 Hz) doğrula."
+      ],
+      "explanation": "Fiziksel bağlantılar ve sürücü parametreleri hazırlandıktan sonra PLC ve HMI yazılımları yüklenir, son adımda düşük hızdan başlayarak doğrulama yapılır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Geri Yönde Dönmeyen Konveyör Motoru",
+      "scenario": "Bir konveyör hattında PLC'nin %Q0.0 çıkışı sürücünün DI1 (İleri), %Q0.1 çıkışı ise DI2 (Geri) klemensine bağlanmıştır. İleri komut verildiğinde motor 2 sn rampayla sorunsuz hızlanmaktadır. Ancak geri komutu verildiğinde PLC çıkışı %Q0.1 aktif olmasına ve DI2 klemensine 24 V gelmesine rağmen motor ters yönde hiç dönmemektedir.",
+      "question": "Bu arızanın en olası parametre kaynaklı sebebi nedir?",
+      "options": [
+        "P0310 motor anma frekansı 50 Hz girilmiştir.",
+        "P1032 (ters yön engelleme) parametresi 0 yapılarak ters yön engeli kaldırılmamıştır veya P0702 giriş işlevi yanlış tanımlanmıştır.",
+        "Sürücü güç kablosuna 2×16 A sigorta bağlanmıştır.",
+        "P1120 hızlanma süresi 2 saniye girilmiştir."
+      ],
+      "correctIndex": 1,
+      "explanation": "Birçok sürücüde ters yön koruması (P1032) varsayılan olarak aktiftir veya DI2 girişine (P0702) ters yön işlevi atanmamıştır. İleri-geri çalışma için P1032 = 0 ve P0702 doğru ayarlanmalıdır."
+    },
+    {
+      "title": "Tek Fazlı Sürücüde Yük Altında Bayılan Motor",
+      "scenario": "Bir atölyede etiketi 'Δ 230 V / Y 400 V — 0,37 kW' olan üç fazlı asenkron motor, tek fazlı (230 V) girişli yeni bir frekans invertörüne bağlanmıştır. Motor boşta dönmekte ancak küçük bir yük bindiğinde hemen devirden düşüp aşırı akım hatası vermektedir. Ölçümlerde sürücü çıkışında fazlar arası 230 V görülmektedir.",
+      "question": "Klemens kutusu açıldığında tespit edilmesi beklenen temel bağlantı hatası nedir?",
+      "options": [
+        "Motor sargıları yıldız (Y — 400 V) bağlantıda bırakılmıştır; üçgen (Δ — 230 V) bağlantıya çevrilmelidir.",
+        "Potansiyometre 10 kΩ yerine 5 kΩ seçilmiştir.",
+        "Sürücü girişinde L1 ve N uçları yer değiştirmiştir.",
+        "P0003 erişim seviyesi 3 yapılmıştır."
+      ],
+      "correctIndex": 0,
+      "explanation": "Tek fazlı 230 V beslemeli sürücü çıkışta en fazla 230 V üç faz üretir. Motor 400 V yıldız bağlı kalırsa sargı başına düşen gerilim yetersiz kalır ve motor torku yaklaşık 1/3'üne düşer; çözüm motoru üçgen (Δ) bağlamaktır."
+    },
+    {
+      "title": "HMI'dan Hız Değişince Tepki Vermeyen Sürücü",
+      "scenario": "Temrin 5'te HMI ekranından Start butonuna basıldığında motor çalışmakta ve Stop ile durmaktadır. Ancak operatör HMI'daki hız kutusuna %20, %50 veya %80 yazdığında PLC'nin analog modül çıkışında sırasıyla 2 V, 5 V ve 8 V ölçüldüğü hâlde motor hep sabit 50 Hz'de dönmeye devam etmektedir.",
+      "question": "Analog sinyal sürücü AI1 klemensine sağlıklı ulaştığı hâlde hızın değişmemesinin nedeni nedir?",
+      "options": [
+        "Motor topraklama kablosu (PE) takılmamıştır.",
+        "P0700 parametresi 2 yapılmamıştır.",
+        "P1000 hız referans kaynağı parametresi 2 (Analog giriş) yerine 1 (Keypad) olarak bırakılmıştır.",
+        "P1121 yavaşlama süresi 3 saniye girilmiştir."
+      ],
+      "correctIndex": 2,
+      "explanation": "Start/Stop çalıştığına göre P0700 = 2 doğrudur; ancak AI1'e gelen 0–10 V gerilimin hız referansı olarak kullanılabilmesi için P1000 = 2 (veya Cn002 makrosu) seçilmiş olmalıdır."
+    }
+  ]
+}

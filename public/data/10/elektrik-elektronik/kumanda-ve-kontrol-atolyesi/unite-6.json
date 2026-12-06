@@ -1,0 +1,351 @@
+{
+  "id": "10-elektrik-elektronik-kumanda-ve-kontrol-atolyesi-u6",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Kumanda ve Kontrol Atölyesi",
+  "subjectSlug": "kumanda-ve-kontrol-atolyesi",
+  "branches": [
+    "endustriyel-bakim-onarim",
+    "otomasyon-sistemleri"
+  ],
+  "unitNumber": 6,
+  "title": "Hidrolik Sistemler",
+  "estimatedMinutes": 30,
+  "sourceBook": {
+    "title": "Kumanda Ve Kontrol Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KUMANDA VE KONTROL ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "223-242",
+    "chapter": "6. Öğrenme Birimi: Hidrolik Sistemler"
+  },
+  "summaryCards": [
+    {
+      "heading": "Hidrolik Sistemlerin Özellikleri ve Güç Ünitesi",
+      "coreIdea": "Hidrolik sistemler sıkıştırılamayan hidrolik yağı yüksek basınçla (50–300+ bar) pompalayarak çok yüksek kuvvet ve hassas hız kontrolü üretir.",
+      "detailedExplanation": "Hidrolik sistemlerde enerji taşıyıcısı hava değil, sıkıştırılamaz kabul edilen özel hidrolik yağdır. Pascal prensibi gereği kapalı kaptaki sıvıya uygulanan basınç her yöne eşit iletilir; bu sayede kompakt silindirlerle tonlarca kuvvet üretilebilir. Hidrolik güç ünitesi; yağ deposu (tank), elektrik motoruyla döndürülen hidrolik pompa (dişli, paletli veya pistonlu), emiş/dönüş filtresi, basınç emniyet valfi, manometre ve soğutucudan oluşur. Pnömatik sistemlerden farklı olarak yağ atmosfere atılmaz; işini tamamladıktan sonra dönüş (T) hattından tekrar yağ tankına geri döner.",
+      "bulletPoints": [
+        "Hidrolik pompa akış (debi) üretir; basınç ise akışın karşılaştığı yük direnciyle oluşur.",
+        "Basınç emniyet (sınırlama) valfi pompa çıkışında bulunur ve aşırı basınçta yağı doğrudan tanka tahliye ederek sistemi korur.",
+        "Yağ filtresi kirli yağın hassas valf ve pompa yüzeylerini çizmesini önler.",
+        "Hidrolik sistemler 100–350 bar gibi çok yüksek basınçlarda çalıştığı için sızdırmazlık ve hortum patlamalarına karşı çok dikkatli olunmalıdır."
+      ],
+      "examTip": "Pnömatikte egzoz havası atmosfere salınırken, hidrolikte kullanılan yağ mutlaka 'T' (Tank) dönüş hattından depoya geri döner!",
+      "commonMistakes": [
+        "Hidrolik pompanın basınç ürettiğini sanmak (pompa debi üretir, basınç dirence karşı oluşur).",
+        "Basınç emniyet valfini devreye bağlamadan pompayı kapalı valfe karşı çalıştırmak (hortum veya pompa patlar)."
+      ],
+      "realWorldExample": "İş makineleri (ekskavatör, forklift) ve ağır sanayi sac bükme presleri yüksek kuvvet ve sarsıntısız konumlama gerektiği için hidrolik sistemle çalışır.",
+      "textDiagram": "[Tank] ──► [Filtre] ──► [Hidrolik Pompa + Motor] ─┬─► [Basınç Emniyet Valfi] ──► [Tank]\n                                                   └─► [Yön Kontrol Valfi (P,T,A,B)] ──► [Silindir]"
+    },
+    {
+      "heading": "Hidrolik Valfler ve Devre Elemanları",
+      "coreIdea": "Hidrolik yön kontrol valfleri (genellikle 4/2 veya 4/3) P, T, A, B portlarına sahiptir; basınç kontrol ve akış kontrol valfleri kuvvet ve hızı yönetir.",
+      "detailedExplanation": "Hidrolik valfler üç ana grupta incelenir: Yön kontrol valfleri, Basınç kontrol valfleri ve Akış kontrol valfleri. Hidrolik sistemde hava gibi atmosfere atma olmadığı için 5/2 yerine genellikle 4 portlu (4/2 veya 4/3) valfler kullanılır: P (Basınç girişi), T (Tank dönüşü), A ve B (Silindir/hidromotor çıkışları). 4/3 valflerde orta konum (nötr konum) silindirin ortada kilitlenmesini (kapalı merkez) veya pompadan gelen yağın yüksüz olarak tanka dönmesini (açık/tandem merkez) sağlar. Çekvalfler yalnızca tek yönde yağ geçişine izin verir. Akış kontrol (kısma) valfleri ise silindire giden veya dönen yağ debisini ayarlayarak silindir hızını kontrol eder.",
+      "bulletPoints": [
+        "Hidrolik port harfleri: P (Pump/Basınç), T (Tank/Dönüş), A ve B (İş elemanına çıkışlar).",
+        "4/3 kapalı merkez valfte orta konumda tüm portlar kapalıdır ve silindir konumunu korur.",
+        "4/3 tandem (P->T bağlantılı) merkez valfte orta konumda pompa yağı boşa tanka basılır, sistem ısınmaz.",
+        "Tek yönlü akış kontrol valfi, dönüşteki çekvalf sayesinde yalnızca tek yönde hız ayarı yapar."
+      ],
+      "examTip": "Hidrolik 4/3 valfin orta konumunda pompa yağının basınç yapmadan rahatça tanka dönmesi için P-T bağlantılı (tandem/açık merkez) tip tercih edilir.",
+      "commonMistakes": [
+        "4/3 kapalı merkez valfte pompa sürekli basınç emniyet valfinden tahliye yaptığı için yağın aşırı ısınmasını gözden kaçırmak.",
+        "P ve T hatlarını ters bağlamak."
+      ],
+      "realWorldExample": "Bir forkliftin yük kaldırma kolu bırakıldığında 4/3 valf orta konuma geçerek A ve B portlarını kapatır ve ağır palet havada sabit kalır.",
+      "textDiagram": "4/3 Valf Portları: [P: Pompa] | [T: Tank] | [A, B: Silindir]  (Orta Konum: Kapalı / Tandem / Açık)"
+    },
+    {
+      "heading": "Hidrolik Devrelerin Simülasyonu, Kurulumu ve Güvenlik",
+      "coreIdea": "Hidrolik devreler kurulum öncesi simülasyon yazılımında test edilir; fiziksel kurulumda sızdırmazlık, yüksek basınçlı hortum dayanımı ve yağ seviyesi kontrol edilir.",
+      "detailedExplanation": "Hidrolik sistemlerin kurulumundan önce devre şeması bilgisayar simülasyonu (FluidSIM-H vb.) ile çizilip basınç emniyet valfi, yön valfleri ve akış yönleri doğrulanır. Fiziksel kurulumda yüksek basınca dayanıklı çelik örgülü esnek hidrolik hortumlar ve sızdırmaz vidalı/quick-coupling rekorlar kullanılır. Devre çalıştırılmadan önce tanktaki yağ seviyesi ve elektrik motorunun dönüş yönü kontrol edilir; basınç emniyet valfi ilk anda gevşek tutulup sistemdeki hava alındıktan sonra istenen çalışma basıncına ayarlanır. Yüksek basınçlı hidrolik yağ kaçağı iğne gibi fışkırarak deriyi delebileceğinden kaçak kontrolü asla çıplak elle yapılmaz.",
+      "bulletPoints": [
+        "Basınçlı hidrolik hatlarda kaçak kontrolü çıplak elle değil karton/tahta parçasıyla yapılır.",
+        "Sistem durdurulup basınç sıfırlanmadan (manometre 0 bar olmadan) hiçbir rekor sökülmez.",
+        "Hidrolik yağ sıcaklığı yükseldikçe yağın viskozitesi düşer ve sızıntılar artar; bu yüzden yağ soğutucu ve uygun yağ viskozitesi önemlidir.",
+        "Akümülatörlü sistemlerde elektrik kesilse bile basınçlı yağ depolanmış olabileceği için akümülatör tahliye edilmelidir."
+      ],
+      "examTip": "Hidrolik devrelerde yüksek basınçlı yağ kaçağı asla çıplak elle aranmaz; basınç sıfırlanmadan hortum sökülmez.",
+      "commonMistakes": [
+        "Quick-coupling hızlı bağlantı rekorunu tam kilitlemeden pompayı çalıştırmak (yağ fışkırır ve basınç düşer).",
+        "Hidrolik pompa motorunun dönüş yönünü kontrol etmeden çalıştırmak (pompa kuru kalıp hasar görür)."
+      ],
+      "realWorldExample": "Atölye hidrolik eğitim setinde hortumlar bağlandıktan sonra ilk çalıştırmada basınç emniyet valfi yavaşça sıkılarak manometrede 40–50 bar ayarlanır.",
+      "textDiagram": "Kurulum Güvenliği: [Yağ Seviyesi] ─► [Rakor Kilitleme] ─► [Motor Yönü] ─► [Hava Alma & Emniyet Valfi Ayarı]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Hidrolik Pompa",
+      "definition": "Elektrik motorundan aldığı mekanik enerjiyi kullanarak depodaki hidrolik yağı sisteme belirli bir debiyle basan eleman."
+    },
+    {
+      "term": "Basınç Emniyet Valfi",
+      "definition": "Sistem basıncı belirlenen güvenli sınırın üzerine çıktığında açılarak fazla yağı doğrudan tanka geri döndüren koruma valfi."
+    },
+    {
+      "term": "4/3 Yön Kontrol Valfi",
+      "definition": "Hidrolikte P, T, A, B olmak üzere 4 portlu ve ileri-orta-geri olmak üzere 3 konumlu valf."
+    },
+    {
+      "term": "Akış Kontrol (Kısma) Valfi",
+      "definition": "Hattan geçen hidrolik yağ debisini daraltarak silindir veya hidromotor hızını ayarlayan valf."
+    },
+    {
+      "term": "Viskozite",
+      "definition": "Hidrolik yağın akışa karşı gösterdiği iç direnç (akışkanlık derecesi); sıcaklıkla değişir."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Hidrolik sistemlerde enerji iletimi ne ile sağlanır ve pnömatikle temel farkı nedir?",
+      "back": "Sıkıştırılamaz hidrolik yağ ile sağlanır; çok daha yüksek basınç ve kuvvet üretir, kullanılan yağ atmosfere atılmaz ve tanka geri döner."
+    },
+    {
+      "front": "Hidrolik yön kontrol valflerinde P, T, A, B harfleri neyi ifade eder?",
+      "back": "P: Pompa (basınç) girişi, T: Tank (dönüş) hattı, A ve B: Silindir veya hidromotor çıkışları."
+    },
+    {
+      "front": "Hidrolik devrede basınç emniyet valfinin görevi nedir?",
+      "back": "Sistem basıncı ayarlanan sınırı aştığında açılarak yağı tanka tahliye etmek ve pompa/hortum patlamasını önlemek."
+    },
+    {
+      "front": "Hidrolik sistemde yüksek basınçlı yağ kaçağı neden çıplak elle kontrol edilmez?",
+      "back": "Yüksek basınçlı ince yağ jeti deriyi delerek ciddi doku yaralanmasına ve zehirlenmeye yol açabilir."
+    },
+    {
+      "front": "Hidrolik silindirin hareket hızını ayarlamak için hangi valf kullanılır?",
+      "back": "Akış kontrol (kısma) valfi."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Hidrolik sistemlerde kullanılan yağ, işini tamamladıktan sonra pnömatikteki gibi egzozdan atmosfere atılır.",
+      "isTrue": false,
+      "explanation": "Hidrolik yağ kapalı devre çalışır ve T (Tank) hattından yağ deposuna geri döner."
+    },
+    {
+      "statement": "Hidrolik sistemler havanın sıkıştırılabilirliğinden yararlanarak çalışır.",
+      "isTrue": false,
+      "explanation": "Tam tersine hidrolik yağ sıkıştırılamaz kabul edilir; bu sayede çok yüksek kuvvet ve hassas konum kontrolü sağlar."
+    },
+    {
+      "statement": "Basınç emniyet valfi olmadan çalışan bir hidrolik devrede silindir sona dayandığında basınç aşırı yükselerek sistemi patlatabilir.",
+      "isTrue": true,
+      "explanation": "Pompa sürekli yağ bastığı için akış durduğunda basınç emniyet valfi mutlaka yağı tanka tahliye etmelidir."
+    },
+    {
+      "statement": "4/3 yön kontrol valflerinde orta konum silindirin durdurulmasını veya pompanın yüksüz tanka dönmesini sağlar.",
+      "isTrue": true,
+      "explanation": "3. konum olan merkez konum silindiri kilitleme veya pompayı boşta döndürme işlevi görür."
+    },
+    {
+      "statement": "Hidrolik devrede pompa çalışırken ve manometre 100 bar gösterirken rekor bağlantısı gevşetilebilir.",
+      "isTrue": false,
+      "explanation": "Basınç sıfırlanmadan hiçbir bağlantı sökülmez; yüksek basınçlı yağ fışkırması tehlikelidir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Hidrolik yön kontrol valflerinde basınç girişi P, iş elemanları A ve B, dönüş hattı ise ____ harfiyle gösterilir.",
+      "answer": "T",
+      "acceptableAnswers": [
+        "T",
+        "t",
+        "Tank"
+      ],
+      "hint": "Yağ deposu dönüş portu.",
+      "explanation": "T (Tank) portu dönen yağı depoya iletir."
+    },
+    {
+      "prompt": "Hidrolik sistemde basıncın güvenli sınırı aşmasını önleyen elemana ____ valfi denir.",
+      "answer": "basınç emniyet",
+      "acceptableAnswers": [
+        "basınç emniyet",
+        "emniyet",
+        "basınç sınırlama"
+      ],
+      "hint": "Fazla yağı tanka tahliye eden valf.",
+      "explanation": "Basınç emniyet valfi aşırı basınçta pompa ve hortumları korur."
+    },
+    {
+      "prompt": "Hidrolik silindirin ileri ve geri hızını ayarlamak için ____ valfi kullanılır.",
+      "answer": "akış kontrol",
+      "acceptableAnswers": [
+        "akış kontrol",
+        "kısma",
+        "debi kontrol"
+      ],
+      "hint": "Yağ debisini ayarlayan valf.",
+      "explanation": "Akış kontrol valfi birim zamanda geçen yağ miktarını ayarlar."
+    },
+    {
+      "prompt": "Hidrolik yağın akışa karşı gösterdiği dirence (akışkanlık özelliğine) ____ denir.",
+      "answer": "viskozite",
+      "acceptableAnswers": [
+        "viskozite",
+        "Viskozite"
+      ],
+      "hint": "Sıcaklık arttıkça düşen akışkanlık özelliği.",
+      "explanation": "Uygun viskozite pompa verimi ve sızdırmazlık için şarttır."
+    },
+    {
+      "prompt": "Hidrolik devrede yağı yalnızca tek yönde geçiren valf ____ valfidir.",
+      "answer": "çekvalf",
+      "acceptableAnswers": [
+        "çekvalf",
+        "Çekvalf",
+        "tek yönlü valf"
+      ],
+      "hint": "Geri akışı engelleyen valf.",
+      "explanation": "Çekvalf basınçlı yağın geriye kaçmasını önler."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "P Portu",
+      "right": "Pompadan gelen basınçlı yağ girişi",
+      "hint": "Pump girişi"
+    },
+    {
+      "left": "T Portu",
+      "right": "Yağın depoya döndüğü hat",
+      "hint": "Tank dönüşü"
+    },
+    {
+      "left": "Basınç Emniyet Valfi",
+      "right": "Aşırı basınçta yağı tanka tahliye eder",
+      "hint": "Sistem güvenliği"
+    },
+    {
+      "left": "Akış Kontrol Valfi",
+      "right": "Silindir hızını yağ debisiyle ayarlar",
+      "hint": "Kısma valfi"
+    },
+    {
+      "left": "4/3 Valf",
+      "right": "İleri, orta (nötr) ve geri konumlu yön valfi",
+      "hint": "Hidrolikte yaygın valf"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Ağır preslerde ve iş makinelerinde pnömatik yerine hidrolik sistemlerin tercih edilmesinin temel nedeni nedir?",
+      "options": [
+        "Daha ucuz ve temiz olması",
+        "Yağın sıkıştırılamaz olması sayesinde çok yüksek basınçlarda büyük kuvvet ve hassas hız kontrolü sağlaması",
+        "Hortum gerektirmemesi",
+        "Elektrik motoru kullanmaması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hidrolik yağ yüksek basınçlara (200+ bar) çıkabildiği için kompakt boyutla tonlarca kuvvet üretir."
+    },
+    {
+      "question": "Bir hidrolik devrede silindir sonuna dayandığında sistem basıncının tehlikeli şekilde yükselmesini hangi eleman önler?",
+      "options": [
+        "Manometre",
+        "Basınç emniyet valfi",
+        "Emiş filtresi",
+        "Yağ seviye göstergesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Basınç emniyet valfi ayarlanan basınçta açılarak pompanın bastığı yağı tanka yönlendirir."
+    },
+    {
+      "question": "Hidrolik 4/3 yön kontrol valfinde 'T' ile gösterilen port nereye bağlanır?",
+      "options": [
+        "Silindirin arka odasına",
+        "Yağ tankına (depoya) dönüş hattına",
+        "Pompa emişine",
+        "Manometreye"
+      ],
+      "correctIndex": 1,
+      "explanation": "T portu (Tank) kullanılan yağın depoya geri dönüş hattıdır."
+    },
+    {
+      "question": "Hidrolik devrede silindir çok hızlı hareket ediyor ve yavaşlatılması isteniyorsa hangi eleman eklenmelidir?",
+      "options": [
+        "İkinci bir pompa",
+        "Akış kontrol (kısma) valfi",
+        "Basınç şalteri",
+        "Termik röle"
+      ],
+      "correctIndex": 1,
+      "explanation": "Silindir hızı birim zamanda giren/çıkan yağ debisiyle orantılıdır; akış kontrol valfi hızı düşürür."
+    },
+    {
+      "question": "Hidrolik eğitim setinde bir hortum değiştirileceği zaman uygulanacak ilk güvenli işlem nedir?",
+      "options": [
+        "Motoru kapatıp sistem basıncının 0 bar olduğunu manometreden doğrulamak",
+        "Hemen anahtarla rekoru sökmek",
+        "Emniyet valfini sonuna kadar sıkmak",
+        "Yağ kapağını açmak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Basınç sıfırlanmadan hortum sökülürse yüksek basınçlı yağ fışkırır."
+    },
+    {
+      "question": "Hidrolik yağ sıcaklığının aşırı yükselmesi sistemde hangi soruna yol açar?",
+      "options": [
+        "Yağın viskozitesi düşer, iç sızıntılar artar ve keçeler bozulur",
+        "Basınç otomatik artar",
+        "Pompa ters döner",
+        "Tank hacmi büyür"
+      ],
+      "correctIndex": 0,
+      "explanation": "Aşırı sıcak yağ incelir (viskozite düşer), valf ve silindir içi kaçaklar artarak verimi düşürür."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Hidrolik güç ünitesinden silindire yağ akış yolunu sıraya koyunuz.",
+      "items": [
+        "Hidrolik pompanın tanktan emiş filtresi üzerinden yağı çekmesi",
+        "Basıncın emniyet valfi ve manometre hattından geçerek yön valfinin P portuna ulaşması",
+        "4/3 yön valfinin A veya B portundan yağın silindire iletilmesi",
+        "Silindirin diğer odasındaki yağın valfin T portundan tanka geri dönmesi"
+      ],
+      "explanation": "Tank -> Filtre/Pompa -> P portu -> Silindir -> T portu -> Tank kapalı çevrimi tamamlanır."
+    },
+    {
+      "prompt": "Atölyede hidrolik devre kurulum ve çalıştırma adımlarını sıraya diziniz.",
+      "items": [
+        "Devre şemasına göre hortumları hızlı bağlantı rekorlarıyla kilitleyerek bağlamak",
+        "Tank yağ seviyesini kontrol edip basınç emniyet valfini gevşek konuma almak",
+        "Pompa motorunu çalıştırıp dönüş yönünü ve kaçak olmadığını kontrol etmek",
+        "Emniyet valfini kademeli sıkarak çalışma basıncını ayarlayıp valfi test etmek"
+      ],
+      "explanation": "Bağlantıların kilitlenmesi ve düşük basınçla başlatma güvenli devreye almayı sağlar."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Basınç Yükselmeyen Hidrolik Sistem",
+      "scenario": "Atölye hidrolik eğitim setinde motor ve pompa normal çalışıyor ancak 4/3 valfe basıldığında silindir hareket etmiyor ve manometre 0 bar gösteriyor.",
+      "question": "Teknisyen öncelikle hangi ayarı ve valfi kontrol etmelidir?",
+      "options": [
+        "Basınç emniyet valfinin tamamen gevşek (en düşük basınçta) bırakılıp bırakılmadığını ve P-T bağlantısını",
+        "Sadece silindir boyasını",
+        "Tankın dış kapağını",
+        "Akış kontrol valfinin rengini"
+      ],
+      "correctIndex": 0,
+      "explanation": "Basınç emniyet valfi tamamen gevşekse pompanın bastığı tüm yağ sıfır basınçta doğrudan tanka tahliye olur."
+    },
+    {
+      "title": "Hızlı Düşen ve Aşırı Isınan Yağ",
+      "scenario": "Bir hidrolik pres uzun süre kapalı merkezli 4/3 valf nötr konumdayken pompa açık bırakılıyor ve yağ sıcaklığının hızla 70 °C'nin üzerine çıktığı görülüyor.",
+      "question": "Yağın aşırı ısınmasının nedeni nedir?",
+      "options": [
+        "Kapalı merkezli valfte P portu tıkalı olduğu için pompa bastığı tüm yağı sürekli yüksek basınçta emniyet valfinden tanka tahliye etmektedir",
+        "Yağ filtresi yeni takılmıştır",
+        "Silindir çift etkilidir",
+        "Manometre bozuktur"
+      ],
+      "correctIndex": 0,
+      "explanation": "Emniyet valfi üzerinden yüksek basınçta sürekli tahliye mekanik enerjiyi ısıya çevirir; bekleme için tandem (P->T) merkezli valf kullanılmalıdır."
+    }
+  ]
+}

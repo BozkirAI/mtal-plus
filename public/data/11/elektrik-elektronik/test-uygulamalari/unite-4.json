@@ -1,0 +1,350 @@
+{
+  "id": "11-elektrik-elektronik-test-uygulamalari-u4",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Test Uygulamaları",
+  "subjectSlug": "test-uygulamalari",
+  "branches": [
+    "savunma-elektronik",
+    "haberlesme-sistemleri",
+    "endustriyel-bakim-onarim"
+  ],
+  "unitNumber": 4,
+  "title": "Elektromanyetik Uyumluluk Testleri",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Test Uygulamaları 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TEST UYGULAMALARI_11 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "229-290",
+    "chapter": "4. Öğrenme Birimi: Elektromanyetik Uyumluluk Testleri"
+  },
+  "summaryCards": [
+    {
+      "heading": "EMC, EMI ve EMS Kavramları ve MIL-STD-461G Standartları",
+      "coreIdea": "EMC (Elektromanyetik Uyumluluk), bir cihazın çevresine aşırı gürültü yaymadan (EMI) ve dış gürültülerden etkilenmeden (EMS) kendi ortamında sorunsuz çalışabilmesidir.",
+      "detailedExplanation": "Elektromanyetik Uyumluluk (EMC - Electromagnetic Compatibility), elektronik cihazların aynı elektromanyetik ortamda birbirini bozmadan çalışabilme yeteneğidir. EMC iki ana başlığa ayrılır: 1) EMI (Elektromanyetik Girişim / Yayınım - Emission): Cihazın çalışırken kablolar üzerinden veya havadan yaydığı istenmeyen elektromanyetik gürültüdür; sınır değerlerin altında tutulmalıdır. 2) EMS (Elektromanyetik Bağışıklık / Duyarlılık - Susceptibility/Immunity): Cihazın dışarıdan gelen elektromanyetik gürültülere karşı bozulmadan çalışabilme direncidir. Savunma sanayinde EMC testleri için MIL-STD-461G (CE, CS, RE, RS kodlu testler), sivil/ticari ürünlerde ise EN/IEC 61000 ve CISPR standartları uygulanır.",
+      "bulletPoints": [
+        "EMC = Düşük Yayınım (EMI) + Yüksek Bağışıklık (EMS).",
+        "MIL-STD-461G kodları: C = İletim Yoluyla (Conducted), R = Işınım Yoluyla (Radiated), E = Yayınım (Emission), S = Bağışıklık/Duyarlılık (Susceptibility).",
+        "Örnek kodlar: CE102 (Güç kablosundan iletim yoluyla yayınım), RE102 (Havadan ışınım yoluyla yayınım), CS114 (Kablodan akım enjeksiyonu bağışıklığı), RS103 (Havadan elektrik alan bağışıklığı).",
+        "Yüksek frekanslı saat sinyalleri, anahtarlamalı güç kaynakları (SMPS) ve motor sürücüler başlıca EMI kaynaklarıdır."
+      ],
+      "examTip": "MIL-STD-461G test kodlarını çözmenin kolay yolu: C = Conducted (İletim), R = Radiated (Işınım); E = Emission (Yayınım), S = Susceptibility (Bağışıklık). Örneğin RE = Işınım Yoluyla Yayınım!",
+      "commonMistakes": [
+        "EMI (yayınım) ile EMS (bağışıklık) kavramlarını birbirine karıştırmak.",
+        "Işınım testlerini (RE/RS) dış radyo sinyallerinin girdiği normal açık laboratuvarda yapmaya çalışmak (yankısız/ekranlı oda gerekir)."
+      ],
+      "realWorldExample": "Bir İHA haberleşme modülü uçuş sırasında motor sürücüsünden gelen parazitten etkilenip kilitleniyorsa EMS (bağışıklık) sorunu, GPS alıcısını kör ediyorsa EMI (yayınım) sorunu vardır.",
+      "textDiagram": "EMC Matrisi:\n├── İletim (Conducted): CE (Yayınım) | CS (Bağışıklık)\n└── Işınım (Radiated):   RE (Yayınım) | RS (Bağışıklık)"
+    },
+    {
+      "heading": "İletim Yoluyla Yayınım (CE) ve Bağışıklık (CS) Testleri",
+      "coreIdea": "İletim yoluyla (Conducted) EMC testlerinde cihazın güç/sinyal kabloları üzerinden şebekeye yaydığı gürültü LISN ile ölçülür; bağışıklıkta ise kablolara parazit enjekte edilir.",
+      "detailedExplanation": "Elektronik cihazlar yalnızca havadan değil, doğrudan bağlı oldukları güç ve sinyal kabloları üzerinden de elektromanyetik gürültü yayar ve alırlar. İletim yoluyla yayınım (CE - Conducted Emission) testinde cihaz ile güç kaynağı arasına LISN (Line Impedance Stabilization Network - Hat Empedans Sabitleme Ağı) bağlanır. LISN, şebekeden gelen gürültüyü süzerek test edilen cihaza temiz ve sabit empedanslı (50 Ω) besleme sağlar; cihazın kabloya verdiği gürültü ise LISN'in ölçüm portundan Spektrum Analizör / EMI Alıcısına aktarılır. İletim yoluyla bağışıklık (CS - Conducted Susceptibility) testinde ise akım enjeksiyon probu (BCI - Bulk Current Injection) veya darbe/ESD üreteciyle kablolara kontrollü parazit sinyali uygulanarak cihazın hata verip vermediği gözlenir.",
+      "bulletPoints": [
+        "LISN, şebeke gürültüsünü cihazdan izole edip yalnızca cihazın ürettiği iletilen gürültüyü (CE) ölçmeyi sağlar.",
+        "Ölçüm cihazı olarak EMI Test Alıcısı veya Spektrum Analizör kullanılır.",
+        "BCI (Bulk Current Injection) probu, kablo demetine fiziksel kesim yapmadan kelepçe gibi takılarak RF parazit akımı enjekte eder (CS114).",
+        "İletilen gürültüyü azaltmak için cihaz güç girişinde EMI şebeke filtresi (X/Y kondansatörlü ortak mod şok bobini) ve ferrit nüveler kullanılır."
+      ],
+      "examTip": "İletim yoluyla yayınım (CE) testinde cihazla şebeke arasına bağlanan ve sabit empedansla temiz ölçüm sağlayan cihaz LISN'dir.",
+      "commonMistakes": [
+        "LISN cihazını metal referans toprak düzlemine (ground plane) düşük empedansla bağlamadan ölçüm almak.",
+        "EMI filtresi olmayan cihazın CE testinde limitleri aşmasına şaşırmak."
+      ],
+      "realWorldExample": "Bir SMPS güç kaynağı CE102 testinde 150 kHz–30 MHz aralığında limit çizgisini aşıyorsa girişe ortak mod şok bobinli EMI filtresi eklenerek yayınım bastırılır.",
+      "textDiagram": "CE Testi: [Şebeke] ─► [LISN (50Ω İzolasyon)] ─┬─► [Test Edilen Cihaz (EUT)]\n                                            └─► [EMI Alıcı / Spektrum Analizör]"
+    },
+    {
+      "heading": "Işınım Yoluyla Yayınım (RE) ve Bağışıklık (RS) Testleri",
+      "coreIdea": "Işınım yoluyla (Radiated) EMC testleri dış sinyallerden izole edilmiş, duvarları RF soğurucu piramitlerle kaplı Yankısız Ekranlı Odada (Anechoic Chamber) antenlerle yapılır.",
+      "detailedExplanation": "Cihazın havaya yaydığı elektromanyetik dalgaları (RE - Radiated Emission) ölçmek veya dışarıdan gelen yüksek güçlü RF alanlarına dayanımını (RS - Radiated Susceptibility) test etmek için dış ortam radyo, TV ve GSM sinyallerinin tamamen engellendiği ekranlı bir odaya ihtiyaç vardır. İç duvarları karbon katkılı piramit RF soğurucularla (absorber) kaplı olan bu odalara Yarı/Tam Yankısız Oda (Anechoic Chamber) denir; soğurucular iç yansımaları önler. RE testinde cihaz döner masa üzerinde çalışırken 1 m veya 3 m mesafedeki alıcı anten (bikonik, log-periyodik, horn) yatay ve dikey polarizasyonda ölçüm yapar. RS testinde ise sinyal jeneratörü ve RF güç yükselteci üzerinden verici antenle cihaza yüksek V/m elektrik alan uygulanır.",
+      "bulletPoints": [
+        "Yankısız oda (Anechoic Chamber): Dışarıdan RF izolasyonu sağlayan metal ekranlama + iç yansımayı önleyen RF soğurucu piramitler.",
+        "Antenler farklı frekans aralıklarına göre seçilir: Bikonik (30–300 MHz), Log-Periyodik (200 MHz–1 GHz+), Horn (1–18+ GHz).",
+        "RE ve RS ölçümleri hem Yatay (Horizontal) hem Dikey (Vertical) anten polarizasyonunda tekrarlanır.",
+        "Işınım sorunlarını çözmek için metal kasa, EMI contaları, ekranlı kablolar (backshell) ve iyi PCB topraklama (ground plane) kullanılır."
+      ],
+      "examTip": "Işınım (RE/RS) testleri dış parazitleri ve iç duvar yansımalarını önlemek için duvarları RF soğurucu piramitlerle kaplı Yankısız Odada (Anechoic Chamber) yapılır.",
+      "commonMistakes": [
+        "Sadece yatay polarizasyonda ölçüm yapıp dikey polarizasyonu atlamak.",
+        "Test edilen cihazın kablolarını masa üzerinde düzenlemeden rastgele sarkıtmak (tekrarlanabilirliği bozar)."
+      ],
+      "realWorldExample": "RE102 testinde 450 MHz'de limit aşımı görüldüğünde cihaz kapağındaki boşluğa iletken EMI contası takılarak sızıntı 20 dB düşürülür.",
+      "textDiagram": "Yankısız Oda (RF Soğurucu): [EUT (Döner Masa)] ◄══(Yatay/Dikey RF Alan)══► [Anten (Bikonik/Log-Per/Horn)] ──► [EMI Alıcı / RF Amfi]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "EMC (Elektromanyetik Uyumluluk)",
+      "definition": "Elektronik bir cihazın çevresine aşırı gürültü yaymadan ve dış elektromanyetik gürültülerden etkilenmeden çalışabilme yeteneği."
+    },
+    {
+      "term": "EMI / EMS",
+      "definition": "EMI: Cihazın yaydığı elektromanyetik girişim/gürültü; EMS: Cihazın dış elektromanyetik etkilere karşı bağışıklığı/duyarlılığı."
+    },
+    {
+      "term": "LISN",
+      "definition": "İletim yoluyla yayınım (CE) testlerinde şebekeyi cihazdan izole ederek sabit empedansta kablo gürültüsünü ölçmeyi sağlayan ağ cihazı."
+    },
+    {
+      "term": "Yankısız Oda (Anechoic Chamber)",
+      "definition": "Dış RF sinyallerine karşı ekranlanmış ve iç duvarları yansımayı önleyen RF soğurucu piramitlerle kaplı EMC test odası."
+    },
+    {
+      "term": "MIL-STD-461G",
+      "definition": "Askerî elektronik sistemlerin iletim ve ışınım yoluyla yayınım (CE, RE) ve bağışıklık (CS, RS) sınırlarını belirleyen standart."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "MIL-STD-461G standardında CE, CS, RE ve RS kısaltmaları neleri ifade eder?",
+      "back": "CE: İletim Yoluyla Yayınım; CS: İletim Yoluyla Bağışıklık; RE: Işınım Yoluyla Yayınım; RS: Işınım Yoluyla Bağışıklık."
+    },
+    {
+      "front": "İletim yoluyla yayınım (CE) testinde cihaz ile güç kaynağı arasına bağlanan LISN cihazının görevi nedir?",
+      "back": "Şebekeden gelen gürültüyü süzmek, 50 Ω sabit empedans sağlamak ve cihazın kabloya yaydığı gürültüyü EMI alıcısına aktarmak."
+    },
+    {
+      "front": "Yankısız odanın (Anechoic Chamber) duvarlarındaki siyah/mavi piramit süngerler ne işe yarar?",
+      "back": "Oda içindeki elektromanyetik dalgaları soğurarak duvarlardan yansıma oluşmasını engeller."
+    },
+    {
+      "front": "Cihazın kablo demetine kesim yapmadan RF parazit akımı enjekte edilen bağışıklık (CS) testi aparatı hangisidir?",
+      "back": "BCI (Bulk Current Injection) akım enjeksiyon probu."
+    },
+    {
+      "front": "Işınım yoluyla yayınım (RE) testinde limit aşımı varsa cihazda hangi tasarım önlemleri alınır?",
+      "back": "Metal kasa/EMI contası eklemek, ekranlı kabloları 360° backshell ile topraklamak ve güç girişine EMI filtresi/ferrit koymak."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "EMI cihazın yaydığı elektromanyetik gürültüyü, EMS ise dış gürültülere karşı bağışıklığını ifade eder.",
+      "isTrue": true,
+      "explanation": "E = Emission (Yayınım), S = Susceptibility (Duyarlılık/Bağışıklık)."
+    },
+    {
+      "statement": "Işınım yoluyla yayınım (RE) testleri dış radyo ve cep telefonu sinyallerinin karışması nedeniyle açık pencereli normal bir sınıfta yapılabilir.",
+      "isTrue": false,
+      "explanation": "Dış ortam sinyalleri ölçümü bozacağı için ekranlı ve RF soğuruculu yankısız oda (Anechoic Chamber) şarttır."
+    },
+    {
+      "statement": "LISN cihazı iletim yoluyla yayınım (CE) testlerinde cihazı şebeke gürültüsünden izole etmek için kullanılır.",
+      "isTrue": true,
+      "explanation": "LISN şebeke parazitlerini engeller ve cihazın yaydığı gürültüyü ölçüm portuna verir."
+    },
+    {
+      "statement": "MIL-STD-461G standardında 'CE102' kodu havadan ışınım yoluyla bağışıklık testini gösterir.",
+      "isTrue": false,
+      "explanation": "CE = Conducted Emission (İletim Yoluyla Yayınım) anlamına gelir."
+    },
+    {
+      "statement": "Işınım testlerinde antenler hem yatay hem de dikey polarizasyonda konumlandırılarak ölçüm yapılır.",
+      "isTrue": true,
+      "explanation": "Cihazdan yayılan veya cihaza gelen dalgalar her iki polarizasyonda da test edilmelidir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Bir cihazın çevresine zararlı parazit yaymadan ve dış parazitlerden etkilenmeden çalışabilmesine ____ (Elektromanyetik Uyumluluk) denir.",
+      "answer": "EMC",
+      "acceptableAnswers": [
+        "EMC",
+        "emc"
+      ],
+      "hint": "Electromagnetic Compatibility kısaltması.",
+      "explanation": "EMC hem düşük EMI hem yüksek EMS gerektirir."
+    },
+    {
+      "prompt": "İletim yoluyla yayınım (CE) testlerinde cihazla güç kaynağı arasına bağlanan hat empedans sabitleme ağına ____ denir.",
+      "answer": "LISN",
+      "acceptableAnswers": [
+        "LISN",
+        "lisn"
+      ],
+      "hint": "4 harfli ölçüm ağı cihazı.",
+      "explanation": "LISN sabit 50 Ω empedans ve temiz besleme sağlar."
+    },
+    {
+      "prompt": "Işınım yoluyla EMC testlerinin yapıldığı, duvarları RF soğurucu piramitlerle kaplı odaya ____ oda (Anechoic Chamber) denir.",
+      "answer": "yankısız",
+      "acceptableAnswers": [
+        "yankısız",
+        "Yankısız",
+        "ekranlı"
+      ],
+      "hint": "Yansımasız test odası.",
+      "explanation": "Yankısız oda dış parazitleri ve iç yansımaları sıfırlar."
+    },
+    {
+      "prompt": "MIL-STD-461G standardında ışınım yoluyla yayınım testleri ____ , iletim yoluyla yayınım testleri ise CE koduyla gösterilir.",
+      "answer": "RE",
+      "acceptableAnswers": [
+        "RE",
+        "re"
+      ],
+      "hint": "Radiated Emission kısaltması.",
+      "explanation": "RE (Radiated Emission) havadan yayılan gürültüyü ölçer."
+    },
+    {
+      "prompt": "Güç hatlarındaki iletilen yüksek frekanslı gürültüyü bastırmak için cihaz girişine ____ filtresi ve ferrit nüve konur.",
+      "answer": "EMI",
+      "acceptableAnswers": [
+        "EMI",
+        "emi",
+        "şebeke"
+      ],
+      "hint": "Ortak mod şok bobinli parazit filtresi.",
+      "explanation": "EMI filtresi iletim yoluyla yayılan gürültüyü sınırların altına indirir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "CE (Conducted Emission)",
+      "right": "Kablolardan iletilen gürültü yayınımı",
+      "hint": "LISN ile ölçülür"
+    },
+    {
+      "left": "RE (Radiated Emission)",
+      "right": "Havadan ışınım yoluyla yayılan gürültü",
+      "hint": "Antenle yankısız odada ölçülür"
+    },
+    {
+      "left": "CS (Conducted Susceptibility)",
+      "right": "Kablolardan enjekte edilen gürültüye bağışıklık",
+      "hint": "BCI probu kullanılır"
+    },
+    {
+      "left": "RS (Radiated Susceptibility)",
+      "right": "Havadan gelen RF alanına karşı bağışıklık",
+      "hint": "Verici antenle alan uygulanır"
+    },
+    {
+      "left": "LISN",
+      "right": "CE testinde şebekeyi izole edip 50 Ω sunar",
+      "hint": "Hat Empedans Sabitleme Ağı"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "MIL-STD-461G standardında 'RE102' testi cihazın hangi özelliğini ölçer?",
+      "options": [
+        "Kablodan gelen akım bağışıklığını",
+        "Cihazın havaya ışınım yoluyla yaydığı elektromanyetik gürültüyü (Radiated Emission)",
+        "Sıcaklık şoku dayanımını",
+        "Toprak sürekliliğini"
+      ],
+      "correctIndex": 1,
+      "explanation": "R = Radiated (Işınım), E = Emission (Yayınım)."
+    },
+    {
+      "question": "İletim yoluyla yayınım (CE) testinde LISN cihazının kullanılmasının temel sebebi nedir?",
+      "options": [
+        "Cihazı soğutmak",
+        "Şebeke gürültüsünü süzerek yalnızca test edilen cihazın ürettiği gürültüyü sabit 50 Ω empedansta ölçmek",
+        "RF alanını artırmak",
+        "Kabloyu koparmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "LISN olmadan şebekedeki diğer cihazların paraziti ölçümü bozar."
+    },
+    {
+      "question": "Yankısız odada (Anechoic Chamber) 30 MHz – 18 GHz arası geniş bir frekans bandını taramak için ne yapılır?",
+      "options": [
+        "Farklı frekans bantlarına uygun antenler (Bikonik, Log-Periyodik, Horn) yatay ve dikey polarizasyonda kullanılır",
+        "Sadece tek bir bakır tel asılır",
+        "LISN havaya tutulur",
+        "Oda kapısı açık bırakılır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Her frekans bandının dalga boyuna uygun anten tipi seçilir."
+    },
+    {
+      "question": "Bir elektronik cihazın güç kablosundan şebekeye yaydığı parazit CE testinde sınırı aşıyorsa en etkili çözüm nedir?",
+      "options": [
+        "Kasa rengini değiştirmek",
+        "Güç girişine uygun EMI şebeke filtresi ve ferrit nüve eklemek",
+        "Ekran boyutunu büyütmek",
+        "LISN'i sökmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "EMI filtresi iletim yoluyla kaçan yüksek frekans gürültülerini şaseye yönlendirip bastırır."
+    },
+    {
+      "question": "RS103 (Işınım Yoluyla Bağışıklık) testinde cihazın üzerine yüksek V/m elektrik alan uygulandığında cihaz reset atıyorsa bu durum neyi gösterir?",
+      "options": [
+        "Cihazın EMS (elektromanyetik bağışıklık) zafiyeti olduğunu",
+        "Cihazın kalibrasyonunun iyi olduğunu",
+        "Toprak direncinin düşük olduğunu",
+        "Sıcaklığın düştüğünü"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dış RF alanı altında cihazın kilitlenmesi veya reset atması bağışıklık (EMS) başarısızlığıdır."
+    },
+    {
+      "question": "MIL-STD-461G testlerinden hangisi kablolara BCI probu ile RF parazit akımı enjekte edilerek yapılır?",
+      "options": [
+        "RE102",
+        "CE102",
+        "CS114 (İletim Yoluyla Bağışıklık)",
+        "Hipot"
+      ],
+      "correctIndex": 2,
+      "explanation": "CS114 testinde kablo demetine BCI probuyla akım enjekte edilerek bağışıklık ölçülür."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "İletim yoluyla yayınım (CE102) test düzeneği kurulum ve ölçüm sırasını diziniz.",
+      "items": [
+        "Referans toprak düzlemi (ground plane) üzerine LISN ve test edilecek cihazı (EUT) yerleştirmek",
+        "Güç kaynağını LISN girişine, LISN çıkışını test edilecek cihaza bağlamak",
+        "LISN ölçüm portunu koaksiyel kabloyla EMI Test Alıcısına/Spektrum Analizöre bağlamak",
+        "Cihazı çalıştırıp ilgili frekans bandında yayınım grafiğini limit çizgisiyle karşılaştırmak"
+      ],
+      "explanation": "Toprak düzlemi/LISN -> Güç bağlantısı -> EMI Alıcı -> Ölçüm ve limit kontrolü."
+    },
+    {
+      "prompt": "Işınım yoluyla yayınım (RE102) test adımlarını sıraya koyunuz.",
+      "items": [
+        "Cihazı yankısız odadaki test masasına ve 1 m mesafeye uygun anteni düzeneğe yerleştirmek",
+        "Oda kapısını kilitleyip ortam arka plan gürültüsü (ambient noise) ölçümünü doğrulamak",
+        "Cihazı normal çalışma modunda açıp anteni yatay ve dikey polarizasyonda taramak",
+        "Ölçülen pik değerleri standart limit eğrisiyle karşılaştırıp raporlamak"
+      ],
+      "explanation": "Yerleşim -> Kapı kapatma/arka plan -> Yatay/dikey tarama -> Raporlama."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "RE102 Işınım Testinden Kalan Kontrol Kutusu",
+      "scenario": "Bir savunma kontrol kutusu yankısız odada RE102 testine girdiğinde 240 MHz frekansında limit çizgisini 12 dB aşıyor. İncelemede kutunun üst kapağı ile gövde arasında EMI contası olmadığı ve kapağın yalnızca 4 köşeden vidalandığı görülüyor.",
+      "question": "Bu ışınım kaçağını gidermek için ne yapılmalıdır?",
+      "options": [
+        "Kapak ile gövde birleşim kanalına iletken EMI contası eklenmeli ve vida aralığı sıklaştırılmalıdır",
+        "Kutu plastik yapılmalıdır",
+        "LISN çıkarılmalıdır",
+        "Anten uzaklaştırılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Metal kutudaki yarıklar yüksek frekansta slot anten gibi ışınım yapar; EMI contası yarığı elektriksel olarak kapatır."
+    },
+    {
+      "title": "RF Alan Altında Kilitlenen Sensör Kartı",
+      "scenario": "RS103 bağışıklık testinde cihazın üzerine 50 V/m RF elektrik alan uygulandığında içindeki ekranlı kablonun ucundaki sensör değerleri bozuluyor. Kablo incelendiğinde ekran örgüsünün konnektör gövdesine bağlanmayıp boşta bırakıldığı anlaşılıyor.",
+      "question": "Sorunun çözümü nedir?",
+      "options": [
+        "Ekran örgüsü konnektör metal gövdesine (backshell) 360° düşük empedansla bağlanmalıdır",
+        "Oda ışıkları kapatılmalıdır",
+        "Anten polarizasyonu sadece yatay yapılmalıdır",
+        "Ferrit sökülmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Topraklanmayan ekran örgüsü RF alanını içeri taşır; 360° backshell bağlantısı bağışıklığı sağlar."
+    }
+  ]
+}

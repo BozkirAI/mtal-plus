@@ -1,0 +1,348 @@
+{
+  "id": "11-elektrik-elektronik-haberlesme-u6",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Haberleşme",
+  "subjectSlug": "haberlesme",
+  "branches": [
+    "haberlesme-sistemleri"
+  ],
+  "unitNumber": 6,
+  "title": "Ağ Yapıları",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Haberleşme 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/HABERLEŞME-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "252-288",
+    "chapter": "6. Öğrenme Birimi: Ağ Yapıları"
+  },
+  "summaryCards": [
+    {
+      "heading": "Ağ Topolojileri ve Ağ Türleri (LAN, MAN, WAN)",
+      "coreIdea": "Bilgisayar ağları kapsama alanına göre PAN, LAN, MAN, WAN olarak sınıflandırılır; fiziksel bağlantı biçimine göre ise Yıldız, Yol (Bus), Halka (Ring) ve Örgü (Mesh) topolojileri kullanılır.",
+      "detailedExplanation": "Ağ topolojisi, ağdaki cihazların (düğümlerin) birbirine fiziksel veya mantıksal olarak bağlanma düzenidir. Yol (Bus) topolojisinde tüm cihazlar tek bir ana omurgaya bağlanır; omurga koparsa tüm ağ çöker. Halka (Ring) topolojisinde cihazlar kapalı bir halka oluşturur ve veri tek yönde döner. Yıldız (Star) topolojisinde ise tüm cihazlar merkezdeki bir Switch'e (veya Hub'a) ayrı kablolarla bağlanır; bir kablo kopsa bile sadece o cihaz etkilenir, bu yüzden günümüz LAN ağlarında en yaygın topolojidir. Örgü (Mesh) topolojisinde yüksek yedeklilik için düğümler arası çoklu bağlantılar bulunur. Kapsama alanına göre ağlar: PAN (Kişisel Alan, Bluetooth), LAN (Yerel Alan, ev/okul/ofis), MAN (Şehir Alan) ve WAN (Geniş Alan, ülkeler/kıtalar arası internet).",
+      "bulletPoints": [
+        "Yıldız (Star) topoloji: Merkezde Switch vardır; arıza tespiti kolaydır ve tek kablo kopması tüm ağı çökertmez.",
+        "Yol (Bus) topoloji: Eski koaksiyel ağlarda kullanılırdı; iki uçta 50 Ω sonlandırıcı (terminator) gerektirir.",
+        "Örgü (Mesh) topoloji: En yüksek yedeklilik ve hata toleransına sahiptir ancak kablo/maliyeti yüksektir.",
+        "Kapsama alanı sırası: PAN < LAN < MAN < WAN."
+      ],
+      "examTip": "Günümüz yerel alan ağlarında (LAN) arıza yalıtımı ve yönetimi en kolay olduğu için merkezinde Switch bulunan Yıldız (Star) topoloji kullanılır.",
+      "commonMistakes": [
+        "Hub ile Switch'i aynı sanmak (Hub gelen veriyi tüm portlara yayınlar/çarpışma yapar; Switch yalnızca hedef MAC adresinin bulunduğu porta iletir).",
+        "WAN'ı sadece tek bir bina ağı sanmak (bina içi LAN, şehirler/ülkeler arası WAN'dır)."
+      ],
+      "realWorldExample": "Bir lise bilgisayar laboratuvarındaki 24 bilgisayarın her biri Cat6 kablo ile merkezdeki 24 portlu Switch'e bağlanıyorsa burada Yıldız topolojili bir LAN kurulmuştur.",
+      "textDiagram": "Topolojiler: [Yıldız: Tüm Cihazlar -> Switch] | [Yol: Tek Omurga] | [Halka: Kapalı Döngü] | [Örgü: Çoklu Yedekli]"
+    },
+    {
+      "heading": "OSI Referans Modeli ve Ağ Cihazları",
+      "coreIdea": "7 katmanlı OSI Referans Modeli ağ iletişimini standartlaştırır: Fiziksel (1), Veri Bağı (2 - Switch/MAC), Ağ (3 - Router/IP), Taşıma (4 - TCP/UDP), Oturum (5), Sunum (6), Uygulama (7).",
+      "detailedExplanation": "Farklı üreticilerin cihazlarının birbiriyle haberleşebilmesi için ISO tarafından 7 katmanlı OSI (Open Systems Interconnection) Referans Modeli geliştirilmiştir. Alttan üste katmanlar: 1) Fiziksel Katman: Kablo, konnektör, voltaj ve bitlerin (0/1) iletimi (Hub, Repeater). 2) Veri Bağı (Data Link) Katmanı: MAC adresleme ve çerçeve (frame) iletimi (Switch, Bridge). 3) Ağ (Network) Katmanı: IP adresleme ve en iyi yol seçimi/yönlendirme (Router). 4) Taşıma (Transport) Katmanı: Uçtan uca güvenilir (TCP) veya hızlı (UDP) veri iletimi. 5) Oturum, 6) Sunum (şifreleme/sıkıştırma) ve 7) Uygulama Katmanı (HTTP, DNS, FTP, SMTP). Veriler yukarıdan aşağı inerken her katman kendi başlığını ekler (Encapsulation).",
+      "bulletPoints": [
+        "Katman 1 (Fiziksel): Bitler, kablolar, Hub/Repeater.",
+        "Katman 2 (Veri Bağı): MAC adresi (48 bit), Frame, Switch.",
+        "Katman 3 (Ağ): IP adresi (IPv4 32 bit / IPv6 128 bit), Paket, Router (Yönlendirici).",
+        "Katman 4 (Taşıma): TCP (bağlantılı, garantili teslim) ve UDP (bağlantısız, hızlı ses/video/VoIP)."
+      ],
+      "examTip": "OSI katman cihaz eşleştirmesi kesin soru adayıdır: Katman 1 = Kablo/Hub, Katman 2 = Switch (MAC), Katman 3 = Router (IP)!",
+      "commonMistakes": [
+        "Switch'in IP adresine bakarak yönlendirme yaptığını sanmak (standart L2 Switch MAC adresine bakar; IP yönlendirmeyi Katman 3 Router yapar).",
+        "TCP ile UDP farkını karıştırmak (canlı ses/VoIP ve video akışında hız için UDP, dosya indirme/web için TCP kullanılır)."
+      ],
+      "realWorldExample": "İki farklı IP alt ağındaki (ör. 192.168.1.x ve 10.0.0.x) bilgisayarların haberleşebilmesi için Katman 3 cihazı olan Router (Yönlendirici) gerekir.",
+      "textDiagram": "OSI 7 Katman: 7.Uygulama ─► 6.Sunum ─► 5.Oturum ─► 4.Taşıma (TCP/UDP) ─► 3.Ağ (Router/IP) ─► 2.Veri Bağı (Switch/MAC) ─► 1.Fiziksel"
+    },
+    {
+      "heading": "VoIP (IP Üzerinden Ses) ve Ağ Simülasyon Yazılımları",
+      "coreIdea": "VoIP teknolojisi ses sinyallerini sayısallaştırıp IP paketlerine dönüştürerek veri ağı üzerinden telefon görüşmesi sağlar; ağ tasarımları ise Packet Tracer gibi simülasyon yazılımlarıyla test edilir.",
+      "detailedExplanation": "VoIP (Voice over IP), geleneksel analog telefon hatları yerine mevcut yerel alan ağı (LAN) ve internet (IP) altyapısı üzerinden ses ve görüntü iletişimi yapılmasını sağlar. Ses sinyali kodeklerle (ör. G.711, G.729) sıkıştırılıp RTP/UDP paketlerine bölünür; çağrı başlatma ve sonlandırma işlemleri ise genellikle SIP (Session Initiation Protocol) protokolüyle yönetilir. Kurumsal yapılarda IP telefonlar PoE Switch üzerinden beslenir ve ses paketlerinin veri indirmelerinden dolayı kesilmemesi için QoS (Hizmet Kalitesi) önceliği uygulanır. Ağ yapıları kurulmadan önce Cisco Packet Tracer veya GNS3 gibi ağ benzetim (simülasyon) yazılımlarında IP planlaması, VLAN ve yönlendirme testleri yapılır.",
+      "bulletPoints": [
+        "VoIP bileşenleri: IP Telefonlar, IP-PBX (Santral), SIP sunucu, QoS destekli Switch/Router.",
+        "VoIP çağrı kurulum protokolü: SIP; gerçek zamanlı ses taşıma protokolü: RTP (UDP üzerinden).",
+        "QoS (Quality of Service), ses/VoIP paketlerine yüksek öncelik vererek görüşmede kesinti ve gecikmeyi (jitter) önler.",
+        "Ağ simülasyon yazılımları (Packet Tracer) fiziksel cihaz almadan önce topoloji, IP ve ping testlerini doğrulamayı sağlar."
+      ],
+      "examTip": "VoIP görüşmelerinde ses paketlerinin gecikmeden iletilmesi için taşıma katmanında TCP yerine UDP (RTP) kullanılır ve ağda QoS önceliği verilir.",
+      "commonMistakes": [
+        "Aynı ağda iki bilgisayara aynı statik IP adresini verip IP çakışması oluşturmak.",
+        "Packet Tracer simülasyonunda farklı ağları birbirine bağlarken Router portlarını 'no shutdown' ile açmayı veya Default Gateway girmeyi unutmak."
+      ],
+      "realWorldExample": "Bir şirkette her masaya tek bir Cat6 kablo çekilip önce PoE IP telefona, telefonun arkasındaki PC portundan da bilgisayara bağlantı verilerek ayrı telefon kablosu maliyeti ortadan kaldırılır.",
+      "textDiagram": "[IP Telefon (SIP/RTP)] ──► [PoE Switch (QoS + VLAN)] ──► [Router / IP-PBX] ──► [Genel Ağ / Karşı IP Telefon]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Yıldız (Star) Topoloji",
+      "definition": "Ağdaki tüm cihazların merkezdeki bir Switch'e bağımsız kablolarla bağlandığı, günümüzde en yaygın kullanılan ağ yerleşimi."
+    },
+    {
+      "term": "OSI Referans Modeli",
+      "definition": "Ağ iletişimini Fiziksel'den Uygulama'ya kadar 7 standart katmana ayıran uluslararası referans modeli."
+    },
+    {
+      "term": "Switch / Router",
+      "definition": "Switch: Katman 2'de MAC adresiyle yerel ağ içi iletim yapan cihaz; Router: Katman 3'te IP adresiyle farklı ağlar arası yönlendirme yapan cihaz."
+    },
+    {
+      "term": "VoIP (Voice over IP)",
+      "definition": "Ses sinyallerinin sayısallaştırılarak IP paketleri hâlinde bilgisayar ağları ve internet üzerinden iletilmesi teknolojisi."
+    },
+    {
+      "term": "QoS (Hizmet Kalitesi)",
+      "definition": "Ağ trafiğinde ses (VoIP) ve video gibi gecikmeye duyarlı paketlere öncelik tanıyan trafik yönetim mekanizması."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "OSI Referans Modelinin 7 katmanını alttan (1) üste (7) doğru sayınız.",
+      "back": "1: Fiziksel, 2: Veri Bağı, 3: Ağ, 4: Taşıma, 5: Oturum, 6: Sunum, 7: Uygulama."
+    },
+    {
+      "front": "Switch ve Router OSI modelinin hangi katmanlarında ve hangi adreslerle çalışır?",
+      "back": "Switch: Katman 2 (Veri Bağı) — MAC adresiyle; Router: Katman 3 (Ağ) — IP adresiyle çalışır."
+    },
+    {
+      "front": "Yıldız (Star) topolojisinin Yol (Bus) topolojisine göre en büyük avantajı nedir?",
+      "back": "Bir kablo koptuğunda yalnızca o bilgisayar ağdan düşer, diğer tüm cihazlar çalışmaya devam eder ve arıza tespiti kolaydır."
+    },
+    {
+      "front": "VoIP sistemlerinde çağrı başlatma ve ses taşıma için yaygın kullanılan protokoller nelerdir?",
+      "back": "Çağrı sinyalleşmesi için SIP, ses akışı için UDP üzerinde RTP."
+    },
+    {
+      "front": "Aynı yerel ağda dosya indirilirken VoIP telefon görüşmesinin kesilmemesi için ağda hangi özellik aktif edilir?",
+      "back": "QoS (Quality of Service — ses paketlerine öncelik verme)."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Yıldız (Star) topolojisinde bir istemcinin kablosu koparsa tüm ağ tamamen çöker.",
+      "isTrue": false,
+      "explanation": "Yıldız topolojisinde yalnızca kablosu kopan cihaz etkilenir; tüm ağın çökmesi Yol (Bus) topolojisinin özelliğidir."
+    },
+    {
+      "statement": "Standart bir Katman 2 Switch, cihazların MAC adreslerini kullanarak veri çerçevelerini yalnızca ilgili porta iletir.",
+      "isTrue": true,
+      "explanation": "Switch MAC adres tablosu tutarak gereksiz yayın ve çarpışmaları önler."
+    },
+    {
+      "statement": "OSI Referans Modelinin 3. katmanı olan Ağ (Network) katmanında IP adresleme ve yönlendirme (Router) yer alır.",
+      "isTrue": true,
+      "explanation": "Katman 3 paket yönlendirmeden ve mantıksal IP adreslemeden sorumludur."
+    },
+    {
+      "statement": "VoIP ses iletiminde gecikmeyi önlemek için her paketin tekrar istendiği TCP protokolü yerine hızlı UDP/RTP tercih edilir.",
+      "isTrue": true,
+      "explanation": "Canlı seste geciken eski paketi tekrar göndermek yerine hızlı aktarım sağlayan UDP/RTP kullanılır."
+    },
+    {
+      "statement": "LAN (Yerel Alan Ağı) kıtalar arası internet omurgasını, WAN ise tek bir sınıf içindeki ağı ifade eder.",
+      "isTrue": false,
+      "explanation": "Tam tersidir: LAN bina/kampüs içi yerel ağı, WAN ise şehirler/ülkeler arası geniş alan ağını ifade eder."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Günümüzde tüm bilgisayarların merkezdeki bir Switch'e bağlandığı en yaygın ağ topolojisi ____ topolojisidir.",
+      "answer": "Yıldız",
+      "acceptableAnswers": [
+        "Yıldız",
+        "yıldız",
+        "Star"
+      ],
+      "hint": "Merkezi Switch yerleşimi.",
+      "explanation": "Yıldız topoloji yüksek güvenilirlik ve kolay arıza tespiti sunar."
+    },
+    {
+      "prompt": "Farklı IP ağlarını birbirine bağlayan ve OSI'nin 3. katmanında çalışan ağ cihazına ____ (Yönlendirici) denir.",
+      "answer": "Router",
+      "acceptableAnswers": [
+        "Router",
+        "router",
+        "Yönlendirici"
+      ],
+      "hint": "IP adresine göre yol seçen cihaz.",
+      "explanation": "Router farklı alt ağlar arasında paket yönlendirir."
+    },
+    {
+      "prompt": "IP ağları üzerinden sesli ve görüntülü telefon görüşmesi yapılmasını sağlayan teknolojiye ____ denir.",
+      "answer": "VoIP",
+      "acceptableAnswers": [
+        "VoIP",
+        "voip"
+      ],
+      "hint": "Voice over IP kısaltması.",
+      "explanation": "VoIP telefon altyapısını veri ağıyla birleştirir."
+    },
+    {
+      "prompt": "OSI Referans Modeli birbirinden bağımsız standart işlevlere sahip toplam ____ katmandan oluşur.",
+      "answer": "7",
+      "acceptableAnswers": [
+        "7",
+        "yedi"
+      ],
+      "hint": "Fiziksel'den Uygulama'ya katman sayısı.",
+      "explanation": "OSI modeli 7 katmanlıdır."
+    },
+    {
+      "prompt": "Ağda VoIP ses paketlerinin dosya indirme trafiğinden etkilenmemesi için ____ (Hizmet Kalitesi) önceliği uygulanır.",
+      "answer": "QoS",
+      "acceptableAnswers": [
+        "QoS",
+        "qos"
+      ],
+      "hint": "Quality of Service kısaltması.",
+      "explanation": "QoS gerçek zamanlı ses trafiğine öncelik verir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Katman 1 (Fiziksel)",
+      "right": "Bitler, kablolar, konnektörler ve Hub",
+      "hint": "Elektriksel/optik iletim"
+    },
+    {
+      "left": "Katman 2 (Veri Bağı)",
+      "right": "MAC adresleme ve Switch",
+      "hint": "Frame iletimi"
+    },
+    {
+      "left": "Katman 3 (Ağ)",
+      "right": "IP adresleme ve Router",
+      "hint": "Paket yönlendirme"
+    },
+    {
+      "left": "Katman 4 (Taşıma)",
+      "right": "TCP ve UDP protokolleri",
+      "hint": "Uçtan uca taşıma"
+    },
+    {
+      "left": "VoIP / SIP",
+      "right": "IP ağı üzerinden telefon görüşmesi",
+      "hint": "QoS önceliği gerektirir"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "OSI Referans Modelinde MAC adreslerini okuyarak veriyi yalnızca hedef bilgisayara gönderen Switch hangi katmanda çalışır?",
+      "options": [
+        "1. Katman (Fiziksel)",
+        "2. Katman (Veri Bağı)",
+        "3. Katman (Ağ)",
+        "7. Katman (Uygulama)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Switch Katman 2 cihazıdır ve 48 bitlik MAC adreslerini kullanır."
+    },
+    {
+      "question": "192.168.1.0/24 ağı ile 192.168.2.0/24 ağını birbirine bağlayıp haberleştirmek için hangi ağ cihazı gerekir?",
+      "options": [
+        "Hub",
+        "Repeater",
+        "Router (Yönlendirici)",
+        "Patch Panel"
+      ],
+      "correctIndex": 2,
+      "explanation": "Farklı IP alt ağları arasındaki iletişim yalnızca Katman 3 yönlendirici (Router) üzerinden sağlanır."
+    },
+    {
+      "question": "Ağ topolojilerinden hangisinde bir kablo koptuğunda yalnızca o bilgisayara giden bağlantı kesilir, ağın geri kalanı etkilenmez?",
+      "options": [
+        "Yol (Bus) topolojisi",
+        "Halka (Ring) topolojisi",
+        "Yıldız (Star) topolojisi",
+        "Tek kablolu omurga"
+      ],
+      "correctIndex": 2,
+      "explanation": "Yıldız topolojide her cihaz merkez Switch'e ayrı bir kabloyla bağlıdır."
+    },
+    {
+      "question": "VoIP sistemlerinde ses paketlerinin gecikmesiz iletilmesi için taşıma katmanında hangi protokol tercih edilir?",
+      "options": [
+        "TCP",
+        "UDP (RTP ile)",
+        "HTTP",
+        "FTP"
+      ],
+      "correctIndex": 1,
+      "explanation": "UDP düşük gecikmeli hızlı akış sağladığı için canlı ses/görüntüde tercih edilir."
+    },
+    {
+      "question": "Özel bir kampüs veya şirket binası içindeki yerel ağlar hangi kısaltmayla adlandırılır?",
+      "options": [
+        "PAN",
+        "LAN",
+        "WAN",
+        "VPN"
+      ],
+      "correctIndex": 1,
+      "explanation": "LAN (Local Area Network) yerel alan ağıdır."
+    },
+    {
+      "question": "Ağ simülasyonu yazılımında (ör. Packet Tracer) iki bilgisayarın birbiriyle haberleşip haberleşemediğini test etmek için komut satırından hangi komut kullanılır?",
+      "options": [
+        "ping <hedef_IP>",
+        "format C:",
+        "trim",
+        "plot"
+      ],
+      "correctIndex": 0,
+      "explanation": "ping komutu ICMP paketleri göndererek ağ erişilebilirliğini ve gecikmeyi test eder."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "OSI Referans Modeli katmanlarını en alttan (1) en üste (7) doğru sıralayınız.",
+      "items": [
+        "1. Fiziksel Katman ve 2. Veri Bağı Katmanı (Switch/MAC)",
+        "3. Ağ Katmanı (Router/IP) ve 4. Taşıma Katmanı (TCP/UDP)",
+        "5. Oturum Katmanı ve 6. Sunum Katmanı",
+        "7. Uygulama Katmanı (HTTP, SIP, DNS)"
+      ],
+      "explanation": "Fiziksel -> Veri Bağı -> Ağ -> Taşıma -> Oturum -> Sunum -> Uygulama."
+    },
+    {
+      "prompt": "Ağ türlerini kapsama alanına göre en küçükten en büyüğe sıralayınız.",
+      "items": [
+        "PAN (Kişisel Alan Ağı — Bluetooth kulaklık/saat)",
+        "LAN (Yerel Alan Ağı — Ev/okul/ofis)",
+        "MAN (Metropol/Şehir Alan Ağı)",
+        "WAN (Geniş Alan Ağı — İnternet)"
+      ],
+      "explanation": "PAN < LAN < MAN < WAN."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Farklı Alt Ağdaki Bilgisayara Erişememe",
+      "scenario": "Ağ simülasyonunda 192.168.1.10 IP'li PC-A, aynı Switch'e bağlı 192.168.1.20 IP'li PC-B'ye ping atabiliyor; ancak Router'ın diğer bacağındaki 192.168.2.10 IP'li PC-C'ye ping atamıyor. PC-A ayarlarında Default Gateway (Varsayılan Ağ Geçidi) kutusunun boş bırakıldığı görülüyor.",
+      "question": "Sorunun çözümü nedir?",
+      "options": [
+        "PC-A'nın Default Gateway ayarına Router'ın 192.168.1.x bacağındaki IP adresi girilmelidir",
+        "Switch çıkarılıp Hub takılmalıdır",
+        "Yol topolojisine geçilmelidir",
+        "MAC adresi silinmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Farklı bir IP ağına çıkabilmek için her cihazın Varsayılan Ağ Geçidi (Default Gateway = Router IP) tanımlı olmalıdır."
+    },
+    {
+      "title": "Yoğun İndirmede Kesilen VoIP Telefon Görüşmesi",
+      "scenario": "Bir çağrı merkezinde çalışanlar büyük dosyalar indirirken veya yedekleme yapılırken VoIP telefon görüşmelerinde sesler kesik kesik gelmeye başlıyor.",
+      "question": "Ağ yöneticisi Switch ve Router üzerinde hangi yapılandırmayı yapmalıdır?",
+      "options": [
+        "Ses/VoIP VLAN'ı oluşturup QoS (Hizmet Kalitesi) ile ses paketlerine en yüksek önceliği vermelidir",
+        "Tüm bilgisayarları kapatmalıdır",
+        "UDP yerine FTP kullanmalıdır",
+        "Kabloları sökmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "QoS politikası ses paketlerini veri indirme kuyruğunun önüne alarak kesintisiz görüşme sağlar."
+    }
+  ]
+}

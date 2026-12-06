@@ -1,0 +1,505 @@
+{
+  "id": "12-elektrik-elektronik-yg-sistemleri-u1",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "YG Sistemleri",
+  "subjectSlug": "yg-sistemleri",
+  "unitNumber": 1,
+  "title": "Yüksek Gerilim Tesislerinde İş Güvenliği",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "YG Sistemleri 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/YG SİSTEMLERİ_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "17-32",
+    "chapter": "1. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Yüksek Gerilim Tanımı, İSG Amaçları ve YG Tesis Elemanları",
+      "coreIdea": "Elektrik Kuvvetli Akım Tesisleri Yönetmeliği'ne göre etkin değeri 1000 V ve üzeri olan gerilim yüksek gerilim (YG) sayılır; YG tesislerinde kaza sıklığı diğer sektörlere göre düşük olsa da ölüm ve ağır yaralanma oranı son derece yüksektir.",
+      "detailedExplanation": "Yüksek gerilim tesisleri; elektrik enerjisinin üretilmesi, gerilim seviyesinin değiştirilmesi, iletilmesi, dağıtılması ve kullanılmasını sağlayan yüksek enerjili sistemlerdir. İş sağlığı ve güvenliği (İSG); çalışanlara sağlıklı bir çalışma ortamı sağlamak, ortamın olumsuz etkilerinden personeli korumak, iş-işçi uyumunu kurmak ve maddi-manevi kayıpları en aza indirerek verimi artırmak için yürütülen sistemli ve bilimsel çalışmalardır. YG sahasında güvenlik tedbirlerini doğru uygulayabilmek için tesis elemanlarının işlev ve risklerini tanımak şarttır: Çelik özlü alüminyum (ACSR) iletkenler titreşime karşı spiral örgülü yapılır ve hat çekiminde ağaç budaması gerekir; elektrik direkleri iletkenleri yerden ve birbirinden uzak tutar ve kenarından 0–30 m yarıçap içinde en düşük direnci verecek noktadan mutlaka topraklanır. İzolatörler direk-iletken yalıtımını sağlar, delinme ve atlama yapmamalıdır. Parafudrlar aşırı gerilimleri en kısa yoldan 1 Ω'un altındaki topraklamaya aktarır ve arızalı parafudrlarda iç gaz basıncı patlama riski taşır. YG sigortaları asla tel sarılarak köprülenmemeli, kumanda kolları zeminden 50–170 cm aralığında konumlandırılmalıdır. Koruma röleleri minimum arıza akımına göre ayarlanır; izolasyon yağları ise hem soğutma hem yalıtım hem de ark bastırma görevi görür.",
+      "bulletPoints": [
+        "Etkin değeri 1000 V ve üzeri olan gerilim yüksek gerilim (YG) olarak tanımlanır.",
+        "İletim hatlarındaki tüm direkler, direk kenarından 0–30 m yarıçap içinde en düşük topraklama direncini sağlayacak şekilde topraklanır.",
+        "Parafudrlar her üç fazda faz-toprak arasına, korunacak cihazın en yakınına bağlanır ve topraklama direnci 1 Ω'un altında olmalıdır.",
+        "Kesici ve YG sigorta kumanda kollarının tutma noktaları basılan zeminden en az 50 cm, en fazla 170 cm yükseklikte bulunmalıdır.",
+        "Şalt sahası ve iletim hattı güzergâhındaki kuru otlar yangın riskine karşı düzenli olarak temizlenmeli, yangın köşeleri ve bildirim sistemleri hazır tutulmalıdır."
+      ],
+      "examTip": "Kuvvetli Akım Tesisleri Yönetmeliği sınırını (1000 V ve üzeri), parafudr topraklama direncini (< 1 Ω) ve kumanda kolu yüksekliğini (50–170 cm) sayısal olarak ezberle.",
+      "commonMistakes": [
+        "YG tesislerinde kaza sayısı az olduğu için ölüm oranının da düşük olduğunu sanmak (TEİAŞ 2003–2011 verilerinde 171 kazanın %52,1'i ağır yaralanma veya ölümle sonuçlanmıştır).",
+        "Atmış bir YG sigortasını geçici olarak bakır telle köprüleyip devreye almaya çalışmak."
+      ],
+      "realWorldExample": "Bir dağıtım şalt sahasında parafudr topraklama bağlantısının korozyonla gevşemesi, yıldırım darbesi anında aşırı gerilimin toprağa akmasını engelleyerek güç transformatörünün buşinglerinde atlamaya ve yangına yol açar.",
+      "textDiagram": "YG TEMEL KORUMA ZİNCİRİ (TEK HAT)\n\n  [Havai Hat (ACSR)]──┬──[Parafudr]──> Toprak (R < 1 Ω)\n                      │\n                 [Hat Ayırıcısı]   (Yüksüz açma-kapama)\n                      │\n                    [Kesici]       (Yük/kısa devre açma, kol: 50-170 cm)\n                      │\n                [YG Sigorta / Röle]\n                      │\n               [Güç Transformatörü] (Yağ: yalıtım + soğutma)"
+    },
+    {
+      "heading": "Trafo Merkezi Tipleri ve Güvenlik Önlemleri",
+      "coreIdea": "Trafo merkezleri kurulum biçimine göre direk tipi, açık yer tipi ve bina tipi olmak üzere üçe ayrılır; her tipin kendine özgü fiziksel koruma, havalandırma, kilitleme ve enerji kesme kuralları vardır.",
+      "detailedExplanation": "Direk tipi trafo merkezleri 400 kVA güce kadar direk üzerine kurulur ve kaçak akım riskini azaltmak için çoğunlukla beton direk seçilir; üzerinde ayırıcı, kumanda kolu, parafudr, izolatörler ve canlıların tırmanmasını önleyen korkuluk bulunur. Direk tipi trafolarda çalışma ne olursa olsun gerilim önce AG'den, sonra YG'den kesilir; gerilim kontrolü ve topraklama-kısa devre yapılmadan işe başlanmaz ve montaj-bakıma asla yalnız gidilmez. Açık yer tipi trafo merkezleri yüksek gerilim sebebiyle şehir dışına kurulur; en az 1,8 m yüksekliğinde uyarı levhalı çit veya duvarla çevrilir, YG teçhizatı tel kafes içine alınır, zemine konulan cihazlar çite yakın yerleştirilmez ve her kesicinin ön ve arkasına ayırıcı konulur. Bina tipi trafo merkezleri ise şehir içi görüntü kirliliğini önlemek amacıyla kapalı ve basınca dayanıklı bölmelerde kurulur. Kapılar menteşeli, dışarı açılır, kilitlenebilir ve kapalıyken dışarıdan sökülemeyecek yapıda olmalı; üzerinde ölüm tehlikesi ve yaklaşma yasağı levhaları yer almalıdır. İç aydınlatma, 220 V AC ile şarj edilen ve en az 4 saat çalışabilen kuru tip akü-redresör grubuna bağlı özel lambalarla sağlanır; personel müdahalelerinde izole halı ve izole sehpa mutlaka kullanılır.",
+      "bulletPoints": [
+        "Direk tipi trafo merkezleri 400 kVA'e kadar kurulur; bakım-montaj işlerine asla tek kişi gidilmez ve önce AG, sonra YG kesilir.",
+        "Açık yer tipi trafo merkezleri üzerinde uyarı levhaları bulunan en az 1,8 m yüksekliğinde çit veya duvarla çevrilir ve kilitli tutulur.",
+        "Açık yer şalt sahalarında her kesicinin ön ve arkasına ayırıcı yerleştirilir; tesis gerilimsiz hâle getirilmeden şalt alanına girilmez.",
+        "Bina tipi trafo merkezi kapıları dışarı doğru açılmalı, kapalıyken dışarıdan sökülememeli ve ölüm tehlikesi levhası taşımalıdır.",
+        "Bina tipi merkezlerde acil aydınlatma kuru tip akü-redresör grubuyla en az 4 saat kesintisiz ışık verecek kapasitede tasarlanır."
+      ],
+      "examTip": "Direk tipi trafoda 400 kVA sınırı ve 'önce AG sonra YG kesilir' kuralı, açık yer tipinde 1,8 m çit yüksekliği ve bina tipinde 'dışarı açılan kapı + en az 4 saat akü aydınlatması' sorularda sıkça karşılaştırılır.",
+      "commonMistakes": [
+        "Direk tipi trafoda önce YG ayırıcısını açıp sonra AG şalterini açmaya çalışmak (yük altında ayırıcı açıldığında tehlikeli ark oluşur).",
+        "Bina tipi trafo kapılarının içeri doğru açılmasının daha güvenli olduğunu düşünmek (acil tahliyede kapı mutlaka dışarı açılmalıdır)."
+      ],
+      "realWorldExample": "Şehir merkezindeki bir AVM'nin bodrum katına kurulan bina tipi trafo hücresinde, elektrik kesintisinde personelin güvenli tahliyesi için 220 V AC beslemeli akü-redresör aydınlatma grubu otomatik devreye girerek 4 saatten fazla ışık sağlar.",
+      "textDiagram": "TRAFO MERKEZİ TİPLERİ GÜVENLİK KARŞILAŞTIRMASI\n\n  +------------------+-------------------+---------------------------+\n  | Direk Tipi       | Açık Yer Tipi     | Bina Tipi                 |\n  +------------------+-------------------+---------------------------+\n  | <= 400 kVA       | Şehir dışı / YG   | Şehir içi kapalı yapı     |\n  | Beton direk      | >= 1,8 m çit      | Dışarı açılan kilitli kapı|\n  | Korkuluk + kemer | Tel kafes + kilit | Fan + duman dedektörü     |\n  | Önce AG -> YG    | Kesici ön/arkası  | >= 4 saat akülü aydınlatma|\n  | Tek kişi yasak!  | ayırıcı zorunlu   | İzole halı & sehpa        |\n  +------------------+-------------------+---------------------------+"
+    },
+    {
+      "heading": "YG Çalışmalarında 5 Altın Kural ve Yaklaşma Mesafeleri",
+      "coreIdea": "Yüksek gerilim tesislerinde gerilimsiz çalışma öncesi enerjiyi ayırma, tekrar kapamayı kilitleme, gerilim yokluğunu doğrulama, topraklama-kısa devre etme ve komşu gerilimli bölümleri koruma adımları eksiksiz uygulanmalıdır.",
+      "detailedExplanation": "YG tesislerinde bakım ve onarıma başlamadan önce uluslararası ve ulusal İSG standartlarında '5 Altın Kural' olarak bilinen sıralı güvenlik zinciri uygulanır. İlk olarak çalışma alanını besleyen tüm kesiciler açılır ve ardından ilgili ayırıcılarla gözle görülür veya güvenli konum göstergeli elektriksel ayırma sağlanır. İkinci adımda kesici ve ayırıcıların yetkisiz kişilerce kapatılmasını önlemek için tahrik-kumanda mekanizmaları kilitlenir, anahtar yetkili kişide tutulur ve 'Kapamak Yasaktır / Hat Üzerinde Çalışılıyor' uyarı levhaları asılır. Üçüncü adımda orta gerilim detektörü (neon lambalı stanka) veya uygun ölçü cihazıyla her üç fazda gerilim bulunmadığı kesin olarak doğrulanır. Dördüncü adımda gerilimi kesilen bölüm, hat topraklama teçhizatıyla önce toprağa bağlanıp ardından faz-faz ve faz-toprak arası kısa devre edilerek endüksiyon ve geri besleme tehlikesi ortadan kaldırılır. Beşinci adımda çalışma noktasına yakın gerilim altındaki bölümler perdeleme ile korunur ve Kuvvetli Akım Yönetmeliği yaklaşma mesafelerine (Tablo 1.1) kesinlikle uyulur: 50–3500 V arası 30 cm, 3500–10000 V arası 60 cm, 10000–50000 V arası 90 cm, 50000–100000 V arası 150 cm, 100000–250000 V arası 300 cm ve 250000–450000 V arası 450 cm.",
+      "bulletPoints": [
+        "1. Kural: Besleyen tüm kesicileri aç, ardından ayırıcılarla kesin elektriksel ayırma sağla.",
+        "2. Kural: Kilit tertibatını kilitle ve 'Kapamak Yasaktır / Hat Üzerinde Çalışılıyor' levhası as.",
+        "3. Kural: Uygun gerilim detektörü (neon lambalı stanka vb.) ile gerilim yokluğunu kontrol et.",
+        "4. Kural: Çalışılacak bölümü toprakla ve kısa devre et (geri besleme ve statik yüke karşı).",
+        "5. Kural: Yakındaki enerjili kısımları perdele ve gerilim kademesine göre yaklaşma mesafesini (30 cm – 450 cm) koru."
+      ],
+      "examTip": "Tablo 1.1 yaklaşma mesafelerini basamak basamak hatırla: 30 cm -> 60 cm -> 90 cm (30'ar artar), sonra 150 cm -> 300 cm -> 450 cm (150'şer artar)!",
+      "commonMistakes": [
+        "Kesici ve ayırıcının açık olduğunu görerek gerilim kontrolü yapmadan doğrudan topraklama maşası takmak.",
+        "10–50 kV (ör. 34,5 kV) dağıtım geriliminde 30 cm mesafenin yeterli olduğunu düşünmek (doğru yaklaşma mesafesi 90 cm'dir)."
+      ],
+      "realWorldExample": "34,5 kV orta gerilim hücresinde bakım yapan teknisyen, 10.000–50.000 V aralığına girdiği için komşu enerjili baraya 90 cm'den daha fazla yaklaşmaz ve araya yalıtkan ayırıcı perde yerleştirir.",
+      "textDiagram": "YG ÇALIŞMALARINDA 5 ALTIN KURAL & YAKLAŞMA MESAFELERİ\n\n  [1] Kesici + Ayırıcı Aç ──> [2] Kilitle & Levha As ──> [3] Gerilim Kontrol\n                                                                 │\n  [5] Enerjili Kısım Perdele <──── [4] Toprakla & Kısa Devre Et <┘\n\n  Gerilim (V)          Yaklaşma Mesafesi\n  50 - 3.500 V      ->  30 cm\n  3.500 - 10.000 V  ->  60 cm\n  10.000 - 50.000 V ->  90 cm\n  50.000 - 100.000V -> 150 cm\n  100.000-250.000 V -> 300 cm\n  250.000-450.000 V -> 450 cm"
+    },
+    {
+      "heading": "YG İş Kazaları, Nedenleri ve Elektrik Çarpmasında İlk Yardım",
+      "coreIdea": "YG iş kazalarının büyük bölümü güvenlik tedbirlerine ve iş akışına uymamaktan kaynaklanır; elektrik çarpması sonrası ilk görev ortamı güvenli hâle getirmek ve gerilim kesilmeden 18–20 metreden fazla yaklaşmamaktır.",
+      "detailedExplanation": "TEİAŞ verilerine göre 2003–2011 arasında gerçekleşen 171 elektrik iş kazasının %52,1'i ağır yaralanma veya ölümle sonuçlanmıştır. Bu kazaların temel nedenleri; planlı kesintiyi beklemeden hatta müdahale etmek, enerjili hat altında direk dikmek, enerji kesimi veya pano kısa devresi sırasında arka maruz kalmak, emniyet kemersiz tırmanmak, ağaç direğin çürüklüğünü kontrol etmemek ve kablo soyarken aceleci davranmaktır. Bir elektrik kazası meydana geldiğinde izlenecek müdahale sırası hayati önem taşır: Öncelikle olay yerine gelen ilk kişi çevre güvenliğini sağlar, şalter veya kesiciden enerjiyi keser; enerji kesilemiyorsa kuru ve yalıtkan bir cisim (manevra stankası vb.) ile kazazedenin akımla bağlantısı kesilir. Akımın kesildiğinden emin olunmadan kazazedeye dokunulmaz ve yüksek gerilim düşen alana en az 18–20 metre kimse yaklaştırılmaz; derhâl 112 acil yardım aranır. Akım bağlantısı kesin olarak kesildikten sonra bilinç ve solunum kontrol edilir, kravat ve kemer gibi sıkı eşyalar gevşetilir. Solunum varsa kazazede yan yatırılır; solunum durmuşsa yetkili ilk yardımcı suni solunuma, kalp durmuşsa kalp masajına (CPR) başlar. Düşmeye bağlı kafa veya boyun travması şüphesi varsa omuriliği korumak için kazazede hareket ettirilmez. Elektrik yanıklarında yanan giysiler çıkarılır ancak vücuda yapışmış kumaşlar kesinlikle koparılmaz; yanık üzeri temiz sargı beziyle örtülerek acilen hastaneye sevk edilir.",
+      "bulletPoints": [
+        "TEİAŞ 2003–2011 istatistiklerinde YG kazalarının %52,1'i ağır yaralanma veya ölümle sonuçlanmıştır.",
+        "Elektrik kazasında enerji kesildiğinden emin olmadan kazazedeye dokunulmaz ve 18–20 m güvenlik çemberine kimse yaklaştırılmaz.",
+        "Enerji kesildikten sonra 112 aranır, bilinç-solunum-nabız kontrol edilir ve gerekirse eğitimli kişi tarafından suni solunum/kalp masajı uygulanır.",
+        "Kafa-boyun yaralanması ve yüksekten düşme şüphesinde omurilik hasarını önlemek için kazazede hareket ettirilmez.",
+        "Elektrik yanıklarında cilde yapışmış giysiler kesinlikle çıkarılmaz; temiz sargı bezi ile kapatılıp hastaneye ulaştırılır."
+      ],
+      "examTip": "Elektrik kazasında 18–20 metre emniyet mesafesi, cilde yapışan giysinin çıkarılmaması ve kafa-boyun travmasında hareket ettirmeme kuralları ilk yardım sorularının anahtarıdır.",
+      "commonMistakes": [
+        "Yüksek gerilim çarpmasında kazazedeyi kurtarmak için çıplak elle veya ıslak tahta sopayla çekmeye çalışmak.",
+        "Elektrik yanığı oluşan bölgedeki cilde yapışmış yanık kıyafeti zorla soyup su dökmek."
+      ],
+      "realWorldExample": "Kopan bir 34,5 kV havai hat iletkeninin yere düşmesiyle oluşan kazada, ekip amiri bölgeyi 20 metre yarıçapında emniyet şeridiyle kapatarak adım gerilimi nedeniyle ikinci bir personelin çarpılmasını önler ve merkezden fiderin açılmasını ister."
+    },
+    {
+      "heading": "YG Kişisel Koruyucu Donanımları (KKD) ve İzole Eldiven Sınıfları",
+      "coreIdea": "Teknik önlemlerle tamamen giderilemeyen elektrik, ark ve düşme risklerine karşı CE belgeli, gerilim testinden geçmiş, kullanım voltajı ve koruma sınıfı işaretli yalıtkan KKD'ler eksiksiz kullanılmalıdır.",
+      "detailedExplanation": "Kişisel Koruyucu Donanım Yönetmeliği'ne göre KKD'ler ilgili riske uygun olmalı, ek risk oluşturmamalı, ergonomik olmalı, üzerinde mutlaka CE işareti, üretim tarihi, seri numarası ve uygun kullanım gerilimi/koruma sınıfı yer almalıdır. YG tesislerinde kullanılan başlıca KKD'ler yüksek test standartlarına tabidir: Baret başı darbelerden ve elektrik çarpmasından korur; 50 Hz'de 20.000 V delinme gerilimine 3 dakika dayanabilmelidir. Baş, yüz ve boyun bölgesini ark parlaması ve yoğun ısıdan tam korumak için barete elektrik ark vizörü takılır; gözler için koruyucu gözlük, yüksek ark sesine karşı kulaklık kullanılır. Günlük pamuk veya polyester kıyafetler elektrik arkında tutuşup vücuda yapışacağından, ark patlaması ve aleve dayanıklı elektrikçi ark kıyafeti giyilmelidir. İzole eldivenler 36 kV'a kadar manevralarda kullanılır; yağ, ısı ve kimyasallara dayanıklıdır ve kullanım gerilimine göre 5 sınıfa ayrılır (Sınıf 0: 1000 V, Sınıf 1: 7500 V, Sınıf 2: 17000 V, Sınıf 3: 26500 V, Sınıf 4: 36000 V). Elektrikçi güvenlik ayakkabısı toprak direncini artırır ve tabanı 50 Hz'de 14 kV test gerilimine 1 dakika dayanır; izole çizme ise su geçirmemeli ve deformasyonsuz olmalıdır. Yüksekte çalışmada paraşüt tipi emniyet kemeri (bel kolonunda 2 parmak, bacak kolonunda 4 parmak boşluk ayarı ile) ve direkten indirme aparatı kullanılır.",
+      "bulletPoints": [
+        "YG bareti 50 Hz, 20.000 V delinme gerilimine 3 dakika dayanacak nitelikte olmalı ve CE işareti taşımalıdır.",
+        "İzole eldiven AC kullanım gerilimleri: Sınıf 0 = 1000 V, Sınıf 1 = 7500 V, Sınıf 2 = 17.000 V, Sınıf 3 = 26.500 V, Sınıf 4 = 36.000 V.",
+        "Elektrikçi güvenlik ayakkabısı tabanı 50 Hz ve 14 kV test gerilimine 1 dakika dayanabilmelidir.",
+        "Paraşüt tipi emniyet kemerinde bel kolonları 2 parmak, bacak kolonları 4 parmak boşluk kalacak şekilde ayarlanır.",
+        "SF6 gazlı ortamlarda partikül girişini önleyen özel yüz maskesi ile eldiven ve çizmeyi kavrayan koruyucu elbise giyilir."
+      ],
+      "examTip": "İzole eldiven tablosunu (0->1 kV, 1->7,5 kV, 2->17 kV, 3->26,5 kV, 4->36 kV) ve paraşüt kemeri boşluklarını (bel 2 parmak, bacak 4 parmak) karıştırma!",
+      "commonMistakes": [
+        "KKD seçiminde teknik koruma sınıfı ve CE belgesi yerine en ucuz ürünün tercih edilebileceğini düşünmek.",
+        "Sınıf 2 (17 kV) izole eldivenle 34,5 kV şalt hücresinde manevra yapmaya çalışmak (34,5 kV için Sınıf 4 = 36 kV eldiven zorunludur)."
+      ],
+      "realWorldExample": "34,5 kV dağıtım merkezinde manevra yapacak teknisyen, sınıf 4 (36.000 V) izole eldivenini hava sızdırmazlık testinden geçirip elektrikçi ark kıyafeti, ark vizörlü baret ve izole çizme ile izole paspas üzerine basarak kumanda kolunu çevirir.",
+      "textDiagram": "İZOLE ELDİVEN SINIFLARI (TABLO 1.3) & TEST DEĞERLERİ\n\n  Sınıf 0 :  1.000 V AC   |  YG Bareti     : 20.000 V / 50 Hz / 3 dk\n  Sınıf 1 :  7.500 V AC   |  Güv. Ayakkabı : 14.000 V / 50 Hz / 1 dk\n  Sınıf 2 : 17.000 V AC   |  36 kV Stanka  : >= 40 kV yalıtım dayanımı\n  Sınıf 3 : 26.500 V AC   |  Emniyet Kemeri: Bel 2 parmak / Bacak 4 parmak\n  Sınıf 4 : 36.000 V AC   |  OG Detektör   : 3.000 V - 36.000 V"
+    },
+    {
+      "heading": "YG Manevra, Gerilim Kontrol ve Topraklama Güvenlik Teçhizatları",
+      "coreIdea": "YG tesislerinde gerilim yokluğunu doğrulamak, uzaktan manevra yapmak, hattı geçici olarak topraklayıp kısa devre etmek ve acil durumda müdahale etmek için özel yalıtkan güvenlik ekipmanları kullanılır.",
+      "detailedExplanation": "Kişisel giyilebilir KKD'lerin yanında şalt sahası ve enerji nakil hatlarında toplu ve operasyonel güvenlik sağlayan özel teçhizatlar bulunur. İzole paspas, kaza anında elektrik akımının çalışanın üzerinden toprağa akmasını önleyen yalıtkan zemin oluşturur; izole sehpa ise ulaşılması zor yüksek noktalarda çalışanı toprağa karşı yalıtan sabit veya sökülebilir ayaklı yalıtkan basamaktır. Orta gerilim detektörü (neon lambalı stanka), 3000 V ile 36.000 V arasındaki tesislerde gerilim varlığını stanka ucundaki neon lambanın parlak ışığıyla tespit eder. Hat tüfeği ise sıkıştırılmış yayla ok fırlatarak oka bağlı ince telin hatta temasıyla kopmasından enerjinin varlığını kontrol eden güvenlik ekipmanıdır. 36 kV manevra stankası, 36 kV'a kadar tesislerde ayırıcıları elle açıp kapamak, elektrik çarpan kazazedeyi kurtarmak veya yere düşen hattı izole etmek için kullanılır ve en az 40 kV yalıtım dayanımına sahip olmalıdır. Hat topraklama teçhizatı, 36.000 V'a kadar enerjisizleştirilmiş çalışma bölgelerinde hattı geçici olarak faz-faz ve faz-toprak arası kısa devre ederek olası geri beslemelere karşı can güvenliğini korur. Acil durum kablo kesme makası ise acil durumlarda YG kablosunu güvenli biçimde kesmeye yarar.",
+      "bulletPoints": [
+        "Orta gerilim detektörü (neon lambalı stanka) 3000 V – 36.000 V aralığında gerilim varlığını ışıklı olarak gösterir.",
+        "36 kV manevra stankası en az 40 kV yalıtım dayanımında olmalı; ayırıcı açma-kapama ve kazazede kurtarmada kullanılır.",
+        "Hat topraklama teçhizatı 36.000 V'a kadar olan hatlarda çalışma öncesi geçici faz-faz ve faz-toprak kısa devresi oluşturur.",
+        "İzole paspas yalıtkan zemin, izole sehpa ise yüksek noktalara erişimde yalıtkan basamak görevi görür.",
+        "Hat tüfeği, fırlatılan oka bağlı ince telin temasta kopması prensibiyle enerjili hattı uzaktan tespit eder."
+      ],
+      "examTip": "Orta gerilim detektörünün çalışma aralığı (3000–36000 V) ile 36 kV manevra stankasının minimum yalıtım dayanımını (40 kV) mutlaka ayırarak öğren.",
+      "commonMistakes": [
+        "İzole paspas ve izole sehpayı aynı ekipman sanmak (paspas zemine serilen yalıtkan örtü, sehpa ise yüksek yerlere ulaşmak için kullanılan ayaklı yalıtkan basamaktır).",
+        "36 kV manevra stankasının yalnızca 36 kV yalıtım dayanımına sahip olmasının yeterli olduğunu sanmak (en az 40 kV olmalıdır)."
+      ],
+      "realWorldExample": "Hücre içi bakımda teknisyen önce izole paspas üzerine çıkar, 3000–36000 V neon lambalı stanka ile üç fazda gerilim olmadığını doğrular ve ardından hat topraklama teçhizatının önce toprak kıskacını, sonra faz maşalarını takar."
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Yüksek Gerilim (YG)",
+      "definition": "Elektrik Kuvvetli Akım Tesisleri Yönetmeliği'ne göre etkin değeri 1000 V ve üzerinde olan elektrik gerilimi.",
+      "note": "Canlılar ve tesisler için yüksek ark ve çarpılma riski taşır."
+    },
+    {
+      "term": "Kişisel Koruyucu Donanım (KKD)",
+      "definition": "Teknik önlemlerle tamamen önlenemeyen iş sağlığı ve güvenliği risklerine karşı çalışanı koruyan, CE belgeli ve test edilmiş giyilebilir veya taşınabilir koruyucu ekipmanlar.",
+      "note": "Baret, izole eldiven, ark kıyafeti, izole çizme ve emniyet kemeri başlıca örnekleridir."
+    },
+    {
+      "term": "Yaklaşma Mesafesi",
+      "definition": "Gerilim altındaki yüksek gerilim elemanlarına ark atlaması ve çarpılma riski olmadan yaklaşılabilecek en küçük güvenli hava uzaklığı.",
+      "note": "50–3500 V için 30 cm'den başlayıp 250–450 kV için 450 cm'ye kadar çıkar."
+    },
+    {
+      "term": "Manevra Stankası",
+      "definition": "36 kV'a kadar olan tesislerde ayırıcıların elle açılıp kapatılmasında, kazazede kurtarmada ve yere düşen hattı izole etmede kullanılan, en az 40 kV yalıtımlı yalıtkan çubuk."
+    },
+    {
+      "term": "Orta Gerilim Detektörü (Neon Lambalı Stanka)",
+      "definition": "3000 V ile 36.000 V arasındaki yüksek gerilim noktalarında gerilim bulunup bulunmadığını ucundaki neon lambanın ışık vermesiyle kontrol eden güvenlik cihazı."
+    },
+    {
+      "term": "Hat Topraklama Teçhizatı",
+      "definition": "36.000 V'a kadar enerjisizleştirilmiş çalışma alanlarında hattı geçici olarak faz-faz ve faz-toprak arası kısa devre ederek geri besleme ve endüksiyon tehlikesini önleyen donanım."
+    },
+    {
+      "term": "Elektrik Arkı",
+      "definition": "İletkenler arasında yüksek akımlı, kesintisiz elektrik deşarjı sonucu ortaya çıkan çok parlak ışık, yüksek ses ve ölümcül yoğun ısı olayı.",
+      "note": "Korunmak için elektrikçi ark kıyafeti, ark vizörü ve kulaklık kullanılır."
+    },
+    {
+      "term": "İzole Sehpa",
+      "definition": "YG tesislerinde ulaşılması zor yüksek noktalarda çalışanı toprağa karşı izole eden sabit veya sökülebilir ayaklı yalıtkan basamak."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Elektrik Kuvvetli Akım Tesisleri Yönetmeliği'ne göre yüksek gerilim (YG) alt sınırı nedir?",
+      "back": "Etkin değeri 1000 V ve üzeri olan gerilimler yüksek gerilimdir.",
+      "hint": "1 kV sınırı",
+      "tag": "Temel Tanım"
+    },
+    {
+      "front": "10.000 V – 50.000 V arasındaki gerilim kademesinde (ör. 34,5 kV) güvenli yaklaşma mesafesi kaç cm'dir?",
+      "back": "90 cm",
+      "hint": "30 – 60 – 90 serisinin üçüncü basamağı",
+      "tag": "Güvenlik Mesafesi"
+    },
+    {
+      "front": "İzole eldivenlerde Sınıf 0, Sınıf 1, Sınıf 2, Sınıf 3 ve Sınıf 4 kullanım gerilimleri nelerdir?",
+      "back": "Sınıf 0: 1000 V | Sınıf 1: 7500 V | Sınıf 2: 17.000 V | Sınıf 3: 26.500 V | Sınıf 4: 36.000 V AC",
+      "hint": "En yüksek sınıf 36 kV'tur.",
+      "tag": "KKD Tablosu"
+    },
+    {
+      "front": "YG baretinin ve elektrikçi güvenlik ayakkabısının elektriksel test dayanım değerleri nelerdir?",
+      "back": "Baret: 50 Hz, 20.000 V gerilime 3 dakika; Güvenlik ayakkabısı tabanı: 50 Hz, 14 kV gerilime 1 dakika dayanmalıdır.",
+      "hint": "Baret 20 kV / 3 dk, ayakkabı 14 kV / 1 dk",
+      "tag": "Test Standartları"
+    },
+    {
+      "front": "Direk tipi trafo merkezlerinde bakım öncesi enerji kesme sırası nasıl olmalıdır?",
+      "back": "Önce AG (alçak gerilim) kesilir, sonra YG (yüksek gerilim) kesilir; ardından gerilim kontrolü ve topraklama-kısa devre yapılır.",
+      "hint": "Önce yükü düşür, sonra YG'yi ayır.",
+      "tag": "Trafo Güvenliği"
+    },
+    {
+      "front": "Elektrik kazası sonrası enerji kesilmeden kazazedeye ve kaza bölgesine en az kaç metre güvenlik mesafesi bırakılmalıdır?",
+      "back": "En az 18–20 metre mesafeye kimse yaklaştırılmamalıdır.",
+      "hint": "Adım gerilimi risk alanı",
+      "tag": "İlk Yardım"
+    },
+    {
+      "front": "36 kV manevra stankasının sahip olması gereken minimum yalıtım dayanımı nedir?",
+      "back": "En az 40 kV gerilime dayanacak yalıtımda olmalıdır.",
+      "hint": "İşletme geriliminin bir kademe üstü",
+      "tag": "Manevra Ekipmanı"
+    },
+    {
+      "front": "Paraşüt tipi emniyet kemeri giyilirken bel ve bacak kolonlarında kaç parmak boşluk bırakılmalıdır?",
+      "back": "Bel kolonlarında 2 parmak, bacak kolonlarında 4 parmak boşluk bırakılacak şekilde ayarlanır.",
+      "hint": "Bel 2, bacak 4",
+      "tag": "Uygulama"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Kuvvetli Akım Yönetmeliği'ne göre etkin değeri 1000 V ve üzeri olan gerilimler yüksek gerilim olarak tanımlanır.",
+      "isTrue": true,
+      "explanation": "Doğrudur; etkin değeri 1000 V ve üstündeki gerilimler yüksek gerilim (YG) kapsamındadır."
+    },
+    {
+      "statement": "Yüksek gerilim tesislerindeki iş kazalarında ölüm oranı, diğer sanayi sektörlerine göre daha düşüktür.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; YG tesislerinde kaza sayısı diğer sektörlere göre daha az olsa da ölüm ve ağır yaralanma oranı çok yüksektir (TEİAŞ verilerinde %52,1)."
+    },
+    {
+      "statement": "Parafudrlar her üç fazda faz-toprak arasına bağlanmalı ve topraklama direnci 1 Ω'un altında olmalıdır.",
+      "isTrue": true,
+      "explanation": "Doğrudur; aşırı gerilim dalgasının en kısa yoldan toprağa boşalması için parafudr topraklama direnci 1 Ω'dan küçük tutulur."
+    },
+    {
+      "statement": "Elektrik yanığına maruz kalan kazazedenin vücuduna yapışmış kıyafetleri hızlıca çekilerek çıkarılmalıdır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; vücuda yapışmış giysiler kesinlikle çıkarılmaz, deri dokusuna ek zarar vermeden temiz sargı beziyle kapatılıp hastaneye sevk edilir."
+    },
+    {
+      "statement": "Açık yer tipi trafo merkezleri üzerinde uyarı levhaları bulunan en az 1,8 m yüksekliğinde bir çit ile çevrilmelidir.",
+      "isTrue": true,
+      "explanation": "Doğrudur; yetkisiz kişilerin yaklaşmasını önlemek için en az 1,8 m yüksekliğinde çit veya duvar ve kilitli giriş zorunludur."
+    },
+    {
+      "statement": "Kesicilerin ve YG sigortalarının kumanda kollarının tutma noktaları basılan zeminden en fazla 250 cm yüksekliğe yerleştirilebilir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; Elektrik Kuvvetli Akım Tesisleri Yönetmeliği'ne göre kumanda kolu yüksekliği zeminden en az 50 cm, en fazla 170 cm olmalıdır."
+    },
+    {
+      "statement": "Pamuk veya polyester günlük iş elbiseleri elektrik arkı sırasında tutuşup delinerek ağır yanıklara yol açabileceği için YG çalışmalarında elektrikçi ark kıyafeti giyilmelidir.",
+      "isTrue": true,
+      "explanation": "Doğrudur; ark patlamalarında açığa çıkan yoğun ısı ve aleve karşı özel elektrikçi ark kıyafeti koruma sağlar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Aşırı gerilim oluştuğunda enerjinin büyük bölümünü en kısa yoldan toprağa aktaran koruma elemanına ____ denir.",
+      "answer": "parafudr",
+      "acceptableAnswers": ["Parafudr", "parafudrlar", "Parafudrlar"],
+      "hint": "Yıldırım ve aşırı gerilim koruyucusu.",
+      "explanation": "Parafudrlar faz-toprak arasına bağlanarak yıldırım ve anahtarlama aşırı gerilimlerini toprağa deşarj eder."
+    },
+    {
+      "prompt": "Yüksek gerilim tesislerinde ulaşılması zor yüksek noktalarda çalışanı toprağa karşı yalıtan ayaklı basamağa ____ denir.",
+      "answer": "izole sehpa",
+      "acceptableAnswers": ["İzole sehpa", "izoleli sehpa"],
+      "hint": "Yalıtkan basamak ekipmanı.",
+      "explanation": "İzole sehpa, yüksekte veya panoda ulaşılması güç noktalarda personeli topraktan yalıtarak koruma sağlar."
+    },
+    {
+      "prompt": "3000 V ile 36.000 V arasındaki gerilim noktalarında enerji varlığını ışıklı olarak kontrol eden ekipmana ____ denir.",
+      "answer": "orta gerilim detektörü",
+      "acceptableAnswers": ["Orta gerilim detektörü", "neon lambalı stanka", "Neon lambalı stanka"],
+      "hint": "Ucunda neon lamba bulunan kontrol çubuğu.",
+      "explanation": "Orta gerilim detektörü (neon lambalı stanka), 3–36 kV aralığında gerilim yokluğunu doğrulamak için kullanılır."
+    },
+    {
+      "prompt": "YG tesislerinde kullanılacak baret, 50 Hz frekansta ____ V delinme gerilimine 3 dakika dayanabilmelidir.",
+      "answer": "20000",
+      "acceptableAnswers": ["20.000", "20 kV", "20000 V"],
+      "hint": "20 kilovolt değerindedir.",
+      "explanation": "YG bareti darbe korumasının yanı sıra 50 Hz, 20.000 V test gerilimine 3 dakika dayanmak zorundadır."
+    },
+    {
+      "prompt": "Sınıf 4 izole eldivenin kullanılabileceği maksimum alternatif akım gerilimi ____ V'tur.",
+      "answer": "36000",
+      "acceptableAnswers": ["36.000", "36 kV", "36000 V"],
+      "hint": "Orta gerilim üst dağıtım sınırı.",
+      "explanation": "Tablo 1.3'e göre Sınıf 4 izole eldivenler 36.000 V (36 kV) AC gerilime kadar kullanılabilir."
+    },
+    {
+      "prompt": "Baş bölgesinin ark ve yoğun ısıdan tam korunması için barete takılan yüz ve boyun koruyucu aparata ____ denir.",
+      "answer": "elektrik ark vizörü",
+      "acceptableAnswers": ["Elektrik ark vizörü", "ark vizörü", "Ark vizörü"],
+      "hint": "Barete monte edilen koruyucu siperlik.",
+      "explanation": "Elektrik ark vizörü, baretle birlikte kullanılarak yüz ve boynu ark patlamalarından korur."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "İzolatör",
+      "right": "Direk ile iletken arasında elektriksel yalıtım sağlar",
+      "hint": "Delinme ve atlama yapmamalıdır."
+    },
+    {
+      "left": "Parafudr",
+      "right": "Aşırı gerilimi < 1 Ω topraklama üzerinden toprağa aktarır",
+      "hint": "Faz-toprak arasına bağlanır."
+    },
+    {
+      "left": "Hat Topraklama Teçhizatı",
+      "right": "Enerjisiz hattı geçici olarak faz-faz ve faz-toprak kısa devre eder",
+      "hint": "36.000 V'a kadar çalışma güvenliği sağlar."
+    },
+    {
+      "left": "36 kV Manevra Stankası",
+      "right": "En az 40 kV yalıtımlı elle ayırıcı açma-kapama çubuğu",
+      "hint": "Kazazede kurtarmada da kullanılır."
+    },
+    {
+      "left": "Hat Tüfeği",
+      "right": "Oka bağlı ince telin kopmasıyla hatta enerji olduğunu gösterir",
+      "hint": "Yaylı uzaktan enerji kontrol ekipmanı."
+    },
+    {
+      "left": "Elektrikçi Güvenlik Ayakkabısı",
+      "right": "Tabanı 50 Hz, 14 kV gerilime 1 dakika dayanıklı yalıtkan ayakkabı",
+      "hint": "Toprak direncini artırarak koruma sağlar."
+    },
+    {
+      "left": "İzole Paspas",
+      "right": "Kaza anında akımın çalışan üzerinden toprağa geçişini engelleyen zemin",
+      "hint": "Trafo hücresinde manevra sırasında üzerine basılır."
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi direk ile iletken arasını izole etmeye yarayan yüksek gerilim tesis elemanıdır?",
+      "options": [
+        "Parafudr",
+        "İzolatör",
+        "İzole sehpa",
+        "İzole paspas"
+      ],
+      "correctIndex": 1,
+      "explanation": "İzolatörler havai hat iletkenlerini direk gövdesinden elektriksel olarak yalıtmak için kullanılır ve atlama/delinme yapmamalıdır."
+    },
+    {
+      "question": "Tablo 1.1'e göre 10.000 V – 50.000 V arası gerilime sahip bir YG tesisinde güvenli yaklaşma mesafesi kaç cm'dir?",
+      "options": [
+        "30 cm",
+        "60 cm",
+        "90 cm",
+        "150 cm"
+      ],
+      "correctIndex": 2,
+      "explanation": "Yaklaşma mesafeleri 50–3500 V için 30 cm, 3500–10000 V için 60 cm, 10000–50000 V için 90 cm ve 50000–100000 V için 150 cm'dir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi Kişisel Koruyucu Donanımların (KKD) taşıması gereken özelliklerden biri DEĞİLDİR?",
+      "options": [
+        "Seçilirken her zaman en ucuz olanı tercih edilmelidir.",
+        "İlgili iş yeri risklerine uygun olmalı ve ek risk oluşturmamalıdır.",
+        "Üzerinde CE etiketi, üretim tarihi ve uygun kullanım gerilimi bulunmalıdır.",
+        "Kullanıcının ergonomik ve sağlık koşullarına uygun olmalıdır."
+      ],
+      "correctIndex": 0,
+      "explanation": "KKD seçiminde maliyet değil; yönetmelik uyumu, CE işareti, koruma sınıfı, gerilim test dayanımı ve ergonomi belirleyicidir."
+    },
+    {
+      "question": "26.500 V AC gerilime kadar kullanılabilen izole eldiven hangi koruma sınıfına aittir?",
+      "options": [
+        "Sınıf 1",
+        "Sınıf 2",
+        "Sınıf 3",
+        "Sınıf 4"
+      ],
+      "correctIndex": 2,
+      "explanation": "İzole eldiven sınıfları: Sınıf 0 = 1000 V, Sınıf 1 = 7500 V, Sınıf 2 = 17.000 V, Sınıf 3 = 26.500 V, Sınıf 4 = 36.000 V AC'dir."
+    },
+    {
+      "question": "Bina tipi trafo merkezlerindeki acil aydınlatma tesisatı ile ilgili aşağıdakilerden hangisi doğrudur?",
+      "options": [
+        "Yalnızca gün ışığı yeterlidir, ek aydınlatma aranmaz.",
+        "220 V AC ile şarj edilen kuru tip akü-redresör grubuna bağlı lambalar en az 4 saat çalışabilmelidir.",
+        "Kapılar içeri doğru açılmalı ve aydınlatma anahtarı hücrenin içinde bulunmalıdır.",
+        "Aydınlatma lambaları doğrudan 34,5 kV YG barasından beslenmelidir."
+      ],
+      "correctIndex": 1,
+      "explanation": "Bina tipi trafo merkezlerinde bölmeler ayrı ayrı aydınlatılır; 220 V AC ile şarj olan kuru tip akü-redresör sisteminin en az 4 saat enerji sağlaması gerekir."
+    },
+    {
+      "question": "Elektrik Kuvvetli Akım Tesisleri Yönetmeliği'ne göre kesici ve YG sigorta kumanda kollarının tutma noktaları basılan zeminden hangi yükseklik aralığında olmalıdır?",
+      "options": [
+        "En az 20 cm, en fazla 100 cm",
+        "En az 50 cm, en fazla 170 cm",
+        "En az 100 cm, en fazla 220 cm",
+        "En az 150 cm, en fazla 250 cm"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yönetmeliğe göre kesici ve bağlama tesisi sigortalarının kumanda kolu tutma noktaları manevra zemininden en az 50 cm, en fazla 170 cm yükseklikte olmalıdır."
+    },
+    {
+      "question": "Direk tipi bir trafo merkezinde bakım çalışması öncesi enerji kesme işlemi nasıl yapılmalıdır?",
+      "options": [
+        "Önce YG ayırıcısı açılır, ardından AG kesilir.",
+        "Sadece YG sigortaları sökülür, AG devresi açık bırakılır.",
+        "Önce AG, daha sonra YG kesilir; gerilim kontrolü ve topraklama-kısa devre yapılır.",
+        "Enerji kesilmeden izole eldivenle bakım doğrudan yapılır."
+      ],
+      "correctIndex": 2,
+      "explanation": "Direk tipi dağıtım trafolarında yük akımını kesmek için önce AG, sonra YG kesilir; gerilim yokluğu doğrulanıp topraklama-kısa devre edildikten sonra çalışmaya başlanır."
+    },
+    {
+      "question": "Elektrik kazası meydana geldiğinde akımın kesildiğinden emin olunmadan kaza alanına en az kaç metre mesafeye kimse yaklaştırılmamalıdır?",
+      "options": [
+        "3–5 metre",
+        "6–8 metre",
+        "10–12 metre",
+        "18–20 metre"
+      ],
+      "correctIndex": 3,
+      "explanation": "YG kaynaklı elektrik kazalarında adım gerilimi ve yeniden temas riskine karşı enerji kesildiği doğrulanmadan en az 18–20 metre güvenlik çemberi oluşturulmalıdır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Yüksek gerilim tesisinde gerilimsiz bakım çalışmasına başlamadan önce uygulanacak 5 Altın Kuralı doğru sıraya diziniz.",
+      "items": [
+        "Çalışma alanını besleyen tüm kesicileri aç ve ardından ayırıcılarla elektriksel ayırmayı sağla.",
+        "Kesici ve ayırıcı mekanizmalarını kilitle; üzerine 'Kapamak Yasaktır / Hat Üzerinde Çalışılıyor' levhası as.",
+        "Orta gerilim detektörü (neon lambalı stanka) veya ölçü aletiyle tüm fazlarda gerilim olmadığını doğrula.",
+        "Gerilimi kesilmiş bölümü hat topraklama teçhizatı ile toprakla ve fazlar arası kısa devre et.",
+        "Çalışma alanına yakın enerjili bölümler varsa yalıtkan perdeleme yap ve yaklaşma mesafesini koru."
+      ],
+      "explanation": "Önce ayırma, sonra kilitleme-etiketleme, ardından gerilim yokluğu kontrolü, topraklama-kısa devre ve yakın gerilimli kısımların korunması sırası hayati zorunluluktur."
+    },
+    {
+      "prompt": "Paraşüt tipi emniyet kemerini doğru şekilde giyme ve ayarlama basamaklarını sıralayınız.",
+      "items": [
+        "Kullanımdan önce kemerin dikişlerinde sökük ve tokalarında hasar olup olmadığını kontrol et.",
+        "Emniyet kemerini yelek giyer gibi omuzlarından geçir.",
+        "Bağlantı karabinasını bacak arasından geçirerek göğüs bağlantı noktası ile birleştir.",
+        "Bel kolonlarını iki parmak, bacak kolonlarını dört parmak boşluk kalacak şekilde ayarla.",
+        "İki yandaki tutturma halkalarını kullanarak dengeli bir sabitleme yap."
+      ],
+      "explanation": "1.1 Uygulama işlem basamaklarına göre hasar kontrolü sonrası omuzdan geçirme, karabina birleştirme, 2/4 parmak kolon ayarı ve yan halka sabitleme sırası izlenir."
+    },
+    {
+      "prompt": "Yüksek gerilim sahasında elektrik çarpması kazası yaşandığında yapılacak ilk yardım adımlarını sıralayınız.",
+      "items": [
+        "Çevre güvenliğini sağla ve enerji kesilmeden en az 18–20 m mesafeye kimseyi yaklaştırma.",
+        "Şalter/kesiciden enerjiyi kes veya mümkün değilse kuru yalıtkan bir cisimle kazazedenin temasını ayır.",
+        "112 Acil Yardım Çağrı Merkezini arayarak konum ve kaza bilgisini ilet.",
+        "Akım bağlantısı kesildikten sonra bilinç ve solunumu kontrol et, vücudu sıkan eşyaları gevşet.",
+        "Solunum/kalp durmuşsa eğitimli kişi tarafından suni solunum ve kalp masajına başla; yanıkları temiz bezle ört."
+      ],
+      "explanation": "Önce kendi can güvenliğin ve çevre güvenliği sağlanır, enerji kesilir, 112 aranır ve akımdan ayrılmış kazazedeye temel yaşam desteği uygulanır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "34,5 kV Bina Tipi Trafo Merkezinde Manevra Hazırlığı",
+      "scenario": "Bir bakım ekibi, şehir merkezindeki 34,5 kV bina tipi trafo merkezinde bakım yapmak üzere sahaya giriyor. Teknisyenlerden biri Sınıf 2 (17.000 V) izole eldiven ve günlük pamuk iş tişörtü ile hücreye yaklaşırken, ekip lideri acil aydınlatma lambalarının çalışmadığını ve kapının içeri doğru açıldığını fark ediyor.",
+      "question": "Bu senaryodaki en kritik KKD hatası ve doğru düzeltmesi aşağıdakilerden hangisidir?",
+      "options": [
+        "Sınıf 2 eldiven 34,5 kV için yeterlidir; yalnızca pamuk tişörtün üzerine yağmurluk giyilmelidir.",
+        "34,5 kV gerilim için Sınıf 4 (36.000 V) izole eldiven ile elektrikçi ark kıyafeti, ark vizörlü baret ve izole çizme kullanılmalıdır.",
+        "Bina içi olduğundan sadece gözlük ve baret yeterlidir; eldiven gerekmez.",
+        "Sınıf 1 eldiven üst üste iki kat takılarak 34,5 kV'a karşı yalıtım sağlanabilir."
+      ],
+      "correctIndex": 1,
+      "explanation": "34,5 kV işletme gerilimi Sınıf 2 (17 kV) eldiven sınırının çok üzerindedir; Sınıf 4 (36 kV) izole eldiven zorunludur. Pamuk kumaş elektrik arkında tutuşup ağır yanık oluşturduğu için elektrikçi ark kıyafeti ve ark vizörlü baret giyilmelidir."
+    },
+    {
+      "title": "Direk Tipi Trafo Bakımında Eksik Adım",
+      "scenario": "İki teknisyen 250 kVA'lık beton direk tipi bir dağıtım trafosunun buşing temizliğini yapmak için sahaya gidiyor. AG şalterini ve ardından YG ayırıcısını açıyorlar. Kesinti süresini kısaltmak amacıyla neon lambalı stanka ile gerilim kontrolü yapmadan ve hat topraklama teçhizatını bağlamadan direğe tırmanmayı planlıyorlar.",
+      "question": "Bu çalışma planının durdurulmasını gerektiren en büyük tehlike nedir?",
+      "options": [
+        "250 kVA trafolarda beton direk yerine ağaç direk kullanılması zorunludur.",
+        "Gerilim kontrolü ve topraklama-kısa devre yapılmadan çıkılması hâlinde, geri besleme (ör. jeneratör veya komşu hattan) ya da indüklenen gerilim ölümcül elektrik çarpmasına yol açabilir.",
+        "İki kişi çalışmak yasaktır, bakım tek teknisyen tarafından yapılmalıdır.",
+        "YG ayırıcısı açıldıktan sonra AG şalteri tekrar kapatılmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Ayırıcı açık görünse bile mekanik takılma, abone jeneratöründen AG üzerinden geri besleme veya paralel hattan endüksiyon riski vardır. Gerilim yokluğu detektörle doğrulanmadan ve geçici topraklama-kısa devre yapılmadan kesinlikle çalışmaya başlanmaz."
+    },
+    {
+      "title": "Kopan YG İletkeni ve Kazazedeye Müdahale",
+      "scenario": "Fırtına sırasında 34,5 kV havai hat iletkeni koparak ıslak zemine düşüyor ve yakınındaki bir işçi elektrik akımına kapılarak yere yığılıyor. Olayı gören bir çalışan kazazedeyi hemen kolundan tutup çekmek için koşmaya başlıyor.",
+      "question": "Ekip sorumlusunun bu anda yapması gereken ilk ve doğru müdahale hangisidir?",
+      "options": [
+        "Koşan çalışanı derhâl durdurup 18–20 metrelik güvenlik çemberi oluşturmak, merkezden hattın enerjisini kestirmek ve 112'yi aramak",
+        "Kazazedeyi ıslak ağaç dalı ile iterek iletkenden uzaklaştırmak",
+        "Kazazedenin üzerine su dökerek elektrik yanığını soğutmak",
+        "Sınıf 0 (1000 V) eldiven giyip kazazedeyi doğrudan kucaklayıp taşımak"
+      ],
+      "correctIndex": 0,
+      "explanation": "34,5 kV kopmuş iletkenin düştüğü ıslak zeminde yüksek adım gerilimi oluşur; yaklaşan kişi de çarpılır. Önce 18–20 m emniyet mesafesi korunmalı, enerji kesilmeli, 112 aranmalı ve gerilimsizlik doğrulandıktan sonra ilk yardıma geçilmelidir."
+    }
+  ]
+}

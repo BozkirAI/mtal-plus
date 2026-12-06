@@ -1,0 +1,497 @@
+{
+  "id": "12-elektrik-elektronik-ac-motor-kumanda-ve-sarim-teknikleri-u11",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "AC Motor Kumanda ve Sarım Teknikleri",
+  "subjectSlug": "ac-motor-kumanda-ve-sarim-teknikleri",
+  "unitNumber": 11,
+  "title": "Bir Fazlı Motor Sarımı",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "AC Motor Kumanda ve Sarım Teknikleri 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/AC MOTOR KUMANDA VE SARIM TEKNİKLERİ_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "283-296",
+    "chapter": "11. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Bir Fazlı Asenkron Motorların Yapısı, Çeşitleri ve Temel Çalışma İlkeleri",
+      "coreIdea": "Küçük güç gereksinimi duyulan ev ve hafif sanayi uygulamalarında kullanılan bir fazlı asenkron motorlar, tek fazlı şebekeden doğrudan döner alan üretemedikleri için yardımcı sargılı, gölge kutuplu veya relüktans yapısında tasarlanır.",
+      "detailedExplanation": "Üç fazlı şebekenin bulunmadığı ya da küçük mekanik güçlerin yeterli olduğu yerlerde bir fazlı asenkron motorlar yaygın biçimde tercih edilir. Bulaşık makinesi, çamaşır makinesi, vantilatör, aspiratör ve küçük kompresörler bu motorların günlük yaşamdaki başlıca kullanım alanlarıdır. Bir fazlı motor seçilirken motorun çalışma karakteristiği, verimi, kalkış momenti ve çalışma ortamı özellikleri dikkate alınır. Tek bir stator sargısına tek fazlı alternatif gerilim uygulandığında yalnızca genliği zamanla değişen fakat uzayda dönmeyen alternatif (titreşimli) bir manyetik alan oluşur; bu nedenle rotor kendiliğinden harekete geçemez. Motora ilk hareketi (kalkış momentini) kazandırmak amacıyla faz farkı oluşturan yapılar geliştirilmiştir. Yapı ve kalkış yöntemine göre bir fazlı asenkron motorlar üç ana grupta üretilir: yardımcı sargılı motorlar, yardımcı kutuplu (gölge kutuplu) motorlar ve relüktans motorlar. Tüm asenkron motorlarda olduğu gibi senkron devir sayısı n = (60 · f) / p = (120 · f) / 2p bağıntısına göre şebeke frekansı f ile doğru, kutup sayısı 2p ile ters orantılıdır. Örneğin 50 Hz şebekede 4 kutuplu (2p = 4, p = 2) bir fazlı bir motorun senkron devri 1500 devir/dakika olup rotor kayma nedeniyle bunun biraz altında döner.",
+      "bulletPoints": [
+        "Bir fazlı asenkron motorlar küçük güç gerektiren ev aletleri ve hafif makinelerde kullanılır.",
+        "Üretim tipleri: yardımcı sargılı, yardımcı kutuplu (gölge kutuplu) ve relüktans motorlardır.",
+        "Tek sargılı tek fazlı besleme döner alan değil titreşimli alan ürettiği için kalkış düzeni gerekir.",
+        "Motor devir sayısı frekansla doğru, kutup sayısıyla ters orantılıdır: n = (120 · f) / 2p.",
+        "Yüksek güçlü ağır sanayi yüklerinde (örneğin büyük asansörlerde) bir fazlı yerine üç fazlı motor seçilir."
+      ],
+      "examTip": "Bir fazlı asenkron motorların üç temel çeşidini (yardımcı sargılı, gölge kutuplu, relüktans) ve devir sayısı formülünün frekans ile doğru, kutup sayısı ile ters orantılı olduğunu mutlaka hatırla.",
+      "commonMistakes": [
+        "Tek fazlı motorların ana sargısına enerji verildiğinde kendi kendine döner alan oluşturduğunu sanmak.",
+        "Kutup sayısı (2p) ile kutup çifti sayısını (p) devir formülünde birbirine karıştırmak.",
+        "Asansör gibi yüksek kalkış momenti ve yüksek güç isteyen sistemlerde bir fazlı motor kullanıldığını düşünmek."
+      ],
+      "realWorldExample": "50 Hz şebekede çalışan 4 kutuplu bir çamaşır makinesi veya küçük hava kompresörü motorunun senkron hızı n = (120 · 50) / 4 = 1500 d/d olarak hesaplanır; çalışma devri yaklaşık 1420-1450 d/d civarındadır.",
+      "textDiagram": "          BİR FAZLI ASENKRON MOTOR ÇEŞİTLERİ\n                          |\n     +--------------------+--------------------+\n     |                    |                    |\nYardımcı Sargılı    Gölge Kutuplu         Relüktans\n(Ana + Yardımcı     (Çıkıntılı Kutup +   (Çıkıntılı Kutup +\n Sargı, 90° Faz)     Bakır Halka)         Farklı Hava Aralığı)"
+    },
+    {
+      "heading": "Bir Fazlı Yardımcı Sargılı Motor Bağlantısı, Kalkış Devresi ve Devir Yönü Değiştirme",
+      "coreIdea": "Yardımcı sargılı motorlarda kalın kesitli ana sargı ile ince kesitli yardımcı sargı 90° faz farklı yerleştirilir; kalkış kondansatörü ve merkezkaç anahtarı yardımcı sargıya seri bağlanır ve devir yönü yalnızca bir sargının uçları ters çevrilerek değiştirilir.",
+      "detailedExplanation": "Bir fazlı yardımcı sargılı motorun statorunda ana sargı ve yardımcı sargı olmak üzere iki ayrı sargı bulunur. Bu iki sargı stator oluklarına elektriksel olarak 90° faz farkı oluşturacak biçimde yerleştirilir. Sürekli devrede kalan ana sargı daha yüksek akım taşıdığı için kalın kesitli emaye bakır iletken telden sarılır; yalnızca kalkış anında (veya kondansatörlü tiplerde daha düşük akımla) görev yapan yardımcı sargı ise ince kesitli iletken telden sarılır. Kalkış momentini artırmak ve iki sargı akımı arasında yaklaşan 90° faz farkı oluşturmak için kalkış kondansatörü, merkezkaç anahtarı ve yardımcı sargı birbirine seri olarak bağlanır; bu seri kol da ana sargıya paralel şekilde şebekeye bağlanır. Motor enerjilendiğinde hem ana hem yardımcı sargıdan faz farklı akımlar geçerek döner manyetik alan doğar ve rotor hızlanır. Motor belirli bir devri (genellikle nominal devrin yaklaşık %75-80'ini) tamamladığında mil üzerindeki merkezkaç anahtarı açılarak yardımcı sargı ve kalkış kondansatörünü devre dışı bırakır; motor yalnızca ana sargıyla çalışmayı sürdürür. Devir yönünü değiştirmek için motor klemens kutusunda ya ana sargının (U1-U2) ya da yardımcı sargının (Z1-Z2) bağlantı uçları yer değiştirilir. İki sargının uçları aynı anda ters çevrilirse faz sırası korunduğundan dönüş yönü değişmez.",
+      "bulletPoints": [
+        "Ana sargı kalın kesitli iletken telden, yardımcı sargı ince kesitli iletken telden sarılır.",
+        "Ana sargı ile yardımcı sargı stator oluklarına 90° elektriksel faz farkıyla yerleştirilir.",
+        "Kalkış kondansatörü, merkezkaç anahtarı ve yardımcı sargı birbirine seri bağlanır.",
+        "Motor belirli bir devire ulaştığında merkezkaç anahtarı yardımcı sargıyı devreden çıkarır.",
+        "Devir yönünü tersine çevirmek için yalnızca ana sargının veya yalnızca yardımcı sargının uçları değiştirilir."
+      ],
+      "examTip": "Sınav sorularında hangi sargının kalın hangisinin ince tel olduğu ve devir yönü değiştirme kuralı sık sorulur: Ana sargı kalın, yardımcı sargı ince teldir; yön değiştirmek için SADECE bir sargının uçları ters çevrilir.",
+      "commonMistakes": [
+        "Devir yönünü değiştirmek için hem ana sargı hem yardımcı sargı uçlarını aynı anda ters bağlamak (yön değişmez).",
+        "Merkezkaç anahtarını ana sargıya seri bağlamak (motor hızlanınca tamamen durur).",
+        "Yardımcı sargıyı kalın, ana sargıyı ince iletkenle sarılı sanmak."
+      ],
+      "realWorldExample": "Bir atölye kompresöründe motor ters yönde dönüyorsa klemens kapağı açılır, şebeke enerjisi kesildikten sonra köprü lamaları sökülerek yalnızca yardımcı sargının Z1 ve Z2 uçlarının yeri değiştirilir ve motor doğru yönde çalıştırılır.",
+      "textDiagram": "  L (Faz) ----+----------------------+---- U1 [ ANA SARGI (Kalın Tel) ] U2 ----+\n              |                                                                |\n              +---- Z1 [ YARDIMCI SARGI (İnce Tel) ] Z2 --[ C ]--[ MA ]--------+---- N (Nötr)\n                                                            |       |\n                                                Kalkış Kondansatörü  Merkezkaç Anahtarı\n\n  Devir Yönü Değişimi: (U1-U2 sabit, Z1 <-> Z2 değişir) VEYA (Z1-Z2 sabit, U1 <-> U2 değişir)"
+    },
+    {
+      "heading": "Bir Fazlı Yardımcı Sargılı Motor Stator Sarım Hesabı ve Şema Çizimi",
+      "coreIdea": "Bir fazlı yardımcı sargılı motorlarda stator oluklarının 2/3'ü ana sargıya, 1/3'ü yardımcı sargıya ayrılır; oluk başına düşen elektriksel açı α = (360° · P) / X formülüyle bulunarak 90° faz farklı sarım şeması çizilir.",
+      "detailedExplanation": "Bir fazlı yardımcı sargılı motorlar uygulamada el tipi sarım veya yarım kalıp sarım yöntemiyle sarılır. Stator olukları ana ve yardımcı sargı arasında standart olarak 2/3 ve 1/3 oranında paylaştırılır. Buna göre Ana Sargı Oluk Sayısı = (2 · X) / 3 ve Yardımcı Sargı Oluk Sayısı = X / 3 formülleriyle hesaplanır (burada X toplam stator oluk sayısıdır). MEB ders kitabındaki X = 24, 2P = 4 (kutup çifti P = 2), m = 1 örneğini adım adım inceleyelim: Ana sargı oluk sayısı = (2 · 24) / 3 = 16 oluk, yardımcı sargı oluk sayısı = 24 / 3 = 8 oluk olur. Oluk başına düşen elektriksel açı α = (360° · P) / X = (360° · 2) / 24 = 30° olarak hesaplanır. Motor 4 kutuplu (2P = 4) olduğundan hem ana sargı hem yardımcı sargı dörder bobin grubundan oluşur. Ana sargının bir bobin grubuna düşen oluk sayısı 16 / 4 = 4 oluk (2'li eş merkezli bobin), yardımcı sargının bir bobin grubuna düşen oluk sayısı 8 / 4 = 2 oluk (tekli bobin) olarak bulunur. Ana sargı ile yardımcı sargı giriş uçları arasında 90° elektriksel faz farkı bulunması gerektiğinden kaydırma miktarı 90° / 30° = 3 oluk olur; örneğin ana sargı 1. oluktan başlatılırsa yardımcı sargı 1 + 3 = 4. oluktan başlatılır. Hem ana hem yardımcı sargıda ardışık kutup bobin grupları zıt kutup (N-S-N-S) oluşturacak şekilde çıkış-çıkışa, ardından giriş-girişe bağlanır ve akım yönü okları kontrol edilir.",
+      "bulletPoints": [
+        "Ana sargı oluk sayısı = (2 · X) / 3, yardımcı sargı oluk sayısı = X / 3 oranındadır.",
+        "Oluk başına elektriksel açı: α = (360° · P) / X = (180° · 2P) / X (P: kutup çifti sayısı).",
+        "X = 24, 2P = 4 için: ana sargı 16 oluk (4 bobin grubu × 4 oluk), yardımcı sargı 8 oluk (4 bobin grubu × 2 oluk).",
+        "α = 30° iken 90° faz farkı için yardımcı sargı ana sargıdan 90° / 30° = 3 oluk kaydırılarak başlatılır.",
+        "Ardışık kutup bobinleri çıkış-çıkışa ve giriş-girişe bağlanarak N-S-N-S kutup dizilimi elde edilir.",
+        "X = 12, 2P = 4 olsaydı oluk başına elektriksel açı α = (360° · 2) / 12 = 60° bulunurdu."
+      ],
+      "examTip": "α = (360° · P) / X formülünde 2P = 4 verildiğinde P = 2 alınır! Eğer doğrudan toplam kutup sayısını (2P) kullanmak istersen α = (180° · 2P) / X formülünü kullan, her ikisi de aynı sonucu verir.",
+      "commonMistakes": [
+        "α = (360° · P) / X formülünde P yerine toplam kutup sayısı 2P'yi yazıp açıyı iki kat fazla bulmak.",
+        "Ana sargı ile yardımcı sargı oluk oranını yarı yarıya (1/2 - 1/2) almak.",
+        "Bobin gruplarını hep çıkış-girişe bağlayarak ardışık kutuplarda yanlış polarite oluşturmak."
+      ],
+      "realWorldExample": "24 oluklu, 4 kutuplu bir fazlı motor sarımında 1-2-5-6, 7-8-11-12, 13-14-17-18 ve 19-20-23-24 olukları ana sargıya; aralarda kalan 3-4, 9-10, 15-16, 21-22 olukları yardımcı sargıya ayrılır ve ana sargı girişi ile yardımcı sargı girişi arasında 3 oluk (90°) mesafe bırakılır.",
+      "textDiagram": "X = 24, 2P = 4, α = 30° Stator Oluk Dağılımı (1. ve 2. Kutup Bölgesi):\nOluk:  1   2   3   4   5   6  |  7   8   9  10  11  12\nTip : [A] [A] (Y) (Y) [A] [A] | [A] [A] (Y) (Y) [A] [A]\n       |   |       ^   |   |     ^   |   |       |   |\n       +---+-------+---+   |     |   +---+-------+---+\n       Ana Grup 1  |  Çıkış-Çıkışa   Ana Grup 2\n                   +-- 90° (3 oluk) sonra Yardımcı Girişi\n\n[A] = Ana Sargı (16 oluk = 2/3)   (Y) = Yardımcı Sargı (8 oluk = 1/3)"
+    },
+    {
+      "heading": "Gölge Kutuplu (Yardımcı Kutuplu) Motorların Yapısı ve Sarımı",
+      "coreIdea": "Gölge kutuplu motorlar, çıkıntılı stator kutuplarının bir kısmına kısa devre bakır halkalar yerleştirilmiş, yalıtkan makaralar üzerine sarılan basit ve seri bağlı kutup bobinlerine sahip, sessiz ve uzun ömürlü bir fazlı asenkron motorlardır.",
+      "detailedExplanation": "Gölge kutuplu motorlar, literatürde yardımcı kutuplu motor olarak da adlandırılan tek fazlı, asenkron ve kısa devre (sincap kafesli) rotorlu motorlardır. Yapıları son derece sade, maliyetleri düşük, mekanik aşınmaya uğrayan merkezkaç anahtarı veya fırça içermedikleri için oldukça uzun ömürlü ve çok sessiz çalışan makinelerdir. Bu özellikleri nedeniyle düşük güçlü vantilatör, fan, aspiratör motorları ve çamaşır makinelerinin su tahliye pompalarında yaygın olarak kullanılırlar. Gölge kutuplu motorun statoru çıkıntılı kutuplu olarak imal edilir. Her çıkıntılı kutup ucunun bir bölümü yarılarak bu kısma kalın, tek sarımlı kısa devre edilmiş bakır halkalar (gölge halkası) geçirilir. Ana kutup sargısına alternatif gerilim uygulandığında oluşan ana manyetik akının bir kısmı bakır halkadan geçerek halkada bir gerilim ve akım indükler. Lenz kanunu gereği bakır halka bu akı değişimine karşı koyar ve gölgelenmiş kutup kısmındaki manyetik akıyı ana kutup akısına göre zaman bakımından geciktirir; böylece manyetik alan gölgesiz kısımdan gölgeli (bakır halkalı) kısma doğru kayarak zayıf bir döner alan oluşturur ve rotoru döndürür. Sarım yapısı çok basittir: her kutup sargısı ayrı bir yalıtkan makara üzerine sarılır. Kutup bobinleri birinin çıkışı diğerinin girişine gelecek şekilde seri bağlanır; oluşan sargı grubunun giriş ve çıkış uçlarına şebeke faz ve nötrü bağlanarak işlem tamamlanır.",
+      "bulletPoints": [
+        "Tek fazlı, kısa devre (sincap kafesli) rotorlu asenkron motorlardır; yardımcı kutuplu motor da denir.",
+        "En belirgin üstünlükleri çok sessiz çalışmaları, basit yapıları ve uzun ömürlü olmalarıdır.",
+        "Çıkıntılı stator kutuplarının kenarındaki yarıklara kısa devre bakır halkalar yerleştirilir.",
+        "Her kutup sargısı ayrı bir yalıtkan makara üzerine sarılır ve kutup bobinleri seri (çıkış-girişe) bağlanır.",
+        "Düşük güçlü fan, aspiratör ve çamaşır makinesi tahliye pompalarında yaygın kullanılır."
+      ],
+      "examTip": "Çıkıntılı kutuplarda bakır halka bulunan, sargıları yalıtkan makaraya sarılan, çok sessiz ve uzun ömürlü motor sorulduğunda cevap kesinlikle 'gölge kutuplu (yardımcı kutuplu) motor'dur.",
+      "commonMistakes": [
+        "Yardımcı sargılı motorlarda bakır halka bulunduğunu sanmak (bakır halka yalnızca gölge kutuplu motorlardadır).",
+        "Gölge kutuplu motorun klemens uçlarını ters çevirerek devir yönünün değiştirilebileceğini düşünmek (yön bakır halkanın konumuna bağlıdır ve sabittir).",
+        "Eski kutup sargısını sökerken spir sayısını ve mikrometre ile tel çapını kaydetmeyi unutmak."
+      ],
+      "realWorldExample": "Mutfak aspiratörünün 4 kutuplu gölge kutuplu motoru yandığında her bir kutuptaki yalıtkan makara sökülür, eski bobinin spir sayısı sayılır ve tel çapı mikrometreyle ölçülerek aynı özellikte emaye tel ile 4 makara yeniden sarılıp seri bağlanır.",
+      "textDiagram": "        +-------------------[ STATOR BOYUNDURUĞU ]-------------------+\n        |                                                            |\n   [ Makara Sargısı 1 ]                                 [ Makara Sargısı 2 ]\n        |   +-------+                                       +-------+   |\n   Faz -+-->| Kutup |==[Bakır Halka]  (ROTOR)  [Bakır Halka]==| Kutup |<--+- Nötr\n            +-------+              ---> Dönüş --->          +-------+\n                     Gölgesiz -> Gölgeli (Bakır Halkalı) Tarafa\n\n  Bobin Bağlantısı (Seri): Faz -> [Bobin 1] -> [Bobin 2] -> [Bobin 3] -> [Bobin 4] -> Nötr"
+    },
+    {
+      "heading": "Relüktans Motorların Yapısı, Manyetik Direnç Prensibi ve Sarımı",
+      "coreIdea": "Relüktans motorlar, çıkıntılı stator kutup yüzeylerindeki yükselti (hava boşluğu) farkıyla manyetik direnci değiştirerek dönme yönü oluşturan ve sarım tekniği gölge kutuplu motorla aynı olan tek fazlı kısa devre rotorlu motorlardır.",
+      "detailedExplanation": "Relüktans motorlar, gölge kutuplu motorlar gibi tek fazlı, asenkron ve kısa devre rotorlu motor sınıfına girer. Bu motorların statorları da çıkıntılı kutuplu olarak üretilir; ancak bakır halka yerine çıkıntılı kutup yüzeylerinde kademeli bir yükselti (hava aralığı) farkı bulunur. Kutup yüzeyinin bir tarafında rotor ile stator arasındaki hava boşluğu büyük, diğer tarafında ise küçüktür. Hava boşluğu manyetik akıya yüksek direnç (relüktans) gösterdiğinden, rotor ve kutup arasındaki mesafe arttıkça manyetik geçirgenlik direnci (relüktans) artar; mesafe azaldıkça manyetik direnç azalır. Manyetik alan daima manyetik direncin en az olduğu yoldan geçme eğiliminde olduğu için manyetik akı kutup yüzeyinde asimetrik dağılır ve rotor üzerinde dönme momenti doğar. Relüktans motorların devir yönü, kutup ile rotor arasındaki mesafenin fazla olduğu (büyük hava boşluğu) taraftan mesafenin az olduğu (küçük hava boşluğu) tarafa doğrudur. Kalkış momenti ve aşırı yük dayanımı oldukça düşük olduğundan yalnızca küçük ve hafif yüklerde tercih edilir; bu nedenle endüstride kullanım alanı oldukça dardır. Sarım işlemi ise gölge kutuplu motorların sarımıyla birebir aynıdır: sargılar yalıtkan makaralar üzerine sarılır, bobinlerin çıkışı bir sonraki bobinin girişine bağlanarak seri bağlantı tamamlanır ve giriş-çıkış uçlarına faz ile nötr uygulanır.",
+      "bulletPoints": [
+        "Tek fazlı, asenkron, kısa devre rotorlu ve çıkıntılı stator kutuplu motorlardır.",
+        "Kutup yüzeylerindeki yükselti farkı büyük ve küçük hava boşluğu oluşturur.",
+        "Rotor-kutup mesafesi artarsa manyetik direnç (relüktans) artar, mesafe azalırsa manyetik direnç azalır.",
+        "Devir yönü daima kutup-rotor mesafesinin fazla olduğu taraftan az olduğu tarafa doğrudur.",
+        "Kalkış ve aşırı yük momentleri düşük olduğu için kullanım alanı oldukça dardır.",
+        "Sarım ve seri bağlantı şekli gölge kutuplu motorlarla aynıdır (çıkış-girişe seri, uçlara faz-nötr)."
+      ],
+      "examTip": "Relüktans motorun devir yönü kuralını karıştırma: Dönüş yönü 'büyük hava boşluğundan (mesafe fazla) -> küçük hava boşluğuna (mesafe az)' doğrudur!",
+      "commonMistakes": [
+        "Dönüş yönünü küçük hava boşluğundan büyük hava boşluğuna doğru sanmak.",
+        "Hava boşluğu arttıkça manyetik direncin azaldığını düşünmek (tam tersi: hava mesafesi arttıkça manyetik direnç artar).",
+        "Relüktans motorların yüksek kalkış momentli ağır işlerde kullanıldığını varsaymak."
+      ],
+      "realWorldExample": "Düşük torklu küçük zamanlayıcı mekanizmaları veya çok hafif hava akışı gerektiren özel küçük fan düzeneklerinde relüktans motorlar kullanılabilir; yeniden sarımında kutup makaraları sökülüp aynı tel çapı ve spir sayısıyla sarılarak seri bağlanır.",
+      "textDiagram": "            Stator Sargı Boyunduruğu\n         +----------------------------+\n         |      [ Bobin Sargısı ]     |\n         |   +--------------------+   |\n         |   |    Kutup Yüzeyi    |   |\n         |   +----------+         |   |  <-- Küçük hava boşluğu (Düşük relüktans)\n         |              +---------+   |\n         |    Büyük hava boşluğu      |\n         |    (Yüksek relüktans)      |\n         |       ___________          |\n         |      /   ROTOR   \\   ====> Dönüş Yönü: Büyük boşluktan Küçük boşluğa\n         |      \\___________/         |"
+    },
+    {
+      "heading": "Bir Fazlı Motor Sarım Atölye Uygulamaları, Malzemeler ve Güvenlik Kontrolleri",
+      "coreIdea": "Başarılı bir bir fazlı motor sarımı; İSG önlemleri, eski sargı verilerinin mikrometre ile doğru tespiti, polyester presbant oluk yalıtımı, makaronlu ek yalıtımı ve enerji öncesi avometre kontrollerini eksiksiz uygulamayı gerektirir.",
+      "detailedExplanation": "MEB atölye uygulamalarında (Uygulama 11.1, 11.2 ve 11.3) bir fazlı yardımcı sargılı, gölge kutuplu ve relüktans motorların sarımı sistematik bir iş akışıyla gerçekleştirilir. Çalışmaya başlamadan önce atölye talimatları okunur, kişisel koruyucu donanımlar giyilir ve malzeme listesi kontrol edilir. Standart sarım malzemeleri arasında 24 oyuklu stator veya dört kutuplu gölge kutuplu/relüktans motor gövdesi, oyuk yalıtımı için polyester presbant, bağlantı eklerini ve çıkış uçlarını yalıtmak için 4,8 mm makaron, ölçü aletleri olarak avometre ve mikrometre ile pense ve tornavida gibi el aletleri yer alır. Gölge kutuplu ve relüktans motorlarda eski kutuplar sökülürken her bobinin spir sayısı dikkatle sayılır ve tel çapı mikrometre ile hassas biçimde ölçülür; böylece yeni sarımın elektriksel parametreleri orijinaline tam uyumlu olur. Yardımcı sargılı statorda ise presbant oyuk ölçülerine göre kesilip katlanarak oluklara yerleştirilir; önce ana sargı bobinleri statora oturtulup bağlantıları yapılır, ardından yardımcı sargı bobinleri yerleştirilir ve 90° faz kuralına göre bağlanır. Bağlantı ekleri makaronla izole edildikten sonra enerji verilmeden önce avometre ile sargı sürekliliği, direnç değerleri ve gövdeye kaçak (izolasyon) kontrolü yapılır. Tüm fiziksel ve elektriksel kontroller tamamlandıktan sonra öğretmen gözetiminde enerji verilerek motorun çalışması test edilir.",
+      "bulletPoints": [
+        "Stator oyuklarının sac gövdeden yalıtımı için oyuk ölçüsüne göre kesilip katlanan polyester presbant kullanılır.",
+        "Bobin bağlantı noktaları ve çıkış iletkenleri 4,8 mm makaron ile mekanik ve elektriksel olarak izole edilir.",
+        "Sökülen eski bobinlerin tel çapı mikrometre ile ölçülür ve spir sayısı mutlaka kaydedilir.",
+        "Yardımcı sargılı statorda önce ana sargı, ardından yardımcı sargı bobinleri yerleştirilir ve bağlanır.",
+        "Enerji vermeden önce avometre ile kopukluk, kısa devre ve gövde kaçak kontrolleri yapılır.",
+        "Enerji verme ve çalışma testi daima İSG kurallarına uygun olarak öğretmen gözetiminde gerçekleştirilir."
+      ],
+      "examTip": "Atölye uygulamalarında tel çapı ölçümünün 'mikrometre', elektriksel kontrolün 'avometre', oyuk yalıtımının 'polyester presbant' ve bağlantı yalıtımının 'makaron' ile yapıldığını eşleştirerek aklında tut.",
+      "commonMistakes": [
+        "Presbant oluk yalıtımını oluk boyundan kısa keserek emaye telin keskin stator sacına temas edip şase yapmasına neden olmak.",
+        "Eski sargıyı sökerken tel çapını mikrometreyle ölçmeden göz kararı tel seçmek.",
+        "Avometre ile şase (gövde kaçağı) ve süreklilik testi yapmadan motora doğrudan şebeke gerilimi uygulamak."
+      ],
+      "realWorldExample": "24 oyuklu yardımcı sargılı stator sarımında presbant oluk kenarlarından her iki uçta 3-4 mm taşacak şekilde katlanıp yerleştirilirse bobin başları sac kenarına sürtmez ve uzun yıllar izolasyon delinmesi yaşanmaz.",
+      "textDiagram": "  [İSG & Talimatlar] -> [Eski Sargı Sökümü / Mikrometre ile Tel Çapı & Spir Tespiti]\n                                            |\n                                            v\n  [Presbant Kesim & Oluk Yalıtımı] -> [Bobin Sarımı (Ana / Yardımcı veya Kutup Makarası)]\n                                            |\n                                            v\n  [Statora Yerleştirme & Makaronlu Bağlantı] -> [Avometre Testi] -> [Öğretmen Gözetiminde Enerji Testi]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Ana Sargı",
+      "definition": "Bir fazlı yardımcı sargılı motorlarda stator oluklarının 2/3'ünü kaplayan, kalın kesitli iletken telden sarılan ve motor çalıştığı sürece devrede kalan temel sargıdır.",
+      "note": "Yardımcı sargıya göre kesiti daha kalın, direnci daha düşüktür."
+    },
+    {
+      "term": "Yardımcı Sargı",
+      "definition": "Ana sargıya elektriksel olarak 90° faz farklı yerleştirilen, ince kesitli iletken telden sarılan ve stator oluklarının 1/3'ünü kaplayarak motora kalkış momenti sağlayan sargıdır.",
+      "note": "Kalkış kondansatörü ve merkezkaç anahtarına seri bağlanır."
+    },
+    {
+      "term": "Merkezkaç Anahtarı",
+      "definition": "Bir fazlı yardımcı sargılı motorlarda rotor belirli bir devire ulaştığında santrifüj kuvvetiyle kontaklarını açarak yardımcı sargıyı ve kalkış kondansatörünü devre dışı bırakan mekanik anahtardır.",
+      "note": "Arızalanıp kapalı kalırsa ince telli yardımcı sargı aşırı ısınarak yanabilir."
+    },
+    {
+      "term": "Gölge Kutuplu Motor",
+      "definition": "Çıkıntılı stator kutuplarının bir kısmına kısa devre bakır halkalar yerleştirilmiş, sessiz ve uzun ömürlü çalışan tek fazlı kısa devre rotorlu asenkron motordur.",
+      "note": "Yardımcı kutuplu motor olarak da adlandırılır; fan ve aspiratörlerde sık kullanılır."
+    },
+    {
+      "term": "Relüktans",
+      "definition": "Bir manyetik devrenin manyetik akının geçişine karşı gösterdiği manyetik geçirgenlik direncidir.",
+      "note": "Hava boşluğu arttıkça relüktans artar, hava boşluğu azaldıkça relüktans azalır."
+    },
+    {
+      "term": "Relüktans Motor",
+      "definition": "Çıkıntılı stator kutup yüzeylerindeki yükselti (hava boşluğu) farkı sayesinde manyetik direnç değişimiyle dönen, düşük kalkış momentli tek fazlı kısa devre rotorlu motordur.",
+      "note": "Devir yönü büyük hava boşluğundan küçük hava boşluğuna doğrudur."
+    },
+    {
+      "term": "Presbant",
+      "definition": "Stator oyukları ile bobin telleri arasında yüksek elektriksel ve mekanik yalıtım sağlamak amacıyla kullanılan polyester esaslı yalıtkan kâğıt/levha malzemesidir.",
+      "note": "Oluk ölçülerine göre kesilip katlanarak yerleştirilir."
+    },
+    {
+      "term": "Makaron",
+      "definition": "Bobin bağlantı eklerini ve motor çıkış uçlarını yalıtmak ve mekanik sürtünmeye karşı korumak için iletken üzerine geçirilen yalıtkan hortumdur.",
+      "note": "MEB atölye uygulamalarında genellikle 4,8 mm çaplı makaron kullanılır."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Bir fazlı yardımcı sargılı motorlarda ana sargı ile yardımcı sargı arasındaki elektriksel faz farkı kaç derecedir?",
+      "back": "90° (doksan derece) faz farklı yerleştirilir.",
+      "hint": "Döner alan oluşturmak için dik faz açısı gerekir.",
+      "tag": "Temel İlke"
+    },
+    {
+      "front": "Ana sargı ve yardımcı sargının iletken kesitleri nasıl farklılık gösterir?",
+      "back": "Ana sargı kalın kesitli iletken telden, yardımcı sargı ise ince kesitli iletken telden sarılır.",
+      "hint": "Sürekli devrede kalan sargı daha yüksek akım taşır.",
+      "tag": "Sargı Yapısı"
+    },
+    {
+      "front": "X = 24 oluklu bir fazlı yardımcı sargılı motorda ana ve yardımcı sargı kaçar oluğa yerleştirilir?",
+      "back": "Ana sargı = (2·24)/3 = 16 oluk, Yardımcı sargı = 24/3 = 8 oluk.",
+      "hint": "Oran 2/3 ana sargı, 1/3 yardımcı sargıdır.",
+      "tag": "Hesaplama"
+    },
+    {
+      "front": "X = 12, 2P = 4, m = 1 bir fazlı motorun oluk başına düşen elektriksel açısı (α) kaç derecedir?",
+      "back": "60° — α = (360° · P) / X = (360° · 2) / 12 = 60°.",
+      "hint": "2P = 4 ise P = 2'dir.",
+      "tag": "Hesaplama"
+    },
+    {
+      "front": "Bir fazlı yardımcı sargılı motorun devir yönü nasıl değiştirilir?",
+      "back": "Klemens kutusunda ya yalnızca ana sargının ya da yalnızca yardımcı sargının bağlantı uçlarının yeri değiştirilir.",
+      "hint": "İkisini birden ters çevirmek yönü değiştirmez.",
+      "tag": "Bağlantı"
+    },
+    {
+      "front": "Gölge kutuplu motorların çıkıntılı kutup yüzeylerinde ne bulunur ve sargıları nereye sarılır?",
+      "back": "Çıkıntılı kutuplarda kısa devre bakır halkalar bulunur; sargıları yalıtkan makaralar üzerine sarılır.",
+      "hint": "Sessiz ve uzun ömürlü fan/aspiratör motorlarıdır.",
+      "tag": "Gölge Kutup"
+    },
+    {
+      "front": "Relüktans motorların devir yönü hangi yöne doğrudur?",
+      "back": "Kutup ile rotor arasındaki mesafenin fazla olduğu (büyük hava boşluğu) taraftan az olduğu (küçük hava boşluğu) tarafa doğrudur.",
+      "hint": "Yüksek manyetik dirençten düşük manyetik dirence doğru.",
+      "tag": "Relüktans"
+    },
+    {
+      "front": "Bir fazlı yardımcı sargılı motorda merkezkaç anahtarının görevi nedir?",
+      "back": "Motor belirli bir devire ulaştığında yardımcı sargıyı (ve kalkış kondansatörünü) devreden çıkararak motorun ana sargıyla çalışmaya devam etmesini sağlar.",
+      "hint": "Yardımcı sargı ve kalkış kondansatörüne seri bağlıdır.",
+      "tag": "Kalkış Devresi"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Yardımcı sargılı motorların yapısında ana ve yardımcı sargı dışında çıkıntılı kutuplarda bakır halka vardır.",
+      "isTrue": false,
+      "explanation": "Yanlış. Çıkıntılı kutuplarda bakır halka bulunan motorlar yardımcı sargılı motorlar değil, gölge kutuplu (yardımcı kutuplu) motorlardır."
+    },
+    {
+      "statement": "Gölge kutuplu motorların sargıları yalıtkan bir makara üzerine sarılır ve kutup bobinleri seri bağlanır.",
+      "isTrue": true,
+      "explanation": "Doğru. Her kutup sargısı ayrı bir yalıtkan makara üzerine sarılır; bobinlerin çıkışı diğerinin girişine bağlanarak seri bağlantı yapılır."
+    },
+    {
+      "statement": "Bir fazlı asenkron motorlarda devir sayısı frekansla doğru, kutup sayısıyla ters orantılı olarak değişir.",
+      "isTrue": true,
+      "explanation": "Doğru. Senkron devir sayısı n = (120 · f) / 2p formülüne göre frekansla doğru, kutup sayısıyla ters orantılıdır."
+    },
+    {
+      "statement": "Bir fazlı yardımcı sargılı motorun devir yönünü değiştirmek için hem ana sargı hem de yardımcı sargı uçları birlikte yer değiştirilmelidir.",
+      "isTrue": false,
+      "explanation": "Yanlış. Devir yönünü değiştirmek için yalnızca ana sargının veya yalnızca yardımcı sargının bağlantı uçları yer değiştirilmelidir."
+    },
+    {
+      "statement": "Relüktans motorlarda rotor ile kutup arasındaki mesafe arttıkça manyetik direnç (relüktans) de artar.",
+      "isTrue": true,
+      "explanation": "Doğru. Hava boşluğu arttıkça manyetik alan geçirgenlik direnci artar, mesafe azaldıkça manyetik direnç azalır."
+    },
+    {
+      "statement": "Bir fazlı yardımcı sargılı motorlarda kalkış kondansatörü, merkezkaç anahtarı ve yardımcı sargı birbirine seri bağlanır.",
+      "isTrue": true,
+      "explanation": "Doğru. Bu üç eleman seri bir kol oluşturur ve ana sargıya paralel bağlanır; motor hızlanınca merkezkaç anahtarı bu kolu açar."
+    },
+    {
+      "statement": "Relüktans motorların sarım bağlantı şekli gölge kutuplu motorların sarımından tamamen farklıdır.",
+      "isTrue": false,
+      "explanation": "Yanlış. Relüktans motorların sarımı gölge kutuplu motorların sarımıyla aynıdır; makaraya sarılan bobinler çıkış-girişe seri bağlanır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Ana ve yardımcı sargısı stator oluklarına 90° faz farklı olacak şekilde yerleştirilen bir fazlı motorlara ____ motor denir.",
+      "answer": "yardımcı sargılı",
+      "acceptableAnswers": ["yardımcı sargılı", "bir fazlı yardımcı sargılı", "yardimci sargili"],
+      "hint": "Ana sargının yanında kalkış sağlayan ikinci sargıdan adını alır.",
+      "explanation": "Bir fazlı yardımcı sargılı motorlarda ana ve yardımcı sargı arasında 90° elektriksel faz farkı bulunur."
+    },
+    {
+      "prompt": "Gölge kutuplu motorların statorları çıkıntılı kutupludur ve bu çıkıntılı kutupların olduğu alana ____ yerleştirilmiştir.",
+      "answer": "bakır halkalar",
+      "acceptableAnswers": ["bakır halka", "bakır halkalar", "kısa devre bakır halka", "bakir halka", "bakir halkalar"],
+      "hint": "Kutup ucundaki manyetik akıyı geciktiren iletken halka.",
+      "explanation": "Çıkıntılı kutup uçlarındaki kısa devre bakır halkalar manyetik akıda faz gecikmesi oluşturarak motorun kalkış yapmasını sağlar."
+    },
+    {
+      "prompt": "Devir yönü kutup ile rotor mesafesinin fazla olduğu taraftan az olduğu tarafa doğru olan motorlara ____ motor denir.",
+      "answer": "relüktans",
+      "acceptableAnswers": ["relüktans", "reluktans"],
+      "hint": "Manyetik direnç anlamındaki kavramla aynı adı taşır.",
+      "explanation": "Relüktans motorlarda kutup yüzeyindeki yükselti farkı manyetik direnç değişimi yaratarak büyük hava boşluğundan küçük hava boşluğuna doğru dönme sağlar."
+    },
+    {
+      "prompt": "Bir fazlı yardımcı sargılı motorlarda motor belirli bir devri tamamladığında yardımcı sargıyı devre dışı bırakan elemana ____ denir.",
+      "answer": "merkezkaç anahtarı",
+      "acceptableAnswers": ["merkezkaç anahtarı", "santrifüj anahtarı", "merkezkac anahtari"],
+      "hint": "Dönme hızıyla oluşan santrifüj kuvvetiyle açılır.",
+      "explanation": "Merkezkaç anahtarı kalkış kondansatörü ve yardımcı sargıya seri bağlanır; motor hızlanınca açılarak yardımcı sargıyı devreden çıkarır."
+    },
+    {
+      "prompt": "Bir fazlı yardımcı sargılı motorlarda stator oluklarının ____ kadarı ana sargıya, 1/3'ü yardımcı sargıya ayrılır.",
+      "answer": "2/3'ü",
+      "acceptableAnswers": ["2/3", "2/3'ü", "üçte ikisi", "2/3 ü"],
+      "hint": "24 oluklu statorda 16 oluk ana sargıya denk gelir.",
+      "explanation": "Ana sargı oluk sayısı = (2 · X) / 3, yardımcı sargı oluk sayısı = X / 3 formülü ile belirlenir."
+    },
+    {
+      "prompt": "Gölge kutuplu veya relüktans motorun eski bobinleri sökülürken bobin tel çapını hassas ölçmek için ____ kullanılır.",
+      "answer": "mikrometre",
+      "acceptableAnswers": ["mikrometre", "kumpas"],
+      "hint": "0,01 mm hassasiyetle tel çapı ölçen mekanik ölçü aleti.",
+      "explanation": "Sarım öncesi sökülen bobinin spir sayısı sayılır ve emaye tel çapı mikrometre ile ölçülerek doğru tel kesiti seçilir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Ana Sargı",
+      "right": "Kalın kesitli tel, olukların 2/3'ü",
+      "hint": "Motor çalıştığı sürece devrede kalır."
+    },
+    {
+      "left": "Yardımcı Sargı",
+      "right": "İnce kesitli tel, olukların 1/3'ü",
+      "hint": "Ana sargı ile 90° faz farklıdır."
+    },
+    {
+      "left": "Gölge Kutuplu Motor",
+      "right": "Çıkıntılı kutupta kısa devre bakır halka",
+      "hint": "Sessiz çalışan fan ve aspiratör motoru."
+    },
+    {
+      "left": "Relüktans Motor",
+      "right": "Kutup yüzeyinde yükselti (hava boşluğu) farkı",
+      "hint": "Büyük boşluktan küçük boşluğa doğru döner."
+    },
+    {
+      "left": "Merkezkaç Anahtarı",
+      "right": "Belli devirde yardımcı sargıyı devreden çıkarır",
+      "hint": "Kalkış kondansatörüne seri bağlanır."
+    },
+    {
+      "left": "Polyester Presbant",
+      "right": "Stator oyuklarının yalıtımı",
+      "hint": "Oluk ölçülerine göre kesilip katlanır."
+    },
+    {
+      "left": "Oluk Başına Açı (α)",
+      "right": "(360° · P) / X formülü ile hesaplanır",
+      "hint": "X=24, 2P=4 için 30° çıkar."
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Ana sargısı kalın kesitli iletken tel, yardımcı sargısı ise ince kesitli iletken telden sarılan motor aşağıdakilerden hangisidir?",
+      "options": [
+        "Gölge kutuplu motor",
+        "Relüktans motor",
+        "Bir fazlı yardımcı sargılı motor",
+        "Dahlander motor"
+      ],
+      "correctIndex": 2,
+      "explanation": "Bir fazlı yardımcı sargılı motorlarda ana sargı kalın kesitli, yardımcı sargı ise ince kesitli iletken telden sarılır ve aralarında 90° faz farkı bulunur."
+    },
+    {
+      "question": "\"Motorun devir yönü kutup ile rotor mesafesinin fazla olduğu taraftan az olduğu tarafa doğrudur\" ifadesi hangi motoru tanımlar?",
+      "options": [
+        "Yardımcı sargılı motor",
+        "Gölge kutuplu motor",
+        "Relüktans motor",
+        "Üç fazlı senkron motor"
+      ],
+      "correctIndex": 2,
+      "explanation": "Relüktans motorlarda çıkıntılı kutup yüzeyindeki yükselti farkı nedeniyle dönüş büyük hava boşluğundan küçük hava boşluğuna doğrudur."
+    },
+    {
+      "question": "Aşağıdaki kullanım alanlarından hangisinde bir fazlı motor kullanılmaz?",
+      "options": [
+        "Aspiratör",
+        "Asansör",
+        "Vantilatör",
+        "Bulaşık makinesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aspiratör, vantilatör, bulaşık ve çamaşır makineleri küçük güçlü ev cihazları olup bir fazlı motor kullanır; asansörlerde yüksek güç ve tork için üç fazlı motorlar kullanılır."
+    },
+    {
+      "question": "X = 12, 2P = 4, m = 1 olarak verilen bir fazlı yardımcı sargılı motorun oluk başına düşen elektriksel açısı kaç derecedir?",
+      "options": [
+        "20°",
+        "30°",
+        "60°",
+        "90°"
+      ],
+      "correctIndex": 2,
+      "explanation": "2P = 4 ise P = 2 kutup çiftidir. α = (360° · P) / X = (360° · 2) / 12 = 60° bulunur."
+    },
+    {
+      "question": "X = 24, 2P = 4, m = 1 bir fazlı yardımcı sargılı motorda ana sargının ve yardımcı sargının birer bobin grubuna düşen oluk sayıları sırasıyla kaçtır?",
+      "options": [
+        "4 ve 2",
+        "6 ve 3",
+        "8 ve 4",
+        "16 ve 8"
+      ],
+      "correctIndex": 0,
+      "explanation": "Toplam ana sargı oluk sayısı 16, yardımcı sargı oluk sayısı 8'dir. 4 kutup (4 bobin grubu) olduğu için bir bobin grubuna ana sargıda 16/4 = 4 oluk, yardımcı sargıda 8/4 = 2 oluk düşer."
+    },
+    {
+      "question": "Bir fazlı yardımcı sargılı motorda X = 24, 2P = 4 ve α = 30° ise ana sargı 1. oluktan başlatıldığında yardımcı sargı kaçıncı oluktan başlatılmalıdır?",
+      "options": [
+        "2. oluk",
+        "3. oluk",
+        "4. oluk",
+        "6. oluk"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ana ve yardımcı sargı girişleri arasında 90° elektriksel faz farkı olmalıdır. 90° / 30° = 3 oluk kaydırma gerekir; 1 + 3 = 4. oluktan başlatılır."
+    },
+    {
+      "question": "Gölge kutuplu motorların en önemli avantajları aşağıdakilerden hangisidir?",
+      "options": [
+        "Çok yüksek kalkış momenti üretmeleri ve kolay yön değiştirmeleri",
+        "Uzun ömürlü olmaları ve çok sessiz çalışmaları",
+        "Merkezkaç anahtarı ile yüksek verimde çalışmaları",
+        "Üç fazlı şebekeye doğrudan yıldız bağlanmaları"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gölge kutuplu motorlar basit yapılıdır; en önemli özellikleri uzun ömürlü olmaları ve çok sessiz çalışmalarıdır."
+    },
+    {
+      "question": "Bir fazlı yardımcı sargılı motorun kalkış devresinde hangi üç eleman birbirine seri bağlıdır?",
+      "options": [
+        "Ana sargı, kalkış kondansatörü ve sigorta",
+        "Yardımcı sargı, merkezkaç anahtarı ve kalkış kondansatörü",
+        "Ana sargı, yardımcı sargı ve merkezkaç anahtarı",
+        "Bakır halka, yardımcı sargı ve kalkış kondansatörü"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kalkış kondansatörü, merkezkaç anahtarı ve yardımcı sargı birbirine seri bağlanır; motor belirli bir devire ulaşınca merkezkaç anahtarı bu kolu açar."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "X = 24, 2P = 4 bir fazlı yardımcı sargılı motorun atölyede stator sarım adımlarını doğru sıraya diziniz.",
+      "items": [
+        "İSG önlemlerini alıp teknik dokümanları ve malzemeleri kontrol etmek",
+        "Ana ve yardımcı sargı bobinlerini uygun tel çapı ve spir sayısında sarmak",
+        "Stator oyuk ölçülerine göre polyester presbandı kesip katlayarak oluklara yerleştirmek",
+        "Ana sargı bobinlerini statora yerleştirip çıkış-çıkışa, giriş-girişe bağlantılarını yapmak",
+        "Yardımcı sargı bobinlerini 90° faz farklı olacak şekilde yerleştirip bağlantılarını yapmak",
+        "Avometre kontrollerinden sonra öğretmen gözetiminde enerji vererek çalışmayı test etmek"
+      ],
+      "explanation": "Oluklar presbantla yalıtıldıktan sonra önce ana sargı, ardından yardımcı sargı yerleştirilip bağlanır ve en son öğretmen gözetiminde enerji testi yapılır."
+    },
+    {
+      "prompt": "Dört kutuplu bir gölge kutuplu veya relüktans motorun yeniden sarım işlem basamaklarını doğru sıraya diziniz.",
+      "items": [
+        "Motorun eski kutup bobinlerini sökerek spir sayısını ve mikrometre ile tel çapını tespit etmek",
+        "Tespit edilen değerlere göre tüm kutup bobinlerini yalıtkan makaralar üzerine sarmak",
+        "Sarılan kutup bobinlerini çıkış-girişe gelecek şekilde seri bağlamak ve ekleri makaronla yalıtmak",
+        "Oluşan sargı grubunun giriş ve çıkış uçlarına faz ve nötr bağlantısını hazırlamak",
+        "Avometre ile direnç ve izolasyon kontrolü yaptıktan sonra öğretmen gözetiminde enerji vererek test etmek"
+      ],
+      "explanation": "Eski sargı verileri söküm aşamasında kaydedilmeden sarım yapılamaz; tüm makaralar sarılıp seri bağlandıktan sonra elektriksel test ve çalışma kontrolü uygulanır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Kalkış Yapamayan ve Uğultu Çıkaran Kompresör Motoru",
+      "scenario": "Atölyedeki bir fazlı yardımcı sargılı hava kompresörü motoruna enerji verildiğinde rotor dönmüyor, motordan yalnızca kuvvetli bir uğultu geliyor ve kısa sürede aşırı akım çekiyor. Motor mili elle bir yöne doğru çevrildiğinde ise motor o yönde hızlanıp normal çalışmaya devam ediyor.",
+      "question": "Bu belirtilere göre arızanın en olası kaynağı aşağıdakilerden hangisidir?",
+      "options": [
+        "Ana sargı tamamen kopmuştur",
+        "Yardımcı sargı, kalkış kondansatörü veya merkezkaç anahtarı devresinde açık devre/arıza vardır",
+        "Stator kutuplarındaki bakır halkalar kırılmıştır",
+        "Motor klemensinde ana ve yardımcı sargı uçları birlikte ters çevrilmiştir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Motor elle çevrildiğinde ana sargı ile çalışmayı sürdürüyorsa ana sargı sağlamdır; ilk hareketi (döner alanı) üreten yardımcı sargı, kalkış kondansatörü veya merkezkaç anahtarı seri kolunda kopukluk/arıza vardır."
+    },
+    {
+      "title": "Klemens Değişikliğine Rağmen Ters Dönmeye Devam Eden Motor",
+      "scenario": "Bir öğrenci, bir fazlı yardımcı sargılı motorun dönüş yönünü tersine çevirmek için klemens kutusunu açmış; hem ana sargının (U1-U2) hem de yardımcı sargının (Z1-Z2) bağlantı uçlarını yer değiştirmiştir. Motora enerji verildiğinde motorun hâlâ ilk yönde döndüğü görülmüştür.",
+      "question": "Motorun dönüş yönünün değişmemesinin sebebi ve doğru çözüm nedir?",
+      "options": [
+        "Merkezkaç anahtarının uçları değiştirilmediği için yön değişmemiştir; anahtar ters çevrilmelidir",
+        "Her iki sargının uçları aynı anda ters çevrildiğinden bağıl faz sırası değişmemiştir; yalnızca bir sargının uçları yer değiştirilmelidir",
+        "Bir fazlı yardımcı sargılı motorların yönü elektrikle değiştirilemez; rotor ters takılmalıdır",
+        "Kalkış kondansatörü kutuplu olduğundan kondansatörün uçları ters çevrilmelidir"
+      ],
+      "correctIndex": 1,
+      "explanation": "İki sargı akımı arasındaki bağıl faz açısı her iki sargı birden ters çevrilince aynı kalır. Yön değiştirmek için yalnızca ana sargının ya da yalnızca yardımcı sargının uçları yer değiştirilmelidir."
+    }
+  ]
+}

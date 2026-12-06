@@ -1,0 +1,444 @@
+{
+  "id": "10-elektrik-elektronik-bilgisayarla-devre-dizayni-u1",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Bilgisayarla Devre Dizaynı",
+  "subjectSlug": "bilgisayarla-devre-dizayni",
+  "unitNumber": 1,
+  "title": "Bilgisayarla Devre Çizimi ve Simülasyonu",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Bilgisayarla Devre Dizaynı 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/BİLGİSAYARLA DEVRE DİZAYNI-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "15-182",
+    "chapter": "1. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Elektronik Devre Simülasyon Yazılımı, Avantajları ve Ana Modülleri",
+      "coreIdea": "Devre simülasyon yazılımları, fiziksel malzeme harcamadan ve enerji kazası riski olmadan elektronik devrelerin çizimini, animasyonlu testini ve analizini bilgisayar ortamında güvenli biçimde gerçekleştirmeyi sağlar.",
+      "detailedExplanation": "Gerçek bir sistemi temsil eden sanal modelin oluşturulduğu ortama simülasyon denir. Elektronik devre simülasyon yazılımı sayesinde basit veya karmaşık analog, dijital ve mikrodenetleyicili devreler breadboard üzerinde fiziksel olarak kurulmadan önce bilgisayar laboratuvarında tasarlanıp test edilebilir. Başlıca avantajları: enerji kaynaklı elektrik çarpması ve kısa devre yanığı riskinin olmaması, malzeme maliyeti gerektirmemesi, hataların erken aşamada tespit edilebilmesi ve akım/gerilim yönleri ile lojik durumların animasyonla canlı izlenebilmesidir. Sınırlılığı ise kütüphanedeki eleman sayısının sonlu olması ve her elemanın animasyon modeline sahip olmamasıdır. Ayrıca bilgisayar yazılımları 5846 sayılı Fikir ve Sanat Eserleri Kanunu ile korunmakta olup lisanslı (veya resmî deneme/öğrenci sürümü) kullanılmalıdır.\n\nProgramın karşılama ekranı ve üst araç çubuğu sekiz temel alt modüle doğrudan geçiş sunar:\n- Schematic Capture: Devre şemasının çizildiği ve canlı simülasyonun çalıştırıldığı ana modüldür.\n- PCB Layout: Tasarlanan devrenin baskı devre (PCB) kartının çizildiği modüldür.\n- 3D Visualizer: Tasarlanan PCB'nin üç boyutlu gerçekçi görünümünü oluşturur.\n- Gerber Viewer: CNC ve profesyonel PCB üretimi için üretilen Gerber/CADCAM dosyalarını görüntüler.\n- Design Explorer: Projedeki tüm elemanları, katmanları ve bağlantıları (netleri) ağaç yapısında listeler.\n- Bill Of Materials (BOM): Projede kullanılan malzeme listesini PDF, XLS veya HTML formatında üretir.\n- Source Code: Mikrodenetleyicili devrelerde (ör. Arduino) yüklenen kaynak kodların görüntülendiği/düzenlendiği alandır.\n- Project Notes ve Overview: Proje dokümantasyon notları ve program yardım kılavuzudur.",
+      "bulletPoints": [
+        "Simülasyon yazılımı malzeme harcamadan, kaza riski olmadan devre hatalarını önceden tespit etmeyi sağlar.",
+        "Schematic Capture şema çizimi ve simülasyon, PCB Layout baskı devre, 3D Visualizer 3 boyutlu inceleme modülüdür.",
+        "Bill Of Materials (BOM) kullanılan tüm elemanların listesini PDF, XLS veya HTML olarak çıkarır.",
+        "Gerber Viewer üretim dosyalarını, Design Explorer ise eleman ve bağlantı (net) hiyerarşisini listeler.",
+        "Simülasyon çalışırken (Play modunda) devre elemanları üzerinde değişiklik yapılamaz; önce Stop tuşuna basılmalıdır."
+      ],
+      "examTip": "Uygulama araç çubuğu modüllerini eşleştir: Schematic Capture (Şema/Simülasyon), PCB Layout (Baskı Devre), BOM (Malzeme Listesi), Gerber Viewer (CNC/Üretim Dosyası).",
+      "commonMistakes": [
+        "Simülasyon çalışır (Play) durumdayken direnç değeri değiştirmeye veya yeni kablo çekmeye çalışmak (önce Stop ile simülasyon durdurulmalıdır).",
+        "Kütüphanede bulunmayan bir elemanı programda hiç kullanılamaz sanmak (Decompose/Make Device ile oluşturulabilir veya .lib/.idx/.dll dosyaları eklenebilir)."
+      ],
+      "realWorldExample": "Bir teknisyen 555 + 4017 yürüyen ışık devresini breadboarda kurmadan önce Schematic Capture ekranında kurup Play tuşuyla LED hızını potansiyometre üzerinden test eder ve Bill Of Materials çıktısıyla atölye malzeme listesini alır.",
+      "textDiagram": "  DEVRE DİZAYN YAZILIMI ENTEGRE ÇALIŞMA AKIŞI\n  [Schematic Capture] ---> [Simülasyon & Analiz] ---> [PCB Layout]\n     (Şema & Test)          (Play/Stop, Problar)        (Baskı Devre)\n           |                                                  |\n           v                                                  v\n   [Bill Of Materials]                              [3D Visualizer & Gerber]"
+    },
+    {
+      "heading": "Terminaller, Eleman Pinleri, Problar ve Grafik Analiz Modları",
+      "coreIdea": "Terminaller (POWER, GROUND, DEFAULT, BUS) şemayı karmaşadan kurtarır; Voltage/Current probları ölçüm noktalarındaki verileri kaydederek Analogue, Digital, Frequency (Bode) ve Fourier grafik analizlerine aktarır.",
+      "detailedExplanation": "Karmaşık devre şemalarını okunaklı ve düzenli tutmak için Terminals Mode araç çubuğundaki bağlantı terminalleri kullanılır: POWER güç kaynağı beslemesini, GROUND (0 V) toprak referansını, CHASSIS şasi bağlantısını, DEFAULT aynı etiketli iki nokta arasında uzun kablo çizmeden sanal bağlantı kurulmasını, INPUT/OUTPUT/BIDIR sinyal giriş-çıkış ve çift yönlü veri iletişimini, BUS ise çoklu veri yolu dağıtımını sağlar. Yeni eleman tasarımında kullanılan Device Pins Mode pin türleri ise DEFAULT (standart pin), INVERT (değilini alan aktif-düşük pin), POSCLK/NEGCLK (pozitif/negatif saat kenarı pini), SHORT (kısa pin) ve BUS pinidir.\n\nÖlçü aletlerine kıyasla çok daha az yer kaplayan ve grafik tabanlı analizlerin temelini oluşturan Test Probları üçe ayrılır: VOLTAGE probu (analog devrede gerçek gerilimi, dijital devrede lojik 0/1 seviyesini gösterir), CURRENT probu (analog devrede belirtilen yönde akımı ölçer) ve TAPE probu (ölçümleri dosyaya kaydedip izlemeye yarar).\n\nProblardan toplanan sinyaller Graph Mode üzerindeki analiz grafiklerine bağlanır (grafiğe sağ tık -> Add Traces ile prob etiketi eklenir -> Edit Graph ile Stop Time ayarlanır -> Simulate Graph ile çizdirilir): Analogue (gerilim/akım-zaman grafiği), Digital (lojik seviye-zaman), Mixed (analog+dijital birlikte), Frequency (frekansa bağlı kazanç / Bode diyagramı), Transfer (karakteristik eğri), Noise (termal gürültü analizi), Distortion (bozulma), Fourier (zaman domeninden frekans domenine dönüşüm), DC Sweep ve AC Sweep analizleri yapılabilir.",
+      "bulletPoints": [
+        "POWER (+Vcc) ve GROUND (0 V) terminalleri devre simülasyonunun referans noktalarını tanımlar; her devrede GROUND zorunludur.",
+        "DEFAULT ve BIDIR terminalleri aynı etiket adını taşıyan uzak noktaları uzun hat çizmeden elektriksel olarak birleştirir.",
+        "Voltage ve Current probları ölçü aletinden az yer kaplar ve Graph Mode grafik analizlerine veri sağlar.",
+        "Frequency grafiği Bode kazanç-frekans eğrisini, Fourier grafiği ise sinyali zaman domeninden frekans domenine dönüştürür.",
+        "Grafik çizdirme sırası: Prob yerleştir ve etiketle -> Graph ekle -> Add Traces -> Edit Graph (Stop Time) -> Simulate Graph."
+      ],
+      "examTip": "Grafik türlerini eşleştir: Frequency = Bode (frekans-kazanç), Fourier = Zamandan frekansa dönüşüm, Mixed = Analog + Dijital aynı grafikte!",
+      "commonMistakes": [
+        "Devreye GROUND (toprak) terminali koymadan simülasyon veya grafik analizi çalıştırmaya çalışmak (referans düğümü eksikliğinden simülasyon hata verir).",
+        "Graph Mode penceresine Add Traces ile prob etiketi eklemeden doğrudan Simulate Graph'a basıp boş grafik görmek."
+      ],
+      "realWorldExample": "Bir RC alçak geçiren filtrenin kesim frekansını inceleyen öğrenci çıkışa Voltage Probe (Vout) yerleştirir, Frequency (Bode) grafiğine Vout'u ekleyerek frekans arttıkça kazancın nasıl düştüğünü tek grafikte görür.",
+      "textDiagram": "  PROB + GRAPH MODE ANALİZ ADIMLARI\n  [Devre Noktası] --(Voltage Probe: V1)--> [Graph Mode: Analogue / Frequency]\n       |                                           |\n  (Sağ Tık: Add Traces -> P1 = V1)        (Edit Graph -> Stop Time = 100ms)\n                                                   |\n                                          [Simulate Graph -> Dalga Grafiği]"
+    },
+    {
+      "heading": "Sanal Ölçü Aletleri, Sinyal Üreteçleri ve Dijital Test Araçları",
+      "coreIdea": "Simülasyon ortamında temel analog cihazların (Ohmmetre, AC/DC Voltmetre-Ampermetre, Wattmetre, 4 kanallı Osiloskop, Sinyal Jeneratörü) yanında Logic Analyser, Virtual Terminal, SPI/I2C Debugger ve LOGICSTATE/LOGICPROBE gibi dijital araçlar bulunur.",
+      "detailedExplanation": "Simülasyon yazılımı gerçek bir elektronik laboratuvarının tüm ölçü aletlerini sanal olarak barındırır:\n- Temel Ölçü Aletleri: Ohmmeter (enerjisiz direnç: Ω, kΩ, MΩ), DC/AC Voltmeter (paralel; DC'de ters bağlanırsa '-' gösterir), DC/AC Ammeter (seri; DC'de ters bağlanırsa '-' gösterir), Wattmeter (akım ucu seri, gerilim ucu paralel; W/VAR/VA). Kritik kural: Akım, gerilim veya direnç ölçümünde ekranda '0' veya 'MAX' görünüyorsa ölçü aletinin birim aralığı (ör. 14 µA akım için A yerine µA) yanlış seçilmiş demektir!\n- Sinyal Kaynakları ve Dalga Analizi: Oscilloscope (4 kanallı; genlik, frekans ve faz gözlemi), Signal Generator (sinüs, kare, üçgen, testere dişi; 0–12 MHz, 0–12 V), Pattern Generator (dijital desen üreteci; desimal/hex), Vumeter (ses şiddeti), CLOCK (5 V genlikli tek pinli kare dalga saat üreteci), Counter Timer (CE aktif, RST reset uçlu 0–99.999.999 sayıcı).\n- Lojik ve Haberleşme Araçları: LOGICPROBE (bağlı noktanın durumunu gösterir: Kırmızı = Lojik 1, Mavi = Lojik 0), LOGICSTATE (tıklandıkça 0/1 arasında kalıcı durum değiştirir), LOGICTOGGLE (yalnızca fare basılı tutulduğu sürece konum değiştirir, bırakınca eski hâline döner), Logic Analyser (48 kanal, A0–A15 tekli ve B0–B3 bus girişli dijital zamanlama analizi), Virtual Terminal (RS232 seri haberleşme, 300–115200 baud), COMPIM (PC fiziksel RS232 seri port modeli; RxD=2, TxD=3, GND=5), SPI Debugger (DIN, DOUT, SCK, SS, TRIG) ve I2C Debugger (SDA veri, SCL saat, TRIG).\n- Gerçek Zamanlı Kesiciler (Breakpoints): RTDBREAK (dijital durum), RTIBREAK (Trigger Current aşıldığında) ve RTVBREAK (Trigger Voltage aşıldığında) simülasyonu otomatik durdurarak anlık arıza/eşik incelemesi sağlar.",
+      "bulletPoints": [
+        "Sanal ölçü aletinde '0' veya 'MAX' görünmesi genellikle yanlış birim kademesinden (ör. µA akımda A kademesi) kaynaklanır.",
+        "LOGICPROBE: Kırmızı = Lojik 1, Mavi = Lojik 0 | LOGICSTATE kalıcı değişir, LOGICTOGGLE basılı tutuldukça değişir.",
+        "Signal Generator 0–12 MHz / 0–12 V aralığında sinüs, kare, üçgen ve testere dişi dalgalar üretir.",
+        "I2C Debugger SDA (veri) ve SCL (saat) hatlarını; SPI Debugger DIN, DOUT, SCK ve SS hatlarını; Virtual Terminal RS232 seri veriyi izler.",
+        "RTIBREAK (akım), RTVBREAK (gerilim) ve RTDBREAK (dijital) belirlenen eşik koşulunda simülasyonu otomatik durdurur."
+      ],
+      "examTip": "LOGICSTATE ile LOGICTOGGLE farkını unutma: LOGICSTATE kalıcı anahtar (tıkla-bırak 1 kalır), LOGICTOGGLE ise yaylı buton (basılı tuttuğun sürece 1, bırakınca 0) gibidir!",
+      "commonMistakes": [
+        "14 µA gibi çok küçük bir devre akımını Amper (A) biriminde bırakılmış DC Ammeter ile ölçüp ekranda 0,00 görünce devrenin çalışmadığını sanmak.",
+        "I2C haberleşme izlerken SPI Debugger veya RS232 Virtual Terminal bağlamak (I2C için SDA/SCL uçlu I2C Debugger seçilmelidir)."
+      ],
+      "realWorldExample": "Bir öğrenci 74HC151 multiplexer ve 74HC238 demultiplexer devresinin doğruluk tablosunu test etmek için girişlere LOGICSTATE, çıkışlara LOGICPROBE (BIG) bağlayarak her ikili kombinasyonda kırmızı (1) ve mavi (0) çıkışları anında doğrular.",
+      "textDiagram": "  LOJİK VE HABERLEŞME TEST ARAÇLARI ÖZETİ\n  +------------------+---------------------------------------------------+\n  | Araç             | Görev ve Kritik Özellik                           |\n  +------------------+---------------------------------------------------+\n  | LOGICPROBE       | Lojik izleyici: Kırmızı = 1, Mavi = 0             |\n  | LOGICSTATE/TOGGLE| Lojik giriş: STATE kalıcı, TOGGLE anlık bas-bırak |\n  | Logic Analyser   | 48 kanal (A0-A15, B0-B3) çoklu lojik zamanlama    |\n  | Virtual Terminal | RS232 asenkron seri veri (300 - 115200 baud)      |\n  | SPI / I2C Debug. | SPI: DIN/DOUT/SCK/SS | I2C: SDA (veri) + SCL (saat)|\n  | RTIBREAK/RTVBREAK| Eşik akım/gerilimde simülasyonu otomatik durdurur |\n  +------------------+---------------------------------------------------+"
+    },
+    {
+      "heading": "Yeni Eleman Oluşturma, Gizli Pinleri Gösterme ve Kütüphane Ekleme",
+      "coreIdea": "Kütüphanede bulunmayan bir eleman mevcut bir elemanı Decompose edip düzenleyerek ya da sıfırdan 2D Graphics + Device Pins + Make Device adımlarıyla oluşturulabilir; dış kütüphaneler library (.idx/.lib) ve model (.dll) klasörlerine kopyalanır.",
+      "detailedExplanation": "Simülasyon kütüphanesinde aranan özel bir bileşen (ör. yeni bir entegre, sensör modülü veya sıralı pinli 555) yer almıyorsa üç yoldan biri izlenir:\n1) Mevcut Elemanı Değiştirerek Oluşturma: Kütüphaneden benzer eleman tasarım alanına konur (yedek alınır), üzerine sağ tıklanıp Decompose seçilerek parçalara ayrılır. Pinler yeniden sıralanır/düzenlenir, tüm parça blok içine alınıp Make Device sihirbazıyla yeni isim, referans, PCB kılıfı (Add/Edit), veri sayfası (.pdf) ve kategori tanımlanarak kaydedilir.\n2) Sıfırdan Yeni Eleman ve Alt Devre (Hierarchy) Modelleme: 2D Graphics Box Mode (COMPONENT) ile gövde çizilir, Device Pins Mode (DEFAULT) ile çarpı uçları dışarıda kalacak şekilde pinler eklenir. Entegre standardında +Vcc sol üste, GND sağ alta konur; aktif-düşük (değil) pin isimleri iki dolar işareti arasına ($A$) yazılır. Blok seçilip Make Device ile kılıf (ör. 8 pin için DIL08) ve kategori atanır. Elemana simülasyon davranışı kazandırmak için Edit Properties -> Attach hierarchy module işaretlenir, Goto Child Sheet ile iç şema çizilip terminal etiketleri pin adlarıyla eşlenir ve Exit To Parent Sheet ile çıkılır. Benzer şekilde Subcircuit Mode da alt devre blokları oluşturmada kullanılır.\n3) Gizli Besleme Pinlerini Görünür Yapma: Kütüphanedeki birçok dijital entegrede (ör. 74164, 7432) Vcc ve GND pinleri gizlidir ve simülatör bunları otomatik bağlar. Görünür yapmak için eleman Decompose edilir, boş pinlere çift tıklanıp 'Draw body?', 'Draw name?' ve 'Draw number?' kutucukları işaretlenir ve tekrar Make Device ile kaydedilir.\n4) Dışarıdan Kütüphane Ekleme: İnternetten indirilen (ör. Arduino, LM2576, mikrofon) paketlerdeki *.idx ve *.lib dosyaları yazılımın library klasörüne, simülasyon davranışını sağlayan *.dll dosyaları ise model klasörüne kopyalanır.",
+      "bulletPoints": [
+        "Mevcut bir elemanı düzenlemek veya gizli besleme pinlerini açmak için ilk adım 'Decompose' komutudur.",
+        "Sıfırdan eleman oluşturmada: 2D Graphics Box (COMPONENT) -> Device Pins (çarpı dışarı) -> Edit Pin -> Make Device -> PCB Package (ör. DIL08).",
+        "Pin isminde değil (üst çizgi) göstermek için harf iki dolar işareti arasına ($A$) yazılır.",
+        "Yeni elemana çalışan iç devre modeli eklemek için 'Attach hierarchy module' -> 'Goto Child Sheet' adımı uygulanır.",
+        "Haricî kütüphane eklerken .idx ve .lib dosyaları 'library' klasörüne, .dll dosyası 'model' klasörüne kopyalanır."
+      ],
+      "examTip": "Dosya uzantılarını karıştırma: .idx ve .lib -> library klasörü (sembol/kütüphane) | .dll -> model klasörü (simülasyon çalışma modeli)!",
+      "commonMistakes": [
+        "Yeni eleman çizerken pinlerin çarpı (bağlantı) ucunu kutunun içine doğru koymak (çarpı ucu kablo bağlanabilmesi için mutlaka dışarı bakmalıdır).",
+        "Make Device ile sadece sembol çizip 'Attach hierarchy module / Goto Child Sheet' ile iç modeli bağlamadan elemanın simülasyonda çalışmasını beklemek."
+      ],
+      "realWorldExample": "74164 veya 7432 entegresinin gizli Vcc ve GND uçlarını şemada açıkça göstermek isteyen öğrenci elemanı Decompose eder, gizli pinlerde 'Draw body/name/number' kutularını işaretler ve Make Device ile '7432a' olarak kaydeder.",
+      "textDiagram": "  YENİ ELEMAN VE HİYERARŞİK MODEL OLUŞTURMA AKIŞI\n  [2D Box: COMPONENT] -> [Device Pins: çarpı dışa] -> [Edit Pin: İsim/No]\n          |                                                   |\n          v                                                   v\n  [Blok Seç -> Make Device] -> [PCB Package: DIL08] -> [Attach Hierarchy Module]\n                                                              |\n                                            [Goto Child Sheet: İç Devre + Terminaller]"
+    },
+    {
+      "heading": "Simülasyon Uygulamaları: Analog, Güç Elektroniği, Dijital ve Mikrodenetleyici",
+      "coreIdea": "Simülasyon ortamı; Ohm/Kirşof deneylerinden 78xx/79xx regülatörlere, BJT/MOSFET/tristör/triyak ve op-amp devrelerine, lojik kapı/MUX-DEMUX/sayıcı ve Arduino mikrodenetleyici projelerine kadar tüm alanları tek çatı altında test eder.",
+      "detailedExplanation": "Ders kitabının 1.4. bölümünde simülasyon yazılımı üzerinden 65 kapsamlı laboratuvar uygulaması kurgulanmaktadır. Bu uygulamalar beş ana elektronik katmanını kapsar:\n1) Temel DC/AC ve Güç Kaynağı Devreleri: Ohm ve Kirşof kanunları, gözlü devreler, kondansatör şarj-deşarj, yarım/tam dalga doğrultmaçlar, 78xx pozitif ve 79xx negatif/simetrik regüle devreleri, XL4015/LM2576 step-down DC-DC çeviriciler ve 1,25–24 V ayarlı güç kaynakları.\n2) Yarıiletken ve Güç Elektroniği: BJT transistörün anahtarlama, ayarlı direnç ve röle sürme uygulamaları; N/P kanal MOSFET sürme ve H-köprü motor yön/hız kontrolü; diyaklı flaşör, tristörün DC'de iletime geçirilip durdurulması ve triyaklı AC güç kontrolü.\n3) İşlemsel Yükselteç (Op-Amp), Osilatör ve Sensör Devreleri: Eviren, evirmeyen, gerilim izleyici, toplayıcı, fark alıcı, karşılaştırıcı, türev ve integral alıcı op-amp devreleri; 555 ile frekans ve PWM oranı ayarlı osilatörler; pasif filtreler; PTC/NTC ve LM35 sıcaklık kontrol devreleri.\n4) Dijital (Lojik) Elektronik: Temel lojik kapılar (AND, OR, NOR, XOR), kodlayıcı/kod çözücü, 2^n giriş/çıkışlı 74HC151 Multiplexer (veri seçici) ve 74HC238 Demultiplexer (veri dağıtıcı), 4-bit toplayıcı/karşılaştırıcı, DAC/ADC dönüştürücüler, JK/D/T flip-floplar, 555+4017 yürüyen ışık, shift register kayan yazı ve 0–99 ileri-geri sayıcılar.\n5) Mikrodenetleyici ve Motor Kontrol: Step motor, L298/H-köprü DC motor kontrolü ve Arduino (.hex/kaynak kod yüklenerek) 7-segment sayıcı ile sensör uygulamaları. Her projede simülasyon dosyası (*.pdsprj) kaydedilir, gerçek breadboard kurulumuyla sonuçlar karşılaştırılır.",
+      "bulletPoints": [
+        "Multiplexer (74HC151) n seçme ucuyla 2^n girişten birini çıkışa aktarır; Demultiplexer (74HC238) 1 girişi 2^n çıkıştan seçilene dağıtır.",
+        "555 entegresi ayarlanabilir kare dalga/PWM saat sinyali üretir; 4017 onluk sayıcıyı sürerek yürüyen ışık oluşturur.",
+        "Güç elektroniği simülasyonlarında MOSFET H-köprü ve L298 ile DC motor hız ve yön kontrolü güvenle test edilir.",
+        "Op-amp uygulamaları (eviren, evirmeyen, karşılaştırıcı, integral/türev) osiloskop ve Graph Mode ile doğrulanır.",
+        "Proje dosyası *.pdsprj olarak kaydedilir; simülasyon bulguları breadboard üzerindeki gerçek ölçümlerle karşılaştırılır."
+      ],
+      "examTip": "MUX / DEMUX formülünü hatırla: n seçme ucu varsa seçilebilecek hat sayısı 2^n'dir (ör. 3 seçme ucu M4-M2-M1 ile 2^3 = 8 giriş/çıkış kontrol edilir).",
+      "commonMistakes": [
+        "Simülasyonun her zaman gerçek devreyle %100 birebir aynı olacağını varsayıp gerçek breadboard/sıcaklık/tolerans farklarını göz ardı etmek.",
+        "Arduino veya mikrodenetleyici simülasyonunda kaynak kodu (.hex dosyası) derleyip entegreye yüklemeden simülasyonun çalışmasını beklemek."
+      ],
+      "realWorldExample": "Uygulama Sınavı 1.1'de öğrenci 555 zamanlayıcı, 4017 sayıcı ve RV1 potansiyometresiyle yürüyen ışık devresini çizip yuruyen1.pdsprj olarak kaydeder, akım-gerilim animasyonlarını açarak hız değişimini gözlemler ve ardından breadboard üzerinde kurup karşılaştırır.",
+      "textDiagram": "  555 + 4017 YÜRÜYEN IŞIK & MUX-DEMUX BLOK ÖRNEĞİ\n  [555 Osilatör + RV1 Pot] --(Clock)--> [4017 Sayıcı] --> [LED0..LED9 Sıralı]\n\n  [G0..G7 (2^3=8 Giriş)] --> [74HC151 MUX (M4,M2,M1)] --(Y)--> [74HC238 DEMUX] --> [C0..C7]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Schematic Capture",
+      "definition": "Elektronik devre şemalarının çizildiği ve canlı simülasyonun çalıştırıldığı ana devre tasarım modülü.",
+      "note": "Proje dosyaları .pdsprj uzantısıyla kaydedilir."
+    },
+    {
+      "term": "Bill Of Materials (BOM)",
+      "definition": "Tasarlanan projede kullanılan tüm devre elemanlarının adet, değer ve kılıf bilgilerini PDF, XLS veya HTML olarak listeleyen araç.",
+      "note": "Malzeme tedariki ve maliyet hesabında kullanılır."
+    },
+    {
+      "term": "Terminals Mode (POWER / GROUND / DEFAULT)",
+      "definition": "Şemada güç, toprak referansı ve uzun kablo çizmeden aynı etiketli noktalar arası sanal bağlantı sağlayan terminal uçları.",
+      "note": "Her simülasyon devresinde GROUND (0 V) referansı bulunmalıdır."
+    },
+    {
+      "term": "Voltage / Current Probe",
+      "definition": "Devredeki ölçüm noktalarına bağlanarak zamana bağlı gerilim veya akım verisini az yer kaplayarak toplayan ve Graph Mode analizlerine aktaran problar.",
+      "note": "Grafik tabanlı simülasyonlar için temel veri kaynağıdır."
+    },
+    {
+      "term": "Graph Mode (Frequency / Fourier / Analogue)",
+      "definition": "Test problarından alınan sinyallerin zaman, frekans (Bode), gürültü veya Fourier dönüşümü grafiklerini çizen analiz modülü.",
+      "note": "Add Traces ile prob eklenip Simulate Graph ile çizdirilir."
+    },
+    {
+      "term": "LOGICPROBE / LOGICSTATE / LOGICTOGGLE",
+      "definition": "Dijital devrelerde LOGICPROBE (kırmızı=1, mavi=0) seviye izler; LOGICSTATE kalıcı, LOGICTOGGLE ise fare basılı tutulduğu sürece lojik seviye uygular.",
+      "note": "Lojik kapı ve sayıcı doğruluk tablosu testlerinde kullanılır."
+    },
+    {
+      "term": "Decompose ve Make Device",
+      "definition": "Decompose kütüphane elemanını düzenlenmek üzere parçalarına ayırır; Make Device ise düzenlenmiş veya yeni çizilmiş bileşeni yeni kütüphane elemanı olarak kaydeder.",
+      "note": "Gizli Vcc/GND pinlerini görünür yapmak için de kullanılır."
+    },
+    {
+      "term": "Multiplexer (MUX) ve Demultiplexer (DEMUX)",
+      "definition": "MUX, n seçme ucuyla 2^n girişten birini tek çıkışa aktaran veri seçici (74HC151); DEMUX ise tek girişi 2^n çıkıştan birine dağıtan veri dağıtıcıdır (74HC238).",
+      "note": "n seçme ucu sayısıdır."
+    },
+    {
+      "term": "RTIBREAK / RTVBREAK / RTDBREAK",
+      "definition": "Belirlenen eşik akım (I), gerilim (V) veya dijital lojik (D) koşulu gerçekleştiğinde devre simülasyonunu otomatik durduran gerçek zamanlı kesiciler.",
+      "note": "Aşırı akım/gerilim anlarını yakalamak için kullanılır."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Simülasyon yazılımında Bill Of Materials (BOM) ve Design Explorer modüllerinin görevleri nelerdir?",
+      "back": "Bill Of Materials (BOM) projede kullanılan tüm malzeme listesini PDF/XLS/HTML olarak oluşturur; Design Explorer ise elemanları, katmanları ve bağlantıları listeler.",
+      "hint": "BOM = malzeme listesi; Explorer = yapı/bağlantı gezgini.",
+      "tag": "Modüller"
+    },
+    {
+      "front": "Sanal DC Ampermetre veya Voltmetrede ölçüm yaparken ekranda '0' veya 'MAX' görünmesinin en yaygın sebebi nedir?",
+      "back": "Ölçü aletinin birim kademesi ölçülecek büyüklükle uyumlu değildir (örneğin 14 µA akım ölçülen devrede ampermetre Amper (A) kademesinde bırakılmıştır).",
+      "hint": "µA, mA, A birim uyumunu kontrol et.",
+      "tag": "Ölçü Aletleri"
+    },
+    {
+      "front": "LOGICSTATE ile LOGICTOGGLE elemanları arasındaki temel kullanım farkı nedir?",
+      "back": "LOGICSTATE üzerine tıklandığında lojik 0 ve 1 arasında kalıcı olarak konum değiştirir; LOGICTOGGLE ise yalnızca fare tuşu basılı tutulduğu sürece konum değiştirir, bırakılınca eski durumuna döner.",
+      "hint": "Kalıcı anahtar vs. anlık yaylı buton.",
+      "tag": "Lojik Araçlar"
+    },
+    {
+      "front": "7432 veya 74164 gibi bir entegrenin kütüphanede gizli olan Vcc ve GND pinleri nasıl görünür hâle getirilir?",
+      "back": "Eleman tasarım alanına alınıp Decompose ile parçalara ayrılır, boş pinlere çift tıklanarak 'Draw body?', 'Draw name?' ve 'Draw number?' kutucukları işaretlenir ve Make Device ile kaydedilir.",
+      "hint": "Decompose -> Pin düzenle -> Make Device.",
+      "tag": "Eleman Tasarımı"
+    },
+    {
+      "front": "İnternetten indirilen haricî bir komponentin .idx, .lib ve .dll dosyaları yazılımın hangi klasörlerine kopyalanmalıdır?",
+      "back": "*.idx ve *.lib dosyaları yazılımın 'library' klasörüne, simülasyon davranışını sağlayan *.dll dosyası ise 'model' klasörüne kopyalanır.",
+      "hint": "Sembol kütüphanesi vs. çalışma modeli.",
+      "tag": "Kütüphane"
+    },
+    {
+      "front": "SPI Debugger ve I2C Debugger ölçü aletlerinin temel veri ve saat pinleri nelerdir?",
+      "back": "SPI Debugger: DIN, DOUT, SCK (saat), SS (enable), TRIG. I2C Debugger: SDA (veri), SCL (saat), TRIG.",
+      "hint": "I2C iki hatlıdır (SDA/SCL), SPI dört veri/kontrol hatlıdır.",
+      "tag": "Haberleşme"
+    },
+    {
+      "front": "3 seçme ucu (M4, M2, M1) bulunan 74HC151 Multiplexer en fazla kaç farklı giriş sinyalini tek çıkışa aktarabilir?",
+      "back": "2^n = 2^3 = 8 farklı giriş sinyalini (G0–G7) seçme uçlarının ikili (binary) değerine göre Y çıkışına aktarabilir.",
+      "hint": "2^n formülünü kullan.",
+      "tag": "Dijital Devreler"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Simülasyon yazılımında devre çalışırken (Play modundayken) elemanların değerleri ve bağlantıları doğrudan değiştirilebilir.",
+      "isTrue": false,
+      "explanation": "Simülasyon esnasında elemanlar ve bağlantılar üzerinde değişiklik yapılamaz; önce Stop tuşuna basılarak simülasyon durdurulmalıdır."
+    },
+    {
+      "statement": "Simülasyonda DC Voltmetre veya DC Ampermetre uçları devreye ters bağlanırsa ekrandaki ölçüm değeri eksi ('-') işaretli görünür.",
+      "isTrue": true,
+      "explanation": "DC ölçü aletlerinde polarite önemlidir; ters bağlantıda büyüklük negatif işaretle gösterilir."
+    },
+    {
+      "statement": "LOGICPROBE elemanı simülasyonda bağlandığı noktada Lojik 1 seviyesini kırmızı, Lojik 0 seviyesini ise mavi renkte gösterir.",
+      "isTrue": true,
+      "explanation": "LOGICPROBE renk kodlamasında kırmızı Lojik 1 (High), mavi ise Lojik 0 (Low) durumunu ifade eder."
+    },
+    {
+      "statement": "Graph Mode içindeki Fourier analizi grafiği, ölçülen sinyali zaman domeninden frekans domenine dönüştürmek için kullanılır.",
+      "isTrue": true,
+      "explanation": "Fourier analizi zaman eksenindeki verileri frekans bileşenlerine ayırır; Frequency grafiği ise Bode kazanç eğrisini çizer."
+    },
+    {
+      "statement": "Yeni bir eleman oluştururken Device Pins Mode ile eklenen pinlerin çarpı (x) uçları gövde dikdörtgeninin iç kısmına bakacak şekilde yerleştirilmelidir.",
+      "isTrue": false,
+      "explanation": "Pinlerin kablo bağlantısı yapılan çarpı (x) uçları mutlaka gövdenin DIŞINA bakacak şekilde, düz uçları ise gövde kenarına temas edecek biçimde konmalıdır."
+    },
+    {
+      "statement": "RTIBREAK ve RTVBREAK elemanları analog devrelerde belirlenen akım veya gerilim eşiği aşıldığında simülasyonu otomatik olarak durdurur.",
+      "isTrue": true,
+      "explanation": "Gerçek zamanlı kesiciler (RTIBREAK akım, RTVBREAK gerilim, RTDBREAK dijital) belirlenen tetikleme koşulunda simülasyonu duraklatır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Elektronik devre şemalarının çizildiği ve canlı simülasyonun çalıştırıldığı ana tasarım modülüne ____ denir.",
+      "answer": "Schematic Capture",
+      "acceptableAnswers": ["Schematic Capture", "schematic capture"],
+      "hint": "PCB Layout'un yanındaki şema yakalama/çizim sekmesi.",
+      "explanation": "Schematic Capture devre şemasının çizilip test edildiği, PCB Layout ise baskı devrenin tasarlandığı modüldür."
+    },
+    {
+      "prompt": "Projede kullanılan tüm devre elemanlarının listesini PDF, XLS veya HTML formatında hazırlayan araç ____ olarak adlandırılır.",
+      "answer": "Bill Of Materials",
+      "acceptableAnswers": ["Bill Of Materials", "BOM", "bill of materials"],
+      "hint": "Kısaltması BOM olan malzeme listesi aracı.",
+      "explanation": "Bill Of Materials (BOM) projedeki elemanları adet ve özellikleriyle otomatik listeler."
+    },
+    {
+      "prompt": "Kütüphaneden çağrılan mevcut bir elemanı pinlerini düzenlemek veya gizli besleme uçlarını açmak üzere parçalarına ayıran komuta ____ denir.",
+      "answer": "Decompose",
+      "acceptableAnswers": ["Decompose", "decompose"],
+      "hint": "Library menüsünde veya sağ tık menüsünde bulunan parçalama komutu.",
+      "explanation": "Decompose elemanı grafik ve pin bileşenlerine ayırır; düzenleme sonrası Make Device ile tekrar paketlenir."
+    },
+    {
+      "prompt": "Dijital devrelerde fare tuşuna basılı tutulduğu sürece lojik konum değiştiren ve bırakıldığında eski konumuna dönen giriş elemanına ____ denir.",
+      "answer": "LOGICTOGGLE",
+      "acceptableAnswers": ["LOGICTOGGLE", "LogicToggle", "logictoggle"],
+      "hint": "Kalıcı olan LOGICSTATE'tir; anlık bas-bırak olan hangisidir?",
+      "explanation": "LOGICTOGGLE yaylı buton gibi davranır, LOGICSTATE ise her tıklamada kalıcı durum değiştirir."
+    },
+    {
+      "prompt": "n adet seçme ucu yardımıyla 2^n adet giriş sinyalinden seçilen birini tek çıkışa aktaran dijital veri seçici devreye ____ denir.",
+      "answer": "multiplexer",
+      "acceptableAnswers": ["multiplexer", "Multiplexer", "MUX", "veri seçici"],
+      "hint": "74HC151 entegresi buna örnektir; tersi demultiplexer'dır.",
+      "explanation": "Multiplexer (MUX) çoklu girişten tek çıkış seçer, demultiplexer (DEMUX) ise tek girişi çoklu çıkışa dağıtır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Schematic Capture",
+      "right": "Devre şeması çizimi ve canlı simülasyon ortamı",
+      "hint": "Ana şema ve test sekmesi"
+    },
+    {
+      "left": "Bill Of Materials (BOM)",
+      "right": "Proje malzeme listesini PDF/XLS/HTML olarak oluşturma",
+      "hint": "Malzeme listesi aracı"
+    },
+    {
+      "left": "Frequency / Fourier (Graph Mode)",
+      "right": "Bode frekans-kazanç eğrisi ve zamandan frekansa dönüşüm analizi",
+      "hint": "Grafik tabanlı analizler"
+    },
+    {
+      "left": "Virtual Terminal",
+      "right": "RS232 asenkron seri veri gönderme ve alma penceresi (300–115200 baud)",
+      "hint": "Seri port haberleşme aracı"
+    },
+    {
+      "left": "I2C Debugger (SDA / SCL)",
+      "right": "Mikrodenetleyici sistemlerinde I2C veri ve saat hattı izleme",
+      "hint": "İki hatlı senkron seri protokol"
+    },
+    {
+      "left": "Decompose -> Make Device",
+      "right": "Mevcut kütüphane elemanını parçalayıp düzenleyerek yeni eleman kaydetme",
+      "hint": "Kütüphane geliştirme adımı"
+    },
+    {
+      "left": "RTIBREAK / RTVBREAK",
+      "right": "Eşik akım veya gerilim aşıldığında simülasyonu otomatik durdurma",
+      "hint": "Gerçek zamanlı kesiciler"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi elektronik devre simülasyon yazılımı kullanmanın temel avantajlarından biri DEĞİLDİR?",
+      "options": [
+        "Devrelerin fiziksel malzeme harcamadan test edilebilmesi",
+        "Enerji kaynaklı elektrik çarpması ve kısa devre kaza riskinin bulunmaması",
+        "Kütüphanede dünyadaki tüm elektronik elemanların animasyonlu olarak eksiksiz bulunması",
+        "Devre çalışmasının animasyonlarla gözlemlenip hataların erken tespit edilebilmesi"
+      ],
+      "correctIndex": 2,
+      "explanation": "Simülasyon yazılımlarının kütüphaneleri sınırlıdır ve bazı elemanların animasyon modeli bulunmayabilir; bu durum yazılımın bir sınırlılığıdır."
+    },
+    {
+      "question": "Simülasyon devresinde 14 µA akım geçen bir kolda DC Ampermetre seri bağlandığı hâlde ekranda '0.00' değeri görünmektedir. Bu durumun en olası nedeni nedir?",
+      "options": [
+        "Devrede akım akması için ampermetrenin paralel bağlanması gerekir",
+        "DC Ampermetrenin ölçüm birimi µA yerine Amper (A) aralığında bırakılmıştır",
+        "DC devrelerde ampermetre yerine ohmmetre kullanılmalıdır",
+        "Simülasyon başlatılmadan önce GROUND silinmelidir"
+      ],
+      "correctIndex": 1,
+      "explanation": "14 µA = 0,000014 A olduğundan Amper (A) kademesindeki ekranda 0.00 görünür; ölçü aleti özelliklerinden birim µA (mikroamper) seçilmelidir."
+    },
+    {
+      "question": "Simülasyon yazılımında test problarından alınan sinyallerin frekansa bağlı kazanç (Bode) grafiğini çizmek için Graph Mode'dan hangi grafik türü seçilmelidir?",
+      "options": [
+        "Digital",
+        "Frequency",
+        "Conformance",
+        "Audio"
+      ],
+      "correctIndex": 1,
+      "explanation": "Frequency grafiği frekansa göre gerilim veya akım kazancını (Bode diyagramını) çizer."
+    },
+    {
+      "question": "Bir dijital devrede lojik 1 için kırmızı, lojik 0 için mavi gösteren izleyici ile üzerine her tıklandığında kalıcı olarak 0 ve 1 arasında değişen giriş elemanı sırasıyla hangisidir?",
+      "options": [
+        "LOGICSTATE – LOGICPROBE",
+        "LOGICPROBE – LOGICSTATE",
+        "LOGICTOGGLE – RTDBREAK",
+        "CLOCK – COMPIM"
+      ],
+      "correctIndex": 1,
+      "explanation": "LOGICPROBE bağlı noktanın lojik seviyesini (kırmızı=1, mavi=0) gösterir; LOGICSTATE ise her tıklamada kalıcı lojik 0/1 uygular."
+    },
+    {
+      "question": "Yeni oluşturulan bir entegre sembolünde 'aktif-düşük' (değili olan Ā gibi) bir pin adı yazılmak istendiğinde Edit Pin penceresinde hangi yazım kuralı kullanılır?",
+      "options": [
+        "Pin adının başına # işareti konur (#A)",
+        "Pin adı iki dolar işareti arasına yazılır ($A$)",
+        "Pin adı tamamen küçük harfle yazılır",
+        "Pin adının sonuna % işareti eklenir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ders kitabında belirtildiği gibi bir pinin değilini (üst çizgili Ā) göstermek için isim iki $ karakteri arasına ($A$) yazılır."
+    },
+    {
+      "question": "İnternetten indirilen haricî bir elektronik bileşenin (ör. LM2576 veya mikrofon) simülasyon programına eklenmesi için *.idx, *.lib ve *.dll dosyaları sırasıyla hangi klasörlere kopyalanmalıdır?",
+      "options": [
+        "Hepsi masaüstüne kopyalanır",
+        "*.idx ve *.lib -> library klasörüne, *.dll -> model klasörüne",
+        "*.dll -> library klasörüne, *.idx ve *.lib -> model klasörüne",
+        "Yalnızca *.pdf dosyasının kopyalanması yeterlidir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sembol ve kütüphane indeks dosyaları (.idx, .lib) library klasörüne, elemanın elektriksel simülasyon modeli (.dll) ise model klasörüne kopyalanır."
+    },
+    {
+      "question": "Mikrodenetleyici tabanlı bir devrede SDA ve SCL hatları üzerinden akan senkron seri veriyi izlemek için aşağıdaki sanal ölçü aletlerinden hangisi kullanılmalıdır?",
+      "options": [
+        "Vumeter",
+        "I2C Debugger",
+        "SPI Debugger",
+        "Wattmeter"
+      ],
+      "correctIndex": 1,
+      "explanation": "I2C Debugger, SDA (veri) ve SCL (saat) pinleriyle I2C haberleşme verilerini izlemek için kullanılır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Simülasyon yazılımında sıfırdan yeni bir entegre elemanı tasarlayıp simülasyon modeli (alt devre) ile ilişkilendirme adımlarını doğru sıraya diziniz.",
+      "items": [
+        "2D Graphics Box Mode (COMPONENT) ile eleman gövdesini çiz ve Device Pins Mode ile çarpı uçları dışarı bakacak şekilde pinleri yerleştir.",
+        "Her bir pine çift tıklayıp Edit Pin penceresinden pin adını, numarasını ve elektrik tipini tanımla.",
+        "Tüm çizimi blok içine alıp Make Device sihirbazıyla isim, referans, PCB kılıfı (ör. DIL08) ve kütüphane kategorisini belirle.",
+        "Elemanı tasarım alanına koyup Edit Properties penceresinden 'Attach hierarchy module' seçeneğini işaretle.",
+        "Goto Child Sheet ile iç devre şemasını çizip pin adlarıyla eşleşen terminalleri bağla ve Exit To Parent Sheet ile çıkıp test et."
+      ],
+      "explanation": "Gövde ve pin çizimi -> pin tanımlama -> Make Device paketleme -> hiyerarşik modül bağlama -> alt sayfada iç devre modelleme sırası izlenir."
+    },
+    {
+      "prompt": "Bir elektronik devrenin belirli bir düğümündeki gerilim değişimini Graph Mode (Analogue) grafiğinde çizdirme adımlarını sıraya diziniz.",
+      "items": [
+        "Devreyi Schematic Capture alanında kur ve ölçüm yapılacak noktaya bir Voltage Probe yerleştirip etiket (ör. V1) ver.",
+        "Gadgets araç çubuğundan Graph Mode -> Analogue grafiğini seçip tasarım alanına yerleştir.",
+        "Grafik üzerine sağ tıklayıp Add Traces menüsünden Probe P1 alanına oluşturduğun V1 etiketini ekle.",
+        "Grafik üzerine sağ tıklayıp Edit Graph penceresinden Stop Time (ör. 100 ms) ve eksen etiketlerini ayarla.",
+        "Grafiğe tıklayıp Simulate Graph komutunu çalıştırarak gerilim-zaman dalga formunu gözlemle."
+      ],
+      "explanation": "Prob ekleme ve etiketleme -> grafik alanı açma -> Add Traces -> Stop Time ayarı -> Simulate Graph sırası doğru grafik analizi üretir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Simülasyonda Çalışmayan ve '0.00' Gösteren Devre Hata Ayıklama",
+      "scenario": "Bir öğrenci op-amp ve transistörlü devreyi Schematic Capture ekranında kurup Play tuşuna bastığında iki sorunla karşılaşıyor: (1) Devrenin mikroamper (µA) seviyesindeki beyz akımını ölçen DC Ampermetre '0.00' gösteriyor, (2) Simülasyon çalışır hâldeyken direnç değerini değiştirmeye çalışıyor ama pencere açılmıyor.",
+      "question": "Bu iki sorunun temel nedeni ve çözümü aşağıdakilerden hangisidir?",
+      "options": [
+        "Simülasyon yazılımı arızalıdır; program silinip yeniden kurulmalıdır",
+        "Simülasyon çalışırken (Play modunda) eleman değiştirilemez; önce Stop ile durdurulmalı, ardından DC Ampermetre özelliklerinden ölçüm birimi Amper (A) yerine µA seçilerek tekrar çalıştırılmalıdır",
+        "DC Ampermetre devreye paralel bağlanmalı ve GROUND terminali silinmelidir",
+        "Akım ölçmek için ampermetre yerine Vumeter kullanılmalıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Simülasyon çalışırken devre üzerinde değişiklik yapılamaz; Stop'a basılmalıdır. Mikroamper düzeyindeki akımlar Amper kademesinde 0.00 görünür, bu yüzden Display Range birimi µA olarak ayarlanmalıdır."
+    },
+    {
+      "title": "Gizli Besleme Pinleri ve Kütüphane Eksikliği Senaryosu",
+      "scenario": "10. sınıf öğrencisi bir projede hem 7432 dijital entegresinin Vcc ve GND besleme uçlarını şemada açıkça göstermek hem de program kütüphanesinde bulunmayan haricî LM2576 voltaj regülatörünü (elinde lm2576.idx, lm2576.lib ve lm2576.dll dosyaları mevcut) projeye eklemek istemektedir.",
+      "question": "Öğrenci her iki ihtiyacı doğru biçimde karşılamak için hangi işlemleri uygulamalıdır?",
+      "options": [
+        "7432'yi Decompose edip gizli pinlerde Draw body/name/number kutularını işaretleyerek Make Device ile yeni adla kaydetmeli; LM2576 için .idx/.lib dosyalarını library klasörüne, .dll dosyasını model klasörüne kopyalamalıdır",
+        "7432'nin yanına sadece iki adet yazı (Text) yazması besleme bağlantısını sağlar; LM2576'nın tüm dosyaları Belgelerim klasörüne atılmalıdır",
+        "Her iki işlem de simülasyon yazılımında yapılamaz; doğrudan PCB Layout'a geçilmelidir",
+        "LM2576'nın .dll dosyası silinmeli, yalnızca .idx dosyası kopyalanmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gizli pinler Decompose -> Edit Pin (Draw body/name/number) -> Make Device ile görünür yapılır; dış kütüphane eklemede ise .idx/.lib library klasörüne, simülasyon davranışını içeren .dll ise model klasörüne konur."
+    }
+  ]
+}

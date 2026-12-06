@@ -1,0 +1,341 @@
+{
+  "id": "11-elektrik-elektronik-savunma-elektronik-atolyesi-u3",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Savunma Elektronik Atölyesi",
+  "subjectSlug": "savunma-elektronik-atolyesi",
+  "branches": [
+    "savunma-elektronik"
+  ],
+  "unitNumber": 3,
+  "title": "Elektromekanik",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Savunma Elektronik Atölyesi 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/SAVUNMA ELEKTRONİK ATÖLYESİ_11 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "286-361",
+    "chapter": "3. Öğrenme Birimi: Elektromekanik"
+  },
+  "summaryCards": [
+    {
+      "heading": "Elektromekanik Montaj Hazırlığı, Tork ve Isıl Dağıtıcılar",
+      "coreIdea": "Savunma cihazlarında mekanik şaseye elektronik kart montajı; kalibreli tork tornavidası, vida sabitleyici (Loctite), ısıl iletken ped/macun ve elektriksel yalıtkanlarla yapılır.",
+      "detailedExplanation": "Elektromekanik montaj, elektronik kartların, güç modüllerinin, ekranların ve kablo ağaçlarının sağlam alüminyum veya magnezyum askerî mekanik gövdeler (chassis) içine entegre edilmesidir. Montaj öncesi tüm mekanik yüzeyler izopropil alkol (IPA) ve tüy bırakmayan bezle temizlenir. Güç yarı iletkenleri (MOSFET, regülatör, işlemci) yüksek ısı ürettiği için gövdeye veya soğutucuya (heatsink) temas ettirilir; elektriksel kısa devreyi önlemek ama ısıyı iyi iletmek için araya mika, silikon veya seramik termal ped (veya termal macun) yerleştirilir. Tüm vidalar mekanik dokümanda belirtilen tork değerine göre kalibreli tork tornavidasıyla çapraz sırayla sıkılır ve titreşimde gevşememesi için vida sabitleyici sıvı (threadlocker) veya tırnaklı pul kullanılır.",
+      "bulletPoints": [
+        "Termal macun veya silikon termal ped, ısınan eleman ile soğutucu arasındaki mikro hava boşluklarını doldurarak ısı transferini artırır.",
+        "Metal gövdeli güç transistörü soğutucuya bağlanırken elektriksel yalıtım gerekiyorsa yalıtkan silikon ped ve yalıtkan burç (bushing) kullanılır.",
+        "Tork tornavidası cıvataların ne gevşek kalmasını ne de diş sıyırıp PCB'yi çatlatmasını önler.",
+        "Torklanan vidaların başına kontrol ve gevşeme tespiti için tork boyası (torque seal) sürülür."
+      ],
+      "examTip": "Isıl dağıtıcı montajında termal macun çok kalın sürülmemeli (ısı iletimini düşürür), ince ve homojen bir tabaka hâlinde yalnızca hava boşluklarını dolduracak kadar uygulanmalıdır.",
+      "commonMistakes": [
+        "Yalıtkan burç takmadan metal gövdeli MOSFET'i doğrudan soğutucuya vidalayıp kısa devre oluşturmak.",
+        "Çok vidalı bir kartı veya soğutucuyu tek köşeden tam sıkıp karşı köşeyi kasarak PCB'yi çatlatmak (çapraz sıkma gerekir)."
+      ],
+      "realWorldExample": "Askerî telsiz güç katında RF güç modülü alüminyum şaseye ince termal macunla yerleştirilip 0,8 N·m torkla çapraz sıkılır ve vida başlarına kırmızı tork boyası sürülür.",
+      "textDiagram": "[Güç Modülü] ──► [İnce Termal Ped/Macun] ──► [Soğutucu / Metal Şase]  (Tork Tornavidası + Vida Sabitleyici)"
+    },
+    {
+      "heading": "Modül İçi Kart Yerleşimi, Ekran Montajı ve EMI Contaları",
+      "coreIdea": "Mekanik modül içinde kartlar aralayıcı (standoff) ve kart kızaklarıyla sabitlenir; kapak birleşimlerinde EMI contaları kullanılarak elektromanyetik sızdırmazlık ve IP koruması sağlanır.",
+      "detailedExplanation": "Askerî elektronik kutular (LRU - Line Replaceable Unit) zorlu arazi ve şok koşullarına dayanmalıdır. Elektronik kartlar gövdeye metal veya izole aralayıcılar (standoff) ya da kilitli kart kızakları (wedgelock) üzerinden monte edilir; kartın altındaki lehim uçlarının metal şaseye değmemesi için yeterli yalıtım mesafesi (clearance) bırakılır. Operatör konsolu veya monitörlü cihazlarda LCD ekran montajı tozsuz ortamda, optik yapıştırma veya darbe emici contalarla (gasket) çerçeveye sabitlenir. Cihaz kapağı kapatılırken gövde kanallarına iletken EMI/RFI contası (ör. gümüş katkılı silikon veya metal örgü conta) ve çevresel su/toz sızdırmazlık O-ring'i yerleştirilir; böylece hem dışarıdan elektromanyetik sızıntı önlenir hem de IP65/IP67 sızdırmazlık elde edilir.",
+      "bulletPoints": [
+        "EMI contası kapak ile gövde arasında elektriksel süreklilik sağlayarak Faraday kafesi etkisini tamamlar.",
+        "Yüksek titreşimli platformlarda kartlar kutu içine kilitli kart kızakları (wedgelock) ile sıkıştırılır.",
+        "Ekran montajında dokunmatik/LCD camına eşit basınç uygulanmalı, köşelerden aşırı sıkma yapılmamalıdır.",
+        "Cihaz içi kablo demetleri hareketli parçalara ve keskin kenarlara sürtünmeyecek şekilde kroşelerle sabitlenir."
+      ],
+      "examTip": "Askerî cihaz kapak kanallarındaki iletken EMI contası Faraday kafesi bütünlüğünü sağlayarak elektromanyetik sızıntıyı önler; boyalı temas yüzeyine değil iletken kaplamalı kanala oturmalıdır.",
+      "commonMistakes": [
+        "EMI contasının oturacağı metal temas yüzeyini boyayarak contanın elektriksel iletimini kesmek.",
+        "Kart montajında aralayıcı (standoff) yüksekliğini kontrol etmeyip alttaki THT pinlerinin şaseye kısa devre yapmasına yol açmak."
+      ],
+      "realWorldExample": "Bir zırhlı araç komuta ekranı monte edilirken ön çerçeveye hem su sızdırmazlık contası hem de EMI ekranlama contası yerleştirilir ve vidalar yıldız sırayla torklanır.",
+      "textDiagram": "[Metal Gövde (İletken Kanal)] ──► [EMI Contası + O-Ring] ──► [Kartlar (Standoff/Wedgelock)] ──► [Ekran & Kapak]"
+    },
+    {
+      "heading": "Paketleme Öncesi Son Kontroller ve Askerî Paketleme",
+      "coreIdea": "Montajı tamamlanan cihaz; son görsel muayene, seri/parça numarası kontrolü, koruyucu kapaklar ve nem/ESD bariyerli paketleme ile sevkiyata hazırlanır.",
+      "detailedExplanation": "Elektromekanik montaj bittikten sonra cihaz paketlenmeden önce son kalite kontrolünden geçirilir: tüm vidaların tork boyaları, konnektör koruma kapaklarının (dust cap) takılı olduğu, etiketlerin (seri no, parça no, uyarı etiketleri) eksiksiz basıldığı ve kasa içinde yabancı cisim (FOD - Foreign Object Debris) kalmadığı doğrulanır. Elektronik ve savunma ürünlerinin taşınması ve depolanması sırasında korozyon, darbe ve statik elektrikten korunması için özel paketleme uygulanır: cihaz önce ESD koruyucu poşete veya nem bariyer poşetine (MBB - Moisture Barrier Bag) içine nem alıcı silikajel paketleri ve nem gösterge kartı (HIC) konarak vakumlanır/mühürlenir, ardından darbeye dayanıklı kesilmiş süngerli askerî taşıma çantasına (pelican/hardcase) veya çift oluklu mukavva kutuya yerleştirilir.",
+      "bulletPoints": [
+        "FOD (Yabancı Cisim Hasarı) kontrolü: Kutu içinde gevşek vida, tel parçası veya metal talaşı kesinlikle kalmamalıdır.",
+        "Konnektör pinlerinin nakliyede eğilmemesi ve toz almaması için plastik/metal koruyucu kapaklar takılır.",
+        "Nem bariyer poşeti (MBB) içine mutlaka silikajel kurutucu ve nem gösterge kartı (HIC) konur.",
+        "Darbe emici antistatik (pembe/siyah ESD) süngerler cihazı her yönden sararak taşıma şoklarını sönümler."
+      ],
+      "examTip": "Savunma elektroniği paketlemesinde nem duyarlı cihazlar; ESD/Nem bariyer poşeti + silikajel + nem gösterge kartı ile mühürlenir ve ESD süngerle darbeden korunur.",
+      "commonMistakes": [
+        "Yüksek değerli askerî cihazı normal beyaz köpük (yüksek statik elektrik üretir!) içine koyarak ESD hasarına yol açmak.",
+        "Konnektör koruyucu kapaklarını takmadan kargolayıp pinlerin eğilmesine sebep olmak."
+      ],
+      "realWorldExample": "Teslimata hazır bir gece görüş veya radar kontrol ünitesi, konnektör kapakları takıldıktan sonra silikajelli nem bariyer poşetine alınıp ESD süngerli taşıma çantasına yerleştirilir.",
+      "textDiagram": "[FOD & Tork Kontrolü] ─► [Konnektör Kapakları] ─► [ESD/Nem Bariyer Poşeti + Silikajel] ─► [ESD Süngerli Kutu]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Termal Ped / Macun",
+      "definition": "Isınan elektronik bileşenler ile soğutucu metal şase arasındaki mikro hava boşluklarını doldurarak ısı iletimini artıran malzeme."
+    },
+    {
+      "term": "Tork Tornavidası",
+      "definition": "Vidaların önceden belirlenmiş hassas dönme kuvvetinde (N·m) sıkılmasını sağlayarak gevşemeyi veya diş sıyırmayı önleyen kalibreli el aleti."
+    },
+    {
+      "term": "EMI Contası",
+      "definition": "Metal cihaz kapakları ile gövde arasındaki birleşim yerlerinde elektromanyetik dalga sızıntısını önleyen iletken sızdırmazlık contası."
+    },
+    {
+      "term": "FOD (Foreign Object Debris)",
+      "definition": "Cihaz veya montaj alanı içinde unutulan gevşek vida, tel kırpıntısı, talaş gibi kısa devre ve mekanik hasar riski taşıyan yabancı cisimler."
+    },
+    {
+      "term": "ESD Sünger / Nem Bariyer Poşeti",
+      "definition": "Taşıma sırasında statik elektrik birikimini önleyen antistatik sünger ve nemi dışarıda tutan silikajelli mühürlü koruma poşeti."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Elektromekanik montajda tork boyasının (torque seal) vida başlarına sürülmesinin amacı nedir?",
+      "back": "Vidanın belirtilen torkta sıkıldığını görsel olarak işaretlemek ve titreşimle gevşeyip dönüp dönmediğini kolayca tespit etmek."
+    },
+    {
+      "front": "Isınan güç transistörü metal soğutucuya bağlanırken elektriksel yalıtım da gerekiyorsa ne kullanılır?",
+      "back": "Isıyı ileten ama elektriği yalıtan silikon/mika/seramik termal ped ve vida için yalıtkan burç (bushing)."
+    },
+    {
+      "front": "Askerî cihaz kasalarında kapak birleşim yerlerine takılan iletken EMI contasının görevi nedir?",
+      "back": "Kasa ile kapak arasında kesintisiz elektriksel temas sağlayarak elektromanyetik girişimi (EMI) ve sızıntıyı önlemek (Faraday kafesi)."
+    },
+    {
+      "front": "Paketleme sırasında cihazın içine neden normal beyaz strafor köpük yerine pembe/siyah ESD sünger konur?",
+      "back": "Normal strafor sürtünmeyle yüksek statik elektrik üretip kartları bozabilir; ESD sünger statik yükü güvenli şekilde dağıtır."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Termal macun ne kadar kalın sürülürse soğutucu ile işlemci arasındaki ısı transferi o kadar iyi olur.",
+      "isTrue": false,
+      "explanation": "Termal macunun ısıl iletkenliği metale göre düşüktür; sadece mikro boşlukları dolduracak kadar ince ve homojen sürülmelidir."
+    },
+    {
+      "statement": "Çok vidalı elektronik kart veya soğutucu montajında vidalar eşit basınç dağılımı için çapraz (yıldız) sırayla torklanmalıdır.",
+      "isTrue": true,
+      "explanation": "Çapraz sıkma parçanın tek taraflı kasılmasını ve PCB'nin çatlamasını önler."
+    },
+    {
+      "statement": "FOD kontrolü, cihaz kapağı kapatılmadan önce kutu içinde unutulmuş vida, talaş veya tel parçası olmadığının doğrulanmasıdır.",
+      "isTrue": true,
+      "explanation": "En küçük metal parçası bile titreşimle kartta kısa devre oluşturabilir."
+    },
+    {
+      "statement": "Askerî elektronik cihazların nakliye paketlemesinde standart beyaz strafor köpük kullanılması ESD açısından en güvenli yöntemdir.",
+      "isTrue": false,
+      "explanation": "Normal strafor yüksek statik elektrik üretir; mutlaka antistatik (ESD) sünger ve poşet kullanılmalıdır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Vidaların mühendislik dokümanındaki kesin sıkma kuvvetine göre sıkılması için kalibreli ____ tornavidası kullanılır.",
+      "answer": "tork",
+      "acceptableAnswers": [
+        "tork",
+        "Tork"
+      ],
+      "hint": "N·m ayarlı tornavida.",
+      "explanation": "Tork tornavidası aşırı sıkmayı ve gevşek bırakmayı önler."
+    },
+    {
+      "prompt": "Güç yarı iletkeni ile soğutucu arasındaki mikro hava boşluklarını doldurarak ısı iletimini artıran malzemeye ____ macun/ped denir.",
+      "answer": "termal",
+      "acceptableAnswers": [
+        "termal",
+        "Termal",
+        "ısıl"
+      ],
+      "hint": "Isıl iletken malzeme.",
+      "explanation": "Termal macun/ped soğutma verimini yükseltir."
+    },
+    {
+      "prompt": "Cihaz kutusunun kapağı ile gövdesi arasında elektromanyetik sızdırmazlık sağlayan iletken contaya ____ contası denir.",
+      "answer": "EMI",
+      "acceptableAnswers": [
+        "EMI",
+        "emi",
+        "RFI"
+      ],
+      "hint": "Elektromanyetik girişim contası.",
+      "explanation": "EMI contası Faraday kafesi bütünlüğünü sağlar."
+    },
+    {
+      "prompt": "Cihaz kapağı kapatılmadan önce içeride gevşek vida veya metal talaşı kalıp kalmadığının denetlenmesine ____ kontrolü denir.",
+      "answer": "FOD",
+      "acceptableAnswers": [
+        "FOD",
+        "fod",
+        "yabancı cisim"
+      ],
+      "hint": "Foreign Object Debris kısaltması.",
+      "explanation": "FOD kontrolü kısa devre ve mekanik hasarları önler."
+    },
+    {
+      "prompt": "Nem duyarlı elektronik cihazlar paketlenirken poşet içine nemi emmesi için ____ paketleri konur.",
+      "answer": "silikajel",
+      "acceptableAnswers": [
+        "silikajel",
+        "Silikajel",
+        "kurutucu"
+      ],
+      "hint": "Küçük nem emici granül keseleri.",
+      "explanation": "Silikajel paket içi bağıl nemi düşük tutar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Tork Tornavidası",
+      "right": "Vidaları standart N·m değerinde sıkar",
+      "hint": "Kalibreli sıkma aleti"
+    },
+    {
+      "left": "Termal Ped",
+      "right": "Isıyı aktarırken elektriksel yalıtım sağlar",
+      "hint": "Silikon ısıl arayüz"
+    },
+    {
+      "left": "EMI Contası",
+      "right": "Kapak birleşiminde elektromanyetik sızdırmazlık kurar",
+      "hint": "İletken conta"
+    },
+    {
+      "left": "FOD Kontrolü",
+      "right": "Kutu içinde yabancı cisim/talaş kalmamasını sağlar",
+      "hint": "Kapatma öncesi denetim"
+    },
+    {
+      "left": "Tork Boyası",
+      "right": "Vidanın gevşeyip dönmediğini görsel gösterir",
+      "hint": "Vida başı mührü"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Elektromekanik montajda ısınan bir güç transistörünün metal soğutucuya hem ısıyı iyi iletecek hem de elektriksel kısa devre yapmayacak şekilde bağlanması için ne kullanılmalıdır?",
+      "options": [
+        "Sadece plastik bant",
+        "Yalıtkan termal ped (silikon/mika) ve vida için yalıtkan burç",
+        "Kalın karton",
+        "Bakır levha"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yalıtkan termal ped ısıyı geçirirken elektrik akımını keser; burç ise vidanın gövdeye temasını önler."
+    },
+    {
+      "question": "Bir elektronik kart metal şaseye 6 adet vidayla sabitlenirken vidaların sıkma sırası nasıl olmalıdır?",
+      "options": [
+        "Soldan sağa sırayla tam sıkma",
+        "Çapraz (yıldız) sırayla önce hafif tutturup sonra kalibreli tork tornavidasıyla son torklama",
+        "Sadece iki köşeden sıkma",
+        "Penseyle zorlayarak sıkma"
+      ],
+      "correctIndex": 1,
+      "explanation": "Çapraz ve kademeli torklama kartın gerilip çatlamasını önler."
+    },
+    {
+      "question": "Savunma elektronik cihazı kapatılmadan önce yapılan FOD (Foreign Object Debris) kontrolünün amacı nedir?",
+      "options": [
+        "Cihazın ağırlığını ölçmek",
+        "İçeride kalan vida, pul, tel parçası veya metal talaşının kısa devre/hasar yapmasını önlemek",
+        "Ekran parlaklığını artırmak",
+        "Kablo rengini değiştirmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Unutulan küçük bir metal parça cihaz sarsıldığında kart üzerinde kısa devreye yol açar."
+    },
+    {
+      "question": "Askerî bir cihazın taşıma paketlemesinde ESD koruyucu poşet ve nem bariyer poşetinin içine neden silikajel ve nem gösterge kartı konur?",
+      "options": [
+        "Ağırlık eklemek için",
+        "Depolama ve taşımada nemin yol açacağı korozyonu önlemek ve nem seviyesini izlemek için",
+        "Cihazı soğutmak için",
+        "Konnektörleri yağlamak için"
+      ],
+      "correctIndex": 1,
+      "explanation": "Silikajel nemi emer, nem gösterge kartı ise poşet içi nemin sınırda kalıp kalmadığını gösterir."
+    },
+    {
+      "question": "Tork tornavidasıyla sıkılan kritik vida başlarına sürülen renkli tork boyasının işlevi nedir?",
+      "options": [
+        "Vidayı daha parlak göstermek",
+        "Sıkma işleminin yapıldığını belgelemek ve titreşimle vidanın gevşeyip dönmediğini gözle kontrol etmek",
+        "Isıyı azaltmak",
+        "Kablo etiketlemek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Vida gevşerse vida başı ile gövde arasındaki boya çizgisi kırılır ve hemen fark edilir."
+    },
+    {
+      "question": "Metal gövdeli bir askerî cihazın kapağında bulunan iletken EMI contasının oturacağı kanal yüzeyi nasıl olmalıdır?",
+      "options": [
+        "Kalın yalıtkan boyayla boyanmış olmalıdır",
+        "Boya veya yalıtkan kaplama olmadan iletken (kromatlanmış/çıplak) metal yüzey olmalıdır",
+        "Gresle kaplı olmalıdır",
+        "Kağıt bantlı olmalıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "EMI contası Faraday kafesi oluşturmak için gövde ve kapakla düşük dirençli elektriksel temas kurmalıdır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Mekanik modül içine elektronik kart ve soğutucu montaj adımlarını sıraya diziniz.",
+      "items": [
+        "Montaj yüzeylerini izopropil alkol (IPA) ve tüy bırakmayan bezle temizlemek",
+        "Isıl dağıtıcı yüzeylere ince ve homojen termal ped/macun uygulamak",
+        "Aralayıcıları (standoff) ve kartı yerleştirip vidaları çapraz sırayla tork tornavidasıyla sıkmak",
+        "Vida başlarına tork boyası sürüp FOD (yabancı cisim) kontrolü yaparak EMI contalı kapağı kapatmak"
+      ],
+      "explanation": "Temizlik -> Termal arayüz -> Çapraz torklama -> Tork boyası, FOD ve kapama."
+    },
+    {
+      "prompt": "Montajı tamamlanan savunma elektronik cihazının paketleme sırasını oluşturunuz.",
+      "items": [
+        "Son görsel kontrol, etiketleme ve konnektör koruyucu kapaklarının takılması",
+        "Cihazın ESD koruyucu / nem bariyer poşeti içine silikajel ve nem kartıyla yerleştirilmesi",
+        "Poşet havasının alınıp ısıl yapıştırma ile sızdırmaz mühürlenmesi",
+        "Poşetli cihazın ESD darbe emici süngerli taşıma kutusuna yerleştirilmesi"
+      ],
+      "explanation": "Kapaklar/etiket -> MBB & silikajel -> Mühürleme -> ESD süngerli kutu."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Aşırı Isınan Güç Modülü",
+      "scenario": "Yeni monte edilen bir güç kaynağı modülü tam yükte çalıştırıldığında koruma sıcaklığına ulaşıp kapanıyor. Modül söküldüğünde alüminyum şase ile modül tabanı arasına 2 mm kalınlığında fazla termal macun sürüldüğü ve iki köşe vidasının tam torklanmadığı görülüyor.",
+      "question": "Isınma sorununun sebebi nedir ve nasıl düzeltilmelidir?",
+      "options": [
+        "Kalın termal macun ısı direncini artırmış ve gevşek vidalar tam teması engellemiştir; yüzeyler IPA ile temizlenip çok ince homojen macun sürülmeli ve vidalar çapraz torklanmalıdır",
+        "Daha kalın macun sürülmelidir",
+        "EMI contası çıkarılmalıdır",
+        "Tork boyası sürülmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Termal macun sadece mikro boşlukları dolduracak kadar ince olmalı ve vidalar eşit torklanmalıdır."
+    },
+    {
+      "title": "Kargo Sonrası Çalışmayan Ekran Kartı",
+      "scenario": "Bakım için gönderilen hassas bir savunma işlemci kartı normal beyaz köpük parçalarıyla dolu karton kutuda gönderiliyor. Teslim alındığında kart üzerindeki bazı CMOS entegrelerin arızalandığı tespit ediliyor.",
+      "question": "Paketlemede yapılan hata nedir?",
+      "options": [
+        "Yüksek statik elektrik üreten normal beyaz köpük kullanılmıştır; bunun yerine ESD koruyucu poşet ve antistatik (ESD) sünger kullanılmalıydı",
+        "Tork boyası sürülmemiştir",
+        "Termal macun azdır",
+        "Silikajel fazla konmuştur"
+      ],
+      "correctIndex": 0,
+      "explanation": "Normal köpükler binlerce volt statik yük üretir; elektronik kartlar mutlaka ESD ambalajla taşınmalıdır."
+    }
+  ]
+}

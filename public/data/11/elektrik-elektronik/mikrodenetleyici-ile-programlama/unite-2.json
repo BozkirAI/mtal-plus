@@ -1,0 +1,387 @@
+{
+  "id": "11-elektrik-elektronik-mikrodenetleyici-ile-programlama-u2",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Mikrodenetleyici İle Programlama",
+  "subjectSlug": "mikrodenetleyici-ile-programlama",
+  "unitNumber": 2,
+  "title": "Mikrodenetleyici Uygulamaları",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Mikrodenetleyici İle Programlama 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/MİKRODENETLEYİCİ İLE PROGRAMLAMA-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "136-256",
+    "chapter": "2. Öğrenme Birimi: Mikrodenetleyici Uygulamaları"
+  },
+  "summaryCards": [
+    {
+      "heading": "Kütüphane Yönetimi, 4×4 Keypad (Tuş Takımı) ve 16×2 LCD Ekran Uygulamaları",
+      "coreIdea": "Arduino kütüphaneleri (.h/.cpp) karmaşık donanım sürücülerini hazır fonksiyonlara indirger; 4×4 matris keypad 8 pinle 16 tuş tarar, 16×2 LCD ise 4-bit modda (D4–D7) veya I2C modülüyle az pin kullanarak metin ve özel karakter gösterir.",
+      "detailedExplanation": "Kütüphaneler; belirli bir donanım veya görev için hazırlanmış fonksiyonların paketlendiği (.h başlık, .cpp kaynak ve keywords.txt) dosyalardır. Arduino IDE'ye üç yolla eklenir: (1) Taslak → Library Ekle → Kütüphaneleri Yönet (çevrim içi kurulum ve sürüm seçimi — kitapta sürüm uyumsuzluklarına karşı tam kütüphane versiyonuna dikkat edilmesi vurgulanır), (2) .ZIP Kitaplığı Ekle ve (3) zip içeriğini Documents\\Arduino\\libraries klasörüne elle kopyalama. 4×4 membran veya push-buton tuş takımı (Keypad), 4 satır (R1–R4) ve 4 sütundan (C1–C4) oluşan 16 tuşlu bir matristir; bir tuşa basıldığında ilgili satır ve sütun birleşir. `Keypad.h` kütüphanesiyle tuş haritası tanımlanır; `getKey()` basılan tuşu beklemeden döndürürken, `waitForKey()` tuşa basılana kadar bekler (şifreli kapı kilidinde `strcmp(giris, sifre)` ile doğrulama yapılır). 16×2 karakter LCD (2 satır × 16 sütun, her karakter 5×7 piksel) modülünde 16 pin vardır: GND(VSS), VCC(VDD, 5V), V0 (0–5 V kontrast/parlaklık ayarı potansiyometresi), RS (Register Select — veri/komut seçimi), RW (genellikle GND'de yazma modu), E (Enable), D0–D7 veri pinleri ile LED A/K arka ışık. Pin tasarrufu için 4-bit modda yalnızca D4–D7 kullanılır (`LiquidCrystal lcd(rs, en, d4, d5, d6, d7)`). Temel komutlar: `lcd.begin(16, 2)`, `lcd.setCursor(sutun, satır)` (0. satır üst, 1. satır alt), `lcd.print()`, `lcd.scrollDisplayLeft/Right()`, `lcd.createChar(no, dizi)` (5×8 piksel en fazla 8 özel karakter, `lcd.write(byte(0))` ile yazılır). I2C dönüştürücü modülü (`LiquidCrystal_I2C.h`, ör. adres 0x3F veya 0x27) ile LCD yalnızca 2 sinyal pini (A4-SDA, A5-SCL) kullanarak sürülür.",
+      "bulletPoints": [
+        "Kütüphane kurulum yolları: Kütüphane Yöneticisi, .ZIP Kitaplığı Ekle veya libraries klasörüne elle kopyalama (sürüm uyumu önemlidir).",
+        "4×4 Keypad 4 satır + 4 sütun = 8 dijital pin ile 16 tuşu okur (`Keypad.h`: `getKey()`, `waitForKey()`).",
+        "16×2 LCD 4-bit modda D4–D7 + RS + E (6 pin) ile çalışır; V0 pini kontrast/parlaklık ayarını yapar.",
+        "lcd.setCursor(0, 1) imleci 0. sütun, 1. (alt) satıra taşır; lcd.createChar() ile en fazla 8 adet 5×8 piksellik özel karakter tanımlanır.",
+        "I2C modüllü LCD (`LiquidCrystal_I2C.h`) yalnızca SDA (A4) ve SCL (A5) pinleriyle sürülerek büyük pin tasarrufu sağlar."
+      ],
+      "examTip": "Keypad satır-sütun matris mantığını (4×4 = 8 pinle 16 tuş), LCD 4-bit veri pinlerini (D4–D7), V0 kontrast pinini ve `setCursor(sütun, satır)` sırasını kesin bil.",
+      "commonMistakes": [
+        "lcd.setCursor(satir, sutun) şeklinde satır ve sütun parametrelerini ters yazmak (doğrusu `setCursor(sütun, satır)` şeklindedir).",
+        "LCD V0 pinini boş bırakıp ekranda yazı görünmediğini sanmak (V0 kontrast ayarı direnç veya 10 kΩ potansiyometreyle ayarlanmalıdır)."
+      ],
+      "realWorldExample": "Bir personel giriş sisteminde 4×4 keypad'den girilen 6 haneli şifre `strcmp()` ile doğrulanır, sonuç 16×2 I2C LCD ekranda gösterilir ve doğru şifrede 13. pindeki röle ile selenoid kapı kilidi 1 saniye açılır.",
+      "codeExample": "// 16x2 LCD (4-bit Mod) + Özel Karakter + Geçen Süre\n#include <LiquidCrystal.h>\nconst int rs = 12, en = 11, d4 = 5, d5 = 4, d6 = 3, d7 = 2;\nLiquidCrystal lcd(rs, en, d4, d5, d6, d7);\n\nvoid setup() {\n  lcd.begin(16, 2);               // 16 sütun, 2 satır\n  lcd.print(\"Merhaba Dunya!\");\n}\n\nvoid loop() {\n  lcd.setCursor(0, 1);            // 0. sütun, alt satır (1)\n  lcd.print(millis() / 1000);     // Geçen saniyeyi yaz\n}"
+    },
+    {
+      "heading": "Endüstriyel ve Robotik Sensörler: LM35, LDR, DHT11/22, PIR (HC-SR501) ve Ultrasonik (HC-SR04)",
+      "coreIdea": "Mikrodenetleyici projelerinde LM35 analog sıcaklık (10 mV/°C), DHT11/22 dijital nem-sıcaklık, HC-SR501 pasif kızılötesi hareket (PIR) ve HC-SR04 40 kHz ultrasonik ses yankısıyla temassız mesafe (2–400 cm) ölçer.",
+      "detailedExplanation": "Sensörler harici besleme isteyen aktif (modüler) ve pasif (LDR, NTC, buton) olarak ayrılır. Kitapta işlenen beş ana sensör ve çalışma esasları şunlardır: (1) LM35 Sıcaklık Sensörü: 4–20 V beslenir; 25 °C'de 250 mV verir ve her 1 °C'de tam 10 mV değişir. 10-bit ADC ile sıcaklık: `gerilim_mV = (5000.0 / 1023.0) * analogRead(A0); sicaklik = gerilim_mV / 10.0;` (tek adımda `(500.0 / 1024.0) * analogRead(A0)`). (2) LDR Işık Sensörü: 10 kΩ seri dirençle gerilim bölücü kurulur; aydınlıkta direnci 10 kΩ altı, karanlıkta MΩ düzeyine çıkar; `analogRead(A0)/4` ile PWM LED parlaklığı kontrol edilebilir. (3) DHT11 ve DHT22 Nem-Sıcaklık Sensörleri: İçinde kapasitif nem sensörü, NTC termistör ve ADC bulunur (tek dijital DATA pini). DHT11 0–50 °C (±2 °C, 1 Hz örnekleme), DHT22 ise –40..+80 °C (±0,5 °C, 2 Hz örnekleme) ölçer (`DHT.h`: `readHumidity()`, `readTemperature()`). (4) HC-SR501 Hareket (PIR) Sensörü: İnsan vücudunun (~36,5 °C, ~10 µm) yaydığı kızılötesi ışımadaki değişimi Fresnel lens + piroelektrik kristalle pasif olarak algılar. İki potansiyometreyle algılama mesafesi (3–7 m) ve çıkış süresi (3 sn–5 dk) ayarlanır; jumper H (tekrar tetiklenebilir) veya L (tek tetikleme) modunu seçer. Çıkış lojik 1 = 3,3 V (Arduino >3 V'u HIGH okur), ilk açılış kalibrasyonu 30–60 sn, sıfırlama süresi 5–6 sn'dir; kartta RT (termistör) ve RL (LDR — sadece karanlıkta çalışma) lehim yuvaları vardır. (5) HC-SR04 Ultrasonik Mesafe Sensörü: 2–400 cm aralığını 3 mm hassasiyetle ölçer. Trig pinine ≥10 µs HIGH darbe verilir, verici 15° açıyla 8 adet 40 kHz ultrasonik darbe yollar; Echo pininin HIGH kalma süresi (150 µs–25 ms; 38 ms'de engel yok) `pulseInLong(echo, HIGH)` ile ölçülür. 20 °C'de ses hızı ~343–344 m/s (0,0343 cm/µs) olup gidiş-dönüş nedeniyle `mesafe_cm = (0.0343 * sure) / 2;` hesaplanır (`NewPing.h` ile `ping_cm()` veya tek pin modu kullanılabilir).",
+      "bulletPoints": [
+        "LM35: Her 1 °C'de 10 mV üretir (25 °C = 250 mV); Arduino formülü: `T(°C) = (500.0 / 1024.0) * analogRead(A0)`.",
+        "DHT11 (0–50 °C, ±2 °C, 1 Hz) vs. DHT22 (–40..80 °C, ±0,5 °C, 2 Hz): İçlerinde kapasitif nem algılayıcı ve NTC bulunur.",
+        "HC-SR501 PIR: Pasif kızılötesi algılama (3–7 m, 3 sn–5 dk), 3,3 V çıkış, 30–60 sn ilk kalibrasyon; H = sürekli tetikleme, L = tek darbe.",
+        "HC-SR04 Ultrasonik: 40 kHz (insan kulağı 16 Hz–20 kHz), 2–400 cm; Trig ≥10 µs darbe -> `uzaklik = (0.0343 * sure_us) / 2`.",
+        "Sıcaklık/nem düzeltmeli ses hızı: `v (m/s) = 331,4 + (0,606 × T) + (0,0124 × Nem)`."
+      ],
+      "examTip": "HC-SR04 formülünde neden 2'ye bölündüğünü (sesin engele gidip geri dönmesi), LM35'in 10 mV/°C katsayısını ve DHT11 vs. DHT22 doğruluk/aralık farkını mutlaka bil.",
+      "commonMistakes": [
+        "HC-SR04 mesafe hesabında sesin gidiş-dönüş süresini 2'ye bölmeyi unutup gerçek mesafenin 2 katını bulmak.",
+        "PIR (HC-SR501) sensörünün ultrasonik gibi ortama kızılötesi ışık gönderdiğini sanmak (Pasif IR'dir; yalnızca ortamdan gelen ışıma değişimini algılar)."
+      ],
+      "realWorldExample": "Bir park sensörü uygulamasında HC-SR04'ün Echo pini 1.166 µs HIGH kaldığında uzaklık = (0,0343 × 1166) / 2 ≈ 20 cm hesaplanır ve buzzer `delay(5 * uzaklik)` (100 ms) aralığıyla hızlanarak sürücüyü uyarır.",
+      "codeExample": "// HC-SR04 Kütüphanesiz Mesafe Ölçümü + LM35 Sıcaklık Hesabı\nconst byte trig = 12, echo = 11;\n\nvoid loop() {\n  digitalWrite(trig, LOW);  delayMicroseconds(2);\n  digitalWrite(trig, HIGH); delayMicroseconds(10); // >=10 us tetikleme\n  digitalWrite(trig, LOW);\n  unsigned long sure = pulseInLong(echo, HIGH);\n  int uzaklikCm = (0.0343 * sure) / 2;             // Gidiş-dönüş / 2\n  float sicaklikC = (500.0 / 1024.0) * analogRead(A0); // LM35 (10mV/°C)\n}"
+    },
+    {
+      "heading": "Elektrik Motor Sürücüleri: DC Motor (H-Köprüsü / L298N / TB6612FNG), Step ve Servo Motor",
+      "coreIdea": "Arduino pinleri 40 mA (0,2 W) ile motor süremez; fırçalı DC motorlar H-köprüsü (L298N, TB6612FNG) ve PWM ile, 28BYJ-48 step motor ULN2003 darlington sürücüyle, kapalı çevrim servo motorlar ise 50 Hz darbe genişliğiyle (Servo.h) kontrol edilir.",
+      "detailedExplanation": "Arduino çıkış pinleri en fazla 5 V / 40 mA (0,2 W) verebildiğinden motorlar mutlaka haricî güç kaynağı ve motor sürücü üzerinden çalıştırılır: (1) Fırçalı DC Motor ve H-Köprüsü (L298N / TB6612FNG): DC motorun dönüş yönü besleme kutuplarının terslenmesiyle, hızı ise uygulanan ortalama gerilimle (PWM) değiştirilir. Dört anahtarlı H-köprüsünde çapraz anahtar çiftleri (S1–S4 veya S2–S3) kapatılarak yön terslenir. L298N sürücüsü 5–35 V besleme ve kanal başına maks. 2 A sunar; IN1–IN2 (A motoru) ve IN3–IN4 (B motoru) yönü, jumperları çıkarılıp PWM'e bağlanan ENA ve ENB pinleri hızı kontrol eder (ENA/ENB jumperlı bırakılıp IN1–IN4 doğrudan PWM pinlerinden de sürülebilir). Kompakt TB6612FNG sürücüsü (2,5–13,5 V, 1,2 A sürekli / 3,2 A anlık) STBY=HIGH ile aktifleşir. (2) Step Motor (28BYJ-48 + ULN2003): Step motorlar faz bobinlerinin sırayla enerjilenmesiyle hassas adımlarla döner (bipolar 2 bobin/4 tel; unipolar orta uç birleşik 5 tel). 5 V'luk 5 telli unipolar 28BYJ-48 step motorun ham adım açısı 11,25° (360°/11,25° = 32 adım/tur) olup ~1/64 (1/63,68395) redüksiyon dişlisiyle çıkış milinde tam 1 tur ≈ 2038 adımdır (90° dönüş ≈ 510 adım). ULN2003 kartı 7 darlington transistör çiftiyle (kanal başı 500 mA / 50 V) Arduino 8–11 pinlerinden step motoru sürer (`Stepper.h` ile `setSpeed()`, `step(adim)`). (3) Servo Motor: İçinde DC motor, dişli kutusu, çıkış miline bağlı geri besleme potansiyometresi ve kontrol kartı bulunan kapalı çevrim (feedback) konum sistemidir. 3 pinlidir (VCC 5 V, GND, DATA PWM). `#include <Servo.h>` ile `servo.attach(9)` ve `servo.write(0..180)` kullanılarak açı kontrol edilir (potansiyometreden okunan 0–1023 değeri `map(pot, 0, 1023, 0, 180)` ile dönüştürülür; 0°→180° geçişi ~300 ms sürdüğünden adım arası ~15 ms beklenir).",
+      "bulletPoints": [
+        "H-Köprüsü (L298N, 5–35 V, maks. 2 A/kanal): IN1–IN2/IN3–IN4 yönü, ENA/ENB (PWM) hızı kontrol eder.",
+        "TB6612FNG sürücüsü: 1,2 A sürekli (3,2 A anlık), STBY pini HIGH yapılmadan motor çıkış vermez.",
+        "28BYJ-48 step motor (5 telli unipolar): 11,25° (32 adım) × 63,68 redüksiyon ≈ 2038 adım/tur; ULN2003 darlington sürücüyle (500 mA/50 V) sürülür.",
+        "Servo motor kapalı çevrimdir (dahili potansiyometre geri beslemesi); `Servo.h` kütüphanesiyle 0°–180° arası açısal konumlanır.",
+        "Tüm motor uygulamalarında sürücü güç kaynağının GND ucu ile Arduino'nun GND ucu mutlaka ortak birleştirilmelidir."
+      ],
+      "examTip": "28BYJ-48 step motorun 1 tam turdaki adım sayısını (32 × 63,68 ≈ 2038 adım; 90° ≈ 509–510 adım), L298N'de ENA/ENB'nin hız, IN1–IN4'ün yön görevini ve servonun kapalı çevrim (potansiyometreli) yapısını iyi kavra.",
+      "commonMistakes": [
+        "L298N'de ENA/ENB pinlerini jumper takılı bırakmadan boşta bırakmak (motor hiç dönmez; ya jumper takılmalı ya PWM bağlanmalıdır).",
+        "Motor sürücü harici pilinin GND'sini Arduino GND'sine bağlamayı unutmak (kontrol sinyalleri ortak referans bulamadığından motor düzensiz çalışır)."
+      ],
+      "realWorldExample": "İki tekerlekli bir mobil robotta L298N sürücüsünde IN1=1, IN2=0, IN3=1, IN4=0 verilip ENA=ENB=255 yapıldığında araç tam hız ileri gider; IN1=0, IN2=1, IN3=1, IN4=0 yapıldığında ise sol tekerlek geri, sağ tekerlek ileri dönerek araç olduğu yerde sola döner.",
+      "codeExample": "// L298N İki DC Motor + Servo Kontrol Özeti\n#include <Servo.h>\nServo kol;\nconst byte IN1=8, IN2=7, IN3=5, IN4=4, enA=9, enB=3;\n\nvoid ileri(byte hiz) {\n  digitalWrite(IN1, 1); digitalWrite(IN2, 0);\n  digitalWrite(IN3, 1); digitalWrite(IN4, 0);\n  analogWrite(enA, hiz); analogWrite(enB, hiz);\n}\n// Servo açı eşleme: byte aci = map(analogRead(A0), 0, 1023, 0, 180); kol.write(aci);"
+    },
+    {
+      "heading": "Kablolu Seri Haberleşme Protokolleri: UART/USART, I2C (Wire.h) ve SPI (SPI.h)",
+      "coreIdea": "Mikrodenetleyiciler çevre birimleriyle üç standart kablolu protokolle haberleşir: asenkron noktadan noktaya UART (TX/RX), 2 hatlı adreslemeli I2C (SDA/SCL) ve hızlı tam çift yönlü 4 hatlı SPI (MOSI/MISO/SCK/SS).",
+      "detailedExplanation": "Verinin tek hattan sırayla aktarılmasına seri iletişim, tüm bitlerin ayrı yollardan eş zamanlı aktarılmasına paralel iletişim denir; ortak saat (clock) hattı varsa senkron, saat hattı olmayıp sabit baud hızı kullanılıyorsa asenkron iletişimdir. Arduino ekosisteminde üç temel protokol kullanılır: (1) UART / USART: UART evrensel asenkron alıcı-vericidir (TX–RX çapraz bağlanır + ortak GND; USART hem senkron hem asenkron destekler). Her 1 byte veri için 1 start + 8 veri + 1 stop = 10 bit gönderilir; alıcı ve verici aynı baud hızında (ör. 9600 bps) olmalıdır. 0-RX/1-TX dışındaki dijital pinlerde UART oluşturmak için `SoftwareSerial.h` kullanılır. (2) I2C (Inter-Integrated Circuit / IIC): İki hatlı senkron seri protokoldür: SDA (çift yönlü veri) ve SCL (saat) — her iki hatta pull-up direnci bulunur. UNO ve Nano'da SDA = A4, SCL = A5 (Mega'da 20 ve 21). Standart hız 100 kHz (~1 m menzil), hızlı mod 400 kHz'dir. Master saat üretir, her slave cihazın benzersiz 7-bit adresi vardır (128 cihaza kadar, ör. LCD 0x3F). Yerleşik `Wire.h` kütüphanesiyle yönetilir. (3) SPI (Serial Peripheral Interface): Yüksek hızlı, tam çift yönlü (full-duplex), senkron master-slave protokolüdür. Üç ortak hat — MOSI (Master Out Slave In, UNO pin 11), MISO (Master In Slave Out, pin 12), SCK (Serial Clock, pin 13) — ve her slave için ayrı bir SS (Slave Select — LOW yapılınca aktif, ör. pin 10) hattı kullanılır (Mega'da MOSI=51, MISO=50, SCK=52). Adresleme yerine SS hattı kullanılır ve `SPI.h` (`SPI.begin()`, `SPI.transfer()`) kütüphanesiyle RFID (MFRC522) ve nRF24L01+ gibi hızlı modüller sürülür.",
+      "bulletPoints": [
+        "UART: Asenkron, TX↔RX çapraz + GND, 1 byte = 10 bit (1 start + 8 data + 1 stop); UNO pin 0(RX) ve 1(TX), alternatif: SoftwareSerial.",
+        "I2C (`Wire.h`): Senkron 2 hat (SDA, SCL + pull-up); UNO/Nano SDA=A4, SCL=A5 (Mega 20–21); 7-bit adreslemeyle 128 slave.",
+        "SPI (`SPI.h`): Senkron, full-duplex, çok hızlı; UNO/Nano MOSI=11, MISO=12, SCK=13 + her slave için ayrı SS (LOW = aktif).",
+        "I2C'de slave seçimi 7-bit dijital adresle, SPI'da ise her cihaza giden ayrı fiziksel SS (Slave Select) hattıyla yapılır.",
+        "Mega2560 pinleri: I2C -> SDA=20, SCL=21; SPI -> MISO=50, MOSI=51, SCK=52."
+      ],
+      "examTip": "UNO'da I2C (A4=SDA, A5=SCL) ve SPI (11=MOSI, 12=MISO, 13=SCK, SS=aktif LOW) pin numaraları ile UART 10-bit çerçeve yapısını tablo hâlinde mutlaka ezberle.",
+      "commonMistakes": [
+        "UART bağlantısında TX'i TX'e, RX'i RX'e bağlamak (doğrusu TX → RX ve RX → TX çapraz bağlantıdır).",
+        "I2C ile SPI'ı karıştırıp SPI cihazlarına yazılım adresi aramak (SPI cihazları SS pini LOW yapılarak seçilir)."
+      ],
+      "realWorldExample": "Elle kontrollü uzaktan araç projesinde (Uygulama 18) Arduino Nano aynı anda hem MPU6050 ivmeölçeriyle I2C (Wire.h: A4/A5) üzerinden hem de nRF24L01+ radyo vericisiyle SPI (SPI.h: D11/D12/D13) üzerinden haberleşir.",
+      "textDiagram": "KABLOLU SERİ HABERLEŞME PROTOKOLLERİ KARŞILAŞTIRMASI (ARDUINO UNO)\n+-----------+------------+---------+--------------------------+------------------+\n| Protokol  | Tür        | Hatlar  | UNO Pinleri              | Cihaz Seçimi     |\n+-----------+------------+---------+--------------------------+------------------+\n| UART      | Asenkron   | 2 (+GND)| D0(RX), D1(TX)           | Noktadan noktaya |\n| I2C (IIC) | Senkron    | 2 (+PU) | A4(SDA), A5(SCL)         | 7-bit Adres (128)|\n| SPI       | Senkron FD | 3 + SS  | D11(MOSI),12(MISO),13(SCK| Ayrı SS pini(LOW)|\n+-----------+------------+---------+--------------------------+------------------+"
+    },
+    {
+      "heading": "Kablosuz Haberleşme (Bluetooth HC-05, IR, RFID RC522, Wi-Fi NodeMCU) ve PID Çizgi İzleyen Robot",
+      "coreIdea": "Kablosuz denetimde HC-05 Bluetooth (3,3 V RX korumalı UART), TSOP1738 38 kHz IR, 13,56 MHz SPI RFID (MFRC522) ve ESP8266 NodeMCU (Arduino IoT Cloud) kullanılır; otonom robotlarda ise HC-SR04 engel kaçma ve QTR-8A + PD kapalı çevrim çizgi izleme uygulanır.",
+      "detailedExplanation": "Mikrodenetleyiciler çeşitli kablosuz modüllerle uzaktan kontrol ve IoT sistemlerine dönüşür: (1) Bluetooth (HC-05): 2,4 GHz ISM bandında ~10 m menzilli, UART tabanlı (varsayılan 9600 bps, şifre 1234/0000, AT komut destekli) modüldür. Kritik donanım kuralı: HC-05'in RX pini 3,3 V lojik seviyelidir; Arduino'nun 5 V TX çıkışına doğrudan bağlanırsa bozulur, mutlaka dirençli gerilim bölücüyle 3,3 V'a düşürülmelidir. Program yüklerken sök-tak yapmamak için `SoftwareSerial` (ör. pin 10–11) kullanılır. (2) Kızılötesi (IR): 750 nm–1 µm dalga boyunda çalışan TSOP1738 (38 kHz) alıcısı ve `IRremote.h` kütüphanesiyle her kumanda tuşunun HEX kodu okunup yükler kontrol edilir. (3) RFID (MFRC522): 13,56 MHz elektromanyetik alanla pasif (pilsiz) ISO 14443A etiketlerin 4 byte'lık UID'sini SPI üzerinden (maks. 10 Mbps) okur; **mutlaka 3,3 V ile beslenir** (5 V modülü yakar!). (4) Wi-Fi & IoT (NodeMCU ESP8266 — ESP-12E): 80 MHz işlemci, 4 MB Flash, 80 kB RAM ve yerleşik Wi-Fi içerir; Arduino IoT Cloud (`thingProperties.h`, Device ID, Secret Key, Read Only / Read & Write değişkenler, Dashboard widget'ları) ile internet üzerinden her yerden sensör izleme ve LED/röle kontrolü yapılır (NodeMCU dahili LED D4/GPIO2 aktif-0'dır). (5) Otonom Robotlar ve PD Kontrol: Engelden kaçan robot HC-SR04 mesafesi 30 cm altına indiğinde dönüş manevrası yapar. Çizgi izleyen robotta QTR-8A (8 adet IR verici-alıcı çifti, zeminden 3 mm en iyi / maks. 6 mm mesafe) `QTRSensors.h` ile çizgi pozisyonunu 0–7000 aralığında (merkez hedef = 3500) ölçer. Hata `hata = pozisyon - 3500` ve türev `turev = hata - sonHata` hesaplanarak PD denetleyici `fark = (hata * KP) + (turev * KD)` ile sağ/sol motor PWM hızları sürekli dengelenir (dış bozucu az olduğundan integral 'I' terimi gerekmez).",
+      "bulletPoints": [
+        "HC-05 Bluetooth (2,4 GHz, 9600 bps, UART): Arduino 5 V TX çıkışı, HC-05'in 3,3 V RX girişine mutlaka gerilim bölücüyle düşürülerek bağlanır.",
+        "TSOP1738 (38 kHz IR alıcı) + `IRremote.h` kumanda tuşlarının HEX kodlarını çözer.",
+        "RFID MFRC522 (13,56 MHz, SPI): Pasif etiketleri temassız okur ve kesinlikle 3,3 V ile beslenir (5 V hasar verir).",
+        "NodeMCU (ESP8266): 80 MHz, 4 MB Flash, 80 kB RAM; Arduino IoT Cloud ile uzaktan izleme ve kontrol (Device ID + Secret Key + Wi-Fi).",
+        "QTR-8A çizgi izleyen robot: 0–7000 pozisyon (hedef 3500), `fark = hata*KP + turev*KD` PD kontrolüyle yüksek hızda çizgiyi takip eder."
+      ],
+      "examTip": "3,3 V koruma kuralları sınavda çok kritik: MFRC522 RFID'nin beslemesi kesinlikle 3,3 V olmalı ve HC-05'in RX ucuna Arduino 5 V TX gerilim bölücüyle indirilmelidir!",
+      "commonMistakes": [
+        "MFRC522 RFID modülünün VCC ucunu Arduino'nun 5 V pinine bağlayarak çipi yakmak (3,3 V pinine bağlanmalıdır).",
+        "HC-05'in RX ucunu gerilim bölücü olmadan doğrudan Arduino TX (5 V) pinine bağlamak.",
+        "QTR-8A sensörünü kalibre etmeden (siyah-beyaz yüzey taraması yapmadan) robotu piste koymak."
+      ],
+      "realWorldExample": "Bir akıllı sera IoT uygulamasında NodeMCU ESP-12E, D2 (GPIO4) pinindeki DHT11 sensöründen sıcaklık ve nemi okuyup Arduino IoT Cloud'daki 'gauge' ve 'percentage' göstergelerine anlık gönderirken, kullanıcı telefonundaki 'switch' aracıyla `onLedChange()` fonksiyonunu tetikleyip havalandırma rölesini açıp kapatır.",
+      "codeExample": "// QTR-8A Çizgi İzleyen Robot PD (Oransal-Türevsel) Kontrol Döngüsü\n// Hedef orta nokta = 3500 (0..7000 arası 8 sensör ağırlıklı ortalaması)\nint pozisyon = qtr.readLineWhite(sensor);\nint hata  = pozisyon - 3500;           // P (Oransal) hata\nint turev = hata - sonHata;            // D (Türevsel) değişim hızı\nsonHata   = hata;\nint fark  = (hata * KP) + (turev * KD);\nfark      = constrain(fark, -maxHiz, maxHiz);\nif (fark < 0) motor(maxHiz, maxHiz + fark); // Sağ motoru yavaşlat\nelse          motor(maxHiz - fark, maxHiz); // Sol motoru yavaşlat"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Kütüphane (Library)",
+      "definition": "Belirli bir donanım veya protokol için hazırlanmış fonksiyonları .h ve .cpp dosyalarında paketleyen, `#include` ile taslağa eklenen hazır yazılım modülüdür."
+    },
+    {
+      "term": "H-Köprüsü (H-Bridge)",
+      "definition": "Dört anahtarın çapraz çiftler hâlinde sürülmesiyle bir DC motorun besleme polaritesini ve dolayısıyla dönüş yönünü tersine çeviren sürücü topolojisidir.",
+      "note": "L298N ve TB6612FNG entegre H-köprüsü sürücüleridir."
+    },
+    {
+      "term": "ULN2003",
+      "definition": "Her kanalı 500 mA ve 50 V sürebilen yedi adet Darlington transistör çiftinden oluşan, 28BYJ-48 gibi unipolar step motorları sürmekte kullanılan sürücü kartıdır."
+    },
+    {
+      "term": "PIR (HC-SR501) Sensörü",
+      "definition": "Ortamdan yayılan kızılötesi (IR) ışıma değişimini Fresnel lens ve piroelektrik kristal ile pasif biçimde algılayarak canlı hareketi tespit eden sensördür."
+    },
+    {
+      "term": "I2C (Inter-Integrated Circuit)",
+      "definition": "SDA (veri) ve SCL (saat) olmak üzere iki hat ve 7-bit adresleme kullanan, Arduino UNO'da A4–A5 pinlerinden çalışan senkron seri haberleşme protokolüdür."
+    },
+    {
+      "term": "SPI (Serial Peripheral Interface)",
+      "definition": "MOSI, MISO, SCK ve her slave için ayrı SS (aktif LOW) hattı kullanan, tam çift yönlü (full-duplex) ve yüksek hızlı senkron seri haberleşme protokolüdür."
+    },
+    {
+      "term": "RFID (MFRC522)",
+      "definition": "13,56 MHz elektromanyetik alanla pilsiz (pasif) kart/etiketlere enerji verip benzersiz kimlik (UID) okuyan, 3,3 V beslemeli SPI radyo frekans tanımlama modülüdür."
+    },
+    {
+      "term": "PD / PID Kontrolü",
+      "definition": "Hedef konum ile anlık sensör konumu arasındaki hatanın oransal (KP) ve türevsel (KD) bileşenleriyle motor hızlarını düzelterek çizgi izleyen robotun sapmasını önleyen kapalı çevrim algoritmasıdır."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "LM35 sıcaklık sensörünün çıkış katsayısı nedir ve Arduino 10-bit ADC ile sıcaklık nasıl hesaplanır?",
+      "back": "Her 1 °C için 10 mV üretir (25 °C = 250 mV). Formül: `sicaklik = (500.0 / 1024.0) * analogRead(A0)`.",
+      "hint": "5000 mV / 1024 / 10 mV/°C.",
+      "tag": "Sensörler"
+    },
+    {
+      "front": "HC-SR04 ultrasonik sensör nasıl tetiklenir ve Echo süresinden mesafe (cm) nasıl bulunur?",
+      "back": "Trig pinine ≥10 µs HIGH darbe verilir (8 adet 40 kHz darbe gider). Echo HIGH süresi (µs) ölçülüp `uzaklik = (0.0343 * sure) / 2` ile cm bulunur.",
+      "hint": "Gidiş-dönüş nedeniyle 2'ye bölünür.",
+      "tag": "Ultrasonik"
+    },
+    {
+      "front": "28BYJ-48 unipolar step motorun 1 tam turdaki adım sayısı kaçtır ve hangi sürücüyle sürülür?",
+      "back": "Ham 32 adım (11,25°) × ~63,68 redüksiyon ≈ 2038 adım/tur (90° ≈ 510 adım). ULN2003 (7 Darlington çifti) ile sürülür.",
+      "hint": "5 telli, 5 V beslemeli redüktörlü step motor.",
+      "tag": "Step Motor"
+    },
+    {
+      "front": "Arduino UNO'da I2C (SDA, SCL) ve SPI (MOSI, MISO, SCK) donanım pinleri hangileridir?",
+      "back": "I2C: SDA = A4, SCL = A5. SPI: MOSI = 11, MISO = 12, SCK = 13 (SS genelde 10, LOW iken aktif).",
+      "hint": "I2C analog tarafta, SPI dijital 11–13'tedir.",
+      "tag": "Protokoller"
+    },
+    {
+      "front": "HC-05 Bluetooth ve MFRC522 RFID modüllerinde hangi 3,3 V gerilim koruma kuralları zorunludur?",
+      "back": "HC-05'in RX pini 3,3 V olduğu için Arduino 5 V TX ucuna dirençli gerilim bölücüyle bağlanmalıdır. MFRC522 RFID modülünün VCC ucu ise kesinlikle 3,3 V pinine bağlanmalıdır (5 V yakar).",
+      "hint": "Her ikisinde de 5 V doğrudan uygulanmaz.",
+      "tag": "Donanım Güvenliği"
+    },
+    {
+      "front": "DHT11 ve DHT22 sensörleri arasındaki ölçüm aralığı, doğruluk ve örnekleme farkları nelerdir?",
+      "back": "DHT11: 0..50 °C, ±2 °C, 1 Hz (saniyede 1 okuma). DHT22: –40..80 °C, ±0,5 °C, 2 Hz (saniyede 2 okuma).",
+      "hint": "DHT22 daha geniş aralık ve 4 kat daha yüksek doğruluğa sahiptir.",
+      "tag": "Sensörler"
+    },
+    {
+      "front": "NodeMCU (ESP8266) kartının Arduino UNO'ya göre temel farkları ve teknik özellikleri nelerdir?",
+      "back": "Dahili Wi-Fi modülü (IoT uyumlu), 80 MHz işlemci, 4 MB Flash ve 80 kB RAM (düşük maliyetli; dahili LED GPIO2/D4 aktif-0).",
+      "hint": "Arduino IoT Cloud ile buluttan yönetilir.",
+      "tag": "Wi-Fi / IoT"
+    },
+    {
+      "front": "QTR-8A sensörlü çizgi izleyen robotta PD kontrolü nasıl hesaplanır ve neden I (integral) terimi kullanılmaz?",
+      "back": "`hata = pozisyon - 3500`, `turev = hata - sonHata`, `fark = hata*KP + turev*KD`. Pistte rüzgâr/dalga gibi sürekli dış bozucu bulunmadığı için integral terimine gerek yoktur.",
+      "hint": "0–7000 aralığının orta noktası 3500'dür.",
+      "tag": "Robotik / PD"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "16×2 LCD ekran 4-bit modda kullanıldığında D0–D3 veri pinleri yerine üst 4 veri pini olan D4–D7 pinleri bağlanır.",
+      "isTrue": true,
+      "explanation": "4-bit modda her byte iki yarım byte (nibble) hâlinde üst veri pinleri (D4–D7) üzerinden gönderilerek 4 Arduino pininden tasarruf edilir."
+    },
+    {
+      "statement": "HC-SR501 PIR hareket sensörü, ortama 40 kHz kızılötesi dalga gönderip yansımasını ölçerek çalışan aktif bir sensördür.",
+      "isTrue": false,
+      "explanation": "PIR (Passive Infrared) dışarıya ışınım göndermez; canlı vücutların yaydığı (~10 µm) kızılötesi ışıma değişimini pasif olarak algılar (40 kHz ultrasonik HC-SR04'e aittir)."
+    },
+    {
+      "statement": "MFRC522 RFID modülü 5 V ile beslenirse daha uzak mesafeden kart okur ve zarar görmez.",
+      "isTrue": false,
+      "explanation": "MFRC522 kesinlikle 3,3 V ile beslenmelidir; 5 V pinine bağlanması modüle kalıcı zarar verir."
+    },
+    {
+      "statement": "SPI haberleşmesinde I2C'den farklı olarak slave cihazların yazılım adresine gerek yoktur; her slave kendi SS (Slave Select) hattı LOW yapılarak seçilir.",
+      "isTrue": true,
+      "explanation": "I2C 7-bit adresleme kullanırken, SPI'da master her slave için ayrı bir SS hattını 0 V (LOW) seviyesine çekerek iletişimi başlatır."
+    },
+    {
+      "statement": "Servo motorlar, çıkış miline bağlı dahili potansiyometreden konum geri bildirimi alan kapalı çevrim (feedback) sistemlerdir.",
+      "isTrue": true,
+      "explanation": "Servo kontrol kartı, potansiyometreden gelen gerçek konumu hedef PWM açısıyla karşılaştırıp hatayı sıfırlayacak şekilde DC motoru sürer."
+    },
+    {
+      "statement": "Arduino IoT Cloud üzerinde sadece sensörden buluta veri gönderecek bir değişken için 'Read Only', buluttan cihaza komut gönderecek LED değişkeni için 'Read & Write' izni seçilir.",
+      "isTrue": true,
+      "explanation": "Read Only değişkenler yalnızca izleme (sıcaklık/nem), Read & Write değişkenler ise uzaktan kontrol (LED/röle, onLedChange()) için kullanılır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "DC motorun besleme kutuplarını tersleyerek dönüş yönünü değiştiren dört anahtarlı sürücü devresine ____ denir.",
+      "answer": "H-köprüsü",
+      "acceptableAnswers": ["H-köprüsü", "H köprüsü", "H-Bridge", "H bridge"],
+      "hint": "Dört anahtarın yerleşimi bir Latin harfine benzer.",
+      "explanation": "L298N ve TB6612FNG sürücüleri içinde DC motor yön kontrolü yapan H-köprüsü (H-Bridge) bulunur."
+    },
+    {
+      "prompt": "Arduino UNO kartında I2C haberleşmesi için veri hattı (SDA) ____ pininde, saat hattı (SCL) A5 pininde yer alır.",
+      "answer": "A4",
+      "acceptableAnswers": ["A4", "a4"],
+      "hint": "A5'in hemen yanındaki analog pindir.",
+      "explanation": "Arduino UNO ve Nano'da SDA = A4 ve SCL = A5'tir."
+    },
+    {
+      "prompt": "HC-SR04 ultrasonik mesafe sensörü ortama ____ kHz frekansında 8 darbelik ses kalıbı gönderir.",
+      "answer": "40",
+      "acceptableAnswers": ["40", "40 kHz"],
+      "hint": "İnsan işitme üst sınırı olan 20 kHz'in iki katıdır.",
+      "explanation": "HC-SR04, 40 kHz ultrasonik ses darbeleriyle 2–400 cm arası mesafe ölçer."
+    },
+    {
+      "prompt": "Bluetooth modülünü 0 (RX) ve 1 (TX) dışındaki dijital pinlere bağlayarak program yükleme çakışmasını önlemek için ____ kütüphanesi kullanılır.",
+      "answer": "SoftwareSerial.h",
+      "acceptableAnswers": ["SoftwareSerial.h", "SoftwareSerial"],
+      "hint": "Yazılımsal seri port anlamına gelir.",
+      "explanation": "SoftwareSerial.h istenen dijital pinleri (ör. 10 ve 11) sanal RX/TX olarak atar."
+    },
+    {
+      "prompt": "MFRC522 RFID okuyucu modülü, pasif ISO 14443A etiketlerle iletişim kurmak için ____ MHz frekansında elektromanyetik alan oluşturur.",
+      "answer": "13,56",
+      "acceptableAnswers": ["13,56", "13.56", "13,56 MHz", "13.56 MHz"],
+      "hint": "13 ile 14 arasında ondalıklı standart HF RFID frekansı.",
+      "explanation": "RC522 modülü 13,56 MHz HF bandında çalışır ve 3,3 V ile beslenir."
+    },
+    {
+      "prompt": "8 sensörlü QTR-8A çizgi izleyen robotta `readLineWhite()` 0 ile 7000 arası değer döndürdüğünden merkez çizgi hedef değeri ____ olarak alınır.",
+      "answer": "3500",
+      "acceptableAnswers": ["3500", "3.500"],
+      "hint": "0 ile 7000'in tam ortasıdır.",
+      "explanation": "Hedef = 3500 seçilerek `hata = pozisyon - 3500` farkı üzerinden PD motor kontrolü yapılır."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "LM35", "right": "10 mV/°C analog sıcaklık sensörü", "hint": "25 °C -> 250 mV" },
+    { "left": "HC-SR501 (PIR)", "right": "Fresnel lensli pasif kızılötesi hareket sensörü", "hint": "3–7 m, 3,3 V çıkış" },
+    { "left": "ULN2003", "right": "7 Darlington çiftli unipolar step motor sürücüsü", "hint": "28BYJ-48 ile kullanılır" },
+    { "left": "L298N", "right": "Çift kanallı (2 A) H-köprülü DC motor sürücüsü", "hint": "ENA/ENB hız, IN1-IN4 yön" },
+    { "left": "TSOP1738", "right": "38 kHz kızılötesi (IR) uzaktan kumanda alıcısı", "hint": "IRremote.h" },
+    { "left": "NodeMCU (ESP-12E)", "right": "80 MHz, 4 MB Flash, dahili Wi-Fi IoT kartı", "hint": "Arduino IoT Cloud" }
+  ],
+  "quickCheck": [
+    {
+      "question": "LM35 sıcaklık sensörü Arduino A0 pinine bağlıyken analogRead(A0) değeri 62 okunmuştur. Ortam sıcaklığı yaklaşık kaç °C'dir?",
+      "options": ["15,1 °C", "30,3 °C", "62,0 °C", "124,0 °C"],
+      "correctIndex": 1,
+      "explanation": "Sıcaklık = (500,0 / 1024,0) × 62 ≈ 0,4883 × 62 ≈ 30,3 °C (gerilim ≈ 303 mV, her 10 mV = 1 °C)."
+    },
+    {
+      "question": "HC-SR04 ultrasonik sensörde Echo pininin HIGH kalma süresi 1.750 µs ölçüldüğüne göre engelin sensöre uzaklığı yaklaşık kaç cm'dir? (v = 0,0343 cm/µs)",
+      "options": ["15 cm", "30 cm", "60 cm", "120 cm"],
+      "correctIndex": 1,
+      "explanation": "Uzaklık = (0,0343 × 1750) / 2 = 60,025 / 2 ≈ 30 cm."
+    },
+    {
+      "question": "1/63,68 redüksiyonlu 28BYJ-48 step motor 1 tam turu 2038 adımda tamamladığına göre milin tam 90° dönmesi için yaklaşık kaç adım atması gerekir?",
+      "options": ["32 adım", "255 adım", "510 adım", "1019 adım"],
+      "correctIndex": 2,
+      "explanation": "90°, 360°'nin 1/4'üdür: 2038 / 4 = 509,5 ≈ 510 adım."
+    },
+    {
+      "question": "Arduino UNO ile SPI haberleşmesi yapan MFRC522 RFID modülünün MOSI, MISO ve SCK pinleri UNO'nun hangi pinlerine bağlanır?",
+      "options": ["A4, A5, A3", "0, 1, 2", "11, 12, 13", "3, 5, 6"],
+      "correctIndex": 2,
+      "explanation": "Arduino UNO'da donanımsal SPI pinleri MOSI = 11, MISO = 12 ve SCK = 13'tür."
+    },
+    {
+      "question": "HC-05 Bluetooth modülünün RX pini Arduino UNO'nun TX pinine neden doğrudan bağlanmamalıdır?",
+      "options": [
+        "HC-05 yalnızca I2C protokolü ile çalışır",
+        "Arduino TX ucu 5 V çıkarırken HC-05 RX ucu 3,3 V lojik seviyelidir; gerilim bölücü olmadan modül bozulabilir",
+        "Bluetooth modülü 12 V AC gerilimle haberleşir",
+        "Arduino TX pini sadece analog sinyal üretir"
+      ],
+      "correctIndex": 1,
+      "explanation": "HC-05'in RX girişi 3,3 V toleranslıdır; Arduino'nun 5 V TX çıkışını gerilim bölücü dirençlerle 3,3 V'a düşürmek gerekir."
+    },
+    {
+      "question": "16×2 LCD ekranda 'Merhaba' yazısını alt satırın 3. sütunundan (0 tabanlı indeksle 2. sütun) başlatmak için doğru komut hangisidir?",
+      "options": ["lcd.setCursor(1, 2);", "lcd.setCursor(2, 1);", "lcd.begin(2, 1);", "lcd.scrollDisplayRight(2);"],
+      "correctIndex": 1,
+      "explanation": "`lcd.setCursor(sutun, satir)` söz diziminde 0. satır üst, 1. satır alt satırdır; dolayısıyla 2. sütun, alt satır için `lcd.setCursor(2, 1);` yazılır."
+    },
+    {
+      "question": "QTR-8A sensörlü çizgi izleyen robotun PD kontrol döngüsünde `pozisyon = 4500`, `hedef = 3500`, `sonHata = 800`, `KP = 0,03` ve `KD = 0,5` ise motor hız düzeltme farkı kaç bulunur?",
+      "options": ["30", "100", "130", "430"],
+      "correctIndex": 2,
+      "explanation": "hata = 4500 - 3500 = 1000; turev = 1000 - 800 = 200; fark = (1000 × 0,03) + (200 × 0,5) = 30 + 100 = 130."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "NodeMCU (ESP8266) ile Arduino IoT Cloud projesi kurma adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Arduino IoT Cloud'da 'CREATE THING' ile yeni nesne oluştur ve değişkenleri (Read Only / Read & Write) tanımla",
+        "'Set up 3rd party devices' bölümünden ESP8266 -> NodeMCU 1.0 (ESP-12E) seçip Device ID ve Secret Key kaydet",
+        "Network -> Configure ekranından Wi-Fi adı, şifresi ve Secret Key bilgilerini gir",
+        "Arduino Create Agent ile Web Editörde `loop()` ve `onLedChange()` kodlarını yazıp karta yükle",
+        "Dashboard sekmesinden Switch/Gauge widget'larını değişkenlere bağlayıp uzaktan izle ve kontrol et"
+      ],
+      "explanation": "IoT Cloud akışında önce nesne/cihaz/ağ kimliklendirmesi tamamlanır, ardından otomatik üretilen thingProperties.h üzerine kod yazılıp dashboard bağlanır."
+    },
+    {
+      "prompt": "MFRC522 RFID kart okuyucu uygulamasında bir kartın doğrulanma sürecini doğru sıraya diziniz.",
+      "items": [
+        "setup() içinde SPI.begin() ve kartOkuyucu.PCD_Init() ile 13,56 MHz okuyucuyu başlat",
+        "PICC_IsNewCardPresent() ile anten alanında yeni pasif etiket olup olmadığını denetle",
+        "PICC_ReadCardSerial() ile etiketin 4 byte'lık benzersiz UID bilgisini oku",
+        "Okunan 4 byte UID'yi sistemde kayıtlı yetkili kartlar dizisiyle tek tek karşılaştır",
+        "Tüm 4 byte eşleşirse geçerli kart aksiyonunu (ör. servo kapı açma) çalıştır, aksi hâlde yetkisiz ID'yi bildir"
+      ],
+      "explanation": "RFID erişim kontrolünde SPI başlatma, kart algılama, seri UID okuma ve 4 byte eşleştirme adımları sırayla işlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Bluetooth Bağlı Arduino'da Kod Yükleme Hatası ve Yanık Modül",
+      "scenario": "Bir öğrenci Bluetooth kontrollü araç yaparken HC-05 modülünü doğrudan Arduino UNO'nun 0 (RX) ve 1 (TX) pinlerine, Arduino TX pinini de direnç kullanmadan doğrudan HC-05 RX pinine bağlamıştır. Bilgisayardan kod yüklemek istediğinde IDE sürekli 'avrdude: stk500_not in sync' yükleme hatası vermektedir.",
+      "question": "Öğrencinin yaptığı iki teknik hata ve bunların doğru çözümleri nelerdir?",
+      "options": [
+        "Hata 1: 0/1 pinleri USB yükleme hattını meşgul eder -> kod yüklerken modül sökülmeli veya `SoftwareSerial` (ör. pin 10–11) kullanılmalıdır. Hata 2: 5 V TX doğrudan 3,3 V RX'e zarar verir -> dirençli gerilim bölücü eklenmelidir",
+        "Hata 1: HC-05 I2C pinlerine (A4–A5) takılmalıdır. Hata 2: HC-05 12 V ile beslenmelidir",
+        "Hata 1: Baud hızı 300 bps yapılmalıdır. Hata 2: TX ile TX aynı pine bağlanmalıdır",
+        "Hata 1: Arduino UNO yerine mutlaka 4×4 keypad takılmalıdır. Hata 2: SoftwareSerial kullanılmamalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "0-RX ve 1-TX pinleri USB-UART programlayıcıyla paylaşıldığından `SoftwareSerial` kullanmak çakışmayı önler; ayrıca 5 V → 3,3 V gerilim bölücü HC-05 RX girişini korur."
+    },
+    {
+      "title": "Çizgi İzleyen Robotta Aşırı Zikzak (Salınım) ve TB6612FNG Tepkisizliği",
+      "scenario": "QTR-8A ve TB6612FNG sürücüyle kurulan çizgi izleyen robot ilk denemede motorlarını hiç döndürmemiştir; teknisyen STBY pininin boşta bırakıldığını fark edip 5 V'a (HIGH) bağlayınca robot hareket etmiş, ancak düz çizgide giderken sert sağ-sol zikzaklar çizmeye başlamıştır.",
+      "question": "STBY pininin görevi nedir ve düz çizgideki aşırı zikzak sorunu yazılım tarafında nasıl giderilir?",
+      "options": [
+        "STBY sürücüyü bekleme modundan çıkarır (HIGH = aktif). Zikzak sorunu ise sensörün 3 mm yükseklikte kalibre edilmesi ve PD katsayılarının (KP'nin azaltılıp KD türev sönümlemesinin uygun ayarlanması) optimize edilmesiyle giderilir",
+        "STBY motor yönünü tersler. Zikzak sorunu için QTR-8A sensörü zeminden 30 mm yukarı kaldırılmalıdır",
+        "STBY sadece LED yakar. Zikzak sorunu için maxHiz = 255 yapılıp KP on kat artırılmalıdır",
+        "TB6612FNG sadece step motor sürer; DC motor için ULN2003 takılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "TB6612FNG'de STBY = LOW iken sürücü standby modundadır ve motorlar dönmez. Yüksek KP aşırı düzeltmeye (zikzak) yol açar; uygun sensör yüksekliği (~3 mm), kalibrasyon ve dengeli KP/KD (türev frenleme) ayarıyla düzgün takip sağlanır."
+    }
+  ]
+}

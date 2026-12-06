@@ -1,0 +1,393 @@
+{
+  "id": "12-elektrik-elektronik-ac-motor-kumanda-ve-sarim-teknikleri-u5",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "AC Motor Kumanda ve Sarım Teknikleri",
+  "subjectSlug": "ac-motor-kumanda-ve-sarim-teknikleri",
+  "unitNumber": 5,
+  "title": "Kolektörsüz Motorun Elektrik ve Mekanik Bakımı",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "AC Motor Kumanda ve Sarım Teknikleri 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/AC MOTOR KUMANDA VE SARIM TEKNİKLERİ_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "143-166",
+    "chapter": "5. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Kolektörsüz Motorların Elektriksel Arızaları: Gövde Kaçağı, Kopma ve Kısa Devre",
+      "coreIdea": "Kolektörsüz (asenkron) motorlarda başlıca elektriksel arızalar gövde kaçağı, sargı/bağlantı kopması ve sargı kısa devresidir; tüm testler klemens köprüleri sökülerek Avometrenin direnç (ohm) kademesinde yapılır.",
+      "detailedExplanation": "Çalışma ortamı, çevresel etkenler, elektriksel sorunlar ve mekanik faktörler (mevsimsel etki değil!) kolektörsüz asenkron motorlarda üç ana elektriksel arızaya yol açar: (1) Gövde Kaçağı: Bobin sargılarından metal motor gövdesine elektrik iletimi olmasıdır (klemens vidasının sargıya değmesi, oyuk ağzında yalıtkan yırtılması veya 1 fazlıda merkezkaç anahtarı teması). Belirtileri: Akım artar, güç ve devir düşer, motor ısınır, gürültü artar ve motorun topraklaması yoksa veya hatalıysa HAYATİ ÇARPILMA TEHLİKESİ doğar! Tespiti için klemens köprüleri sökülüp Avometre (direnç/ohm kademesi) ile her faz ucu ile gövde arasında kaçak ölçülür; oyuk yalıtkanı onarılır veya arızalı bobin grubu değiştirilir. (2) Bobin Sargılarında ve Bağlantılarda Kopma: Klemens gevşemesi, ek kopması veya bobin teli kopmasıdır. Motor çalışırken manyetik gürültü yapar, yükte kalkınamaz; 3 fazlı motorda bir faz koparsa motor iki fazda kalarak aşırı akım çeker ve yanar. 1 fazlı motorda ana sargı kopuksa yardımcı sargı tek başına kalkınamayıp yanar; yardımcı sargı kopuksa motor ilk hareketi alamaz ve çalışmaz. Köprüler sökülüp faz giriş-çıkış uçları Avometreyle ölçülür (kopukta direnç sonsuz/görülmez). (3) Sargılarda Kısa Devre: İki fazın bobin grupları arasında veya aynı bobinin kendi spirleri arasında yalıtım bozulmasıdır. Motor yüksüz çalıştırıldığında faz akımları dengesizdir ve arızalı faz aşırı ısınır. Köprüler sökülerek fazlar arası direnç ölçümünde değer görülüyorsa fazlar arası kısa devre; her fazın kendi giriş-çıkış direnci karşılaştırıldığında bir fazın direnci diğerlerinden farklı (düşük) çıkıyorsa o fazın kendi içinde spir kısa devresi vardır. Ayrıca üretim kaynaklı bobin tersliği, yanlış gruplandırma ve çalışma gerilimine göre hatalı bağlantı da faz dengesizliği ve gürültüye neden olur.",
+      "bulletPoints": [
+        "Tüm sargı testleri klemens köprüleri SÖKÜLEREK Avometrenin direnç (ohm) kademesinde yapılır.",
+        "Gövde kaçağı belirtileri: Akım artar, güç ve devir düşer, ısınma ve gürültü artar; topraklama yoksa hayati tehlike oluşur!",
+        "Kopma arızası: 3 fazlıda motor 2 fazda kalıp aşırı akımla yanar; 1 fazlıda ana veya yardımcı sargı kopuksa motor kalkınamaz.",
+        "Kısa devre tespiti: Klemens köprüleri sökükken farklı faz uçları arasında direnç = fazlar arası kısa devre; faz dirençleri eşit değilse = bobin içi kısa devre.",
+        "Sargı yanma sebepleri: İki fazda çalışma, kısa devre, aşırı akım/yük, gövde kaçağı, 3 faz dengesizliği, aşırı gerilim, kilitli rotor, merkezkaç/kondansatör arızası."
+      ],
+      "examTip": "Üç kritik ölçüm kuralını unutma: (1) Sargı testinden önce KLEMENS KÖPRÜLERİ SÖKÜLÜR ve Avometre OHM (direnç) kademesine alınır; (2) Sağlam 3 fazlı motorda 3 fazın direnci EŞİT, fazlar arası ve faz-gövde direnci SONSUZ (açık devre) olmalıdır!",
+      "commonMistakes": [
+        "Yıldız veya üçgen klemens köprülerini sökmeden fazlar arası kısa devre ölçümü yapmaya çalışmak (köprüler takılıyken tüm fazlar birbirine bağlı olduğundan yanlışlıkla 'kısa devre var' sonucu çıkar!).",
+        "Mevsimsel etkinin motor arızalarının doğrudan temel elektrik/mekanik sebeplerinden biri olduğunu işaretlemek (temel sebepler: çalışma ortamı, çevresel, elektriksel ve mekanik etkilerdir)."
+      ],
+      "realWorldExample": "Köprüleri sökülen 3 fazlı motorda ohmmetre ile U1–U2 = 4,2 Ω, V1–V2 = 4,2 Ω, W1–W2 = 1,9 Ω ölçüldüğünde W fazı sargılarının kendi içinde spir kısa devresi olduğu kesin olarak teşhis edilir.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      KLEMENS KÖPRÜLERİ SÖKÜK AVOMETRE (OHM) ARIZA TESTİ      |\n+--------------------------------------------------------------+\n|  1. U1–U2 = V1–V2 = W1–W2 (Eşit Ω)  --> Sağlam Sargılar      |\n|  2. Bir fazda ∞ (açık devre)        --> Sargı/Ek Kopması     |\n|  3. Bir fazda düşük/farklı Ω        --> Bobin İçi Kısa Devre |\n|  4. U1–V1, V1–W1, U1–W1 arasında Ω  --> Fazlar Arası K.Devre |\n|  5. Herhangi bir uç – Gövde arası Ω --> GÖVDE KAÇAĞI!        |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Bir Fazlı Motorlarda Kondansatör Seçimi, Sağlamlık Kontrolü ve Güvenliği",
+      "coreIdea": "Yardımcı sargıya seri bağlanan kondansatör akımı gerilimden ileri faza geçirip kalkınma momentini artırır; elektrolit tip kalkışta, metalik film tip daimî devrede kullanılır ve gerilimi şebekenin en az 1,41 katı (230 V'ta 400–450 V) seçilir.",
+      "detailedExplanation": "Bir fazlı yardımcı sargılı asenkron motorlarda tek fazlı şebeke kendi başına döner manyetik alan üretemediği için yardımcı sargıya seri bir kondansatör bağlanır. Kondansatörlü devrede akım gerilimden ileri fazdadır (kapasitif reaktif güç) ve bu sayede ana sargı ile yardımcı sargı arasında ~90° faz farkı oluşturularak yüksek kalkınma momenti elde edilir. İki temel tip kullanılır: (1) Elektrolit Kondansatörler: Yüksek kapasiteli (ör. 0,25 kW için 43–53 µF; 1,5 kW için 280–333 µF) olup yalnızca kısa süreli 'ilk hareket (kalkış)' kondansatörü olarak merkezkaç anahtarıyla kullanılır (depoda bekleme ömrü ~1 yıldır, takmadan önce kontrol edilmeli ve çalışma geriliminin üzerinde gerilim uygulanırsa PATLAR!). (2) Metalik Film Kondansatörler: Uzun ömürlü olup (ör. 0,25 kW için 10 µF/400 V; 1,5 kW için 40 µF/400 V) 'daimî devre' kondansatörü olarak kullanılır. Gerilim seçimi çok kritiktir: Kondansatör AC gerilimin tepe (maksimum) değeriyle şarj olduğundan çalışma gerilimi şebeke etkin geriliminin en az √2 = 1,41 katı olmalıdır (`230 × 1,41 = 324,3 V` minimum; boşta gerilim yükselmesi nedeniyle daimî devrede standart olarak `400–450 V` seçilir). Arıza belirtileri: Daimî kondansatör kısa devre olursa yardımcı sargı aşırı ısınarak yanar; açık devre olursa motor kalkınamaz. Sağlamlık kontrolü öncelikle LCR metre ile (kapasite µF ölçümü) yapılır; LCR metre yoksa analog Avometre (ohm kademesi) kullanılır: İbre hızla sağa gidip yavaşça ilk konumuna (∞) dönüyorsa SAĞLAM; sağa gidip orada kalıyorsa KISA DEVRE; hiç kıpırdamıyorsa AÇIK DEVREDIR. Güvenlik: Kondansatör uçlarına deşarj etmeden çıplak elle dokunulursa elektrik çarpması yaşanır!",
+      "bulletPoints": [
+        "Kondansatörlü devrede akım gerilimden ileri fazdadır; ana ve yardımcı sargı arasında faz farkı ve kalkınma momenti oluşturur.",
+        "Kalkış kondansatörü = Elektrolit (yüksek µF, raf ömrü ~1 yıl); Daimî devre kondansatörü = Metalik film (400–450 V).",
+        "Minimum kondansatör gerilimi ≥ 1,41 × U_şebeke (230 V için ≥ 324,3 V; daimî devrede boşta yükselme yüzünden 400–450 V).",
+        "Analog Avometre testi: Sağa sapıp yavaşça geri dönerse = SAĞLAM; sağda kalırsa = KISA DEVRE; hiç oynamazsa = AÇIK DEVRE.",
+        "Kondansatör değişimi öncesi güç kesilir ve elektrik çarpmasına karşı kondansatör uçları yalıtımlı dirençle güvenli deşarj edilir."
+      ],
+      "examTip": "Analog Avometre ile kondansatör testinin 3 sonucunu ('sapıp geri döner = sağlam', 'sapıp kalır = kısa devre', 'hiç oynamaz = açık devre') ve 1,41 kat (230 V -> min 324,3 V, pratikte 400–450 V) gerilim kuralını kesin bil!",
+      "commonMistakes": [
+        "230 V bir fazlı şebeke motoruna 250 V çalışma gerilimli kondansatör takmak (230 V'un tepe değeri 324,3 V olduğu için 250 V kondansatör şişer ve patlar!).",
+        "Kısa süreli kalkış için üretilmiş elektrolit kondansatörü merkezkaç anahtarı olmadan daimî devreye bağlamak (sürekli akımda aşırı ısınıp patlar)."
+      ],
+      "realWorldExample": "1,0 kW (1,2 HP) bir fazlı su hidrofor motoru uğuldayıp dönmediğinde teknisyen gücü kesip kondansatörü deşarj eder, LCR metre ile 30 µF/400 V daimî metalik film kondansatörün 2 µF'a düştüğünü (açık/kapasite kaybı) görüp yenisiyle değiştirir.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      ANALOG AVOMETRE İLE KONDANSATÖR SAĞLAMLIK TESTİ         |\n+--------------------------------------------------------------+\n|  İbre Hızla Sağa Gidip Yavaşça Geri Döner  ──> SAĞLAM        |\n|  İbre Sağa Gidip Sıfırda Takılı Kalır      ──> KISA DEVRE    |\n|  İbre Hiç Hareket Etmez (Sonsuzda Kalır)   ──> AÇIK DEVRE    |\n+--------------------------------------------------------------+\n|  U_kond >= 1,41 × U_şebeke (230 V -> >=324,3 V -> 400-450 V) |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Merkezkaç Anahtar Grubunun Yapısı, Çeşitleri ve Arızaları",
+      "coreIdea": "Merkezkaç anahtarı, bir fazlı motor normal devrinin %75'ine ulaştığında merkezkaç kuvvetiyle kontağını açarak yardımcı sargıyı ve kalkış kondansatörünü devreden çıkarır; devir sayısına göre 2, 4 ve 6 kutuplu tiplerde üretilir.",
+      "detailedExplanation": "Bir fazlı yardımcı sargılı (kalkış kondansatörlü) motorlarda yardımcı sargı ince kesitli olduğundan uzun süre devrede kalırsa yanar. Bu nedenle motor durgun hâldeyken kapalı olan ve motor normal devrinin %75'ine ulaştığında yardımcı sargıyı (ve kalkış kondansatörünü) otomatik olarak devreden çıkaran mekanik elemana 'merkezkaç anahtarı' denir. Merkezkaç anahtarı iki ana parçadan oluşur: (1) Hareketli Parça: Arka rulmandan önce rotor milinin dişli kısmına takılır; göbek sacı, itme bileziği, iki adet palet ve iki adet yaydan meydana gelir. (2) Duran Parça: Motorun arka kapağına sabitlenmiş kontak grubundan oluşur. Motor dururken yaylar itme bileziğini kontağa bastırır ve kontak KAPALIDIR. Motor hızlandıkça devirle orantılı artan merkezkaç kuvveti paletleri dışa doğru açar; %75 devirde itme bileziği geri çekilerek kontak üzerindeki baskıyı kaldırır, kontak AÇILIR ve yardımcı sargı devreden çıkar. Merkezkaç kuvveti devir sayısına bağlı olduğundan merkezkaç anahtarları motor kutup sayısına göre 3 tipte (ve büyük/küçük 2 boyda) üretilir: 2 kutuplu (3000 d/dk), 4 kutuplu (1500 d/dk) ve 6 kutuplu (1000 d/dk). Başlıca arızaları şunlardır: (1) Kontak ark yüzünden yapışır veya açılmazsa yardımcı sargı ve kalkış kondansatörü sürekli devrede kalıp yanar/bozulur (1 fazlı motorlarda en sık görülen yanma sebebi!). (2) Göbek sacı milde gevşeyip dönerse veya kontak kapanmazsa yardımcı sargı devreye giremez ve motor kalkınamaz. (3) Yanlış yay/palet takılırsa anahtar erken açar (motor kalkınamadan yükte kalır) veya geç açar (kondansatör bozulur). Dezavantajı: Arızalandığında değişim için motorun sökülmesi gerekir.",
+      "bulletPoints": [
+        "Merkezkaç anahtarı, motor normal devrinin %75'ine ulaştığında kontağını açarak yardımcı sargıyı devreden çıkarır.",
+        "İki bölümden oluşur: Rotor milindeki hareketli kısım (göbek sacı, itme bileziği, 2 palet, 2 yay) ve arka kapaktaki duran kontak.",
+        "Motor devrine göre 3 tipte üretilir: 2 kutup (3000 d/dk), 4 kutup (1500 d/dk), 6 kutup (1000 d/dk).",
+        "Kontak yapışıp açılmazsa yardımcı sargı ve kalkış kondansatörü yanar; kontak kapanmazsa motor hiç kalkınamaz.",
+        "Yanlış yay/palet seçimi erken açmaya (kalkış momenti yetersiz) veya geç açmaya (kondansatör arızası) yol açar."
+      ],
+      "examTip": "Merkezkaç anahtarının açma yüzdesi ('%75 devir'), 3 kutup tipi ('2, 4, 6 kutup -> 3000, 1500, 1000 d/dk') ve kontak yapışmasının sonucu ('yardımcı sargının yanması') sınavlarda çok sık sorulur!",
+      "commonMistakes": [
+        "1500 d/dk (4 kutuplu) bir motora 3000 d/dk (2 kutuplu) merkezkaç anahtarı takmanın sorun olmayacağını sanmak (3000 d/dk'nın %75'i olan 2250 d/dk'ya 4 kutuplu motor asla ulaşamayacağı için anahtar HİÇ açılmaz ve yardımcı sargı yanar!).",
+        "Merkezkaç anahtarının motor dururken açık, hızlanınca kapanan bir kontak olduğunu düşünmek (tam tersidir: dururken KAPALI, %75 devirde AÇIK!)."
+      ],
+      "realWorldExample": "1500 d/dk'lık bir tarım kırma makinesinin 1 fazlı motoru her çalıştırmada birkaç saniye sonra koku çıkarıp termik attırıyorsa, motor sökülüp arka kapaktaki merkezkaç kontağının ark nedeniyle yapışık kaldığı görülüp 4 kutuplu yeni grupla değiştirilir.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      MERKEZKAÇ ANAHTARI ÇALIŞMA VE ARIZA DURUMLARI           |\n+--------------------------------------------------------------+\n|  [n = 0 d/dk]     : İtme Bileziği Basılı -> Kontak KAPALI    |\n|                     (Yardımcı Sargı + Kalkış Kond. DEVREDE)  |\n|  [n >= %75·n_nom] : Paletler Açılır      -> Kontak AÇIK      |\n|                     (Yardımcı Sargı DEVREDEN ÇIKAR)          |\n+--------------------------------------------------------------+\n|  Arıza: Yapışık (Açılmaz) -> Yardımcı Sargı YANAR!           |\n|         Kapanmaz          -> Motor KALKINAMAZ!               |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Rotor Kontrolü: Sargılar, Bilezik-Fırça, Kısa Devre Çubukları ve Kanatçıklar",
+      "coreIdea": "Rotor bakımı, rotor tipine göre dört noktada yapılır: bilezikli rotorlarda sargı ve bilezik-fırça grubu; sincap kafesli rotorlarda ise döküm çubuk çatlak/gevşeklikleri ve soğutma kanatçıklarının dengesi.",
+      "detailedExplanation": "Kolektörsüz asenkron motorların dönen kısmı olan rotorda yapılacak elektriksel ve mekanik kontroller dört ana başlıkta toplanır (gövde rotorun bir parçası değildir!): (1) Rotor Sargıları (Rotoru Sargılı / Bilezikli Motorlar): Rotor oluklarına yerleştirilen 3 fazlı yıldız bağlı sargılarda kopma, kısa devre veya gövde kaçağı oluşursa stator akımı artar, moment ve verim düşer; Avometre ile direnç ölçülerek arızalı bobinler değiştirilir. (2) Bilezikler ve Fırçalar: Fırçalar, bilezikli asenkron motorlarda en çok aşınan/bozulan parçadır. Fırça boyları kontrol edilmeli ve yuvaları temizlenmelidir. Fırça bileziğe AZ temas ederse ark oluşur ve bilezik yanar/çizilir, rotor akımı kesilir ve sargılar ısınır; FAZLA bastırılırsa fırça çok çabuk aşınır. Bilezikler arası yalıtkan çatlaması kısa devre yapar; hafif bilezik çizilmeleri taşlama ile düzeltilir. Bazı motorlarda kalkıştan sonra mekanik bir kolla fırçalar kaldırılıp bilezikler kısa devre edilerek aşınma önlenir. (3) Kısa Devre Çubuklarında Çatlak ve Gevşeklik (Sincap Kafesli Rotor): Alüminyum döküm hatası veya düzensiz hava aralığı nedeniyle çubuklarda çatlak/kırılma ya da kısa devre halkasıyla bağlantı gevşekliği oluşabilir. Arızalı çubuktan akım geçemediğinden sağlam çubuklar aşırı ısınır, motor kalkışta zorlanır, moment ve verim düşer, gürültü artar; gevşek çubuklar kısa devre bileziğine kaynak yapılarak onarılabilir. (4) Kanatçık Hataları: Rotor yan halkalarındaki döküm kanatçıklar pervane görevi yaparak iç soğutmaya yardım eder. Kanatçıkların yamulması veya kopması rotorun mekanik balansını (merkezkaç dengesini) bozar, titreşim ve gürültü yaratır; yamulma düzeltilir veya rotor değiştirilir.",
+      "bulletPoints": [
+        "Rotor kontrolünün 4 alanı: (1) Rotor sargıları, (2) Bilezikler ve fırçalar, (3) Kısa devre çubukları, (4) Soğutma kanatçıkları.",
+        "Bilezikli asenkron motorlarda en sık aşınan parça fırçalardır; az temas ark yapar, fazla temas fırçayı hızla eritir.",
+        "Sincap kafesli rotorda çubuk çatlağı/gevşekliği kalkış zorluğu, diğer çubuklarda ısınma, moment düşüşü ve gürültü yaratır.",
+        "Gevşek rotor çubukları kısa devre halkasına kaynak yapılarak, hafif çizik bilezikler ise taşlama ile onarılabilir.",
+        "Rotor yan kanatçıkları soğutma sağlar; yamulma/kopma rotor balansını bozarak titreşim ve gürültü oluşturur."
+      ],
+      "examTip": "Rotor arızaları sorusunda 'Gövde' seçeneğinin bir rotor hatası OLMADIĞINI unutma! Rotorun 4 kontrol noktası: Rotor sargıları, Bilezikler/fırçalar, Çubuklar (çatlak/gevşeklik) ve Kanatçıklardır!",
+      "commonMistakes": [
+        "Bilezikli motorda fırçanın bileziğe çok sıkı bastırılmasının her zaman daha iyi olduğunu sanmak (aşırı baskı fırçayı çok kısa sürede aşındırır; az baskı ise ark yapar — dengeli yay baskısı şarttır).",
+        "Rotor yanındaki alüminyum kanatçıkların kırılmasının yalnız estetik bir kusur olduğunu düşünmek (soğutmayı azaltır ve yüksek devirde ciddi balans/titreşim arızası yaratır)."
+      ],
+      "realWorldExample": "Kalkışta zorlanıp ritmik uğultu çıkaran 11 kW sincap kafesli motor söküldüğünde alüminyum kısa devre çubuklarından ikisinin kısa devre halkası birleşiminde çatladığı tespit edilerek rotor değişimi yapılır.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      ROTOR TİPİNE GÖRE 4 NOKTALI BAKIM VE ARIZA KONTROLÜ     |\n+--------------------------------------------------------------+\n|  [BİLEZİKLİ ROTOR]            | [SİNCAP KAFESLİ ROTOR]       |\n|  1. 3~ Yıldız Rotor Sargısı   | 3. Çubuk Çatlağı / Gevşeklik |\n|     (Ohm testi: kopma/kaçak)  |    (Gevşekse halka kaynağı)  |\n|  2. Bilezik & Fırça Grubu     | 4. Yan Soğutma Kanatçıkları  |\n|     (Fırça boyu, taşlama)     |    (Balans & soğutma kontrol)|\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Asenkron Motor Tiplerinin Tespiti: Faz, Kasa (Açık/Kapalı), Flanş ve Montaj Pozisyonu",
+      "coreIdea": "Asenkron motorlar besleme fazına (1~ / 3~), kasa koruma yapısına (açık tip / kapalı tip), mekanik bağlantısına (ayaklı / flanşlı) ve mil çalışma pozisyonuna (yatık / dik) göre sınıflandırılıp tespit edilir.",
+      "detailedExplanation": "Bakım ve sarım öncesinde motorun fiziksel ve elektriksel tipinin doğru tespit edilmesi, doğru yedek parça ve çalışma ortamı uyumu için temel adımdır. Asenkron motorlar dört ana ölçüte göre sınıflandırılır: (1) Faz Sayısına Göre: Bir fazlı asenkron motorlar ev, ofis ve küçük işletmeler gibi tek fazlı şebeke bulunan yerlerde kullanılır (klemensinde ana/yardımcı sargı ve genellikle kondansatör bulunur); üç fazlı asenkron motorlar ise sanayi tesislerinde yüksek performans ve verim nedeniyle tercih edilir (6 uçlu U1-V1-W1 / U2-V2-W2 klemensi ve 3 faz kablosu). (2) Kasa Tipine Göre (İki çeşit: Açık ve Kapalı): 'Açık Tip Motorlar' gövde ve kapaklarında soğutma amaçlı açıklıklar bulunan motorlardır; sargılar dış havayla doğrudan temas ettiği için toz, nem ve kir etkisiyle izolasyon bozulmaları sık görülür ve korunmaları zordur. 'Kapalı Tip Motorlar' ise dış ortama karşı tamamen kapalı olup gövde dışındaki kanatçıklar ve arka pervane ile soğutulur; sanayide en yaygın tiptir ve çevre şartlarına karşı korunmaları kolaydır. (3) Mekanik Montaj Tipine Göre: Standart ayaklı gövdelerin yanında iş makinelerine, redüktörlere ve pompalara doğrudan kolayca bağlanmak için ön mil kapağında dairesel delikli metal plaka (flanş) bulunan 'Flanşlı Tip Motorlar' vardır. (4) Mil Pozisyonuna Göre Çalışma Şekli: Motor milinin konumuna göre 'Yatık Çalışma' (mil yatay) ve 'Dik Çalışma' (mil düşey — eksenel yük rulman seçimi açısından önemlidir) olarak ikiye ayrılır.",
+      "bulletPoints": [
+        "Faz tespiti: Güç kablosu ve klemens kutusu incelenerek 1 fazlı (ev/ofis) veya 3 fazlı (sanayi) olduğu belirlenir.",
+        "Kasa tipi 2 çeşittir: Açık tip (hava açıklıklı, izolasyon bozulmasına açık) ve Kapalı tip (yaygın, korunması kolay).",
+        "Flanşlı tip motorun ön mil kapağındaki dairesel metal flanş, redüktör/pompa/iş makinesine doğrudan eksenel montaj sağlar.",
+        "Motor milinin pozisyonuna göre çalışma şekli 'yatık çalışma' ve 'dik çalışma' olarak ikiye ayrılır.",
+        "Tozlu, nemli veya talaşlı atölyelerde açık tip yerine mutlaka kapalı tip motor tercih edilmelidir."
+      ],
+      "examTip": "Kasa tiplerini unutma: Motorlarda kasa tipi 'AÇIK ve KAPALI' olmak üzere iki çeşittir; açık tipte sargılar havayla doğrudan temas ettiği için izolasyon bozulması sık görülür, kapalı tip ise en yaygın ve koruması kolay tiptir!",
+      "commonMistakes": [
+        "Açık tip motorun izolasyon ömrünün kapalı tip motordan daha uzun olduğunu sanmak (tam tersidir: hava, toz ve nem doğrudan sargılara girdiği için açık tipte yalıtım çabuk bozulur).",
+        "Flanşlı motorun elektrik bağlantısının standart motordan farklı olduğunu düşünmek (flanş tamamen mekanik kapak montaj şeklidir)."
+      ],
+      "realWorldExample": "Bir marangozhanede talaş tozu içinde çalışan açık tip motorun sargıları hızla toz dolup aşırı ısınarak yandığında, bakım mühendisi yerine aynı güçte kapalı tip (IP55) flanşlı asenkron motor seçer.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      ASENKRON MOTOR TİPİ TESPİT SINIFLANDIRMASI (MEB 5.5)    |\n+--------------------------------------------------------------+\n|  • Faz Sayısı      : 1 Fazlı (Ev/Ofis) | 3 Fazlı (Sanayi)    |\n|  • Kasa Tipi       : Açık Tip (Hava açıklıklı) | Kapalı Tip  |\n|  • Mekanik Bağlantı: Ayaklı Gövde      | Flanşlı Tip         |\n|  • Mil Pozisyonu   : Yatık Çalışma     | Dik Çalışma         |\n+--------------------------------------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Gövde Kaçağı",
+      "definition": "Motor bobin sargılarından veya bağlantılardan metal gövdeye yalıtım bozulması sonucu elektrik iletimi olması; topraklama yoksa hayati çarpılma tehlikesi yaratır."
+    },
+    {
+      "term": "LCR Metre",
+      "definition": "Endüktans (L), kapasitans (C) ve direnç (R) değerlerini doğrudan ölçerek motor kondansatörlerinin kesin sağlamlık testini yapan ölçü aleti."
+    },
+    {
+      "term": "Elektrolit / Metalik Film Kondansatör",
+      "definition": "Bir fazlı motorlarda yüksek kapasiteli elektrolit kondansatörler kalkış (ilk hareket) için, metalik film kondansatörler ise daimî devre için kullanılır."
+    },
+    {
+      "term": "Merkezkaç Anahtarı",
+      "definition": "Bir fazlı yardımcı sargılı motorlarda motor normal devrinin %75'ine ulaştığında merkezkaç kuvvetiyle kontağını açarak yardımcı sargıyı devreden çıkaran mekanik anahtar."
+    },
+    {
+      "term": "Bilezik ve Fırça",
+      "definition": "Rotoru sargılı asenkron motorlarda dönen rotor devresine haricî yol verme dirençlerini bağlayan temas grubu; fırçalar bu motorlarda en sık aşınan parçadır."
+    },
+    {
+      "term": "Flanşlı Tip Motor",
+      "definition": "Ön mil kapağında bulunan dairesel metal flanş sayesinde redüktör, pompa veya iş makinelerine doğrudan eksenel monte edilebilen motor tipi."
+    },
+    {
+      "term": "Açık / Kapalı Tip Kasa",
+      "definition": "Açık tip motorlarda gövdedeki soğutma açıklıkları sargıları dış havaya açık bırakır; kapalı tip motorlarda ise gövde tamamen kapalı olup korunması kolaydır."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Motor sargı sağlamlık testi yapılırken klemens kutusunda ne yapılmalı ve Avometre hangi kademeye alınmalıdır?",
+      "back": "Önce klemens kutusundaki bağlantı köprüleri sökülür ve Avometre OHM (direnç) kademesine alınarak gövde kaçağı, fazlar arası kısa devre ve faz dirençleri ölçülür."
+    },
+    {
+      "front": "Gövde kaçağı olan bir motorda hangi belirtiler görülür?",
+      "back": "Motorun çektiği akım artar, güç düşer, devir sayısı azalır, motor aşırı ısınır, gürültü artar ve topraklama yoksa hayati elektrik çarpılması tehlikesi oluşur."
+    },
+    {
+      "front": "230 V bir fazlı şebeke motorunda kondansatör çalışma gerilimi en az kaç volt olmalı ve daimî devrede neden 400–450 V seçilir?",
+      "back": "AC tepe değeri nedeniyle en az `1,41 × 230 = 324,3 V` olmalıdır; daimî devre motorlarda boş çalışmada gerilim yükseldiği için pratikte 400–450 V seçilir."
+    },
+    {
+      "front": "Analog Avometre ile kondansatör sağlamlık testinde sağlam, kısa devre ve açık devre nasıl ayırt edilir?",
+      "back": "İbre hızla sağa gidip yavaşça geri dönerse SAĞLAM; sağa gidip orada kalırsa KISA DEVRE; hiç hareket etmezse AÇIK DEVREDIR."
+    },
+    {
+      "front": "Merkezkaç anahtarı motor hangi devire ulaştığında açılır, hangi iki kısımdan oluşur ve kaç kutuplu tipleri vardır?",
+      "back": "Normal devrinin %75'inde açılır. Rotor milinde hareketli kısım (göbek sacı, itme bileziği, 2 palet, 2 yay) ve arka kapakta duran kontak bulunur. 2 kutup (3000), 4 kutup (1500) ve 6 kutup (1000 d/dk) tipleri vardır."
+    },
+    {
+      "front": "Rotoru sargılı ve sincap kafesli motorlarda rotor kontrolü hangi 4 noktada yapılır?",
+      "back": "1) Rotor sargıları, 2) Bilezikler ve fırçalar, 3) Kısa devre çubukları (çatlak/gevşeklik), 4) Yan soğutma kanatçıkları."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Asenkron motorun topraklaması yapılmamışsa veya topraklamada hata varsa gövde kaçağı durumunda hayati çarpılma tehlikesi oluşur.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Gövdeye geçen elektrik akımı topraklama hattıyla kesilmezse gövdeye dokunan kişi elektrik akımına kapılır."
+    },
+    {
+      "statement": "Kondansatör bulunan alternatif akım devrelerinde akım, gerilimden ileri fazdadır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Kondansatör kapasitif reaktif eleman olduğu için akımı gerilimden ileri faza kaydırır ve 1 fazlı motorda faz farkı oluşturur."
+    },
+    {
+      "statement": "Asenkron motora ilk enerji verildiğinde motor kalkış anında normal çalışma akımından daha düşük bir akım çeker.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. İlk kalkış anında rotor durgun olduğu için nominal çalışma akımının 4–6 katı yüksek akım çeker."
+    },
+    {
+      "statement": "Elektrolit kondansatörler çalışma gerilimlerinin üzerinde bir gerilime maruz kalırlarsa patlayabilirler.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Kondansatör gerilimi şebeke etkin geriliminin en az 1,41 katı seçilmeli ve çalışma gerilimi aşılmamalıdır."
+    },
+    {
+      "statement": "Bir fazlı yardımcı sargılı motorlarda merkezkaç anahtarı, motor normal devrinin %75'ine ulaştığında kontağını açarak yardımcı sargıyı devreden çıkarır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Kontağın açılmayıp yapışık kalması yardımcı sargının aşırı ısınarak yanmasının en yaygın sebebidir."
+    },
+    {
+      "statement": "Açık tip kasa yapısına sahip asenkron motorlar, kapalı tip motorlara göre toz ve neme karşı daha kolay korunur.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Açık tip motorlarda sargılar dış havayla doğrudan temas ettiğinden izolasyon bozulması sık görülür ve korunmaları zordur."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Motor sargılarında gövde kaçağı, kopma ve kısa devre testi yapılırken klemens köprüleri sökülür ve Avometre ____ (direnç) kademesine alınır.",
+      "answer": "ohm",
+      "acceptableAnswers": ["ohm", "Ohm", "direnç", "Direnç", "Ω"],
+      "explanation": "Sargı dirençlerinin eşitliği ve yalıtım sürekliliği ohm/direnç kademesinde kontrol edilir."
+    },
+    {
+      "prompt": "Asenkron motorlarda kasa tipi ____ ve kapalı olmak üzere iki çeşittir.",
+      "answer": "açık",
+      "acceptableAnswers": ["açık", "Açık"],
+      "explanation": "Açık tip gövdede soğutma açıklıkları vardır; kapalı tip ise dış etkenlerden izole ve en yaygın kasa tipidir."
+    },
+    {
+      "prompt": "Bir fazlı asenkron motorlarda daimî devre için metalik film kondansatörler, ilk hareket (kalkış) için ise ____ kondansatörler kullanılır.",
+      "answer": "elektrolit",
+      "acceptableAnswers": ["elektrolit", "Elektrolit", "elektrolitik"],
+      "explanation": "Elektrolit kondansatörler yüksek µF kapasiteyle yüksek kalkınma momenti sağlar."
+    },
+    {
+      "prompt": "Bir fazlı yardımcı sargılı motor normal devrinin ____ oranına ulaştığında merkezkaç anahtarı açılarak yardımcı sargıyı devreden çıkarır.",
+      "answer": "%75",
+      "acceptableAnswers": ["%75", "75", "% 75", "yüzde 75"],
+      "explanation": "Devir %75'e çıktığında merkezkaç kuvveti paletleri açıp itme bileziğini geri çeker ve kontak açılır."
+    },
+    {
+      "prompt": "Kondansatörler AC gerilimin maksimum (tepe) değeriyle şarj olduğundan çalışma gerilimi şebeke etkin geriliminin en az ____ katı seçilmelidir.",
+      "answer": "1,41",
+      "acceptableAnswers": ["1,41", "1.41", "√2"],
+      "explanation": "230 V şebekede minimum `230 × 1,41 = 324,3 V` gerekir; pratikte 400–450 V seçilir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Gövde Kaçağı",
+      "right": "Sargıdan metal gövdeye iletim; akım ve ısı artar, çarpılma riski"
+    },
+    {
+      "left": "Elektrolit Kondansatör",
+      "right": "Kalkış kondansatörü (yüksek µF, raf ömrü ~1 yıl)"
+    },
+    {
+      "left": "Metalik Film Kondansatör",
+      "right": "Daimî devre kondansatörü (230 V şebeke için 400–450 V)"
+    },
+    {
+      "left": "Merkezkaç Anahtarı",
+      "right": "%75 devirde açılarak yardımcı sargıyı devreden çıkarır"
+    },
+    {
+      "left": "Bilezikli Rotor Fırçaları",
+      "right": "En sık aşınan parça; az temas ark yapar, fazla temas hızlı aşındırır"
+    },
+    {
+      "left": "Flanşlı Tip Motor",
+      "right": "Ön kapaktaki dairesel flanşla iş makinelerine doğrudan bağlanır"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir asenkron motorda gövdeye elektrik iletimi (gövde kaçağı) varsa aşağıdakilerden hangisinin oluşması beklenir?",
+      "options": [
+        "Gürültüsüz ve soğuk çalışma",
+        "Akım artışı, aşırı ısınma, güç/devir düşüşü ve topraklama yoksa çarpılma tehlikesi",
+        "Motor devrinin iki katına çıkması",
+        "Şebeke frekansının yükselmesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gövde kaçağında motorun çektiği akım artar, güç ve devir düşer, motor ısınır, gürültüsü artar ve topraklama yoksa hayati tehlike doğar."
+    },
+    {
+      "question": "MEB 5. Ünite'ye göre aşağıdakilerden hangisi kolektörsüz motor arızalarının doğrudan sınıflandırılan sebeplerinden biri DEĞİLDİR?",
+      "options": [
+        "Çalışma ortamı ve çevresel etki",
+        "Elektriksel etki",
+        "Mekanik etki",
+        "Mevsimsel etki"
+      ],
+      "correctIndex": 3,
+      "explanation": "Motor arızalarının temel sebepleri uygun olmayan çalışma şartları, çevresel etkenler, elektriksel sorunlar ve mekanik faktörlerdir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi stator sargılarının yanma sebeplerinden biridir?",
+      "options": [
+        "Stator sargılarında normal döner manyetik alan oluşması",
+        "Rotorun normal devirde dönmesi",
+        "Sargının kısa devre olması, iki fazda çalışma veya rotorun kilitlenmesi",
+        "Üç fazlı motorun nominal üç faz geriliminde çalışması"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sargı kısa devresi, iki fazda çalışma, aşırı yük/akım, gövde kaçağı, kilitli rotor ve merkezkaç/kondansatör arızaları sargıları yakar."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi rotorlarda oluşabilecek arıza ve kontrol başlıklarından biri DEĞİLDİR?",
+      "options": [
+        "Rotor sargıları",
+        "Bilezikler ve fırçalar",
+        "Kısa devre çubuklarında çatlak/gevşeklik ve kanatçık hataları",
+        "Motor dış gövdesi (kasa)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Rotor kontrolü sargılar, bilezikler, kısa devre çubukları ve yan kanatçıklarda yapılır; motor gövdesi (kasa) sabit stator tarafına aittir."
+    },
+    {
+      "question": "Analog Avometre (ohm kademesi) ile test edilen bir motor kondansatöründe ibre hızla sağa gidip 0 Ω konumunda takılı kalıyorsa (geri dönmüyorsa) kondansatörün durumu nedir?",
+      "options": [
+        "Sağlamdır",
+        "Kısa devredir",
+        "Açık devredir",
+        "Kapasitesi iki katına çıkmıştır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sağlam kondansatör şarj oldukça ibreyi geri döndürür; ibre sağda (düşük dirençte) takılı kalıyorsa kondansatör içten KISA DEVRE olmuştur."
+    },
+    {
+      "question": "Bir fazlı yardımcı sargılı (kalkış kondansatörlü) bir motorda merkezkaç anahtarının kontağı ark nedeniyle yapışıp açılmazsa ne meydana gelir?",
+      "options": [
+        "Motor normalden daha verimli çalışır",
+        "Yardımcı sargı ve kalkış kondansatörü sürekli devrede kalarak aşırı ısınır ve yanar/bozulur",
+        "Motor ters yönde dönmeye başlar",
+        "Motorun kasa tipi kapalıdan açığa dönüşür"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bir fazlı motorlarda en sık görülen yanma sebebi, merkezkaç anahtarının yardımcı sargıyı %75 devirde devreden çıkaramaması sonucu yardımcı sargının yanmasıdır."
+    },
+    {
+      "question": "230 V bir fazlı şebekede çalışan daimî devre kondansatörlü bir motor için seçilecek metalik film kondansatörün çalışma gerilimi en uygun hangisi olmalıdır?",
+      "options": [
+        "160 V",
+        "230 V",
+        "250 V",
+        "400–450 V"
+      ],
+      "correctIndex": 3,
+      "explanation": "230 V'un tepe değeri `230 × 1,41 = 324,3 V` olup boşta gerilim yükselmesi de hesaba katılarak daimî devrede 400–450 V kondansatör seçilir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Üç fazlı asenkron motorda gövde kaçağı, kopma ve kısa devre arızalarını Avometre ile doğru tespit etme sırasını diziniz.",
+      "items": [
+        "Motorun şebeke enerjisini kesip güvenliği sağlamak ve güç kablosunu ayırmak",
+        "Klemens kutusunu açıp yıldız/üçgen bağlantı köprülerinin tamamını sökmek",
+        "Avometreyi direnç (ohm) kademesine alıp her faz ucu ile motor metal gövdesi arasında gövde kaçağı ölçmek",
+        "Farklı fazların uçları (U–V, V–W, U–W) arasında ölçüm yaparak fazlar arası kısa devre olmadığını doğrulamak",
+        "Her fazın kendi giriş-çıkış dirençlerini (U1–U2, V1–V2, W1–W2) ölçüp eşitliğini kontrol ederek kopma veya bobin içi kısa devreyi tespit etmek"
+      ],
+      "explanation": "Enerji kes -> Köprüleri sök -> Gövde kaçağı -> Fazlar arası kısa devre -> Faz içi direnç eşitliği/kopma testi."
+    },
+    {
+      "prompt": "Bir fazlı motorda arızalı merkezkaç anahtar grubunu değiştirme işlem basamaklarını sıraya diziniz.",
+      "items": [
+        "İş sağlığı güvenliği tedbirlerini alıp motorun elektrik bağlantısını sökmek",
+        "Motor kapaklarını söküp rotoru çıkararak arka rulman önündeki hareketli parçaya ve arka kapaktaki kontağa erişmek",
+        "Arızalı merkezkaç anahtar grubunu söküp motorun kutup/devir sayısına (2/4/6 kutup) uygun sağlam grupla değiştirmek",
+        "Motoru yeniden monte edip Avometre ile yardımcı sargı ve gövde kaçağı kontrollerini yapmak",
+        "Öğretmen gözetiminde enerji vererek motorun kalkındığını ve %75 devirde anahtarın açtığını doğrulamak"
+      ],
+      "explanation": "Enerji kes -> Motoru sök -> Uygun kutuplu yeni merkezkaç grubunu tak -> Monte & ölçüm -> Enerji testi."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Üç Fazlı Motorda İki Fazda Çalışma ve Kopma Teşhisi",
+      "scenario": "Bir torna tezgâhının 5,5 kW üç fazlı asenkron motoru yük altındayken kalkınamamakta ve şiddetli manyetik uğultu çıkarmaktadır. Enerji kesilip klemens köprüleri söküldükten sonra Avometre ohm kademesinde U1–U2 = 3,1 Ω, V1–V2 = 3,1 Ω ve W1–W2 = ∞ (açık devre) ölçülmüştür; gövde kaçağı yoktur.",
+      "question": "Bu ölçüm sonucuna göre motordaki arıza nedir ve bakım teknisyeni nasıl onarmalıdır?",
+      "options": [
+        "W fazı sargısında veya bobin grubu bağlantısında kopma vardır (motor iki fazda kalıp yükte kalkınamamaktadır); motor açılıp W fazı bobin grupları Avometreyle izlenmeli, kopukluk ek yerindeyse lehimlenmeli, bobin içindeyse bobin değiştirilmelidir.",
+        "Motor tamamen sağlamdır, W fazı zaten açık devre olmalıdır.",
+        "W1 ve W2 uçları dışarıdan bakır telle kısa devre edilip motor çalıştırılmalıdır.",
+        "Motora 40 µF daimî kondansatör bağlanmalıdır."
+      ],
+      "correctIndex": 0,
+      "explanation": "MEB 5.1.2: Kopma bir faza ait bobin gruplarında veya ek yerindeyse direnç ölçülmez (∞) ve motor iki fazda kalkınamayıp uğultu yapar; ek yerindeyse lehim, bobindeyse bobin değişimi yapılır."
+    },
+    {
+      "title": "1500 d/dk Bir Fazlı Motora Yanlış Kutuplu Merkezkaç Anahtarı Takılması",
+      "scenario": "Bakım atölyesinde 4 kutuplu (1500 d/dk) bir fazlı kalkış kondansatörlü motorun arızalı merkezkaç anahtarı değiştirilmiştir. Ancak teknisyen depodan yanlışlıkla 2 kutuplu (3000 d/dk) bir merkezkaç anahtarı takmıştır. Motor devreye alındığında normal hızda dönmesine rağmen 20 saniye sonra kalkış kondansatörü aşırı ısınıp patlamış ve yardımcı sargı yanmıştır.",
+      "question": "2 kutuplu merkezkaç anahtarının 4 kutuplu motorda bu yıkıcı arızaya yol açmasının fiziksel nedeni nedir?",
+      "options": [
+        "2 kutuplu anahtar 3000 d/dk'nın %75'i (~2250 d/dk) civarında açılacak yay/palet ayarına sahiptir; 4 kutuplu motor en fazla ~1450 d/dk'ya çıktığı için merkezkaç kuvveti yayı yenememiş, kontak hiç açılmamış ve kalkış kondansatörü ile yardımcı sargı sürekli devrede kalıp yanmıştır.",
+        "2 kutuplu anahtar 500 d/dk'da çok erken açtığı için kondansatör patlamıştır.",
+        "4 kutuplu motorlarda merkezkaç anahtarı kullanılmaz.",
+        "Elektrolit kondansatör gerilimi 450 V olduğu için patlamıştır."
+      ],
+      "correctIndex": 0,
+      "explanation": "MEB 5.3.2: Merkezkaç anahtarının yay ve paletleri motorun devir sayısına (2/4/6 kutup) göre seçilmelidir; yüksek devirli (3000 d/dk) anahtar 1500 d/dk motorda açılmaz ve yardımcı sargı ile kalkış kondansatörünü yakar."
+    }
+  ]
+}

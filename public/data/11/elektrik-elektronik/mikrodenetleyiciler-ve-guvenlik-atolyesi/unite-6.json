@@ -1,0 +1,338 @@
+{
+  "id": "11-elektrik-elektronik-mikrodenetleyiciler-ve-guvenlik-atolyesi-u6",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Mikrodenetleyiciler ve Güvenlik Atölyesi",
+  "subjectSlug": "mikrodenetleyiciler-ve-guvenlik-atolyesi",
+  "branches": [
+    "guvenlik-sistemleri"
+  ],
+  "unitNumber": 6,
+  "title": "Elektronik Güvenlik Devreleri",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Mikrodenetleyiciler Ve Güvenlik Atölyesi 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/MİKRODENETLEYİCİLER VE GÜVENLİK ATÖLYESİ-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "422-460",
+    "chapter": "6. Öğrenme Birimi: Elektronik Güvenlik Devreleri"
+  },
+  "summaryCards": [
+    {
+      "heading": "Dedektör Devreleri: Sıcaklık, Alev, Gaz, Hareket ve Yaklaşım",
+      "coreIdea": "Mikrodenetleyici tabanlı güvenlik devrelerinde NTC/LM35 (sıcaklık), IR alev sensörü, MQ gaz sensörü, PIR (hareket) ve HC-SR04 (yaklaşım) sensörleriyle erken tehlike algılama yapılır.",
+      "detailedExplanation": "Özel güvenlik ve akıllı bina uygulamalarında mikrodenetleyiciye bağlanan çeşitli sensör modülleriyle çok amaçlı koruma devreleri tasarlanır. Sıcaklık dedektöründe NTC veya LM35/DHT11 ile ölçülen değer kritik eşiği (ör. 55 °C) aştığında buzzer ve uyarı LED'i tetiklenir. Alev dedektörü devresinde 760–1100 nm aralığındaki kızılötesi alev ışımasını algılayan IR fotodiyot modülü kullanılır. Gaz dedektöründe ise MQ-2/MQ-4 sensörleri LPG, metan ve duman yoğunluğunu analog/dijital sinyalle bildirerek gaz kesme selenoid valfini ve fanı çalıştırır. Hareket (PIR) ve Yaklaşım (HC-SR04 veya IR engel) dedektörleri ise yasaklı bölgeye yaklaşmayı ölçerek alarm üretir.",
+      "bulletPoints": [
+        "Alev sensörü modülü alevin yaydığı 760–1100 nm dalga boyundaki kızılötesi ışığı algılar.",
+        "Gaz dedektör devresinde tehlike anında buzzer ile birlikte gaz vanası rölesi ve aspiratör fanı da tetiklenebilir.",
+        "Analog sensörlerde (MQ gaz, LM35) hassasiyet eşik değeri yazılım içinde veya modül üzerindeki trimpotla ayarlanır.",
+        "Yüksek güçlü aktüatörler (selenoit vana, 230 V lamba) mutlaka optokuplörlü röle modülü üzerinden sürülür."
+      ],
+      "examTip": "Gaz kaçağı algılama devresinde yalnızca sesli uyarı yetmez; güvenlik otomasyonu için röle üzerinden gaz kesme selenoid vanası ve havalandırma fanı da kontrol edilmelidir.",
+      "commonMistakes": [
+        "Alev sensörünü doğrudan güneş ışığına maruz bırakıp hatalı alev alarmı almak.",
+        "Gaz sensörü ısıtıcı bobinini çektiği yüksek akıma rağmen doğrudan MCU dijital pininden beslemeye çalışmak."
+      ],
+      "realWorldExample": "Bir kazan dairesi güvenlik kartında MQ-4 doğalgaz sensörü eşiği aştığında Arduino röle modülüyle gaz selenoid vanasını kapatır ve siren çalar.",
+      "textDiagram": "[Sıcaklık / Alev / MQ Gaz / PIR] ──► [Arduino Karşılaştırma] ──► [Optokuplörlü Röle] ──► [Siren / Vana / Fan]",
+      "codeExample": "int alev = digitalRead(4);\nint gaz = analogRead(A0);\nif (alev == LOW || gaz > 450) {\n  digitalWrite(7, HIGH); // Röle & Siren Aktif\n} else { digitalWrite(7, LOW); }"
+    },
+    {
+      "heading": "Geçiş Kontrol Sistemleri: Şifreli Kilit, RFID Kartlı Geçiş ve Parmak İzi",
+      "coreIdea": "Geçiş kontrol devrelerinde Keypad (şifreli), MFRC522 RFID modülü (SPI haberleşmeli kartlı geçiş) ve optik parmak izi okuyucu (UART) ile kapı kilidi rölesi yönetilir.",
+      "detailedExplanation": "Fiziksel güvenlikte yetkisiz kişilerin girişini önlemek için üç temel kimlik doğrulama yöntemi mikrodenetleyiciyle uygulanır: 1) Şifreli Kilit (Keypad + LCD + Röle): Girilen şifre hafızadaki şifreyle eşleşirse kapı kilidi rölesi açılır. 2) Kartlı Geçiş (RFID - RC522): 13,56 MHz frekansında çalışan MFRC522 okuyucu SPI arayüzüyle (MOSI: D11, MISO: D12, SCK: D13, SDA/SS: D10) kartın benzersiz UID numarasını okur; yetkili UID listesinde varsa kapı açılır. 3) Biyometrik Parmak İzi Okuyucu: UART seri haberleşme üzerinden parmak izi şablonunu kaydeder ve eşleşme hâlinde yüksek güvenlikli geçiş izni verir. Kapı kilitlerinde elektrikli/manyetik kilit bobinleri röle üzerinden harici 12 V DC ile beslenir ve bobine paralel ters koruma diyodu (1N4007) bağlanır.",
+      "bulletPoints": [
+        "MFRC522 RFID modülü 3,3 V besleme ile çalışır (5 V'a bağlanırsa yanar!) ve SPI pinlerini (D10–D13) kullanır.",
+        "Parmak izi modülü biyometrik veriyi kendi hafızasında şablon olarak saklar ve UART üzerinden ID numarası döndürür.",
+        "12 V elektrikli kapı kilidi bobinine paralel ters yönde (katot +'ya) 1N4007 diyot bağlanarak röle kontakları ark ve ters EMK'dan korunur.",
+        "Hatalı şifre/kart denemelerinde belirli sayıdan sonra (ör. 3 hatalı giriş) sistem geçici kilitlenip uyarı verebilir."
+      ],
+      "examTip": "MFRC522 RFID okuyucu modülü kesinlikle Arduino'nun +3,3 V pininden beslenmelidir (+5 V'a bağlanırsa modül yanar!) ve SPI haberleşmesi D11-D12-D13 pinlerini kullanır.",
+      "commonMistakes": [
+        "MFRC522 RFID modülünü yanlışlıkla 5 V pinine bağlayıp yakmak.",
+        "12 V kapı kilidi bobinine paralel ters EMK diyodu (1N4007) takmayıp röle kontaklarının yapışmasına ve MCU'nun resetlenmesine yol açmak."
+      ],
+      "realWorldExample": "Laboratuvar kapısında MFRC522 okuyucuya yetkili öğretmen kartı okutulduğunda UID eşleşir, yeşil LED yanar ve 12 V elektrikli kilit karşılığı 3 saniye çekilir.",
+      "textDiagram": "[RFID RC522 (3,3V, SPI)] / [Parmak İzi (UART)] ──► [Arduino] ──► [Röle] ──► [12V Kapı Kilidi // 1N4007 Diyot]",
+      "codeExample": "#include <SPI.h>\n#include <MFRC522.h>\nMFRC522 rfid(10, 9); // SS=10, RST=9\n// setup: SPI.begin(); rfid.PCD_Init();"
+    },
+    {
+      "heading": "Akıllı Ev Aydınlatma ve Isıtma Güvenlik Otomasyonu",
+      "coreIdea": "Akıllı ev otomasyonunda LDR/PIR ve Bluetooth/Wi-Fi üzerinden aydınlatma ile LM35/DHT11 termostat kontrollü ısıtma güvenli biçimde röle/triyakla yönetilir.",
+      "detailedExplanation": "Elektronik güvenlik sistemlerinin devamında konfor ve enerji güvenliği sağlayan akıllı ev aydınlatma ve ısıtma uygulamaları yer alır. Akıllı aydınlatma devresinde ortam ışığını ölçen LDR ve hareketi algılayan PIR sensörü birlikte çalışır (hava karanlıksa VE hareket varsa lambayı yak) veya Bluetooth/Wi-Fi üzerinden telefonla 230 V lamba röle modülü aracılığıyla kontrol edilir. Akıllı ısıtma devresinde ise ortam sıcaklığı LM35/DHT11 ile ölçülür; kullanıcının Keypad veya telefondan belirlediği hedef sıcaklığın altına düşüldüğünde ısıtıcı rölesi açılır, hedefe ulaşıldığında kapatılır (histerezis bandıyla sık aç-kapa önlenir). 230 V AC hatlarla çalışılan tüm röle modüllerinde yüksek gerilim yolları düşük gerilim kontrol devresinden optokuplör ile izole edilmelidir.",
+      "bulletPoints": [
+        "Optokuplörlü röle modülü 5 V mikrodenetleyici ile 230 V AC şebeke hattını elektriksel olarak yalıtır.",
+        "Isıtma kontrolünde histerezis (ör. 21 °C'de aç, 22 °C'de kapat) rölenin sürekli tıkırdayıp bozulmasını önler.",
+        "Akıllı aydınlatmada uzaktan/otomatik kontrol evde yokken varlık simülasyonu sağlayarak hırsızlığa karşı caydırıcılık da oluşturur.",
+        "230 V AC röle kablolamasında mutlaka sigorta ve yalıtımlı kutu kullanılmalıdır."
+      ],
+      "examTip": "Isıtma otomasyonunda tek bir eşik değer (ör. tam 22,0 °C) yerine histerezis aralığı (ör. 21,5 °C'de aç, 22,5 °C'de kapat) kullanmak röle kontak ömrünü korur.",
+      "commonMistakes": [
+        "230 V AC yükü breadboard üzerinden geçirerek yüksek gerilim çarpılma/erime tehlikesi oluşturmak.",
+        "Histerezis koymadan tam sınır sıcaklıkta rölenin saniyede birkaç kez çekip bırakmasına yol açmak."
+      ],
+      "realWorldExample": "Akıllı ev ısıtma projesinde oda sıcaklığı 20 °C'nin altına düşünce röle kombi/ısıtıcıyı çalıştırır, 21 °C'ye çıkınca durdurur.",
+      "textDiagram": "[LDR + PIR / LM35] ──► [Arduino (Histerezis / Mantık)] ──► [Optokuplörlü Röle] ──► [230V Lamba / Isıtıcı]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "RFID (MFRC522)",
+      "definition": "13,56 MHz radyo frekansıyla temassız kartların UID kimliğini SPI protokolü üzerinden okuyan 3,3 V beslemeli kartlı geçiş modülü."
+    },
+    {
+      "term": "SPI Haberleşme",
+      "definition": "MOSI (D11), MISO (D12), SCK (D13) ve SS (D10) hatlarını kullanan yüksek hızlı senkron seri haberleşme protokolü."
+    },
+    {
+      "term": "Optokuplör",
+      "definition": "5 V mikrodenetleyici devresi ile 230 V AC güç devresini ışık yoluyla birbirinden elektriksel olarak yalıtan eleman."
+    },
+    {
+      "term": "Histerezis",
+      "definition": "Isıtma veya soğutma kontrolünde rölenin sınır değer etrafında sürekli açılıp kapanmasını önleyen açma-kapama sıcaklık farkı bandı."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "MFRC522 RFID kart okuyucu modülü kaç volt ile beslenmelidir ve hangi haberleşme protokolünü kullanır?",
+      "back": "+3,3 V DC ile beslenir (5 V yakar!) ve SPI protokolünü (D10–D13) kullanır."
+    },
+    {
+      "front": "12 V elektrikli kapı kilidi bobinine paralel ters yönde (1N4007) diyot bağlanmasının nedeni nedir?",
+      "back": "Kilit enerjisi kesildiğinde bobinde oluşan yüksek ters EMK darbesini sönümleyerek röle ve mikrodenetleyiciyi korumak."
+    },
+    {
+      "front": "Akıllı ev ısıtma devresinde neden histerezis (ör. 21 °C'de aç, 22 °C'de kapat) uygulanır?",
+      "back": "Sıcaklık tam sınır değerdeyken rölenin sürekli hızlıca açılıp kapanmasını (tıkırdamasını) ve kontaklarının yanmasını önlemek için."
+    },
+    {
+      "front": "230 V AC lamba veya ısıtıcıyı Arduino ile sürerken güvenlik için röle kartında hangi yalıtım elemanı bulunur?",
+      "back": "Optokuplör (ışıkla elektriksel izolasyon sağlar)."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "MFRC522 RFID okuyucu modülü doğrudan Arduino'nun +5 V çıkışına bağlanarak çalıştırılmalıdır.",
+      "isTrue": false,
+      "explanation": "MFRC522 3,3 V ile çalışan bir modüldür; +5 V beslemeye bağlanırsa zarar görür."
+    },
+    {
+      "statement": "Elektrikli kapı kilidi bobinine paralel bağlanan diyot, bobin enerjisi kesildiğinde oluşan ters EMK'yı söndürür.",
+      "isTrue": true,
+      "explanation": "Serbest geçiş (flyback) diyodu yüksek voltaj pikini kendi üzerinden boşaltır."
+    },
+    {
+      "statement": "230 V AC şehir şebekesi doğrudan breadboard hatları üzerinden taşınabilir.",
+      "isTrue": false,
+      "explanation": "Breadboard yalnızca düşük voltajlı (5–12 V) ve düşük akımlı sinyaller içindir; 230 V AC kesinlikle breadboard'a verilmez."
+    },
+    {
+      "statement": "Alev sensörleri alevin yaydığı belirli dalga boyundaki kızılötesi (IR) ışımayı algılayarak çalışır.",
+      "isTrue": true,
+      "explanation": "760–1100 nm arası IR ışımaya duyarlı fotodiyot kullanır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Kartlı geçiş sistemlerinde yaygın kullanılan MFRC522 RFID okuyucu modülü ____ V besleme ile çalışır.",
+      "answer": "3,3",
+      "acceptableAnswers": [
+        "3,3",
+        "3.3",
+        "3,3 V"
+      ],
+      "hint": "5 V değil, daha düşük standart besleme.",
+      "explanation": "MFRC522 3,3 V güç pinine bağlanmalıdır."
+    },
+    {
+      "prompt": "MFRC522 RFID modülü Arduino ile ____ seri haberleşme protokolü (D10–D13) üzerinden iletişim kurar.",
+      "answer": "SPI",
+      "acceptableAnswers": [
+        "SPI",
+        "spi"
+      ],
+      "hint": "MOSI, MISO, SCK, SS hatlı protokol.",
+      "explanation": "SPI hızlı senkron veri aktarımı sağlar."
+    },
+    {
+      "prompt": "5 V mikrodenetleyici ile 230 V AC röle yükü arasında elektriksel yalıtım sağlayan elemana ____ denir.",
+      "answer": "optokuplör",
+      "acceptableAnswers": [
+        "optokuplör",
+        "Optokuplör",
+        "optoizolatör"
+      ],
+      "hint": "LED ve fototransistörlü yalıtım elemanı.",
+      "explanation": "Optokuplör yüksek gerilimin MCU'ya geçmesini önler."
+    },
+    {
+      "prompt": "Isıtma kontrolünde rölenin sınır sıcaklıkta sürekli aç-kapa yapmasını önlemek için ____ bandı uygulanır.",
+      "answer": "histerezis",
+      "acceptableAnswers": [
+        "histerezis",
+        "Histerezis"
+      ],
+      "hint": "Açma ve kapama eşikleri arasındaki fark.",
+      "explanation": "Histerezis kontak ömrünü uzatır."
+    },
+    {
+      "prompt": "12 V kapı kilidi bobini kesildiğinde oluşan ters EMK'yı sönümlemek için bobine paralel ____ bağlanır.",
+      "answer": "diyot",
+      "acceptableAnswers": [
+        "diyot",
+        "1N4007",
+        "koruma diyodu"
+      ],
+      "hint": "Serbest geçiş (flyback) elemanı.",
+      "explanation": "Ters paralel diyot röle ve devreyi korur."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "MFRC522 RFID",
+      "right": "3,3 V besleme ve SPI (D10–D13) ile kart okur",
+      "hint": "13,56 MHz kart okuyucu"
+    },
+    {
+      "left": "Parmak İzi Modülü",
+      "right": "UART seri port üzerinden biyometrik doğrulama yapar",
+      "hint": "TX/RX bağlantılı"
+    },
+    {
+      "left": "Optokuplörlü Röle",
+      "right": "5 V MCU ile 230 V AC yükü yalıtarak sürer",
+      "hint": "Akıllı ev aydınlatma/ısıtma"
+    },
+    {
+      "left": "1N4007 (Flyback) Diyot",
+      "right": "Kapı kilidi bobininin ters EMK pikini söndürür",
+      "hint": "Bobine ters paralel"
+    },
+    {
+      "left": "Histerezis Kontrolü",
+      "right": "Isıtma rölesinin sürekli aç-kapa yapmasını önler",
+      "hint": "Alt ve üst sıcaklık eşiği"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "MFRC522 RFID kart okuyucu modülünü Arduino Uno'ya bağlarken besleme (VCC) pini nereye bağlanmalıdır?",
+      "options": [
+        "VIN (9 V)",
+        "5 V pinine",
+        "3,3 V pinine",
+        "A0 pinine"
+      ],
+      "correctIndex": 2,
+      "explanation": "MFRC522 3,3 V ile çalışır; 5 V bağlanırsa bozulabilir."
+    },
+    {
+      "question": "Arduino Uno ile MFRC522 arasında kullanılan SPI haberleşme pinleri hangileridir?",
+      "options": [
+        "A4 ve A5",
+        "D10 (SS), D11 (MOSI), D12 (MISO), D13 (SCK)",
+        "D0 ve D1",
+        "D2 ve D3"
+      ],
+      "correctIndex": 1,
+      "explanation": "Uno'nun donanımsal SPI pinleri D10–D13 arasındadır."
+    },
+    {
+      "question": "Akıllı ev ısıtma uygulamasında oda sıcaklığı 22,0 °C iken rölenin saniyede birkaç kez çekip bırakmasını önlemek için kodda ne yapılmalıdır?",
+      "options": [
+        "Histerezis aralığı (ör. 21,5 °C'de aç, 22,5 °C'de kapat) tanımlanmalıdır",
+        "Röle sökülmelidir",
+        "RFID eklenmelidir",
+        "Diyot çıkarılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Histerezis aralığı ölçüm gürültüsünde rölenin titremesini önler."
+    },
+    {
+      "question": "Bir gaz kaçağı dedektörü devresinde gaz yoğunluğu eşiği aştığında güvenlik açısından hangi ek eylemlerin tetiklenmesi en doğrudur?",
+      "options": [
+        "Sadece kıvılcım çıkarmak",
+        "Sesli/ışıklı uyarı ile birlikte gaz kesme selenoid vanasını kapatmak ve havalandırma fanını çalıştırmak",
+        "Isıtıcıyı açmak",
+        "Kapıyı kilitlemek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gazı kesmek ve ortamı havalandırmak patlama riskini ortadan kaldırır."
+    },
+    {
+      "question": "12 V DC ile çalışan elektrikli kapı kilidi her açılıp kapandığında Arduino resetleniyorsa devrede eksik olan koruma elemanı nedir?",
+      "options": [
+        "Kilit bobinine ters paralel bağlanan serbest geçiş diyodu (1N4007) ve/veya ayrı güç kaynağı",
+        "Keypad kütüphanesi",
+        "LDR sensörü",
+        "3,3 V regülatör"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bobinin enerjisi kesilirken oluşan yüksek ters EMK darbesi paralel diyotla söndürülmezse MCU'yu resetler."
+    },
+    {
+      "question": "Akıllı aydınlatma devresinde yalnızca hava karanlıkken ve ortamda hareket varken lambanın yanması için LDR ve PIR verileri yazılımda nasıl birleştirilir?",
+      "options": [
+        "VE (`&&`) mantığıyla: `if (karanlik && hareket)`",
+        "VEYA (`||`) mantığıyla",
+        "Sadece `delay()` ile",
+        "Hiçbir koşul olmadan"
+      ],
+      "correctIndex": 0,
+      "explanation": "İki şartın aynı anda sağlanması gerektiği için VE (`&&`) operatörü kullanılır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "RFID kartlı geçiş sisteminin çalışma sırasını diziniz.",
+      "items": [
+        "Kartın MFRC522 anten alanına yaklaştırılması ve UID numarasının SPI ile okunması",
+        "Okunan UID numarasının kayıtlı yetkili kartlar listesiyle karşılaştırılması",
+        "Kart yetkili ise yeşil LED yakılıp röle üzerinden 12 V kapı kilidinin 3 saniye açılması",
+        "Süre sonunda rölenin bırakarak kapının yeniden kilitlenmesi"
+      ],
+      "explanation": "Okuma -> Yetki kontrolü -> Kilit açma -> Yeniden kilitleme."
+    },
+    {
+      "prompt": "Gaz kaçağı algılama ve otomatik müdahale devresinin akışını sıraya koyunuz.",
+      "items": [
+        "MQ gaz sensörünün ısınma süresini tamamlayıp ortam havasını ölçmesi",
+        "Gaz yoğunluğunun belirlenen güvenlik eşiğinin üzerine çıkması",
+        "Mikrodenetleyicinin buzzer ve kırmızı LED uyarısını başlatması",
+        "Röle modülü üzerinden gaz selenoid vanasını kapatıp tahliye fanını çalıştırması"
+      ],
+      "explanation": "Ölçüm -> Eşik aşımı -> Uyarı -> Vana kesme ve havalandırma."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Isıtma Rölesinin Sürekli Tıkırdaması",
+      "scenario": "Bir öğrenci akıllı ev ısıtma devresinde `if (sicaklik < 22.0) digitalWrite(role, HIGH); else digitalWrite(role, LOW);` kodunu yazıyor. Sıcaklık 22,0 °C sınırına geldiğinde sensördeki 0,1 °C'lik oynamalar yüzünden röle sürekli saniyede birkaç kez çekip bırakıyor.",
+      "question": "Bu sorunu gidermek için yazılımda ne değiştirilmelidir?",
+      "options": [
+        "Histerezis eklenmelidir: örneğin `if (sicaklik < 21.5) digitalWrite(role, HIGH); else if (sicaklik > 22.5) digitalWrite(role, LOW);`",
+        "Röle 3,3 V'a bağlanmalıdır",
+        "RFID kütüphanesi eklenmelidir",
+        "Optokuplör sökülmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Alt ve üst eşikler arasında 1 °C'lik histerezis bandı rölenin kararsız aç-kapa yapmasını önler."
+    },
+    {
+      "title": "Isınan ve Kart Okumayan MFRC522 Modülü",
+      "scenario": "Öğrenci RFID kartlı geçiş devresini kurduktan sonra MFRC522 modülünün çok ısındığını ve hiçbir kartı okumadığını fark ediyor. Bağlantılara bakıldığında modülün VCC ucunun Arduino'nun 5 V pinine takıldığı görülüyor.",
+      "question": "Yapılan donanım hatası nedir?",
+      "options": [
+        "MFRC522 3,3 V çalışma gerilimine sahiptir; 5 V verilmesi modüle zarar vermiştir",
+        "D10-D13 pinleri yanlıştır",
+        "1N4007 diyot eksiktir",
+        "SPI hızı düşüktür"
+      ],
+      "correctIndex": 0,
+      "explanation": "MFRC522 mutlaka 3,3 V pinine bağlanmalıdır."
+    }
+  ]
+}

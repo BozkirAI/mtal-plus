@@ -1,0 +1,439 @@
+{
+  "id": "12-elektrik-elektronik-3d-modelleme-u2",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "3D Modelleme",
+  "subjectSlug": "3d-modelleme",
+  "branches": [
+    "endustriyel-bakim-onarim",
+    "otomasyon-sistemleri",
+    "asansor-sistemleri"
+  ],
+  "unitNumber": 2,
+  "title": "3D Tasarım Yazılımı ile 3D Modelleme Tasarlama",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "3D Modelleme 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/3D MODELLEME_11-12 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "130-234",
+    "chapter": "2. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "CAD Yazılımları, Bulut Tabanlı Çalışma ve Arayüz Bileşenleri",
+      "coreIdea": "Bilgisayar Destekli Tasarım (CAD) yazılımları; katı modelleme, montaj, teknik dokümantasyon ve simülasyon süreçlerini tek platformda birleştirir.",
+      "detailedExplanation": "CAD (Computer Aided Design - Bilgisayar Destekli Tasarım) yazılımları, mühendislik ürünlerinin üç boyutlu olarak modellenmesini, montaj ilişkilerinin kurulmasını, mekanik gerilme/hareket simülasyonlarının yapılmasını ve üretim dosyalarının dışa aktarılmasını sağlar. Modern bulut tabanlı modelleme-montaj yazılımlarında projeler yerel diskin yanında bulut veri panelinde (Data Panel) saklanır; böylece ekip üyeleri aynı tasarım üzerinde farklı cihazlardan eş zamanlı çalışabilir ve gerekirse Offline (çevrimdışı) modda çalışmaya devam edebilir. Yazılım ana ekranında şu temel bileşenler yer alır: Üstte hızlı erişim araç çubuğu (Ana Sayfa, Veri Paneli, Dosya, Kaydet, Geri Al, Yinele) ve çalışma modlarını (Design/Tasarım, Render, Animation, Simulation, Manufacturing) seçtiren araç çubuğu; sağ üstte modeli ön, üst, sağ ve izometrik açılardan hızla döndüren ViewCube (Görünüm Küpü); solda tüm gövdeleri, eskizleri ve bileşenleri hiyerarşik olarak listeleyen Ürün (Unsur) Ağacı (Browser); altta ise yapılan her çizim ve katı işlemini kronolojik kaydedip geriye dönük parametrik düzenleme yapmaya imkân veren Zaman Çizelgesi (Timeline) ve altta Gezgin Paneli (Navigation Bar) bulunur.",
+      "bulletPoints": [
+        "Hızlı Erişim Menüsündeki Dosya bölümünden Yeni, Aç, Kaydet, Dışa Aktar (STEP, IGES, STL) ve 3B Baskı komutlarına ulaşılır.",
+        "ViewCube (Görünüm Küpü) modelin standart ortografik (Ön, Üst, Sağ) ve izometrik bakış açılarına tek tıkla geçmesini sağlar.",
+        "Ürün Ağacı (Browser), parçaları, eskizleri (Sketch), gövdeleri (Bodies) ve düzlemleri (Origin) yönetir.",
+        "Zaman Çizelgesi (Timeline), parametrik tasarımda önceki bir adıma dönüp ölçü değiştirmeyi mümkün kılar.",
+        "Veri Paneli (Data Panel) bulut projelerine erişim ve ekip içi dosya paylaşımı sunar."
+      ],
+      "examTip": "Parametrik CAD yazılımlarında geçmiş bir ölçüyü değiştirmek için modelin silinmesine gerek olmadığını, Zaman Çizelgesi (Timeline) veya Unsur Ağacı üzerinden ilgili adımın düzenlenebildiğini unutma.",
+      "commonMistakes": [
+        "Çizim dosyasını yalnızca yerel projeye kaydedip bulut senkronizasyonu olmadan başka bilgisayardan açmaya çalışmak.",
+        "Gövdeler (Bodies) ile Bileşenler (Components) arasındaki farkı göz ardı edip montaj hareketi (Joint) tanımlamaya çalışmak."
+      ],
+      "realWorldExample": "Bir asansör kumanda panosu braketinin vida deliği çapı 4 mm'den 5 mm'ye çıkarılmak istendiğinde, Zaman Çizelgesinde delik eskizine çift tıklanıp ölçü 5 mm yapıldığında tüm katı model ve teknik resim otomatik güncellenir.",
+      "textDiagram": "+----------------------------------------------------------+\n| [Veri Paneli] [Dosya] [Kaydet]     [TASARIM ARAC CUBUGU] |\n+-------------+----------------------------------+---------+\n| URUN AGACI  |                                  |ViewCube |\n| - Origin    |     3D CALISMA ALANI             | [UST]   |\n| - Sketches  |         (X, Y, Z)                | [ON][SG]|\n| - Bodies    |                                  +---------+\n+-------------+--------------------------------------------+\n| ZAMAN CIZELGESI: [Sketch1] -> [Extrude1] -> [Fillet1]    |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Görünüm Ayarları, Seçim Teknikleri ve Kişiselleştirme",
+      "coreIdea": "Doğru görünüm stili, fare/kısayol ayarları ve pencereden pencereye nesne seçim teknikleri karmaşık 3D modellerde hız ve doğruluk sağlar.",
+      "detailedExplanation": "3D tasarım ortamında verimli çalışabilmek için ekran görünümü ve seçim araçlarının amaca uygun ayarlanması gerekir. Gezgin Paneli (Navigation Bar) üzerinden Orbit (serbest döndürme), Look At (yüzeye dik bakma), Pan (ekranı kaydırma), Zoom (yakınlaştırma) ve Display Settings (Görüntü Ayarları) yönetilir. Görsel Stil (Visual Style) seçenekleri arasında Gölgeli (Shaded), Gölgeli ve Görünür Kenarlı (Shaded with Visible Edges Only), Tel Kafes (Wireframe) ve Gizli Kenarlı Tel Kafes bulunur; iç kanalları veya vida yuvalarını görmek gerektiğinde Tel Kafes veya Kesit Analizi (Section Analysis) tercih edilir. Nesne seçiminde sol üstten sağ alta doğru çekilen mavi dikdörtgen pencere yalnızca tamamen içinde kalan nesneleri seçerken, sağdan sola doğru çekilen yeşil/turuncu kesik çizgili pencere dokunduğu tüm nesneleri seçer. Çoklu seçimde CTRL veya SHIFT tuşu kullanılır; tek bir çizgi zincirini seçmek için çift tıklama veya Zincir Seçimi (Chain Selection) etkinleştirilir. Ayrıca Sağ Tık Kısayol Menüsü, S tuşu ile açılan komut arama kutusu ve birim ayarları (mm, cm, inç) Tercihler (Preferences) menüsünden özelleştirilebilir.",
+      "bulletPoints": [
+        "Soldan sağa seçim kutusu sadece tamamen içine aldığı unsurları; sağdan sola seçim kutusu dokunduğu her unsuru seçer.",
+        "Tel Kafes (Wireframe) görünümü, katı modelin içindeki gizli delik ve geometrileri incelemek için kullanılır.",
+        "Look At aracı seçilen bir eskiz düzlemine veya yüzeye kamerayı tam dik konuma getirir.",
+        "Sık kullanılan komutlara hızlı erişim için 'S' kısayol kutusu veya sağ tık menüsü özelleştirilebilir.",
+        "Varsayılan ölçü birimi Belge Ayarları (Document Settings) altından milimetre (mm) olarak kontrol edilmelidir."
+      ],
+      "examTip": "Soldan sağa seçim = Tamamı içinde kalanlar; Sağdan sola seçim = Kesip dokunduğu her nesne. Bu CAD kuralı hemen her yazılımda aynıdır.",
+      "commonMistakes": [
+        "Ölçü birimi inç (inch) iken milimetre ölçüsüyle çizim yapıp modelin 25,4 kat büyük çıkmasına yol açmak.",
+        "Look At veya ViewCube kullanmadan eğik bakış açısıyla çizim yapıp koordinat hatası oluşturmak."
+      ],
+      "realWorldExample": "İç içe geçmiş bir step motor tutucu montajında sadece içteki cıvata başlarını seçmek için önce kesit görünümü veya Tel Kafes modu açılır, ardından sağdan sola seçim penceresi yerine tekil CTRL+tıklama ile doğru yüzeyler seçilir.",
+      "textDiagram": "  SOLDAN SAGA SECIM                 SAGDAN SOLA SECIM\n  +---------------+                 + - - - - - - - +\n  | [Tamami icinde|  -> SECILIR     |  [Dokundugu   | -> SECILIR\n  |  olanlar]     |                 |   her nesne]  |\n  +---------------+                 + - - - - - - - +"
+    },
+    {
+      "heading": "2D Eskiz (Sketch) Çizim Ortamı ve Kısıtlamalar",
+      "coreIdea": "Her katı modellemenin temeli; X-Y, X-Z veya Y-Z düzlemlerinde çizilen, ölçülendirilen ve geometrik kısıtlamalarla tam tanımlı hâle getirilen 2D eskizlerdir.",
+      "detailedExplanation": "3D katı gövdeler oluşturmanın ilk aşaması iki boyutlu Sketch (Eskiz) çizimidir. Kullanıcı Önce Çizim Oluştur (Create Sketch) komutuyla Origin düzlemlerinden (XY, XZ, YZ) veya mevcut bir katı yüzeyden birini seçer. Eskiz ortamında temel Drawing (Çizim) komutları kullanılır: Line (Çizgi), Rectangle (2-Nokta, 3-Nokta veya Merkez Dikdörtgen), Circle (Merkez Çap, 2-Nokta, 3-Nokta, Teğet Daire), Arc (Yay), Polygon (Çokgen), Slot (Kanal/Yuva), Ellipse (Elips) ve Spline (Eğri). Eskiz düzenleme araçları ise Fillet (köşe yuvarlama), Trim (fazla çizgi budama), Extend (uzatma), Offset (öteleme), Mirror (aynalama) ve Rectangular/Circular Pattern (dikdörtgensel/dairesel çoğaltma) komutlarından oluşur. Çizimin serbest kalıp bozulmaması için Sketch Dimension (D tuşu) ile uzunluk, açı ve çap ölçüleri verilir; ayrıca Yatay/Dikey (Horizontal/Vertical), Eşit (Equal), Teğet (Tangent), Dik (Perpendicular), Paralel (Parallel) ve Eş Merkezli (Concentric) gibi geometrik kısıtlamalar (Constraints) uygulanır. Kapalı bir profil oluştuğunda içi açık mavi renkle dolgulanır ve Finish Sketch (Çizimi Bitir) ile 3D katı ortama geçilir.",
+      "bulletPoints": [
+        "Sketch çizimi için mutlaka bir referans düzlem (XY, XZ, YZ) veya düz katı yüzey seçilmelidir.",
+        "Temel çizim komutları: Line, Rectangle, Circle, Arc, Polygon, Slot ve Spline.",
+        "Düzenleme komutları: Trim (budama), Offset (öteleme), Fillet (radyus), Mirror (aynalama), Pattern (çoğaltma).",
+        "Ölçülendirme (Dimension) ve Geometrik Kısıtlamalar (Teğet, Eşit, Eş Merkezli vb.) çizgi rengini tam tanımlı (siyah) yapar.",
+        "Katı oluşturabilmek için eskiz konturunun boşluksuz ve tamamen kapalı (mavi alan) olması şarttır."
+      ],
+      "examTip": "Bir eskizin Extrude (katılaştırma) yapılabilmesi için çizgilerin uç uca tam birleşerek kapalı bir alan oluşturması gerekir; açık profiller katı değil yalnızca yüzey (Surface) oluşturabilir.",
+      "commonMistakes": [
+        "Çizgi uçlarını tam birleştirmeyip açık profil bırakmak ve Extrude komutunda alan seçememek.",
+        "Ölçü ve kısıtlama vermeden göz kararı çizim yapmak; sonraki adımlarda geometri kaymasına neden olur."
+      ],
+      "realWorldExample": "Bir NEMA 17 step motor montaj plakası çizilirken önce Merkez Dikdörtgen (Center Rectangle) ile 42×42 mm kare çizilir, merkezine Ø22 mm mil boşluğu, köşelerine ise 31 mm eksen aralıklı 4 adet M3 montaj deliği Circular Pattern veya Mirror ile yerleştirilir.",
+      "textDiagram": "+----------------------------------------------------------+\n|           2D ESKIZ (SKETCH) -> KATI AKISI                |\n+----------------------------------------------------------+\n| 1. Duzlem Sec (XY/XZ/YZ) -> 2. Profil Ciz (Line/Circle)  |\n| -> 3. Olcu (Dimension) & Kisitlama (Constraints)         |\n| -> 4. Kapali Alan (Mavi Dolgu) -> 5. Finish Sketch       |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Katı Modelleme (Solid) ve Değiştirme Komutları",
+      "coreIdea": "2D eskizler Extrude, Revolve, Sweep ve Loft komutlarıyla 3D hacme dönüştürülür; Fillet, Chamfer, Shell, Hole ve Thread komutlarıyla detaylandırılır.",
+      "detailedExplanation": "Finish Sketch ile eskizden çıkıldıktan sonra Katı (Solid) sekmesindeki CREATE (Oluştur) ve MODIFY (Değiştir) komutları kullanılarak üç boyutlu model inşa edilir. En temel katı komutu Extrude (Ekstrüde Et) olup kapalı 2D profili belirli bir mesafe boyunca uzatarak katı gövde oluşturur (Join: ekle, Cut: kes/çıkar, Intersect: kesiştir, New Body: yeni gövde). Revolve (Döndürerek Oluştur) komutu bir profili belirlenen eksen etrafında 360° veya istenen açıda döndürerek mil, kasnak, flanş gibi silindirik parçalar üretir. Sweep (Süpür) bir kesiti bir yol (path) boyunca ilerleterek boru veya kablo kanalı oluştururken; Loft komutu farklı düzlemlerdeki iki veya daha fazla kesit arasında yumuşak geçişli katı gövde üretir. MODIFY grubunda yer alan Fillet (Radyus) keskin kenarları yuvarlayarak gerilme yığılmasını azaltır, Chamfer (Pah Kırma) köşelere açılı eğim verir, Shell (Kabuk) katı gövdenin içini belirlenen et kalınlığında boşaltarak kutu/muhafaza oluşturur. Ayrıca Hole (Delik) ile havşalı/kademeli delikler, Thread (Diş) ile ISO Metrik (ör. M3x0.5) vida dişleri ve Combine ile gövdeler arası birleştirme/çıkarma işlemleri yapılır.",
+      "bulletPoints": [
+        "Extrude (Ekstrüzyon): 2D profili doğrusal yönde uzatarak katı oluşturur veya kesme (Cut) işlemi yapar.",
+        "Revolve: Açık veya kapalı kesiti bir dönme ekseni etrafında çevirerek kasnak, mil veya kapak üretir.",
+        "Sweep: Bir profili eğri veya kırık bir yol boyunca süpürerek kablo kanalı, boru ve yay modelleri oluşturur.",
+        "Loft: Farklı yüksekliklerdeki birden çok profili birbirine bağlayarak geçişli formlar (huni, adaptör) üretir.",
+        "Shell (Kabuk): Dolu bir bloğu belirlenen duvar kalınlığında içi boş elektronik kutuya dönüştürür; Fillet ve Chamfer kenarları işler."
+      ],
+      "examTip": "Sorularda silindirik/dönel parça için Revolve, kablo/boru yolu takibi için Sweep, iki farklı kesit arası geçiş için Loft ve kutu içi boşaltma için Shell komutunu eşleştir.",
+      "commonMistakes": [
+        "Extrude yaparken mevcut gövdeyi kesmek (Cut) yerine yanlışlıkla Join (Birleştir) modunda bırakmak.",
+        "3D yazıcıda basılacak vida dişlerinde Thread komutunda 'Modeled' (Modellenmiş) kutucuğunu işaretlememek; işaretlenmezse dişler sadece görsel doku olarak kalır ve baskıda çıkmaz."
+      ],
+      "realWorldExample": "Bir sensör koruma kutusu tasarlanırken önce dikdörtgen prizma Extrude ile oluşturulur, ardından Shell komutuyla 2 mm duvar kalınlığı verilerek içi boşaltılır, üst kenarlara 1,5 mm Fillet uygulanır ve yan duvara kablo rakoru için Hole ile delik açılır.",
+      "textDiagram": "+-------------+-------------------+------------------------+\n| KOMUT       | GIRDI             | SONUC                  |\n+-------------+-------------------+------------------------+\n| Extrude     | 1 Kapali Profil   | Prizma / Kesme (Cut)   |\n| Revolve     | Profil + Eksen    | Mil, Kasnak, Flans     |\n| Sweep       | Profil + Yol      | Boru, Kablo Kanali     |\n| Loft        | 2+ Farkli Profil  | Huni / Reduksiyon      |\n| Shell       | Kati + Yuzey      | Ici Bos Kutu / Govde   |\n+-------------+-------------------+------------------------+"
+    },
+    {
+      "heading": "Montaj, Render, Animasyon ve Simülasyon İşlemleri",
+      "coreIdea": "Parçalar bileşenlere dönüştürülüp Joint ilişkileriyle monte edilir; ardından Render ile fotogerçekçi görselleştirme, Animasyon ve mekanik Simülasyon analizleri yapılır.",
+      "detailedExplanation": "Birden fazla parçadan oluşan mekanik veya elektromekanik ürünlerde (örneğin vida-somun, dişli kutusu veya robot kol) her parçanın ayrı bir Bileşen (Component) olarak tanımlanması gerekir. Montaj (Assembly) ortamında Ground (Sabitle) komutuyla ana gövde sabitlenir; ardından Joint (Birleştirme) komutuyla parçalar arasında Rigid (sabit), Revolute (dönel menteşe), Slider (doğrusal kayar) veya Cylindrical gibi serbestlik dereceleri tanımlanır. Model tamamlandıktan sonra Render çalışma alanına geçilerek malzemeler (alüminyum, ABS plastik, pirinç, akrilik cam), ışık kaynakları ve sahne ortamı atanır; böylece üretim öncesi fotogerçekçi ürün görselleri elde edilir. Animation modülünde montaj parçalarının sökülüp takılma sırası (patlatılmış görünüm / exploded view) zaman çizelgesi üzerinde videoya dönüştürülür. Simulation modülünde ise parçaya uygulanacak yükler, sabit mesnetler ve malzeme akma sınırları tanımlanarak Statik Gerilme (Static Stress) ve deformasyon analizleri gerçekleştirilir; zayıf noktalar üretim öncesinde tespit edilip iyileştirilir.",
+      "bulletPoints": [
+        "Montaj hareketi tanımlamak için gövdeler (Body) yerine Bileşenler (Component) ve Joint ilişkileri kullanılır.",
+        "Rigid (Sabit), Revolute (Döner) ve Slider (Kayar) en sık kullanılan montaj birleştirme türleridir.",
+        "Render modülü; gerçek malzeme dokusu, yansıma ve aydınlatma ile ürün görseli oluşturur.",
+        "Animation modülü; montaj adımlarını ve patlatılmış görünümü video veya teknik sunum hâline getirir.",
+        "Simulation (Statik Gerilme) analizi, basılacak parçanın yük altında kırılıp kırılmayacağını sanal ortamda test eder."
+      ],
+      "examTip": "Hareketli montajda parçaların uzayda serbestçe dağılmasını önlemek için önce ana gövdeye mutlaka 'Ground' (Sabitle) uygulanır.",
+      "commonMistakes": [
+        "Joint tanımlamadan önce parçaları Component'e çevirmeyi unutmak (Body'lere doğrudan Joint uygulanamaz).",
+        "Simülasyon analizinde malzeme tipini ve sabitlenecek yüzeyi (Constraints) belirtmeden sonuç almaya çalışmak."
+      ],
+      "realWorldExample": "3D yazıcı için tasarlanan bir kablo makarası tutucusunda önce duvar braketi Ground ile sabitlenir, makara mili Revolute Joint ile yuvaya bağlanarak dönüş hareketi doğrulanır ve Static Stress analiziyle 5 kg yük altındaki güvenlik katsayısı kontrol edilir.",
+      "textDiagram": "+----------------------------------------------------------+\n|      TASARIM -> MONTAJ -> DOGRULAMA IS AKISI             |\n+----------------------------------------------------------+\n| [Parca Modelleme] -> [Component + Joint (Montaj)]        |\n|        |                                                 |\n|        +--> [Simulation] (Gerilme / Guvenlik Testi)      |\n|        +--> [Render]     (Malzeme & Isik Gorseli)        |\n|        +--> [Animation]  (Patlatilmis Montaj Videosu)    |\n+----------------------------------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "CAD (Computer Aided Design)",
+      "definition": "Mühendislik ve ürün tasarımında 2D/3D çizim, katı modelleme, montaj ve analiz yapılmasını sağlayan bilgisayar destekli tasarım yazılımı."
+    },
+    {
+      "term": "Sketch (Eskiz)",
+      "definition": "Katı modelleme komutlarının temelini oluşturan, seçilen bir düzlem üzerindeki iki boyutlu geometrik çizim."
+    },
+    {
+      "term": "ViewCube (Görünüm Küpü)",
+      "definition": "Çizim ekranının sağ üst köşesinde yer alan ve modelin ön, arka, üst, alt, sağ, sol ve izometrik açılarına hızlı geçiş sağlayan navigasyon aracı."
+    },
+    {
+      "term": "Timeline (Zaman Çizelgesi)",
+      "definition": "Parametrik tasarımda yapılan her eskiz ve katı işlemini kronolojik olarak tutan, geriye dönük düzenleme imkânı veren alt panel."
+    },
+    {
+      "term": "Extrude (Ekstrüde Et)",
+      "definition": "Kapalı bir 2D eskiz profilini belirli bir mesafe boyunca doğrusal uzatarak katı gövde oluşturan veya mevcut gövdeden kesme yapan komut."
+    },
+    {
+      "term": "Revolve",
+      "definition": "Bir 2D profili belirlenen eksen etrafında döndürerek silindirik veya dönel katı gövde oluşturan komut."
+    },
+    {
+      "term": "Shell (Kabuk)",
+      "definition": "Seçilen yüzeyi açarak katı gövdenin içini belirlenen duvar kalınlığında boşaltan değiştirme komutu."
+    },
+    {
+      "term": "Joint (Birleştirme)",
+      "definition": "Montaj ortamında iki bileşen arasında sabit, döner veya kayar mekanik hareket ilişkisi kuran komut."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Parametrik bir 3D tasarım yazılımında önceki bir adımın ölçüsünü değiştirmek için hangi panel kullanılır?",
+      "back": "Zaman Çizelgesi (Timeline) veya Unsur Ağacı (Browser).",
+      "hint": "Ekranın altındaki kronolojik çubuk",
+      "tag": "Arayüz"
+    },
+    {
+      "front": "CAD yazılımlarında sağdan sola doğru çekilen seçim penceresinin özelliği nedir?",
+      "back": "Sınır çizgisine dokunduğu (kestiği) tüm nesneleri seçer.",
+      "hint": "Soldan sağa tam kapsama gerektirir",
+      "tag": "Seçim"
+    },
+    {
+      "front": "Bir boru veya kablo yolunu modellemek için profil + yol (path) kullanan katı komutu hangisidir?",
+      "back": "Sweep (Süpür) komutu.",
+      "hint": "Profil bir yolu takip eder",
+      "tag": "Katı Komutu"
+    },
+    {
+      "front": "Farklı düzlemlerdeki kare ve daire gibi iki farklı kesiti birbirine bağlayarak katı oluşturan komut nedir?",
+      "back": "Loft komutu.",
+      "hint": "Redüksiyon veya huni formu",
+      "tag": "Katı Komutu"
+    },
+    {
+      "front": "Bir katı bloğun içini 2 mm et kalınlığı kalacak şekilde boşaltmak için hangi komut kullanılır?",
+      "back": "Shell (Kabuk) komutu.",
+      "hint": "Kutu/muhafaza yapımı",
+      "tag": "Düzenleme"
+    },
+    {
+      "front": "Keskin kenarları yay şeklinde yuvarlayan komut ile açılı eğim veren komut hangileridir?",
+      "back": "Yuvarlama: Fillet (Radyus); Açılı eğim: Chamfer (Pah).",
+      "hint": "Radyus vs Pah",
+      "tag": "Düzenleme"
+    },
+    {
+      "front": "Tasarlanan parçanın gerçek yük altında kırılıp kırılmayacağını test eden çalışma alanı hangisidir?",
+      "back": "Simulation (Simülasyon / Statik Gerilme Analizi).",
+      "hint": "Render görsel, Simulation mekanik test",
+      "tag": "Analiz"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Bulut tabanlı 3D tasarım yazılımlarında projeler internet bağlantısı kesildiğinde Offline modda da bir süre çalışmaya devam edebilir.",
+      "isTrue": true,
+      "explanation": "Offline çalışma modu aktif edildiğinde yerel önbellekteki dosyalar üzerinde düzenleme yapılabilir ve bağlantı geldiğinde buluta eşitlenir."
+    },
+    {
+      "statement": "Soldan sağa doğru sürüklenen dikdörtgen seçim kutusu, kenarına dokunduğu ancak tamamını kapsamadığı nesneleri de seçer.",
+      "isTrue": false,
+      "explanation": "Soldan sağa seçim yalnızca kutunun tamamen içine aldığı nesneleri seçer; dokunduğu her nesneyi seçen yön sağdan soladır."
+    },
+    {
+      "statement": "2D Sketch ortamında açık kalan bir çizgi zinciri doğrudan katı Extrude ile dolu prizmaya dönüştürülebilir.",
+      "isTrue": false,
+      "explanation": "Katı Extrude için kapalı (mavi dolgulu) bir profil gerekir; açık profillerden yalnızca ince yüzey (Surface) oluşturulabilir."
+    },
+    {
+      "statement": "Thread komutu ile açılan vida dişlerinin 3D yazıcıda fiziksel olarak basılabilmesi için 'Modeled' seçeneğinin aktif edilmesi gerekir.",
+      "isTrue": true,
+      "explanation": "Modeled işaretlenmezse diş yalnızca yüzey kaplaması (görsel) olarak kalır ve STL çıktısında silindir düz görünür."
+    },
+    {
+      "statement": "Montaj (Assembly) ortamında parçaların hareketini tanımlamak için gövdelerin Bileşen (Component) yapısında olması gerekir.",
+      "isTrue": true,
+      "explanation": "Joint ilişkileri yalnızca Bileşenler (Components) arasında tanımlanabilir; ham Body'ler montaj eklemi kabul etmez."
+    },
+    {
+      "statement": "Render modülü parçanın üzerindeki mekanik gerilmeyi (MPa) hesaplamak için kullanılır.",
+      "isTrue": false,
+      "explanation": "Render fotogerçekçi görselleştirme içindir; mekanik gerilme ve deformasyon hesabı Simulation modülünde yapılır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Sağ üst köşede bulunan ve modele üst, ön, yan gibi standart açılardan bakmayı sağlayan araca ____ denir.",
+      "answer": "ViewCube",
+      "acceptableAnswers": [
+        "viewcube",
+        "Görünüm Küpü",
+        "görünüm küpü"
+      ],
+      "hint": "Küp şeklinde yönlendirme aracıdır.",
+      "explanation": "ViewCube (Görünüm Küpü), kamerayı ortografik ve izometrik bakış açılarına hızla döndürür."
+    },
+    {
+      "prompt": "2D eskiz ortamında fazlalık çizgi parçalarını en yakın kesişim noktasına kadar kesip atmak için ____ komutu kullanılır.",
+      "answer": "Trim",
+      "acceptableAnswers": [
+        "trim",
+        "Budama",
+        "budama"
+      ],
+      "hint": "Makas simgesi ile gösterilir.",
+      "explanation": "Trim komutu kesişen çizgilerin istenmeyen uzantılarını temizler."
+    },
+    {
+      "prompt": "Bir 2D profili belirli bir eksen etrafında döndürerek silindirik parça oluşturan katı komutu ____ komutudur.",
+      "answer": "Revolve",
+      "acceptableAnswers": [
+        "revolve",
+        "Döndür",
+        "döndür"
+      ],
+      "hint": "Kasnak, mil ve flanş yapımında kullanılır.",
+      "explanation": "Revolve, seçilen kesiti eksen etrafında istenen açıda döndürerek katı model üretir."
+    },
+    {
+      "prompt": "Katı bir gövdenin keskin kenarlarını 45° gibi açılı bir eğimle kırmak için ____ komutu uygulanır.",
+      "answer": "Chamfer",
+      "acceptableAnswers": [
+        "chamfer",
+        "Pah",
+        "pah"
+      ],
+      "hint": "Fillet yuvarlar, bu komut düz pah kırar.",
+      "explanation": "Chamfer komutu kenarlara açılı pah kırarak montajı kolaylaştırır ve keskinliği alır."
+    },
+    {
+      "prompt": "3D tasarım dosyasını 3D yazıcı dilimleme yazılımına aktarmak için Dosya -> Dışa Aktar menüsünden ____ formatı seçilebilir.",
+      "answer": "STL",
+      "acceptableAnswers": [
+        "stl",
+        ".stl",
+        "3MF",
+        "3mf"
+      ],
+      "hint": "Üçgen ağ yapılı standart baskı dosyasıdır.",
+      "explanation": "STL (veya 3MF) formatı katı modeli üçgen yüzey ağına dönüştürerek dilimleme yazılımlarına aktarır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Extrude",
+      "right": "Profili doğrusal uzatarak katı oluşturma",
+      "hint": "Yükseklik verme veya kesme"
+    },
+    {
+      "left": "Revolve",
+      "right": "Profili eksen etrafında döndürme",
+      "hint": "Silindirik parçalar"
+    },
+    {
+      "left": "Sweep",
+      "right": "Profili bir yol boyunca süpürme",
+      "hint": "Boru ve kablo kanalı"
+    },
+    {
+      "left": "Loft",
+      "right": "Farklı kesitler arası geçişli katı",
+      "hint": "Redüksiyon adaptörü"
+    },
+    {
+      "left": "Shell",
+      "right": "Gövde içini duvar kalınlığı bırakarak boşaltma",
+      "hint": "Elektronik kutu"
+    },
+    {
+      "left": "Fillet",
+      "right": "Kenarları dairesel radyusla yuvarlama",
+      "hint": "Gerilme azaltma"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "3D tasarım yazılımında daha önce çizilmiş bir dikdörtgenin ölçüsünü silmeden geriye dönüp güncellemek isteyen bir öğrenci hangi paneli kullanmalıdır?",
+      "options": [
+        "ViewCube",
+        "Zaman Çizelgesi (Timeline)",
+        "Görünüm Stili (Visual Style)",
+        "Render Galerisi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Parametrik tasarımda Zaman Çizelgesi üzerindeki ilgili Sketch adımına sağ tıklayıp Edit Sketch seçilerek ölçü güncellenebilir."
+    },
+    {
+      "question": "Aşağıdaki 2D Sketch komutlarından hangisi çizilen bir konturu paralel olarak belirli bir mesafe içeri veya dışarı kopyalar?",
+      "options": [
+        "Trim",
+        "Offset",
+        "Extend",
+        "Fillet"
+      ],
+      "correctIndex": 1,
+      "explanation": "Offset (Öteleme) komutu seçilen çizgi veya kapalı konturu belirtilen mesafe kadar paralel şekilde büyütür ya da küçültür."
+    },
+    {
+      "question": "Bir konveyör makarası gibi dönel (simetrik) bir parçayı tek bir yarım kesit çizerek en hızlı hangi katı komutuyla oluşturabiliriz?",
+      "options": [
+        "Revolve",
+        "Shell",
+        "Loft",
+        "Combine"
+      ],
+      "correctIndex": 0,
+      "explanation": "Revolve komutu yarım kesit profilini merkez eksen etrafında 360° döndürerek tek adımda dönel katı gövde üretir."
+    },
+    {
+      "question": "M3 somun ve cıvata modellemesinde açılan vida dişlerinin 3D yazıcıda fiziksel olarak basılabilmesi için hangi ayar yapılmalıdır?",
+      "options": [
+        "ViewCube'ü gizlemek",
+        "Thread penceresinde 'Modeled' seçeneğini işaretlemek",
+        "Görünüm stilini Tel Kafes yapmak",
+        "Baskı birimini inç'e çevirmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "'Modeled' kutucuğu işaretlendiğinde yazılım diş geometrisini gerçek 3D katı yüzey olarak işler; aksi hâlde sadece doku kaplaması yapar."
+    },
+    {
+      "question": "Montaj (Assembly) ortamında bir menteşenin sadece tek eksen etrafında dönmesini sağlamak için hangi Joint tipi seçilmelidir?",
+      "options": [
+        "Rigid",
+        "Revolute",
+        "Slider",
+        "Ball"
+      ],
+      "correctIndex": 1,
+      "explanation": "Revolute Joint iki bileşen arasında yalnızca tek eksende dönme serbestliği tanımlar."
+    },
+    {
+      "question": "Tasarlanan bir sensör braketinin 3D baskı öncesinde 20 N yük altında eğilip kırılmayacağını kontrol etmek için hangi modül kullanılır?",
+      "options": [
+        "Animation",
+        "Render",
+        "Simulation (Statik Gerilme)",
+        "Drawing"
+      ],
+      "correctIndex": 2,
+      "explanation": "Simulation modülü malzeme özelliklerini ve uygulanan kuvvetleri kullanarak gerilme ve güvenlik katsayısını hesaplar."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "3D tasarım yazılımında sıfırdan bir kutu muhafaza modelleme adımlarını doğru sıraya diziniz.",
+      "items": [
+        "XY düzleminde Sketch oluşturup dikdörtgen taban ölçüsünü belirle ve Finish Sketch de.",
+        "Extrude komutuyla profili kutu yüksekliği kadar katılaştır.",
+        "Shell komutuyla üst yüzeyi seçip 2 mm duvar kalınlığıyla kutunun içini boşalt.",
+        "Fillet ile keskin kenarları yuvarlayıp dosyayı kaydet ve STL olarak dışa aktar."
+      ],
+      "explanation": "Önce 2D eskiz, ardından Extrude ile hacim, sonra Shell ile iç boşaltma ve son olarak kenar radyusları uygulanır."
+    },
+    {
+      "prompt": "İki parçalı bir montaj (Assembly) oluşturma adımlarını sıraya koyunuz.",
+      "items": [
+        "Tasarlanan gövdeleri (Body) ayrı Bileşenlere (Component) dönüştür.",
+        "Sabit kalacak ana gövdeyi Ground komutuyla sabitle.",
+        "Joint komutuyla hareketli parçanın bağlantı yüzeylerini ve hareket tipini seç.",
+        "Hareket sınırlarını (Joint Limits) test ederek çakışma olup olmadığını kontrol et."
+      ],
+      "explanation": "Joint yalnızca Component'ler arasında çalışır ve ana parça Ground ile sabitlenmelidir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Extrude İşleminde Profil Seçilememesi",
+      "scenario": "Bir öğrenci 2D Sketch ortamında karmaşık bir L tipi braket çizmiş, Finish Sketch butonuna basmıştır. Ancak Extrude komutunu çalıştırdığında çizdiği profilin içi seçilememekte ve yalnızca ince çizgi kenarı seçilebilmektedir.",
+      "question": "Bu sorunun en muhtemel nedeni nedir ve nasıl çözülür?",
+      "options": [
+        "Eskiz köşelerinden birinde küçük bir açıklık kalmış (kapalı profil oluşmamış); Edit Sketch ile köşeler birleştirilmelidir",
+        "Zaman Çizelgesi gizlenmiştir; açılması gerekir",
+        "ViewCube izometrik konumda değildir",
+        "Bilgisayarın internet bağlantısı kesilmiştir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kapalı olmayan (açık) bir eskizde yazılım iç alanı (mavi dolgu) tanıyamaz ve katı Extrude yapamaz. Köşe noktaları Trim/Extend veya Coincident kısıtlamasıyla kapatılmalıdır."
+    },
+    {
+      "title": "3D Basılan Somun ve Vida Dişlerinin Geçmemesi",
+      "scenario": "Öğrenci 3D tasarım yazılımında Thread komutuyla M3x0.5 vida ve somun modelleyip STL olarak dışa aktarmış ve 3D yazıcıda basmıştır. Ancak baskı sonrası vida ve somun yüzeylerinin tamamen pürüzsüz silindir çıktığı, hiç diş oluşmadığı görülmüştür.",
+      "question": "Bu hatanın tasarım aşamasındaki sebebi nedir?",
+      "options": [
+        "Thread penceresinde 'Modeled' seçeneği işaretlenmediği için dişler sadece görsel kaplama olarak kalmıştır",
+        "Model Revolve yerine Extrude ile yapılmıştır",
+        "Filaman rengi koyu seçilmiştir",
+        "ViewCube kilitli bırakılmıştır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Thread komutunda 'Modeled' aktif edilmezse bilgisayar yalnızca performans için 2D diş resmi gösterir; gerçek geometri oluşmadığından STL dosyasına diş aktarılmaz."
+    }
+  ]
+}

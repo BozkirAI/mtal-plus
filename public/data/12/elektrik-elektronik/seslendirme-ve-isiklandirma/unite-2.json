@@ -1,0 +1,372 @@
+{
+  "id": "12-elektrik-elektronik-seslendirme-ve-isiklandirma-u2",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Seslendirme ve Işıklandırma",
+  "subjectSlug": "seslendirme-ve-isiklandirma",
+  "branches": [
+    "goruntu-ve-ses-sistemleri"
+  ],
+  "unitNumber": 2,
+  "title": "Seslendirme Sistemleri",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Seslendirme Ve Işıklandırma 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/SESLENDİRME VE IŞIKLANDIRMA_11-12 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "52-181",
+    "chapter": "2. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Ses, Mikrofon Çeşitleri (Dinamik, Kondenser) ve Phantom Power",
+      "coreIdea": "Seslendirme sisteminin ilk halkası olan mikrofonlar akustik ses dalgalarını elektrik sinyaline çevirir; başlıca türleri sağlam Dinamik ve hassas Kondenser (48 V Phantom Power gerektiren) mikrofonlardır.",
+      "detailedExplanation": "Ses, titreşen cisimlerin havada oluşturduğu basınç dalgalarıdır; insan kulağı 20 Hz–20 kHz frekans aralığını ve ses şiddetini desibel (dB) cinsinden algılar. Mikrofonlar çalışma ilkelerine göre iki ana gruba ayrılır: 1) Dinamik Mikrofonlar: Diyaframa bağlı hareketli bobinin sabit mıknatıs içinde titreşmesiyle (elektromanyetik indüksiyon) sinyal üretir. Haricî güç gerektirmez, yüksek ses basıncına ve darbelere çok dayanıklıdır (sahne ve vokal için ideal). 2) Kondenser (Kapasitif) Mikrofonlar: Sabit plaka ile çok ince hareketli diyafram arasındaki kapasite (kondansatör) değişimiyle çalışır. Çok yüksek hassasiyet ve geniş frekans cevabı sunar (stüdyo, kürsü, enstrüman) ancak çalışabilmek için mikserden XLR kablo üzerinden gelen +48 V Phantom Power (veya pil) beslemesine ihtiyaç duyar. Yönlülük (Polar Pattern) bakımından ise yalnızca önündeki sesi alıp arka gürültüyü reddeden Kardioid (tek yönlü) ve her yönden ses alan Omnidirectional tipler bulunur.",
+      "bulletPoints": [
+        "Dinamik mikrofonlar haricî enerji (Phantom Power) gerektirmez, sağlamdır ve yüksek sese dayanır.",
+        "Kondenser mikrofonlar çok hassastır; çalışması için +48 V Phantom Power (XLR üzerinden) gerekir.",
+        "Kardioid (kalp şekilli) mikrofonlar yalnızca ön taraftan gelen sesi alarak geri besleme (feedback) riskini azaltır.",
+        "Kablosuz (telsiz) mikrofonlar UHF/VHF veya 2,4 GHz bandında alıcı-vericiyle çalışır.",
+        "Mikrofon sinyali çok zayıf (mV) olduğu için mikserin preamplifikatör (Gain) katına girer."
+      ],
+      "examTip": "Kondenser mikrofonların çalışması için mikserden '+48 V Phantom Power' açılması gerektiğini ve yalnızca XLR dengeli (balanslı) kabloyla iletildiğini kesinlikle unutma!",
+      "commonMistakes": [
+        "Kondenser mikrofonu bağlayıp +48 V Phantom Power düğmesini açmadan mikrofonun bozuk olduğunu sanmak.",
+        "Mikrofonu hoparlörün tam önüne ve hoparlöre dönük tutarak şiddetli akustik geri besleme (feedback / ötme) oluşturmak."
+      ],
+      "realWorldExample": "Bir konferans salonu kürsüsüne takılan hassas kazboynu kondenser mikrofonun çalışması için ses mikserindeki '+48V' tuşuna basılır; sahnedeki hareketli solist içinse darbelere dayanıklı kardioid dinamik mikrofon verilir.",
+      "textDiagram": "+--------------------+----------------------+------------------------+\n| MIKROFON TIPI      | CALISMA ILKESI       | PHANTOM POWER (+48V)   |\n+--------------------+----------------------+------------------------+\n| Dinamik            | Bobin + Miknatis     | GEREKMEZ               |\n| Kondenser          | Degisken Kapasitor   | ZORUNLU (+48V XLR)     |\n+--------------------+----------------------+------------------------+"
+    },
+    {
+      "heading": "Mikser, Pre-Amp, Bağlantı Konnektörleri (XLR, TRS) ve VU Metre",
+      "coreIdea": "Mikserler birden fazla ses kaynağını birleştirip Gain, EQ ve Pan ayarlarıyla düzenler; uzun hatlarda parazitsiz aktarım için 3 pinli dengeli (Balanslı) XLR ve TRS bağlantılar kullanılır.",
+      "detailedExplanation": "Ses mikseri (Mixer); mikrofonlar, müzik çalarlar ve bilgisayarlar gibi farklı seviyedeki kaynakları bir araya getirip işleyen kontrol masasıdır. Her kanalda şu sıralı katlar bulunur: Preamplifikatör (Gain — mV düzeyindeki mikrofon sinyalini Line seviyesine yükseltir), Ton Kontrolü / Ekolayzır (High, Mid, Low), Aux Send (sahne monitörüne veya efekt cihazına gönderim), Pan (Sol-Sağ denge) ve Fader (kanal ses sürgüsü). Çıkış seviyesi ise VU Metre (Volume Unit) LED/ibre göstergesiyle izlenir (+0 dB / 0 VU ideal tepe noktasıdır, kırmızıya taşmamalıdır). Bağlantı elemanlarında gürültü bağışıklığı için Dengeli (Balanced) hatlar kritik öneme sahiptir: 3 pinli XLR (1: Şase/GND, 2: Sıcak/+ faz, 3: Soğuk/- ters faz) ve 3 boğumlu TRS (Tip-Ring-Sleeve) jaklar, kablo boyunca binen elektromanyetik paraziti alıcı katında faz iptaliyle tamamen yok eder; buna karşın 2 boğumlu TS ve RCA kablolar dengesizdir (unbalanced) ve uzun metrajda uğultu kapar.",
+      "bulletPoints": [
+        "XLR (3 pin) ve TRS (3 boğum) kablolar dengeli (balanslı) bağlantı sağlayarak uzun mesafede paraziti önler.",
+        "XLR standart pin dizilimi: Pin 1 = Şase (Ground), Pin 2 = Sıcak (+), Pin 3 = Soğuk (-).",
+        "Gain düğmesi mikrofonun giriş kazancını, Fader ise kanalın ana çıkışa giden ses düzeyini ayarlar.",
+        "VU metre ses sinyalinin aşırı yükselip distorsiyona (kırpılmaya) girmesini önlemek için izlenir.",
+        "Balanssız RCA ve TS kablolar mümkün olduğunca kısa (genelde < 3-5 m) tutulmalıdır."
+      ],
+      "examTip": "XLR konektörün 3 pinini (1=GND/Şase, 2=Hot/+, 3=Cold/-) ve dengeli (balanslı) kablonun uzun mesafede paraziti nasıl yok ettiğini mutlaka bil!",
+      "commonMistakes": [
+        "Mikrofonu mikserin Line-In girişine takıp Gain yetmediği için sesin çok kısık kalması.",
+        "Uzun (30 m) sahne mikrofon hattını balanssız 2 damarlı kabloyla çekip yoğun radyo/şebeke uğultusu almak."
+      ],
+      "realWorldExample": "Okul tören alanında sahne mikseriyle arka taraftaki ses masası arasındaki 40 metrelik bağlantı, 3 pinli balanslı XLR multicore kablo üzerinden sıfır parazitle sağlanır.",
+      "textDiagram": "  [Mikrofon] --(XLR Balansli: 1=GND, 2=+, 3=-)--> [Mikser Gain -> EQ -> Fader]\n                                                              |\n                                                       [VU Metre 0 dB] -> [Amfi]"
+    },
+    {
+      "heading": "Empedans Uyumu ve 100 V Hat Trafolu Genel Seslendirme Sistemleri",
+      "coreIdea": "Kısa mesafeli sahne/salon sistemlerinde düşük empedanslı (4–8 Ω) bağlantı, okul ve AVM gibi çok hoparlörlü uzun hatlarda ise kablo kaybını önleyen 100 V hat trafolu sistem kullanılır.",
+      "detailedExplanation": "Seslendirme sistemlerinde amplifikatör ile hoparlörler arasındaki güç aktarımı iki farklı mimaride yapılır: 1) Düşük Empedanslı Sistemler (4–8 Ω): Sahne, konser ve toplantı odalarında birkaç kabin hoparlör doğrudan amfiye bağlanır. Seri bağlantıda empedanslar toplanır (R_top = R1 + R2), paralel bağlantıda düşer (1/R_top = 1/R1 + 1/R2); toplam empedans asla amfinin alt sınırının (ör. 4 Ω) altına inmemelidir. Uzun mesafede yüksek akım nedeniyle kabloda büyük güç kaybı oluşur. 2) Sabit Gerilimli (100 V / 70 V) Hat Trafolu Sistemler: Okul, hastane, cami, fabrika ve AVM gibi onlarca hoparlörün yüzlerce metre uzağa bağlandığı genel anons sistemlerinde kullanılır. Amplifikatör çıkışındaki yükseltici trafo gerilimi 100 V'a çıkararak akımı düşürür (ince kabloyla kayıpsız iletim!); her hoparlörün arkasındaki Hat Trafosu ise 100 V'u hoparlörün 4-8 Ω bobinine düşürür ve güç kademesi (ör. 3 W, 6 W, 10 W) seçilir. 100 V sistemde tüm hoparlörler paralel bağlanır ve toplam hoparlör Watt güçlerinin toplamı amplifikatör gücünü aşmamalıdır.",
+      "bulletPoints": [
+        "Düşük empedanslı sistemde paralel bağlantı empedansı düşürür; iki 8 Ω hoparlör paralel = 4 Ω.",
+        "100 V hat trafolu sistemler uzun kablo mesafelerinde güç kaybını en aza indirmek için geliştirilmiştir.",
+        "100 V sistemde tüm hoparlörler ana hatta PARALEL bağlanır ve her hoparlörde hat trafosu bulunur.",
+        "100 V sistem seçimi empedansa (Ω) göre değil, toplam Watt (W) gücüne göre yapılır (ΣP_hop <= P_amfi).",
+        "Kablo kesitleri güç ve mesafeye göre seçilir (kısa düşük empedanslı hatta kalın hoparlör kablosu gerekir)."
+      ],
+      "examTip": "Okul/hastane gibi uzun hatlı ve çok hoparlörlü anons sistemlerinde neden '100 V Hat Trafolu' sistem kullanıldığını (akımı düşürüp kablo kaybını azaltmak) ve hesabın Ohm ile değil 'toplam Watt' ile yapıldığını kesin bil!",
+      "commonMistakes": [
+        "100 V anons amplifikatörünün 100 V çıkışına hat trafosuz standart 4 Ω / 8 Ω hoparlörü doğrudan bağlayıp hoparlörü yakmak.",
+        "100 V hatta hoparlörleri birbirine seri bağlamak (tüm hat trafoları paralel bağlanmalıdır)."
+      ],
+      "realWorldExample": "3 katlı bir okulda her sınıfa ve koridora 20 adet 6 W'lık 100 V tavan hoparlörü paralel bağlanır; toplam yük 20 × 6 = 120 W olduğundan merkezde en az 150 W (%20 paylı) 100 V anons amplifikatörü seçilir.",
+      "textDiagram": "  DUSUK EMPEDANS (Kisa Mesafe)       100V HAT TRAFOLU (Okul/Hastane)\n  [Amfi 4-8Ω] ===(Kalin Kablo)===>   [Amfi 100V] ==(Ince Kablo, Uzun)==+\n     |                                  |             |             |\n  [Hop 8Ω] // [Hop 8Ω] = 4Ω          [Trafo 6W]    [Trafo 6W]    [Trafo 10W]"
+    },
+    {
+      "heading": "Akustik, Hoparlör Yerleşimi, Kongre Sistemi ve Arıza Giderme",
+      "coreIdea": "Yankı ve akustik geri beslemeyi (feedback) önlemek için hoparlörler mikrofonların önüne ve dinleyiciye dönük yerleştirilir; acil anons ve kongre sistemleri alan akustiğine göre tasarlanır.",
+      "detailedExplanation": "Seslendirme montajında kapalı mekânın Akustiği (yankılanma süresi/ekolar, sert beton/cam yüzeylerin ses yansıtması) büyük önem taşır. Hoparlör Yerleşiminde temel altın kural: Hoparlörler mikrofonların arkasında değil ÖNÜNDE ve dinleyicilere dönük konumlandırılmalıdır; hoparlörden çıkan ses doğrudan mikrofona geri dönerse tiz bir çığlık sesi olan Akustik Geri Besleme (Feedback / Ötme) oluşur (bunu azaltmak için kardioid mikrofon, doğru hoparlör açısı ve grafik ekolayzır/feedback suppressor kullanılır). Toplantı ve Kongre Sistemlerinde ise bir başkan ünitesi (diğer mikrofonları susturabilen öncelik tuşlu) ve delege üniteleri zincirleme (daisy-chain) bağlanır; aynı anda açık mikrofon sayısı sınırlandırılarak uğultu önlenir. Saha arızalarında; hiç ses yoksa güç/sigorta/hoparlör hattı, bir kanalda uğultu varsa kablo ekranı/toprak döngüsü, tiz ses yoksa tweeter/crossover, 100 V hatta ses çok kısık veya amfi korumadaysa hatta kısa devre veya fazla hoparlör yükü kontrol edilir.",
+      "bulletPoints": [
+        "Akustik geri beslemeyi (feedback) önlemek için hoparlörler mikrofonun önünde ve kitleye dönük olmalıdır.",
+        "Sert cam/mermer duvarlı salonlarda ses yansımasını azaltmak için akustik paneller ve sütun (line array) hoparlörler tercih edilir.",
+        "Kongre sistemlerinde Başkan ünitesi öncelik (Priority) tuşuyla tüm delege mikrofonlarını sessize alabilir.",
+        "100 V hat arızasında empedans ölçer (100 V line tester) ile hatta kısa devre veya toplam Watt yükü kontrol edilir.",
+        "Acil anons sistemlerinde yangın santralinden gelen tetikle tüm müzik yayını kesilip öncelikli acil anons verilir."
+      ],
+      "examTip": "Seslendirme sistemindeki 'ötme (feedback)' sorununun hoparlör sesinin mikrofona geri girmesinden kaynaklandığını ve çözümünün hoparlörü mikrofonun önüne almak, kardioid mikrofon kullanmak ve ilgili frekansı EQ'dan kısmak olduğunu unutma!",
+      "commonMistakes": [
+        "Salon hoparlörlerini sahnenin en arkasına koyup mikrofonları hoparlörlerin tam önüne yerleştirmek.",
+        "100 V anons hattını standart DC ohmmetre ile ölçüp trafo sargısının düşük DC direncini kısa devre sanmak (100 V hat empedans ölçer kullanılmalıdır)."
+      ],
+      "realWorldExample": "Bir belediye meclis salonunda 20 delege mikrofonu papatya zinciri (daisy-chain) ile kongre merkez ünitesine bağlanır; aynı anda en fazla 3 mikrofonun aktif kalması ayarlanarak akustik ötme engellenir.",
+      "textDiagram": "  YANLIS: [Hoparlor] ))))--> [Mikrofon]  ==> FEEDBACK (OTME!)\n  DOGRU : [Mikrofon (Kardioid)] ... [Hoparlor] ))))--> [Dinleyiciler]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Phantom Power (+48 V)",
+      "definition": "Kondenser mikrofonların çalışabilmesi için mikser üzerinden XLR kablosuyla gönderilen 48 V DC besleme gerilimi."
+    },
+    {
+      "term": "Balanslı (Dengeli) Bağlantı",
+      "definition": "3 iletkenli (Şase, +, -) XLR veya TRS kablolarla sinyali ters fazda iletip uzun mesafede elektromanyetik paraziti yok eden bağlantı."
+    },
+    {
+      "term": "100 V Hat Trafolu Sistem",
+      "definition": "Uzun mesafeli genel anons sistemlerinde kablo kaybını azaltmak için 100 V hat gerilimi ve her hoparlörde düşürücü trafo kullanan sistem."
+    },
+    {
+      "term": "Akustik Geri Besleme (Feedback)",
+      "definition": "Hoparlörden çıkan sesin mikrofona geri girip sürekli yükselerek tiz bir ötme/çığlık sesi oluşturması olayı."
+    },
+    {
+      "term": "VU Metre",
+      "definition": "Ses sinyalinin ortalama ve tepe seviyesini desibel (dB) olarak gösteren görsel seviye göstergesi."
+    },
+    {
+      "term": "Kardioid Mikrofon",
+      "definition": "Kalp şeklindeki algılama alanıyla yalnızca ön taraftan gelen sesi alıp arka/yan gürültüyü bastıran yönlü mikrofon."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Dinamik mikrofon ile Kondenser mikrofonun besleme gereksinimi farkı nedir?",
+      "back": "Dinamik mikrofon enerji gerektirmez; Kondenser mikrofon mikserden +48 V Phantom Power (veya pil) gerektirir.",
+      "hint": "48 V DC",
+      "tag": "Mikrofon"
+    },
+    {
+      "front": "3 pinli standart XLR konektörün pin bağlantıları nasıldır?",
+      "back": "Pin 1: Şase (GND/Ekran), Pin 2: Sıcak (+), Pin 3: Soğuk (-).",
+      "hint": "1=GND, 2=+, 3=-",
+      "tag": "Konnektör"
+    },
+    {
+      "front": "Okul ve hastane gibi uzun mesafeli anons sistemlerinde neden 100 V hat trafolu sistem kullanılır?",
+      "back": "Gerilimi 100 V'a çıkarıp akımı düşürerek ince kablolarla yüzlerce metre uzağa minimum güç kaybıyla çok sayıda paralel hoparlör bağlayabilmek için.",
+      "hint": "Akım düşer, kayıp azalır",
+      "tag": "100 V"
+    },
+    {
+      "front": "100 V hat trafolu sisteme 15 adet 6 W hoparlör bağlanacaksa bağlantı şekli ve minimum amfi gücü nasıl olmalıdır?",
+      "back": "Hoparlörler PARALEL bağlanır; toplam yük 15 × 6 = 90 W olduğundan %20 payla en az 110-120 W 100 V amfi seçilir.",
+      "hint": "Paralel + Watt toplamı",
+      "tag": "Hesaplama"
+    },
+    {
+      "front": "Salonda mikrofon açıldığında hoparlörlerden gelen tiz ötme (feedback) sesini önlemek için yerleşim nasıl olmalıdır?",
+      "back": "Hoparlörler mikrofonların önünde ve dinleyicilere dönük yerleştirilmeli, mikrofonlar ise kardioid tipte seçilmelidir.",
+      "hint": "Hoparlör mikrofonu görmemeli",
+      "tag": "Akustik"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Kondenser mikrofonların çalışabilmesi için mikser üzerinden +48 V Phantom Power beslemesinin açılması gerekir.",
+      "isTrue": true,
+      "explanation": "Kondenser mikrofonlar içindeki ön devre ve kapasitif kapsül için +48 V DC beslemeye ihtiyaç duyar."
+    },
+    {
+      "statement": "100 V hat trafolu bir anons sisteminde tüm hoparlörler amplifikatöre birbirine seri olarak bağlanmalıdır.",
+      "isTrue": false,
+      "explanation": "100 V sistemde tüm hoparlörler ana hatta paralel bağlanır ve her birinin gücü toplanarak amfi gücüyle kıyaslanır."
+    },
+    {
+      "statement": "XLR ve TRS kablolar dengeli (balanslı) yapıları sayesinde uzun kablo mesafelerinde elektromanyetik paraziti önler.",
+      "isTrue": true,
+      "explanation": "Sıcak (+) ve soğuk (-) hatlar üzerindeki ortak parazit alıcı katında birbirini iptal eder."
+    },
+    {
+      "statement": "Standart 8 Ω'luk bir ev/sahne hoparlörü hat trafosu olmadan doğrudan 100 V anons amfisi çıkışına bağlanabilir.",
+      "isTrue": false,
+      "explanation": "100 V yüksek gerilim trafosuz 8 Ω hoparlörü aşırı akımla yakar."
+    },
+    {
+      "statement": "Kongre sistemlerinde Başkan ünitesi öncelik tuşuna basarak delege mikrofonlarını susturabilir.",
+      "isTrue": true,
+      "explanation": "Başkan ünitesi oturum yönetimi için Priority (öncelik) kontrolüne sahiptir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Kondenser mikrofonları çalıştırmak için mikserden XLR kablo üzerinden gönderilen 48 V DC beslemeye ____ Power denir.",
+      "answer": "Phantom",
+      "acceptableAnswers": [
+        "phantom",
+        "Fantom"
+      ],
+      "hint": "+48 V besleme adıdır.",
+      "explanation": "Phantom Power yalnızca dengeli XLR bağlantısı üzerinden kondenser mikrofonlara güç sağlar."
+    },
+    {
+      "prompt": "Geniş alan anons sistemlerinde kablo kaybını azaltmak için ____ V hat trafolu sistemler kullanılır.",
+      "answer": "100",
+      "acceptableAnswers": [
+        "100 V",
+        "70",
+        "70-100"
+      ],
+      "hint": "Standart hat gerilimidir.",
+      "explanation": "100 V hat sistemi uzun mesafelerde ince kabloyla verimli ses aktarımı sağlar."
+    },
+    {
+      "prompt": "Hoparlörden çıkan sesin tekrar mikrofona girerek tiz bir ötme sesi çıkarmasına akustik ____ (feedback) denir.",
+      "answer": "geri besleme",
+      "acceptableAnswers": [
+        "Geri besleme",
+        "feedback",
+        "Feedback"
+      ],
+      "hint": "Mikrofon-hoparlör döngüsüdür.",
+      "explanation": "Geri besleme hoparlör yerleşimi ve ekolayzırla önlenir."
+    },
+    {
+      "prompt": "Uzun mesafede parazitsiz ses aktarımı sağlayan 3 pinli dengeli konnektör standardı ____ konnektördür.",
+      "answer": "XLR",
+      "acceptableAnswers": [
+        "xlr"
+      ],
+      "hint": "Pin 1 GND, Pin 2 +, Pin 3 -.",
+      "explanation": "XLR profesyonel seslendirme sistemlerinin temel bağlantı standardıdır."
+    },
+    {
+      "prompt": "Ses mikserinde mikrofonun giriş sinyal seviyesini Line seviyesine yükselten ilk ayar düğmesi ____ (kazanç) ayarıdır.",
+      "answer": "Gain",
+      "acceptableAnswers": [
+        "gain",
+        "kazanç"
+      ],
+      "hint": "Pre-amp kazancıdır.",
+      "explanation": "Gain ayarı sinyali Clip seviyesine çıkarmadan optimum seviyeye getirir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Dinamik Mikrofon",
+      "right": "Sağlam, sahne kullanımı, +48 V gerekmez",
+      "hint": "Bobin + mıknatıs"
+    },
+    {
+      "left": "Kondenser Mikrofon",
+      "right": "Yüksek hassasiyet, +48 V Phantom Power",
+      "hint": "Stüdyo / Kürsü"
+    },
+    {
+      "left": "XLR (1-2-3)",
+      "right": "Dengeli (balanslı) parazitsiz aktarım",
+      "hint": "GND, +, -"
+    },
+    {
+      "left": "100 V Hat Sistemi",
+      "right": "Uzun mesafe, paralel trafo, Watt toplamı",
+      "hint": "Okul / Hastane"
+    },
+    {
+      "left": "Feedback",
+      "right": "Hoparlör sesinin mikrofona dönüp ötmesi",
+      "hint": "Akustik geri besleme"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir konferans kürsüsüne bağlanan kondenser mikrofondan hiç ses alınamıyor ancak aynı kanala dinamik mikrofon takıldığında ses geliyorsa ilk kontrol edilmesi gereken nedir?",
+      "options": [
+        "Mikser kanalındaki veya ana paneldeki +48 V Phantom Power düğmesinin açık olup olmadığı",
+        "Hoparlörün 100 V trafosu",
+        "VU metrenin ışığı",
+        "Kablo rengi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dinamik mikrofon güç istemezken kondenser mikrofon +48 V Phantom Power açılmadan çalışmaz."
+    },
+    {
+      "question": "4 katlı bir okul binasının koridorlarına toplam 25 adet, her biri 6 W gücünde 100 V hat trafolu tavan hoparlörü bağlanacaktır. Bu sistemin bağlantısı ve amplifikatör gücü nasıl olmalıdır?",
+      "options": [
+        "Hoparlörler paralel bağlanır, toplam 150 W yük için %20 payla en az 180-200 W 100 V amfi seçilir",
+        "Hoparlörler seri bağlanır, 6 W amfi yeterlidir",
+        "Hoparlörler 4 Ω çıkışa trafosuz bağlanır",
+        "Her hoparlör için ayrı 100 V amfi konur"
+      ],
+      "correctIndex": 0,
+      "explanation": "100 V sistemde hoparlörler paralel bağlanır ve toplam güç (25×6 = 150 W) + %20 emniyet payıyla amfi seçilir."
+    },
+    {
+      "question": "Profesyonel seslendirmede kullanılan 3 pinli XLR konnektörde uzun kablo mesafelerinde paraziti önleyen bağlantı tipi nedir?",
+      "options": [
+        "Dengeli (Balanced) bağlantı",
+        "Dengesiz (Unbalanced) bağlantı",
+        "Seri hoparlör bağlantısı",
+        "Tek telli anten bağlantısı"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dengeli bağlantıda sinyal (+) ve ters fazlı (-) olarak iki telden gider; alıcıda fark alınarak kablo paraziti sıfırlanır."
+    },
+    {
+      "question": "Bir salonda konuşmacı mikrofonu açtığında hoparlörlerden şiddetli tiz bir çığlık/ötme sesi (feedback) geliyorsa ilk olarak ne yapılmalıdır?",
+      "options": [
+        "Hoparlörleri mikrofonların önüne ve dinleyiciye çevirmek, mikrofon Gain/EQ seviyesini düzenlemek",
+        "Phantom Power'ı açmak",
+        "Tüm hoparlörleri sahnenin arkasına taşımak",
+        "VU metreyi sökmek"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hoparlör mikrofonun arkasında kalırsa ses doğrudan mikrofona girip feedback yapar; yerleşim ve yönlü mikrofon sorunu çözer."
+    },
+    {
+      "question": "İki adet 8 Ω kabin hoparlör, bir düşük empedanslı amplifikatörün aynı kanalına paralel bağlanırsa amplifikatörün gördüğü eşdeğer empedans kaç Ohm olur?",
+      "options": [
+        "16 Ω",
+        "8 Ω",
+        "4 Ω",
+        "2 Ω"
+      ],
+      "correctIndex": 2,
+      "explanation": "Paralel bağlı iki 8 Ω hoparlörün eşdeğeri R_eş = 8 / 2 = 4 Ω olur."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir seslendirme sisteminde ses sinyalinin kaynaktan dinleyiciye ulaşma sırasını diziniz.",
+      "items": [
+        "Mikrofon akustik ses dalgasını milivolt düzeyinde elektrik sinyaline çevirir.",
+        "Mikserin Preamplifikatör (Gain) ve Ekolayzır katları sinyali yükseltip tonlar.",
+        "Güç amplifikatörü sinyali hoparlörleri sürecek Watt gücüne çıkarır.",
+        "Hoparlörler elektrik enerjisini tekrar akustik ses dalgasına dönüştürür."
+      ],
+      "explanation": "Mikrofon -> Mikser (Pre-Amp/EQ) -> Güç Amplifikatörü -> Hoparlör sırası izlenir."
+    },
+    {
+      "prompt": "Bir okul binasına 100 V genel seslendirme sistemi kurulum adımlarını sıraya diziniz.",
+      "items": [
+        "Her sınıf ve koridor için hoparlör sayısını ve Watt kademesini belirle.",
+        "Toplam hoparlör Watt değerine %20 pay ekleyerek 100 V amfi seç.",
+        "Tüm 100 V hat trafolu hoparlörleri ana hatta paralel bağla.",
+        "Mikrofon ve acil anons önceliğini bağlayarak tüm bölgelerde ses testi yap."
+      ],
+      "explanation": "İhtiyaç/Watt hesabı -> Amfi seçimi -> Paralel kablolama -> Bölge ve anons testi sırası izlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Okul Bahçesi Töreninde Uğultu ve Feedback",
+      "scenario": "Okul bahçesinde yapılan törende iki adet büyük hoparlör konuşma kürsüsünün hemen 1 metre arkasına konmuştur. Konuşmacı mikrofonu açtığı anda bahçede kulak tırmalayıcı bir ötme sesi başlamaktadır.",
+      "question": "Bu akustik geri beslemeyi (feedback) kesmek için en doğru fiziksel düzenleme nedir?",
+      "options": [
+        "Hoparlörler konuşma kürsüsünün ön hizasına (mikrofonun önüne) ve öğrencilere doğru konumlandırılmalıdır",
+        "Mikrofonun +48 V düğmesi kapatılmalıdır",
+        "Kablo yerine RCA kablo takılmalıdır",
+        "100 V hat trafosu takılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hoparlörler mikrofonun önünde yer alırsa ses mikrofon kapsülüne doğrudan girmez ve feedback kesilir."
+    },
+    {
+      "title": "Uzun Koridor Hattında Çok Kısık Çıkan Ses",
+      "scenario": "Bir hastanenin 150 metrelik koridoruna standart 8 Ω'luk düşük empedanslı hoparlörler ince zil teliyle paralel bağlanmış ve merkezdeki 8 Ω amfiye girilmiştir. Koridor sonundaki hoparlörlerden neredeyse hiç ses çıkmadığı ve amfinin aşırı ısındığı görülmüştür.",
+      "question": "Bu tasarımdaki iki temel hata nedir?",
+      "options": [
+        "150 m uzun hatta 100 V hat trafolu sistem kullanılmamıştır ve çok sayıda paralel 8 Ω hoparlör amfi empedansını tehlikeli biçimde düşürmüştür",
+        "XLR kablosu kullanılmamıştır",
+        "Kardioid mikrofon takılmamıştır",
+        "VU metre bozuktur"
+      ],
+      "correctIndex": 0,
+      "explanation": "Uzun hatlarda ve çok hoparlörlü anonslarda mutlaka 100 V hat trafolu sistem kullanılmalıdır."
+    }
+  ]
+}

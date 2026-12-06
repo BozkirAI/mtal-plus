@@ -1,0 +1,395 @@
+{
+  "id": "12-elektrik-elektronik-temel-robotik-uygulamalar-u6",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Temel Robotik Uygulamalar",
+  "subjectSlug": "temel-robotik-uygulamalar",
+  "unitNumber": 6,
+  "title": "Sumo Robot Projesi",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Temel Robotik Uygulamalar 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TEMEL ROBOTİK UYGULAMALAR_11-12 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "166-183",
+    "chapter": "6. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Sumo Robotun Çalışma Prensibi ve Dört Temel Aşaması",
+      "coreIdea": "Sumo robot; dairesel arena (dohyo) içinde sınır çizgisini ihlal etmeden rakip robotu bulup dışarı itmeyi amaçlayan, Algılama -> Karar Verme -> Güç Aktarımı -> Hareket aşamalarıyla çalışan otonom bir mobil robottur.",
+      "detailedExplanation": "Adını Japonya'nın geleneksel sumo güreşinden alan sumo robot, dairesel bir yarışma alanı (dohyo / ring) üzerinde iki robotun karşı karşıya gelerek rakibi ring dışına itmeye ve kendisinin ring içinde kalmaya çalıştığı otonom mobil robot türüdür. Sumo robotun mühendislik mimarisi dört ardışık aşamadan oluşur: (1) Algılama: İki farklı sensör grubu birlikte çalışır; ön tarafa bakan 'rakip sensörü' (ör. MR-45 kızılötesi/mesafe sensörü) karşı robotun varlığını ve uzaklığını algılarken, tabanda zemine bakan 'çizgi sensörleri' (2 adet IR kontrast sensörü) ring zemini ile sınır çizgisi arasındaki siyah-beyaz kontrast farkını algılar. (2) Karar Verme ve Kontrol (Mikrodenetleyici): Sensör verilerini katı bir ÖNCELİK SIRASINA göre işler. En yüksek öncelik her zaman RİNG SINIRIDIR (çizgi algılanırsa rakip görülse bile önce geri çekilip içeri dönülür); ikinci öncelik RAKİP SALDIRISIDIR (rakip algılandıysa tam güç ileri itilir); her ikisi de yoksa ARAMA MODU çalışır (kendi ekseni etrafında dönerek rakip taranır). (3) Güç Aktarımı (L298 Motor Sürücü): Mikrodenetleyiciden gelen düşük akımlı kontrol sinyallerini yüksek akımlı motor gücüne çevirerek yön ve PWM hız kontrolü yapar. (4) Hareket (Çıktı): Yüksek torklu iki adet DC redüktörlü motor (400 RPM) ve yüksek sürtünmeli tekerlekler (30×23 mm) itme kuvveti ile hızlı manevraları üretir.",
+      "bulletPoints": [
+        "Sumo robotun 4 çalışma aşaması: Algılama -> Karar Verme ve Kontrol -> Güç Aktarımı -> Hareket.",
+        "İki sensör grubu: Rakip sensörü (MR-45, önde) ve 2 adet çizgi sensörü (IR, alt ön köşelerde).",
+        "Kesin karar önceliği: 1. Öncelik = Sınır çizgisinden kaçış -> 2. Öncelik = Rakibe saldırı -> 3. Öncelik = Rakip arama.",
+        "Yarışma alanı dairesel ring (dohyo) olup amaç rakibi dışarı itmek ve kendi sınır içinde kalmaktır.",
+        "Sumo robot projeleri sensör füzyonu, yüksek tork mekaniği ve öncelik tabanlı otonom algoritma öğretir."
+      ],
+      "examTip": "Sumo robot algoritmasının altın kuralını asla unutma: 'ÇİZGİ ÖNCELİĞİ' daima 'RAKİP SALDIRISI'ndan önce gelir; sınır çizgisini gören robot rakibi itmeye devam ederse kendisi ringden düşüp maçı kaybeder!",
+      "commonMistakes": [
+        "Yazılımda rakip saldırı koşulunu çizgi kaçış koşulunun önüne koymak (robot rakibi iterken kendi sınırını görmezden gelip ring dışına çıkar).",
+        "Çizgi izleyen robotun düşük torklu plastik dişli motorlarını ağır sumo robotunda yeterli sanmak (sumo robot yüksek torklu redüktörlü motor ve ağır/alçak ağırlık merkezli metal gövde ister)."
+      ],
+      "realWorldExample": "Mini sumo müsabakasında iki robot kafa kafaya geldiğinde ön itici bıçağı zemine daha yakın ve torku yüksek olan robot rakibin ön tekerleklerini havaya kaldırarak sürtünmesini keser ve kolayca dohyo dışına iter.",
+      "textDiagram": "+--------------------------------------------------------------+\n|         SUMO ROBOT ÖNCELİK TABANLI KARAR MİMARİSİ            |\n+--------------------------------------------------------------+\n|  [1. ÇİZGİ SENSÖRÜ (A5/A6)] -> Sınır Var mı?                 |\n|          ├── EVET ──> ACİL KAÇIŞ (Geri Çekil + İçeri Dön!)   |\n|          └── HAYIR ─> [2. RAKİP SENSÖRÜ (A3)] -> Rakip Var?  |\n|                          ├── EVET ──> SALDIR (İki Motor İleri)|\n|                          └── HAYIR ─> ARAMA (Yerinde Dön!)   |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Sumo Robot Kategorileri ve Fiziksel/Mekanik Tasarım İlkeleri",
+      "coreIdea": "Sumo robotlar boyut ve ağırlığa göre Mikro, Mini ve Mega (Standart), kontrol şekline göre Otonom, RC ve Lego kategorilerine ayrılır; mekanik tasarımda 3 mm alüminyum gövde, 1,5 mm ön itici plaka ve yüksek tutuş kritik rol oynar.",
+      "detailedExplanation": "Yarışmalarda adil rekabeti ve teknik standartları sağlamak amacıyla sumo robotlar belirli kategorilere ayrılır (Tablo 6.1): (1) Mikro Sumo: Yaklaşık 5 × 5 cm boyut ve ~100 g ağırlık — çok kompakt tasarım ve hassas sensör yerleşimi gerektirir. (2) Mini Sumo: 10 × 10 cm boyut ve ~500 g ağırlık — dünyada ve Türkiye'de en yaygın eğitim/yarışma kategorisidir, küçük boyutta yüksek güçlü motorlar kullanılır. (3) Mega (Standart) Sumo: 20 × 20 cm'ye kadar boyut ve 3 kg'a kadar ağırlık — çok yüksek torklu motorlar ve ağır güç odaklı tasarım içerir. Kontrol yapısına göre ise resmî yarışmalarda kendi kararını veren 'Otonom Sumo', eğitim ve gösterilerde kullanılan 'Uzaktan Kumandalı (RC) Sumo' ve başlangıç seviyesi 'Lego Sumo' kategorileri bulunur. MEB projesindeki mekanik tasarım, rakibi itme gücü ve darbelere dayanıklılık için özel olarak seçilmiştir: Gövde ve alt taban 3 mm kalınlığında alüminyum levhadan CNC router ile kesilip bükülür (pleksiye göre çok daha rijit ve ağır); motor tutucular 3B yazıcıda PLA/ABS filamentle üretilir; en ön kısma rakibin altına girip tekerlek temasını kesmek için 1,5 mm kalınlığında eğimli 'ön itici plaka (bıçak)' monte edilir; çekiş için 400 RPM DC redüktörlü 2 motor ve 30×23 mm geniş tutuşlu tekerlekler kullanılır.",
+      "bulletPoints": [
+        "Mikro Sumo: ~5×5 cm, ~100 g | Mini Sumo: 10×10 cm, ~500 g | Mega (Standart) Sumo: 20×20 cm, ≤ 3 kg.",
+        "Kontrol türüne göre: Otonom Sumo (resmî yarışma), Uzaktan Kumandalı RC Sumo (gösteri/eğitim), Lego Sumo (modüler).",
+        "Gövde ve alt taban 3 mm alüminyum levhadan CNC router ile kesilip bükülerek yüksek darbe dayanımı ve ağırlık sağlanır.",
+        "Ön itici plaka (1,5 mm) eğimli yapısıyla rakip robotun altına girerek rakibin zemin sürtünmesini (çekişini) keser.",
+        "İtme gücü için 2 adet 400 RPM DC redüktörlü motor ve 30×23 mm yüksek sürtünmeli tekerlekler seçilir."
+      ],
+      "examTip": "Sumo kategori ölçülerini üçlü basamak olarak ezberle: Mikro = 5×5 cm (~100 g), Mini = 10×10 cm (~500 g), Mega = 20×20 cm (≤ 3 kg)!",
+      "commonMistakes": [
+        "Mini sumo robotun ağırlık sınırını 3 kg sanmak (3 kg Mega Sumo'dur; Mini Sumo ~500 g ve 10×10 cm'dir).",
+        "Sumo robotta şasiyi çizgi izleyen gibi mümkün olduğunca hafif yapmaya çalışmak (sumoda kategori ağırlık sınırına yakın ağırlık ve alçak ağırlık merkezi itme sürtünmesini artırır: F_s = µ · N)."
+      ],
+      "realWorldExample": "Mini sumo kategorisinde 500 g sınırına tam yaklaşan 490 g ağırlığında, 3 mm alüminyum şasili ve zemine sıfır bıçaklı bir robot, aynı motoru kullanan 250 g'lık hafif rakibini sürtünme avantajıyla kolayca ring dışına iter.",
+      "textDiagram": "+--------------------------------------------------------------+\n|             SUMO ROBOT KATEGORİLERİ (TABLO 6.1)              |\n+--------------------------------------------------------------+\n|  Kategori    | Boyut      | Ağırlık | Temel Odak             |\n|  ────────────┼────────────┼─────────┼──────────────────────  |\n|  Mikro Sumo  | 5 × 5 cm   | ~100 g  | Kompakt/hassas yerleş. |\n|  Mini Sumo   | 10 × 10 cm | ~500 g  | En yaygın yarışma      |\n|  Mega Sumo   | 20 × 20 cm | ≤ 3 kg  | Maksimum tork ve güç   |\n+--------------------------------------------------------------+\n|  Mekanik: 3 mm Alüminyum Gövde + 1,5 mm Ön Bıçak + 400 RPM  |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Sensör Yerleşimi, Bağlantılar ve Analog Eşik Kalibrasyonu",
+      "coreIdea": "Sumo robotta A5/A6 pinlerine bağlanan iki IR çizgi sensörü ile A3 pinine bağlanan MR-45 rakip sensörünün analog eşik değerleri, montaj sonrasında mutlaka seri monitör test kodlarıyla ayrı ayrı kalibre edilmelidir.",
+      "detailedExplanation": "Sumo robotun doğru zamanlamayla kaçabilmesi ve rakibi ıskalamadan yakalayabilmesi, sensörlerin mekanik konumuna ve elektriksel kalibrasyonuna doğrudan bağlıdır. MEB 6.3 projesinde tüm sensörler 5 V ve GND hatlarından beslenir ve mikrodenetleyicinin analog girişlerine bağlanır (Tablo 6.2 ve 6.3): Sol çizgi sensörü (S1) -> A5, Sağ çizgi sensörü (S2) -> A6, MR-45 Rakip sensörü (S3) -> A3 (dikkat: 6.5 nihai kodunda `sagCizgiPin = A5`, `solCizgiPin = A6` olarak eşleştirilmiştir; montajda fiziksel bağlantıyla kod pinlerinin bire bir eşleştiği doğrulanmalıdır). Çizgi sensörleri ön itici plakanın hemen arkasındaki alt tabana, zemine dik bakacak biçimde yerleştirilir ki robot ring sınırına daha ön ucu değdiği anda geri çekilebilsin. Rakip sensörü (MR-45) ise ön cephenin ortasına yere paralel bakacak biçimde takılır; yere eğik takılırsa zemini rakip sanıp sürekli saldırı yapar, yukarı eğik takılırsa alçak profilli rakibi görmez. Montaj bitiminde önce 'Çizgi Sensörleri Test Kodu' ve 'Rakip Sensörü Test Kodu' ayrı ayrı yüklenip 9600 bps seri monitörden beyaz zemin, siyah sınır çizgisi, rakip varken ve rakip yokken okunan analog değerler (0–1023) not edilir; bunların ortalaması alınarak yazılım eşikleri (`esikRakip = 500`, `esikSag = 240`, `esikSol = 300`) belirlenir.",
+      "bulletPoints": [
+        "Sensör bağlantıları: Çizgi sensörleri -> A5 ve A6; MR-45 rakip sensörü -> A3; tümü 5 V ve GND beslemeli.",
+        "Motor pinleri (L298): Sol motor IN1=10 (ileri), IN2=9 (geri); Sağ motor IN3=5 (ileri), IN4=3 (geri).",
+        "Her iki çizgi sensörünün ayrı eşik değeri (`esikSag = 240`, `esikSol = 300`) olması sensörler arası hassasiyet farkını telafi eder.",
+        "Rakip sensörü yatay ve yere paralel monte edilmelidir; aşağı bakarsa zemini rakip sanır, yukarı bakarsa rakibi kaçırır.",
+        "Montaj sonrası her sensör grubu kendi bağımsız seri monitör test koduyla doğrulanmadan ana yazılım yüklenmez."
+      ],
+      "examTip": "Sumo robotta neden sağ ve sol çizgi sensörü için iki farklı eşik (`esikSag = 240`, `esikSol = 300`) tanımlanabileceğini bil: Sensörlerin zemin mesafesi ve LED/fototransistör toleransları bire bir aynı olmayabilir; ayrı kalibrasyon hata payını sıfırlar!",
+      "commonMistakes": [
+        "Çizgi sensörlerini robotun arka kısmına yerleştirmek (ön kısım ring dışına çıkıp düştükten sonra sınır algılandığı için artık çok geç olur).",
+        "Sensör test kodlarını çalıştırmadan doğrudan internetten alınan sabit eşik değerleriyle robota enerji vermek."
+      ],
+      "realWorldExample": "Test kodunda sol çizgi sensörü beyaz zeminde 110, siyah çizgide 490; sağ sensör ise beyazda 90, siyahta 390 okuyorsa teknisyen ortalamaları alarak `esikSol = 300` ve `esikSag = 240` değerlerini koda işler.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      SUMO ROBOT SENSÖR VE L298 MOTOR BAĞLANTI HARİTASI       |\n+--------------------------------------------------------------+\n|  [Ön Cephe]  MR-45 Rakip Sensörü ──> A3  (< 500 -> Rakip!)   |\n|  [Alt Ön  ]  Çizgi Sensörleri    ──> A5, A6 (> Eşik -> Sınır)|\n|  [L298    ]  Sol Motor : IN1=D10 (İleri), IN2=D9 (Geri)      |\n|              Sağ Motor : IN3=D5  (İleri), IN4=D3 (Geri)      |\n+--------------------------------------------------------------+",
+      "codeExample": "// Sumo robot cizgi ve rakip sensoru seri monitor kalibrasyon kodu\nvoid setup() { Serial.begin(9600); }\nvoid loop() {\n  int rakip = analogRead(A3);\n  int cizgi1 = analogRead(A5);\n  int cizgi2 = analogRead(A6);\n  Serial.print(\"Rakip: \"); Serial.print(rakip);\n  Serial.print(\" | Cizgi1: \"); Serial.print(cizgi1);\n  Serial.print(\" | Cizgi2: \"); Serial.println(cizgi2);\n  delay(300);\n}"
+    },
+    {
+      "heading": "Sumo Robot Yazılımı: Çizgi Önceliği, Kaçış Modu, Saldırı ve Arama Algoritması",
+      "coreIdea": "Sumo robotun nihai yazılımı `kacisModu` bayrağı ve `return;` deyimiyle sınır kaçışına mutlak öncelik tanır; sınır yoksa rakip algılandığında ileri saldırı, algılanmadığında yerinde dönerek arama yapar.",
+      "detailedExplanation": "MEB 6.4 ve 6.5 uygulamalarında sumo robot yazılımı iki aşamada geliştirilir: Önce yalnız rakip algılama-saldırı-arama döngüsü, ardından tam korumalı çizgi kaçışlı nihai algoritma kurulur. Nihai yazılımda her `loop()` çevriminde üç analog sensör (`rakip`, `sagCizgi`, `solCizgi`) okunur ve `bool siyah = (sagCizgi > esikSag || solCizgi > esikSol);` mantıksal VEYA (`||`) koşuluyla iki ön sensörden HERHANGİ BİRİNİN siyah sınır çizgisine basıp basmadığı denetlenir. (1) ÇİZGİ ÖNCELİĞİ VE KAÇIŞ: Eğer `siyah && !kacisModu` doğruysa `kacisModu = true` yapılır; her iki motor yüksek hızla (`kacisGeriHiz = 150`) 300 ms GERİ çalıştırılarak robot sınırdan hızla uzaklaştırılır, hemen ardından `kacisDonusHiz = 130` ile bir motor ileri diğer motor geri 250 ms döndürülerek robotun yüzü tekrar ringin merkezine çevrilir, `kacisModu = false` yapılıp `return;` komutuyla saldırı/arama bloklarına girilmeden doğrudan yeni sensör okumasına dönülür. (2) RAKİP SALDIRI MODU: Sınır tehlikesi yoksa ve `rakip < esikRakip` (500'ün altı) ise her iki motor da ileri (`IN1 = ileriHiz`, `IN3 = ileriHiz`, geri pinleri `0`) sürülerek rakip ring dışına itilir. (3) ARAMA MODU: Sınır yoksa ve rakip görünmüyorsa (`else`) sol motor ileri (`IN1 = donusHiz`), sağ motor geri (`IN4 = donusHiz`) sürülerek robot kendi ekseni etrafında dönüp 360° rakip taraması yapar. Döngü sonundaki `delay(5)` kararlılık sağlar.",
+      "bulletPoints": [
+        "İki çizgi sensörü VEYA (`||`) ile birleştirilir: Herhangi biri sınırı gördüğü anda acil kaçış tetiklenir.",
+        "Kaçış manevrası iki adımdır: Önce 300 ms yüksek hızla geri çekil (`150`), sonra 250 ms ring içine doğru dön (`130`).",
+        "Kaçış bloğu sonundaki `return;` komutu, o çevrimde saldırı/arama bloklarının çalışmasını engelleyip sensörleri hemen yeniden okutur.",
+        "Saldırı modunda iki motor aynı yönde ileri (`IN1, IN3`); arama modunda zıt yönlerde (`IN1` ileri, `IN4` geri) döner.",
+        "Yüksek kaçış hızı (`150`), robotun ataletle çizgiyi aşıp ringden düşmesini önlemek için normal hızdan yüksek seçilir."
+      ],
+      "examTip": "Sumo yazılımında `return;` komutunun ve `||` (VEYA) operatörünün neden kritik olduğunu iyi kavra: İki çizgi sensöründen biri bile çizgiye değse (`||`) kaçış başlar ve `return;` sayesinde kaçış biter bitmez saldırı yerine yeni sensör okuması yapılır!",
+      "commonMistakes": [
+        "Çizgi kontrolünde VEYA (`||`) yerine VE (`&&`) kullanmak (robot sınıra çapraz yaklaştığında yalnız tek sensör çizgiye basar, `&&` olursa çizgiyi görmeyip dışarı düşer!).",
+        "Arama modunda iki motoru da aynı yönde ileri çalıştırmak (robot kendi etrafında dönüp tarama yapmak yerine dümdüz sınıra gider)."
+      ],
+      "realWorldExample": "Rakibin yanından sıyrılıp ring sınırına çapraz ulaşan sumo robotun yalnızca sağ çizgi sensörü siyah çizgiyi görür; `sagCizgi > esikSag || solCizgi > esikSol` koşulu anında devreye girer, 300 ms geri çekilip 250 ms sola dönerek ring içine güvende döner.",
+      "textDiagram": "+--------------------------------------------------------------+\n|          SUMO ROBOT HAREKET MODLARI VE MOTOR DURUMU          |\n+--------------------------------------------------------------+\n|  Mod          | IN1(Sol+) | IN2(Sol-) | IN3(Sağ+) | IN4(Sağ-) |\n|  ─────────────┼───────────┼───────────┼───────────┼─────────  |\n|  Kaçış (Geri) |     0     |    150    |     0     |   150     |\n|  Kaçış (Dön)  |    130    |     0     |     0     |   130     |\n|  Saldır (İlr) |     65    |     0     |    65     |    0      |\n|  Arama (Dön)  |     90    |     0     |     0     |    90     |\n+--------------------------------------------------------------+",
+      "codeExample": "// MEB 6.5 Sumo Robot Oncelikli Kacis, Saldiri ve Arama Dongusu\nbool siyah = (sagCizgi > esikSag || solCizgi > esikSol);\nif (siyah && !kacisModu) {            // 1. ONCELIK: CIZGI KACIS\n  kacisModu = true;\n  analogWrite(IN1, 0);   analogWrite(IN2, 150); // Geri cekil\n  analogWrite(IN3, 0);   analogWrite(IN4, 150); delay(300);\n  analogWrite(IN1, 130); analogWrite(IN2, 0);   // Iceri don\n  analogWrite(IN3, 0);   analogWrite(IN4, 130); delay(250);\n  kacisModu = false;\n  return; // Hemen yeni sensor okumasina don\n}\nif (rakip < esikRakip) { /* 2. ONCELIK: SALDIR (IN1 & IN3 ileri) */ }\nelse                   { /* 3. ONCELIK: ARAMA (IN1 ileri, IN4 geri) */ }"
+    },
+    {
+      "heading": "Sumo Robotun Dohyo Üzerinde Test Edilmesi, Batarya ve Performans Optimizasyonu",
+      "coreIdea": "Sumo robot testleri 6,5 V batarya kontrolüyle başlar; önce sınır kaçış, sonra arama ve saldırı modları beyaz zemin-siyah çizgi dohyo üzerinde denenir, ardından PWM hızları ve zemin-ışık uyumu optimize edilir.",
+      "detailedExplanation": "MEB 6.4 ve 6.5 işlem basamakları, sumo robotun sahaya hazır hâle getirilmesi için sistematik bir test ve optimizasyon süreci öngörür. İlk olarak haricî multimetreyle 2 adet 18650 lityum iyon pilin toplam gerilimi ölçülür; gerilim 6,5 V'un altındaysa robot kesinlikle çalıştırılmaz ve bataryalar şarj edilir (düşük voltajda L298 gerilim düşümüyle motor torku hızla erir). İkinci olarak beyaz zemin üzerine kesintisiz ve sensörlerin rahatça algılayabileceği genişlikte siyah sınır çizgisi çekilmiş dohyo (ring) hazırlanır. Üçüncü adımda önce rakip olmadan robot ringe konur: Robotun kendi ekseninde düzgün arama dönüşü yaptığı ve sınır çizgisine yaklaştırıldığında (veya itildiğinde) her iki ön sensörle de çizgiyi algılayıp geri çekilerek ring merkezine yöneldiği doğrulanır. Dördüncü adımda ring içine bir rakip maket/robot yerleştirilerek MR-45 sensörünün rakibi doğru menzilde algılayıp saldırı moduna geçtiği test edilir. Beşinci adımda performans optimizasyonu yapılır: `ileriHiz`, `donusHiz`, `kacisGeriHiz`, `kacisDonusHiz` PWM değerleri ile geri/dönüş süreleri (300 ms / 250 ms) dohyo çapına ve tekerlek tutuşuna göre ince ayarlanır. Çok yüksek `donusHiz` arama sırasında MR-45'in rakibi kaçırmasına, çok düşük `ileriHiz` ise rakibi itememeye yol açar. Son olarak farklı ışık koşullarında ve zemin sürtünmelerinde test tekrarlanarak donanım-yazılım iyileştirmeleri tamamlanır.",
+      "bulletPoints": [
+        "Test öncesi 2S Li-ion batarya gerilimi ölçülür (< 6,5 V ise çalıştırılmaz, şarj edilir).",
+        "Önce rakipsiz olarak arama dönüşü ve her iki ön sensörle sınır kaçış güvenilirliği test edilir.",
+        "Rakip varken saldırı moduna geçiş menzili ve yön kararlılığı seri monitörle doğrulanır.",
+        "Arama dönüş hızı çok yüksekse robot rakibi sensör açısından kaçırabilir; saldırı hızı yüksek tutularak itme gücü artırılır.",
+        "Kaçış geri süresi (300 ms) ve içe dönüş süresi (250 ms) ring çapına ve motor devrine göre optimize edilir."
+      ],
+      "examTip": "Performans dengesi sorusuna dikkat: Arama hızı (`donusHiz`) çok fazla artırılırsa MR-45 sensörü rakibi algılayamadan üstünden geçer; kaçış hızı (`kacisGeriHiz`) düşük kalırsa robot sınırda kayıp ringden düşer!",
+      "commonMistakes": [
+        "Doğrudan iki güçlü robotu ilk kez çarpıştırarak test yapmak (önce rakipsiz sınır kaçışı, sonra sabit kutu/engelle saldırı testi yapılmalıdır).",
+        "Robotun tekerleklerini tozlu bırakmak (dohyo yüzeyinde toz tekerlek sürtünmesini büyük ölçüde düşürür; tekerlek ve ring yüzeyi temiz tutulmalıdır)."
+      ],
+      "realWorldExample": "İlk testte `donusHiz = 220` ile çok hızlı dönen mini sumo robot, karşısındaki rakibi algılayıp duramadan yanından geçip gitmiştir; `donusHiz = 95` ve `ileriHiz = 180` olarak ayarlandığında rakibe kilitlenip 2 saniyede ring dışına itmiştir.",
+      "textDiagram": "+--------------------------------------------------------------+\n|          SUMO ROBOT TEST VE OPTİMİZASYON DÖNGÜSÜ             |\n+--------------------------------------------------------------+\n|  1. Batarya Kontrolü   : 2S Li-ion >= 6,5 V                  |\n|  2. Seri Monitör Testi : A3 (Rakip), A5-A6 (Çizgi) Eşikleri  |\n|  3. Rakipsiz Ring Testi: Sınır Kaçışı (Sol/Sağ) + Arama      |\n|  4. Rakip Saldırı Testi: Menzil + İtme Gücü + Sınırda Durma  |\n|  5. PWM Optimizasyonu  : donusHiz (Kararlı) | ileriHiz (Güç) |\n+--------------------------------------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Sumo Robot",
+      "definition": "Dairesel ring (dohyo) sınırları içinde kalarak rakip robotu otonom olarak ring dışına itmeyi amaçlayan mobil yarışma/eğitim robotu."
+    },
+    {
+      "term": "Dohyo (Ring)",
+      "definition": "Sumo robot karşılaşmalarının yapıldığı, zemin ile kontrast oluşturan sınır çizgisine sahip dairesel yarışma alanı."
+    },
+    {
+      "term": "Mini Sumo",
+      "definition": "En yaygın sumo robot yarışma kategorisi; maksimum 10 × 10 cm boyutlarında ve yaklaşık 500 g ağırlığındadır."
+    },
+    {
+      "term": "Rakip Sensörü (MR-45)",
+      "definition": "Sumo robotun ön tarafına yerleştirilen, karşıdaki rakip robotun varlığını ve yaklaşımını algılayarak kontrolcüye bildiren mesafe/yansıma sensörü."
+    },
+    {
+      "term": "Çizgi (Kontrast) Sensörü",
+      "definition": "Sumo robotun alt ön köşelerine takılan, ring zemini ile sınır çizgisi arasındaki siyah-beyaz farkı algılayarak düşmeyi önleyen IR sensör."
+    },
+    {
+      "term": "Ön İtici Plaka (Bıçak)",
+      "definition": "Sumo robotun önüne monte edilen (1,5 mm) eğimli metal plaka; rakibin altına girerek tekerleklerinin zemin temasını kesmeye yarar."
+    },
+    {
+      "term": "Çizgi Önceliği",
+      "definition": "Sumo robot algoritmasında sınır çizgisinden kaçış komutunun her koşulda rakip saldırı ve arama komutlarından önce çalıştırılması kuralı."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Sumo robotun çalışma prensibindeki 4 temel aşama nelerdir?",
+      "back": "1) Algılama (rakip ve çizgi sensörleri), 2) Karar Verme ve Kontrol (mikrodenetleyici), 3) Güç Aktarımı (L298 motor sürücü), 4) Hareket / Çıktı (DC redüktörlü motorlar)."
+    },
+    {
+      "front": "Mikro, Mini ve Mega (Standart) Sumo robot kategorilerinin boyut ve ağırlık sınırları nelerdir?",
+      "back": "Mikro Sumo: 5×5 cm, ~100 g; Mini Sumo: 10×10 cm, ~500 g; Mega (Standart) Sumo: 20×20 cm, ≤ 3 kg."
+    },
+    {
+      "front": "Sumo robot algoritmasında 3 çalışma modunun öncelik sırası nasıldır?",
+      "back": "1. Öncelik: Ring sınır çizgisinden kaçış (geri çekil + içeri dön), 2. Öncelik: Rakip algılandığında ileri saldırı, 3. Öncelik: Rakip yokken kendi etrafında dönerek arama."
+    },
+    {
+      "front": "MEB sumo robot projesinde gövde hangi malzemeden ve hangi tezgâhla üretilir? Ön itici plakanın görevi nedir?",
+      "back": "3 mm kalınlığında alüminyum levhadan CNC router ile kesilip bükülerek üretilir (motor tutucular 3B yazıcıyla). 1,5 mm ön itici plaka rakibin altına girip zemin tutuşunu keserek itmeyi kolaylaştırır."
+    },
+    {
+      "front": "Sumo robot yazılımında iki çizgi sensörü neden VE (`&&`) yerine VEYA (`||`) operatörüyle kontrol edilir?",
+      "back": "Robot sınıra çapraz yaklaştığında önce yalnız bir ön sensör çizgiyi görür; VEYA (`||`) kullanılırsa tek sensör algıladığı anda acil kaçış başlayıp robotun düşmesi engellenir."
+    },
+    {
+      "front": "Sumo robot kaçış bloğunun sonundaki `return;` komutu ne işe yarar?",
+      "back": "Kaçış manevrası (geri çekilme + içeri dönüş) tamamlandığında o döngüdeki saldırı/arama satırlarını atlayıp `loop()` başına dönerek sensörlerin derhâl yeniden okunmasını sağlar."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Sumo robot algoritmasında rakip algılandığında saldırı komutu, ring sınır çizgisinden kaçış komutundan daha yüksek önceliğe sahiptir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Sınır çizgisinden kaçış her zaman 1. önceliktir; aksi hâlde robot rakibi iterken kendisi ring dışına düşer."
+    },
+    {
+      "statement": "Mini sumo robot kategorisi yaklaşık 10 × 10 cm boyutlarında ve 500 g ağırlığındadır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Tablo 6.1'e göre Mikro 5×5 cm (~100 g), Mini 10×10 cm (~500 g), Mega ise 20×20 cm (≤ 3 kg) ölçülerindedir."
+    },
+    {
+      "statement": "Sumo robot rakip algılamadığı ve sınır çizgisinde olmadığı durumlarda iki motoru zıt yönlerde döndürerek kendi ekseni etrafında rakip arar.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Sol motor ileri (`IN1`), sağ motor geri (`IN4`) sürülerek yerinde 360° arama taraması yapılır."
+    },
+    {
+      "statement": "MEB sumo robot projesinde iki çizgi sensörü için yazılımda her zaman bire bir aynı eşik değerinin kullanılması zorunludur.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Sensörler arası montaj mesafesi ve hassasiyet farkı nedeniyle seri monitör ölçümüne göre ayrı eşikler (`esikSag = 240`, `esikSol = 300`) tanımlanabilir."
+    },
+    {
+      "statement": "Sumo robotta gövde ve alt tabanın 3 mm alüminyum levhadan yapılması darbeye karşı dayanıklılık ve itme için yararlı kütle sağlar.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Alüminyum gövde bükümle rijit zırh oluşturur ve zemin tutuşunu güçlendirir."
+    },
+    {
+      "statement": "İki adet 18650 Li-ion pilin toplam gerilimi 6,5 V'un altına düşse bile sumo robot tam torkla test edilmeye devam edilebilir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. 6,5 V altında batarya aşırı deşarj riski taşır ve robot çalıştırılmadan piller şarj edilmelidir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Sumo robot karşılaşmalarının yapıldığı, sınır çizgisiyle çevrili dairesel yarışma alanına ring veya ____ denir.",
+      "answer": "dohyo",
+      "acceptableAnswers": ["dohyo", "Dohyo", "arena"],
+      "explanation": "Geleneksel sumo güreşinden gelen dairesel arena terimi 'dohyo'dur."
+    },
+    {
+      "prompt": "20 × 20 cm boyuta ve 3 kg ağırlığa kadar ulaşabilen, yüksek torklu motorların kullanıldığı güç odaklı sumo robot kategorisi ____ sumo olarak adlandırılır.",
+      "answer": "Mega",
+      "acceptableAnswers": ["Mega", "mega", "Standart", "Mega (Standart)"],
+      "explanation": "Tablo 6.1'e göre 20×20 cm ve 3 kg'a kadar olan kategori Mega (Standart) Sumo'dur."
+    },
+    {
+      "prompt": "Sumo robotun ön cephesinde karşıdaki robotun varlığını tespit etmek için A3 analog pinine bağlanan sensör ____ sensörüdür.",
+      "answer": "rakip",
+      "acceptableAnswers": ["rakip", "Rakip", "MR-45", "mesafe"],
+      "explanation": "MEB projesinde ön cepheye A3 pinine bağlı MR-45 rakip sensörü yerleştirilir."
+    },
+    {
+      "prompt": "Sumo robotta rakibin altına girerek tekerleklerinin zemin sürtünmesini kesmek amacıyla gövdenin önüne 1,5 mm kalınlığında ____ plaka monte edilir.",
+      "answer": "ön itici",
+      "acceptableAnswers": ["ön itici", "itici", "bıçak"],
+      "explanation": "Eğimli 1,5 mm ön itici plaka rakibi hafifçe kaldırarak çekiş avantajı sağlar."
+    },
+    {
+      "prompt": "Sumo robot yazılımında sınır çizgisi görüldüğünde geri çekilip içeri döndükten sonra saldırı/arama bloklarına girmeden döngü başına dönmek için ____ komutu kullanılır.",
+      "answer": "return",
+      "acceptableAnswers": ["return", "return;"],
+      "explanation": "`return;` deyimi `loop()` fonksiyonunun kalan satırlarını atlayarak sensörlerin derhâl yeniden okunmasını sağlar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Mikro Sumo",
+      "right": "5 × 5 cm civarı, ~100 g kompakt kategori"
+    },
+    {
+      "left": "Mini Sumo",
+      "right": "10 × 10 cm, ~500 g en yaygın yarışma kategorisi"
+    },
+    {
+      "left": "Mega (Standart) Sumo",
+      "right": "20 × 20 cm, ≤ 3 kg yüksek torklu güç kategorisi"
+    },
+    {
+      "left": "MR-45 Rakip Sensörü (A3)",
+      "right": "Karşı robotu algılayarak saldırı modunu tetikler"
+    },
+    {
+      "left": "IR Çizgi Sensörleri (A5, A6)",
+      "right": "Ring sınır çizgisini algılayarak 1. öncelikli kaçışı başlatır"
+    },
+    {
+      "left": "Arama Modu (IN1=90, IN4=90)",
+      "right": "Rakip yokken kendi ekseni etrafında 360° tarama dönüşü"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Sumo robotun kontrol algoritmasında aşağıdaki üç davranışın doğru öncelik sırası (1. -> 2. -> 3.) hangisidir?",
+      "options": [
+        "Rakip Arama -> Rakibe Saldırı -> Sınır Çizgisinden Kaçış",
+        "Rakibe Saldırı -> Sınır Çizgisinden Kaçış -> Rakip Arama",
+        "Sınır Çizgisinden Kaçış -> Rakibe Saldırı -> Rakip Arama",
+        "Sınır Çizgisinden Kaçış -> Rakip Arama -> Rakibe Saldırı"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ringden çıkmamak en kritik şarttır: Önce sınır çizgisinden kaçış (1), sınır yoksa rakip görülüyorsa saldırı (2), ikisi de yoksa arama (3) çalıştırılır."
+    },
+    {
+      "question": "10 × 10 cm boyutlarında ve yaklaşık 500 g ağırlığındaki en yaygın sumo robot yarışma kategorisi hangisidir?",
+      "options": [
+        "Mikro Sumo",
+        "Mini Sumo",
+        "Mega Sumo",
+        "Lego Sumo"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tablo 6.1'e göre 10×10 cm ve ~500 g ölçüleri Mini Sumo kategorisine aittir."
+    },
+    {
+      "question": "MEB 6.5 sumo robot kodunda `esikRakip = 500`, `esikSag = 240`, `esikSol = 300` tanımlıdır. Anlık okumalar `rakip = 320`, `sagCizgi = 120`, `solCizgi = 410` olduğunda robot hangi hareketi yapar?",
+      "options": [
+        "Rakip 320 < 500 olduğu için doğrudan ileri saldırır",
+        "Sol çizgi 410 > 300 olduğu için çizgi önceliği devreye girer; geri çekilip içeri döner (kaçış modu)",
+        "Rakip yok kabul edilip yerinde arama dönüşü yapar",
+        "İki motoru da durdurup bekler"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hem rakip hem sol çizgi algılanmıştır ancak `siyah = (sagCizgi > 240 || solCizgi > 300)` doğru olduğundan ÇİZGİ ÖNCELİĞİ devreye girer ve robot kaçış manevrası yapar."
+    },
+    {
+      "question": "MEB 6.5 sumo robot kodunda `rakip = 780` (`esikRakip = 500`), `sagCizgi = 110`, `solCizgi = 140` okunduğunda motor sürücü pinlerine hangi komut uygulanır?",
+      "options": [
+        "Her iki motor geri (`IN2=150, IN4=150`)",
+        "Her iki motor ileri (`IN1=65, IN3=65`)",
+        "Sol motor ileri, sağ motor geri (`IN1=90, IN4=90`) — arama modu",
+        "Tüm motorlar kapalı (`0`)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sınır çizgisi algılanmamış (`110 < 240` ve `140 < 300`) ve rakip görülmemiştir (`780 >= 500`). Bu nedenle `else` bloğu yani yerinde dönerek rakip arama modu çalışır."
+    },
+    {
+      "question": "Sumo robotun mekanik tasarımında ön kısma 1,5 mm kalınlığında eğimli ön itici plaka (bıçak) eklenmesinin temel mühendislik amacı nedir?",
+      "options": [
+        "Robotun ağırlığını 100 gramın altına düşürmek",
+        "Rakip robotun altına girerek rakibin tekerleklerinin zemin sürtünmesini azaltmak ve kolayca itmek",
+        "MR-45 sensörünün görüşünü kapatmak",
+        "Lityum iyon pilleri soğutmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Eğimli ön bıçak rakibin altına girdiğinde rakibin ön ağırlığını bıçağa bindirir, rakibin tekerlek tutuşu kesilir ve itme kuvveti katlanır."
+    },
+    {
+      "question": "Sumo robotun önündeki MR-45 rakip sensörü yanlışlıkla yere doğru aşağı eğik monte edilirse karşılaşma sırasında nasıl bir hata gözlenir?",
+      "options": [
+        "Robot kendi etrafında hiç dönemez",
+        "Sensör ring zeminini sürekli rakip olarak algılar ve rakip yokken bile ileri saldırıp sınıra koşar",
+        "Çizgi sensörleri otomatik olarak devre dışı kalır",
+        "Batarya gerilimi 12 V'a yükselir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aşağı bakan MR-45 sensörü zeminden sürekli yakın yansıma alır, bunu rakip sanıp sürekli saldırı modunda düz ilerler."
+    },
+    {
+      "question": "Sumo robot test edilirken arama modundaki dönüş hızı (`donusHiz`) aşırı yüksek seçilirse ne gibi bir performans sorunu ortaya çıkar?",
+      "options": [
+        "Robotun ağırlığı artar",
+        "Sensör rakibi kısa süreli görüp robot ataletle yanından geçtiği için rakibe kilitlenemez ve saldırıyı kaçırır",
+        "Çizgi sensörleri siyah rengi beyaz olarak okur",
+        "Motorlar geri yönde dönemez"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aşırı hızlı arama dönüşünde MR-45 sensörünün tepki penceresi ve robotun dönme ataleti nedeniyle robot rakibin hizasını aşar ve kilitlenemez."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "MEB Sumo Robot Projesi'nin mekanik üretiminden elektronik montaj ve sensör kalibrasyonuna kadar yapım adımlarını doğru sıraya diziniz.",
+      "items": [
+        "3 mm alüminyum levhadan CNC router ile gövde ve alt tabanı kesip gövdeyi bükmek, motor tutucuları 3B yazıcıyla üretmek",
+        "Alt tabana 400 RPM DC redüktörlü motorları, 30×23 mm tekerlekleri, rakip/çizgi sensörlerini ve 1,5 mm ön itici plakayı monte etmek",
+        "Devre kartını gövdeye yerleştirip L298 motor çıkışları ile A3 (rakip) ve A5/A6 (çizgi) sensör kablolarını bağlamak",
+        "Çizgi ve rakip sensör test kodlarını ayrı ayrı yükleyip seri monitörden siyah/beyaz ve rakip analog eşik değerlerini belirlemek",
+        "Öncelikli kaçış-saldırı-arama yazılımını yükleyip 6,5 V üzeri bataryayla dohyo üzerinde test ve PWM optimizasyonu yapmak"
+      ],
+      "explanation": "Mekanik üretim -> Mekanik montaj -> Elektronik kablolama -> Bağımsız sensör eşik testi -> Nihai yazılım ve dohyo testi."
+    },
+    {
+      "prompt": "Sumo robotun ring sınır çizgisini algıladığında yazılımda gerçekleştirdiği kaçış manevrası adımlarını sıraya diziniz.",
+      "items": [
+        "A5 ve A6 çizgi sensörlerinden en az birinin eşik değerini aşmasıyla `siyah` koşulunun `true` olması",
+        "`kacisModu` bayrağının `true` yapılarak öncelikli kaçış bloğuna girilmesi",
+        "Her iki motorun `kacisGeriHiz` (150) ile 300 ms geri yönde çalıştırılarak sınırdan hızla uzaklaşılması",
+        "Bir motor ileri diğer motor geri (`kacisDonusHiz = 130`) 250 ms döndürülerek robotun ring içine yöneltilmesi",
+        "`kacisModu = false` yapılıp `return;` komutuyla saldırı bloğuna girmeden yeni sensör okumasına dönülmesi"
+      ],
+      "explanation": "MEB 6.5 kaçış sekansı: Sınır algıla -> Bayrak aç -> 300 ms geri -> 250 ms içeri dön -> Bayrak kapat & return."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Sumo Robotun Rakibi İterken Kendi Kendini Ring Dışına Atması",
+      "scenario": "Bir öğrenci sumo robotunun yazılımında önce `if (rakip < esikRakip)` saldırı bloğunu, onun hemen altına `else if (sagCizgi > esikSag || solCizgi > esikSol)` kaçış bloğunu yazmıştır. Test maçında robot rakibi başarıyla yakalayıp itmiş ancak siyah sınır çizgisine gelindiğinde durmadan rakiple birlikte ring dışına düşmüştür.",
+      "question": "Bu hatanın algoritmik nedeni nedir ve yazılım nasıl düzeltilmelidir?",
+      "options": [
+        "Saldırı koşulu `if` ile önce yazıldığı için rakip önünde durduğu sürece `else if` içindeki çizgi kontrolüne hiç girilmemektedir; çizgi kaçış bloğu `loop()` içinde en başa (1. öncelik) alınmalı ve sonunda `return;` kullanılmalıdır.",
+        "Motorların hızı 255'e çıkarılmalıdır ki rakip daha hızlı düşsün.",
+        "Çizgi sensörleri A5 ve A6 yerine motor çıkışlarına bağlanmalıdır.",
+        "Ön itici plaka sökülerek robot hafifletilmelidir."
+      ],
+      "correctIndex": 0,
+      "explanation": "Rakip önde itilirken `rakip < esikRakip` sürekli doğru kaldığından `else if` bloğu asla çalışmaz. Sınır kontrolü daima ilk `if` bloğu olarak en yüksek öncelikle yazılmalıdır."
+    },
+    {
+      "title": "Çapraz Yaklaşımda Robotun Sınır Çizgisini Kaçırması",
+      "scenario": "Ringde rakipsiz test edilen sumo robot, siyah sınır çizgisine tam dik (90°) yaklaştığında kusursuz biçimde geri çekilip içeri dönmektedir. Ancak çizgiye 45° çapraz yaklaştığında bir köşesi tamamen ring dışına taşmakta ve bazen devrilmektedir. Kod incelendiğinde satırın `bool siyah = (sagCizgi > esikSag && solCizgi > esikSol);` şeklinde yazıldığı görülmüştür.",
+      "question": "Robotun dik yaklaşımda çalışıp çapraz yaklaşımda çizgiden taşmasının nedeni nedir?",
+      "options": [
+        "45° çapraz yaklaşımda çizgiye önce yalnızca tek sensör basar; kodda VE (`&&`) kullanıldığı için iki sensör aynı anda siyahı görmedikçe kaçış tetiklenmemektedir. `&&` yerine VEYA (`||`) operatörü kullanılmalıdır.",
+        "Alüminyum gövde çizgi sensörünün manyetik alanını bozmaktadır.",
+        "Dohyo zeminindeki siyah çizgi yerine mavi çizgi çekilmelidir.",
+        "MR-45 rakip sensörünün eşiği 500'den 900'e çıkarılmalıdır."
+      ],
+      "correctIndex": 0,
+      "explanation": "VE (`&&`) operatörü her iki ön sensörün aynı anda sınırı görmesini bekler. Çapraz yaklaşımda yalnız bir sensör çizgiye değdiğinden mutlaka VEYA (`||`) kullanılmalıdır."
+    }
+  ]
+}

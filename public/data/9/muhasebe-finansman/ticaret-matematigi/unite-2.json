@@ -1,0 +1,391 @@
+{
+  "id": "9-muhasebe-finansman-ticaret-matematigi-u2",
+  "grade": 9,
+  "field": "muhasebe-finansman",
+  "fieldName": "Muhasebe ve Finansman",
+  "subject": "Ticaret Matematiği",
+  "subjectSlug": "ticaret-matematigi",
+  "unitNumber": 2,
+  "title": "Ticaret Matematiği Hesaplamaları",
+  "estimatedMinutes": 60,
+  "sourceBook": {
+    "title": "Ticaret Matematiği 9",
+    "editionYear": "2026",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TİCARET MATEMETİĞİ 9 (MUHASEBE VE FİNANSMAN).pdf",
+    "pages": "109-204",
+    "chapter": "2. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Maliyet Üzerinden Kâr ve Zarar Hesaplamaları",
+      "coreIdea": "Bir ürünün işletmeye mal olma tutarına Maliyet Fiyatı (MF), satıldığı tutara Satış Fiyatı (SF) denir; oran maliyet üzerinden verildiğinde kâr eklenerek SF = MF + K, zarar çıkarılarak SF = MF − Z bulunur.",
+      "detailedExplanation": "Ticari işletmeler satın aldıkları veya ürettikleri malların maliyetine (alış fiyatı + nakliye + sigorta + alış giderleri) belirli bir kâr ekleyerek satış fiyatını belirler. Temel eşitlikler:\n- Kârlı Satış: SF = MF + K  (K = SF − MF)\n- Zararlı Satış: SF = MF − Z  (Z = MF − SF)\n\nMaliyet üzerinden verilen yüzde oranı (Y) ile altı temel hesaplama:\n1) Kâr Tutarı (MF ve Y belli): K = (MF × Y) / 100 -> Satış Fiyatı: SF = MF × (100 + Y) / 100.\n2) Kâr Oranı (MF ve K belli): Y = (K × 100) / MF.\n3) Zarar Tutarı (MF ve Y belli): Z = (MF × Y) / 100 -> Satış Fiyatı: SF = MF × (100 − Y) / 100.\n4) Zarar Oranı (MF ve Z belli): Y = (Z × 100) / MF.\n5) Satış Fiyatı ve Kâr Oranı verilip Maliyet istenirse (İÇ YÜZDE!): MF = (SF × 100) / (100 + Y).\n6) Satış Fiyatı ve Zarar Oranı verilip Maliyet istenirse (DIŞ YÜZDE!): MF = (SF × 100) / (100 − Y).\n\nÖrnek: Maliyet üzerinden %25 kârla 500 TL'ye satılan malın maliyeti = (500 × 100) / (100 + 25) = 50.000 / 125 = 400 TL (Kâr = 100 TL). Maliyet üzerinden %20 zararla 320 TL'ye satılan malın maliyeti = (320 × 100) / (100 − 20) = 32.000 / 80 = 400 TL (Zarar = 80 TL).",
+      "bulletPoints": [
+        "Temel eşitlikler: Kârlı satışta SF = MF + K; zararlı satışta SF = MF − Z.",
+        "Maliyet (MF) belli iken kâr/zarar tutarı Basit Yüzde ile bulunur: K = MF × Y / 100.",
+        "Maliyet üzerinden kârla SF verilmişse MF = (SF × 100) / (100 + Y) (İç Yüzde).",
+        "Maliyet üzerinden zararla SF verilmişse MF = (SF × 100) / (100 − Y) (Dış Yüzde).",
+        "Maliyet = 100 birim kabul edilerek orantı kurmak her problemi hatasız çözer."
+      ],
+      "examTip": "Oran 'MALİYET ÜZERİNDEN' deniyorsa 100'ü MALİYETE koy! %20 kâr -> MF=100, K=20, SF=120. %20 zarar -> MF=100, Z=20, SF=80. Sonra doğrudan orantı kur!",
+      "commonMistakes": [
+        "Maliyet üzerinden %25 kârla 500 TL'ye satılan ürünün maliyetini 500 × %75 = 375 TL bulmak (doğrusu 500 / 1,25 = 400 TL'dir!).",
+        "Kâr oranını hesaplarken paydaya yanlışlıkla satış fiyatını yazmak (maliyet üzerinden oran = K × 100 / MF)."
+      ],
+      "realWorldExample": "Maliyet fiyatı 240 TL olan bir gömlek maliyet üzerinden %15 kârla satılacaktır: Kâr = (240 × 15) / 100 = 36 TL; Satış Fiyatı = 240 + 36 = 276 TL bulunur.",
+      "textDiagram": "        MALİYET ÜZERİNDEN ORAN (MF = 100 KURALI)\n+---------------------------+---------+------+---------+\n| Durum                     |   MF    | K/Z  |   SF    |\n+---------------------------+---------+------+---------+\n| Maliyet üzerinden %Y Kâr  |   100   |  +Y  | 100 + Y |\n| Maliyet üzerinden %Y Zarar|   100   |  -Y  | 100 - Y |\n+---------------------------+---------+------+---------+"
+    },
+    {
+      "heading": "Satış Üzerinden Kâr ve Zarar Hesaplamaları",
+      "coreIdea": "Kâr veya zarar oranı 'Satış Fiyatı Üzerinden' verildiğinde baz tutar Satış Fiyatı (SF = 100) alınır; kârlı satışta MF = 100 − Y, zararlı satışta MF = 100 + Y olur.",
+      "detailedExplanation": "Ticari uygulamalarda perakendeciler ve komisyoncular kâr marjını sıkça satış fiyatı (ciro) üzerinden ifade ederler ('Satış üzerinden %20 kâr'). Bu durumda 100 birim MALİYET değil, SATIŞ FİYATIDIR!\n\nSatış üzerinden verilen oranda (Y):\n- Kârlı Satışta: SF = 100, K = Y => MF = 100 − Y!\n  - Satış fiyatı (SF) belliyse: K = (SF × Y) / 100 ve MF = SF − K.\n  - Maliyet fiyatı (MF) belliyse (DIŞ YÜZDE!): SF = (MF × 100) / (100 − Y) ve K = (MF × Y) / (100 − Y).\n- Zararlı Satışta: SF = 100, Z = Y => MF = 100 + Y!\n  - Satış fiyatı (SF) belliyse: Z = (SF × Y) / 100 ve MF = SF + Z.\n  - Maliyet fiyatı (MF) belliyse (İÇ YÜZDE!): SF = (MF × 100) / (100 + Y) ve Z = (MF × Y) / (100 + Y).\n\nKritik Karşılaştırma: Maliyet 800 TL olan bir mal;\n- Maliyet üzerinden %20 kârla satılırsa: SF = 800 × 1,20 = 960 TL (Kâr = 160 TL).\n- Satış üzerinden %20 kârla satılırsa: SF = (800 × 100) / (100 − 20) = 1.000 TL (Kâr = 200 TL; gerçekten 200 / 1.000 = %20!). Görüldüğü gibi aynı oranda 'satış üzerinden kâr' her zaman 'maliyet üzerinden kâr'dan daha yüksek satış fiyatı verir!",
+      "bulletPoints": [
+        "Oran 'SATIŞ ÜZERİNDEN' deniyorsa SF = 100 kabul edilir.",
+        "Satış üzerinden %Y Kâr -> SF = 100, K = Y, MF = 100 − Y.",
+        "Satış üzerinden %Y Zarar -> SF = 100, Z = Y, MF = 100 + Y.",
+        "MF belliyken satış üzerinden %Y kârla SF = (MF × 100) / (100 − Y).",
+        "Aynı yüzde oranında satış üzerinden kâr marjı, maliyet üzerinden kâr marjından daha yüksek kâr tutarı üretir."
+      ],
+      "examTip": "Soruda 'maliyet üzerinden' mi yoksa 'satış üzerinden' mi yazdığının altını mutlaka çiz! 'Maliyet üzerinden' => MF=100; 'Satış üzerinden' => SF=100!",
+      "commonMistakes": [
+        "Satış üzerinden %20 kârla satılacak 800 TL maliyetli malın satış fiyatını 800 × 1,20 = 960 TL hesaplamak (bu maliyet üzerinden hesaptır; satış üzerinden doğrusu 800 / 0,80 = 1.000 TL'dir!).",
+        "Satış üzerinden zararda maliyeti 100 − Y sanmak (zararda maliyet satıştan büyüktür, dolayısıyla MF = 100 + Y olur)."
+      ],
+      "realWorldExample": "Maliyeti 600 TL olan bir kulaklık satış üzerinden %25 kârla satılacaktır: MF = 100 - 25 = 75 birim -> 75 birim 600 TL ise 100 birim (SF) = (600 × 100) / 75 = 800 TL; Kâr = 200 TL (sağlama: 200 / 800 = %25).",
+      "textDiagram": "        SATIŞ ÜZERİNDEN ORAN (SF = 100 KURALI)\n+---------------------------+---------+------+---------+\n| Durum                     |   MF    | K/Z  |   SF    |\n+---------------------------+---------+------+---------+\n| Satış üzerinden %Y Kâr    | 100 - Y |  +Y  |   100   |\n| Satış üzerinden %Y Zarar  | 100 + Y |  -Y  |   100   |\n+---------------------------+---------+------+---------+"
+    },
+    {
+      "heading": "Basit Faiz Hesaplamaları: Faiz Tutarı (Yıl, Ay, Gün)",
+      "coreIdea": "Faiz, ödünç verilen veya bankaya yatırılan anaparanın (A) belirli bir süre (t) ve yıllık faiz oranı (n) karşılığında getirdiği bedeldir; Basit Faizde faiz her dönem yalnızca başlangıç anaparası üzerinden hesaplanır.",
+      "detailedExplanation": "Basit faiz hesaplamasında dört temel unsur vardır: A = Anapara (Sermaye), n = Yıllık faiz oranı (%), t = Süre (Vade), I (veya F) = Faiz tutarı. Sürenin birimine (yıl, ay veya gün) göre payda değişir:\n1) Süre YIL olarak verilmişse:\n   I = (A × n × t) / 100\n2) Süre AY olarak verilmişse (1 yıl = 12 ay => 100 × 12 = 1.200):\n   I = (A × n × t) / 1.200\n3) Süre GÜN olarak verilmişse:\n   - Ticari Yıl (1 yıl = 360 gün, 1 ay = 30 gün; bankacılık ve ticarette varsayılan): I = (A × n × t) / 36.000\n   - Gerçek (Takvim) Yıl (1 yıl = 365 gün): I = (A × n × t) / 36.500\n\nVade sonunda anapara + faiz toplamına 'Bileşik/Toplam Tutar (S veya Ulaşılacak Değer)' denir: S = A + I.\nNot: Faiz oranı soruda aylık verilirse (ör. aylık %3) önce 12 ile çarpılarak yıllık orana (n = %36) çevrilir veya süre de ay cinsinden alınıp 100'e bölünür. En güvenli yol oranı daima YILLIK kullanıp yıl=100, ay=1.200, gün=36.000 (veya 36.500) paydasını uygulamaktır.",
+      "bulletPoints": [
+        "Yıllık basit faiz: I = (A × n × t) / 100.",
+        "Aylık basit faiz: I = (A × n × t) / 1.200.",
+        "Günlük basit faiz (Ticari yıl = 360 gün): I = (A × n × t) / 36.000.",
+        "Günlük basit faiz (Gerçek yıl = 365 gün): I = (A × n × t) / 36.500.",
+        "Vade sonu toplam tutar (S) = Anapara (A) + Faiz Tutarı (I)."
+      ],
+      "examTip": "Paydaları tek bakışta ezberle: Yıl = 100 | Ay = 1.200 | Ticari Gün = 36.000 | Gerçek Gün = 36.500! Soruda 'gerçek yıl/365' yazmıyorsa ticarette aksi belirtilmedikçe 360 gün (36.000) kullanılır.",
+      "commonMistakes": [
+        "Süre ay verildiği hâlde paydayı 100 almak (ayda payda 1.200'dür!).",
+        "Aylık verilen faiz oranını 12 ile çarpmadan doğrudan 1.200'lü formüle yazmak (oran yıllık değilse 12 ile çarpılmalıdır)."
+      ],
+      "realWorldExample": "40.000 TL anapara yıllık %36 basit faiz oranıyla 90 günlüğüne bankaya yatırılmıştır (1 yıl = 360 gün): I = (40.000 × 36 × 90) / 36.000 = 3.600 TL faiz; Vade sonu toplam tutar = 40.000 + 3.600 = 43.600 TL.",
+      "textDiagram": "            BASİT FAİZ FORMÜL TABLOSU (n = Yıllık Oran)\n+---------------+-----------------------------+-------------------+\n| Süre Birimi   | Faiz Tutarı (I)             | Payda             |\n+---------------+-----------------------------+-------------------+\n| Yıl (t)       | I = (A x n x t) / 100       |    100            |\n| Ay (t)        | I = (A x n x t) / 1.200     |  1.200            |\n| Gün (360)     | I = (A x n x t) / 36.000    | 36.000 (Ticari)   |\n| Gün (365)     | I = (A x n x t) / 36.500    | 36.500 (Gerçek)   |\n+---------------+-----------------------------+-------------------+"
+    },
+    {
+      "heading": "Basit Faizde Anapara (A), Süre (t) ve Faiz Oranı (n) Hesaplama",
+      "coreIdea": "Basit faiz denkleminde istenen bilinmeyen (Anapara, Faiz Oranı veya Vade/Süre), temel formülün çapraz çarpımla yalnız bırakılmasıyla tek adımda hesaplanır.",
+      "detailedExplanation": "Ticari finansmanda yalnızca faiz tutarı değil; belirli bir faiz geliri için ne kadar anapara gerektiği, paranın kaç ay/gün vadede kaldığı veya uygulanan yıllık faiz oranının yüzde kaç olduğu da hesaplanır. Temel eşitlik: I × Payda = A × n × t (Payda: yıl=100, ay=1.200, gün=36.000).\n\n1) Anapara (A) Hesaplama:\n   - Faiz tutarı (I) biliniyorsa: A = (I × Payda) / (n × t)\n   - Vade sonu toplam tutar (S = A + I) biliniyorsa: A = (S × Payda) / (Payda + n × t)  [İç yüzde mantığı!]\n2) Süre / Vade (t) Hesaplama:\n   - t = (I × Payda) / (A × n)\n3) Yıllık Faiz Oranı (n) Hesaplama:\n   - n = (I × Payda) / (A × t)\n\nÖrnek 1 (Anapara): Yıllık %30 faizle 4 ayda 6.000 TL faiz getiren anapara = (6.000 × 1.200) / (30 × 4) = 7.200.000 / 120 = 60.000 TL.\nÖrnek 2 (Süre): 50.000 TL, yıllık %24 faizle kaç günde 3.000 TL faiz getirir? t = (3.000 × 36.000) / (50.000 × 24) = 108.000.000 / 1.200.000 = 90 gün.\nÖrnek 3 (Oran): 80.000 TL 6 ayda 16.000 TL faiz getirmişse yıllık oran n = (16.000 × 1.200) / (80.000 × 6) = 19.200.000 / 480.000 = %40.",
+      "bulletPoints": [
+        "Tek ana denklem tüm soruları çözer: I × Payda = A × n × t.",
+        "Anapara (I belliyken): A = (I × Payda) / (n × t).",
+        "Anapara (S = A + I belliyken): A = (S × Payda) / (Payda + n × t).",
+        "Faiz Oranı (n): n = (I × Payda) / (A × t).",
+        "Süre / Vade (t): t = (I × Payda) / (A × n)."
+      ],
+      "examTip": "Dört farklı formül ezberlemek yerine sadece 'I × Payda = A × n × t' eşitliğini yaz; hangisi isteniyorsa diğer ikisini karşı tarafa bölen olarak at!",
+      "commonMistakes": [
+        "Vade sonu toplam tutar S (anapara + faiz) verilmişken bunu sadece faiz (I) gibi formüle koymak (S verilmişse paydaya n × t eklenir!).",
+        "Gün hesabında bulduğu t sonucunu ay sanmak (paydayı 1.200 aldıysan t AY, 36.000 aldıysan t GÜN çıkar)."
+      ],
+      "realWorldExample": "Yıllık %40 faizle 6 aylığına yatırılan bir anapara vade sonunda faiziyle birlikte toplam 120.000 TL'ye ulaşmıştır. Başlangıç anaparası: A = (120.000 × 1.200) / (1.200 + 40 × 6) = 144.000.000 / 1.440 = 100.000 TL (Faiz = 20.000 TL).",
+      "textDiagram": "            ANA DENKLEM: I x Payda = A x n x t\n    +---------------------------------------------------+\n    |  Anapara (A) = (I x Payda) / (n x t)              |\n    |  Oran    (n) = (I x Payda) / (A x t)              |\n    |  Süre    (t) = (I x Payda) / (A x n)              |\n    |  S'den A     = (S x Payda) / (Payda + n x t)      |\n    +---------------------------------------------------+"
+    },
+    {
+      "heading": "İskonto Kavramı: Basit Dış İskonto ve Basit İç İskonto",
+      "coreIdea": "İskonto (kırdırma), vadesi henüz gelmemiş bir senedin vadesinden önce nakde çevrilmesi karşılığında nominal (yazılı) değerinden yapılan kesintidir; Nominal değer üzerinden hesaplanırsa Basit Dış İskonto, Peşin değer üzerinden hesaplanırsa Basit İç İskonto adını alır.",
+      "detailedExplanation": "Ticarette alacaklılar ellerindeki vadeli bonoları nakit ihtiyacı doğduğunda vadesini beklemeden bankaya veya finans kurumuna devrederek (kırdırarak) bugünkü peşin değerini tahsil ederler. Temel terimler:\n- Nominal (İtibari / Yazılı) Değer (N): Senedin üzerinde yazılı olan ve vadesinde ödenecek tutar.\n- İskonto Tutarı (İ): Vadeden önce tahsil karşılığında nominal değerden yapılan faiz/komisyon kesintisi.\n- Peşin (Bugünkü) Değer (P): Senedin bugünkü nakit değeri -> P = N − İ.\n\nİki temel basit iskonto yöntemi vardır:\n1) BASİT DIŞ İSKONTO (Ticari / Banka İskontosu): İskonto doğrudan senedin yazılı (Nominal) değeri üzerinden hesaplanır (bankaların yaygın kullandığı yöntemdir):\n   - Günlük (360): İ_d = (N × n × t) / 36.000   [Ay: / 1.200, Yıl: / 100]\n   - Peşin Değer: P = N − İ_d\n\n2) BASİT İÇ İSKONTO (Akılcı / Matematiksel İskonto): İskonto senedin bugünkü Peşin Değeri (P) üzerinden hesaplanır; yani P'nin vade sonuna kadar getireceği faizle birlikte N'ye ulaşması esastır (İç yüzde mantığı!):\n   - Günlük (360): İ_i = (N × n × t) / (36.000 + n × t)   [Ay: 1.200 + n×t, Yıl: 100 + n×t]\n   - Peşin Değer: P = (N × 36.000) / (36.000 + n × t)  (veya P = N − İ_i)\n\nÖnemli Karşılaştırma: Aynı N, n ve t değerleri için Basit Dış İskonto her zaman Basit İç İskontodan BÜYÜKTÜR (İ_d > İ_i); bu yüzden dış iskontoda satıcının eline geçen peşin değer (P) daha küçüktür!",
+      "bulletPoints": [
+        "Temel ilişki: Peşin Değer (P) = Nominal Değer (N) − İskonto Tutarı (İ).",
+        "Basit Dış İskonto (Nominal üzerinden): İ_d = (N × n × t) / Payda (100 / 1.200 / 36.000).",
+        "Basit İç İskonto (Peşin değer üzerinden): İ_i = (N × n × t) / (Payda + n × t).",
+        "İç iskontoda Peşin Değer doğrudan: P = (N × Payda) / (Payda + n × t).",
+        "Aynı senet için her zaman: Dış İskonto > İç İskonto (İ_d > İ_i) ve P_iç > P_dış."
+      ],
+      "examTip": "Dış İskonto ile İç İskonto arasındaki tek formül farkı paydadadır: Dış iskontoda payda sade (36.000), İç iskontoda paydaya 'n × t' eklenir (36.000 + n × t)!",
+      "commonMistakes": [
+        "İç iskonto tutarının dış iskonto tutarından daha büyük çıkacağını sanmak (paydası daha büyük olduğu için İç İskonto her zaman daha KÜÇÜKTÜR!).",
+        "Peşin değeri bulurken iskontoyu nominal değere eklemek (iskonto kesintidir, P = N − İ çıkarılır)."
+      ],
+      "realWorldExample": "Vadesine 90 gün kalmış 60.000 TL nominal değerli bono yıllık %40 oranla iskonto ettiriliyor (360 gün):\n- Basit Dış İskonto: İ_d = (60.000 × 40 × 90) / 36.000 = 6.000 TL -> Peşin Değer = 54.000 TL.\n- Basit İç İskonto: İ_i = (60.000 × 40 × 90) / (36.000 + 3.600) = 216.000.000 / 39.600 = 5.454,55 TL -> Peşin Değer = 54.545,45 TL.",
+      "textDiagram": "            BASİT DIŞ İSKONTO vs. BASİT İÇ İSKONTO\n+--------------------+---------------------------+-------------------------------+\n| Özellik            | Basit Dış İskonto         | Basit İç İskonto              |\n+--------------------+---------------------------+-------------------------------+\n| Esas Alınan Değer  | Nominal Değer (N)         | Peşin Değer (P)               |\n| Formül (Günlük)    | (N x n x t) / 36.000      | (N x n x t) / (36.000 + n.t)  |\n| Formül (Aylık)     | (N x n x t) / 1.200       | (N x n x t) / (1.200 + n.t)   |\n| Büyüklük İlişkisi  | İ_d > İ_i (Daha yüksek)   | İ_i < İ_d (Daha düşük)        |\n| Ele Geçen Peşin (P)| P = N - İ_d (Daha az)     | P = N - İ_i (Daha fazla)      |\n+--------------------+---------------------------+-------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Maliyet Fiyatı (MF)",
+      "definition": "Bir malın satın alınması veya üretilmesi ve satışa hazır hâle getirilmesi için katlanılan tüm harcamaların toplamıdır.",
+      "note": "Alış bedeli + nakliye + sigorta vb."
+    },
+    {
+      "term": "Satış Fiyatı (SF)",
+      "definition": "Maliyet fiyatına kâr eklenerek (SF = MF + K) veya maliyet fiyatından zarar çıkarılarak (SF = MF − Z) oluşturulan satış bedelidir.",
+      "note": "KDV hariç ticari satış bedelidir."
+    },
+    {
+      "term": "Basit Faiz",
+      "definition": "Faizin her dönem yalnızca başlangıç anaparası üzerinden hesaplandığı ve faize faiz işletilmediği faiz türüdür.",
+      "note": "I = A × n × t / Payda"
+    },
+    {
+      "term": "Anapara (Sermaye - A)",
+      "definition": "Faiz getirmesi amacıyla bankaya yatırılan veya borç olarak verilen başlangıç nakit tutarıdır.",
+      "note": "S = A + I"
+    },
+    {
+      "term": "Ticari Yıl",
+      "definition": "Bankacılık ve ticaret matematiğinde her ayın 30 gün, bir yılın 360 gün kabul edildiği hesaplama standardıdır.",
+      "note": "Günlük faiz paydası 36.000'dir."
+    },
+    {
+      "term": "Nominal (İtibari) Değer (N)",
+      "definition": "Bir ticari senedin (bono, poliçe vb.) üzerinde yazılı olan ve vade tarihinde ödenecek tutardır.",
+      "note": "Vade sonu değeridir."
+    },
+    {
+      "term": "Peşin Değer (P)",
+      "definition": "Vadesi henüz gelmemiş bir senedin nominal değerinden iskonto tutarı düşüldükten sonra kalan bugünkü nakit değeridir.",
+      "note": "P = N − İ"
+    },
+    {
+      "term": "Basit Dış İskonto",
+      "definition": "İskonto tutarının doğrudan senedin nominal (yazılı) değeri üzerinden hesaplandığı ticari iskonto yöntemidir.",
+      "note": "İ_d = (N × n × t) / Payda"
+    },
+    {
+      "term": "Basit İç İskonto",
+      "definition": "İskonto tutarının senedin bugünkü peşin değeri üzerinden hesaplandığı matematiksel iskonto yöntemidir.",
+      "note": "İ_i = (N × n × t) / (Payda + n × t)"
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Maliyet üzerinden %25 kârla 1.000 TL'ye satılan bir ürünün maliyet fiyatı kaç TL'dir?",
+      "back": "800 TL. MF = (1.000 × 100) / (100 + 25) = 800 TL (Kâr = 200 TL).",
+      "hint": "MF = 100, SF = 125",
+      "tag": "Maliyet-Satış"
+    },
+    {
+      "front": "Maliyeti 750 TL olan bir ürün SATIŞ ÜZERİNDEN %25 kârla kaç TL'ye satılır?",
+      "back": "1.000 TL. SF = 100, K = 25 -> MF = 75. SF = (750 × 100) / 75 = 1.000 TL.",
+      "hint": "Satış üzerinden kârda MF = 100 − Y",
+      "tag": "Maliyet-Satış"
+    },
+    {
+      "front": "Basit faiz formülünde süre YIL, AY ve GÜN (ticari yıl) olduğunda paydalar sırasıyla kaçtır?",
+      "back": "Yıl = 100, Ay = 1.200, Ticari Gün (360) = 36.000 (Gerçek yıl 365 ise 36.500).",
+      "hint": "100 / 1.200 / 36.000",
+      "tag": "Basit Faiz"
+    },
+    {
+      "front": "30.000 TL anapara yıllık %40 basit faizle 6 ayda kaç TL faiz getirir?",
+      "back": "6.000 TL. I = (30.000 × 40 × 6) / 1.200 = 6.000 TL.",
+      "hint": "Payda 1.200",
+      "tag": "Basit Faiz"
+    },
+    {
+      "front": "Basit Dış İskonto ile Basit İç İskonto formülleri (günlük 360) arasındaki fark nedir?",
+      "back": "Dış İskonto = (N×n×t)/36.000; İç İskonto = (N×n×t)/(36.000 + n×t).",
+      "hint": "İç iskontoda paydaya n×t eklenir",
+      "tag": "İskonto"
+    },
+    {
+      "front": "Aynı senet, aynı vade ve aynı oranda hangisi daha büyüktür: Dış İskonto mu, İç İskonto mu?",
+      "back": "Basit Dış İskonto her zaman Basit İç İskontodan daha büyüktür (İ_d > İ_i).",
+      "hint": "Paydası küçük olan kesir daha büyüktür",
+      "tag": "İskonto"
+    },
+    {
+      "front": "Peşin Değer (P), Nominal Değer (N) ve İskonto (İ) arasındaki ilişki nedir?",
+      "back": "P = N − İ  (Peşin değer daima nominal değerden küçüktür).",
+      "hint": "İskonto kesintidir",
+      "tag": "İskonto"
+    },
+    {
+      "front": "Maliyeti 960 TL olan ürün SATIŞ ÜZERİNDEN %20 zararla kaç TL'ye satılır?",
+      "back": "800 TL. SF = 100, Z = 20 -> MF = 120. SF = (960 × 100) / 120 = 800 TL.",
+      "hint": "Satış üzerinden zararda MF = 100 + Y",
+      "tag": "Maliyet-Satış"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Maliyet üzerinden %20 kâr ile satış üzerinden %20 kâr aynı maliyetli üründe aynı satış fiyatını verir.",
+      "isTrue": false,
+      "explanation": "Örneğin 800 TL maliyette maliyet üzerinden %20 kâr SF = 960 TL verirken, satış üzerinden %20 kâr SF = 1.000 TL verir."
+    },
+    {
+      "statement": "Satış üzerinden %20 zararla yapılan bir satışta maliyet 120 birim, satış 100 birim kabul edilir.",
+      "isTrue": true,
+      "explanation": "Zararlı satışta maliyet satıştan büyüktür; SF = 100, Z = 20 olduğundan MF = 100 + 20 = 120 olur."
+    },
+    {
+      "statement": "Basit faizde ticari yıl 360 gün alındığında günlük faiz paydası 36.000 olur.",
+      "isTrue": true,
+      "explanation": "100 × 360 = 36.000 olduğu için günlük ticari basit faiz formülü I = (A × n × t) / 36.000'dir."
+    },
+    {
+      "statement": "Aynı senette Basit İç İskonto tutarı, Basit Dış İskonto tutarından her zaman daha büyüktür.",
+      "isTrue": false,
+      "explanation": "Tam tersidir: İç iskontonun paydası (Payda + n×t) daha büyük olduğundan İç İskonto tutarı her zaman Dış İskontodan KÜÇÜKTÜR."
+    },
+    {
+      "statement": "Bir senedin vadesinden önce nakde çevrildiğinde ele geçen Peşin Değeri, Nominal Değerinden küçüktür.",
+      "isTrue": true,
+      "explanation": "P = N − İ olduğundan vadeden önce yapılan iskonto kesintisi nedeniyle peşin değer nominal değerden küçüktür."
+    },
+    {
+      "statement": "Basit faiz formülünde süre 3 yıl ve yıllık oran %25 ise payda 1.200 alınır.",
+      "isTrue": false,
+      "explanation": "Süre YIL olarak verildiğinde payda 100 alınır; 1.200 yalnızca süre AY olarak verildiğinde kullanılır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Kârlı bir satışta Satış Fiyatı = Maliyet Fiyatı + ____ şeklinde hesaplanır.",
+      "answer": "Kâr",
+      "acceptableAnswers": ["kâr", "Kâr Tutarı", "kâr tutarı"],
+      "hint": "SF = MF + K",
+      "explanation": "Maliyet fiyatına kâr eklendiğinde satış fiyatına ulaşılır."
+    },
+    {
+      "prompt": "Aylık basit faiz formülünde payda ____ olarak alınır.",
+      "answer": "1.200",
+      "acceptableAnswers": ["1200"],
+      "hint": "100 × 12 ay",
+      "explanation": "1 yıl 12 ay olduğu için aylık basit faiz formülü I = (A × n × t) / 1.200'dür."
+    },
+    {
+      "prompt": "Bir senedin üzerinde yazılı olan vade sonu değerine ____ değer denir.",
+      "answer": "nominal",
+      "acceptableAnswers": ["Nominal", "itibari", "İtibari", "yazılı"],
+      "hint": "N harfi ile gösterilir",
+      "explanation": "Senedin üzerinde yazan vade sonu değeri Nominal (İtibari) Değerdir."
+    },
+    {
+      "prompt": "İskontonun doğrudan senedin nominal değeri üzerinden hesaplandığı yönteme ____ iskonto denir.",
+      "answer": "basit dış",
+      "acceptableAnswers": ["dış", "Dış", "Basit dış", "Basit Dış", "ticari"],
+      "hint": "İç iskontonun zıttı",
+      "explanation": "Nominal değer üzerinden hesaplanan iskonto Basit Dış (Ticari) İskontodur."
+    },
+    {
+      "prompt": "Maliyeti 800 TL olan bir mal satış üzerinden %20 kârla satılırsa satış fiyatı ____ TL olur.",
+      "answer": "1.000",
+      "acceptableAnswers": ["1000", "1.000 TL", "1000 TL"],
+      "hint": "SF = (800 × 100) / (100 − 20)",
+      "explanation": "SF = 100, K = 20 => MF = 80. 800 × 100 / 80 = 1.000 TL."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "Maliyet Üzerinden %Y Kâr", "right": "MF = 100, SF = 100 + Y", "hint": "Maliyet bazlı" },
+    { "left": "Satış Üzerinden %Y Kâr", "right": "SF = 100, MF = 100 − Y", "hint": "Satış bazlı" },
+    { "left": "Yıllık Basit Faiz Paydası", "right": "100", "hint": "t = yıl" },
+    { "left": "Aylık Basit Faiz Paydası", "right": "1.200", "hint": "t = ay" },
+    { "left": "Günlük Ticari Faiz Paydası", "right": "36.000", "hint": "1 yıl = 360 gün" },
+    { "left": "Basit Dış İskonto", "right": "İ_d = (N × n × t) / 36.000", "hint": "Nominal üzerinden" },
+    { "left": "Basit İç İskonto", "right": "İ_i = (N × n × t) / (36.000 + n×t)", "hint": "Peşin değer üzerinden" }
+  ],
+  "quickCheck": [
+    {
+      "question": "Maliyet üzerinden %20 kârla 720 TL'ye satılan bir ürünün maliyet fiyatı kaç TL'dir?",
+      "options": ["576 TL", "600 TL", "620 TL", "640 TL"],
+      "correctIndex": 1,
+      "explanation": "MF = (720 × 100) / (100 + 20) = 72.000 / 120 = 600 TL (Kâr = 120 TL)."
+    },
+    {
+      "question": "Maliyet fiyatı 900 TL olan bir ürün, SATIŞ ÜZERİNDEN %25 kârla kaç TL'ye satılmalıdır?",
+      "options": ["1.125 TL", "1.150 TL", "1.200 TL", "1.250 TL"],
+      "correctIndex": 2,
+      "explanation": "Satış üzerinden %25 kârda MF = 100 − 25 = 75 birimdir. SF = (900 × 100) / 75 = 1.200 TL (Kâr = 300 TL = 1.200'ün %25'i)."
+    },
+    {
+      "question": "Maliyet üzerinden %15 zararla 850 TL'ye satılan bir ürünün maliyet fiyatı kaç TL'dir?",
+      "options": ["977,50 TL", "1.000 TL", "1.020 TL", "1.050 TL"],
+      "correctIndex": 1,
+      "explanation": "MF = (850 × 100) / (100 − 15) = 85.000 / 85 = 1.000 TL (Zarar = 150 TL)."
+    },
+    {
+      "question": "60.000 TL anapara yıllık %30 basit faizle 120 günde kaç TL faiz getirir? (1 yıl = 360 gün)",
+      "options": ["4.000 TL", "5.000 TL", "6.000 TL", "7.200 TL"],
+      "correctIndex": 2,
+      "explanation": "I = (60.000 × 30 × 120) / 36.000 = 216.000.000 / 36.000 = 6.000 TL."
+    },
+    {
+      "question": "Yıllık %24 basit faiz oranıyla 5 ayda 8.000 TL faiz getiren anapara kaç TL'dir?",
+      "options": ["60.000 TL", "75.000 TL", "80.000 TL", "96.000 TL"],
+      "correctIndex": 2,
+      "explanation": "A = (I × 1.200) / (n × t) = (8.000 × 1.200) / (24 × 5) = 9.600.000 / 120 = 80.000 TL."
+    },
+    {
+      "question": "50.000 TL anapara 9 ayda 15.000 TL basit faiz getirdiğine göre yıllık faiz oranı yüzde kaçtır?",
+      "options": ["%30", "%36", "%40", "%45"],
+      "correctIndex": 2,
+      "explanation": "n = (I × 1.200) / (A × t) = (15.000 × 1.200) / (50.000 × 9) = 18.000.000 / 450.000 = %40."
+    },
+    {
+      "question": "Vadesine 60 gün kalan 90.000 TL nominal değerli bir senet yıllık %36 oranla BASİT DIŞ İSKONTO ettirildiğinde (360 gün) bankanın ödeyeceği Peşin Değer kaç TL'dir?",
+      "options": ["84.600 TL", "85.200 TL", "86.400 TL", "87.000 TL"],
+      "correctIndex": 0,
+      "explanation": "İ_d = (90.000 × 36 × 60) / 36.000 = 5.400 TL. Peşin Değer P = 90.000 − 5.400 = 84.600 TL."
+    },
+    {
+      "question": "Vadesine 6 ay kalan 44.000 TL nominal değerli bir senet yıllık %20 oranla BASİT İÇ İSKONTO ettirildiğinde senedin Peşin Değeri kaç TL olur?",
+      "options": ["39.600 TL", "40.000 TL", "41.000 TL", "42.000 TL"],
+      "correctIndex": 1,
+      "explanation": "İç iskontoda P = (N × 1.200) / (1.200 + n × t) = (44.000 × 1.200) / (1.200 + 20 × 6) = 52.800.000 / 1.320 = 40.000 TL (İ_i = 4.000 TL)."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Maliyet ve satış fiyatı problemlerini hatasız çözmek için izlenecek işlem sırasını diziniz.",
+      "items": [
+        "Oranın 'maliyet üzerinden' mi yoksa 'satış üzerinden' mi verildiğini belirlemek",
+        "Baz tutara (MF veya SF) 100 değerini atayıp kâr (+Y) veya zarara (-Y) göre diğer tutarı belirlemek",
+        "Verilen TL tutarı ile 100'lü tablo arasında doğru orantı kurmak",
+        "Bulunan sonucu temel eşitlikte (SF = MF + K veya SF = MF − Z) yerine koyarak doğrulamak"
+      ],
+      "explanation": "Bazı belirlemek -> 100'lü tabloyu kurmak -> orantı çözmek -> sağlama yapmak tüm kâr/zarar hatalarını önler."
+    },
+    {
+      "prompt": "Bir senedin Basit İç İskonto ile peşin değerini hesaplama adımlarını sıraya diziniz.",
+      "items": [
+        "Senedin Nominal Değerini (N), yıllık iskonto oranını (n) ve vadeye kalan süreyi (t) belirlemek",
+        "Süre birimine uygun paydayı (yıl=100, ay=1.200, gün=36.000) seçmek",
+        "Paydaya (n × t) değerini ekleyerek (Payda + n × t) toplamını bulmak",
+        "İ_i = (N × n × t) / (Payda + n × t) ile iskonto tutarını hesaplayıp P = N − İ_i ile peşin değeri bulmak"
+      ],
+      "explanation": "İç iskontoda süre birimine göre paydaya n×t eklenir ve nominal değerden iskonto çıkarılarak peşin değere ulaşılır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Dış İskonto ile İç İskonto Teklifi Karşılaştırması",
+      "scenario": "Bir toptancı elindeki 4 ay vadeli 66.000 TL nominal değerli bonoyu nakde çevirmek için iki kurumdan teklif almıştır. A Bankası yıllık %30 oranla Basit Dış İskonto, B Finans ise yıllık %30 oranla Basit İç İskonto uygulayacağını bildirmiştir.",
+      "question": "Toptancı hangi teklifi seçmelidir ve iki teklif arasındaki peşin değer farkı kaç TL'dir?",
+      "options": [
+        "İki teklif aynı peşin değeri verir (60.000 TL).",
+        "A Bankasını seçmelidir; 600 TL daha fazla alır.",
+        "B Finans'ı (İç İskonto) seçmelidir; A Bankasında 59.400 TL, B Finans'ta 60.000 TL alarak 600 TL daha fazla nakit elde eder.",
+        "B Finans'ı seçmelidir; 1.200 TL daha fazla alır."
+      ],
+      "correctIndex": 2,
+      "explanation": "Dış İskonto: İ_d = (66.000 × 30 × 4) / 1.200 = 6.600 TL => P_d = 59.400 TL. İç İskonto: İ_i = (66.000 × 30 × 4) / (1.200 + 120) = 6.000 TL => P_i = 60.000 TL. Fark = 600 TL B Finans lehinedir."
+    },
+    {
+      "title": "Maliyet Üzerinden mi, Satış Üzerinden mi Fiyatlama?",
+      "scenario": "Bir beyaz eşya mağazası 12.000 TL'ye mal ettiği bulaşık makinesini önce maliyet üzerinden %25 kârla fiyatlamıştır. Ancak mağaza müdürü 'Kâr marjımız satış fiyatı üzerinden %25 olmalıdır' diyerek etiketin güncellenmesini istemiştir.",
+      "question": "İlk satış fiyatı ile müdürün istediği yeni satış fiyatı sırasıyla kaç TL'dir?",
+      "options": [
+        "15.000 TL ve 16.000 TL",
+        "15.000 TL ve 15.000 TL",
+        "14.400 TL ve 16.000 TL",
+        "15.000 TL ve 15.500 TL"
+      ],
+      "correctIndex": 0,
+      "explanation": "Maliyet üzerinden %25 kâr: 12.000 × 1,25 = 15.000 TL. Satış üzerinden %25 kâr: MF = 75 birim -> SF = (12.000 × 100) / 75 = 16.000 TL (Kâr = 4.000 TL = 16.000'in %25'i)."
+    }
+  ]
+}

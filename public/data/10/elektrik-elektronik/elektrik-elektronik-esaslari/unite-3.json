@@ -1,0 +1,474 @@
+{
+  "id": "10-elektrik-elektronik-elektrik-elektronik-esaslari-u3",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Elektrik-Elektronik Esasları",
+  "subjectSlug": "elektrik-elektronik-esaslari",
+  "unitNumber": 3,
+  "title": "Alternatif Akım Esasları",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Elektrik-Elektronik Esasları 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/ELEKTRİK-ELEKTRONİK ESASLARI-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "116-174",
+    "chapter": "3. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Alternatif Akımın Elde Edilmesi, Bileşenleri ve Temel Değerleri",
+      "coreIdea": "Alternatif akım (AC) zamana bağlı yönü ve şiddeti periyodik değişen akımdır; Faraday indüksiyon ilkesiyle alternatörlerde üretilir ve tepe (Umax), ani, ortalama (0,636·Umax) ve etkin (0,707·Umax) değerlerle ifade edilir.",
+      "detailedExplanation": "Zamana bağlı olarak yönü ve şiddeti periyodik biçimde değişen elektrik akımına alternatif akım (AA / AC) denir. Sinüzoidal dalga dışında kare, üçgen ve testere dişi formları vardır; ancak kendini tekrar eden düzenli bir periyoda sahip olmayan ses sinyali gibi düzensiz dalgalar alternatif akım sayılmaz. Sabit manyetik alan (stator) içinde döndürülen bobin (rotor) manyetik kuvvet çizgilerini keserek Faraday Kanunu gereği sinüzoidal gerilim indükler; bu makine alternatördür (dinamo ise kollektör kullanarak DC üretir). Santrallerde üretilen AC gerilim, iletim kayıplarını azaltıp ince kesitli iletken kullanabilmek için transformatörlerle yükseltilir ve yerleşim yerlerinde iki aşamalı düşürülür.\n\nTemel AC bileşenleri: Alternatörün 1 tam turunda (0–360° / 2π rad) oluşan tekrarlı parçaya saykıl, bir saykılın süresine periyot (T = 1/f [s]), 1 saniyedeki saykıl sayısına frekans (f = 1/T [Hz]; Türkiye şebekesi 50 Hz -> T = 0,02 s), pozitif/negatif yarı tepelere alternans, birim zamandaki açı değişimine açısal hız (ω = 2·π·f [rad/s]; 50 Hz için ω = 2·3,14·50 = 314 rad/s) ve iki saykıl başlangıcı mesafesine dalga boyu (λ = v / f [m]) denir.\n\nAC büyüklüklerinin beş temel değeri: (1) Tepe (maksimum) değer Umax (Vp) ve tepeden tepeye değer Vp-p = 2·Vp. (2) Ani değer: U_ani = Umax · sin(2·π·f·t) (ör. 50 Hz, Umax = 311 V için t = 0,005 s'de sin 90° = 1 -> 311 V; t = 0,01 s'de sin 180° = 0 -> 0 V). (3) Ortalama değer (bir alternans için): U_ort = 0,636 · Umax (tam bir simetrik saykılda ortalama sıfırdır). (4) Etkin (efektif/RMS) değer: Aynı ısı etkisini oluşturan DC eşdeğeridir ve ölçü aletlerinin (voltmetre/ampermetre) gösterdiği değerdir: U_e = 0,707 · Umax (230 V şebekede Umax = 230 / 0,707 ≈ 325 V). İki sinyal arasındaki açısal zaman kaymasına faz farkı (sıfır, ileri, geri faz) denir.",
+      "bulletPoints": [
+        "Alternatör AC, kollektörlü dinamo ise DC üretir; her ikisi de Faraday indüksiyon prensibiyle çalışır.",
+        "f = 1 / T [Hz], ω = 2·π·f [rad/s] (50 Hz için ω = 314 rad/s), λ = v / f [m].",
+        "Ani değer: U_ani = Umax · sin(2·π·f·t) | Ortalama (bir alternans): U_ort = 0,636 · Umax.",
+        "Etkin (efektif) değer: U_e = 0,707 · Umax; multimetre ve voltmetreler AC'de daima etkin değeri gösterir.",
+        "t = 0 anında sıfırdan pozitife giden sıfır faz, t = 0'da pozitif değerden başlayan ileri faz, negatiften başlayan geri fazlıdır."
+      ],
+      "examTip": "İki katsayıyı asla karıştırma: Ortalama = 0,636 · Umax | Etkin (voltmetre değeri) = 0,707 · Umax!",
+      "commonMistakes": [
+        "Simetrik bir sinüs dalgasının tam bir saykıldaki ortalama değerini 0,636·Umax sanmak (tam saykılda pozitif ve negatif birbirini sıfırlar; 0,636 tek alternans veya tam dalga doğrultma ortalamasıdır).",
+        "230 V şebeke gerilimini tepe değer sanmak (230 V etkin değerdir; tepe değeri 230 / 0,707 ≈ 325 V'tur)."
+      ],
+      "realWorldExample": "Bir teknisyen şebeke prizini voltmetreyle 230 V (etkin) ölçerken aynı hattı osiloskopla incelediğinde tepe geriliminin yaklaşık 325 V, tepeden tepeye değerinin ise 650 V olduğunu görür.",
+      "textDiagram": "  SİNÜZOİDAL AC DEĞERLERİ (f = 50 Hz, T = 0,02 s)\n    U(V) ^\n    Umax |     /\\             U_e   = 0,707 * Umax  (Voltmetre ölçümü)\n    U_e  |----/--\\----        U_ort = 0,636 * Umax  (Tek alternans ort.)\n    0    +---/----\\----/---> t   Vp-p = 2 * Umax\n   -Umax |         \\  /       ω = 2 * π * f = 314 rad/s (50 Hz)"
+    },
+    {
+      "heading": "Alternatif Akımda Bobinler (XL) ve Kondansatörler (XC)",
+      "coreIdea": "AC'de bobin akımı gerilimden 90° geridedir ve endüktif reaktansı frekansla doğru orantılıdır (XL = 2·π·f·L); kondansatörde ise gerilim akımdan 90° geridedir ve kapasitif reaktansı frekansla ters orantılıdır (XC = 1 / (2·π·f·C)).",
+      "detailedExplanation": "Bobinler değişken manyetik alan depolama (endüktans L, Henri H) özelliğine sahiptir. AC gerilim uygulandığında bobinde oluşan zıt EMK akımın ani değişimine karşı koyar; bu nedenle bobinli devrede AKIM GERİLİMDEN 90° GERİDEDİR. Bobinin alternatif akıma karşı gösterdiği frekansa bağlı dirence endüktif reaktans (XL, Ohm Ω) denir: XL = 2 · π · f · L. Frekans arttıkça XL artar. Örnek (kitaptan): U = 36 V, f = 50 Hz, L = 40 mH (40·10^-3 H) ise XL = 2 · 3,14 · 50 · 40·10^-3 = 12,56 Ω ve I = U / XL = 36 / 12,56 = 2,86 A. Seri/paralel bobinlerde önce toplam endüktans LT bulunur (seride LT = L1+L2+L3, paralelde 1/LT = 1/L1+1/L2), sonra XL hesaplanır.\n\nKondansatörler ise AC'nin sürekli yön değiştirmesi nedeniyle her alternansta ters yönde dolup boşalır ve üzerinden sürekli AC akım geçirir; bu yüzden kompanzasyon, kuplaj ve filtre devrelerinde kullanılır. Kondansatör gerilim değişimine karşı koyduğu için GERİLİM AKIMDAN 90° GERİDEDİR (başka deyişle akım gerilimden 90° ileridedir). Kondansatörün AC'ye gösterdiği dirence kapasitif reaktans (XC, Ohm Ω) denir: XC = 1 / (2 · π · f · C). Frekans ve kapasite arttıkça XC AZALIR. Örnek (kitaptan): U = 24 V, f = 50 Hz, C = 2200 µF ise XC = 1 / (2 · 3,14 · 50 · 2200·10^-6) = 1,44 Ω ve I = 24 / 1,44 = 16,6 A. Çoklu kondansatörlerde önce toplam kapasite CT bulunur (paralelde CT = C1+C2, seride CT = C1·C2/(C1+C2)), ardından XC = 1 / (2·π·f·CT) hesaplanır. Dikkat: AC devrelerde kutuplu elektrolitik kondansatör kullanılmaz, kutupsuz AC kondansatör tercih edilir!",
+      "bulletPoints": [
+        "Bobinde (L): Akım gerilimden 90° GERİDEDİR; XL = 2·π·f·L [Ω] (frekansla doğru orantılı).",
+        "Kondansatörde (C): Gerilim akımdan 90° GERİDEDİR (akım 90° ileride); XC = 1 / (2·π·f·C) [Ω] (frekansla ters orantılı).",
+        "Saf dirençte (R): Akım ve gerilim aynı fazdadır (faz farkı 0°).",
+        "Çoklu bobin/kondansatör AC devrelerinde önce eşdeğer LT veya CT bulunup ardından XL veya XC hesaplanır.",
+        "Birim çevirme şarttır: mH -> 10^-3 H, µF -> 10^-6 F, nF -> 10^-9 F."
+      ],
+      "examTip": "Faz sırasını unutma: Bobinde akım 90° GERİDE (XL ↑ f ↑), Kondansatörde akım 90° İLERİDE / gerilim 90° GERİDE (XC ↓ f ↑)!",
+      "commonMistakes": [
+        "XL ve XC formüllerinde mH'yi 10^-3 H'ye veya µF'yi 10^-6 F'ye çevirmeden işlem yapmak.",
+        "Kapasitif reaktansın frekansla doğru orantılı olduğunu sanmak (XC = 1/(2πfC) olduğundan frekans arttıkça XC küçülür)."
+      ],
+      "realWorldExample": "50 Hz şebekede 1000 µF kondansatörün kapasitif reaktansı XC = 1 / (2·3,14·50·1000·10^-6) = 3,18 Ω olup 2 A akım geçmesi için gereken gerilim U = 2 × 3,18 = 6,36 V'tur.",
+      "textDiagram": "  BOBİN (L) vs. KONDANSATÖR (C) AC ÖZETİ\n  +--------------+--------------------+--------------------+-------------------+\n  | Eleman       | Reaktans Formülü   | Frekans Artarsa    | Faz İlişkisi      |\n  +--------------+--------------------+--------------------+-------------------+\n  | Direnç (R)   | R (sabit)          | Değişmez           | Faz farkı = 0°    |\n  | Bobin (L)    | XL = 2*π*f*L       | XL ARTAR           | Akım 90° GERİDE   |\n  | Kondans.(C)  | XC = 1/(2*π*f*C)   | XC AZALIR          | Akım 90° İLERİDE  |\n  +--------------+--------------------+--------------------+-------------------+"
+    },
+    {
+      "heading": "Empedans, Admitans ve Seri-Paralel R-L, R-C, R-L-C Devre Analizi",
+      "coreIdea": "AC devrelerde direnç ve reaktansların vektörel bileşkesi empedans (Z, Ω), tersi admitanstır (Y = 1/Z, Siemens S); seri RLC'de Z = √[R² + (XL - XC)²], paralel RLC'de ise toplam akım I = √[IR² + (IL - IC)²] formülleriyle hesaplanır.",
+      "detailedExplanation": "AC devrelerde direnç (R), bobin (XL) ve kondansatör (XC) birlikte bulunduğunda akım, gerilim ve direnç değerleri aritmetik değil VEKTÖREL olarak toplanır. Devrenin alternatif akıma karşı gösterdiği toplam eşdeğer dirence empedans (Z, Ohm Ω), elektrik akımına karşı gösterilen kolaylığa ise admitans (Y = 1/Z, Siemens S) denir. Vektör diyagramında R yatay (+x), XL yukarı (+y), XC ise aşağı (-y) yöndedir.\n\nSeri Devreler (tüm elemanlardan aynı akım geçer):\n- Seri R-L: Z = √(R² + XL²), U = √(UR² + UL²). Örnek: R = 9 Ω, XL = 12 Ω, U = 75 V -> Z = √(81+144) = 15 Ω, I = 75/15 = 5 A, UR = 45 V, UL = 60 V (sağlama: √(45²+60²) = 75 V; aritmetik 105 V değildir!).\n- Seri R-C: Z = √(R² + XC²), U = √(UR² + UC²). Örnek: R = 10 Ω, XC = 24 Ω, U = 130 V -> Z = √(100+576) = 26 Ω, I = 5 A, UR = 50 V, UC = 120 V.\n- Seri R-L-C: XL ve XC zıt yönlüdür; net reaktans X = |XL - XC| ve Z = √[R² + (XL - XC)²]. XL > XC ise devre endüktif (akım geride), XC > XL ise kapasitif (akım ileride) özellik gösterir. Örnek: R = 8 Ω, XL = 11 Ω, XC = 5 Ω, U = 20 V -> XL - XC = 6 Ω -> Z = √(8²+6²) = 10 Ω -> I = 2 A -> UR = 16 V, UL = 22 V, UC = 10 V (U = √[16² + (22-10)²] = 20 V).\n\nParalel Devreler (tüm kollarda aynı gerilim vardır: U = UR = UL = UC):\n- Paralel R-L: Z = (R·XL) / √(R² + XL²), I = √(IR² + IL²). Örnek: R = 4 Ω, XL = 3 Ω, U = 24 V -> Z = 12 / 5 = 2,4 Ω, IR = 6 A, IL = 8 A, I = √(6²+8²) = 10 A.\n- Paralel R-C: Z = (R·XC) / √(R² + XC²), I = √(IR² + IC²). Örnek: R = 8 Ω, XC = 6 Ω, U = 24 V -> Z = 48 / 10 = 4,8 Ω, IR = 3 A, IC = 4 A, I = 5 A.\n- Paralel R-L-C: Kol akımları IR = U/R, IL = U/XL, IC = U/XC bulunur; toplam akım I = √[IR² + (IL - IC)²] ve Z = U / I olur.",
+      "bulletPoints": [
+        "Empedans (Z, Ω) AC toplam zorluk, admitans (Y = 1/Z, Siemens S) ise akıma gösterilen kolaylıktır.",
+        "Seri RLC empedansı: Z = √[R² + (XL - XC)²]; kaynak gerilimi U = √[UR² + (UL - UC)²].",
+        "Seri RLC'de XL > XC ise devre endüktif, XC > XL ise kapasitif özellik gösterir.",
+        "Paralel R-L / R-C empedansı: Z = (R·X) / √(R² + X²); toplam akım I = √(IR² + IX²).",
+        "Paralel RLC'de kol gerilimleri eşittir; toplam akım I = √[IR² + (IL - IC)²] ve Z = U / I."
+      ],
+      "examTip": "3-4-5, 6-8-10, 5-12-13, 9-12-15 özel dik üçgenlerini tanı! AC empedans ve gerilim/akım vektör problemlerinin çoğu Pisagor üçgenleriyle saniyeler içinde çözülür!",
+      "commonMistakes": [
+        "Seri RLC devresinde eleman gerilimlerini (ör. UR=16 V, UL=22 V, UC=10 V) skaler toplayıp 48 V bulmak (doğrusu vektörel toplam √[16²+(22-10)²] = 20 V'tur).",
+        "Empedans ile admitansı karıştırmak (empedans = zorluk [Ω], admitans = kolaylık [Siemens S])."
+      ],
+      "realWorldExample": "R = 3 Ω, XL = 20 Ω, XC = 16 Ω ve U = 50 V olan seri RLC devresinde net reaktans X = 20 - 16 = 4 Ω, empedans Z = √(3²+4²) = 5 Ω ve akım I = 50/5 = 10 A olarak bulunur.",
+      "textDiagram": "  SERİ RLC VEKTÖR DİYAGRAMI (XL > XC -> Endüktif)\n         ^ +XL\n         |       / Z = √[R² + (XL - XC)²]\n   XL-XC |     /\n         |   / φ\n         +----------> R\n         | v -XC"
+    },
+    {
+      "heading": "Üç Fazlı Sistemlerde Yıldız (Y) ve Üçgen (Δ) Bağlantılar",
+      "coreIdea": "Üç fazlı sistemde L1-L2-L3 (R-S-T) fazları arasında 120° faz farkı bulunur; yıldız bağlantıda I_hat = I_faz ve U_hat = √3·U_faz, üçgen bağlantıda ise U_hat = U_faz ve I_hat = √3·I_faz eşitlikleri geçerlidir.",
+      "detailedExplanation": "Santrallerden yerleşim yerlerine ve sanayiye kadar enerji iletimi ile dağıtımında üç fazlı (3~) AC sistem kullanılır. Üç fazlı sistemin başlıca üstünlükleri: Aynı boyutta tek fazlı makinelerden daha fazla güç ve daha düşük maliyet sunması, 60 dairelik binada 20'şer daireye birer faz verilerek yükün dengelenmesi, iletim hatlarının daha verimli olması ve fazlar arasında 120° açı bulunması sayesinde elektrik motorlarında ek yardımcı sargıya gerek kalmadan düzgün döner manyetik alan oluşturmasıdır. Fazlar L1, L2, L3 (eski adıyla R, S, T); üç fazlı motor klemens giriş uçları U1-V1-W1, çıkış uçları W2-U2-V2 olarak adlandırılır.\n\nAlternatör ve motor sargıları iki şekilde bağlanır:\n1) Yıldız (Y / λ) Bağlantı: Üç sargının çıkış uçları (U2-V2-W2) tek bir ortak noktada birleştirilir; bu noktaya nötr (N / Mp) denir. Yıldız bağlantıda: I_hat = I_faz ve U_hat = √3 · U_faz (√3 ≈ 1,732). Şebekede hat gerilimi (faz-faz arası) U_hat = 400 V iken her bir fazın nötre göre gerilimi U_faz = 400 / √3 ≈ 230 V olur. Yükü dengelemek ve faz sargısına daha düşük gerilim uygulayarak yalıtım avantajı sağlamak için yaygın kullanılır. Örnek: Hat gerilimi 230 V olan şebekede yıldız bağlı motorun faz gerilimi U_faz = 230 / 1,732 ≈ 132,8 V (110 V hat geriliminde 110 / 1,732 ≈ 63,5 V).\n2) Üçgen (Δ) Bağlantı: Nötr noktası yoktur; bir sargının çıkışı diğerinin girişine (klemens köprüleri dikey: U1-W2, V1-U2, W1-V2) bağlanır. Üçgen bağlantıda: U_hat = U_faz ve I_hat = √3 · I_faz. Yüksek güç ve akım gereken (3–5 kW üzeri) motorlarda tercih edilir; 400 V şebekede her bobine tam 400 V uygulanarak en yüksek güç elde edilir. Motor etiketinde '400/230 V Y/Δ' yazıyorsa: 400 V üç fazlı şebekede YILDIZ, 230 V üç fazlı şebekede ÜÇGEN bağlanmalıdır!",
+      "bulletPoints": [
+        "Üç fazlı sistemde L1, L2, L3 (R-S-T) fazları arasında 120° faz farkı bulunur ve bu açı döner manyetik alan oluşturur.",
+        "Yıldız (Y) bağlantı: Nötr noktası (U2-V2-W2 kısa devre) vardır; I_hat = I_faz, U_hat = √3 · U_faz (400 V / 230 V).",
+        "Üçgen (Δ) bağlantı: Nötr yoktur; U_hat = U_faz, I_hat = √3 · I_faz (yüksek güçlü motorlarda tam güç).",
+        "Motor klemensinde yatay köprü (U2-V2-W2 birleştirme) yıldız, dikey köprüler (U1-W2, V1-U2, W1-V2) üçgen bağlantı yapar.",
+        "400/230 V Y/Δ etiketli motor 400 V şebekede yıldız, 230 V üç fazlı şebekede üçgen bağlanır."
+      ],
+      "examTip": "Kısa hafıza kodu: YILDIZ (Y) = Akım Eşit (I_h = I_f), Gerilim √3 katı | ÜÇGEN (Δ) = Gerilim Eşit (U_h = U_f), Akım √3 katı!",
+      "commonMistakes": [
+        "400/230 V Y/Δ etiketli bir motoru 400 V şebekeye doğrudan üçgen bağlamak (her sargı 230 V'luk olduğu hâlde 400 V uygulanırsa motor sargıları yanar!).",
+        "Üç fazlı sistemde fazlar arası açıyı 90° veya 180° sanmak (360° / 3 = 120°'dir)."
+      ],
+      "realWorldExample": "400 V sanayi şebekesinde yıldız bağlı bir tesisatta iki faz arası (L1–L2) voltmetreyle 400 V, herhangi bir faz ile yıldız nötr noktası (L1–N) arası ise 400 / √3 = 230 V ölçülür.",
+      "textDiagram": "  YILDIZ (Y) BAĞLANTI (Nötr VAR)             ÜÇGEN (Δ) BAĞLANTI (Nötr YOK)\n  U2---V2---W2 (Yatay Köprü = N)             U1  V1  W1    (Dikey Köprüler)\n  |    |    |                                |   |   |\n  U1   V1   W1  <-- L1, L2, L3               W2  U2  V2    <-- L1, L2, L3\n  I_hat = I_faz | U_hat = √3 * U_faz         U_hat = U_faz | I_hat = √3 * I_faz"
+    },
+    {
+      "heading": "AC Güç Üçgeni (Aktif, Reaktif, Görünür Güç) ve Rezonans Devreleri",
+      "coreIdea": "AC devrelerde işe dönüşen aktif güç P = U·I·cos φ [W], kaynağa geri dönen reaktif güç Q = U·I·sin φ [VAR] ve görünür güç S = U·I = √(P²+Q²) [VA]'dır; rezonans frekansında (fr = 1/(2π√LC)) XL = XC olur ve Z = R kalır.",
+      "detailedExplanation": "Alternatif akımda bobin ve kondansatörün enerji depolayıp geri vermesi nedeniyle üç güç bileşeni tanımlanır:\n1) Aktif Güç (P, Watt W): Direnç üzerinde gerçekten işe (ısı, ışık, mekanik) dönüşen güçtür: P = U · I · cos φ (cos φ = R / Z). Motor etiketleri genellikle kW (aktif güç) cinsinden verilir.\n2) Reaktif Güç (Q, Volt-Amper-Reaktif VAR): İşe dönüşmeyen ancak bobin/motor/trafo manyetik alanı veya kondansatör elektrik alanı için gerekli olup kaynakla yük arasında gidip gelen 'kör güç'tür: Q = U · I · sin φ (sin φ = |XL - XC| / Z). Endüktif motorların çektiği reaktif gücü dengelemek için kompanzasyon sistemlerinde kapasitif reaktif güç (kondansatör) kullanılır.\n3) Görünür Güç (S, Volt-Amper VA): Alıcının şebekeden çektiği toplam güç olup P ve Q'nun vektörel bileşkesidir: S = U · I = √(P² + Q²). Alternatör ve transformatörler kVA (görünür güç) cinsinden etiketlenir.\nÖrnek (kitap testi): U = 50 V, R = 3 Ω, XL = 20 Ω, XC = 16 Ω seri devrede X = 4 Ω, Z = √(3²+4²) = 5 Ω, I = 10 A, cos φ = 3/5 = 0,6, sin φ = 4/5 = 0,8 => S = 50·10 = 500 VA, P = 500·0,6 = 300 W, Q = 500·0,8 = 400 VAR (sağlama: √(300²+400²) = 500 VA).\n\nRezonans Devreleri: RLC devrelerinde endüktif reaktansın kapasitif reaktansa tam eşit olduğu (XL = XC) özel frekansa rezonans frekansı (fr) denir: fr = 1 / (2 · π · √(L · C)). Rezonans anında L ve C'nin etkileri birbirini yok eder, faz açısı 0° olur ve devrede yalnızca omik direnç (Z = R, I = U/R) etkili kalır. Seri rezonansta L-C kısa devre gibi davranarak empedans minimum (akım maksimum) olur; paralel rezonansta ise paralel L-C tankı açık devre gibi davranır. Örnek (kitaptan): L = 8 mH, C = 20 µF, R = 10 Ω, U = 20 V -> fr = 1 / (2·3,14·√(8·10^-3 · 20·10^-6)) = 1 / (6,28 · 4·10^-4) ≈ 398 Hz (~400 Hz), Z = R = 10 Ω, I = 20 / 10 = 2 A.",
+      "bulletPoints": [
+        "Güç üçgeni: P = U·I·cos φ [W] (aktif), Q = U·I·sin φ [VAR] (reaktif), S = U·I = √(P²+Q²) [VA] (görünür).",
+        "Motorlar aktif güç (kW), transformatör ve alternatörler görünür güç (kVA) birimiyle anılır.",
+        "Rezonans şartı: XL = XC -> Rezonans frekansı fr = 1 / (2 · π · √(L · C)).",
+        "Rezonans anında L ve C birbirini dengeler, yalnızca omik direnç (Z = R) kalır ve cos φ = 1 olur.",
+        "Seri rezonansta L-C kısa devre özelliği (minimum Z, maksimum I), paralel rezonansta L-C açık devre özelliği gösterir."
+      ],
+      "examTip": "Üç gücün birimini karıştırma: P -> Watt (W), Q -> VAR, S -> VA! Rezonansta ise XL = XC ve Z = R eşitliğini doğrudan yaz!",
+      "commonMistakes": [
+        "Görünür gücü S = P + Q diye skaler toplamak (doğrusu Pisagor bağıntısıyla S = √(P² + Q²)'dir).",
+        "Rezonans frekansı formülünde karekök dışına çıkarken 10'un üslerinin (ör. 10^-8 -> 10^-4) yarısını almayı unutmak."
+      ],
+      "realWorldExample": "Radyo alıcılarındaki istasyon seçici devreler paralel RLC rezonans prensibiyle çalışır; değişken kondansatör ayarlandığında yalnızca istenen radyo istasyonunun frekansında rezonansa girilerek o yayın yakalanır.",
+      "textDiagram": "  AC GÜÇ ÜÇGENİ                          REZONANS ŞARTI\n           /|                            XL = XC  ==>  2πfL = 1/(2πfC)\n      S   / | Q = U*I*sinφ (VAR)         \n    (VA) /  |                            fr = 1 / (2 · π · √(L · C))\n        / φ |                            Empedans: Z = R  |  I = U / R\n       +----+                            (L ve C etkileri birbirini yok eder)\n       P = U*I*cosφ (W)"
+    },
+    {
+      "heading": "Transformatörlerin Yapısı, Çeşitleri, Dönüştürme Oranı ve Verim Hesapları",
+      "coreIdea": "Transformatörler elektromanyetik indüksiyonla AC gerilim ve akımı dönüştürür (k = U1/U2 = N1/N2 = I2/I1); hareketli parça olmadığı için verimleri çok yüksektir (%η = (P2/P1)·100), kayıpları fuko, histerezis ve bakır kayıplarıdır.",
+      "detailedExplanation": "Transformatör, elektromanyetik indüksiyon yoluyla alternatif akım ve gerilimi frekansı değiştirmeden yükselten veya düşüren statik (hareketli parçası olmayan) elektrik makinesidir. Gerilim uygulanan giriş sargısına primer (U1, I1, N1), gerilim indüklenen çıkış sargısına sekonder (U2, I2, N2) denir. Sargılar, 0,30–0,50 mm kalınlığında yalıtılmış silisli sacların birleştirilmesiyle yapılan nüve (çekirdek, mantel veya dağıtılmış tip; küçük güçte en yaygın mantel tip) üzerine sarılır. Düşürücü trafoda primer çok turlu ince tel, sekonder az turlu kalın teldir; yükselticide tam tersidir.\n\nÖzel transformatör türleri: (1) Akım ve gerilim ölçü trafoları (yüksek değerleri sayaç ve ölçü aleti sınırına indirir; ör. 20 oranlı akım trafosunda okunan değer 20 ile çarpılır). (2) Yalıtım (izolasyon) transformatörü: U1 = U2 (1:1 oranlı), atölye ve laboratuvarlarda elektrik çarpması ve kısa devre riskini azaltmak için iki devreyi elektriksel bağlantı olmadan yalıtır. (3) Oto transformatör (VARYAK): Tek sargı hem primer hem sekonder görevi yapar, ayarlı çıkış verir ama kısa devre akımları yüksektir.\n\nDönüştürme ve verim formülleri: İdeal trafoda giriş ve çıkış gücü eşittir (U1·I1 = U2·I2) ve dönüştürme oranı k = U1 / U2 = N1 / N2 = I2 / I1 (gerilim düşerse akım artar!). Örnek: U1 = 230 V, U2 = 23 V, I2 = 5 A, N1 = 2000 sipir ise k = 230/23 = 10, I1 = I2/k = 5/10 = 0,5 A, N2 = N1/k = 2000/10 = 200 sipir. Transformatörlerde üç kayıp nedeniyle verim %100 olamaz: (a) Fuko (eddy/girdap) kayıpları: Nüvede oluşan dairesel akımların ısısı (silisli ince sac veya yüksek frekansta ferrit nüve ile azaltılır). (b) Histerezis kayıpları: AC yön değiştirdikçe nüve moleküllerinin sürekli yön değiştirmesinden doğan ısı. (c) Bakır kayıpları: Sargı tellerinin omik direncinden doğan ısı (I²·R). Verim formülü: %η = (P2 / P1) · 100. Örnek: U1 = 230 V, I1 = 2 A (P1 = 460 W), %η = %98, U2 = 23 V ise P2 = 460 · 0,98 = 450,8 W ve I2 = 450,8 / 23 = 19,6 A bulunur.",
+      "bulletPoints": [
+        "Dönüştürme oranı: k = U1 / U2 = N1 / N2 = I2 / I1 (gerilim ile akım ters orantılıdır!).",
+        "Düşürücü trafoda primer çok sarımlı ince tel, sekonder az sarımlı kalın teldir.",
+        "Yalıtım trafosunda U1 = U2 olup atölyelerde elektriksel güvenlik sağlar; oto trafoda (VARYAK) tek sargı bulunur.",
+        "3 temel trafo kaybı: Fuko (girdap akımı -> silisli ince sac/ferrit ile azalır), Histerezis (molekül sürtünmesi) ve Bakır (sargı direnci).",
+        "Verim formülü: %η = (P2 / P1) × 100; hareketli parça olmadığından elektrik makineleri içinde en yüksek verime sahiptir."
+      ],
+      "examTip": "Orantı tuzağına düşme: k = U1/U2 = N1/N2 = I2/I1! Gerilim ve sarım sayısı 1/2 oranındayken, AKIM tam tersi 2/1 oranındadır!",
+      "commonMistakes": [
+        "Transformatörün doğru akımda (DC) da çalışacağını sanmak (DC sabit manyetik alan ürettiği için indüksiyon olmaz ve primer sargı yanar).",
+        "Dönüştürme formülünde akımı I1 / I2 şeklinde doğru orantılı yazmak (düşürücü trafoda sekonder gerilimi düşerken sekonder akımı artar)."
+      ],
+      "realWorldExample": "Üzerinde '12 V AC / 48 W' yazan bir adaptör transformatörünün 230 V AC prizden çalıştırıldığında sekonderinden çekilebilecek azami akım I2 = P / U2 = 48 / 12 = 4 A'dir.",
+      "textDiagram": "  TRANSFORMATÖR DÖNÜŞTÜRME VE KAYIPLAR\n  U1, I1, N1         || ||          U2, I2, N2\n  ---o  ))))  -----> || || ----->  ((((  o---\n     (Primer)     Silisli Sac     (Sekonder)\n  \n  k = U1/U2 = N1/N2 = I2/I1   |   %η = (P2 / P1) * 100\n  Kayıplar: 1) Fuko (Girdap)  2) Histerezis  3) Bakır (I²R)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Etkin (Efektif) Değer",
+      "definition": "Alternatif akımın bir yük üzerinde aynı ısı etkisini oluşturan doğru akım eşdeğeri; Ue = 0,707 · Umax olup voltmetre ve ampermetrelerin okuduğu değerdir.",
+      "note": "230 V şebeke etkin değerinin tepe karşılığı ~325 V'tur."
+    },
+    {
+      "term": "Endüktif Reaktans (XL)",
+      "definition": "Bobinin alternatif akım devrelerinde frekansla doğru orantılı olarak akım değişimine karşı gösterdiği direnç (XL = 2·π·f·L, birimi Ω).",
+      "note": "Bobinde akım gerilimden 90° geridedir."
+    },
+    {
+      "term": "Kapasitif Reaktans (XC)",
+      "definition": "Kondansatörün alternatif akım devrelerinde frekansla ters orantılı olarak gösterdiği direnç (XC = 1 / (2·π·f·C), birimi Ω).",
+      "note": "Kondansatörde gerilim akımdan 90° geridedir (akım 90° ileride)."
+    },
+    {
+      "term": "Empedans (Z) ve Admitans (Y)",
+      "definition": "Empedans AC devrenin direnç ve reaktanslardan oluşan toplam vektörel zorluğu (Ω); admitans ise akıma gösterilen kolaylıktır (Y = 1/Z, Siemens S).",
+      "note": "Seri RLC'de Z = √[R² + (XL - XC)²]."
+    },
+    {
+      "term": "Yıldız (Y) ve Üçgen (Δ) Bağlantı",
+      "definition": "Üç fazlı sistemde sargıların bağlantı şekilleri: Yıldızda nötr vardır ve U_hat = √3·U_faz; üçgende nötr yoktur ve I_hat = √3·I_faz olur.",
+      "note": "L1-L2-L3 fazları arasında 120° açı vardır."
+    },
+    {
+      "term": "Aktif (P), Reaktif (Q) ve Görünür (S) Güç",
+      "definition": "P = U·I·cos φ [W] işe dönüşen güç; Q = U·I·sin φ [VAR] kaynakla gidip gelen kör güç; S = U·I = √(P²+Q²) [VA] toplam çekilen güçtür.",
+      "note": "Üç büyüklük dik üçgen (güç üçgeni) oluşturur."
+    },
+    {
+      "term": "Rezonans Frekansı (fr)",
+      "definition": "Bir RLC devresinde endüktif ve kapasitif reaktansların birbirine eşitlenip (XL = XC) devrenin saf omik (Z = R) davrandığı frekans: fr = 1 / (2π√LC).",
+      "note": "Seri rezonansta akım maksimum, paralel rezonansta empedans maksimumdur."
+    },
+    {
+      "term": "Yalıtım ve Oto Transformatör",
+      "definition": "Yalıtım trafosu U1 = U2 oranıyla atölyede güvenlik/izolasyon sağlar; oto transformatör (VARYAK) ise tek ortak sargıyla ayarlı çıkış gerilimi verir.",
+      "note": "Ölçü trafoları ise yüksek akım/gerilimi sayaç sınırına düşürür."
+    },
+    {
+      "term": "Fuko ve Histerezis Kayıpları",
+      "definition": "Fuko kaybı nüvede indüklenen dairesel girdap akımlarından, histerezis kaybı ise AC yön değiştirdikçe nüve moleküllerinin sürekli dönmesinden doğan ısı kayıplarıdır.",
+      "note": "İnce yalıtılmış silisli saclar veya yüksek frekansta ferrit nüve ile azaltılır."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Frekansı 50 Hz olan Türkiye şebekesinin periyodu (T) ve açısal hızı (ω) kaçtır?",
+      "back": "Periyot T = 1/50 = 0,02 s (20 ms). Açısal hız ω = 2·π·f = 2 × 3,14 × 50 = 314 rad/s.",
+      "hint": "T = 1/f ve ω = 2πf.",
+      "tag": "AC Bileşenleri"
+    },
+    {
+      "front": "Maksimum değeri 10 V olan sinüzoidal AC gerilimin ortalama değeri (tek alternans) ve etkin değeri kaç V'tur?",
+      "back": "U_ort = 10 × 0,636 = 6,36 V | U_e = 10 × 0,707 = 7,07 V.",
+      "hint": "Ortalama 0,636, etkin 0,707 ile çarpılır.",
+      "tag": "AC Değerleri"
+    },
+    {
+      "front": "AC devrelerde bobin ve kondansatördeki akım-gerilim faz ilişkileri nasıldır?",
+      "back": "Bobinde (L) akım gerilimden 90° GERİDEDİR. Kondansatörde (C) gerilim akımdan 90° GERİDEDİR (akım 90° ileride). Saf dirençte faz farkı 0°'dir.",
+      "hint": "Bobin akımı geciktirir, kondansatör gerilimi geciktirir.",
+      "tag": "Faz Farkı"
+    },
+    {
+      "front": "R = 8 Ω, XL = 11 Ω, XC = 5 Ω ve U = 20 V seri RLC devresinin empedansı, akımı ve devre karakteri nedir?",
+      "back": "X = 11 - 5 = 6 Ω; Z = √(8²+6²) = 10 Ω; I = 20/10 = 2 A; XL > XC olduğu için devre ENDÜKTİF karakterlidir.",
+      "hint": "6-8-10 dik üçgeni.",
+      "tag": "Seri RLC"
+    },
+    {
+      "front": "Üç fazlı yıldız (Y) ve üçgen (Δ) bağlantılarda hat ve faz büyüklükleri arasındaki √3 formülleri nelerdir?",
+      "back": "Yıldız (Y): I_hat = I_faz, U_hat = √3 · U_faz. Üçgen (Δ): U_hat = U_faz, I_hat = √3 · I_faz.",
+      "hint": "Yıldızda gerilim, üçgende akım √3 katıdır.",
+      "tag": "3 Faz"
+    },
+    {
+      "front": "RLC devresinde rezonans anında hangi üç temel eşitlik gerçekleşir?",
+      "back": "1) XL = XC, 2) fr = 1 / (2·π·√(L·C)), 3) Empedans sadece omik dirence düşer (Z = R, cos φ = 1, I = U/R).",
+      "hint": "Bobin ve kondansatör birbirini iptal eder.",
+      "tag": "Rezonans"
+    },
+    {
+      "front": "Primeri 1000 sipir, sekonderi 500 sipir, primer gerilimi 120 V ve sekonder akımı 6 A olan ideal trafonun sekonder gerilimi ve primer akımı nedir?",
+      "back": "k = 1000/500 = 2. U2 = U1/k = 120/2 = 60 V. I1 = I2/k = 6/2 = 3 A.",
+      "hint": "k = N1/N2 = U1/U2 = I2/I1.",
+      "tag": "Transformatör"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Yönü ve şiddeti zamanla değişse de kendini düzenli aralıklarla tekrar etmeyen ses sinyalleri alternatif akım (AC) kabul edilmez.",
+      "isTrue": true,
+      "explanation": "Alternatif akım sinyallerinin belirli bir periyotla kendini düzenli biçimde tekrarlaması gerekir; düzensiz ses sinyali AC değildir."
+    },
+    {
+      "statement": "Alternatif akımın maksimum değerinin 0,636 ile çarpılmasıyla etkin (efektif) değer elde edilir.",
+      "isTrue": false,
+      "explanation": "0,636 katsayısı tek alternans ortalama değerini verir; etkin değer için 0,707 (1/√2) katsayısı kullanılır."
+    },
+    {
+      "statement": "AC devrelerde bobin akımı bobin geriliminden 90° geridedir; kondansatör gerilimi ise kondansatör akımından 90° geridedir.",
+      "isTrue": true,
+      "explanation": "Bobin akım değişimine, kondansatör ise gerilim değişimine karşı koyduğu için bu 90°'lik zıt faz ilişkileri ortaya çıkar."
+    },
+    {
+      "statement": "Elektrik akımına karşı gösterilen kolaylık empedans olarak adlandırılır ve birimi Ohm'dur.",
+      "isTrue": false,
+      "explanation": "Akıma karşı gösterilen kolaylık ADMITANS (Y, Siemens S) olarak adlandırılır; empedans (Z, Ω) ise AC'ye karşı gösterilen toplam zorluktur."
+    },
+    {
+      "statement": "Rezonans frekansında çalışan bir RLC devresinde XL = XC olduğundan yalnızca omik direnç (Z = R) etkisi görülür.",
+      "isTrue": true,
+      "explanation": "Rezonansta zıt yönlü XL ve XC vektörleri birbirini tamamen sıfırlar ve devre saf omik direnç gibi davranır."
+    },
+    {
+      "statement": "Transformatörlerde hareketli mekanik parça bulunmadığından sürtünme kaybı yoktur ve verimleri %100'e ulaşabilir.",
+      "isTrue": false,
+      "explanation": "Sürtünme kaybı olmadığı için verimleri çok yüksektir, ancak fuko, histerezis ve bakır kayıpları nedeniyle hiçbir transformatörün verimi %100 olamaz."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Alternatörün 1 tam tur dönmesiyle (0–360°) elde edilen ve kendini tekrar eden tam sinyal parçasına ____ denir.",
+      "answer": "saykıl",
+      "acceptableAnswers": ["saykıl", "Saykıl"],
+      "hint": "1 saniyedeki sayısına frekans, tamamlanma süresine periyot denir.",
+      "explanation": "Bir pozitif ve bir negatif alternanstan oluşan tam döngüye saykıl denir."
+    },
+    {
+      "prompt": "AC devrelerinde elektrik akımına karşı gösterilen kolaylığa ____ denir, Y harfi ile gösterilir ve birimi Siemens (S)'tir.",
+      "answer": "admitans",
+      "acceptableAnswers": ["admitans", "Admitans"],
+      "hint": "Empedansın (Z) tam tersi olan kavram.",
+      "explanation": "Admitans Y = 1 / Z bağıntısıyla tanımlanır ve birimi Siemens'tir."
+    },
+    {
+      "prompt": "Yıldız (Y) bağlı üç fazlı bir sistemde faz gerilimi, hat geriliminden ____ oranında daha düşüktür.",
+      "answer": "√3",
+      "acceptableAnswers": ["√3", "kök 3", "1,73", "1,732"],
+      "hint": "400 V / 230 V oranını veren irrasyonel sayı.",
+      "explanation": "Yıldız bağlantıda U_hat = √3 · U_faz olduğundan faz gerilimi hat geriliminin 1/√3 katıdır."
+    },
+    {
+      "prompt": "Atölye ve laboratuvarlarda primer ve sekonder gerilimi eşit (1:1) olup elektrik çarpmasını ve kısa devre riskini azaltmak için kullanılan trafoya ____ transformatörü denir.",
+      "answer": "yalıtım",
+      "acceptableAnswers": ["yalıtım", "Yalıtım", "izolasyon", "İzolasyon"],
+      "hint": "İki devreyi elektriksel iletken bağlantısı olmadan ayırır.",
+      "explanation": "Yalıtım (izolasyon) transformatörü galvanik yalıtım sağlayarak çalışma güvenliğini artırır."
+    },
+    {
+      "prompt": "Transformatör nüvesinde alternatif manyetik alanın oluşturduğu dairesel girdap akımlarının yol açtığı ısınma kaybına ____ kaybı denir.",
+      "answer": "fuko",
+      "acceptableAnswers": ["fuko", "Fuko", "eddy", "girdap"],
+      "hint": "Silisli ince saclar veya yüksek frekansta ferrit nüve ile azaltılan kayıp.",
+      "explanation": "Fuko (eddy/girdap) akımları ince yalıtılmış silisli saclar kullanılarak önemli ölçüde azaltılır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Endüktif Reaktans (XL = 2πfL)",
+      "right": "Bobinin AC direnci; frekansla artar, akım 90° geride",
+      "hint": "Birim: Ohm (Ω)"
+    },
+    {
+      "left": "Kapasitif Reaktans (XC = 1 / 2πfC)",
+      "right": "Kondansatörün AC direnci; frekansla azalır, akım 90° ileride",
+      "hint": "Birim: Ohm (Ω)"
+    },
+    {
+      "left": "Yıldız Bağlantı (Y)",
+      "right": "Nötr noktalı 3 faz bağlantısı (I_hat = I_faz, U_hat = √3·U_faz)",
+      "hint": "Yük dengeleme ve yalıtım avantajı"
+    },
+    {
+      "left": "Üçgen Bağlantı (Δ)",
+      "right": "Nötrsüz yüksek akım bağlantısı (U_hat = U_faz, I_hat = √3·I_faz)",
+      "hint": "3–5 kW üzeri motorlarda tam güç"
+    },
+    {
+      "left": "Güç Üçgeni (P, Q, S)",
+      "right": "P [W] aktif, Q [VAR] reaktif, S = √(P²+Q²) [VA] görünür güç",
+      "hint": "Trafo kVA, motor kW ile anılır"
+    },
+    {
+      "left": "Rezonans (fr = 1 / 2π√LC)",
+      "right": "XL = XC olduğunda Z = R kalan saf omik çalışma hâli",
+      "hint": "L ve C etkileri birbirini yok eder"
+    },
+    {
+      "left": "Oto Transformatör (VARYAK)",
+      "right": "Tek ortak sargıyla çok çıkışlı/ayarlı AC gerilim üretimi",
+      "hint": "Kısa devre akımı yüksektir"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Frekansı 50 Hz ve maksimum değeri 100 V olan sinüzoidal alternatif gerilimin t = 0,0025 s anındaki ani değeri kaç Volt'tur? (sin 45° = 0,707)",
+      "options": [
+        "50,0 V",
+        "63,6 V",
+        "70,7 V",
+        "100,0 V"
+      ],
+      "correctIndex": 2,
+      "explanation": "U_ani = Umax · sin(2·180°·f·t) = 100 · sin(360° × 50 × 0,0025) = 100 · sin(45°) = 100 × 0,707 = 70,7 V."
+    },
+    {
+      "question": "U = 100 V, 50 Hz kaynağa seri bağlı R = 16 Ω direnç ve XL = 12 Ω endüktif reaktanslı bobinden oluşan devrenin akımı kaç Amperdir?",
+      "options": [
+        "3,57 A",
+        "5,00 A",
+        "6,25 A",
+        "8,33 A"
+      ],
+      "correctIndex": 1,
+      "explanation": "Seri R-L empedansı Z = √(R² + XL²) = √(16² + 12²) = √(256 + 144) = √400 = 20 Ω. Akım I = U / Z = 100 / 20 = 5 A."
+    },
+    {
+      "question": "U = 24 V AC kaynağa paralel bağlı R = 4 Ω ve XL = 3 Ω kollarından oluşan devrenin eşdeğer empedansı (Z) ve toplam ana kol akımı (I) nedir?",
+      "options": [
+        "Z = 5 Ω, I = 4,8 A",
+        "Z = 2,4 Ω, I = 10 A",
+        "Z = 7 Ω, I = 3,4 A",
+        "Z = 1,71 Ω, I = 14 A"
+      ],
+      "correctIndex": 1,
+      "explanation": "Paralel R-L empedansı Z = (R·XL)/√(R²+XL²) = (4×3)/√(16+9) = 12/5 = 2,4 Ω. I = 24/2,4 = 10 A (sağlama: IR = 6 A, IL = 8 A -> I = √(36+64) = 10 A)."
+    },
+    {
+      "question": "Hat gerilimi 110 V olan üç fazlı bir sisteme YILDIZ (Y) bağlı bir motorun faz sargısına düşen gerilim yaklaşık kaç Volt'tur? (√3 ≈ 1,732)",
+      "options": [
+        "55,0 V",
+        "63,5 V",
+        "110,0 V",
+        "190,5 V"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yıldız bağlantıda U_faz = U_hat / √3 = 110 / 1,732 ≈ 63,5 V bulunur."
+    },
+    {
+      "question": "U = 50 V AC kaynağa seri bağlı R = 3 Ω, XL = 20 Ω ve XC = 16 Ω elemanlarından oluşan RLC devresinin empedansı (Z), aktif gücü (P), reaktif gücü (Q) ve görünür gücü (S) hangisidir?",
+      "options": [
+        "Z = 5 Ω, P = 300 W, Q = 400 VAR, S = 500 VA",
+        "Z = 5 Ω, P = 400 W, Q = 300 VAR, S = 500 VA",
+        "Z = 39 Ω, P = 64 W, Q = 100 VAR, S = 164 VA",
+        "Z = 7 Ω, P = 250 W, Q = 250 VAR, S = 500 VA"
+      ],
+      "correctIndex": 0,
+      "explanation": "X = 20 - 16 = 4 Ω -> Z = √(3²+4²) = 5 Ω -> I = 50/5 = 10 A. S = 50×10 = 500 VA; cos φ = R/Z = 3/5 = 0,6 -> P = 500×0,6 = 300 W; sin φ = X/Z = 4/5 = 0,8 -> Q = 500×0,8 = 400 VAR."
+    },
+    {
+      "question": "R = 3 Ω, L = 5 µH ve C = 5 µF elemanlarından oluşan seri RLC devresinin rezonans frekansı (fr) yaklaşık kaç kHz'dir? (π = 3,14)",
+      "options": [
+        "15,9 kHz",
+        "31,8 kHz",
+        "50,0 kHz",
+        "100,0 kHz"
+      ],
+      "correctIndex": 1,
+      "explanation": "fr = 1 / (2·π·√(L·C)) = 1 / (6,28 × √(5·10^-6 × 5·10^-6)) = 1 / (6,28 × 5·10^-6) = 10^6 / 31,4 ≈ 31.847 Hz ≈ 31,8 kHz."
+    },
+    {
+      "question": "Primer gerilimi 230 V, primer akımı 2 A ve verimi %98 olan bir transformatörün sekonder gerilimi 23 V olduğuna göre sekonder akımı (I2) kaç Amperdir?",
+      "options": [
+        "10,0 A",
+        "19,6 A",
+        "20,0 A",
+        "23,0 A"
+      ],
+      "correctIndex": 1,
+      "explanation": "P1 = U1·I1 = 230×2 = 460 W. P2 = P1 × (%η/100) = 460 × 0,98 = 450,8 W. I2 = P2 / U2 = 450,8 / 23 = 19,6 A."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi alternatöre ait bir yapı elemanı DEĞİLDİR (yalnızca DC üreten dinamoda bulunur)?",
+      "options": [
+        "Stator",
+        "Rotor",
+        "Kollektör",
+        "Yatak"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kollektör (üzerinde bakır dilimler bulunan doğrultucu parça) akımı tek yönlü DC'ye çevirmek için dinamolarda bulunur; alternatörlerde bilezik kullanılır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Seri bağlı bir R-L-C devresinde aktif (P), reaktif (Q) ve görünür (S) gücü hesaplama işlem sırasını doğru diziniz.",
+      "items": [
+        "Verilen frekans, endüktans ve kapasiteden XL = 2·π·f·L ve XC = 1 / (2·π·f·C) değerlerini hesapla.",
+        "Zıt yönlü reaktansların farkını (X = |XL - XC|) alarak empedansı Z = √(R² + X²) formülüyle bul.",
+        "Ohm Kanunu ile devre akımını (I = U / Z) hesapla.",
+        "Empedans üçgeninden cos φ = R / Z ve sin φ = X / Z değerlerini belirle.",
+        "P = U·I·cos φ, Q = U·I·sin φ ve S = U·I değerlerini hesaplayıp güç üçgeniyle (S = √(P²+Q²)) sağlama yap."
+      ],
+      "explanation": "Kitabın 3.6.4 adım listesine göre reaktans -> empedans -> akım -> trigonometrik oranlar -> güçler ve güç üçgeni sağlaması izlenir."
+    },
+    {
+      "prompt": "Alternatif elektrik enerjisinin santralde üretilip konutlara güvenli biçimde ulaştırılma aşamalarını doğru sıraya diziniz.",
+      "items": [
+        "Su, buhar veya rüzgâr enerjisiyle döndürülen alternatörlerde sinüzoidal alternatif gerilim üretilir.",
+        "İletim kayıplarını azaltmak ve ince kesitli iletken kullanabilmek için yükseltici transformatörle gerilim yükseltilir (akım düşürülür).",
+        "Yüksek gerilim iletim hatları üzerinden üç fazlı dengeli enerji nakli gerçekleştirilir.",
+        "Yerleşim yerleri yakınında indirici transformatörlerle gerilim iki aşamalı olarak orta ve alçak gerilime düşürülür.",
+        "Dağıtım şebekesinden 400 V (faz-faz) / 230 V (faz-nötr) seviyesinde ev ve iş yerlerine ulaştırılır."
+      ],
+      "explanation": "Üretim -> Yükseltici Trafo -> İletim -> İki Aşamalı Düşürücü Trafo -> Tüketici dağıtımı sırası enerji kayıplarını en aza indirir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Motor Etiketi Yanlış Bağlantı ve Yıldız/Üçgen Seçimi",
+      "scenario": "Atölyeye yeni gelen 3 fazlı bir asenkron motorun etiketinde '400/230 V  Y/Δ' ibaresi yer almaktadır. Bir öğrenci atölyedeki 400 V (faz-faz) üç fazlı şebekeye bu motoru daha yüksek güç elde etmek düşüncesiyle klemens köprülerini dikey yerleştirerek ÜÇGEN (Δ) bağlamak üzeredir.",
+      "question": "Öğrencinin bu bağlantısı neden tehlikelidir ve 400 V şebekede doğru bağlantı nasıl yapılmalıdır?",
+      "options": [
+        "Üçgen bağlantıda her sargı 230 V gerilim alacağı için bağlantı tamamen güvenlidir",
+        "Etiketteki 400/230 V Y/Δ değeri her bir motor sargısının en fazla 230 V'a dayanıklı olduğunu gösterir; 400 V şebekede üçgen bağlanırsa sargılara 400 V uygulanıp motor yanar. 400 V şebekede U2-V2-W2 köprülenerek YILDIZ (Y) bağlanmalıdır",
+        "Motor yalnızca tek fazlı 230 V DC güç kaynağında çalışabilir",
+        "400 V şebekede motorun dönmesi için klemens köprülerinin tamamı sökülmelidir"
+      ],
+      "correctIndex": 1,
+      "explanation": "400/230 V Y/Δ motorun sargı anma gerilimi 230 V'tur. 400 V şebekede yıldız (Y) bağlandığında her sargıya U_faz = 400 / √3 = 230 V düşer ve motor güvenle çalışır; üçgen bağlanırsa sargılar 400 V'a maruz kalıp yanar."
+    },
+    {
+      "title": "Transformatöre Yanlışlıkla DC Gerilim Uygulama ve İzolasyon Güvenliği",
+      "scenario": "Laboratuvarda bir öğrenci 230 V / 12 V düşürücü bir transformatörün primerine AC kaynak yerine yanlışlıkla 24 V yüksek akımlı DC güç kaynağı bağlamayı deniyor. Aynı sırada başka bir masada ise 230 V devre üzerinde osiloskopla ölçüm yapacak öğrenci, güvenlik için 230 V / 230 V (1:1) yalıtım transformatörü kullanıyor.",
+      "question": "Bu iki uygulamanın teknik sonuçları aşağıdakilerden hangisinde doğru açıklanmıştır?",
+      "options": [
+        "DC uygulanan trafonun sekonderinde 1,25 V sabit DC indüklenir; yalıtım trafosu ise gerilimi sıfıra indirir",
+        "DC akım sabit olduğundan değişken manyetik alan ve indüksiyon oluşmaz, sadece primer sargı omik direnci kaldığı için aşırı akım çekilip trafo ısınır/yanar; 1:1 yalıtım trafosu ise devreyi şebeke toprağından ayırarak elektrik çarpması ve kısa devre riskini azaltır",
+        "Her iki transformatör de yalnızca doğru akımda yüksek verimle çalışır",
+        "Yalıtım transformatöründe tek sargı bulunduğu için kısa devre akımı çok yüksektir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Transformatörler Faraday indüksiyonu gereği yalnızca AC'de çalışır (DC'de XL = 0 olur, aşırı akım primer sargıyı yakar). Yalıtım transformatörü (U1 = U2) ise iki devreyi elektriksel bağlantı olmadan ayırarak laboratuvar güvenliğini artırır."
+    }
+  ]
+}

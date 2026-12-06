@@ -1,0 +1,383 @@
+{
+  "id": "12-elektrik-elektronik-coklu-ortam-sistemleri-u1",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Çoklu Ortam Sistemleri",
+  "subjectSlug": "coklu-ortam-sistemleri",
+  "branches": [
+    "goruntu-ve-ses-sistemleri",
+    "haberlesme-sistemleri"
+  ],
+  "unitNumber": 1,
+  "title": "Müzik Setleri",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Çoklu Ortam Sistemleri 12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/ÇOKLU ORTAM SİSTEMLERİ 12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "20-65",
+    "chapter": "1. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Müzik Setlerinin Genel Yapısı ve Blok Şeması",
+      "coreIdea": "Müzik setleri; radyo alıcısı, CD/MP3/MP4 çalar, USB/Bluetooth girişi, ön yükselteç, ekolayzır ve güç amplifikatörünü tek veya modüler gövdede birleştiren ses sistemleridir.",
+      "detailedExplanation": "Müzik setleri (Hi-Fi ses sistemleri), farklı ses kaynaklarından gelen düşük genlikli ses sinyallerini işleyerek hoparlörleri sürecek güç seviyesine yükselten çoklu ortam cihazlarıdır. Tipik bir müzik seti şu ana bloklardan oluşur: Giriş seçici (Selector) ile yönlendirilen kaynak katları (AM/FM radyo tuner, optik disk okuyucu, USB/SD kart MP3/MP4 oynatıcı, AUX line-in ve Bluetooth alıcı), zayıf sinyalleri düzenleyen Ön Yükselteç (Pre-amp), sesin frekans tonunu şekillendiren Ekolayzır (Equalizer) ve hoparlör empedansına (4–8 Ω) uygun yüksek akım/güç sağlayan Güç Amplifikatörü (Power Amp) ile besleme devresi. Modern müzik setlerinde bu işlemlerin çoğu dijital sinyal işlemciler (DSP) ve tümleşik kontrol mikroişlemcisi tarafından yönetilir; kullanıcıya VFD/LCD ekran ve uzaktan kumanda üzerinden kontrol sunulur.",
+      "bulletPoints": [
+        "Müzik seti giriş kaynakları: AM/FM Tuner, CD/USB/SD MP4 oynatıcı, AUX ve Bluetooth.",
+        "Giriş seçici (Input Selector) aynı anda yalnızca seçilen kaynağın sinyalini ön yükseltece aktarır.",
+        "Ön yükselteç (Pre-amp) milivolt düzeyindeki sinyali güç katının sürebileceği seviyeye çıkarır.",
+        "Ekolayzır bas, orta ve tiz frekans bantlarını zevke veya oda akustiğine göre dengeler.",
+        "Besleme katı trafolu veya anahtarlamalı (SMPS) yapıda olup sayısal ve güç katlarına ayrı DC gerilim üretir."
+      ],
+      "examTip": "Müzik setinde sinyal akış sırasını unutma: Ses Kaynağı -> Giriş Seçici -> Ön Yükselteç -> Ekolayzır -> Güç Amplifikatörü -> Hoparlör.",
+      "commonMistakes": [
+        "Mikrofon girişine (mV düzeyi) doğrudan yüksek seviyeli Line-Out/AUX çıkışı bağlayıp sesin aşırı bozulmasına (clipping) yol açmak.",
+        "Hoparlör çıkış empedansını (ör. 8 Ω çıkışa 2 Ω paralel yük bağlamak) kontrol etmeden çıkış entegresini yakmak."
+      ],
+      "realWorldExample": "Bir atölyede müzik setinin AUX girişine telefon bağlandığında ses temiz alınırken, aynı sinyal yanlışlıkla yüksek kazançlı Phono/Mic girişine verilirse ses aşırı boğuk ve cızırtılı çıkar.",
+      "textDiagram": "+----------------------------------------------------------+\n|           MUZIK SETI TEMEL BLOK SEMASI                   |\n+----------------------------------------------------------+\n| [Radyo/USB/AUX] -> [Giris Secici] -> [Pre-Amp]           |\n|                                         |                |\n| [Hoparlor (4-8Ω)] <- [Guc Amp.] <- [Ekolayzir]           |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Amplifikatörün Yapısı ve Çalışma Sınıfları",
+      "coreIdea": "Amplifikatör, girişindeki düşük güçlü ses sinyalinin şeklini bozmadan genliğini yükselterek hoparlörleri süren elektronik yükselteç katıdır.",
+      "detailedExplanation": "Müzik setinin kalbini oluşturan amplifikatör iki aşamada çalışır: Ön yükselteç (gerilim kazancı ve empedans uyumu sağlar) ve Güç amplifikatörü (hoparlör bobinini sürecek akım ve güç kazancı sağlar). Güç amplifikatörleri çalışma noktalarına (bias) göre sınıflandırılır: Sınıf A (yüksek ses kalitesi, ancak sürekli akım çektiği için çok düşük verim ~%20-25 ve aşırı ısınma), Sınıf B (iki transistörlü push-pull yapı, verim ~%78 ama sıfır geçişinde 'crossover' bozulması), Sınıf AB (hem düşük bozulma hem iyi verim ~%50-65 nedeniyle geleneksel Hi-Fi sistemlerde çok yaygın) ve Sınıf D (PWM anahtarlamalı dijital amplifikatör; %90'a varan çok yüksek verim ve küçük soğutucu avantajıyla modern kompakt müzik setlerinde standarttır). Çıkış katında ayrıca DC kaçak koruması, aşırı akım ve aşırı ısınma koruma devreleri bulunur.",
+      "bulletPoints": [
+        "Ön yükselteç ses, balans ve ton kontrolünü yapar; güç amplifikatörü hoparlörü sürer.",
+        "Sınıf A yüksek sadakat ama düşük verim; Sınıf AB dengeli Hi-Fi performans sunar.",
+        "Sınıf D amplifikatör PWM anahtarlama ile %85-%90+ verim sağlar ve az ısınır.",
+        "Çıkış gücü genellikle RMS (sürekli gerçek güç) değeri üzerinden değerlendirilmelidir.",
+        "Hoparlör koruma rölesi açılışta 'pat' sesini ve çıkışta DC voltaj kaçağını engeller."
+      ],
+      "examTip": "Modern müzik setlerinde küçük boyut ve yüksek verim (%90) sağlayan amplifikatör sınıfının 'Sınıf D (PWM)' olduğunu ve gerçek güç ölçütünün 'RMS Watt' olduğunu bil.",
+      "commonMistakes": [
+        "Cihaz etiketindeki abartılı 'PMPO' tepe gücünü sürekli gerçek 'RMS' güç sanmak.",
+        "Amplifikatör çıkış transistörleri veya entegresi üzerindeki soğutucu alüminyum bloğu yetersiz hava alan kapalı dolaba koymak."
+      ],
+      "realWorldExample": "2×50 W RMS çıkışlı bir Sınıf D mini müzik seti, eski 2×50 W Sınıf AB bir amfiye göre yarı ağırlıkta olmasına rağmen saatlerce ısınmadan çalışır.",
+      "textDiagram": "+----------+-------------------+---------------------------+\n| SINIF    | VERIM             | OZELLIK                   |\n+----------+-------------------+---------------------------+\n| Sinif A  | Dusuk (%20-25)    | Yuksek kalite, cok isinir |\n| Sinif AB | Orta (%50-65)     | Klasik Hi-Fi standardi    |\n| Sinif D  | Cok Yuksek (~%90) | PWM anahtarlamali, kompakt|\n+----------+-------------------+---------------------------+"
+    },
+    {
+      "heading": "Ekolayzır (Equalizer) ve Radyo (AM/FM) Katının Yapısı",
+      "coreIdea": "Ekolayzır insan kulağının duyabildiği 20 Hz–20 kHz ses bandını alt frekans dilimlerine ayırarak ton ayarı yapar; radyo katı ise AM/FM yayınlarını demodüle eder.",
+      "detailedExplanation": "Ekolayzır (Equalizer), ses sinyalini belirli frekans bantlarına (ör. 60 Hz, 250 Hz, 1 kHz, 4 kHz, 12 kHz) bölen aktif/pasif bant geçiren filtrelerden oluşur. Kullanıcı bas (alçak frekans: 20-250 Hz), orta/mid (250 Hz-4 kHz) ve tiz (yüksek frekans: 4-20 kHz) seviyelerini artırıp azaltarak oda akustiğini veya müzik türüne (Rock, Pop, Jazz, Classic) uygun ses karakterini ayarlar. Radyo (Tuner) katında ise antenden alınan RF (Radyo Frekansı) sinyali önce RF yükselteçte kuvvetlendirilir, yerel osilatör (LO) sinyaliyle karıştırıcıda (mixer) Ara Frekansa (IF: AM'de genellikle 455 kHz, FM'de 10,7 MHz) dönüştürülür (süperheterodin alıcı yapısı). Ardından IF katında seçicilik artırılır, AM veya FM demodülatör (detektör) ile ses sinyali taşıyıcıdan ayrılır; FM stereo yayınlarda ise stereo dekoder (38 kHz alt taşıyıcı) ile sol (L) ve sağ (R) kanallar ayrıştırılır.",
+      "bulletPoints": [
+        "İnsan kulağının duyma aralığı 20 Hz – 20 kHz'dir; ekolayzır bu bandı dilimler hâlinde düzenler.",
+        "Grafik ekolayzırda her sürgü sabit bir merkez frekansın kazancını (±dB) ayarlar.",
+        "Süperheterodin radyo alıcısında ara frekans (IF) değerleri standart olarak AM'de 455 kHz, FM'de 10,7 MHz'dir.",
+        "FM stereo dekoder, çoklanmış sinyali L (sol) ve R (sağ) stereo kanallarına ayırır.",
+        "PLL (Faz Kilitlemeli Döngü) dijital frekans sentezleyiciler radyo istasyonlarının frekans kaymasını önler."
+      ],
+      "examTip": "Süperheterodin radyolarda standart ara frekansları (IF) unutma: AM = 455 kHz, FM = 10,7 MHz!",
+      "commonMistakes": [
+        "Ekolayzırdaki tüm frekans sürgülerini en üst (+12 dB) konuma getirip sesin temiz çıkacağını sanmak (aşırı kazanç distorsiyon ve boğulma yapar).",
+        "FM anteni takılı olmadan zayıf istasyon çekiminde radyo katını arızalı sanmak."
+      ],
+      "realWorldExample": "Müzik setinde 60 Hz ve 120 Hz sürgüleri hafif artırıldığında bas davul sesleri güçlenir; buna karşın konuşma/podcast dinlerken 1-3 kHz orta frekanslar öne çıkarılarak ses netleştirilir.",
+      "textDiagram": "  [Anten] -> [RF Kat] -> [Mixer + LO] -> [IF: 455kHz/10.7MHz]\n                                                  |\n  [Ses Cikisi (L/R)] <- [Stereo Dekoder] <- [Demodulator]"
+    },
+    {
+      "heading": "MP4 Çalıcı Yapısı ve Müzik Setlerinde Arıza Giderme",
+      "coreIdea": "MP4/MP3 çalıcılar sayısal ses-video dosyalarını dekoder entegresi ve DAC üzerinden analoğa çevirir; müzik seti arızaları ise blok bazlı sinyal/besleme takibiyle giderilir.",
+      "detailedExplanation": "MP4 çalıcı katı; USB bellek, SD kart veya dâhili flaş bellekten okunan sıkıştırılmış sayısal verileri (MP3, WAV, AAC, MP4) mikrodenetleyici ve ses/video dekoder (codec) işlemcisiyle çözer, ardından DAC (Sayısal-Analog Çevirici) ile analog ses sinyaline dönüştürerek ön yükseltece aktarır. Müzik setlerinde arıza tespitine her zaman güç kaynağı (besleme) kontrolüyle başlanır (sigorta, köprü diyot, regülatör voltajları). Blok bazlı arıza giderme yöntemleri şunlardır: 1) Amplifikatör Arızaları: Hiç ses yoksa hoparlör çıkışı, besleme gerilimi, çıkış entegresi/transistörü ve koruma rölesi kontrol edilir; tek kanal yoksa diğer sağlam kanalla karşılaştırmalı sinyal takibi yapılır; uğultu (hum) varsa besleme filtre kondansatörleri (şişmiş/kurumuş elektrolitik) incelenir. 2) Ekolayzır Arızaları: Potansiyometrelerde hışırtı veya kanal kesilmesi varsa kontak sprey ile temizlenir ya da değiştirilir. 3) Radyo Arızaları: Anten bağlantısı, IF katı ve PLL osilatör beslemesi kontrol edilir. 4) MP4 Çalıcı Arızaları: USB/SD soketi lehim çatlağı, 5 V besleme regülatörü ve yazılım donması (reset) kontrol edilir.",
+      "bulletPoints": [
+        "MP4 çalıcı katı flaş bellekten okuduğu dijital dosyayı DAC ile analog ses sinyaline çevirir.",
+        "Arıza tespitinde ilk adım güç kaynağı (AC giriş, sigorta, DC besleme hatları) ölçümüdür.",
+        "Hoparlörden sürekli 50/100 Hz uğultu gelmesi genellikle besleme filtre kondansatörlerinin kuruduğunu gösterir.",
+        "Tek kanalın susması durumunda sağlam kanal ile arızalı kanal arasında sinyal enjeksiyonu/izleme yapılır.",
+        "USB/SD okumama sorunlarında ilk kontrol edilecek nokta 5 V USB beslemesi ve soket lehimleridir."
+      ],
+      "examTip": "Ses sistemlerinde sürekli 'uğultu (hum)' arızasının birincil sebebinin güç kaynağındaki büyük filtre kondansatörlerinin kapasite kaybı (şişme/kuruma) olduğunu unutma.",
+      "commonMistakes": [
+        "Güç kaynağı çıkış voltajlarını ölçmeden doğrudan pahalı güç amplifikatörü entegresini sökmek.",
+        "USB soketinde 5 V gerilim yokken yazılım veya dekoder entegresi arızası aramak."
+      ],
+      "realWorldExample": "Müzik setinin sağ hoparlöründen ses gelmiyor ama kulaklıkta veya sol kanalda ses varsa, cihaz açılıp sağ kanal çıkış entegresi beslemesi ve hoparlör koruma rölesi kontakları test edilir.",
+      "textDiagram": "+----------------------------------------------------------+\n|           MUZIK SETI ARIZA TESPIT AKISI                  |\n+----------------------------------------------------------+\n| 1. Cihaz aciliyor mu? -> [Hayir: Sigorta/Trafo/SMPS]     |\n| 2. Radyo/USB calisiyor, ses yok -> [Pre-Amp / Guc Amp.]  |\n| 3. Surekli ugultu var -> [Besleme Filtre Kondansatoru]   |\n| 4. USB okumuyor -> [5V USB Besleme & Soket Lehimleri]    |\n+----------------------------------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Ön Yükselteç (Pre-Amp)",
+      "definition": "Mikrofon veya kaynak cihazlardan gelen çok düşük genlikli ses sinyallerini işleyip güç amplifikatörüne hazırlayan kat."
+    },
+    {
+      "term": "Güç Amplifikatörü",
+      "definition": "Ses sinyalinin akım ve gerilim gücünü hoparlörleri (4–8 Ω) sürebilecek seviyeye çıkaran son yükselteç katı."
+    },
+    {
+      "term": "Sınıf D Amplifikatör",
+      "definition": "PWM anahtarlama tekniğiyle %85-%90 üzerinde yüksek verimlilikle çalışan dijital güç yükselteci."
+    },
+    {
+      "term": "Ekolayzır (Equalizer)",
+      "definition": "Ses sinyalinin bas, orta ve tiz frekans bantlarını bağımsız olarak artırıp azaltmaya yarayan ton düzenleme devresi."
+    },
+    {
+      "term": "Ara Frekans (IF)",
+      "definition": "Süperheterodin radyo alıcılarında alınan RF sinyalinin karıştırıcıda dönüştürüldüğü sabit frekans (AM: 455 kHz, FM: 10,7 MHz)."
+    },
+    {
+      "term": "DAC (Sayısal-Analog Çevirici)",
+      "definition": "MP3/MP4 gibi dijital ses verilerini hoparlörlerin sürebileceği sürekli analog ses sinyaline dönüştüren devre."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Müzik setinde sinyal akışının temel blok sırası nasıldır?",
+      "back": "Ses Kaynağı -> Giriş Seçici -> Ön Yükselteç -> Ekolayzır -> Güç Amplifikatörü -> Hoparlör.",
+      "hint": "Kaynaktan hoparlöre",
+      "tag": "Blok Şema"
+    },
+    {
+      "front": "Sınıf A, Sınıf AB ve Sınıf D amplifikatörlerden hangisi en yüksek enerji verimine (~%90) sahiptir?",
+      "back": "Sınıf D (PWM anahtarlamalı) amplifikatör.",
+      "hint": "Az ısınır, kompakt",
+      "tag": "Amplifikatör"
+    },
+    {
+      "front": "Süperheterodin AM ve FM radyo alıcılarında standart ara frekans (IF) değerleri nedir?",
+      "back": "AM için 455 kHz, FM için 10,7 MHz.",
+      "hint": "kHz ve MHz",
+      "tag": "Radyo"
+    },
+    {
+      "front": "Müzik setinde hoparlörden sürekli 50/100 Hz uğultu gelmesinin en yaygın sebebi nedir?",
+      "back": "Güç kaynağı doğrultma katındaki filtre kondansatörlerinin kuruması/şişmesi veya şase (GND) kopukluğu.",
+      "hint": "Besleme filtresi",
+      "tag": "Arıza"
+    },
+    {
+      "front": "MP4 çalıcı katında USB bellekten okunan dijital müzik verisini analog sese çeviren birim hangisidir?",
+      "back": "DAC (Sayısal-Analog Çevirici).",
+      "hint": "Digital to Analog",
+      "tag": "Dijital Ses"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Sınıf D amplifikatörler PWM anahtarlama ile çalıştıkları için Sınıf A amplifikatörlere göre çok daha yüksek verime sahiptir.",
+      "isTrue": true,
+      "explanation": "Sınıf D amplifikatörler %85-%90 üzeri verimle çok az ısı üretir."
+    },
+    {
+      "statement": "Ekolayzır devresi yalnızca radyo frekanslarını ayarlamak için kullanılır, ses frekanslarını etkilemez.",
+      "isTrue": false,
+      "explanation": "Ekolayzır duyulabilir ses frekans bandını (20 Hz–20 kHz) bas, orta ve tiz olarak düzenler."
+    },
+    {
+      "statement": "FM radyo alıcılarında standart ara frekans (IF) değeri 10,7 MHz'dir.",
+      "isTrue": true,
+      "explanation": "Süperheterodin FM alıcılarda karıştırıcı çıkışı 10,7 MHz ara frekansına sabitlenir."
+    },
+    {
+      "statement": "Müzik setinde USB bellek hiç algılanmıyorsa ilk kontrol edilecek noktalardan biri USB soketindeki 5 V besleme gerilimidir.",
+      "isTrue": true,
+      "explanation": "USB portunda 5 V besleme yoksa bellek çalışmaz ve cihaz tarafından görülmez."
+    },
+    {
+      "statement": "Hoparlör çıkış empedansı 8 Ω olan bir amplifikatöre 2 Ω'luk hoparlör bağlamak çıkış katının ömrünü uzatır.",
+      "isTrue": false,
+      "explanation": "Düşük empedans aşırı akım çekilmesine yol açarak çıkış transistörlerini/entegresini yakar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Zayıf ses sinyallerini güç katına hazırlayan ve ton/balans ayarlarının yapıldığı yükselteç katına ____ yükselteç denir.",
+      "answer": "ön",
+      "acceptableAnswers": [
+        "Ön",
+        "pre-amp",
+        "preamp"
+      ],
+      "hint": "Güç yükseltecinin önündedir.",
+      "explanation": "Ön yükselteç (Pre-Amp) milivolt düzeyindeki sinyalleri işler."
+    },
+    {
+      "prompt": "Süperheterodin AM radyolarda ara frekans (IF) ____ kHz, FM radyolarda ise ____ MHz'dir.",
+      "answer": "455",
+      "acceptableAnswers": [
+        "455 kHz"
+      ],
+      "hint": "AM için 455 kHz standarttır.",
+      "explanation": "AM'de 455 kHz ve FM'de 10,7 MHz ara frekansı kullanılır."
+    },
+    {
+      "prompt": "Sesin bas, orta ve tiz frekans aralıklarını ayrı ayrı ayarlamaya yarayan devreye ____ denir.",
+      "answer": "ekolayzır",
+      "acceptableAnswers": [
+        "Ekolayzır",
+        "equalizer"
+      ],
+      "hint": "Frekans dengeleyici.",
+      "explanation": "Ekolayzır bant geçiren filtrelerle ses rengini düzenler."
+    },
+    {
+      "prompt": "Sayısal ses verilerini analog ses sinyaline dönüştüren devre bloğuna ____ (Sayısal-Analog Çevirici) adı verilir.",
+      "answer": "DAC",
+      "acceptableAnswers": [
+        "dac"
+      ],
+      "hint": "Digital to Analog Converter",
+      "explanation": "MP3/MP4 çalıcılarda DAC olmadan hoparlöre analog sinyal verilemez."
+    },
+    {
+      "prompt": "Yüksek verimi (%90) ve düşük ısınması nedeniyle modern kompakt müzik setlerinde en yaygın kullanılan güç katı ____ sınıfı amplifikatördür.",
+      "answer": "D",
+      "acceptableAnswers": [
+        "d",
+        "Sınıf D",
+        "Class D"
+      ],
+      "hint": "PWM anahtarlamalıdır.",
+      "explanation": "Sınıf D amplifikatörler anahtarlamalı çalıştığı için çok verimlidir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Giriş Seçici",
+      "right": "Radyo, USB veya AUX kaynağını seçme",
+      "hint": "Selector"
+    },
+    {
+      "left": "Ekolayzır",
+      "right": "Bas, orta ve tiz frekans ton ayarı",
+      "hint": "20 Hz - 20 kHz"
+    },
+    {
+      "left": "Güç Amplifikatörü",
+      "right": "Hoparlörleri sürecek yüksek akım/güç",
+      "hint": "RMS çıkış"
+    },
+    {
+      "left": "FM Ara Frekansı",
+      "right": "10,7 MHz",
+      "hint": "Süperheterodin"
+    },
+    {
+      "left": "Sürekli Uğultu (Hum)",
+      "right": "Arızalı besleme filtre kondansatörü",
+      "hint": "50/100 Hz"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Müzik setinde aşağıdaki katlardan hangisi mikrofon veya radyo tunerden gelen düşük seviyeli sinyali güç amplifikatörüne uygun seviyeye çıkarır?",
+      "options": [
+        "Ön yükselteç (Pre-Amp)",
+        "Hoparlör koruma rölesi",
+        "USB 5 V regülatörü",
+        "Soğutucu fan"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ön yükselteç düşük genlikli kaynak sinyallerini yükseltir ve empedans uyumu sağlar."
+    },
+    {
+      "question": "Süperheterodin bir FM radyo alıcısında yerel osilatör ile gelen RF sinyalinin karıştırılması sonucu elde edilen standart ara frekans (IF) değeri nedir?",
+      "options": [
+        "455 kHz",
+        "10,7 MHz",
+        "50 Hz",
+        "2,4 GHz"
+      ],
+      "correctIndex": 1,
+      "explanation": "FM radyo alıcılarında standart ara frekans 10,7 MHz, AM alıcılarda ise 455 kHz'dir."
+    },
+    {
+      "question": "Bir müzik setinin ses seviyesi sıfırdayken bile hoparlörlerinden sürekli kalın bir 'vınlama/uğultu' sesi geliyorsa öncelikle hangi bölüm kontrol edilmelidir?",
+      "options": [
+        "Güç kaynağı doğrultma ve filtre kondansatörleri",
+        "FM teleskop anteni",
+        "Uzaktan kumanda pilleri",
+        "MP4 ekran arka ışığı"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ses kapalıyken bile duyulan 50/100 Hz uğultu genellikle güç katındaki filtre kondansatörlerinin kuruduğunu gösterir."
+    },
+    {
+      "question": "Aşağıdaki amplifikatör sınıflarından hangisi PWM anahtarlama tekniği sayesinde %90'a yakın verimlilik sunarak en az ısınmayı sağlar?",
+      "options": [
+        "Sınıf A",
+        "Sınıf B",
+        "Sınıf AB",
+        "Sınıf D"
+      ],
+      "correctIndex": 3,
+      "explanation": "Sınıf D amplifikatörler anahtarlamalı modda çalıştıkları için iletim kaybı çok düşüktür."
+    },
+    {
+      "question": "Müzik setinin radyo ve AUX girişleri normal çalışıyor ancak USB bellek takıldığında cihaz USB'yi hiç görmüyorsa ilk olarak ne kontrol edilmelidir?",
+      "options": [
+        "USB soketindeki +5 V DC beslemesi ve soket lehim bağlantıları",
+        "Hoparlör kablo polaritesi",
+        "Güç amplifikatörü soğutucusu",
+        "Ekolayzır bas sürgüsü"
+      ],
+      "correctIndex": 0,
+      "explanation": "Radyo ve AUX çalışıyorsa amfi sağlamdır; sorun USB soket beslemesinde (5 V) veya veri pin lehimlerindedir."
+    },
+    {
+      "question": "Ekolayzır katında bulunan potansiyometre sürgüleri hareket ettirilirken hoparlörden cızırtı/hışırtı sesi gelmesinin nedeni genellikle nedir?",
+      "options": [
+        "Potansiyometre karbon yolunun kirlenmesi veya aşınması",
+        "Radyo verici istasyonunun kapanması",
+        "Şebeke frekansının 50 Hz olması",
+        "MP4 dosyasının bozuk olması"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mekanik sürgülü potansiyometrelerde toz ve oksitlenme temassızlık/cızırtı yapar; kontak sprey veya değişim ile giderilir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Müzik setinde bir ses sinyalinin kaynaktan hoparlöre kadar izlediği yolu sıraya diziniz.",
+      "items": [
+        "Ses kaynağı (Radyo, USB/MP4 veya AUX) analog/dijital sinyali üretir.",
+        "Giriş seçici ve ön yükselteç sinyali seçip uygun seviyeye yükseltir.",
+        "Ekolayzır katı bas, orta ve tiz frekans dengesini ayarlar.",
+        "Güç amplifikatörü sinyali kuvvetlendirerek hoparlörleri sürer."
+      ],
+      "explanation": "Kaynak -> Seçici/Pre-Amp -> Ekolayzır -> Güç Amplifikatörü -> Hoparlör sırası izlenir."
+    },
+    {
+      "prompt": "Hiç çalışmayan (ekranı gelmeyen) bir müzik setinde arıza arama adımlarını sıralayınız.",
+      "items": [
+        "Fiş, priz ve cihaz şebeke kablosunda 230 V AC gerilim olduğunu kontrol et.",
+        "Cihaz içi ana sigortanın sağlamlığını multimetre ile ölç.",
+        "Güç kaynağı (trafo/SMPS) çıkışlarındaki DC besleme voltajlarını ölç.",
+        "Besleme normalse mikroişlemci/bekleme (standby) ve güç katını kontrol et."
+      ],
+      "explanation": "Her zaman şebeke -> sigorta -> güç kaynağı DC çıkışları -> ana kart sırasıyla ilerlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Tek Kanalı Kesilen Müzik Seti Amplifikatörü",
+      "scenario": "Atölyeye getirilen stereo bir müzik setinde sol (L) hoparlörden temiz ses alınırken sağ (R) hoparlörden hiç ses gelmediği görülmüştür. Hoparlörler yer değiştirildiğinde her iki hoparlörün de sağlam olduğu anlaşılmıştır.",
+      "question": "Arızalı sağ kanalı tespit etmek için izlenecek en mantıklı yöntem nedir?",
+      "options": [
+        "Sağ ve sol kanalın ön yükselteç çıkışından güç katı girişine kadar gerilim ve sinyal karşılaştırması yapmak, ardından sağ çıkış entegresi/rölesini test etmek",
+        "Sol hoparlörü de sağ çıkışa paralel bağlamak",
+        "FM antenini değiştirmek",
+        "Ekolayzırın tüm sürgülerini en üste çekmek"
+      ],
+      "correctIndex": 0,
+      "explanation": "Stereo cihazlarda sağlam kanal referans alınarak ön kat, güç katı girişi ve hoparlör rölesi karşılaştırmalı ölçülür."
+    },
+    {
+      "title": "AUX Girişinden Gelen Aşırı Bozuk ve Çatallı Ses",
+      "scenario": "Bir öğrenci bilgisayarın kulaklık çıkışından müzik setine kablo bağlamıştır. Müzik seti menüsünden kaynak seçilmiş ancak ses çok yüksek ve bozuk (distorsiyonlu) çıkmaktadır.",
+      "question": "Bu bozulmanın en olası sebebi nedir?",
+      "options": [
+        "Kablo yüksek kazançlı Mikrofon (MIC) girişine takılmıştır veya bilgisayar ses seviyesi aşırı açılıp ön yükselteci doyuma (clipping) sokmuştur",
+        "Bilgisayarın güç kablosu topraklıdır",
+        "Ekolayzır kapalıdır",
+        "Sınıf D amplifikatör ters bağlanmıştır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Line seviyesindeki bir çıkışı mikrofon girişine bağlamak veya giriş sinyalini aşırı yükseltmek amplifikatörde kırpılmaya (clipping) yol açar."
+    }
+  ]
+}

@@ -1,0 +1,337 @@
+{
+  "id": "12-elektrik-elektronik-elektrik-elektronik-projeler-u2",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Elektrik-Elektronik Projeler",
+  "subjectSlug": "elektrik-elektronik-projeler",
+  "branches": [
+    "elektrik-tesisatlari-ve-dagitim",
+    "endustriyel-bakim-onarim",
+    "otomasyon-sistemleri"
+  ],
+  "unitNumber": 2,
+  "title": "Proje Hazırlığı",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Elektrik-Elektronik Projeler 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/ELEKTRİK-ELEKTRONİK PROJELER_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "49-176",
+    "chapter": "2. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Proje Dosyasının Bölümleri ve Dokümantasyon Standardı",
+      "coreIdea": "Standart bir elektrik-elektronik proje dosyası; kapak, içindekiler, tutanak, proje bilgileri (amaç, konu, özgünlük, yöntem, özet), zaman çizelgesi, maliyet, çizimler, kodlar, bulgular ve APA kaynakçadan oluşur.",
+      "detailedExplanation": "Projenin bilimsel ve teknik geçerliliği kadar düzenli belgelenmesi de önemlidir. MEB proje dosyası şablonunda şu ana bölümler yer alır: Kapak sayfası (okul, ders, proje adı, ekip ve danışman bilgileri), İçindekiler, Ekip Toplantı Tutanakları ve Bilgiler Bölümü (Projenin Adı, Amacı, Konusu, Özgünlüğü, Kullanılan Yöntem/Teknikler, Özet ve Görev Paylaşımı). Ardından Zaman Çizelgesi, Malzeme-Ekipman Listesi (BOM), Maliyet Analizi, 2D CAD ve devre/PCB çizimleri, mikrodenetleyici kodları/akış şemaları, tablolama/grafik bulguları, test sonuçları, afiş/maket bilgileri, proje değerlendirmesi, ekler ve Kaynakça yer alır. Tüm ekip toplantılarının tarih ve kararlarının tutanağa geçirilmesi iş takibini resmiyete döker.",
+      "bulletPoints": [
+        "Proje özeti, tüm projeyi (amaç, yöntem, temel sonuç) kısaca anlatan vitrin bölümüdür.",
+        "Görev paylaşımı tablosu her ekip üyesinin sorumluluğunu açıkça tanımlar.",
+        "Toplantı tutanakları proje sürecindeki kararları ve ilerlemeyi kayıt altına alır.",
+        "Bulgular bölümünde deney ölçümleri tablo ve grafiklerle görselleştirilir.",
+        "TÜBİTAK ve ders projelerinde belirlenen standart dosya şablonuna uyulmalıdır."
+      ],
+      "examTip": "Proje Özetinin genellikle proje çalışması ve sonuçları netleştikten sonra (en fazla 150-250 kelimeyle tüm çalışmayı özetleyecek şekilde) yazıldığını unutma.",
+      "commonMistakes": [
+        "Proje dosyasına yalnızca devre şeması koyup amaç, özgünlük, maliyet ve test bulgularını yazmamak.",
+        "Toplantı tutanaklarını ve görev paylaşımını süreç sonunda uydurarak doldurmak."
+      ],
+      "realWorldExample": "Gelişmiş Güç Kaynağı projesinde ekip ilk haftadan itibaren standart şablonda kapak, amaç, 3 haftalık toplantı tutanağı ve görev dağılımını oluşturarak dosyayı adım adım büyütür.",
+      "textDiagram": "+----------------------------------------------------------+\n|           STANDART PROJE DOSYASI YAPISI                  |\n+----------------------------------------------------------+\n| 1. Kapak, Icindekiler, Tutanaklar                        |\n| 2. Amac, Konu, Ozgunluk, Yontem, Ozet, Gorev Paylasimi   |\n| 3. Zaman Cizelgesi, Malzeme Listesi (BOM), Maliyet       |\n| 4. CAD/Devre Cizimleri, Kodlar, Bulgular (Grafik), Test  |\n| 5. Degerlendirme, Ekler, APA Kaynakca                    |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Malzeme Listesi (BOM), Tedarik ve Maliyet Analizi",
+      "coreIdea": "Malzeme ve ekipman listesi (BOM) tüm bileşenlerin teknik özellik ve adetlerini içerir; maliyet analizi ise malzeme, işçilik, enerji ve sarf giderlerini hesaplayarak bütçe kontrolü sağlar.",
+      "detailedExplanation": "Proje hazırlığının en pratik adımlarından biri Malzeme ve Ekipman Listesi (BOM - Bill of Materials) çıkarılmasıdır. Bu listede direnç, kondansatör, entegre, röle, kablo, kutu, vida ve kullanılacak ölçü/montaj ekipmanlarının tam teknik kodu (ör. 10 kΩ 1/4 W %1, LM317T TO-220), adedi ve birim fiyatı yer alır. Maliyet Analizinde yalnızca elektronik malzemeler değil; PCB plaketi, eritme kimyasalı, lehim teli, kutu/mekanik parçalar ve gerekiyorsa nakliye/işçilik giderleri de toplanır, üzerine küçük bir yedek/fire payı (%10) eklenir. Malzemeler temin edildikten sonra montaja geçmeden önce mutlaka Sağlamlık Kontrolü yapılır: dirençler ohmmetreyle, diyot/transistör/MOSFET'ler diyot kademesiyle, sigorta ve butonlar buzzer ile test edilerek bozuk parçanın PCB'ye lehimlenmesi önlenir.",
+      "bulletPoints": [
+        "Malzeme listesinde bileşenin tam teknik değeri, kılıf tipi, adedi ve birim fiyatı yazılır.",
+        "Maliyet analizi proje fizibilitesini ve ticari/ekonomik değerini ortaya koyar.",
+        "Yedek parça ve sarf malzemeler (lehim, plaket, kablo) için %10 emniyet payı planlanmalıdır.",
+        "Temin edilen tüm elemanlar PCB'ye takılmadan önce multimetre ile sağlamlık testinden geçirilmelidir.",
+        "Kritik veya temini uzun süren parçalar (ör. özel sensör/LCD) ilk haftalarda sipariş edilmelidir."
+      ],
+      "examTip": "Satın alınan elektronik elemanların PCB'ye lehimlenmeden önce mutlaka multimetreyle sağlamlık ve değer kontrolünden geçirilmesi gerektiğini unutma!",
+      "commonMistakes": [
+        "Maliyet analizine kutu, adaptör, PCB plaketi ve sarf malzemeleri dâhil etmeyi unutmak.",
+        "10 kΩ yerine yanlışlıkla 10 Ω direnç lehimleyip devreyi yakmak (lehim öncesi ohmmetre kontrolü bunu önler)."
+      ],
+      "realWorldExample": "Gelişmiş güç kaynağı projesi için alınan LM317 regülatörü, 1000 µF 50 V kondansatör ve 10 kΩ dirençler poşetten çıkarılıp multimetreyle tek tek doğrulandıktan sonra montaj kutusuna ayrılır.",
+      "textDiagram": "  [Teknik Tasarim] -> [Malzeme Listesi (BOM)] -> [Maliyet Analizi]\n                                                        |\n  [Montaja Hazir] <--- [Multimetre Saglamlik Testi] <--- [Tedarik]"
+    },
+    {
+      "heading": "2D CAD Çizimleri, Algoritma, Akış Şeması ve Zaman Çizelgesi",
+      "coreIdea": "2D CAD yazılımları proje kutusu ve teknik resimleri ölçekli çizer; akış şemaları yazılım mantığını kurar; Gantt zaman çizelgesi ise iş paketlerinin süresini takip eder.",
+      "detailedExplanation": "Proje hazırlığında hem mekanik/elektriksel çizimler hem de zaman planlaması profesyonel araçlarla yapılır. 2D CAD (Bilgisayar Destekli Tasarım) yazılımlarında katmanlar (Layers), çizgi/daire/çokgen komutları, trim/offset/mirror düzenlemeleri, ölçülendirme ve antetli çıktı alma işlemleriyle proje kutusunun kesim ölçüleri ve tesisat/kumanda şemaları çizilir. Yazılım içeren mikrodenetleyici projelerinde ise kod yazmaya geçmeden önce sorunun çözüm adımlarını gösteren Algoritma ve geometrik sembollerle (Başla/Bitir elipsi, İşlem dikdörtgeni, Karar eşkenar dörtgeni, Giriş/Çıkış paralelkenarı) Akış Şeması oluşturulur. Proje Zaman Çizelgesi (Gantt Şeması) ise 12 veya 16 haftalık süreçte hangi iş paketinin (araştırma, çizim, malzeme temini, PCB, montaj, test, raporlama) hangi haftalarda ve kim tarafından yapılacağını yatay çubuklarla gösterir; çizelge kontrolü ile gecikmeler erken fark edilir.",
+      "bulletPoints": [
+        "2D CAD yazılımlarında ölçülü kesim planları, bloklar, tablolar ve antetli teknik resimler hazırlanır.",
+        "Akış şemasında elips Başla/Bitir, dikdörtgen İşlem, eşkenar dörtgen ise Karar (Evet/Hayır) adımıdır.",
+        "Zaman çizelgesi (Gantt) iş paketlerinin başlangıç-bitiş haftalarını ve paralelliğini gösterir.",
+        "Tablolama yazılımlarıyla (Excel vb.) deney verileri formüllerle işlenir ve grafiklere dönüştürülür.",
+        "Algoritma ve akış şeması yazılım hatalarını kodlama öncesinde ortadan kaldırır."
+      ],
+      "examTip": "Akış şeması temel sembollerini kesin bil: Elips = Başla/Bitir, Dikdörtgen = İşlem, Eşkenar Dörtgen = Karar/Koşul (Evet/Hayır), Paralelkenar = Giriş/Çıkış.",
+      "commonMistakes": [
+        "Kod yazmaya akış şeması ve algoritma kurmadan başlayıp karmaşık döngü hatalarında kaybolmak.",
+        "Zaman çizelgesinde malzeme temini bekleme süresini sıfır gün varsaymak."
+      ],
+      "realWorldExample": "Sıcaklık kontrollü fan projesinde önce akış şeması çizilir (Başla -> Sıcaklık Oku -> T > 30°C mi? -> Evet: Fanı Çalıştır / Hayır: Durdur), ardından 12 haftalık Gantt şeması hazırlanır.",
+      "textDiagram": "  [Basla] -> [Olcum Oku] -> < T > 30C mi? > --Evet--> [Fani Ac]\n                                  |\n                                Hayir --> [Fani Kapat]"
+    },
+    {
+      "heading": "APA Stili Kaynakça Yazımı ve Telif Hakları",
+      "coreIdea": "Projede yararlanılan kitap, makale ve web kaynakları intihalden kaçınmak için hem metin içinde hem de rapor sonundaki Kaynakça listesinde APA kurallarına göre gösterilmelidir.",
+      "detailedExplanation": "Bilimsel ve teknik raporlamada kullanılan her bilginin, tablonun ve görselin kaynağı açıkça belirtilmelidir. MEB Elektrik-Elektronik Projeler standardında kaynak gösterimi için APA (American Psychological Association) stili esas alınır. APA stilinde kaynaklar iki yerde gösterilir: 1) Metin İçi Atıf: Alıntı yapılan cümlenin veya paragrafın sonunda parantez içinde yazarın soyadı ve yayın yılı yazılır; örneğin (Yılmaz, 2022). Doğrudan kelime kelimesine alıntıda sayfa numarası da eklenir: (Yılmaz, 2022, s. 45). 2) Kaynakça Listesi: Raporun sonunda tüm kaynaklar yazar soyadına göre alfabetik sıralanır (Yazar Soyadı, Adının İlk Harfi. (Yıl). Eser Adı. Yayınevi / URL). Günümüzde kelime işlemci yazılımlarının 'Başvurular -> Kaynakları Yönet -> Kaynakça Ekle' araçlarıyla APA kaynakça otomatik ve hatasız biçimde oluşturulabilir. Telif hakkı saklı görsel veya yazılımlar izin veya uygun lisans çerçevesinde kullanılmalıdır.",
+      "bulletPoints": [
+        "APA stilinde metin içi atıf (Yazar Soyadı, Yıl) biçiminde verilir.",
+        "Kaynakça listesi rapor sonunda yazar soyadına göre alfabetik olarak sıralanır.",
+        "İnternet kaynaklarında yalnızca site ana adresi değil, tam sayfa başlığı, erişim tarihi ve URL yazılır.",
+        "Metin içinde atıf yapılan her kaynak Kaynakça listesinde de mutlaka bulunmalıdır.",
+        "Kelime işlemcilerin otomatik kaynakça aracı biçimlendirme hatalarını önler."
+      ],
+      "examTip": "APA metin içi gösterimin '(Soyad, Yıl)' formatında olduğunu ve rapor sonundaki Kaynakça listesinin 'yazar soyadına göre alfabetik' sıralandığını unutma!",
+      "commonMistakes": [
+        "Kaynakçaya yalnızca 'www.google.com' veya 'YouTube' yazmak (geçersizdir; tam yazar/başlık/URL ve erişim tarihi gerekir).",
+        "Metin içinde kullandığı kaynağa Kaynakça listesinde yer vermemek."
+      ],
+      "realWorldExample": "Projede MEB ders kitabından bir devre bilgisi kullanıldığında metin içine (MEB, 2020, s. 73) yazılır ve Kaynakça listesine kitabın tam künyesi alfabetik sırayla eklenir.",
+      "textDiagram": "+----------------------------------------------------------+\n|              APA STILI KAYNAKCA GOSTERIMI                |\n+----------------------------------------------------------+\n| Metin Ici  : ... hesaplanir (Demir, 2021, s. 42).        |\n| Kaynakca   : Demir, A. (2021). Elektronik Devreler.      |\n|              Ankara: Yayinevi. (Alfabetik Sira!)         |\n+----------------------------------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "BOM (Malzeme Listesi)",
+      "definition": "Projede kullanılacak tüm elektronik ve mekanik parçaların teknik özellik, adet ve fiyat bilgilerini içeren liste."
+    },
+    {
+      "term": "Zaman Çizelgesi (Gantt Şeması)",
+      "definition": "Proje iş paketlerinin başlangıç, bitiş ve sürelerini haftalık/günlük çubuklar hâlinde gösteren planlama tablosu."
+    },
+    {
+      "term": "Akış Şeması",
+      "definition": "Bir algoritmanın veya kontrol yazılımının çalışma adımlarını standart geometrik sembollerle gösteren diyagram."
+    },
+    {
+      "term": "APA Stili",
+      "definition": "Bilimsel ve teknik raporlarda metin içi atıf (Soyad, Yıl) ve kaynakça yazımını standartlaştıran uluslararası biçim."
+    },
+    {
+      "term": "Maliyet Analizi",
+      "definition": "Projenin ham madde, malzeme, sarf ve işçilik giderlerinin kalem kalem hesaplanarak toplam bütçenin çıkarılması."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Satın alınan elektronik devre elemanları PCB'ye lehimlenmeden önce neden multimetreyle test edilmelidir?",
+      "back": "Değer yanlışlığını (ör. 10 Ω vs 10 kΩ) ve üretim kaynaklı bozuk parçaları montaj öncesi yakalayıp devrenin zarar görmesini önlemek için.",
+      "hint": "Sağlamlık kontrolü",
+      "tag": "Malzeme"
+    },
+    {
+      "front": "Akış şemasında 'Karar / Koşul (Evet-Hayır)' ve 'Başla / Bitir' adımları hangi geometrik şekillerle gösterilir?",
+      "back": "Başla/Bitir: Elips; Karar/Koşul: Eşkenar dörtgen (baklava dilimi).",
+      "hint": "Elips vs Eşkenar dörtgen",
+      "tag": "Algoritma"
+    },
+    {
+      "front": "Proje zaman planlamasında iş paketlerinin haftalık sürelerini ve çakışmalarını gösteren tablo türü nedir?",
+      "back": "Zaman Çizelgesi (Gantt Şeması).",
+      "hint": "Yatay çubuklu takvim",
+      "tag": "Planlama"
+    },
+    {
+      "front": "APA stiline göre metin içi atıf nasıl yazılır ve rapor sonu Kaynakça nasıl sıralanır?",
+      "back": "Metin içi: (Yazar Soyadı, Yıl); Kaynakça listesi: Yazar soyadına göre alfabetik sıralanır.",
+      "hint": "Soyad + Yıl",
+      "tag": "Kaynakça"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Proje maliyet analizinde yalnızca aktif entegre ve sensör fiyatları hesaplanır; kutu, kablo ve lehim gibi sarf malzemeler dikkate alınmaz.",
+      "isTrue": false,
+      "explanation": "Gerçekçi maliyet analizinde PCB, kutu, kablo, lehim ve yedek/fire payı dâhil tüm kalemler hesaplanır."
+    },
+    {
+      "statement": "Akış şemasında koşul ve karar verme adımları eşkenar dörtgen sembolüyle gösterilir.",
+      "isTrue": true,
+      "explanation": "Eşkenar dörtgen Evet/Hayır veya Doğru/Yanlış dallanmalarını temsil eder."
+    },
+    {
+      "statement": "APA kaynakça listesi kaynakların internette bulunma sırasına göre numaralandırılır.",
+      "isTrue": false,
+      "explanation": "APA stilinde kaynakça listesi yazar soyadına göre alfabetik sırada düzenlenir."
+    },
+    {
+      "statement": "Proje ekibinin yaptığı toplantılar ve alınan kararlar proje dosyasındaki Tutanak bölümüne kaydedilir.",
+      "isTrue": true,
+      "explanation": "Toplantı tutanakları süreç takibini ve görev dağılımını belgeler."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Projedeki iş paketlerinin başlangıç ve bitiş haftalarını yatay çubuklarla gösteren plana ____ çizelgesi (Gantt) denir.",
+      "answer": "zaman",
+      "acceptableAnswers": [
+        "Zaman",
+        "iş"
+      ],
+      "hint": "Haftalık takvim planıdır.",
+      "explanation": "Zaman çizelgesi proje gecikmelerini önlemek için kullanılır."
+    },
+    {
+      "prompt": "Akış şemasında bir koşulun sorgulandığı karar adımı ____ dörtgen sembolüyle gösterilir.",
+      "answer": "eşkenar",
+      "acceptableAnswers": [
+        "Eşkenar"
+      ],
+      "hint": "Baklava dilimi şeklindedir.",
+      "explanation": "Eşkenar dörtgen içine yazılan koşula göre akış iki kola ayrılır."
+    },
+    {
+      "prompt": "APA stilinde metin içinde alıntı yapılan cümlenin sonuna parantez içinde yazarın soyadı ve ____ yazılır.",
+      "answer": "yılı",
+      "acceptableAnswers": [
+        "yıl",
+        "yayın yılı",
+        "Yıl"
+      ],
+      "hint": "(Yılmaz, 2022) örneğindeki gibi.",
+      "explanation": "APA metin içi atıf (Soyad, Yıl) formatındadır."
+    },
+    {
+      "prompt": "Temin edilen direnç, diyot ve kondansatör gibi malzemeler PCB'ye lehimlenmeden önce multimetre ile ____ kontrolünden geçirilir.",
+      "answer": "sağlamlık",
+      "acceptableAnswers": [
+        "Sağlamlık",
+        "değer"
+      ],
+      "hint": "Bozuk parça montajını önler.",
+      "explanation": "Montaj öncesi sağlamlık testi hata arama süresini kısaltır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "BOM Listesi",
+      "right": "Malzeme teknik kodu, adet ve fiyat tablosu",
+      "hint": "Tedarik planı"
+    },
+    {
+      "left": "Gantt Çizelgesi",
+      "right": "İş paketlerinin haftalık zaman planı",
+      "hint": "Takvim"
+    },
+    {
+      "left": "Eşkenar Dörtgen",
+      "right": "Akış şemasında karar/koşul adımı",
+      "hint": "Evet/Hayır"
+    },
+    {
+      "left": "2D CAD",
+      "right": "Ölçekli kutu ve teknik şema çizimi",
+      "hint": "Katman ve ölçü"
+    },
+    {
+      "left": "APA Stili",
+      "right": "(Soyad, Yıl) atıf ve alfabetik kaynakça",
+      "hint": "Bilimsel yazım"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Proje hazırlığı aşamasında satın alınan elektronik devre elemanlarının PCB'ye takılmadan önce multimetre ile test edilmesinin temel amacı nedir?",
+      "options": [
+        "Bozuk veya yanlış değerli bir elemanın lehimlenerek devreyi çalışmaz hâle getirmesini önlemek",
+        "Elemanların bacaklarını uzatmak",
+        "Maliyet analizini silmek",
+        "APA kaynakçayı kısaltmak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Lehim öncesi değer ve sağlamlık testi arızalı parçayı en başta eler."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi APA stiline uygun bir metin içi kaynak gösterimidir?",
+      "options": [
+        "(Kaya, 2021)",
+        "(www.internet.com - Ahmet)",
+        "[Sayfa 12, Kitap]",
+        "(Ahmet'in defteri)"
+      ],
+      "correctIndex": 0,
+      "explanation": "APA metin içi atıf yazarın soyadı ve yayın yılı (Soyad, Yıl) şeklinde yazılır."
+    },
+    {
+      "question": "Bir proje yazılımının akış şemasında 'Sensör değeri 500'den büyük mü?' sorusunun yer aldığı adım hangi geometrik sembolle çizilir?",
+      "options": [
+        "Elips",
+        "Dikdörtgen",
+        "Eşkenar dörtgen",
+        "Çember"
+      ],
+      "correctIndex": 2,
+      "explanation": "Karar ve karşılaştırma adımları akış şemasında eşkenar dörtgenle gösterilir."
+    },
+    {
+      "question": "Proje zaman çizelgesinin (Gantt şeması) proje ekibine sağladığı en önemli fayda nedir?",
+      "options": [
+        "Hangi görevin hangi haftada yapılacağını ve gecikme olup olmadığını net biçimde izlemek",
+        "PCB bakır yollarını kalınlaştırmak",
+        "Lehim sıcaklığını ayarlamak",
+        "Sunum arka planını boyamak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zaman çizelgesi ekip içi koordinasyonu ve teslim tarihine uyumu güvence altına alır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Proje hazırlık aşamasındaki teknik ve idari adımları doğru sıraya diziniz.",
+      "items": [
+        "Proje adı, amacı, özgünlüğü ve görev paylaşımını belirle.",
+        "2D CAD/devre çizimleri ile yazılım akış şemalarını oluştur.",
+        "Malzeme listesini (BOM) çıkar, maliyet analizini yap ve parçaları temin edip test et.",
+        "Zaman çizelgesine göre uygulama aşamasına geç ve toplantı tutanaklarını işle."
+      ],
+      "explanation": "Tanımlama -> Çizim/Algoritma -> BOM/Maliyet/Sağlamlık testi -> Takip sırası izlenir."
+    },
+    {
+      "prompt": "Rapor yazımında APA kaynak gösterme adımlarını sıralayınız.",
+      "items": [
+        "Araştırma sırasında okunan kitabın veya makalenin yazar, yıl, başlık ve URL bilgilerini kaydet.",
+        "Rapor metni içinde kullandığın bilginin sonuna (Soyad, Yıl) atfını ekle.",
+        "Rapor sonunda Kaynakça başlığı aç.",
+        "Tüm atıf yapılan kaynakları yazar soyadına göre alfabetik olarak listele."
+      ],
+      "explanation": "Künye kaydı -> Metin içi atıf -> Kaynakça başlığı -> Alfabetik sıralama yapılır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Sağlamlık Kontrolü Yapılmadan Lehimlenen Arızalı Regülatör",
+      "scenario": "Bir öğrenci grubu güç kaynağı projesi için aldığı malzemeleri hiç kontrol etmeden doğrudan PCB'ye lehimlemiştir. Devreye enerji verildiğinde çıkıştan 0 V alınmış ve arızayı bulmak için tüm kart üzerindeki 6 eleman tek tek sökülmek zorunda kalınmıştır.",
+      "question": "Bu zaman kaybı ve PCB yollarının zarar görmesi nasıl önlenebilirdi?",
+      "options": [
+        "Malzemeler lehimlenmeden önce multimetre ile değer ve sağlamlık kontrolünden geçirilmeliydi",
+        "Daha kalın lehim teli kullanılmalıydı",
+        "Gantt şeması renkli çizilmeliydi",
+        "Kaynakça sayısı artırılmalıydı"
+      ],
+      "correctIndex": 0,
+      "explanation": "Montaj öncesi basit bir multimetre testi bozuk diyot, yanlış direnç veya kısa devreli transistörü hemen ortaya çıkarır."
+    },
+    {
+      "title": "Kaynakçası Eksik Proje Raporu",
+      "scenario": "Bir ekip proje dosyasında internetten aldığı 3 farklı sensör tablosunu ve formülü metne eklemiş ancak ne metin içinde atıf yapmış ne de dosya sonuna kaynakça eklemiştir.",
+      "question": "Bu durum akademik ve mesleki değerlendirmede nasıl yorumlanır?",
+      "options": [
+        "İntihal (kaynak göstermeme) hatası olarak değerlendirilir; APA kurallarına göre metin içi atıf ve alfabetik kaynakça eklenmelidir",
+        "Dosya daha kısa olduğu için yüksek puan verilir",
+        "Maliyet analizi düşer",
+        "CAD çizimleri geçersiz olur"
+      ],
+      "correctIndex": 0,
+      "explanation": "Alıntılanan her tablo, görsel ve teknik bilgi mutlaka APA kurallarına uygun şekilde kaynak gösterilmelidir."
+    }
+  ]
+}

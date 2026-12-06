@@ -1,0 +1,405 @@
+{
+  "id": "11-elektrik-elektronik-endustriyel-elektronik-u3",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Endüstriyel Elektronik",
+  "subjectSlug": "endustriyel-elektronik",
+  "unitNumber": 3,
+  "title": "İşlemsel Yükselteç Devreleri",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Endüstriyel Elektronik 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/ENDÜSTRİYEL ELEKTRONİK-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "138-190",
+    "chapter": "3. Öğrenme Birimi: İşlemsel Yükselteç Devreleri"
+  },
+  "summaryCards": [
+    {
+      "heading": "İşlemsel Yükseltecin (Op-Amp) Özellikleri, İç Yapısı, LM741/LM324 ve Negatif Geri Besleme",
+      "coreIdea": "İşlemsel yükselteç (Op-Amp); yüksek giriş empedansı, düşük çıkış empedansı ve çok yüksek açık çevrim kazancına sahip çok katlı fark yükseltecidir; dışarıdan negatif geri besleme bağlanarak kararlı kazanç ve matematiksel işlemler elde edilir.",
+      "detailedExplanation": "İşlemsel yükselteçler (Operational Amplifier — Op-Amp); DC ve AC işaretlerinin yükseltilmesinde kullanılan, çok katlı, direkt kuplajlı, lineer ve yüksek kazançlı entegre devrelerdir. Tipik teknik özellikleri: açık çevrim gerilim kazancı 45.000–200.000 arası, giriş empedansı 0,3–2 MΩ (giriş akımı sıfıra yakın olduğundan önceki kaynağı yüklemez), çıkış empedansı 50–100 Ω, bant genişliği ~1 MHz ve çıkış akımı 10–100 mA düzeyindedir. İç yapı fonksiyonel olarak üç ana kattan oluşur: (1) Girişte iki sinyalin farkını alan Fark Yükselteci, (2) yüksek kazanç ile tampon/seviye kaydırma sağlayan Gerilim Yükselteci ve (3) düşük empedansla yükü süren Çıkış Yükselteci. En yaygın 8 bacaklı DIL-08 entegre olan LM741'de: 2 no.lu uç Eviren (–) giriş, 3 no.lu uç Evirmeyen (+) giriş, 6 no.lu uç Çıkış (Vç), 7 no.lu uç +Vb, 4 no.lu uç –Vb beslemesi, 1 ve 5 no.lu uçlar offset (dengesizlik) ayarı, 8 no.lu uç boştur. 14 bacaklı LM324 ise ortak +Vb (4) ve –Vb (11) beslemeli dört adet bağımsız op-amp barındırır. Op-amp'lar genellikle ±5 V ile ±18 V arası simetrik kaynakla (AC uygulamalarda tek kaynakla da) beslenir; çıkış gerilimi kazanç ne kadar büyük olursa olsun besleme gerilimini aşamaz (genellikle beslemenin ~1 V altında doyuma ulaşır, ör. ±12 V beslemede ±11 V). Geri beslemesiz çalışma 'açık çevrim', çıkıştan eviren girişe 180° faz farklı geri bildirim verilmesi ise 'negatif geri besleme (kapalı çevrim)' olarak adlandırılır; negatif geri besleme toplam kazancı düşürse de kararlı kazanç, geniş frekans tepkisi, yüksek doğrusallık, yüksek giriş empedansı, düşük çıkış empedansı ve düşük gürültü sağlar.",
+      "bulletPoints": [
+        "Op-amp temel nitelikleri: Yüksek giriş empedansı (0,3–2 MΩ), düşük çıkış empedansı (50–100 Ω) ve yüksek gerilim kazancı (45.000–200.000).",
+        "Üç iç blok katı: Fark Yükselteci (giriş) → Gerilim Yükselteci (kazanç) → Çıkış Yükselteci (düşük empedanslı çıkış).",
+        "LM741 bacak bağlantıları: 2 = Eviren (–), 3 = Evirmeyen (+), 6 = Çıkış, 7 = +Vb, 4 = –Vb, 1 ve 5 = Offset, 8 = Boş.",
+        "LM324 (DIL-14) kılıfında 4 adet op-amp bulunur (+Vb = 4, –Vb = 11); çıkış sinyali besleme geriliminin ~1 V altında doyuma ulaşır.",
+        "Negatif geri besleme: 180° faz farklı geri bildirimle kararlı kazanç, doğrusallık, daha az gürültü ve geniş bant genişliği sağlar."
+      ],
+      "examTip": "LM741 bacak numaralarını (2: –, 3: +, 4: –Vb, 6: Çıkış, 7: +Vb) ve op-amp'ın çıkış geriliminin hiçbir zaman besleme gerilimini aşamayacağını (doyum sınırı ≈ ±(Vb - 1 V)) mutlaka ezberle.",
+      "commonMistakes": [
+        "LM741'de 4 ve 7 no.lu besleme uçlarını ters bağlamak (entegreyi anında bozar).",
+        "Yüksek kazanç hesaplandığında (ör. 10 × 2 V = 20 V) ±12 V beslemeli devreden 20 V çıkış alınabileceğini sanmak (çıkış ~11 V'ta kırpılır/doyuma gider)."
+      ],
+      "realWorldExample": "±12 V simetrik kaynakla beslenen bir LM741 devresinde 2 Vpp giriş ve 10 kat kazanç kurulduğunda teorik 20 Vpp yerine çıkış yaklaşık ±11 V sınırında tepeleri kesilmiş (kırpılmış) sinüs dalgası olarak gözlenir.",
+      "textDiagram": "  LM741 (DIL-08) BACAK DİZİLİMİ              İÇ BLOK ŞEMASI\n        +---U---+\n  Offset|1     8| Boş            Vg1 (-) ---> +----------+   +-----------+   +---------+\n  (-) İn|2 741 7| +Vb                         |   Fark   |-->|  Gerilim  |-->|  Çıkış  |--> Vç\n  (+) İn|3     6| Çıkış (Vç)     Vg2 (+) ---> | Yükselt. |   | Yükselteç |   | Yükselt.|\n    -Vb |4     5| Offset                      +----------+   +-----------+   +---------+\n        +-------+"
+    },
+    {
+      "heading": "Eviren Yükselteç, Evirmeyen Yükselteç ve Gerilim İzleyici (Tampon)",
+      "coreIdea": "Eviren yükselteç sinyali 180° tersleyerek Av = –RF/R1 kazancıyla, evirmeyen yükselteç aynı fazda Av = 1 + RF/R1 kazancıyla yükseltir; gerilim izleyici ise K = 1 kazancıyla empedans uygunlaştırma (tampon) sağlar.",
+      "detailedExplanation": "İşlemsel yükselteçlerin en temel üç lineer yükselteç devresi negatif geri besleme direnç oranlarıyla belirlenir: (1) Eviren Yükselteç: Giriş sinyali (Vg) R1 giriş direnci üzerinden eviren (–) uca uygulanır, evirmeyen (+) uç şaseye bağlanır ve çıkıştan eviren girişe RF geri besleme direnci bağlanır. Giriş ile çıkış arasında 180° faz farkı (tersleme) vardır: Vç = –(RF / R1) × Vg ve Av = –RF / R1. Örneğin R1 = 10 kΩ, RF = 22 kΩ ve Vg = 1 Vpp için Vç = –(22/10) × 1 = –2,2 Vpp elde edilir; DC girişte +1 V uygulanırsa çıkış –2,2 V olur. (2) Evirmeyen Yükselteç: Giriş sinyali doğrudan evirmeyen (+) uca uygulanır; R1 şase ile eviren uç arasına, RF ise çıkış ile eviren uç arasına bağlanır. Giriş ve çıkış aynı fazdadır (0° faz farkı) ve kazancı daima 1'den büyüktür (aynı direnç değerlerinde eviren yükselteçten daima 1 fazladır): Vç = Vg × (1 + RF / R1) ve Av = 1 + RF / R1. Aynı örnekte (R1 = 10 kΩ, RF = 22 kΩ, Vg = 1 V) Vç = 1 × (1 + 22/10) = 3,2 V bulunur. (3) Gerilim İzleyici (Voltage Follower / Tampon): Evirmeyen yükseltecin RF = 0 (çıkış doğrudan 2 no.lu eviren uca kısa devre) ve R1 = ∞ özel hâlidir. Gerilim kazancı tam K = 1'dir (Vç = Vg) ve faz farkı yoktur. Çok yüksek giriş empedansı ve çok düşük çıkış empedansı sayesinde yüksek çıkış empedanslı bir kaynağı/sensörü düşük giriş empedanslı bir yüke sinyal genliği düşmeden bağlamak (empedans uygunlaştırma) amacıyla tampon kat olarak kullanılır.",
+      "bulletPoints": [
+        "Eviren yükselteç: Giriş (–) uca verilir, 180° faz farkı vardır; Av = –RF / R1, Vç = –(RF / R1) × Vg.",
+        "Evirmeyen yükselteç: Giriş (+) uca verilir, 0° faz farkı (aynı faz) vardır; Av = 1 + (RF / R1), kazanç her zaman > 1'dir.",
+        "Aynı RF ve R1 dirençleriyle evirmeyen yükselteç, eviren yükselteçten her zaman 1 birim daha yüksek kazanç verir.",
+        "Gerilim izleyici (tampon): Çıkış doğrudan eviren (–) girişe bağlanır; K = 1, Vç = Vg olup empedans uygunlaştırma sağlar.",
+        "Maksimum güç/sinyal aktarımı için kaynak çıkış empedansı ile yük giriş empedansı uyumlu olmalı; uyumsuzlukta gerilim izleyici araya konur."
+      ],
+      "examTip": "R1 = 10 kΩ, RF = 22 kΩ için: Eviren kazancı = –2,2 (Vç = –2,2 V), Evirmeyen kazancı = +3,2 (Vç = +3,2 V). '1 +' terimini evirmeyen devrede asla unutma!",
+      "commonMistakes": [
+        "Evirmeyen yükselteç formülünü yanlışlıkla RF / R1 olarak hesaplayıp +1 terimini unutmak.",
+        "Gerilim izleyicinin kazancı K = 1 olduğu için gereksiz olduğunu sanmak (asıl görevi gerilim yükseltmek değil, yüksek giriş/düşük çıkış empedansıyla tamponlama yapmaktır)."
+      ],
+      "realWorldExample": "Çıkış empedansı çok yüksek olan bir pH probu veya piezoelektrik sensör, düşük giriş empedanslı bir ADC modülüne doğrudan bağlandığında sinyal gerilimi çöker; araya bir LM741 gerilim izleyici (K = 1) konulduğunda sensörden neredeyse sıfır akım çekilerek gerilim kayıpsız aktarılır.",
+      "codeExample": "Temel Op-Amp Kazanç Formülleri:\n1) Eviren Yükselteç    : Av = -(RF / R1)       |  Vç = -(RF / R1) * Vg   (180° faz farkı)\n2) Evirmeyen Yükselteç : Av = 1 + (RF / R1)    |  Vç = (1 + RF / R1) * Vg (0° aynı faz)\n3) Gerilim İzleyici    : Av = 1                |  Vç = Vg                 (Tampon / Empedans uyumu)\n\nÖrnek (R1 = 10 kΩ, RF = 22 kΩ, Vg = 1 V):\n  Eviren    -> Vç = -(22 / 10) * 1 = -2,2 V\n  Evirmeyen -> Vç = (1 + 22 / 10) * 1 = +3,2 V"
+    },
+    {
+      "heading": "Karşılaştırıcı Devreler: Zener Referanslı, LDR, NTC ve Turn-On / Turn-Off",
+      "coreIdea": "Açık çevrimde (geri beslemesiz) çalışan op-amp iki girişini karşılaştırarak büyük olan girişin işaretinde doyum çıkış gerilimi üretir; LDR, NTC, PIR ve RC zaman gecikme (Turn-On/Turn-Off) devrelerinin temelini oluşturur.",
+      "detailedExplanation": "Karşılaştırıcı (komparatör) devrelerde geri besleme direnci bulunmadığından op-amp en yüksek açık çevrim kazancıyla çalışır ve çıkış gerilimi daima pozitif (+Vdoyum ≈ +11 V) ya da negatif (–Vdoyum ≈ –11 V) doyum seviyesindedir. Girişlerden birine sabit referans gerilimi (Vref — zener diyot veya potansiyometreli gerilim bölücü ile), diğerine ölçülen giriş gerilimi (Vg) uygulanır. Kural basittir: Evirmeyen (+) giriş gerilimi eviren (–) girişten büyükse çıkış pozitif (+Vdoyum), küçükse çıkış negatif (–Vdoyum), eşitse 0 V olur. Bu yapı A/D çeviricilerde, delta modülatörlerde ve sensör kontrol devrelerinde çok yaygındır: (1) Zener Referanslı Karşılaştırıcı (Temrin 41): 1N4728A 3,3 V zener ile eviren giriş Vref = 3,3 V'a sabitlenir; evirmeyen Vg < 3,3 V iken Vç ≈ –11 V (D2 yanar), Vg > 3,3 V iken Vç ≈ +11 V (D3 yanar). (2) LDR'li Işık Karşılaştırıcı (Temrin 42): Vref = 3 V eviren giriştedir; karanlıkta LDR direnci arttığından evirmeyen girişteki Vg > 3 V olur ve çıkış +11 V'a geçer; aydınlıkta LDR direnci düşer, Vg < 3 V olur ve çıkış –11 V'a döner. (3) NTC'li Sıcaklık Karşılaştırıcı (Temrin 43): Vref = 3 V evirmeyen giriştedir; oda sıcaklığında NTC ≈ 10 kΩ iken eviren giriş Vg ≈ 6 V > 3 V olduğundan çıkış negatiftir; NTC ısıtılınca direnci ve Vg gerilimi 3 V'un altına düşer ve çıkış pozitife geçer. (4) Turn-On (Zaman Gecikmeli Çalışan) ve Turn-Off (Zaman Gecikmeli Duran) Devreler (Temrin 44–45): Butona basıldığında C1 (1.000 µF) seri 100 Ω akım sınırlama direnci üzerinden ~12 V'a şarj olur; buton bırakıldığında R1 ve 1 MΩ potansiyometre üzerinden deşarj olurken Vg, Vref (~1 V) eşiğini geçtiği anda çıkış konum değiştirerek gecikmeli çalıştırma (Turn-On) veya gecikmeli durdurma (Turn-Off) sağlar.",
+      "bulletPoints": [
+        "Karşılaştırıcıda geri besleme yoktur (açık çevrim); V(+) > V(–) ise Vç ≈ +Vdoyum, V(+) < V(–) ise Vç ≈ –Vdoyum, V(+) = V(–) ise Vç = 0 V.",
+        "Sabit referans gerilimi (Vref) gerilim bölücü potansiyometre veya 3,3 V zener diyot (1N4728A) ile oluşturulur.",
+        "LDR'li karşılaştırıcıda karanlıkta LDR direnci artar; NTC'li karşılaştırıcıda ısıtıldığında NTC direnci azalır.",
+        "Turn-On ve Turn-Off zamanlayıcılarda gecikme süresini C1 kondansatörünün R1 + POT üzerinden deşarj süresi belirler.",
+        "Turn-On/Turn-Off devresinde butona basıldığında güç kaynağının kısa devre korumasına geçmemesi için C1/butona seri 100 Ω direnç bağlanır."
+      ],
+      "examTip": "Karşılaştırıcı sorularında tek altın kuralı uygula: '+' uçtaki gerilim '–' uçtan büyükse çıkış POZİTİF (+Vdoyum), '–' uçtaki büyükse çıkış NEGATİF (–Vdoyum) olur!",
+      "commonMistakes": [
+        "Karşılaştırıcı devrede negatif geri besleme varmış gibi RF/R1 kazanç hesabı yapmaya çalışmak (karşılaştırıcı açık çevrim çalışır, çıkış doyuma gider).",
+        "NTC ısıtıldığında direncinin arttığını sanmak (NTC negatif sıcaklık katsayılıdır; ısıtıldıkça direnci ve üzerine düşen gerilim DÜŞER)."
+      ],
+      "realWorldExample": "Bir sera havalandırma sisteminde NTC'li op-amp karşılaştırıcı kullanılır; ortam sıcaklığı yükselip NTC direnci ve eviren giriş gerilimi ayarlanan 3 V referansın altına indiğinde çıkış +11 V'a sıçrayarak transistör üzerinden fan rölesini çektirir.",
+      "textDiagram": "KARŞILAŞTIRICI ÇIKIŞ MANTIĞI (Açık Çevrim, ±12 V Besleme)\n\n  V(+) [Evirmeyen]  >  V(-) [Eviren]   ===>  Vç ≈ +11 V (+Vdoyum)\n  V(+) [Evirmeyen]  <  V(-) [Eviren]   ===>  Vç ≈ -11 V (-Vdoyum)\n  V(+) [Evirmeyen]  =  V(-) [Eviren]   ===>  Vç =   0 V\n\n  [Sensör / RC (Vg)] ---> (+) |\\ \n                              | >---> Vç (LED / Röle Sürücü TR)\n  [Zener / POT (Vref)] -> (-) |/"
+    },
+    {
+      "heading": "Çıkarıcı (Fark) Yükselteç ve Toplayıcı Yükselteç Devreleri",
+      "coreIdea": "Çıkarıcı devre aynı anda eviren ve evirmeyen yükselteç gibi çalışarak iki giriş geriliminin ağırlıklı farkını alırken; toplayıcı devre eviren girişe bağlı birden çok gerilimin ağırlıklı toplamını tersleyerek çıkışa aktarır.",
+      "detailedExplanation": "İşlemsel yükselteçler geri besleme direnç ağlarıyla doğrudan analog matematiksel işlemler (çıkarma ve toplama) gerçekleştirebilir: (1) Çıkarıcı (Fark) Devre (3.2.5): Vg1 sinyali R1 üzerinden eviren (–) girişe, Vg2 sinyali ise R2 ve R3 gerilim bölücüsü üzerinden evirmeyen (+) girişe uygulanır; RF çıkıştan eviren girişe bağlıdır. Süperpozisyon ilkesiyle genel çıkış gerilimi formülü: Vç = –(RF / R1)·Vg1 + (1 + RF / R1)·[R3 / (R2 + R3)]·Vg2 şeklindedir. Özel olarak RF/R1 = R3/R2 seçilirse denklem Vç = (RF / R1)·(Vg2 – Vg1) biçimine sadeleşir (tüm dirençler eşitse Vç = Vg2 – Vg1). Ders kitabındaki örnekte RF = 100 kΩ, R1 = 50 kΩ, R2 = 25 kΩ, R3 = 25 kΩ, Vg1 = 0,1 V ve Vg2 = 0,5 V için: Vç = –(100/50)·0,1 + (1 + 100/50)·(25/50)·0,5 = –0,2 + 3·0,25 = +0,55 V bulunur. Eviren giriş büyükse çıkış negatif, evirmeyen giriş büyükse çıkış pozitif olur. (2) Toplayıcı (Summing) Devre (3.2.6): Eviren yükseltecin girişine R1, R2, ..., Rn dirençleri üzerinden birden fazla Vg1, Vg2, ..., Vgn kaynağı paralel bağlanır (giriş sayısı istenildiği kadar artırılabilir). Çıkış gerilimi her girişin kendi kazancıyla çarpılıp toplanarak terslenmesine eşittir: Vç = –[(RF / R1)·Vg1 + (RF / R2)·Vg2 + ...]. Tüm giriş dirençleri RF'ye eşitse Vç = –(Vg1 + Vg2 + ...). Kitap örneğinde RF = 100 kΩ, R1 = 50 kΩ, R2 = 25 kΩ, Vg1 = 0,1 V, Vg2 = 0,5 V için: Vç = –[(100/50)·0,1 + (100/25)·0,5] = –(0,2 + 2,0) = –2,2 V hesaplanır. Toplayıcı devreler ses mikserlerinde, D/A çeviricilerde ve tek analog girişle çoklu buton okumada (Görsel 3.28.b: ağırlıklı dirençli buton grubu) yaygın olarak kullanılır.",
+      "bulletPoints": [
+        "Çıkarıcı devre genel formülü: Vç = –(RF/R1)·Vg1 + (1 + RF/R1)·[R3/(R2+R3)]·Vg2; R1=R2=R3=RF ise Vç = Vg2 – Vg1.",
+        "Çıkarıcı devrede karşılaştırıcıdan farklı olarak negatif geri besleme (RF) vardır; bu nedenle çıkış doğrusal fark değerini verir, hemen doyuma gitmez.",
+        "Toplayıcı devre eviren yapıdadır (180° faz farkı): Vç = –[(RF/R1)·Vg1 + (RF/R2)·Vg2 + ...].",
+        "Toplayıcı devrede giriş sayısı teorik olarak sınırsız artırılabilir; ancak toplam çıkış besleme geriliminin ~1 V altında sınırlanır.",
+        "Farklı direnç ağırlıklarına sahip toplayıcı devre, tek bir voltaj okumasıyla hangi butona basıldığını ayırt eden buton grubu ve DAC olarak kullanılabilir."
+      ],
+      "examTip": "Kitaptaki iki klasik sayısal örneği karşılaştır: Aynı direnç/girişlerle (RF=100k, R1=50k, R2=25k, Vg1=0,1V, Vg2=0,5V) Toplayıcıda Vç = –2,2 V, Çıkarıcıda (R3=25k) Vç = +0,55 V bulunur.",
+      "commonMistakes": [
+        "Toplayıcı devrede formülün başındaki eksi (–) işaretini unutup pozitif çıkış sonucu bulmak.",
+        "Çıkarıcı devrede R2 ve R3 dirençlerinin oluşturduğu gerilim bölücü oranını [R3/(R2+R3)] hesaba katmamak."
+      ],
+      "realWorldExample": "Bir ses mikserinde mikrofon (Vg1) ve müzik çalar (Vg2) sinyalleri ayrı giriş dirençleri üzerinden tek bir eviren toplayıcı op-amp'a verilerek birbirini etkilemeden tek çıkışta karıştırılır.",
+      "codeExample": "Çıkarıcı ve Toplayıcı Hesap Örnekleri (RF=100kΩ, R1=50kΩ, R2=25kΩ, Vg1=0,1V, Vg2=0,5V):\n\n1) Toplayıcı Devre:\n   Vç = -[(RF/R1)*Vg1 + (RF/R2)*Vg2]\n   Vç = -[(100/50)*0,1 + (100/25)*0,5] = -(0,2 + 2,0) = -2,2 V\n\n2) Çıkarıcı Devre (R3 = 25 kΩ):\n   Vç = -(RF/R1)*Vg1 + (1 + RF/R1) * (R3/(R2+R3)) * Vg2\n   Vç = -(2*0,1) + (1 + 2) * (25/50) * 0,5 = -0,2 + 0,75 = +0,55 V"
+    },
+    {
+      "heading": "Türev Alıcı, İntegral Alıcı ve Hassas Yarım Dalga Doğrultmaç Devreleri",
+      "coreIdea": "Op-amp geri besleme ağına kondansatör eklenerek üçgenden kare dalga üreten türev alıcı ve kareden üçgen dalga üreten integral alıcı; diyot eklenerek ise 0,7 V eşik geriliminin altındaki mV sinyalleri doğrultabilen hassas doğrultmaç yapılır.",
+      "detailedExplanation": "Dirençlerin yerine kondansatör veya diyot yerleştirilerek dinamik sinyal işleme devreleri elde edilir: (1) Türev Alıcı (Differentiator, 3.2.7): Eviren yükselteç girişine C1 kondansatörü seri, geri beslemeye RF direnci bağlanır (yüksek frekans kararlılığı için küçük R1 direnci eklenir). Giriş sinyalinin değişim hızını ölçer; üçgen dalga girişini çıkışta kare dalgaya dönüştürür (yükselen eğimde çıkış negatif, alçalan eğimde çıkış pozitif). Türev alma şartları: giriş frekansı f ≤ fc (kritik frekans) ve zaman sabitesi τ = RF·C1 giriş periyoduna eşit/yakın olmalıdır; bu şartlar sağlanmazsa devre normal eviren yükselteç (A = –RF/R1) gibi davranır. Yüksek frekanslarda C1 kısa devreye yaklaştığından kazanç artar. (2) İntegral Alıcı (Integrator, 3.2.8): Girişte R1 direnci, geri beslemede ise C1 kondansatörü (ve paralel yüksek değerli RF) bulunur. Girişteki kare dalgayı çıkışta üçgen dalgaya çevirir (kare dalganın yüksek seviyesinde çıkış doğrusal alçalır, düşük seviyesinde yükselir). İntegral alma şartları: f ≥ fc ve τ = R1·C1 giriş periyoduna eşit/yakın olmalıdır. Yüksek frekanslarda C1 kısa devre gibi davranarak kazancı azaltır (frekans düştükçe Xc = 1/(2πfC) arttığı için çıkış genliği artar). (3) Hassas Yarım Dalga Doğrultmaç (3.2.9): Tek başına silisyum diyot ~0,7 V eşik geriliminin altındaki AC sinyalleri doğrultamaz. Eviren op-amp geri besleme döngüsüne iki diyot (D1, D2 — ör. 1N4001) eklendiğinde op-amp'ın yüksek açık çevrim kazancı diyot eşik gerilimini telafi eder ve 0,1 Vpp (hatta mV) seviyesindeki sinyaller dahi hassas biçimde doğrultulur. Vg'nin pozitif alternansında A noktası negatif olur, D2 iletime geçip geri beslemeyi kapatır, D1 kesimde olduğundan Vç = 0 V olur; Vg'nin negatif alternansında A noktası pozitif olur, D1 iletime geçer ve RF üzerinden pozitif yarım dalga Vç'ye aktarılır (D1 ve D2 ters çevrilirse negatif alternanslar alınır).",
+      "bulletPoints": [
+        "Türev alıcı: Girişte seri C1, geri beslemede RF bulunur; ÜÇGEN dalgayı KARE dalgaya çevirir (f ≤ fc, τ = RF·C1).",
+        "İntegral alıcı: Girişte R1, geri beslemede C1 bulunur; KARE dalgayı ÜÇGEN dalgaya çevirir (f ≥ fc, τ = R1·C1).",
+        "Türev alıcıda yüksek frekansta kazanç artarken, integral alıcıda yüksek frekansta C1 kısa devreye yaklaştığından kazanç azalır.",
+        "Standart diyot 0,7 V eşiğinin altını doğrultamaz; op-amp'lı hassas doğrultmaç mV düzeyindeki sinyalleri bile doğrultabilir.",
+        "Hassas yarım dalga doğrultmaçta (R1 = RF = 10 kΩ) D1 ve D2'nin yönü ters çevrilerek pozitif yerine negatif alternans çıkışı elde edilebilir."
+      ],
+      "examTip": "Dalga şekli dönüşümlerini ve kondansatör yerini asla karıştırma: Türev alıcı (C girişte) -> Üçgenden Kareye; İntegral alıcı (C geri beslemede) -> Kareden Üçgene.",
+      "commonMistakes": [
+        "Türev alıcı ile integral alıcının kondansatör konumlarını (girişte mi, geri beslemede mi) ters çizmek.",
+        "Hassas doğrultmaçta diyotların hâlâ 0,7 V'luk bir sinyal kaybına yol açtığını düşünmek (geri besleme döngüsü içinde oldukları için 0,7 V kayıp op-amp tarafından kompanse edilir)."
+      ],
+      "realWorldExample": "Bir AC milivoltmetrede 50 mV'luk bir alternatif ölçüm sinyalini DC'ye çevirirken tek diyot hiç iletime geçmez; op-amp'lı hassas doğrultmaç kullanıldığında 50 mV'luk işaret eşik kaybı olmadan doğru biçimde doğrultularak ölçülebilir.",
+      "textDiagram": "TÜREV ALICI vs. İNTEGRAL ALICI KARŞILAŞTIRMASI\n\n  TÜREV ALICI (C1 Girişte)                 İNTEGRAL ALICI (C1 Geri Beslemede)\n              +---[ RF ]---+                            +---[ C1 || RF ]---+\n              |            |                            |                  |\n  Vg --[C1]---+--(-) |\\    |               Vg --[R1]----+--(-) |\\          |\n                     | >---+-- Vç                              | >---------+-- Vç\n             GND-(+) |/                                GND-(+) |/\n  Giriş: Üçgen /\\/\\ -> Çıkış: Kare _|-|_    Giriş: Kare _|-|_ -> Çıkış: Üçgen /\\/\\"
+    },
+    {
+      "heading": "Enstrümantasyon Yükselteçleri (CMRR) ve Schmitt Trigger (Histerezis) Devresi",
+      "coreIdea": "Enstrümantasyon yükselteci yüksek giriş empedansı ve yüksek ortak mod bastırma oranı (CMRR) ile gürültülü ortamdaki küçük sensör sinyallerini yükseltir; Schmitt Trigger ise pozitif geri beslemeli çift eşikli yapısıyla sinüs/parazitli sinyalleri temiz kare dalgaya çevirir.",
+      "detailedExplanation": "Endüstriyel ölçme ve dijital arayüzlerde iki özel op-amp mimarisi kritik görev üstlenir: (1) Enstrümantasyon Yükselteci (3.2.10): Biyomedikal (EKG/EEG) ve endüstriyel sensör (load cell, termokupl, strain gauge) uygulamalarında mikrovolt/milivolt düzeyindeki fark sinyallerini ortam gürültüsünden arındırarak yükseltmek için tasarlanmış, çok yüksek giriş empedanslı ve düşük çıkış empedanslı hassas fark yükseltecidir. Üç temel tasarım modeli vardır: (a) Yüksek Giriş Empedanslı (2 op-amp): Vç = (R1/R2 + R3/R4)·(Vg2 – Vg1), (b) Yüksek Giriş Voltajlı (2 eviren op-amp): Vç = Vg1 – Vg2 ve (c) En yaygın olan Yüksek Ortak Mod Bastırma Oranlı (CMRR — Common-Mode Rejection Ratio, 3 op-amp, LM324): Girişte iki evirmeyen tampon yükselteç ve çıkışta bir fark yükselteci bulunur. CMRR, her iki girişe aynı anda binen ortak mod parazit/şebeke gürültüsünü bastırma yeteneğidir ve birimi desibeldir (dB). 3 op-amp'lı devrede kazanç tek bir kazanç potansiyometresi (POT3) ile ayarlanır ve kazanç POT3 direnciyle ters orantılıdır. (2) Op-Amp'lı Schmitt Trigger Devresi (3.2.11): Diğer lineer devrelerden farklı olarak çıkıştan evirmeyen (+) girişe R1 ve R2 dirençleriyle POZİTİF GERİ BESLEME uygulanır; giriş sinyali eviren (–) uca verilir. Pozitif geri besleme devrede iki ayrı tetikleme eşiği oluşturur: Üst eşik gerilimi Vüst = +Vdoyum · [R1 / (R1 + R2)] ve Alt eşik gerilimi Valt = –Vdoyum · [R1 / (R1 + R2)]. Bu iki eşik arasındaki banda 'histerezis aralığı' denir. Schmitt Trigger, analog sinüs veya gürültülü/arklı buton sinyallerini kesin geçişli temiz dijital kare dalgaya çevirerek yanlış tetiklemeleri ve kontak arkı parazitlerini önler.",
+      "bulletPoints": [
+        "Enstrümantasyon yükselteçleri yüksek giriş empedansı, kararlı yüksek kazanç ve yüksek CMRR (dB) özellikleri nedeniyle sensör ve biyomedikal devrelerde kullanılır.",
+        "CMRR (Common-Mode Rejection Ratio), her iki girişe ortak uygulanan parazit/gürültü sinyalini reddetme oranıdır ve birimi dB'dir.",
+        "3 op-amp'lı CMRR enstrümantasyon devresi 2 evirmeyen giriş katı + 1 fark yükselteç katından oluşur; kazanç POT3 direnciyle ters orantılıdır.",
+        "Schmitt Trigger devresinde POZİTİF geri besleme (çıkıştan + girişe) bulunur; analog/gürültülü sinyali dijital kare dalgaya çevirir.",
+        "Schmitt Trigger histerezis eşikleri: Vüst = +Vdoyum·[R1/(R1+R2)] ve Valt = –Vdoyum·[R1/(R1+R2)]; buton arkı parazitlerini bastırır."
+      ],
+      "examTip": "Schmitt Trigger devresini diğerlerinden ayıran en temel özellik POZİTİF geri besleme (R1-R2'nin '+' uca bağlı olması) ve çift eşik (Vüst, Valt) sayesinde histerezis sağlamasıdır.",
+      "commonMistakes": [
+        "Schmitt Trigger devresinde negatif geri besleme olduğunu sanmak (pozitif geri besleme kullanılır; aksi hâlde histerezis oluşmaz).",
+        "3 op-amp'lı enstrümantasyon yükselteçte POT3 direnci arttıkça kazancın da arttığını sanmak (kazanç POT3 ile ters orantılıdır; POT3 küçüldükçe kazanç artar)."
+      ],
+      "realWorldExample": "±12 V beslemeli (Vdoyum ≈ 11 V) bir Schmitt Trigger devresinde R1 = 10 kΩ ve R2 = 100 kΩ seçilirse Vüst = +11 × (10/110) = +1 V, Valt = –1 V olur; girişteki ±0,5 V parazit dalgalanmaları çıkışı yanlışlıkla tetikleyemez.",
+      "codeExample": "Enstrümantasyon ve Schmitt Trigger Formülleri:\n1) 2 Op-Amp Yüksek Empedanslı Enstrümantasyon:\n   Vç = [(R1 / R2) + (R3 / R4)] * (Vg2 - Vg1)\n\n2) Schmitt Trigger Eşik Gerilimleri (Pozitif Geri Besleme):\n   Vüst = +Vdoyum * [R1 / (R1 + R2)]\n   Valt = -Vdoyum * [R1 / (R1 + R2)]\n   Histerezis Bandı (VH) = Vüst - Valt\n   Örnek (Vdoyum = 11 V, R1 = 10 kΩ, R2 = 100 kΩ):\n   Vüst = +1,0 V | Valt = -1,0 V | VH = 2,0 V"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "İşlemsel Yükselteç (Op-Amp)",
+      "definition": "Yüksek giriş empedansı, düşük çıkış empedansı ve çok yüksek açık çevrim kazancına sahip, DC ve AC sinyallerle yükseltme ile matematiksel işlemler yapabilen çok katlı fark yükselteci entegresidir.",
+      "note": "LM741 (tekli) ve LM324 (dörtlü) en yaygın modellerdir."
+    },
+    {
+      "term": "Negatif Geri Besleme",
+      "definition": "Çıkış sinyalinin bir kısmının 180° faz farkıyla eviren (–) girişe geri verilmesiyle kazancı kararlı kılan, doğrusallığı artıran ve gürültüyü azaltan kapalı çevrim bağlantısıdır."
+    },
+    {
+      "term": "Gerilim İzleyici (Tampon)",
+      "definition": "Çıkışı doğrudan eviren girişe bağlanmış, kazancı K = 1 olan ve yüksek çıkış empedanslı devreleri düşük giriş empedanslı yüklere kayıpsız bağlayan evirmeyen yükselteçtir."
+    },
+    {
+      "term": "Karşılaştırıcı (Komparatör)",
+      "definition": "Açık çevrimde (geri beslemesiz) çalışarak iki giriş gerilimini kıyaslayan ve büyük olan girişin işaretinde doyum çıkış gerilimi üreten op-amp devresidir."
+    },
+    {
+      "term": "Türev Alıcı ve İntegral Alıcı",
+      "definition": "Girişinde kondansatör bulunarak üçgen dalgayı kare dalgaya çeviren devre türev alıcı; geri beslemesinde kondansatör bulunarak kare dalgayı üçgen dalgaya çeviren devre integral alıcıdır."
+    },
+    {
+      "term": "Hassas Doğrultmaç",
+      "definition": "Diyotları op-amp geri besleme döngüsü içine alarak 0,7 V diyot eşik geriliminin altındaki (mV seviyesi) AC işaretleri kayıpsız doğrultabilen devredir."
+    },
+    {
+      "term": "CMRR (Ortak Mod Bastırma Oranı)",
+      "definition": "İşlemsel veya enstrümantasyon yükseltecinin her iki girişine ortak binen gürültü/parazit sinyalini reddetme yeteneğidir; birimi desibel (dB) cinsinden ifade edilir."
+    },
+    {
+      "term": "Schmitt Trigger ve Histerezis",
+      "definition": "Pozitif geri besleme ile üst (Vüst) ve alt (Valt) olmak üzere iki eşik gerilimi oluşturan, gürültülü/analog sinyalleri temiz dijital kare dalgaya çeviren karşılaştırıcı devresidir."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "LM741 (DIL-08) op-amp entegresinin 2, 3, 4, 6 ve 7 numaralı uçlarının görevleri nelerdir?",
+      "back": "2: Eviren giriş (–), 3: Evirmeyen giriş (+), 4: –Vb besleme, 6: Çıkış (Vç), 7: +Vb besleme (1 ve 5 offset, 8 boş).",
+      "hint": "Girişler sol tarafta (2-3), çıkış sağda (6).",
+      "tag": "LM741"
+    },
+    {
+      "front": "R1 = 10 kΩ, RF = 22 kΩ ve Vg = 1 V iken eviren ve evirmeyen yükselteç çıkış gerilimleri kaç Volttur?",
+      "back": "Eviren: Vç = –(22/10)×1 = –2,2 V; Evirmeyen: Vç = (1 + 22/10)×1 = +3,2 V.",
+      "hint": "Evirmeyen kazancı her zaman evirenden 1 fazladır.",
+      "tag": "Kazanç Hesabı"
+    },
+    {
+      "front": "Gerilim izleyici devresinin kazancı kaçtır ve neden kullanılır?",
+      "back": "Kazancı K = 1'dir (Vç = Vg). Yüksek çıkış empedanslı bir devreyi düşük giriş empedanslı bir devreye sinyal kaybı olmadan bağlamak (empedans uygunlaştırma / tampon) için kullanılır.",
+      "hint": "RF = 0, çıkış doğrudan 2 no.lu uca bağlıdır.",
+      "tag": "Tampon Devre"
+    },
+    {
+      "front": "Eviren toplayıcı devrede RF = 100 kΩ, R1 = 50 kΩ, R2 = 25 kΩ, Vg1 = 0,1 V ve Vg2 = 0,5 V ise Vç kaç Volttur?",
+      "back": "Vç = –[(100/50)×0,1 + (100/25)×0,5] = –(0,2 + 2,0) = –2,2 V.",
+      "hint": "Vç = –[(RF/R1)·Vg1 + (RF/R2)·Vg2].",
+      "tag": "Toplayıcı"
+    },
+    {
+      "front": "Türev alıcı ve integral alıcı devrelerin giriş-çıkış dalga şekli dönüşümleri nelerdir?",
+      "back": "Türev alıcı (C girişte): Üçgen dalga → Kare dalga. İntegral alıcı (C geri beslemede): Kare dalga → Üçgen dalga.",
+      "hint": "İki devre birbirinin matematiksel tersidir.",
+      "tag": "Dalga Şekli"
+    },
+    {
+      "front": "Tek diyot yerine neden op-amp'lı hassas doğrultmaç devresi kullanılır?",
+      "back": "Tek diyot ~0,7 V eşik geriliminin altındaki AC sinyalleri doğrultamaz; op-amp'lı hassas doğrultmaç ise mV düzeyindeki sinyalleri bile eşik kaybı olmadan doğrultur.",
+      "hint": "Silisyum diyodun iletim eşiği 0,7 V'tur.",
+      "tag": "Doğrultmaç"
+    },
+    {
+      "front": "Schmitt Trigger devresinde hangi geri besleme türü kullanılır ve eşik gerilimleri nasıl hesaplanır?",
+      "back": "Pozitif geri besleme kullanılır. Vüst = +Vdoyum·[R1/(R1+R2)] ve Valt = –Vdoyum·[R1/(R1+R2)].",
+      "hint": "İki eşik arası histerezis bandını oluşturur.",
+      "tag": "Schmitt Trigger"
+    },
+    {
+      "front": "Enstrümantasyon yükselteçlerinde CMRR neyi ifade eder ve birimi nedir?",
+      "back": "Ortak Mod Bastırma Oranı (Common-Mode Rejection Ratio); her iki girişe aynı anda uygulanan ortak mod parazit sinyalini reddetme oranıdır ve birimi dB'dir.",
+      "hint": "Gürültü bağışıklığı ölçütüdür.",
+      "tag": "Enstrümantasyon"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "İşlemsel yükselteçlerin giriş empedansı çok yüksek (0,3–2 MΩ), çıkış empedansı ise düşüktür (50–100 Ω).",
+      "isTrue": true,
+      "explanation": "Yüksek giriş empedansı önceki devreyi yüklemez, düşük çıkış empedansı ise sonraki yükü kolayca sürmeyi sağlar."
+    },
+    {
+      "statement": "Aynı R1 ve RF direnç değerleri kullanıldığında evirmeyen yükseltecin gerilim kazancı, eviren yükseltecin kazanç büyüklüğünden daima 1 fazladır.",
+      "isTrue": true,
+      "explanation": "Eviren kazanç |Av| = RF/R1 iken, evirmeyen kazanç Av = 1 + RF/R1 olduğundan daima 1 fazladır ve her zaman 1'den büyüktür."
+    },
+    {
+      "statement": "Op-amp'lı bir yükselteç devresinde geri besleme direnci yeterince büyütülürse çıkış gerilimi besleme geriliminin iki katına kadar çıkarılabilir.",
+      "isTrue": false,
+      "explanation": "Kazanç ne kadar büyük hesaplanırsa hesaplansın çıkış gerilimi besleme gerilimini geçemez (beslemenin ~1 V altında doyuma ulaşır)."
+    },
+    {
+      "statement": "İntegral alıcı devrede girişe uygulanan kare dalga sinyali çıkışta üçgen dalgaya dönüşür ve yüksek frekanslarda kazanç azalır.",
+      "isTrue": true,
+      "explanation": "Geri beslemedeki C1 kondansatörü yüksek frekanslarda düşük reaktans (kısa devreye yakın) gösterdiği için integral alıcının kazancı frekans arttıkça azalır."
+    },
+    {
+      "statement": "Schmitt Trigger devresi negatif geri besleme kullanılarak yapılır ve çıkışında sinüsoidal analog sinyal üretir.",
+      "isTrue": false,
+      "explanation": "Schmitt Trigger pozitif geri besleme ile çalışır ve girişindeki analog/gürültülü sinyali çıkışında dijital kare dalgaya çevirir."
+    },
+    {
+      "statement": "LM324 entegresi tek bir DIL-14 kılıf içinde ortak beslemeli dört adet işlemsel yükselteç barındırır.",
+      "isTrue": true,
+      "explanation": "LM324 dörtlü op-amp entegresidir; 4 no.lu uç +Vb, 11 no.lu uç –Vb olmak üzere besleme uçları ortak, giriş-çıkış uçları bağımsızdır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "İşlemsel yükselteç iç yapısında girişteki ilk kat, iki giriş sinyalinin farkını alan ____ yükseltecidir.",
+      "answer": "fark",
+      "acceptableAnswers": ["fark", "Fark", "fark yükselteci"],
+      "hint": "Üç katın birincisidir (Fark -> Gerilim -> Çıkış).",
+      "explanation": "Op-amp girişinde fark yükselteci, ortada gerilim yükselteci, sonda çıkış yükselteci yer alır."
+    },
+    {
+      "prompt": "Kazancı 1 olan ve yüksek çıkış empedanslı bir devreyi düşük giriş empedanslı yüke uyumlu bağlamak için kullanılan tampon devreye ____ denir.",
+      "answer": "gerilim izleyici",
+      "acceptableAnswers": ["gerilim izleyici", "Gerilim izleyici", "voltage follower"],
+      "hint": "Çıkışı giriş gerilimini birebir takip eder.",
+      "explanation": "Gerilim izleyici (K = 1) empedans uygunlaştırmak için kullanılan tampon devredir."
+    },
+    {
+      "prompt": "Girişine uygulanan üçgen dalga sinyalini çıkışında kare dalga sinyaline dönüştüren eviren op-amp devresine ____ devre denir.",
+      "answer": "türev alıcı",
+      "acceptableAnswers": ["türev alıcı", "Türev alıcı", "diferansiyel alıcı"],
+      "hint": "C1 kondansatörü girişe seri bağlanır.",
+      "explanation": "Türev alıcı devre girişteki eğimin (üçgen dalganın) türevini alarak kare dalga üretir."
+    },
+    {
+      "prompt": "Silisyum diyodun ~0,7 V eşik geriliminin altındaki mV seviyesindeki AC sinyalleri doğrultabilmek için ____ devresi kullanılır.",
+      "answer": "işlemsel yükselteçli doğrultmaç",
+      "acceptableAnswers": ["işlemsel yükselteçli doğrultmaç", "hassas doğrultmaç", "hassas yarım dalga doğrultmaç", "op-amp doğrultmaç"],
+      "hint": "Op-amp geri beslemesi içine diyotların konduğu devre.",
+      "explanation": "Op-amp'lı hassas doğrultmaç, diyodun 0,7 V eşik gerilimini telafi ederek mV sinyalleri doğrultur."
+    },
+    {
+      "prompt": "Enstrümantasyon yükselteçlerinde her iki girişe ortak uygulanan parazit sinyalini reddetme oranının kısaltması ____ olup birimi dB'dir.",
+      "answer": "CMRR",
+      "acceptableAnswers": ["CMRR", "cmrr", "ortak mod bastırma oranı"],
+      "hint": "Common-Mode Rejection Ratio kısaltması.",
+      "explanation": "CMRR (Common-Mode Rejection Ratio), ortak mod sinyalleri bastırma oranıdır."
+    },
+    {
+      "prompt": "Pozitif geri besleme ile üst ve alt eşik gerilimleri oluşturarak buton arkı parazitlerini bastıran ve kare dalga üreten devreye ____ denir.",
+      "answer": "Schmitt Trigger",
+      "acceptableAnswers": ["Schmitt Trigger", "schmitt trigger", "Schmitt tetikleyici"],
+      "hint": "Histerezis aralığına sahip tetikleme devresi.",
+      "explanation": "Schmitt Trigger pozitif geri beslemeyle çift eşikli histerezis sağlar."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "Eviren yükselteç", "right": "Av = –RF / R1 (180° faz farkı)", "hint": "Giriş (–) uçta" },
+    { "left": "Evirmeyen yükselteç", "right": "Av = 1 + (RF / R1) (aynı faz)", "hint": "Giriş (+) uçta" },
+    { "left": "Gerilim izleyici", "right": "K = 1, empedans uygunlaştırma (tampon)", "hint": "RF = 0" },
+    { "left": "Türev alıcı", "right": "C1 girişte; üçgen dalga → kare dalga", "hint": "f ≤ fc" },
+    { "left": "İntegral alıcı", "right": "C1 geri beslemede; kare dalga → üçgen dalga", "hint": "f ≥ fc" },
+    { "left": "Schmitt Trigger", "right": "Pozitif geri besleme, Vüst / Valt histerezis", "hint": "Parazit bastırma" }
+  ],
+  "quickCheck": [
+    {
+      "question": "R1 = 10 kΩ, RF = 33 kΩ dirençleriyle kurulan bir EVİREN yükseltecin girişine Vg = 1 V DC uygulandığında çıkış gerilimi Vç kaç Volttur? (Besleme ±12 V)",
+      "options": ["+3,3 V", "–3,3 V", "+4,3 V", "–4,3 V"],
+      "correctIndex": 1,
+      "explanation": "Eviren yükselteçte Vç = –(RF / R1) × Vg = –(33 / 10) × 1 = –3,3 V olur."
+    },
+    {
+      "question": "R1 = 10 kΩ, RF = 47 kΩ dirençleriyle kurulan bir EVİRMEYEN yükseltecin girişine Vg = 2 V DC uygulandığında çıkış gerilimi Vç kaç Volttur? (Besleme ±12 V)",
+      "options": ["–9,4 V", "+9,4 V", "+11,4 V", "+22,0 V"],
+      "correctIndex": 2,
+      "explanation": "Evirmeyen yükselteçte Vç = (1 + RF / R1) × Vg = (1 + 47/10) × 2 = 5,7 × 2 = +11,4 V (doyum sınırına yakın ama ±12 V içinde)."
+    },
+    {
+      "question": "±12 V beslemeli bir evirmeyen yükselteçte R1 = 10 kΩ, RF = 100 kΩ iken Vg = 2 Vpp AC sinyal uygulandığında çıkışta neden kırpılmış sinüs dalgası görülür?",
+      "options": [
+        "Giriş empedansı sıfıra düştüğü için",
+        "Teorik çıkış 11 × 2 = 22 Vpp iken çıkış besleme geriliminin ~1 V altında (±11 V) doyuma ulaştığı için",
+        "RF = 100 kΩ olduğunda devre integral alıcıya dönüştüğü için",
+        "LM741 sadece DC sinyalleri yükselttiği için"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kazanç Av = 1 + 100/10 = 11'dir. Çıkış hiçbir zaman besleme gerilimini aşamaz; ±12 V beslemede yaklaşık ±11 V'ta kırpılma (doyum) oluşur."
+    },
+    {
+      "question": "LM741 entegresinde eviren giriş, evirmeyen giriş ve çıkış uçları sırasıyla hangi bacak numaralarıdır?",
+      "options": ["1 – 2 – 3", "2 – 3 – 6", "3 – 2 – 7", "4 – 7 – 6"],
+      "correctIndex": 1,
+      "explanation": "LM741'de 2 = Eviren (–), 3 = Evirmeyen (+), 6 = Çıkış, 4 = –Vb ve 7 = +Vb'dir."
+    },
+    {
+      "question": "Bir eviren toplayıcı devrede RF = 10 kΩ, R1 = 10 kΩ, R2 = 10 kΩ olup Vg1 = 2 V ve Vg2 = 3 V uygulandığında Vç çıkış gerilimi kaç Volttur?",
+      "options": ["+5 V", "–5 V", "+1 V", "–1 V"],
+      "correctIndex": 1,
+      "explanation": "Vç = –[(10/10)×2 + (10/10)×3] = –(2 + 3) = –5 V."
+    },
+    {
+      "question": "Yüksek giriş empedanslı 2 op-amp'lı enstrümantasyon yükselteçte R1 = 100 kΩ, R2 = 10 kΩ, R3 = 10 kΩ, R4 = 100 kΩ (K = R1/R2 + R3/R4 = 10,1) olup Vg2 = 1 V, Vg1 = 0,8 V ise Vç yaklaşık kaç Volttur?",
+      "options": ["0,20 V", "1,01 V", "2,02 V", "10,10 V"],
+      "correctIndex": 2,
+      "explanation": "Vç = [(R1/R2) + (R3/R4)] × (Vg2 – Vg1) = (10 + 0,1) × (1 – 0,8) = 10,1 × 0,2 = 2,02 V."
+    },
+    {
+      "question": "±12 V beslemeli (Vdoyum = 11 V) bir Schmitt Trigger devresinde R1 = 10 kΩ ve R2 = 100 kΩ olduğuna göre üst ve alt eşik gerilimleri (Vüst / Valt) nedir?",
+      "options": ["+11 V / –11 V", "+5,5 V / –5,5 V", "+1,0 V / –1,0 V", "+0,1 V / –0,1 V"],
+      "correctIndex": 2,
+      "explanation": "Vüst = +Vdoyum × [R1 / (R1 + R2)] = +11 × (10 / 110) = +1,0 V; Valt = –1,0 V."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "İşlemsel yükselteçli Turn-On (Zaman Gecikmeli Çalışan) devrede butona basılıp bırakıldığında gerçekleşen olayları doğru sıraya diziniz.",
+      "items": [
+        "Enerji verildiğinde Vref (~1 V) > Vg (0 V) olduğundan çıkış pozitif ve D1 LED'i yanık durumdadır",
+        "B butonuna basıldığında C1 kondansatörü 100 Ω akım sınırlama direnci üzerinden ~12 V'a şarj olur",
+        "Eviren girişteki Vg > Vref olduğundan karşılaştırıcı çıkışı negatife döner, D1 söner ve D2 yanar",
+        "Butondan el çekildiğinde C1 kondansatörü R1 ve potansiyometre üzerinden zamanla deşarj olur",
+        "Vg gerilimi Vref (~1 V) değerinin altına indiğinde çıkış tekrar pozitif olur ve D1 yanar"
+      ],
+      "explanation": "RC deşarj eğrisinin Vref eşiğini aşağı doğru kesme anı gecikme süresini belirler."
+    },
+    {
+      "prompt": "3 op-amp'lı yüksek CMRR enstrümantasyon yükselteçte bir sensör fark sinyalinin işlenme sırasını diziniz.",
+      "items": [
+        "Vg1 ve Vg2 sensör uçları ilk iki op-amp'ın (U1:A ve U1:B) yüksek empedanslı evirmeyen (+) girişlerine uygulanır",
+        "İlk iki evirmeyen kat arasındaki ortak kazanç potansiyometresi (POT3) fark sinyalini yükseltir",
+        "Yükseltilmiş sinyaller 3. op-amp'tan (U1:C) oluşan fark yükselteci katına aktarılır",
+        "Fark yükselteci katı her iki hatta ortak binen parazit gürültüyü (ortak mod) bastırır",
+        "Çıkışta (Vç) gürültüden arındırılmış, yüksek kazançlı net fark gerilimi elde edilir"
+      ],
+      "explanation": "İki evirmeyen tampon katı yüksek giriş empedansı, üçüncü fark katı ise yüksek CMRR sağlar."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "NTC Karşılaştırıcıda Ters Çalışma Sorunu ve Düzeltilmesi",
+      "scenario": "Bir ısıtma kazanı emniyet devresinde (Temrin 43) 10 kΩ NTC ile LM741 karşılaştırıcı kurulmuştur. Referans Vref = 3 V evirmeyen (+) girişe, NTC gerilim bölücüsü ise eviren (–) girişe bağlanmıştır. Oda sıcaklığında NTC ≈ 10 kΩ olup Vg ≈ 6 V'tur. Teknisyen, sıcaklık tehlikeli düzeye çıkınca fanı çalıştıracak çıkışın +11 V olmasını istemekte; ancak bir öğrenci yanlışlıkla NTC'yi ısıtınca çıkışın negatif olacağını düşünmektedir.",
+      "question": "Bu devrede NTC ısıtıldığında gerçekte ne olur ve istenen çalışma sağlanır mı?",
+      "options": [
+        "NTC ısıtıldıkça direnci ve eviren girişteki Vg gerilimi düşer; Vg < 3 V olduğunda V(+) > V(–) olduğu için çıkış +11 V'a geçer ve fanı çalıştırır",
+        "NTC ısıtıldıkça direnci artar, Vg = 12 V olur ve çıkış –11 V'ta kalır",
+        "NTC ısıtıldıkça çıkış 0 V'ta sabitlenir ve fan hiç çalışmaz",
+        "Karşılaştırıcı devresi sıcaklık ölçemez; mutlaka türev alıcı kurulmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "NTC negatif sıcaklık katsayılı olduğundan ısındıkça direnci düşer; üzerine düşen Vg gerilimi 6 V'tan 3 V'un altına indiğinde V(+) = 3 V > V(–) = Vg olur ve çıkış pozitif (+11 V) olarak alarm/fanı tetikler."
+    },
+    {
+      "title": "Gürültülü Fabrika Ortamında Buton Tetikleme Paraziti",
+      "scenario": "Bir pres makinesinin sayıcı girişine bağlı standart açık çevrim op-amp karşılaştırıcı, kontaktörlerin açıp kapanması sırasında hat üzerine binen ±0,4 V'luk elektriksel parazitler ve buton kontak arkı yüzünden tek basışta 3–4 kez yanlış tetikleme üretmektedir.",
+      "question": "Bu yanlış tetiklemeyi kalıcı olarak önlemek için en uygun op-amp devre çözümü nedir?",
+      "options": [
+        "Op-amp'ı gerilim izleyiciye çevirmek",
+        "Karşılaştırıcıya çıkıştan evirmeyen (+) girişe R1–R2 ile pozitif geri besleme ekleyerek histerezis bandı > ±0,4 V olan Schmitt Trigger oluşturmak",
+        "Eviren girişe seri kondansatör bağlayarak türev alıcı yapmak",
+        "Besleme gerilimini ±12 V'tan ±5 V'a düşürmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Standart karşılaştırıcının tek bir eşik noktası vardır ve eşik civarındaki küçük parazitler çıkışı sürekli titreştirir. Pozitif geri beslemeli Schmitt Trigger (ör. Vüst = +1 V, Valt = –1 V) ±0,4 V parazitleri tamamen yutarak temiz tek darbe üretir."
+    }
+  ]
+}

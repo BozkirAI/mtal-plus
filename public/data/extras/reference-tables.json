@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "MTAL Cep Referans Tabloları (Çevrimdışı)",
+  "description": "Elektrik-Elektronik, Sağlık Hizmetleri, Muhasebe ve Finansman ile Ortak İSG dersleri için hızlı çevrimdışı referans kartları.",
+  "tables": [
+    {
+      "id": "ortak-isg-isaretleri",
+      "field": "ortak",
+      "fieldName": "Ortak (İSG ve Atölye Güvenliği)",
+      "title": "İSG Güvenlik İşaretleri Renk ve Şekil Kodları",
+      "category": "İş Sağlığı ve Güvenliği",
+      "columns": ["İşaret Türü", "Renk", "Geometrik Şekil", "Anlamı ve Örnekler"],
+      "rows": [
+        ["Yasaklayıcı", "Kırmızı zemin/çerçeve, beyaz zemin üzerinde siyah piktogram", "Daire (çapraz çizgili)", "Tehlikeli davranışı yasaklar (Sigara içilmez, Yetkisiz girilmez, Su ile söndürme)."],
+        ["Uyarı", "Sarı zemin, siyah çerçeve ve siyah piktogram", "Üçgen", "Dikkatli olunması gereken tehlikeyi bildirir (Yüksek gerilim, Biyolojik tehlike, Yanıcı madde)."],
+        ["Emredici", "Mavi zemin, beyaz piktogram", "Daire", "Zorunlu davranış ve KKD kullanımını bildirir (Baret tak, Gözlük tak, Eldiven giy, Maske tak)."],
+        ["Acil Çıkış / İlk Yardım", "Yeşil zemin, beyaz piktogram", "Kare veya Dikdörtgen", "Kaçış yolu, toplanma alanı, ilk yardım dolabı ve göz duşu yerini gösterir."],
+        ["Yangınla Mücadele", "Kırmızı zemin, beyaz piktogram", "Kare veya Dikdörtgen", "Yangın söndürme tüpü, hortum makarası ve alarm butonunun yerini gösterir."]
+      ],
+      "notes": [
+        "Yangın Sınıfları: A (Katı: ahşap/kâğıt), B (Sıvı: benzin/boya), C (Gaz: LPG/doğalgaz), D (Yanıcı metaller), F (Bitkisel/hayvansal pişirme yağları).",
+        "Elektrik yangınlarında önce enerji kesilir; CO2 veya kuru kimyevi tozlu (KKT) söndürücü kullanılır, asla su sıkılmaz."
+      ]
+    },
+    {
+      "id": "elektrik-direnc-renk-kodlari",
+      "field": "elektrik-elektronik",
+      "fieldName": "Elektrik-Elektronik Teknolojisi",
+      "title": "Direnç Renk Kodları (4 ve 5 Bant)",
+      "category": "Devre Elemanları",
+      "columns": ["Renk", "Rakam", "Çarpan", "Tolerans"],
+      "rows": [
+        ["Siyah", "0", "× 1 Ω (10⁰)", "—"],
+        ["Kahverengi", "1", "× 10 Ω (10¹)", "± %1"],
+        ["Kırmızı", "2", "× 100 Ω (10²)", "± %2"],
+        ["Turuncu", "3", "× 1 kΩ (10³)", "—"],
+        ["Sarı", "4", "× 10 kΩ (10⁴)", "—"],
+        ["Yeşil", "5", "× 100 kΩ (10⁵)", "± %0,5"],
+        ["Mavi", "6", "× 1 MΩ (10⁶)", "± %0,25"],
+        ["Mor", "7", "× 10 MΩ (10⁷)", "± %0,1"],
+        ["Gri", "8", "× 100 MΩ (10⁸)", "± %0,05"],
+        ["Beyaz", "9", "× 1 GΩ (10⁹)", "—"],
+        ["Altın", "—", "× 0,1 Ω (10⁻¹)", "± %5"],
+        ["Gümüş", "—", "× 0,01 Ω (10⁻²)", "± %10"],
+        ["Renksiz", "—", "—", "± %20"]
+      ],
+      "notes": [
+        "4 bantlı direnç okuma: (1. bant)(2. bant) × (3. bant çarpan) ± (4. bant tolerans). Örnek: Kırmızı-Mor-Turuncu-Altın = 27 × 1 kΩ = 27 kΩ ± %5.",
+        "Hafıza cümlesi: Sokakta Sayamam Gibi / Siyah-Kahve-Kırmızı-Turuncu-Sarı-Yeşil-Mavi-Mor-Gri-Beyaz (0..9)."
+      ]
+    },
+    {
+      "id": "elektrik-temel-birimler-formuller",
+      "field": "elektrik-elektronik",
+      "fieldName": "Elektrik-Elektronik Teknolojisi",
+      "title": "Temel Elektrik Büyüklükleri, Birimleri ve Formülleri",
+      "category": "Temel Elektrik",
+      "columns": ["Büyüklük", "Sembol", "SI Birimi", "Ölçü Aleti ve Bağlantı", "Temel Formül"],
+      "rows": [
+        ["Gerilim (Potansiyel Fark)", "V veya U", "Volt (V)", "Voltmetre (Paralel)", "V = I × R"],
+        ["Akım Şiddeti", "I", "Amper (A)", "Ampermetre (Seri)", "I = V / R"],
+        ["Direnç", "R", "Ohm (Ω)", "Ohmmetre (Enerjisiz, Paralel)", "R = V / I = ρ · (L / S)"],
+        ["Elektriksel Güç (DC)", "P", "Watt (W)", "Wattmetre", "P = V × I = I² × R = V² / R"],
+        ["Elektriksel Enerji", "W veya E", "Joule (J) / kWh", "Elektrik Sayacı", "W = P × t"],
+        ["Frekans", "f", "Hertz (Hz)", "Frekansmetre / Osiloskop", "f = 1 / T (Şebeke: 50 Hz)"],
+        ["Kapasite (Sığa)", "C", "Farad (F)", "LCR Metre", "Q = C × V"],
+        ["Endüktans", "L", "Henry (H)", "LCR Metre", "XL = 2 · π · f · L"]
+      ],
+      "notes": [
+        "SI Önekleri: p (piko, 10⁻¹²), n (nano, 10⁻⁹), µ (mikro, 10⁻⁶), m (mili, 10⁻³), k (kilo, 10³), M (mega, 10⁶), G (giga, 10⁹).",
+        "Seri dirençlerde Reş = R1 + R2 + ... ; Paralel iki dirençte Reş = (R1 × R2) / (R1 + R2)."
+      ]
+    },
+    {
+      "id": "saglik-vital-bulgular",
+      "field": "saglik-hizmetleri",
+      "fieldName": "Sağlık Hizmetleri",
+      "title": "Normal Yaşam Bulguları (Vital Signs) Referans Aralıkları",
+      "category": "Klinik Ölçüm",
+      "columns": ["Vital Bulgu", "Yetişkin", "Çocuk (1-12 yaş)", "Bebek (0-1 yaş)", "Kritik Terimler"],
+      "rows": [
+        ["Vücut Sıcaklığı (Aksiller/Timpanik)", "36,5 – 37,2 °C", "36,5 – 37,5 °C", "36,5 – 37,5 °C", "Hipertermi (>38 °C), Hipotermi (<35 °C)"],
+        ["Nabız (Kalp Atım Hızı)", "60 – 100 atım/dk", "70 – 120 atım/dk", "100 – 160 atım/dk", "Taşikardi (>100), Bradikardi (<60)"],
+        ["Solunum Hızı", "12 – 20 soluk/dk", "18 – 30 soluk/dk", "30 – 50 soluk/dk", "Takipne (>20), Bradipne (<12), Apne (durma)"],
+        ["Kan Basıncı (Tansiyon)", "< 120 / 80 mmHg (Normal)", "90-110 / 55-75 mmHg", "70-90 / 50-65 mmHg", "Hipertansiyon (≥140/90), Hipotansiyon (<90/60)"],
+        ["Oksijen Satürasyonu (SpO₂)", "%95 – %100", "%95 – %100", "%95 – %100", "Hipoksi (<%90 acil değerlendirme)"]
+      ],
+      "notes": [
+        "DSÖ El Hijyeni 5 Endikasyonu: 1) Hasta temasından önce, 2) Aseptik işlemden önce, 3) Vücut sıvısı maruziyeti sonrası, 4) Hasta temasından sonra, 5) Hasta çevresi temasından sonra.",
+        "Temel Yaşam Desteği (Yetişkin): 30 göğüs basısı / 2 kurtarıcı soluk, hız 100–120 bası/dk, derinlik 5–6 cm."
+      ]
+    },
+    {
+      "id": "muhasebe-tdhp-ozet",
+      "field": "muhasebe-finansman",
+      "fieldName": "Muhasebe ve Finansman",
+      "title": "Tek Düzen Hesap Planı (TDHP) Temel Hesaplar ve İşleyişi",
+      "category": "Genel Muhasebe",
+      "columns": ["Kod", "Hesap Adı", "Hesap Türü", "Artış Yönü", "Azalış Yönü"],
+      "rows": [
+        ["100", "Kasa", "Dönen Varlık (Aktif)", "Borç (+)", "Alacak (-)"],
+        ["101", "Alınan Çekler", "Dönen Varlık (Aktif)", "Borç (+)", "Alacak (-)"],
+        ["102", "Bankalar", "Dönen Varlık (Aktif)", "Borç (+)", "Alacak (-)"],
+        ["103", "Verilen Çekler ve Ödeme Emirleri (-)", "Aktifi Düzenleyici", "Alacak (+)", "Borç (-)"],
+        ["120", "Alıcılar", "Dönen Varlık (Aktif)", "Borç (+)", "Alacak (-)"],
+        ["121", "Alacak Senetleri", "Dönen Varlık (Aktif)", "Borç (+)", "Alacak (-)"],
+        ["153", "Ticari Mallar", "Dönen Varlık (Aktif)", "Borç (+)", "Alacak (-)"],
+        ["191", "İndirilecek KDV", "Dönen Varlık (Aktif)", "Borç (+)", "Alacak (-)"],
+        ["255", "Demirbaşlar", "Duran Varlık (Aktif)", "Borç (+)", "Alacak (-)"],
+        ["257", "Birikmiş Amortismanlar (-)", "Aktifi Düzenleyici", "Alacak (+)", "Borç (-)"],
+        ["300", "Banka Kredileri", "Kısa Vadeli Yabancı Kaynak (Pasif)", "Alacak (+)", "Borç (-)"],
+        ["320", "Satıcılar", "Kısa Vadeli Yabancı Kaynak (Pasif)", "Alacak (+)", "Borç (-)"],
+        ["321", "Borç Senetleri", "Kısa Vadeli Yabancı Kaynak (Pasif)", "Alacak (+)", "Borç (-)"],
+        ["360", "Ödenecek Vergi ve Fonlar", "Kısa Vadeli Yabancı Kaynak (Pasif)", "Alacak (+)", "Borç (-)"],
+        ["391", "Hesaplanan KDV", "Kısa Vadeli Yabancı Kaynak (Pasif)", "Alacak (+)", "Borç (-)"],
+        ["500", "Sermaye", "Öz Kaynak (Pasif)", "Alacak (+)", "Borç (-)"],
+        ["600", "Yurt İçi Satışlar", "Gelir Tablosu (Gelir)", "Alacak (+)", "Borç (-)"],
+        ["621", "Satılan Ticari Mallar Maliyeti (-)", "Gelir Tablosu (Maliyet)", "Borç (+)", "Alacak (-)"],
+        ["770", "Genel Yönetim Giderleri", "Maliyet / Gider (7/A)", "Borç (+)", "Alacak (-)"]
+      ],
+      "notes": [
+        "Temel Muhasebe Eşitliği: Varlıklar (Aktif) = Yabancı Kaynaklar + Öz Kaynaklar (Pasif).",
+        "Hesap Sınıfları: 1 Dönen Varlıklar, 2 Duran Varlıklar, 3 Kısa Vadeli Yabancı Kaynaklar, 4 Uzun Vadeli Yabancı Kaynaklar, 5 Öz Kaynaklar, 6 Gelir Tablosu Hesapları, 7 Maliyet Hesapları.",
+        "KDV Mahsubu: Ay sonunda 391 Hesaplanan KDV > 191 İndirilecek KDV ise fark 360 Ödenecek Vergi ve Fonlar hesabına; 191 > 391 ise fark 190 Devreden KDV hesabına kaydedilir."
+      ]
+    }
+  ]
+}

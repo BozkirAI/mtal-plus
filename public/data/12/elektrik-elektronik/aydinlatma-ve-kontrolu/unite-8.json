@@ -1,0 +1,384 @@
+{
+  "id": "12-elektrik-elektronik-aydinlatma-ve-kontrolu-u8",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Aydınlatma ve Kontrolü",
+  "subjectSlug": "aydinlatma-ve-kontrolu",
+  "branches": [
+    "elektrik-tesisatlari-ve-dagitim"
+  ],
+  "unitNumber": 8,
+  "title": "Aydınlatmada Kontrol",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Aydınlatma Ve Kontrolü 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/AYDINLATMA VE KONTROLÜ 11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "412-552",
+    "chapter": "8. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Aydınlatmada Kullanılan Sensörler ve Zaman Röleleri",
+      "coreIdea": "Aydınlatma otomasyonunda enerji tasarrufu ve konfor için fotosel (LDR), hareket (PIR) sensörleri, zaman röleleri, ses ve dokunmatik sensörler kullanılır.",
+      "detailedExplanation": "Aydınlatma sistemlerinin yalnızca ihtiyaç duyulan anda ve miktarda çalışmasını sağlamak için çeşitli algılayıcılar kullanılır. Fotoseller (LDR - Işığa Bağımlı Direnç ve alacakaranlık röleleri), ortam aydınlık düzeyi azaldığında (akşam olduğunda) direnci değişerek dış mekân veya sokak lambalarını otomatik yakar, gün doğduğunda söndürür. Hareket Sensörleri (PIR - Pasif Kızılötesi Dedektörler), ortamdaki canlıların yaydığı kızılötesi ısı değişimini algılayarak koridor, merdiven ve tuvalet aydınlatmalarını ayarlanan süre boyunca çalıştırır. Zaman Röleleri (merdiven otomatiği veya astronomik zaman saatleri) belirlenen gecikme süresi veya takvim-saat programına göre devreyi açıp kapatır. Ayrıca vitrin ve renk uyum uygulamalarında RGB Renk Sensörleri, alkış/ses kontrollü ortamlarda Ses Sensörleri ve modern anahtar/lamba gövdelerinde kapasitif Dokunmatik Sensörler yer alır.",
+      "bulletPoints": [
+        "Fotosel (LDR): Ortam ışığı arttıkça direnci düşer; alacakaranlık röleleriyle dış aydınlatmayı yönetir.",
+        "PIR Hareket Sensörü: Kızılötesi ısı hareketini algılar; boş alanlarda ışığı kapatarak %50'ye varan tasarruf sağlar.",
+        "Astronomik Zaman Rölesi: Bulunduğu ilin gün doğumu-batımı saatlerini hesaplayarak otomatik anahtarlama yapar.",
+        "Dokunmatik ve ses sensörleri temassız veya tek dokunuşlu konforlu anahtarlama sunar.",
+        "Sensör seçimi yapılırken yük akımı (özellikle LED sürücülerin yüksek demeraj/kalkış akımı) dikkate alınmalıdır."
+      ],
+      "examTip": "PIR sensörün hareketin yanı sıra kızılötesi (vücut ısısı) değişimini algıladığını, LDR fotoselin ise aydınlık arttıkça direncinin düştüğünü unutma.",
+      "commonMistakes": [
+        "Fotosel sensörü kendi aydınlattığı lambanın doğrudan ışık hüzmesi altına monte ederek lambanın sürekli açılıp kapanmasına (kararsız salınıma) yol açmak.",
+        "PIR sensörü doğrudan güneş ışığı alan pencere veya klima/kalorifer üstüne bakacak şekilde yerleştirip yanlış tetikleme almak."
+      ],
+      "realWorldExample": "Bir okul koridorunda her iki uçta tavana monte edilen 360° PIR hareket sensörleri, dahili lüks ayarı sayesinde gündüz gün ışığı yeterliyken lambaları yakmaz; yalnızca karanlıkta ve hareket varken 3 dakika yakar.",
+      "textDiagram": "+----------------------------------------------------------+\n|           AYDINLATMA SENSORLERI VE GOREVLERI             |\n+-------------------+--------------------------------------+\n| Fotosel (LDR)     | Gun isigi seviyesine gore ac/kapa    |\n| PIR Hareket       | Canli kizilotesi hareket algilama    |\n| Zaman Rolesi      | Gecikme veya gun batimi programi     |\n| Ses / Dokunmatik  | Akustik veya kapasitif tetikleme     |\n+-------------------+--------------------------------------+"
+    },
+    {
+      "heading": "Dimmerler (Işık Kısıtlayıcılar), RGB Kontrol ve Sinyal Yükselticiler",
+      "coreIdea": "Dimmerler faz kesme (Triac) veya PWM tekniğiyle ışık şiddetini ayarlar; uzun RGB şeritlerde ise kontrol sinyali zayıflamasını önlemek için sinyal yükselticiler (repeater) kullanılır.",
+      "detailedExplanation": "Dimmerler (loşlaştırıcılar), lambaların ışık akısını %0 ile %100 arasında kademeli veya kesintisiz ayarlayarak hem görsel konfor hem enerji tasarrufu sağlar. 230 V AC hatlarda kullanılan Manuel (potansiyometreli) Dimmerler genellikle triyak (TRIAC) ile faz açısı kontrolü yapar. Düşük gerilim DC şerit LED'lerde ise PWM (Darbe Genişlik Modülasyonu) ile hızlı aç-kapa yapılarak (Talbot Yasası gereği göz titreşimi görmez) parlaklık ayarlanır. Kontrol arayüzüne göre RF (Radyo Frekanslı, duvar arkası çekebilen), IR (Kızılötesi, alıcı gözü görmesi gereken), Bluetooth ve akıllı telefon/sesli asistan uyumlu Wi-Fi Dimmerler bulunur. RGB (Kırmızı-Yeşil-Mavi) ve RGBW Kontrol Cihazları, üç/dört kanalı ayrı PWM ile sürerek milyonlarca renk tonu ve animasyon üretir. Tek bir RGB kontrol cihazının çıkış akım kapasitesi (ör. 3×4 A) aşıldığında veya uzun şeritlerde sinyal zayıfladığında devreye LED Sinyal Yükseltici (Repeater / Amplifier) eklenir; repeater, kontrolcüden aldığı zayıf PWM sinyalini haricî bir güç kaynağından besleyerek sonraki şeritlere tam güçte iletir.",
+      "bulletPoints": [
+        "IR kumandalı dimmer alıcı gözü doğrudan görmelidir; RF kumandalı dimmer kapalı dolap/duvar arkasından çalışır.",
+        "DC LED dimmerler parlaklığı gerilimi düşürerek değil, yüksek frekanslı PWM sinyaliyle ayarlar.",
+        "RGB kontrol cihazları Kırmızı (R), Yeşil (G) ve Mavi (B) kanalların karışımıyla istenen rengi oluşturur.",
+        "LED Sinyal Yükseltici (Repeater), kontrol cihazının akım kapasitesi yetmediğinde ek güç kaynağıyla şeritleri senkron sürer.",
+        "Wi-Fi ve Bluetooth dimmerler mobil uygulama üzerinden senaryo ve zamanlama kurulmasına imkân verir."
+      ],
+      "examTip": "IR ile RF kumanda farkını ve uzun RGB şeritlerde güç yetmediğinde araya mutlaka haricî adaptörlü 'Sinyal Yükseltici (Repeater)' konulduğunu unutma.",
+      "commonMistakes": [
+        "IR (kızılötesi) alıcı gözünü alçıpan tavan içine tamamen gizleyip kumandanın çalışmamasından şikâyet etmek.",
+        "50 metre RGB şeridi tek bir 12 A RGB kontrol cihazına bağlayarak kontrol cihazının MOSFET çıkışlarını yakmak."
+      ],
+      "realWorldExample": "Bir konferans salonu tavanındaki 30 metrelik RGB şerit LED'in ilk 10 metresi doğrudan RGB kontrol cihazından, kalan 20 metresi ise iki adet haricî adaptörlü LED Sinyal Yükseltici (Repeater) üzerinden senkron şekilde beslenir.",
+      "textDiagram": "  [Adaptör 1] -> [RGB Kontrolcu] ===(10m RGB Serit)===\n                                        |\n                                   (PWM Sinyali)\n                                        v\n  [Adaptör 2] -----------------> [Sinyal Yukseltici] ===(10m RGB)==="
+    },
+    {
+      "heading": "Mikro Kontrolörler ile LED, Dimmer, RGB ve Piksel Kontrolü",
+      "coreIdea": "Mikro kontrolörler (Arduino vb.) PWM çıkışları ve MOSFET/transistör sürücü katları aracılığıyla dimleme, RGB ton kontrolü ve adreslenebilir piksel LED animasyonları gerçekleştirir.",
+      "detailedExplanation": "Programlanabilir aydınlatma ve özel efekt uygulamalarında mikro kontrolörler (MCU) esnek kontrol sunar. Mikro kontrolörlerin dijital çıkış pinleri genellikle 5 V / 3,3 V ve 20-40 mA gibi düşük akım verebildiği için yüksek güçlü şerit veya Power LED'ler doğrudan pine bağlanmaz; araya akım yükseltici olarak N-kanal MOSFET veya NPN transistör sürücü katı (ve uygun ön direnç) konur. Mikro kontrolördeki analogWrite() / PWM çıkışlarının görev döngüsü (Duty Cycle: %0-%100) değiştirilerek LED parlaklığı hassas biçimde dimlenir. 3 adet PWM pini R, G ve B kanallarına bağlandığında yazılımla her renk tonu üretilebilir. Adreslenebilir Piksel LED'lerde (ör. WS2812B / NeoPixel) ise her bir LED çipinin içinde kendi entegre sürücüsü bulunur; tek bir veri (DATA) hattı üzerinden seri dijital paketler gönderilerek her pikselin rengi ve parlaklığı birbirinden bağımsız olarak kontrol edilebilir (kayan yazı, müzik ritmine duyarlı şerit vb.).",
+      "bulletPoints": [
+        "Mikro kontrolör I/O pinleri düşük akımlı olduğundan şerit LED'ler MOSFET/transistör üzerinden sürülür.",
+        "PWM (Pulse Width Modulation) sinyalinin görev döngüsü (%0-%100) LED parlaklığını belirler.",
+        "RGB ton kontrolü için üç ayrı PWM kanalı (R, G, B) kullanılır.",
+        "Piksel (adreslenebilir) LED'ler tek veri kablosu üzerinden her LED'i bağımsız renkte yakabilir.",
+        "Yüksek akımlı LED şeritlerde haricî DC güç kaynağının GND'si ile mikro kontrolörün GND'si birleştirilmelidir."
+      ],
+      "examTip": "Mikro kontrolör ile haricî 12 V LED şerit sürülürken güç kaynağı GND'si ile mikro kontrolör GND'sinin ortak bağlanması gerektiğini ve araya MOSFET konulduğunu unutma.",
+      "commonMistakes": [
+        "12 V şerit LED'i doğrudan mikro kontrolörün 5 V I/O pinine bağlayıp MCU'yu yakmak.",
+        "Haricî LED güç kaynağının (-) GND ucunu mikro kontrolör GND'sine bağlamayı unutmak (sinyal referansı oluşmaz ve LED'ler saçmalar)."
+      ],
+      "realWorldExample": "Bir atölye projesinde potansiyometreden okunan analog değer (0-1023), 8-bit PWM'e (0-255) dönüştürülerek MOSFET kapısına uygulanır ve 12 V LED şeridin parlaklığı pürüzsüz biçimde ayarlanır.",
+      "textDiagram": "  [MCU (5V)] --(PWM)--> [R_g] --> [MOSFET Gate]\n      |                                |\n    (GND) <------------------------(Source) <-- [12V(-) GND]\n                                    (Drain) <-- [LED(-)] <-- [12V(+)]"
+    },
+    {
+      "heading": "Akıllı Aydınlatma Protokolleri: DALI, DMX ve KNX Sistemleri",
+      "coreIdea": "Büyük ölçekli ve akıllı binalarda adreslenebilir dijital aydınlatma için DALI, sahne/mimaride hızlı animasyon için DMX512 ve komple bina otomasyonu için KNX protokolleri kullanılır.",
+      "detailedExplanation": "Modern akıllı binalarda, otellerde ve sahnelerde anahtar-kablo karmaşasını ortadan kaldıran üç temel dijital kontrol protokolü öne çıkar. 1) DALI (Digital Addressable Lighting Interface): Aydınlatmaya özel çift yönlü dijital protokoldür. Tek bir DALI hattında (polarite bağımsız 2 telli hat) en fazla 64 adet adreslenebilir armatür/sürücü bağlanır; 16 grup ve 16 sahne tanımlanabilir. Çift yönlü olduğu için sürücüler merkezî kontrolcüye arıza, lamba ömrü ve dim seviyesi geri bildirimi gönderir. 2) DMX (DMX512): Sahne, konser, tiyatro ve cephe aydınlatmalarında çok hızlı renk/hareket değişimi için kullanılan tek yönlü (RS-485 tabanlı) protokoldür. Bir evrende (universe) 512 adet kontrol kanalı bulunur (her RGB armatür 3 kanal kullanır) ve kablo sonuna 120 Ω sonlandırma direnci takılır. 3) KNX: Yalnızca aydınlatmayı değil; ısıtma-soğutma (HVAC), panjur, güvenlik ve enerji yönetimini tek yeşil/çift bükümlü bus kablosu (TP) üzerinde birleştiren uluslararası bina otomasyon standardıdır; DALI ağ geçitleri (gateway) ile DALI armatürleri KNX sistemine entegre edilir.",
+      "bulletPoints": [
+        "DALI: Aydınlatmaya özel çift yönlü dijital protokol; bir hatta maks. 64 adres, armatür arıza geri bildirimi sağlar.",
+        "DMX512: Sahne ve cephe aydınlatması için yüksek hızlı protokol; bir evrende 512 kanal sunar.",
+        "KNX: Aydınlatma, HVAC, perde/panjur ve güvenliği tek çatıda yöneten uluslararası bina otomasyon standardıdır.",
+        "DALI kontrol hattında kutup (polarite) yönü önemli değildir; 230 V şebeke ile aynı kılıfta çekilebilir (uygun yalıtımla).",
+        "Büyük yapılarda KNX-DALI Gateway kullanılarak tüm binanın aydınlatması merkezi SCADA/dokunmatik panelden yönetilir."
+      ],
+      "examTip": "Üç protokolün uzmanlık alanını ve sayısal sınırını ezberle: DALI = Bina aydınlatma (64 adres, çift yönlü geri bildirim), DMX512 = Sahne/RGB (512 kanal, hızlı), KNX = Komple bina otomasyonu.",
+      "commonMistakes": [
+        "DALI sisteminde her lamba için ayrı kumanda fazı çekmeye çalışmak (tüm armatürler ortak 230 V besleme + 2 telli DALI bus hattına paralel bağlanır).",
+        "DMX512 hattının son cihazına 120 Ω sonlandırma direnci takmayıp sinyal yansıması yüzünden ışıkların titremesine yol açmak."
+      ],
+      "realWorldExample": "Bir hastane veya akıllı ofis binasında her kata DALI LED sürücüler takılır; koridor armatürleri arızalandığında DALI sistemi teknik servise otomatik arıza bildirimi gönderir ve KNX otomasyonuyla entegre çalışır.",
+      "textDiagram": "+--------+------------------+------------------+------------------------+\n| PROTOK.| ANA ALAN         | KAPASITE         | ILETISIM YONU          |\n+--------+------------------+------------------+------------------------+\n| DALI   | Bina Aydinlatma  | 64 Adres / Hat   | Cift Yonlu (Geri Bild.)|\n| DMX512 | Sahne / Cephe    | 512 Kanal / Hat  | Tek Yonlu (Cok Hizli)  |\n| KNX    | Tum Bina Otom.   | Topoloji Genis   | Cift Yonlu (Bus)       |\n+--------+------------------+------------------+------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Fotosel (LDR)",
+      "definition": "Üzerine düşen ışık şiddeti arttıkça elektrik direnci azalan ve ortam ışığına göre aydınlatmayı kontrol eden sensör."
+    },
+    {
+      "term": "PIR Hareket Sensörü",
+      "definition": "Ortamda hareket eden canlıların yaydığı kızılötesi (IR) ısı değişimini algılayarak aydınlatmayı tetikleyen dedektör."
+    },
+    {
+      "term": "Dimmer",
+      "definition": "Aydınlatma armatürünün ışık şiddetini %0 ile %100 arasında ayarlayabilen kontrol cihazı."
+    },
+    {
+      "term": "LED Sinyal Yükseltici (Repeater)",
+      "definition": "Kontrol cihazının akım kapasitesini aşan uzun RGB/tek renk şerit LED hatlarında PWM kontrol sinyalini haricî güç kaynağıyla tekrarlayan cihaz."
+    },
+    {
+      "term": "DALI",
+      "definition": "Bir hatta 64 adrese kadar armatürle çift yönlü dijital iletişim kuran ve arıza geri bildirimi sağlayan akıllı aydınlatma arayüzü."
+    },
+    {
+      "term": "DMX512",
+      "definition": "Sahne, tiyatro ve mimari cephe aydınlatmasında 512 kanala kadar hızlı efekt ve renk kontrolü sağlayan protokol."
+    },
+    {
+      "term": "KNX",
+      "definition": "Aydınlatma, iklimlendirme, panjur ve güvenlik sistemlerini tek bir bus hattı üzerinden yöneten bina otomasyon standardı."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Bir DALI kontrol hattına en fazla kaç adet adreslenebilir armatür/sürücü bağlanabilir?",
+      "back": "64 adet (16 grup ve 16 sahne desteği ile).",
+      "hint": "64 adres",
+      "tag": "DALI"
+    },
+    {
+      "front": "Sahne ve cephe aydınlatmasında kullanılan DMX512 protokolünde bir evrende kaç kanal bulunur?",
+      "back": "512 kontrol kanalı (ör. her RGB armatür 3 kanal kaplar).",
+      "hint": "Adındaki sayı",
+      "tag": "DMX"
+    },
+    {
+      "front": "DALI sisteminin klasik anahtarlamalı aydınlatmaya göre en önemli avantajlarından biri nedir?",
+      "back": "Çift yönlü dijital iletişim sayesinde her armatürün bağımsız adreslenebilmesi, dim edilmesi ve arıza geri bildirimi gönderebilmesi.",
+      "hint": "Çift yönlü iletişim",
+      "tag": "DALI"
+    },
+    {
+      "front": "IR kumandalı dimmer ile RF kumandalı dimmer arasındaki kullanım farkı nedir?",
+      "back": "IR kumanda alıcı gözü doğrudan görmelidir; RF kumanda duvar veya dolap kapağı arkasından da çalışabilir.",
+      "hint": "Kızılötesi vs Radyo Frekans",
+      "tag": "Dimmer"
+    },
+    {
+      "front": "Uzun bir RGB şerit LED tesisatında kontrol cihazının akım sınırı aşıldığında araya hangi cihaz eklenir?",
+      "back": "Haricî güç kaynaklı LED Sinyal Yükseltici (Repeater / Amplifier).",
+      "hint": "PWM sinyalini güçlendirir",
+      "tag": "RGB"
+    },
+    {
+      "front": "Mikro kontrolör ile yüksek güçlü 12 V LED şeridi dimlemek için I/O pini ile şerit arasına hangi eleman konur?",
+      "back": "MOSFET (veya güç transistörü) sürücü katı; PWM sinyaliyle parlaklık ayarlanır.",
+      "hint": "MCU pini yüksek akım taşıyamaz",
+      "tag": "MCU"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "DALI aydınlatma protokolü çift yönlü iletişim kurduğu için sürücülerdeki lamba veya sürücü arızaları merkeze bildirilebilir.",
+      "isTrue": true,
+      "explanation": "DALI çift yönlü dijital iletişim sayesinde armatür durumunu ve arızalarını kontrolcüye raporlar."
+    },
+    {
+      "statement": "DMX512 protokolü yalnızca aydınlatma için değil, evdeki kombi ve panjur otomasyonu için tasarlanmış ana bina bus sistemidir.",
+      "isTrue": false,
+      "explanation": "Komple bina otomasyonu (HVAC, panjur, aydınlatma) için kullanılan standart KNX'tir; DMX512 sahne ve efekt aydınlatması içindir."
+    },
+    {
+      "statement": "Bir LDR fotoselin üzerine düşen ışık şiddeti arttıkça elektrik direnci azalır.",
+      "isTrue": true,
+      "explanation": "LDR (Light Dependent Resistor) ışık arttıkça iletkenliği artan, direnci düşen bir sensördür."
+    },
+    {
+      "statement": "Mikro kontrolörün 5 V dijital çıkış pinine 3 amper akım çeken 12 V şerit LED doğrudan bağlanabilir.",
+      "isTrue": false,
+      "explanation": "Mikro kontrolör pinleri yalnızca birkaç on miliamper verebilir; doğrudan bağlantı MCU'yu yakar, MOSFET sürücü gerekir."
+    },
+    {
+      "statement": "LED Sinyal Yükseltici (Repeater), haricî bir güç kaynağından beslenerek kontrolcüden gelen PWM sinyalini sonraki şeritlere aktarır.",
+      "isTrue": true,
+      "explanation": "Repeater mevcut kontrol sinyaliyle senkron kalarak ek güç kaynağının akımını şeride verir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Aydınlatma cihazları arasında çift yönlü dijital iletişim sağlayan ve tek hatta 64 adrese kadar destek veren protokol ____ protokolüdür.",
+      "answer": "DALI",
+      "acceptableAnswers": [
+        "dali"
+      ],
+      "hint": "Digital Addressable Lighting Interface",
+      "explanation": "DALI, bina içi akıllı aydınlatmada adresleme ve geri bildirim standardıdır."
+    },
+    {
+      "prompt": "Sahne, tiyatro ve mimari cephe aydınlatmalarında bir evrende 512 kanal kontrol imkânı sunan protokol ____ olarak adlandırılır.",
+      "answer": "DMX512",
+      "acceptableAnswers": [
+        "DMX",
+        "dmx",
+        "dmx512"
+      ],
+      "hint": "RS-485 tabanlı sahne protokolüdür.",
+      "explanation": "DMX512 hızlı renk ve hareket kontrolü için standart protokoldür."
+    },
+    {
+      "prompt": "Ortamda hareket eden insanların vücut ısısı değişimini algılayarak lambaları yakan sensöre ____ sensörü denir.",
+      "answer": "PIR",
+      "acceptableAnswers": [
+        "pir",
+        "hareket"
+      ],
+      "hint": "Pasif Kızılötesi Dedektör",
+      "explanation": "PIR sensörler enerji tasarrufu için koridor ve ortak alanlarda yaygın kullanılır."
+    },
+    {
+      "prompt": "Mikro kontrolörlerde LED parlaklığını yüksek frekansta aç-kapa yaparak ayarlama yöntemine ____ (Darbe Genişlik Modülasyonu) denir.",
+      "answer": "PWM",
+      "acceptableAnswers": [
+        "pwm"
+      ],
+      "hint": "Duty cycle oranı değiştirilir.",
+      "explanation": "PWM sinyali MOSFET üzerinden LED'in ortalama parlaklığını kontrol eder."
+    },
+    {
+      "prompt": "Aydınlatma ile birlikte ısıtma, soğutma ve panjur gibi tüm bina sistemlerini yöneten uluslararası otomasyon standardı ____ sistemidir.",
+      "answer": "KNX",
+      "acceptableAnswers": [
+        "knx"
+      ],
+      "hint": "Üç harfli bina otomasyon standardıdır.",
+      "explanation": "KNX tüm bina alt sistemlerini ortak bir iletişim hattında birleştirir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "DALI",
+      "right": "64 adresli çift yönlü aydınlatma arayüzü",
+      "hint": "Arıza geri bildirimi"
+    },
+    {
+      "left": "DMX512",
+      "right": "512 kanallı sahne ve efekt kontrolü",
+      "hint": "Hızlı RGB animasyon"
+    },
+    {
+      "left": "KNX",
+      "right": "Aydınlatma + HVAC + panjur bina otomasyonu",
+      "hint": "Akıllı bina bus"
+    },
+    {
+      "left": "PIR Sensör",
+      "right": "Kızılötesi hareket algılama",
+      "hint": "Koridor otomasyonu"
+    },
+    {
+      "left": "Repeater",
+      "right": "Uzun RGB şeritte PWM sinyal yükseltme",
+      "hint": "Ek adaptörlü"
+    },
+    {
+      "left": "WS2812B",
+      "right": "Tek veri hatlı adreslenebilir piksel LED",
+      "hint": "Bağımsız piksel"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Büyük bir ofis binasında her armatürün tek tek dim edilebilmesi ve bozulan lambaların teknik merkeze arıza sinyali gönderebilmesi için hangi sistem seçilmelidir?",
+      "options": [
+        "Klasik vavien anahtar tesisatı",
+        "DALI kontrol sistemi",
+        "Manuel potansiyometreli triyak dimmer",
+        "Sadece fotosel rölesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "DALI çift yönlü dijital iletişim kurduğu için her armatürü ayrı adresler ve arıza durumunda merkeze geri bildirim gönderir."
+    },
+    {
+      "question": "Bir RGB kontrol cihazının çıkış gücü 144 W iken, dekorasyonda toplam 250 W gücünde 12 V RGB şerit LED kullanılacaktır. Sistemin bozulmadan senkron çalışması için ne yapılmalıdır?",
+      "options": [
+        "Şeritlerin bir kısmı kontrol cihazına, kalan kısmı ise haricî adaptörlü LED Sinyal Yükseltici (Repeater) üzerinden bağlanmalıdır",
+        "Tüm şeritler tek kontrolcüye bağlanıp fan ile soğutulmalıdır",
+        "12 V yerine 24 V adaptör bağlanmalıdır",
+        "Kontrol cihazı iptal edilip fotosel bağlanmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sinyal yükseltici (repeater) kontrolcüye aşırı akım bindirmeden ek adaptör gücüyle tüm şeritleri aynı anda kontrol eder."
+    },
+    {
+      "question": "Mikro kontrolör (Arduino vb.) kullanarak 12 V 3 A akım çeken bir LED şeridin parlaklığını PWM ile kontrol etmek isteyen öğrenci hangi bağlantı düzenini kurmalıdır?",
+      "options": [
+        "LED şeridi doğrudan mikro kontrolörün 5 V pinine bağlamalıdır",
+        "PWM çıkışını uygun dirençle bir MOSFET'in Gate ucuna bağlayıp 12 V güç kaynağı ile ortak GND yapmalıdır",
+        "LED şeridi sadece analog giriş pinine bağlamalıdır",
+        "12 V kaynağı mikro kontrolörün USB portuna vermelidir"
+      ],
+      "correctIndex": 1,
+      "explanation": "MOSFET yüksek akımı anahtarlar, ortak GND ise kontrol sinyalinin referansını tamamlar."
+    },
+    {
+      "question": "Bir tiyatro sahnesinde 100 adet RGB spotun müzikle senkron çok hızlı renk değiştirmesi için en uygun aydınlatma kontrol protokolü hangisidir?",
+      "options": [
+        "DMX512",
+        "Merdiven otomatiği zaman rölesi",
+        "LDR alacakaranlık anahtarı",
+        "Mekanik vavien"
+      ],
+      "correctIndex": 0,
+      "explanation": "DMX512 yüksek yenileme hızı ve 512 kanallı yapısıyla sahne ve efekt aydınlatmasının endüstri standardıdır."
+    },
+    {
+      "question": "Dış cephe aydınlatması için kurulan fotosel (alacakaranlık) rölesinin kendi aydınlattığı projektörün ışığını doğrudan görmesi durumunda ne gerçekleşir?",
+      "options": [
+        "Lamba yandığında fotosel gündüz oldu sanarak lambayı söndürür, sönünce tekrar yakar (sürekli yanıp sönme)",
+        "Lamba hiç yanmaz",
+        "Güç faktörü 1'e yükselir",
+        "Projektörün renk sıcaklığı düşer"
+      ],
+      "correctIndex": 0,
+      "explanation": "Geri besleme döngüsü (histerezis ihlali) nedeniyle lamba sürekli aç-kapa salınımına girer; fotosel gölge/kuzey cepheye bakmalıdır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Mikro kontrolör ile MOSFET üzerinden 12 V LED şerit dimleme devresi kurma adımlarını sıralayınız.",
+      "items": [
+        "Mikro kontrolörün PWM destekli dijital çıkış pinini belirle.",
+        "PWM pinini koruma direnci üzerinden MOSFET'in Gate ucuna bağla.",
+        "12 V güç kaynağının (-) ucunu mikro kontrolör GND'si ve MOSFET Source ucuna birleştir.",
+        "LED şeridin (+) ucunu +12 V'a, (-) ucunu MOSFET Drain ucuna bağlayıp kodu yükle."
+      ],
+      "explanation": "PWM pini -> MOSFET Gate -> Ortak GND -> Yük bağlantısı ve yazılım yükleme sırası izlenir."
+    },
+    {
+      "prompt": "Bir akıllı bina katında DALI aydınlatma sisteminin devreye alma adımlarını sıraya diziniz.",
+      "items": [
+        "DALI uyumlu sürücülerin şebeke beslemesini ve 2 telli DALI bus hattını paralel bağla.",
+        "DALI kontrol ünitesini veya KNX-DALI ağ geçidini hatta bağla.",
+        "Yazılım üzerinden tüm armatürlere tekil adres (0-63) ata.",
+        "Grup/sahne senaryolarını programlayıp geri bildirim testini doğrula."
+      ],
+      "explanation": "Fiziksel kablolama -> Kontrolcü bağlantısı -> Adresleme -> Senaryo ve geri bildirim testi uygulanır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Sürekli Yanıp Sönen Bahçe Fotoseli",
+      "scenario": "Bir sitenin bahçe duvarına takılan alacakaranlık (fotosel) rölesinin, akşam hava kararınca direk lambalarını yaktığı ancak 2 saniye sonra söndürüp tekrar yaktığı ve bu döngünün sabaha kadar sürdüğü gözlemlenmiştir.",
+      "question": "Bu arızanın sebebi nedir ve nasıl giderilir?",
+      "options": [
+        "Fotosel sensörü direkt lambanın ışık hüzmesi altında kaldığı için lamba yanınca gündüz algılamaktadır; fotoselin yeri lambadan ışık almayacak şekilde değiştirilmelidir",
+        "Fotosel ters polarmayla bağlanmıştır",
+        "Bahçe lambaları 24 V DC ile değiştirilmelidir",
+        "Devreye DMX512 sonlandırma direnci takılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Fotosel kendi kontrol ettiği lambanın ışığını görmemelidir; yönü kuzeye/gölgeye çevrilerek döngü engellenir."
+    },
+    {
+      "title": "Alçıpan Arkasında Çalışmayan IR Kumandalı LED Dimmer",
+      "scenario": "Bir salonun gizli tavan havuzuna RGB şerit LED ve IR (kızılötesi) kumandalı kontrol cihazı monte edilmiştir. Alçıpan kapatıldıktan sonra kumandanın hiçbir tuşu şeritleri kontrol edememiştir.",
+      "question": "Sorunun nedeni ve pratik çözümü nedir?",
+      "options": [
+        "IR sinyal alçıpan gibi opak engellerden geçemez; IR alıcı göz tavan dışına çıkarılmalı veya RF/Wi-Fi kumandalı kontrolcüye geçilmelidir",
+        "RGB şerit yerine tek renk beyaz takılmalıdır",
+        "Kumanda pili yerine 12 V akü bağlanmalıdır",
+        "DALI adresi atanmamıştır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kızılötesi (IR) ışınlar görüş hattı gerektirir; gizli tavan içinde IR göz dışarı uzatılmalı ya da duvar/alçıpan arkasından çeken RF kontrolcü kullanılmalıdır."
+    }
+  ]
+}

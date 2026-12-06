@@ -1,0 +1,371 @@
+{
+  "id": "12-elektrik-elektronik-ileri-mikrodenetleyici-uygulamalari-u2",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "İleri Mikrodenetleyici Uygulamaları",
+  "subjectSlug": "ileri-mikrodenetleyici-uygulamalari",
+  "branches": [
+    "otomasyon-sistemleri",
+    "savunma-elektronik",
+    "haberlesme-sistemleri"
+  ],
+  "unitNumber": 2,
+  "title": "Mikrodenetleyici ile Analog Uygulamalar",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "İleri Mikrodenetleyici Uygulamaları 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/İLERİ MİKRODENETLEYİCİ UYGULAMALARI_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "138-166",
+    "chapter": "2. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "ADC (Analog-Sayısal Çevirici) İlkesi ve Dijital Termometre Devresi",
+      "coreIdea": "Mikrodenetleyiciler sürekli analog sensör gerilimlerini dahili ADC birimiyle sayısal değerlere çevirir; LM35 veya NTC sensörleriyle hassas dijital termometreler kurulur.",
+      "detailedExplanation": "Doğadaki sıcaklık, basınç, ışık ve gaz yoğunluğu gibi büyüklükler sürekli (analog) değişir; ancak mikrodenetleyiciler yalnızca ikili (sayısal) veriyi işleyebilir. Bu köprüyü kuran birim ADC (Analog-to-Digital Converter - Analog-Sayısal Çevirici) dir. Örneğin 10-bit ADC (Arduino Uno/PIC16F877A) 0–5 V arasındaki analog gerilimi 2¹⁰ = 1024 seviyeye (0–1023) böler ve adım çözünürlüğü 5 V / 1023 ≈ 4,88 mV olur; 12-bit ADC'de (ARM32) ise 4096 seviye (0–4095) elde edilir. Dijital Termometre devresinde yaygın kullanılan LM35 analog sıcaklık sensörü her 1 °C sıcaklık artışı için çıkışında doğrusal olarak 10 mV gerilim üretir (ör. 25 °C'de 250 mV). Okunan ADC ham değerinden sıcaklık şu formülle hesaplanır: V_mV = (ADC_değeri × 5000) / 1023 ve T (°C) = V_mV / 10. Alternatif olarak NTC termistörlerde gerilim bölücü direnç ve Steinhart-Hart/Beta formülü kullanılır.",
+      "bulletPoints": [
+        "10-bit ADC 0–5 V gerilimi 0–1023 (1024 adım) arası tam sayıya dönüştürür.",
+        "12-bit ADC (ARM32 vb.) 0–4095 aralığıyla çok daha yüksek ölçüm hassasiyeti sunar.",
+        "LM35 sıcaklık sensörü her 1 °C için doğrusal 10 mV çıkış gerilimi verir (0 °C = 0 mV, 30 °C = 300 mV).",
+        "Ölçüm kararlılığı için yazılımda birden fazla ADC örneğinin ortalaması alınabilir.",
+        "Hesaplanan sıcaklık değeri LCD veya 7-segment display üzerinde °C cinsinden gösterilir."
+      ],
+      "examTip": "10-bit ADC'nin 0–1023 aralığında (1024 adım) çalıştığını ve LM35 sensörünün her 1 °C'de 10 mV çıkış verdiğini kesinlikle ezberle!",
+      "commonMistakes": [
+        "LM35'in VCC ve GND pinlerini ters bağlayıp sensörü aşırı ısıtarak yakmak.",
+        "ADC ham değerini (0-1023) doğrudan sıcaklık (°C) sanıp voltaj/10 dönüşümü yapmadan ekrana yazmak."
+      ],
+      "realWorldExample": "5 V referanslı 10-bit ADC'de LM35 sensöründen okunan ham değer 51 ise: V = (51 × 5000) / 1023 ≈ 249,3 mV ve sıcaklık T = 249,3 / 10 ≈ 24,9 °C olarak LCD'ye yazılır.",
+      "textDiagram": "  [LM35 (10mV/C)] --(Analog V)--> [10-bit ADC (0..1023)]\n                                           |\n  [LCD: 25.0 C] <--- [T = V_mV / 10] <-----+"
+    },
+    {
+      "heading": "Mesafe Ölçer ve Gaz Dedektörü Devreleri",
+      "coreIdea": "Ultrasonik (HC-SR04) veya kızılötesi (Sharp GP2Y) sensörlerle mesafe ölçümü, MQ serisi elektrokimyasal sensörlerle ise yanıcı gaz ve duman algılama devreleri yapılır.",
+      "detailedExplanation": "Mesafe Ölçer Devresi: En yaygın yöntem HC-SR04 ultrasonik sensördür (Trig pini 10 µs tetiklenir, 40 kHz ses dalgası gönderilir ve Echo pininin HIGH kaldığı süre ölçülür; ses hızı ~340 m/s olduğundan Mesafe (cm) = (Süre_µs × 0,034) / 2). Analog mesafe ölçümünde ise Sharp GP2Y0A21 gibi kızılötesi analog sensörler nesne uzaklığına göre doğrusal olmayan bir analog voltaj üretir ve ADC üzerinden okunur. Gaz Dedektörü Devresi: MQ-2 (LPG, metan, duman), MQ-4 (doğal gaz) veya MQ-7 (karbon monoksit) gibi yarı iletken gaz sensörleri kullanılır. Sensör içindeki ısıtıcı bobin algılama elemanını ısıtır; ortamdaki gaz yoğunluğu arttıkça sensör direnci düşer ve yük direnci üzerinden ADC pinine giden analog gerilim yükselir. Belirlenen eşik değeri aşıldığında mikrodenetleyici buzzer alarmını çalar, kırmızı uyarı LED'ini yakar ve röle üzerinden havalandırma fanını veya gaz kesme selenoid valfini tetikler.",
+      "bulletPoints": [
+        "Ultrasonik mesafe hesabında ses gidip geri döndüğü için süre 2'ye bölünür: d = (t × 0,034) / 2.",
+        "Analog IR mesafe sensörleri ADC girişinden okunur ve kalibrasyon eğrisiyle cm'ye çevrilir.",
+        "MQ serisi gaz sensörleri (MQ-2, MQ-4, MQ-7) hem analog çıkış (AO) hem ayarlanabilir dijital çıkış (DO) sunar.",
+        "MQ sensörleri içinde ısıtıcı bulunduğu için ilk enerjilendirmede 1-2 dakika ön ısıtma kararlılık süresi gerektirir.",
+        "Tehlikeli gaz eşiği aşılınca sesli/ışıklı alarm yanında otomatik fan veya kesme valfi tetiklenmelidir."
+      ],
+      "examTip": "Ultrasonik mesafe ölçümünde formülde neden '/ 2' olduğunu unutma: Ses dalgası engele gidip yansıyarak geri döndüğü için ölçülen süre iki kat mesafeye aittir!",
+      "commonMistakes": [
+        "MQ gaz sensörünün ısıtıcı akımını hesaba katmayıp zayıf USB/MCU piniyle beslemeye çalışmak (haricî 5 V besleme önerilir).",
+        "Ultrasonik sensörde gidiş-dönüş süresini 2'ye bölmeyi unutup mesafeyi gerçek değerin 2 katı bulmak."
+      ],
+      "realWorldExample": "Mutfak/kazan dairesi gaz alarm projesinde MQ-4 sensörünün analog çıkışı A0 pininden okunur; ADC değeri 450 eşiğinin üzerine çıktığında röle çekilerek egzoz fanı çalıştırılır ve buzzer öter.",
+      "textDiagram": "  [MQ-2/4 Gaz Sensoru] --(AO Analog)--> [MCU ADC] --(> Esik?)--> [Buzzer + Fan]\n  [Ultrasonik Sensor]  --(Echo Sure)--> [d = (t*0.034)/2] -----> [LCD: cm]"
+    },
+    {
+      "heading": "PWM ile DC Motor Hız Kontrol Devresi",
+      "coreIdea": "Potansiyometreden okunan analog gerilim ADC ile sayısallaştırılır; bu değere orantılı üretilen PWM (Darbe Genişlik Modülasyonu) sinyali MOSFET/L298N sürücü üzerinden DC motor hızını ayarlar.",
+      "detailedExplanation": "Mikrodenetleyiciler doğrudan değişken analog voltaj üretmek yerine, DC motor ve ısıtıcı hız/güç kontrolünde çok daha verimli olan PWM (Pulse Width Modulation - Darbe Genişlik Modülasyonu) yöntemini kullanır. PWM sinyalinin frekansı sabit kalırken, sinyalin lojik 1 (HIGH) kaldığı sürenin toplam periyoda oranı olan Görev Döngüsü (Duty Cycle: %0–%100) değiştirilir; böylece motorun gördüğü ortalama DC gerilim 0 V ile V_besleme arasında ayarlanır. Uygulamada 10 kΩ potansiyometrenin orta ucu ADC pinine (0–1023) bağlanır ve yazılımda 8-bit PWM aralığına (0–255) ölçeklenir (ör. `analogWrite(pin, adc/4)` veya `map()`). Motor yüksek akım çektiği için PWM çıkışı doğrudan motora değil, L293D/L298N H-köprüsü sürücü entegresine (yön + hız kontrolü için) veya N-kanal güç MOSFET'ine (tek yönlü hız kontrolü için, motor uçlarına paralel ters koruma diyotuyla birlikte) uygulanır.",
+      "bulletPoints": [
+        "PWM, sabit frekansta darbe genişliğini (Duty Cycle %0-%100) değiştirerek ortalama gücü ayarlar.",
+        "Potansiyometre (0-1023 ADC) değeri map() veya /4 işlemiyle 8-bit PWM (0-255) değerine ölçeklenir.",
+        "Tek yönlü hız kontrolünde MOSFET + motora paralel ters koruma (flyback) diyotu kullanılır.",
+        "İleri-geri yön + hız kontrolü için L298N veya L293D gibi H-köprüsü (H-Bridge) sürücü entegreleri kullanılır.",
+        "PWM yöntemi seri dirençle hız kontrolüne göre ısı kaybı çok düşük olduğu için yüksek verimlidir."
+      ],
+      "examTip": "10-bit ADC (0–1023) değerini 8-bit PWM (0–255) çıkışına dönüştürmek için 4'e bölündüğünü (1023/4 ≈ 255) ve yön kontrolü için H-köprüsü (L298N) kullanıldığını unutma!",
+      "commonMistakes": [
+        "DC motoru doğrudan mikrodenetleyicinin PWM pinine bağlayıp pini yakmak.",
+        "Endüktif DC motor uçlarına ters koruma diyotu bağlamayıp MOSFET'i bozmak."
+      ],
+      "realWorldExample": "Bir robot kol veya konveyör projesinde 10 kΩ potansiyometre yarıya (%50) çevrildiğinde ADC ~512 okur, PWM duty cycle %50 (128/255) olur ve 12 V motor L298N üzerinden yaklaşık yarı devirde döner.",
+      "textDiagram": "  [Potansiyometre] -> [ADC: 0..1023] -> [Olcekle: 0..255 PWM]\n                                                |\n  [DC Motor (12V)] <-- [MOSFET / L298N H-Bridge]+"
+    },
+    {
+      "heading": "Mikrodenetleyicili Dijital Voltmetre Devresi ve Gerilim Bölücü",
+      "coreIdea": "Mikrodenetleyici ADC girişi maksimum 5 V (veya 3,3 V) ölçebildiği için daha yüksek DC gerilimleri (ör. 0-30 V) ölçmek amacıyla girişe hassas dirençli Gerilim Bölücü devre kurulur.",
+      "detailedExplanation": "Mikrodenetleyicilerin analog giriş (ADC) pinleri kendi çalışma besleme gerilimini (genelde 5 V veya 3,3 V) aşan bir gerilime doğrudan bağlanırsa pin ve çip kalıcı olarak yanar. Bu nedenle 0–25 V veya 0–50 V arası ölçüm yapan bir Dijital Voltmetre devresi tasarlarken ADC girişinin önüne iki dirençten oluşan bir Gerilim Bölücü (Voltage Divider) kurulur: V_out = V_in × [R2 / (R1 + R2)]. Örneğin 0–25 V aralığını 0–5 V'a düşürmek için R1 = 40 kΩ (veya 30 kΩ) ve R2 = 10 kΩ seçilirse bölme oranı 1/5 olur (25 V girişte ADC ucunda tam 5 V oluşur). Güvenlik için ADC pinine paralel 5,1 V Zener diyot (aşırı voltaj koruması) eklenmesi önerilir. Yazılımda ADC'den okunan voltaj değeri bu bölme katsayısıyla (ör. ×5) çarpılarak gerçek giriş gerilimi hesaplanır ve LCD ekrana yazdırılır.",
+      "bulletPoints": [
+        "ADC pini asla mikrodenetleyici besleme geriliminden (5 V / 3,3 V) yüksek voltaja doğrudan bağlanmamalıdır.",
+        "Gerilim bölücü formülü: V_adc = V_giriş × R2 / (R1 + R2).",
+        "Yazılımda ölçülen V_adc değeri bölme oranının tersi olan (R1 + R2) / R2 katsayısıyla çarpılarak gerçek voltaj bulunur.",
+        "Aşırı gerilim ve ters bağlantıya karşı ADC girişine 5,1 V Zener diyot ve seri koruma direnci eklenir.",
+        "Ölçüm doğruluğu için %1 toleranslı metal film dirençler ve kararlı referans gerilimi (AREF) tercih edilir."
+      ],
+      "examTip": "Gerilim bölücü hesabını mutlaka bil: V_adc = V_in · R2 / (R1 + R2). Örneğin R1 = 30 kΩ, R2 = 10 kΩ ise 20 V girişte ADC ucuna 20 × 10 / (30+10) = 5 V gelir!",
+      "commonMistakes": [
+        "24 V aküyü doğrudan Arduino A0 pinine bağlayıp mikrodenetleyiciyi yakmak.",
+        "Gerilim bölücü kurup yazılımda bölme katsayısıyla çarpmayı unutarak ekranda 25 V yerine 5 V göstermek."
+      ],
+      "realWorldExample": "Bir güneş paneli şarj kontrol projesinde 0–25 V panel gerilimini ölçmek için R1 = 30 kΩ, R2 = 10 kΩ (%1 toleranslı) gerilim bölücü ile 5,1 V Zener koruma kurulur ve yazılımda okunan ADC gerilimi 4 ile çarpılarak panel voltajı LCD'ye yazılır.",
+      "textDiagram": "  (V_in: 0-25V) ---[ R1 = 30k ]---+---[ R2 = 10k ]--- (GND)\n                                  |\n                          [5.1V Zener Koruma]\n                                  |\n                           (MCU ADC: 0-5V)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "ADC (Analog-Sayısal Çevirici)",
+      "definition": "Sensörlerden gelen sürekli analog gerilimi mikrodenetleyicinin işleyebileceği ikili (sayısal) değerlere (ör. 0–1023) çeviren birim."
+    },
+    {
+      "term": "LM35",
+      "definition": "Her 1 °C sıcaklık değişimi için çıkışında doğrusal olarak 10 mV analog gerilim üreten hassas sıcaklık sensörü."
+    },
+    {
+      "term": "HC-SR04 (Ultrasonik Sensör)",
+      "definition": "40 kHz ses dalgası gönderip yansıma süresini ölçerek temassız mesafe tespiti yapan sensör modülü."
+    },
+    {
+      "term": "MQ Gaz Sensörü",
+      "definition": "İçindeki ısıtmalı yarı iletken algılayıcı sayesinde LPG, metan, duman veya CO gaz yoğunluğuna göre analog çıkış veren sensör."
+    },
+    {
+      "term": "Duty Cycle (Görev Döngüsü)",
+      "definition": "PWM sinyalinin bir periyot içinde lojik 1 (HIGH) seviyesinde kaldığı sürenin toplam periyoda yüzdelik oranı."
+    },
+    {
+      "term": "Gerilim Bölücü",
+      "definition": "İki direnç yardımıyla yüksek DC gerilimi mikrodenetleyici ADC girişinin güvenli ölçüm sınırına (0–5 V) oranlayarak düşüren devre."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "5 V referanslı 10-bit bir ADC kaç adıma sahiptir ve 1 adım kaç milivolta karşılık gelir?",
+      "back": "2¹⁰ = 1024 adım (0–1023); adım çözünürlüğü 5000 mV / 1023 ≈ 4,88 mV.",
+      "hint": "2 üzeri 10",
+      "tag": "ADC"
+    },
+    {
+      "front": "LM35 sıcaklık sensörü 35 °C ortam sıcaklığında çıkış pininde kaç milivolt üretir?",
+      "back": "350 mV (0,35 V) — çünkü her 1 °C için 10 mV üretir.",
+      "hint": "10 mV / °C",
+      "tag": "Sensör"
+    },
+    {
+      "front": "HC-SR04 ultrasonik mesafe sensöründe ölçülen Echo süresi neden 2'ye bölünür?",
+      "back": "Ses dalgası engele gidip geri yansıdığı için ölçülen süre gidiş+dönüş (iki kat) mesafeye aittir.",
+      "hint": "Gidiş-dönüş",
+      "tag": "Mesafe"
+    },
+    {
+      "front": "10-bit ADC (0–1023) ile okunan potansiyometre değerini 8-bit PWM (0–255) çıkışına nasıl ölçeklersiniz?",
+      "back": "ADC değerini 4'e bölerek (veya map(adc, 0, 1023, 0, 255) fonksiyonuyla).",
+      "hint": "1024 / 256 = 4",
+      "tag": "PWM"
+    },
+    {
+      "front": "0–20 V DC gerilimi 5 V'luk ADC pinine zarar vermeden ölçmek için R2 = 10 kΩ seçilirse R1 direnci kaç kΩ olmalıdır?",
+      "back": "R1 = 30 kΩ (V_adc = 20 × 10 / (30 + 10) = 5 V).",
+      "hint": "1/4 bölme oranı",
+      "tag": "Voltmetre"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "10-bit çözünürlüklü bir ADC birimi analog gerilimi 0 ile 1023 arasında tam sayı değerlere dönüştürür.",
+      "isTrue": true,
+      "explanation": "2¹⁰ = 1024 farklı seviye (0'dan 1023'e kadar) elde edilir."
+    },
+    {
+      "statement": "LM35 analog sıcaklık sensörünün çıkışı sıcaklıkla doğrusal olarak her 1 °C'de 10 mV artar.",
+      "isTrue": true,
+      "explanation": "LM35 kalibrasyon gerektirmeyen 10 mV/°C ölçekli bir sensördür."
+    },
+    {
+      "statement": "24 V DC akü gerilimini ölçmek için akü (+) kutbu doğrudan Arduino'nun A0 analog giriş pinine bağlanabilir.",
+      "isTrue": false,
+      "explanation": "5 V üzerindeki gerilim ADC pinini ve mikrodenetleyiciyi yakar; mutlaka gerilim bölücü direnç devresi kurulmalıdır."
+    },
+    {
+      "statement": "MQ serisi gaz sensörleri ölçüm kararlılığı için içlerindeki ısıtıcı bobin sayesinde kısa bir ön ısıtma süresine ihtiyaç duyar.",
+      "isTrue": true,
+      "explanation": "Algılama yüzeyi belirli çalışma sıcaklığına ulaşmadan kararlı okuma alınamaz."
+    },
+    {
+      "statement": "DC motor hız kontrolünde PWM sinyalinin Duty Cycle oranı %0'dan %100'e çıkarıldığında motor devri azalır.",
+      "isTrue": false,
+      "explanation": "Duty Cycle arttıkça motora uygulanan ortalama gerilim yükselir ve motor devri artar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Mikrodenetleyicide sürekli değişen sensör gerilimlerini sayısal değerlere dönüştüren birime ____ (Analog-Sayısal Çevirici) denir.",
+      "answer": "ADC",
+      "acceptableAnswers": [
+        "adc"
+      ],
+      "hint": "Analog-to-Digital Converter",
+      "explanation": "ADC analog dünyayı mikrodenetleyicinin anlayacağı dijital sayılara çevirir."
+    },
+    {
+      "prompt": "LM35 sıcaklık sensörü her 1 °C sıcaklık artışı için çıkışında ____ mV gerilim üretir.",
+      "answer": "10",
+      "acceptableAnswers": [
+        "10 mV",
+        "on"
+      ],
+      "hint": "25 °C'de 250 mV verir.",
+      "explanation": "10 mV/°C doğrusal ölçek faktörü hesaplamayı kolaylaştırır."
+    },
+    {
+      "prompt": "5 V'tan yüksek DC gerilimleri ADC piniyle güvenli ölçebilmek için girişe iki dirençli ____ devresi kurulur.",
+      "answer": "gerilim bölücü",
+      "acceptableAnswers": [
+        "Gerilim bölücü",
+        "voltaj bölücü"
+      ],
+      "hint": "V_adc = V_in · R2 / (R1 + R2)",
+      "explanation": "Gerilim bölücü yüksek voltajı ADC sınırına oranlar."
+    },
+    {
+      "prompt": "DC motor hız kontrolünde sabit frekansta darbe genişliğini değiştirme tekniğine ____ denir.",
+      "answer": "PWM",
+      "acceptableAnswers": [
+        "pwm",
+        "Darbe Genişlik Modülasyonu"
+      ],
+      "hint": "Duty cycle değiştirilir.",
+      "explanation": "PWM sürücü katı üzerinden verimli motor hız kontrolü sağlar."
+    },
+    {
+      "prompt": "HC-SR04 ultrasonik sensör ile mesafe hesaplanırken Echo süresi sesin gidip dönmesi nedeniyle ____ sayısına bölünür.",
+      "answer": "2",
+      "acceptableAnswers": [
+        "iki"
+      ],
+      "hint": "Gidiş + dönüş = 2 yol",
+      "explanation": "Tek yönlü mesafeyi bulmak için toplam süre yarıya bölünür."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "10-bit ADC",
+      "right": "0 – 1023 arası sayısal dönüşüm",
+      "hint": "1024 seviye"
+    },
+    {
+      "left": "LM35",
+      "right": "10 mV / °C doğrusal sıcaklık sensörü",
+      "hint": "Dijital termometre"
+    },
+    {
+      "left": "HC-SR04",
+      "right": "40 kHz ultrasonik mesafe ölçümü",
+      "hint": "Trig & Echo"
+    },
+    {
+      "left": "MQ-2 / MQ-4",
+      "right": "Yanıcı gaz ve duman algılama",
+      "hint": "Isıtmalı sensör"
+    },
+    {
+      "left": "Gerilim Bölücü",
+      "right": "Yüksek DC voltajı 0-5 V ADC sınırına indirme",
+      "hint": "Dijital voltmetre"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "5 V referans gerilimli 10-bit ADC kullanan bir mikrodenetleyicide analog giriş pinine 2,5 V uygulandığında ADC çıkışında yaklaşık hangi sayısal değer okunur?",
+      "options": [
+        "255",
+        "512",
+        "1023",
+        "2500"
+      ],
+      "correctIndex": 1,
+      "explanation": "2,5 V tam 5 V'un yarısı olduğu için 1023 / 2 ≈ 512 değeri okunur."
+    },
+    {
+      "question": "LM35 sıcaklık sensörünün çıkış gerilimi 420 mV olarak ölçüldüğüne göre ortam sıcaklığı kaç °C'dir?",
+      "options": [
+        "4,2 °C",
+        "21 °C",
+        "42 °C",
+        "420 °C"
+      ],
+      "correctIndex": 2,
+      "explanation": "LM35 her 1 °C için 10 mV ürettiğinden 420 mV / 10 = 42 °C bulunur."
+    },
+    {
+      "question": "0–30 V arası ölçüm yapacak bir dijital voltmetre devresinde R1 = 50 kΩ ve R2 = 10 kΩ ile gerilim bölücü kurulmuştur. Girişe 30 V uygulandığında ADC pininde kaç Volt oluşur?",
+      "options": [
+        "3 V",
+        "5 V",
+        "6 V",
+        "15 V"
+      ],
+      "correctIndex": 1,
+      "explanation": "V_adc = 30 × [10 / (50 + 10)] = 30 × (10 / 60) = 5 V bulunur (5 V ADC sınırı için tam uygundur)."
+    },
+    {
+      "question": "HC-SR04 ultrasonik mesafe sensörü ile yapılan ölçümde Echo pininin HIGH kalma süresi 1000 µs (1 ms) ölçülmüştür. Ses hızı 0,034 cm/µs alındığında engel kaç cm uzaklıktadır?",
+      "options": [
+        "17 cm",
+        "34 cm",
+        "68 cm",
+        "100 cm"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mesafe = (1000 × 0,034) / 2 = 34 / 2 = 17 cm bulunur."
+    },
+    {
+      "question": "Potansiyometre ile 12 V DC motorun hızını hem ileri hem geri yönde kontrol etmek isteyen bir öğrenci PWM çıkışı ile motor arasına hangi sürücü devreyi bağlamalıdır?",
+      "options": [
+        "L298N gibi H-Köprüsü (H-Bridge) motor sürücü modülü",
+        "Yalnızca 220 Ω direnç",
+        "74HC595 kaydırmalı yazmaç",
+        "LM35 sensörü"
+      ],
+      "correctIndex": 0,
+      "explanation": "H-köprüsü sürücüleri (L298N/L293D) PWM ile hız kontrolü yanında motorun dönüş yönünü de tersleyebilir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Dijital termometre devresinde LM35 verisinin LCD'de gösterilme adımlarını sıraya diziniz.",
+      "items": [
+        "LM35 sensörü ortam sıcaklığına orantılı analog milivolt sinyali üretir.",
+        "Mikrodenetleyici ADC birimi analog gerilimi 0–1023 arası sayısal değere çevirir.",
+        "Yazılım, ADC değerini milivolta ve 10'a bölerek °C sıcaklığına dönüştürür.",
+        "Hesaplanan sıcaklık değeri I2C/paralel LCD ekrana yazdırılır."
+      ],
+      "explanation": "Analog algılama -> ADC dönüşümü -> Matematiksel ölçekleme -> Ekran çıktısı sırası izlenir."
+    },
+    {
+      "prompt": "0–25 V dijital voltmetre devresinin tasarım ve kalibrasyon adımlarını sıralayınız.",
+      "items": [
+        "Maksimum 25 V girişte ADC ucunu 5 V altında tutacak R1 ve R2 gerilim bölücü dirençlerini hesapla.",
+        "ADC pinini korumak için R2'ye paralel 5,1 V Zener diyot bağla.",
+        "Yazılımda ADC okumasını gerçek giriş voltajına çarpan bölme katsayısıyla ölçekle.",
+        "Referans bir multimetreyle karşılaştırarak ölçüm doğruluğunu doğrula."
+      ],
+      "explanation": "Direnç hesabı -> Zener koruma -> Yazılım ölçekleme -> Multimetre doğrulaması yapılır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Yanlış Hesaplanan Gerilim Bölücü Yüzünden Yanan ADC Pini",
+      "scenario": "Bir öğrenci 0–24 V DC güç kaynağının voltajını okumak için 5 V'luk mikrodenetleyicinin A0 pinine R1 = 10 kΩ ve R2 = 10 kΩ dirençleriyle gerilim bölücü bağlamıştır. Güç kaynağını 24 V'a çıkardığında mikrodenetleyici ısınmış ve A0 pini bozulmuştur.",
+      "question": "A0 pininin bozulma sebebi nedir?",
+      "options": [
+        "R1 = R2 seçildiği için 24 V yarıya bölünüp A0 pinine 12 V gitmiş ve 5 V sınırını aşarak pini yakmıştır",
+        "Dirençler 10 kΩ yerine 10 Ω olmalıydı",
+        "Zener diyot ters bağlanmıştır",
+        "ADC çözünürlüğü 12-bit seçilmiştir"
+      ],
+      "correctIndex": 0,
+      "explanation": "24 V için en az 1/5 oranında bölme (ör. R1 = 40 kΩ, R2 = 10 kΩ -> 24/5 = 4,8 V) ve 5,1 V Zener koruma kullanılmalıdır."
+    },
+    {
+      "title": "Enerji Verildiği İlk Saniyede Alarm Veren Gaz Dedektörü",
+      "scenario": "MQ-2 gaz sensörlü alarm projesi temiz havadaki sınıfta ilk kez fişe takıldığında ilk 15 saniye boyunca sürekli gaz alarmı çalmış, yaklaşık 1 dakika sonra ise susup normale dönmüştür.",
+      "question": "Bu davranışın sebebi nedir ve yazılımda nasıl yönetilmelidir?",
+      "options": [
+        "MQ serisi sensörlerin içindeki ısıtıcı bobin çalışma sıcaklığına ulaşana kadar direnç kararsızdır; yazılımda başlangıçta 30-60 saniye ön ısıtma bekleme süresi tanımlanmalıdır",
+        "Sınıfta kesinlikle gaz kaçağı vardır",
+        "Buzzer ters bağlanmıştır",
+        "ADC pini bozuktur"
+      ],
+      "correctIndex": 0,
+      "explanation": "MQ sensörleri ön ısıtma gerektirir; açılışta 30-60 saniye alarm eşiği kontrolünü bekletmek yanlış alarmları önler."
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "id": "11-elektrik-elektronik-goruntu-sistemleri-u2",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Görüntü Sistemleri",
+  "subjectSlug": "goruntu-sistemleri",
+  "branches": [
+    "goruntu-ve-ses-sistemleri"
+  ],
+  "unitNumber": 2,
+  "title": "Uydu Anten Tesisat Kurulumu",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Görüntü Sistemleri 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/GÖRÜNTÜ SİSTEMLERİ-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "70-123",
+    "chapter": "2. Öğrenme Birimi: Uydu Anten Tesisat Kurulumu"
+  },
+  "summaryCards": [
+    {
+      "heading": "Uydu Antenleri, LNB ve Frekans Dönüşümü",
+      "coreIdea": "Parabolik veya ofset çanak antenler uydudan gelen 10,7–12,75 GHz Ku bandı sinyallerini odak noktasındaki LNB'ye toplar; LNB bu sinyali 950–2150 MHz ara frekansa düşürür.",
+      "detailedExplanation": "Uydu yayınları genellikle Ku bandında (10,70–12,75 GHz) çok yüksek frekansta ve düşük güçte dünyaya ulaşır. Çanak antenin parabolik yüzeyi bu paralel elektromanyetik dalgaları odak noktasındaki LNB'ye (Low-Noise Block Downconverter) yansıtır; evlerde kar birikmesini azaltan ve daha dik duran Ofset çanak antenler yaygındır. Koaksiyel kablo 12 GHz gibi aşırı yüksek frekansları çok fazla zayıflatacağı için LNB, içindeki düşük gürültülü yükselteç ve lokal osilatör (Alt Bant LO = 9,75 GHz, Üst Bant LO = 10,60 GHz) yardımıyla frekansı 950–2150 MHz ara frekans (IF) bandına düşürür. Polarizasyon ve bant seçimi uydu alıcısının koaksiyel kablodan gönderdiği voltaj ve tonla yapılır: 13 V Dikey (V), 18 V Yatay (H); 0 kHz Alt Bant, 22 kHz Üst Bant.",
+      "bulletPoints": [
+        "LNB kontrol sinyalleri: 13 V = Dikey (Vertical), 18 V = Yatay (Horizontal); 22 kHz tonu = Üst Bant.",
+        "LNB çeşitleri: Single (tek çıkış), Twin (çift), Quad (4 çıkışlı dahili switchli), Quattro (merkezi multiswitch için 4 sabit polarite çıkışlı) ve Octo (8 çıkış).",
+        "Quattro LNB doğrudan uydu alıcısına bağlanmaz; V/L, V/H, H/L, H/H uçları merkezi Multiswitch girişine bağlanır.",
+        "Ofset çanaklarda odak noktası çanak merkezinin biraz altındadır ve çanak daha dik durur."
+      ],
+      "examTip": "Uydu tesisatında LNB kutuplaşma (polarizasyon) ve bant seçimi: 13 V = Dikey (V), 18 V = Yatay (H), 22 kHz = Üst Bant; merkezi sistemlerde ise mutlaka Quattro LNB + Multiswitch kullanılır!",
+      "commonMistakes": [
+        "Merkezi multiswitch sistemine Quattro LNB yerine yanlışlıkla Quad LNB takmak (bazı kanallar çekmez).",
+        "LNB'nin yatay/dikey açı ayarını (Skew / LNB dönüklüğü) yapmadan bırakıp sinyal kalitesini düşürmek."
+      ],
+      "realWorldExample": "TÜRKSAT 42°E uydusunu ayarlarken LNB kelepçe içinde hafifçe (yaklaşık saat 7–8 yönüne) çevrilerek Skew açısı ayarlanır ve çapraz polarizasyon paraziti en aza indirilir.",
+      "textDiagram": "[Uydu: 10,7-12,75 GHz] ──► [Çanak Anten] ──► [LNB (13V/18V, 22kHz)] ──(950-2150 MHz IF)──► [Alıcı / Multiswitch]"
+    },
+    {
+      "heading": "Koaksiyel Kablo, F Konnektör, DiSEqC ve Multiswitch",
+      "coreIdea": "Uydu tesisatında 75 Ω empedanslı RG-6 koaksiyel kablo ve F konnektör kullanılır; çoklu uydu seçimi DiSEqC anahtarlarla, çoklu daire dağıtımı ise Multiswitch ile yapılır.",
+      "detailedExplanation": "Uydu anten tesisatlarında sinyal kaybını düşük tutmak için 75 Ω karakteristik empedansa sahip RG-6 U6 (bakır veya bakır kaplı çelik orta iletkenli, alüminyum/bakır folyolu ve örgülü) koaksiyel kablo kullanılır. Kablo uçlarına vidalanan F konnektörlerde dış örgü ve folyonun orta canlı bakır iletkene kesinlikle temas etmemesi gerekir. Birden fazla çanak antenden (ör. Türksat + Hotbird) tek uydu alıcısına kablo indirmek için DiSEqC (Digital Satellite Equipment Control) 2x1 veya 4x1 anahtar kullanılır. Apartman ve sitelerde ise her daireye bağımsız tüm kanalları dağıtmak için Quattro LNB'lerden beslenen Multiswitch (santral) kurulur; uzun kablo hatlarında zayıflayan sinyali güçlendirmek için hat yükselticisi (Line Amplifikatör) eklenir.",
+      "bulletPoints": [
+        "Uydu kablosu empedansı 75 Ω'dur (RG-6 veya uzun mesafelerde RG-11).",
+        "Kablo ekleri ve dış ortam F konnektörleri su almaması için kauçuk makaron veya F-konnektör koruma başlığıyla yalıtılmalıdır.",
+        "DiSEqC anahtarı tek alıcıya birden fazla uyduyu (ör. Port A: Türksat, Port B: Hotbird) bağlar.",
+        "Multiswitch üzerinde kaskad (sonlandırma) boş uçları varsa 75 Ω F-sonlandırma direnci takılarak sinyal yansıması önlenir."
+      ],
+      "examTip": "Apartman merkezi uydu sisteminde (Multiswitch) her daire bağımsız olarak istediği uydu/polarite kanalını izleyebilir; basit T-splitter (bölücü) ile uydu sinyali bölünürse alıcılar 13V/18V çakışması yaşar!",
+      "commonMistakes": [
+        "Tek LNB kablosunu pasif splitter ile iki TV'ye bölüp iki TV'de farklı polaritede kanal açınca birinin sinyalinin kesilmesine şaşırmak.",
+        "Çatıdaki F konnektörleri su yalıtımı yapmadan bırakıp yağmur suyunun kablo içinden TV'ye kadar sızmasına yol açmak."
+      ],
+      "realWorldExample": "Bir apartmanda 16 daireye 2 uydu (Türksat + Hotbird) dağıtımı için 2 adet Quattro LNB (8 kablo) 9/16 Multiswitch santraline bağlanır.",
+      "textDiagram": "Merkezi Sistem: [2x Quattro LNB (8 Hat)] ──► [9/16 Multiswitch] ══(Her Daireye 1 Bağımsız RG-6 Hat)══► [Daire Prizleri]"
+    },
+    {
+      "heading": "Çanak Anten Montajı ve Uydu Yön Bulucu (Satfinder) ile Ayar",
+      "coreIdea": "Çanak anten sağlam L-ayak direğe su terazisiyle dik monte edilir; Azimuth (yatay yön), Elevation (dik açı) ve Skew (LNB açısı) uydu yön bulucuyla maksimum sinyal kalitesine ayarlanır.",
+      "detailedExplanation": "Çanak anten montajına güney yönü açık (önünde bina, ağaç gibi engel olmayan) sağlam bir duvar veya çatı noktası seçilerek başlanır. Montaj direği su terazisiyle tam dikey sabitlenmelidir; eğik direk çanağın açı ölçeğini bozar. Kurulumda üç temel açı ayarlanır: 1) Azimuth (Yatay/Pusula açısı, örneğin Türksat 42° Doğu için güneyden hafif doğuya), 2) Elevation (Yükselme/Dik açı, Türkiye'de yaklaşık 35°–45°), 3) Skew (LNB dönme açısı). Kaba yön pusula ile bulunduktan sonra LNB çıkışına bağlanan Uydu Yön Bulucu (Satfinder / Spektrum analizörlü cihaz) üzerinden sinyal seviyesi ve kalitesi (BER / C/N / MER) izlenerek milimetrik sağ-sol ve yukarı-aşağı ayar yapılır, ardından cıvatalar çapraz sıkılır.",
+      "bulletPoints": [
+        "Çanak anten direği su terazisiyle tam düşey (90°) monte edilmelidir.",
+        "Üç temel ayar açısı: Azimuth (yatay), Elevation (dikey) ve LNB Skew (polarizasyon dönüklüğü).",
+        "Önünde yapraklı ağaç veya yüksek duvar varsa Ku bandı sinyali tamamen kesilir (görüş hattı / line-of-sight şarttır).",
+        "Kuvvetli rüzgârda dönmemesi için çanak montaj cıvataları eşit ve sıkı torklanmalı, kablo direğe kelepçelenmelidir."
+      ],
+      "examTip": "Uydu anteni kurulumunda üç kritik açı ayarı vardır: Azimuth (yatay yön), Elevation (yükselme açısı) ve Skew (LNB çevirme açısı).",
+      "commonMistakes": [
+        "Sadece sinyal seviyesine (Strength) bakıp komşu başka bir uydunun sinyaline kilitlemek (uydu yön bulucuda NIT/uydu adı ve sinyal kalitesi MER doğrulanmalıdır).",
+        "Cıvataları sıkarken çanağın yönünü milimetrik kaçırmak."
+      ],
+      "realWorldExample": "Teknisyen Satfinder cihazında TÜRKSAT 42°E transponderini seçip MER değerini 14 dB üzerine çıkarana kadar ince ayar yaptıktan sonra cıvataları eşit sıkar.",
+      "textDiagram": "Çanak Ayar Açıları: [Azimuth: Yatay Yön] + [Elevation: Dikey Yükselme] + [Skew: LNB Dönüklüğü] ──► [Satfinder: Max Kalite/MER]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "LNB",
+      "definition": "Çanak anten odağında 10,7–12,75 GHz uydu sinyalini alıp yükselterek 950–2150 MHz ara frekansa düşüren birim."
+    },
+    {
+      "term": "Quattro LNB",
+      "definition": "Merkezi multiswitch sistemleri için V/L, V/H, H/L, H/H olmak üzere 4 sabit polarite ve bant çıkışı veren LNB."
+    },
+    {
+      "term": "Multiswitch",
+      "definition": "Quattro LNB'lerden gelen tüm uydu bantlarını çok sayıda daireye birbirinden bağımsız dağıtan merkezi uydu santrali."
+    },
+    {
+      "term": "DiSEqC",
+      "definition": "Tek uydu alıcısının birden fazla LNB/uydu arasında dijital komutlarla geçiş yapmasını sağlayan anahtarlama protokolü."
+    },
+    {
+      "term": "Azimuth / Elevation / Skew",
+      "definition": "Çanak antenin yatay yön açısı (Azimuth), dikey yükselme açısı (Elevation) ve LNB polarizasyon dönme açısı (Skew)."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Uydu alıcısından LNB'ye gönderilen 13 V, 18 V ve 22 kHz sinyalleri neyi seçer?",
+      "back": "13 V: Dikey (V) polarizasyon; 18 V: Yatay (H) polarizasyon; 22 kHz tonu: Üst Bant (11,7–12,75 GHz)."
+    },
+    {
+      "front": "Quattro LNB ile Quad LNB arasındaki fark nedir?",
+      "back": "Quad LNB doğrudan 4 bağımsız uydu alıcısına bağlanabilir; Quattro LNB ise yalnızca merkezi Multiswitch santraline bağlanır (her çıkışı sabit bant/polarite taşır)."
+    },
+    {
+      "front": "Uydu tesisatında kullanılan RG-6 koaksiyel kablonun karakteristik empedansı kaç ohmdur?",
+      "back": "75 Ω."
+    },
+    {
+      "front": "Çanak anten montajında ayarlanan üç temel açı nedir?",
+      "back": "Azimuth (yatay yön), Elevation (dik yükselme açısı) ve Skew (LNB dönme açısı)."
+    },
+    {
+      "front": "Tek bir uydu alıcısına iki farklı çanak antenden (ör. Türksat + Hotbird) gelen sinyali bağlamak için ne kullanılır?",
+      "back": "DiSEqC (2x1 veya 4x1) anahtarı."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Uydu tesisatında 13 V gerilim Yatay (H), 18 V gerilim ise Dikey (V) polarizasyonu seçer.",
+      "isTrue": false,
+      "explanation": "Tam tersidir: 13 V Dikey (V), 18 V Yatay (H) polarizasyonu seçer."
+    },
+    {
+      "statement": "Merkezi Multiswitch sistemlerinde her çıkışa 75 Ω empedanslı koaksiyel kablo ve F konnektör ile bağlantı yapılır.",
+      "isTrue": true,
+      "explanation": "Uydu dağıtımında standart empedans 75 Ω'dur."
+    },
+    {
+      "statement": "Tek bir Single LNB'den gelen kablo basit bir T-bölücü ile iki ayrı TV'ye bölünürse iki TV her kanalı bağımsız izleyebilir.",
+      "isTrue": false,
+      "explanation": "Bir alıcı 18 V (Yatay), diğeri 13 V (Dikey) isterse gerilim çakışması olur ve biri diğerini engeller; bunun için Twin/Quad LNB veya Multiswitch gerekir."
+    },
+    {
+      "statement": "LNB'nin temel görevi yüksek frekanslı Ku bandı sinyalini kablo içinde az kayıpla taşınabilecek 950–2150 MHz bandına düşürmektir.",
+      "isTrue": true,
+      "explanation": "12 GHz sinyali koaksiyel kabloda çok hızlı zayıfladığı için LNB frekans düşürme (downconversion) yapar."
+    },
+    {
+      "statement": "Çanak antenin önündeki ağaç dalları uydu sinyaline engel olmaz.",
+      "isTrue": false,
+      "explanation": "Ku bandı sinyalleri yaprak ve beton gibi engellerden geçemez; uyduya açık görüş hattı şarttır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Uydu alıcısından LNB'ye 13 V gönderildiğinde Dikey, ____ V gönderildiğinde ise Yatay (H) polarizasyon seçilir.",
+      "answer": "18",
+      "acceptableAnswers": [
+        "18",
+        "18 V"
+      ],
+      "hint": "13 V'tan büyük olan seçme gerilimi.",
+      "explanation": "18 V Yatay (Horizontal) polarizasyonu aktif eder."
+    },
+    {
+      "prompt": "Merkezi uydu dağıtımında kullanılan ve 4 sabit çıkışlı (V/L, V/H, H/L, H/H) olan LNB türü ____ LNB'dir.",
+      "answer": "Quattro",
+      "acceptableAnswers": [
+        "Quattro",
+        "quattro"
+      ],
+      "hint": "Multiswitch girişine takılan LNB.",
+      "explanation": "Quattro LNB multiswitch santralleri besler."
+    },
+    {
+      "prompt": "Tek uydu alıcısının birden fazla uydu (ör. Türksat ve Hotbird) arasında geçiş yapmasını sağlayan anahtara ____ denir.",
+      "answer": "DiSEqC",
+      "acceptableAnswers": [
+        "DiSEqC",
+        "diseqc"
+      ],
+      "hint": "2x1 veya 4x1 uydu anahtarı.",
+      "explanation": "DiSEqC dijital uydu ekipman kontrol anahtarıdır."
+    },
+    {
+      "prompt": "Uydu anten tesisatlarında kullanılan koaksiyel kabloların karakteristik empedansı ____ ohmdur.",
+      "answer": "75",
+      "acceptableAnswers": [
+        "75",
+        "75 Ω"
+      ],
+      "hint": "RG-6 kablo empedansı.",
+      "explanation": "TV ve uydu sistemleri 75 Ω empedansla çalışır."
+    },
+    {
+      "prompt": "Çanak anten ayarında yatay pusula açısına Azimuth, dikey yükselme açısına Elevation ve LNB döndürme açısına ____ denir.",
+      "answer": "Skew",
+      "acceptableAnswers": [
+        "Skew",
+        "skew",
+        "polarizasyon açısı"
+      ],
+      "hint": "LNB'nin kendi ekseninde çevrilmesi.",
+      "explanation": "Skew ayarı yatay ve dikey sinyallerin karışmasını önler."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "13 V / 18 V",
+      "right": "LNB Dikey (V) / Yatay (H) polarizasyon seçimi",
+      "hint": "Uydu alıcısı besleme voltajı"
+    },
+    {
+      "left": "22 kHz Tonu",
+      "right": "LNB'de Alt Bant / Üst Bant geçişi sağlar",
+      "hint": "Frekans bandı seçimi"
+    },
+    {
+      "left": "Quattro LNB",
+      "right": "Multiswitch santraline 4 sabit bant/polarite verir",
+      "hint": "Merkezi uydu sistemi"
+    },
+    {
+      "left": "DiSEqC Anahtar",
+      "right": "Birden fazla uyduyu tek kabloda birleştirir",
+      "hint": "4x1 anahtar"
+    },
+    {
+      "left": "Satfinder",
+      "right": "Çanak yönünü maksimum sinyal kalitesine ayarlar",
+      "hint": "Uydu yön bulucu"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir uydu anten tesisatında LNB çıkışından koaksiyel kabloya verilen ara frekans (IF) aralığı kaç MHz'dir?",
+      "options": [
+        "50–100 MHz",
+        "950–2150 MHz",
+        "10,7–12,75 GHz",
+        "2400–2483 MHz"
+      ],
+      "correctIndex": 1,
+      "explanation": "LNB 10,7–12,75 GHz uydudan gelen sinyali kablo üzerinden taşınabilen 950–2150 MHz aralığına düşürür."
+    },
+    {
+      "question": "16 daireli bir apartmana merkezi uydu sistemi kurulurken çanak antene hangi tip LNB takılmalıdır?",
+      "options": [
+        "Single LNB",
+        "Quattro LNB (Multiswitch ile birlikte)",
+        "Sadece T-splitter",
+        "Karasal TV anteni"
+      ],
+      "correctIndex": 1,
+      "explanation": "Multiswitch santraller 4 sabit polarite/bant çıkışı veren Quattro LNB ile çalışır."
+    },
+    {
+      "question": "Çanak anten montajında direğin su terazisiyle tam dikey (90°) sabitlenmemesi neye yol açar?",
+      "options": [
+        "Kablo rengi değişir",
+        "Elevation açı ölçeği şaşar ve uydu takibi/ayarı zorlaşır",
+        "LNB voltajı 50 V'a çıkar",
+        "F konnektör gevşer"
+      ],
+      "correctIndex": 1,
+      "explanation": "Eğik direk çanağın hem dikey hem yatay açılarını bozar."
+    },
+    {
+      "question": "Uydu alıcısından LNB'ye 18 V ve 22 kHz tonu birlikte gönderiliyorsa hangi yayın bandı ve polarizasyon seçilmiştir?",
+      "options": [
+        "Dikey (V) - Alt Bant",
+        "Yatay (H) - Üst Bant",
+        "Dikey (V) - Üst Bant",
+        "Yatay (H) - Alt Bant"
+      ],
+      "correctIndex": 1,
+      "explanation": "18 V = Yatay (H), 22 kHz açık = Üst Bant."
+    },
+    {
+      "question": "Uzun kablo mesafelerinde (ör. 80–100 m) uydu sinyal seviyesi aşırı zayıflıyorsa hatta ne eklenmelidir?",
+      "options": [
+        "Uydu hat sinyal yükseltici (Line Amplifikatör)",
+        "220 V trafo",
+        "DiSEqC motor",
+        "Bimetal termostat"
+      ],
+      "correctIndex": 0,
+      "explanation": "Line amplifikatör koaksiyel hat zayıflamasını telafi etmek için ara frekansta kazanç sağlar."
+    },
+    {
+      "question": "Dış ortamda LNB'ye bağlanan F konnektörün su alması ne gibi bir arızaya neden olur?",
+      "options": [
+        "Sinyal kalitesi artar",
+        "Konnektör ve kablo bakırı oksitlenir, kısa devre veya yüksek sinyal kaybı oluşur",
+        "TV çözünürlüğü 8K olur",
+        "LNB soğur"
+      ],
+      "correctIndex": 1,
+      "explanation": "Su sızıntısı 13/18 V DC besleme altında korozyonu hızlandırır ve kabloyu çürütür."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bireysel uydu çanak anten montaj ve ayar adımlarını sıraya diziniz.",
+      "items": [
+        "Güney yönü açık sağlam bir noktaya montaj direğini su terazisiyle dik sabitlemek",
+        "Çanak anteni toplayıp LNB'yi takarak F konnektörlü RG-6 kabloyu bağlamak",
+        "Uydu yön bulucuyu (Satfinder) LNB'ye bağlayıp Azimuth, Elevation ve Skew açılarını maksimum kaliteye ayarlamak",
+        "Cıvataları çapraz sıkıp dış F konnektörleri su geçirmez makaron/başlıkla yalıtmak"
+      ],
+      "explanation": "Direk -> Montaj/kablo -> Satfinder ile ayar -> Sıkma ve su yalıtımı."
+    },
+    {
+      "prompt": "Apartman merkezi uydu (Multiswitch) tesisatında sinyalin LNB'den daireye gidiş yolunu sıraya koyunuz.",
+      "items": [
+        "Çanak antendeki Quattro LNB'nin sinyali 4 sabit banda (V/L, V/H, H/L, H/H) ayırması",
+        "4 adet RG-6 kablonun Multiswitch santral girişlerine bağlanması",
+        "Multiswitch'in dairelerden gelen 13/18 V ve 22 kHz komutuna göre ilgili bandı seçmesi",
+        "Her daireye inen bağımsız RG-6 kablo ve F konnektörle TV/alıcıya ulaşması"
+      ],
+      "explanation": "Quattro LNB -> 4 Hat -> Multiswitch -> Bağımsız daire hattı."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Yağmurda Giden ve 'LNB Kısa Devre' Veren Uydu",
+      "scenario": "Bir müşterinin uydu yayını şiddetli yağmur yağdığında tamamen kesiliyor ve TV ekranında 'LNB Aşırı Yük' uyarısı çıkıyor. Çatıya çıkıldığında LNB ucundaki F konnektörün koruma kapağının olmadığı ve kablo içinin suyla dolup oksitlendiği görülüyor.",
+      "question": "Kalıcı onarım için teknisyen ne yapmalıdır?",
+      "options": [
+        "Sadece TV'yi yeniden başlatmalıdır",
+        "Su almış oksitli koaksiyel kablo kısmını kesip (gerekirse kabloyu yenileyip) temiz F konnektör ve su geçirmez koruma başlığı/makaron takmalıdır",
+        "13 V yerine 230 V vermelidir",
+        "Çanağı ters çevirmelidir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kablo içine giren su kısa devre ve yüksek zayıflamaya yol açar; ıslak bölüm kesilip su yalıtımı yapılmalıdır."
+    },
+    {
+      "title": "Bazı Kanalların Çekmediği Merkezi Sistem",
+      "scenario": "Yeni yapılan bir apartmanda 10/16 Multiswitch santraline çatıdaki çanaktan 4 kablo indirilmiştir. Ancak dairelerde yalnızca bazı kanallar çıkıyor, diğerleri 'Sinyal Yok' gösteriyor. Çatıya çıkıldığında multiswitche Quattro LNB yerine yanlışlıkla Quad LNB takıldığı görülüyor.",
+      "question": "Bu hata nasıl düzeltilir?",
+      "options": [
+        "Quad LNB sökülüp yerine her çıkışı sabit bant/polarite veren Quattro LNB takılır ve V/L, V/H, H/L, H/H uçları multiswitche doğru bağlanır",
+        "Kablolar kesilir",
+        "T-splitter eklenir",
+        "TV'ler değiştirilir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Multiswitch santraller her girişte sabit bir bant-polarite bekler; bu yüzden mutlaka Quattro LNB kullanılmalıdır."
+    }
+  ]
+}

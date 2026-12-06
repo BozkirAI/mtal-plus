@@ -1,0 +1,367 @@
+{
+  "id": "10-elektrik-elektronik-kumanda-ve-kontrol-atolyesi-u3",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Kumanda ve Kontrol Atölyesi",
+  "subjectSlug": "kumanda-ve-kontrol-atolyesi",
+  "branches": [
+    "endustriyel-bakim-onarim",
+    "otomasyon-sistemleri"
+  ],
+  "unitNumber": 3,
+  "title": "Asenkron Motorlarda Frenleme",
+  "estimatedMinutes": 25,
+  "sourceBook": {
+    "title": "Kumanda Ve Kontrol Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KUMANDA VE KONTROL ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "151-164",
+    "chapter": "3. Öğrenme Birimi: Asenkron Motorlarda Frenleme"
+  },
+  "summaryCards": [
+    {
+      "heading": "Frenleme Sisteminin Önemi ve Çeşitleri",
+      "coreIdea": "Asenkron motorların enerjisi kesildiğinde atalet nedeniyle hemen durmaması tehlike veya üretim hatası doğurur; bu nedenle mekanik ve elektriksel frenleme yöntemleri kullanılır.",
+      "detailedExplanation": "Vinçler, asansörler, testere tezgâhları, presler ve konveyör hatlarında motorun durdurma komutu verildiği anda kısa sürede ve güvenli biçimde durması gerekir. Motor enerjisi kesilip serbest bırakılırsa rotorun ve bağlı yükün kinetik enerjisi (ataleti) nedeniyle dönme uzun süre devam eder. Bu sorunu çözmek için frenleme sistemleri iki ana grupta uygulanır: Mekanik (elektromanyetik balatalı) frenleme ve Elektriksel frenleme (dinamik frenleme, ters akımla frenleme / karşıt akım ve rejeneratif frenleme). Elektriksel frenleme yöntemleri motoru hızla yavaşlatır ancak duran yükü askıda tutamaz; yükü sabit tutmak için mutlaka elektromanyetik mekanik fren gerekir.",
+      "bulletPoints": [
+        "Mekanik (elektromanyetik balatalı) fren: Motor enerjisi kesildiğinde yay baskısıyla balata diski sıkarak mili mekanik olarak kilitler.",
+        "Ters akımla (karşıt akım) frenleme: Durdurma sırasında iki faz kısa süreli terslenerek ters yönde döndürme momenti uygulanır; sıfır hız anahtarı yoksa motor ters yönde dönmeye başlar.",
+        "Dinamik frenleme: Stator sargılarına AC kesildikten sonra belirli süre DC gerilim uygulanarak sabit manyetik alanla rotor durdurulur.",
+        "Rejeneratif frenleme: Motor senkron hızın üzerine çıktığında jeneratör gibi çalışarak kinetik enerjiyi şebekeye veya frenleme direncine aktarır."
+      ],
+      "examTip": "Vinç ve asansör gibi yükün askıda kalması gereken sistemlerde elektriksel frenleme tek başına yetmez; enerji kesilince otomatik kapanan elektromanyetik balatalı fren şarttır.",
+      "commonMistakes": [
+        "Ters akımla frenlemede motor tam durduğunda devreyi kesen hız/zaman rölesini eklemeyi unutmak (motor ters yönde çalışır).",
+        "Elektromanyetik fren bobinine doğrultucu diyot kullanmadan doğrudan AC uygulamak (DC fren bobinini yakar)."
+      ],
+      "realWorldExample": "Bir şerit testere veya daire testere tezgâhında operatör Stop butonuna bastığında bıçağın 30 saniye boşta dönüp kaza yapmaması için dinamik veya elektromanyetik frenleme kullanılır.",
+      "textDiagram": "Frenleme Çeşitleri:\n├── Mekanik: Elektromanyetik Balatalı (Enerji yokken KİLİTLİ)\n└── Elektriksel: Dinamik (DC Uygulama) | Ters Akım (2 Faz Ters) | Rejeneratif (Sürücü + Fren Direnci)"
+    },
+    {
+      "heading": "Elektromanyetik Balatalı (Mekanik) Frenleme",
+      "coreIdea": "Elektromanyetik frenli motorlarda motor çalışırken bobin enerjilenip balatayı serbest bırakır; enerji kesildiğinde yaylar balatayı diske bastırarak mili kilitler.",
+      "detailedExplanation": "Frenli asenkron motorların arka kapağında motor miline bağlı bir fren diski, sabit baskı yayları ve bir elektromıknatıs bobini bulunur. Motor enerjisizken yayların itme kuvvetiyle balata fren diskine sıkıca basar ve mil dönemez (normalde kilitli güvenlik prensibi). Motora yol verildiğinde paralel bağlı doğrultucu üzerinden fren bobini de enerjilenir; bobinin oluşturduğu manyetik çekim kuvveti yayları yenerek baskı plakasını çeker ve rotor serbest kalır. Stop'a basıldığında veya elektrik kesildiğinde bobin enerjisi düşer ve yaylar mili anında mekanik olarak durdurur.",
+      "bulletPoints": [
+        "Elektrik kesildiğinde otomatik olarak frenleme yapması (fail-safe) vinç ve asansörlerde zorunludur.",
+        "Fren bobini genellikle motor klemensindeki köprü doğrultucu üzerinden DC gerilimle beslenir.",
+        "Fren balatası aşındığında hava aralığı büyür ve bobin plakayı çekemez; motor fren sıkarak ısınır.",
+        "Acil durumlarda yükü indirmek için çoğu frenli motorda mekanik fren açma kolu bulunur."
+      ],
+      "examTip": "Frenli motor enerji verildiğinde uğultu yapıp dönmüyorsa fren bobini veya doğrultucu diyodu arızalıdır ve balata mili bırakmıyordur.",
+      "commonMistakes": [
+        "Fren hava aralığını kontrol etmeden sürekli bobin değiştirmek.",
+        "DC fren bobinini doğrultucu olmadan direkt şebekeye bağlamak."
+      ],
+      "realWorldExample": "Caraskal (tavan vinci) motorunda elektrik aniden kesildiğinde elektromanyetik fren yayları sayesinde yük yere düşmeden havada asılı kalır.",
+      "textDiagram": "[Motor Klemensi] ──► [Doğrultucu] ──► [Fren Bobini] (Enerji VAR = Fren AÇIK | Enerji YOK = Yaylar Freni KİLİTLER)"
+    },
+    {
+      "heading": "Üç Fazlı Asenkron Motorun Dinamik Frenlemeyle Durdurulması",
+      "coreIdea": "Dinamik frenlemede motorun AC beslemesi kesildikten hemen sonra iki stator ucuna ayarlanan süre boyunca DC gerilim uygulanarak sabit manyetik alan oluşturulur.",
+      "detailedExplanation": "Dinamik frenleme devresinde iki kontaktör (K1 Çalışma, K2 Frenleme), bir zaman rölesi (ZR) ve düşük gerilimli bir DC kaynak (trafo + köprü diyot doğrultucu) bulunur. Stop butonuna basıldığında K1 çalışma kontaktörü açılır, K1'in kapalı kontağı ve ZR üzerinden K2 frenleme kontaktörü çeker. K2, motorun iki faz sargısına DC gerilim uygular; stator içinde sabit bir manyetik alan oluşur. Ataletle dönen sincap kafesli rotor iletkenleri bu sabit manyetik alanı kestikçe rotorda akım indüklenir ve Lenz yasasına göre dönmeye karşı güçlü bir frenleme momenti doğar. ZR süresi (genellikle 2–5 sn) dolunca K2 düşer ve motor tamamen durmuş hâlde kalır.",
+      "bulletPoints": [
+        "K1 (AC çalışma) ve K2 (DC frenleme) kontaktörleri arasında mutlaka elektriksel kilitleme bulunmalıdır.",
+        "Dinamik frenlemede DC gerilim yalnızca frenleme süresince (zaman rölesi ile) uygulanır; sürekli kalırsa stator sargıları aşırı ısınır.",
+        "Uygulanacak DC gerilim düşük tutulmalıdır (genellikle motorun nominal faz akımının 1,5–2 katını geçmeyecek DC gerilim, U_DC = I_fren · R_toplam).",
+        "Dinamik frenleme sessiz, mekanik aşınmasızdır ve motoru ters döndürme riski taşımaz."
+      ],
+      "examTip": "Dinamik frenlemede statorda döner alan değil, SABİT bir manyetik alan oluşturmak için AC yerine DC gerilim uygulanır.",
+      "commonMistakes": [
+        "Dinamik frenlemede zaman rölesini bağlamayıp DC gerilimi motorda sürekli bırakmak (sargıyı yakar).",
+        "Motor sargı direnci çok düşük olduğu için doğrudan 230 V DC uygulamak (aşırı akım çeker; trafo ile 12–48 V DC aralığına düşürülmelidir)."
+      ],
+      "realWorldExample": "Bir marangozhane planya makinesinde Stop'a basıldığında K1 düşer, K2 24 V DC'yi 3 saniye boyunca statorun iki ucuna uygular ve bıçak mili sarsıntısız durur.",
+      "textDiagram": "Stop ──► [K1 Düşer] ──► [K1 NC + ZR] ──► [K2 (Fren) Çeker] ──► [Trafo + Köprü Diyot (DC)] ──► [Motor 2 Ucu]"
+    },
+    {
+      "heading": "Dinamik Frenlemede DC Gerilim Hesabı",
+      "coreIdea": "Dinamik frenlemede motora uygulanacak DC gerilim, stator sargılarının ölçülen omik direnci ve istenen frenleme akımı kullanılarak Ohm yasasıyla (U_DC = I_DC · R_eş) hesaplanır.",
+      "detailedExplanation": "Asenkron motorlar AC gerilimde endüktif reaktans (X_L = 2πfL) sayesinde akımı sınırlar. Ancak dinamik frenlemede frekans sıfır (DC) olduğu için sargının endüktif reaktansı sıfırlanır ve akımı yalnızca sargının küçük omik direnci (R) sınırlar. Bu nedenle motorun anma gerilimi uygulanamaz! Yıldız bağlı motorda DC iki faz ucuna uygulandığında iki sargı seri olacağından toplam direnç R_eş = 2 · R_sargı olur; üçgen bağlı motorda ise bir sargı diğer iki seri sargıya paralel olacağından R_eş = (2/3) · R_sargı olur. İstenen frenleme akımı I_fren (örneğin motor nominal akımının 1,5–2 katı) seçilerek uygulanacak DC gerilim U_DC = I_fren · R_eş formülüyle hesaplanır.",
+      "bulletPoints": [
+        "DC uygulamada X_L = 0 olduğu için akımı yalnızca sargıların omik direnci sınırlar.",
+        "Yıldız bağlantıda iki faz ucu arası direnç R_eş = 2 · R_fazdır.",
+        "Üçgen bağlantıda iki faz ucu arası direnç R_eş = (2/3) · R_fazdır.",
+        "Hesaplanan U_DC gerilimi genellikle 12 V – 48 V DC aralığında düşük bir gerilimdir."
+      ],
+      "examTip": "Dinamik frenlemede DC gerilimin neden 24 V gibi çok düşük seçildiği sorulursa: 'DC'de endüktif reaktans (X_L) sıfır olduğu için akımı sadece küçük omik direnç sınırlar' cevabı verilir.",
+      "commonMistakes": [
+        "Üçgen bağlı motorda iki uç arasındaki eşdeğer direnci hesaplarken paralel kolu unutup 2·R almak.",
+        "Dinamik frenleme gerilim hesabında motorun 400 V AC etiket gerilimini doğrudan DC olarak uygulamak."
+      ],
+      "realWorldExample": "Faz sargı direnci 4 Ω olan yıldız bağlı bir motorda 20 A frenleme akımı için R_eş = 2·4 = 8 Ω olacağından, ancak U_DC = 20 · 8 = 160 V gerekir; küçük dirençli büyük motorlarda (R = 0,5 Ω) ise U_DC yalnızca 10–20 V DC çıkar.",
+      "textDiagram": "Yıldız (Y) 2 Uç Arası: R_eş = 2 · R_sargı\nÜçgen (Δ) 2 Uç Arası: R_eş = (2/3) · R_sargı\nU_DC = I_fren · R_eş"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Dinamik Frenleme",
+      "definition": "Asenkron motorun AC beslemesi kesildikten sonra stator sargılarına kısa süreli DC gerilim verilerek sabit manyetik alanla rotorun durdurulması."
+    },
+    {
+      "term": "Elektromanyetik Balatalı Fren",
+      "definition": "Enerjisi kesildiğinde yay baskısıyla balatayı diske sıkarak motor milini mekanik olarak kilitleyen fren sistemi."
+    },
+    {
+      "term": "Ters Akımla Frenleme",
+      "definition": "Çalışan motorun iki fazını kısa süreli yer değiştirerek ters yönde döndürme momentiyle hızlı durdurma yöntemi."
+    },
+    {
+      "term": "Rejeneratif Frenleme",
+      "definition": "Motorun frenleme sırasında jeneratör gibi çalışarak kinetik enerjiyi elektrik enerjisine dönüştürüp geri kazanması."
+    },
+    {
+      "term": "Atalet",
+      "definition": "Dönen rotor ve bağlı yükün enerji kesildikten sonra da hareketini sürdürme eğilimi."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Dinamik frenlemede motora AC kesildikten sonra neden DC gerilim uygulanır?",
+      "back": "Statorda sabit bir manyetik alan oluşturup dönen rotor çubuklarında frenleyici akım indüklemek için."
+    },
+    {
+      "front": "Dinamik frenlemede uygulanan DC gerilim neden 400 V değil de düşük değerde (12–48 V) seçilir?",
+      "back": "DC'de frekans sıfır olduğu için endüktif reaktans (X_L) sıfırdır; akımı yalnızca küçük omik direnç sınırladığından yüksek voltaj sargıları yakar."
+    },
+    {
+      "front": "Elektrik kesildiğinde asansör ve vinç yükünü havada sabit tutabilen frenleme hangisidir?",
+      "back": "Elektromanyetik balatalı (mekanik) frenleme; enerji kesilince yaylar diski sıkarak mili kilitler."
+    },
+    {
+      "front": "Ters akımla frenlemede motor tam durduğu anda enerji kesilmezse ne olur?",
+      "back": "Motor durduktan hemen sonra ters yönde dönmeye başlar."
+    },
+    {
+      "front": "Dinamik frenleme devresinde zaman rölesinin görevi nedir?",
+      "back": "Motor durduktan sonra DC beslemeyi devreden çıkararak stator sargılarının ısınmasını önlemek."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Dinamik frenleme motoru durdurduktan sonra yükü mekanik olarak havada asılı tutabilir.",
+      "isTrue": false,
+      "explanation": "Dinamik frenleme sadece hareket hâlindeki rotoru yavaşlatır; rotor durduğunda frenleme kuvveti sıfırlanır. Yükü tutmak için mekanik fren gerekir."
+    },
+    {
+      "statement": "Elektromanyetik balatalı frenlerde enerji kesildiğinde yay kuvvetiyle balata diski sıkarak mili kilitler.",
+      "isTrue": true,
+      "explanation": "Bu sayede elektrik kesintisinde yükün düşmesi önlenir (fail-safe)."
+    },
+    {
+      "statement": "Dinamik frenlemede DC gerilim sargılara zaman rölesi olmadan sürekli uygulanabilir.",
+      "isTrue": false,
+      "explanation": "Sürekli DC uygulanırsa stator sargıları aşırı ısınır ve enerji tüketir; mutlaka zaman rölesiyle sınırlanmalıdır."
+    },
+    {
+      "statement": "Ters akımla frenlemede motorun ters yönde dönmesini önlemek için sıfır hız anahtarı veya zaman rölesi kullanılır.",
+      "isTrue": true,
+      "explanation": "Devir sıfıra indiği anda ters faz kontaktörü mutlaka açılmalıdır."
+    },
+    {
+      "statement": "Dinamik frenlemede statorda döner manyetik alan yerine sabit manyetik alan oluşturulur.",
+      "isTrue": true,
+      "explanation": "DC gerilim sabit kutuplar oluşturur ve dönen rotor bu alanı keserek frenlenir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Stator sargılarına AC kesildikten sonra kısa süreli DC gerilim uygulanarak yapılan frenlemeye ____ frenleme denir.",
+      "answer": "dinamik",
+      "acceptableAnswers": [
+        "dinamik",
+        "Dinamik"
+      ],
+      "hint": "Sabit manyetik alanla durdurma.",
+      "explanation": "Dinamik frenleme mekanik aşınma olmadan sessiz durdurma sağlar."
+    },
+    {
+      "prompt": "Vinç ve asansörlerde elektrik kesildiğinde yükü askıda tutmak için ____ balatalı fren kullanılır.",
+      "answer": "elektromanyetik",
+      "acceptableAnswers": [
+        "elektromanyetik",
+        "mekanik",
+        "Elektromanyetik"
+      ],
+      "hint": "Enerji yokken yayla kilitleyen fren.",
+      "explanation": "Elektromanyetik frenler enerji kesilince otomatik kilitlenir."
+    },
+    {
+      "prompt": "Dinamik frenlemede DC uygulandığında frekans sıfır olduğu için sargının ____ reaktansı sıfır olur.",
+      "answer": "endüktif",
+      "acceptableAnswers": [
+        "endüktif",
+        "Endüktif"
+      ],
+      "hint": "X_L = 2πfL.",
+      "explanation": "f = 0 iken X_L = 0 olduğundan akımı sadece omik direnç sınırlar."
+    },
+    {
+      "prompt": "Durdurma anında iki fazın yerini kısa süreli değiştirerek yapılan frenlemeye ____ frenleme denir.",
+      "answer": "ters akımla",
+      "acceptableAnswers": [
+        "ters akımla",
+        "karşıt akımla",
+        "ters akım"
+      ],
+      "hint": "Motoru ters döndürmeye çalışan frenleme.",
+      "explanation": "Ters akımla frenlemede motor tam durduğunda enerji kesilmelidir."
+    },
+    {
+      "prompt": "Dinamik frenleme devresinde AC çalışma kontaktörü ile DC frenleme kontaktörü arasında ____ kilitleme bulunmalıdır.",
+      "answer": "elektriksel",
+      "acceptableAnswers": [
+        "elektriksel",
+        "Elektriksel"
+      ],
+      "hint": "AC ile DC'nin aynı anda motora gitmesini önler.",
+      "explanation": "AC şebeke ile DC kaynağın çakışmasını önlemek için kilitleme şarttır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Dinamik Frenleme",
+      "right": "Statora kısa süreli DC gerilim uygulanır",
+      "hint": "Sabit manyetik alan oluşturur"
+    },
+    {
+      "left": "Elektromanyetik Fren",
+      "right": "Enerji yokken yaylarla mili mekanik kilitler",
+      "hint": "Vinç ve asansör güvenliği"
+    },
+    {
+      "left": "Ters Akımla Frenleme",
+      "right": "İki faz kısa süreli ters bağlanır",
+      "hint": "Sıfır hız anahtarı gerektirir"
+    },
+    {
+      "left": "Rejeneratif Frenleme",
+      "right": "Kinetik enerjiyi elektrik enerjisine dönüştürür",
+      "hint": "Sürücülü sistemlerde geri kazanım"
+    },
+    {
+      "left": "Zaman Rölesi (Dinamik)",
+      "right": "Frenleme sonunda DC akımı keser",
+      "hint": "Sargı ısınmasını önler"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Dinamik frenleme sırasında stator sargılarına uygulanan DC gerilim zaman rölesiyle kesilmezse ne olur?",
+      "options": [
+        "Motor ters yönde dönmeye başlar",
+        "Stator sargıları sürekli DC akım çektiği için aşırı ısınır ve yanabilir",
+        "Motor şebekeye elektrik üretir",
+        "Balatalar aşınır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Motor durduktan sonra da DC uygulanmaya devam ederse sargıda ısı birikerek yalıtımı yakar."
+    },
+    {
+      "question": "Aşağıdaki frenleme yöntemlerinden hangisi enerji kesildiğinde de yükü sabit konumda tutabilir?",
+      "options": [
+        "Dinamik frenleme",
+        "Ters akımla frenleme",
+        "Elektromanyetik balatalı mekanik frenleme",
+        "Rejeneratif frenleme"
+      ],
+      "correctIndex": 2,
+      "explanation": "Yalnızca mekanik balatalı fren enerji kesildiğinde yay baskısıyla mili kilitleyerek yükü tutar."
+    },
+    {
+      "question": "Yıldız bağlı bir asenkron motorun tek faz sargı direnci 3 Ω olarak ölçülmüştür. İki faz ucu arasından 15 A ile dinamik frenleme yapılmak istenirse uygulanacak DC gerilim kaç volt olmalıdır?",
+      "options": [
+        "15 V",
+        "45 V",
+        "90 V",
+        "230 V"
+      ],
+      "correctIndex": 2,
+      "explanation": "Yıldız bağlantıda iki uç arası 2 sargı seridir: R_eş = 2 · 3 = 6 Ω. U_DC = I · R_eş = 15 · 6 = 90 V."
+    },
+    {
+      "question": "Frenli bir asenkron motora enerji verildiğinde motor uğultu yapıyor ama dönmüyorsa ilk kontrol edilecek kısım neresidir?",
+      "options": [
+        "Soğutma pervanesi",
+        "Elektromanyetik fren bobini ve doğrultucu devresi",
+        "Motor ayak vidaları",
+        "Kablo rengi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Fren bobini enerjilenmezse balata diski sıkmaya devam eder ve motor dönemez."
+    },
+    {
+      "question": "Ters akımla frenleme devresinde motorun durduktan sonra ters yöne dönmesini engelleyen eleman hangisidir?",
+      "options": [
+        "Sıfır hız anahtarı (veya ayarlı zaman rölesi)",
+        "Termik röle",
+        "Köprü diyot",
+        "Kondansatör"
+      ],
+      "correctIndex": 0,
+      "explanation": "Devir sıfıra ulaştığında sıfır hız anahtarı ters kontaktörü açar."
+    },
+    {
+      "question": "Dinamik frenlemede motorun iki stator ucuna uygulanan DC gerilim genellikle nasıl elde edilir?",
+      "options": [
+        "Doğrudan faz-nötrden",
+        "Düşürücü trafo ve köprü diyot doğrultucu ile",
+        "Kondansatör bankasından",
+        "Termik röleden"
+      ],
+      "correctIndex": 1,
+      "explanation": "Düşük gerilimli trafo ve köprü diyot grubu uygun DC gerilimi üretir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Dinamik frenleme devresinin durdurma sırasını doğru diziniz.",
+      "items": [
+        "Stop butonuna basılarak AC çalışma kontaktörü K1'in enerjisinin kesilmesi",
+        "K1'in kapalı kontağı üzerinden DC fren kontaktörü K2 ve zaman rölesinin çekmesi",
+        "Doğrultulmuş DC gerilimin motorun iki sargı ucuna uygulanıp rotoru durdurması",
+        "Zaman rölesi süresi dolunca K2'nin düşerek DC gerilimi kesmesi"
+      ],
+      "explanation": "AC kesilir, DC frenleme süresi başlar ve süre sonunda DC de kesilerek işlem biter."
+    },
+    {
+      "prompt": "Elektromanyetik frenli bir motorun çalışıp durma sürecini sıraya koyunuz.",
+      "items": [
+        "Enerjisiz hâlde yayların balatayı diske bastırarak mili kilitlemesi",
+        "Motora enerji verildiğinde fren bobininin de enerjilenip balatayı çekmesi",
+        "Serbest kalan rotorun normal devrinde çalışması",
+        "Enerji kesilince bobinin bırakması ve yayların mili tekrar kilitlemesi"
+      ],
+      "explanation": "Fren enerjiyle açılır, enerji kesilince yaylarla kapanır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Dönemeyen Frenli Vinç Motoru",
+      "scenario": "Atölye tavan vincinin kaldırma motoruna kumanda butonundan basıldığında kontaktör çekiyor, motor güçlü bir uğultu çıkarıyor fakat tambur hiç dönmüyor ve kısa süre sonra termik röle atıyor.",
+      "question": "Teknisyenin ilk kontrol etmesi gereken arıza nedir?",
+      "options": [
+        "Motorun arkasındaki elektromanyetik fren bobininin veya doğrultucu diyodun arızalanıp balatayı bırakmaması",
+        "Start butonunun kirlenmesi",
+        "Vinç halatının uzun olması",
+        "Şebeke frekansının 50 Hz olması"
+      ],
+      "correctIndex": 0,
+      "explanation": "Fren bobini çekmezse mekanik balata mili kilitli tutar, motor kalkamaz ve kilitli rotor akımı çekerek termik attırır."
+    },
+    {
+      "title": "Dinamik Frenleme Sonrası Isınan Motor",
+      "scenario": "Bir testere tezgâhına dinamik frenleme devresi kuruluyor. Motor Stop'a basıldığında hızla duruyor ancak durduktan 1 dakika sonra motor gövdesinin el değmeyecek kadar ısındığı fark ediliyor.",
+      "question": "Bu devredeki eksik veya arızalı eleman hangisidir?",
+      "options": [
+        "Zaman rölesi arızalıdır veya bağlanmamıştır; K2 fren kontaktörü durduktan sonra da DC vermeye devam etmektedir",
+        "AC sigortası küçüktür",
+        "Motor üçgen bağlıdır",
+        "Start butonu bozuktur"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dinamik frenlemede zaman rölesi görev yapmazsa DC akım sargılardan sürekli geçer ve motoru aşırı ısıtır."
+    }
+  ]
+}

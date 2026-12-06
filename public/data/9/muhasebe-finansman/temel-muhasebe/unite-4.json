@@ -1,0 +1,421 @@
+{
+  "id": "9-muhasebe-finansman-temel-muhasebe-u4",
+  "grade": 9,
+  "field": "muhasebe-finansman",
+  "fieldName": "Muhasebe ve Finansman",
+  "subject": "Temel Muhasebe",
+  "subjectSlug": "temel-muhasebe",
+  "unitNumber": 4,
+  "title": "Fatura ve Fatura Yerine Geçen Belgeler",
+  "estimatedMinutes": 50,
+  "sourceBook": {
+    "title": "Temel Muhasebe 9",
+    "editionYear": "2026",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TEMEL MUHASEBE 9 (MUHASEBE VE FİNANSMAN).pdf",
+    "pages": "150-215",
+    "chapter": "4. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Perakende ve Toptan Ticaret ile Perakende Satış Belgeleri",
+      "coreIdea": "Nihai tüketicilere yapılan fatura düzenleme sınırının altındaki perakende satışlar yazar kasa fişi, perakende satış fişi, giriş/yolcu bileti ve hizmet işletmelerinde adisyon (veya e-Adisyon) ile belgelendirilir.",
+      "detailedExplanation": "Ticaret, alıcının niteliğine göre ikiye ayrılır: Toptan ticaret (malların yeniden satılmak veya üretimde kullanılmak üzere başka işletmelere büyük miktarlarda satılması) ve Perakende ticaret (malların doğrudan son tüketiciye küçük miktarlarda satılması). Vergi Usul Kanunu (VUK), işletmelerin her satışını mutlaka yasal bir belgeyle kanıtlamasını zorunlu kılar.\n\nPerakende satışlarda temel belge Yeni Nesil Ödeme Kaydedici Cihazlardan kesilen Yazar Kasa Fişi'dir (POS slibi tek başına mali belge değil, banka ödeme makbuzudur; ancak EFT-POS özellikli YN ÖKC'lerde tek kâğıt hem mali fiş hem banka slibi işlevi görür). Yazar kasa kullanma zorunluluğu olmayan veya cihazı arızalanan/elektriği kesilen işletmelerde anlaşmalı matbaada bastırılan 'Perakende Satış Fişi' düzenlenir. Lokanta, kafe, restoran, bar ve pavyon gibi masa servisi yapan hizmet işletmelerinde sunulan yiyecek-içeceklerin cins ve miktarını göstermek amacıyla 'Adisyon' (dijital ortamda 'e-Adisyon') düzenlenir; adisyon tek başına fatura/fiş yerine geçmez, hesap ödenirken mutlaka yazar kasa fişi veya fatura ile kapatılır.",
+      "bulletPoints": [
+        "Perakende satış belgeleri: Yazar kasa fişi, perakende satış fişi, makineli kasaların kayıt ruloları ve giriş/yolcu biletleri.",
+        "Alıcı fatura isterse tutar fatura sınırının altında olsa dahi satıcı fatura kesmek ZORUNDADIR.",
+        "POS slibi (eski harici POS'larda) mali belge değildir; mutlaka yazar kasa fişi veya fatura ile desteklenmelidir.",
+        "Adisyon ve e-Adisyon: Masa servisi yapılan restoran/kafe işletmelerinde sipariş takibi için düzenlenir, ödeme anında fiş/fatura kesilir.",
+        "Fatura düzenleme haddi her yıl Hazine ve Maliye Bakanlığınca yeniden değerleme oranında güncellenir."
+      ],
+      "examTip": "Dikkat: Adisyon fatura yerine GEÇMEZ! Adisyon sipariş takip belgesidir; ödeme alınırken ayrıca fiş veya fatura kesilmek zorundadır.",
+      "commonMistakes": [
+        "Kredi kartı POS slibini vergi mevzuatı açısından yazar kasa fişi yerine geçen mali belge sanmak.",
+        "Tutar fatura kesme sınırının altındaysa müşteri istese bile satıcının fatura kesmek zorunda olmadığını sanmak (müşteri isterse tutar 1 TL bile olsa fatura kesilmelidir)."
+      ],
+      "realWorldExample": "Bir restoranda masaya oturan müşteri çorba ve kebap sipariş ettiğinde garson e-Adisyon açar; yemek sonunda müşteri 650 TL ödediğinde kasa, adisyonu kapatıp %10 KDV'li YN ÖKC fişi (veya müşteri şirket adına isterse e-Arşiv Fatura) düzenler.",
+      "textDiagram": "  PERAKENDE SATIŞ BELGE AKIŞI\n  [Tüketici Alışverişi]\n          |\n          +--- Tutar < Fatura Sınırı & Fatura İstenmedi --> YN ÖKC Fişi\n          |\n          +--- Tutar >= Fatura Sınırı VEYA Müşteri İstedi -> Fatura / e-Arşiv\n          |\n          +--- Masa Servisi (Restoran/Kafe) --> Adisyon / e-Adisyon + Fiş/Fatura"
+    },
+    {
+      "heading": "Fatura, Açık/Kapalı Fatura ve e-Fatura / e-Arşiv Fatura",
+      "coreIdea": "Fatura, satılan emtia veya yapılan iş karşılığında müşterinin borçlandığı meblağı göstermek üzere emtiayı satan veya işi yapan tüccar tarafından müşteriye verilen, teslimden itibaren en geç 7 gün içinde düzenlenmesi gereken ticari vesikadır.",
+      "detailedExplanation": "VUK m.229'da tanımlanan faturada bulunması zorunlu bilgiler: Düzenleme tarihi, seri ve sıra numarası, düzenleyenin adı/unvanı-adresi-vergi dairesi-VKN, müşterinin adı/unvanı-adresi (varsa vergi dairesi-VKN), malın veya işin nevi, miktarı, birim fiyatı ve tutarı, KDV oranı/tutarı ve teslim/irsaliye tarih-numarasıdır. Fatura malın teslimi veya hizmetin yapıldığı tarihten itibaren en geç 7 GÜN içinde düzenlenir; 7 gün içinde düzenlenmeyen fatura hiç düzenlenmemiş sayılır. TTK m.21/2'ye göre faturayı alan taraf, aldığı tarihten itibaren 8 GÜN içinde noter, taahhütlü mektup, telgraf veya KEP ile itiraz etmezse fatura içeriğini kabul etmiş sayılır.\n\nÖdeme biçimine göre kâğıt faturalar teamülen ikiye ayrılır: Kapalı Fatura (bedeli peşin tahsil edilen fatura; kaşe ve imza faturanın ALT kısmına atılır) ve Açık Fatura (bedeli vadeli/veresiye olan fatura; kaşe ve imza faturanın ÜST kısmına atılır).\n\nElektronik Fatura Sistemleri:\n- e-Fatura: Hem satıcının hem alıcının GİB e-Fatura sistemine kayıtlı olduğu durumlarda XML/UBL-TR formatında GİB üzerinden iletilen elektronik faturadır (Temel e-Fatura = sistemden reddedilemez; Ticari e-Fatura = alıcı 8 gün içinde sistemden kabul/ret yapabilir).\n- e-Arşiv Fatura: e-Fatura mükellefi olmayan işletmelere veya nihai tüketicilere elektronik ortamda düzenlenip iletilen faturadır.",
+      "bulletPoints": [
+        "Fatura düzenleme süresi: Malın teslimi veya hizmetin ifasından itibaren en geç 7 GÜN.",
+        "Faturaya itiraz süresi (TTK): Faturayı teslim aldıktan itibaren 8 GÜN.",
+        "Açık Fatura = Veresiye/vadeli satış (imza/kaşe üstte); Kapalı Fatura = Peşin satış (imza/kaşe altta).",
+        "e-Fatura = e-Fatura mükellefinden e-Fatura mükellefine; e-Arşiv Fatura = e-Fatura mükellefi olmayanlara/nihai tüketiciye.",
+        "Ticari e-Faturada alıcı 8 gün içinde sistem üzerinden kabul veya ret yanıtı verebilir."
+      ],
+      "examTip": "7 gün (düzenleme) ile 8 gün (itiraz) sürelerini asla karıştırma! 'Üstte açık (veresiye), altta kapalı (peşin)' kuralını aklında tut.",
+      "commonMistakes": [
+        "Fatura düzenleme süresini 8 gün, itiraz süresini 7 gün sanmak (tam tersidir: 7 gün düzenleme, 8 gün itiraz).",
+        "İki şirket arasında KDV'li satışta tutar küçükse fatura yerine yazar kasa fişi kesilebileceğini sanmak (1. ve 2. sınıf tacirler birbirlerine yaptıkları satışlarda tutara bakılmaksızın fatura kesmek zorundadır)."
+      ],
+      "realWorldExample": "Bir toptancı 20 adet masayı birim 5.000 TL'den (KDV %20 hariç) satmıştır. Mal Bedeli = 20 × 5.000 = 100.000 TL; Hesaplanan KDV (%20) = 20.000 TL; Fatura Genel Toplamı = 120.000 TL. Mal 10 Mayıs'ta teslim edildiyse fatura en geç 17 Mayıs'a kadar düzenlenmelidir.",
+      "textDiagram": "+----------------------------------------------------------+\n|                     FATURA ÖZETİ                         |\n|  Satıcı: ABC Mobilya A.Ş.      Tarih: 10.05.2026         |\n|  Alıcı : XYZ Ofis Ltd. Şti.    İrsaliye No: IRS-2026001  |\n+----------------------------------------------------------+\n| Malın Cinsi       | Miktar | Birim Fiyat |     Tutar     |\n| Çalışma Masası    | 20 Ad. |  5.000,00   |  100.000,00   |\n+----------------------------------------------------------+\n| Ara Toplam (Matrah)                      |  100.000,00   |\n| KDV (%20)                                |   20.000,00   |\n| GENEL TOPLAM (Yalnız Yüzyirmibin TL)     |  120.000,00   |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Sevk İrsaliyesi, İrsaliyeli Fatura ve Taşıma İrsaliyesi",
+      "coreIdea": "Malın bir yerden başka bir yere naklini belgeleyen evrak Sevk İrsaliyesidir; İrsaliyeli Fatura hem fatura hem irsaliye işlevini tek belgede birleştirirken, Taşıma İrsaliyesi nakliye firmasının taşıma bedelini gösteren belgedir.",
+      "detailedExplanation": "Sevk İrsaliyesi (VUK m.230/5): Satılmış veya satılmak üzere olan malın iş yerinden çıkıp başka bir yere taşınması sırasında mal hareketini izlemek için satıcı tarafından (en az 3 nüsha) düzenlenen ve araçta bulundurulması zorunlu belgedir. Sevk irsaliyesinde malın cinsi, miktarı, gönderen/alıcı bilgileri, düzenleme tarihi ve FİİLÎ SEVK TARİHİ bulunur; ancak fiyat ve tutar bilgisi yazılmak zorunda değildir! Elektronik karşılığı e-İrsaliye'dir. Sevk irsaliyesi kesilen malın faturası en geç 7 gün içinde düzenlenir (ay sonu aşılırsa KDV dönemi kaymaması için ilgili ay bitmeden kesilir).\n\nİrsaliyeli Fatura: Fatura ve sevk irsaliyesinin tek bir belgede birleştirilmiş hâlidir. İrsaliyeli fatura düzenlendiğinde ayrıca sevk irsaliyesi kesilmesine gerek kalmaz; en az 3 nüsha düzenlenir ve malın sevk anında araçta bulundurulur. Bu usulü seçen mükellefler hesap dönemi başından itibaren tüm yıl uygulamak zorundadır.\n\nTaşıma İrsaliyesi (VUK m.240): Ücret karşılığında eşya taşıyan nakliye/kargo işletmelerinin taşıdıkları malı ve taşıma ücretini göstermek amacıyla düzenlediği belgedir. Sevk irsaliyesini malı satan/gönderen, Taşıma irsaliyesini ise malı ücretle taşıyan nakliyeci düzenler!",
+      "bulletPoints": [
+        "Sevk İrsaliyesi: Mal hareketini gösterir, fiyat/tutar zorunlu değildir; malı gönderen (satıcı) düzenler, en az 3 nüshadır.",
+        "İrsaliyeli Fatura: Fatura + sevk irsaliyesi tek belgededir; ayrıca sevk irsaliyesi düzenlenmez.",
+        "Taşıma İrsaliyesi: Ücret karşılığı mal taşıyan nakliye firması tarafından düzenlenir ve taşıma ücretini içerir.",
+        "Sevk irsaliyesinde hem düzenleme tarihi hem de fiilî sevk tarihi ayrı ayrı yazılmalıdır.",
+        "Nakliye firması ile gönderilen bir ticari malın aracında hem satıcının Sevk İrsaliyesi hem nakliyecinin Taşıma İrsaliyesi bulunur."
+      ],
+      "examTip": "Kim düzenler sorusu klasik tuzaktır: Sevk İrsaliyesi = Malı satan/gönderen; Taşıma İrsaliyesi = Nakliye/taşıma firması!",
+      "commonMistakes": [
+        "Sevk irsaliyesinde malın satış fiyatının ve KDV'sinin yazılmasının zorunlu olduğunu sanmak (sevk irsaliyesi miktar ve cins belgesidir, fiyat yazılmaz).",
+        "Sevk irsaliyesi ile taşıma irsaliyesini aynı belge zannetmek."
+      ],
+      "realWorldExample": "Ankara'daki bir mobilya üreticisi İstanbul'daki bayisine nakliye şirketiyle 50 sandalye gönderdiğinde: Mobilya üreticisi Sevk İrsaliyesi düzenler, nakliye şirketi ise taşıma bedeli için Taşıma İrsaliyesi düzenler; her iki belge de kamyon şoföründe bulunur.",
+      "textDiagram": "+---------------------+-------------------+---------------------+\n| Belge Adı           | Kim Düzenler?     | Fiyat / Tutar?      |\n+---------------------+-------------------+---------------------+\n| Sevk İrsaliyesi     | Malı satan/gönd.  | Zorunlu DEĞİL       |\n| İrsaliyeli Fatura   | Malı satan        | Zorunlu (Fatura+İrs)|\n| Taşıma İrsaliyesi   | Nakliye firması   | Taşıma ücreti yazılı|\n+---------------------+-------------------+---------------------+"
+    },
+    {
+      "heading": "Fatura Yerine Geçen Belgeler: Gider Pusulası, Müstahsil Makbuzu ve Serbest Meslek Makbuzu",
+      "coreIdea": "Vergi mükellefi olmayan kişilerden veya çiftçilerden yapılan alımlar ile serbest meslek hizmetlerinin belgelendirilmesi için VUK'ta Gider Pusulası, Müstahsil Makbuzu ve Serbest Meslek Makbuzu düzenlenmiştir.",
+      "detailedExplanation": "1) Gider Pusulası (VUK m.234): 1. ve 2. sınıf tacirlerin veya serbest meslek erbabının, vergiden muaf esnaftan veya vergi mükellefi olmayan nihai tüketicilerden (örneğin bir vatandaştan ikinci el masa almak, tamirat yaptırmak veya tüketicinin iade ettiği malı geri almak) yaptıkları alım/hizmetleri belgelendirmek için ALICI (işletme) tarafından düzenlenen ve işi yapana/satıcıya imzalatılan belgedir. Gider pusulasında kanunda belirtilen iş türlerine göre gelir vergisi kesintisi (stopaj) uygulanabilir (iade işlemlerinde stopaj olmaz).\n\n2) Müstahsil Makbuzu (VUK m.235 — elektronik hâli e-Müstahsil Makbuzu): 1. ve 2. sınıf tacirlerin, defter tutmayan (gerçek usulde vergilendirilmeyen) ÇİFTÇİLERDEN satın aldıkları tarım ve hayvancılık ürünlerini belgelendirmek için ALICI (tacir) tarafından düzenlenen belgedir. Müstahsil makbuzunda tarım ürününün türüne ve borsada tescil edilip edilmemesine göre gelir vergisi stopajı (%2 veya %4; hayvansal ürünlerde %1 veya %2) kesilir.\n\n3) Serbest Meslek Makbuzu (VUK m.236 — zorunlu elektronik hâli e-SMM): Doktor, avukat, mimar, mühendis, SMMM gibi serbest meslek erbabının mesleki faaliyetleri karşılığında yaptıkları her türlü tahsilat için kendileri tarafından düzenlenen belgedir. Bir işletmeye (vergi mükellefine) kesilen e-SMM'de kural olarak Brüt Ücret üzerinden %20 Gelir Vergisi Stopajı kesilir ve Brüt Ücret üzerinden %20 KDV eklenir. Böylece Net Tahsil Edilen Tutar = Brüt − Stopaj (%20) + KDV (%20) = Brüt tutara eşit çıkar!",
+      "bulletPoints": [
+        "Gider Pusulası: Vergiden muaf esnaftan/vatandaştan alım veya tüketici mal iadesinde İŞLETME (alıcı) düzenler.",
+        "Müstahsil Makbuzu (e-MM): Defter tutmayan çiftçiden tarım/hayvancılık ürünü alımında TACİR (alıcı) düzenler.",
+        "Serbest Meslek Makbuzu (e-SMM): Avukat, doktor, SMMM gibi serbest meslek erbabı tahsilat anında KENDİSİ düzenler.",
+        "e-SMM'de (ticari işletmeye kesildiğinde): Brüt Ücretten %20 Stopaj düşülür, Brüt Ücret üzerinden %20 KDV eklenir.",
+        "Gider Pusulası ve Müstahsil Makbuzu satıcı tarafından değil, ALICI olan işletme tarafından düzenlenir!"
+      ],
+      "examTip": "Çok önemli ayrım: Fatura ve SMM'yi SATICI/HİZMETİ VEREN düzenler; Gider Pusulası ve Müstahsil Makbuzunu ise ALICI (işletme) düzenler!",
+      "commonMistakes": [
+        "Serbest meslek makbuzunda KDV'yi stopaj düşüldükten sonraki net tutar üzerinden hesaplamak (hem %20 stopaj hem %20 KDV ayrı ayrı BRÜT ücret üzerinden hesaplanır!).",
+        "Çiftçiden ürün alırken Gider Pusulası düzenleneceğini sanmak (çiftçiden tarım/hayvancılık ürünü alımında mutlaka Müstahsil Makbuzu düzenlenir)."
+      ],
+      "realWorldExample": "Bir SMMM, Limited Şirketten aylık 10.000 TL brüt muhasebe ücreti için e-SMM düzenler: Brüt Ücret = 10.000 TL; (-) Gelir Vergisi Stopajı (%20) = 2.000 TL; Net Ücret = 8.000 TL; (+) KDV (%20, brüt üzerinden) = 2.000 TL; Tahsil Edilen Toplam = 10.000 TL.",
+      "textDiagram": "        SERBEST MESLEK MAKBUZU (e-SMM) ÖRNEK HESAPLAMA\n+-------------------------------------------------------+\n| Brüt Ücret                          :   10.000,00 TL  |\n| (-) Gelir Vergisi Stopajı (%20)     :   -2.000,00 TL  |\n| (=) Net Ücret                       :    8.000,00 TL  |\n| (+) KDV (%20 x 10.000 Brüt)         :   +2.000,00 TL  |\n+-------------------------------------------------------+\n| TAHSİL EDİLEN TOPLAM TUTAR          :   10.000,00 TL  |\n+-------------------------------------------------------+"
+    },
+    {
+      "heading": "Diğer Özel Ticari Belgeler (Günlük Müşteri Listesi, Yolcu Listesi, Kıymetli Maden Belgesi)",
+      "coreIdea": "VUK, konaklama, şehirler arası yolcu taşımacılığı ve kıymetli maden/döviz ticareti gibi özel sektörlerin denetimi için Günlük Müşteri Listesi, Yolcu Listesi ve Kıymetli Maden Alım Satım Belgesi gibi özel belgeler öngörmüştür.",
+      "detailedExplanation": "Genel ticari belgelerin yanında belirli iş kollarının kendi işleyişine özgü yasal belgeleri vardır:\n1) Günlük Müşteri Listesi (VUK m.240/C): Otel, motel ve pansiyon gibi konaklama işletmelerinin oda, sıra ve yatak numaralarına göre o gün konaklayan müşterilerin ad-soyad ve oda ücretlerini kaydettiği, denetimlerde anında gösterilmesi gereken belgedir.\n2) Yolcu Listesi (VUK m.240/B): Şehirler arası yolcu taşıyan otobüs işletmelerinin her sefer için taşıtın plakasını, sürücü bilgilerini, yolcuların ad-soyad, koltuk numarası ve bilet ücretlerini gösterdiği iki nüsha belgedir (biri araçta bulundurulur).\n3) Kıymetli Maden Alım Satım Belgesi: Yetkili müesseseler ve kuyumcuların altın, gümüş, platin gibi kıymetli madenlerin ve dövizlerin alım-satım işlemlerinde düzenlediği belgedir.\n4) Diğer Belgeler: Sigorta poliçeleri, banka dekontları, ücret bordroları, muhasebe/tahsilat-tediye makbuzları ve döviz alım-satım belgeleri de VUK kapsamında ispat edici belgeler arasında yer alır.",
+      "bulletPoints": [
+        "Günlük Müşteri Listesi: Otel, motel ve pansiyonlarda günlük konaklayan misafirler için düzenlenir.",
+        "Yolcu Listesi: Şehirler arası yolcu taşımacılığı yapan otobüs firmalarınca her sefer için düzenlenir.",
+        "Kıymetli Maden Alım Satım Belgesi: Altın, gümüş vb. kıymetli maden ticaretinde yetkili işletmelerce düzenlenir.",
+        "Banka dekontları, sigorta poliçeleri ve ücret bordroları da yasal kayıt dayanağı olan belgelerdir.",
+        "Tüm fatura yerine geçen belgeler ve özel belgeler de VUK'a göre 5 yıl, TTK'ye göre 10 yıl saklanır."
+      ],
+      "examTip": "Sektör-belge eşleştirmesini unutma: Otel/Pansiyon = Günlük Müşteri Listesi; Otobüs Firması = Yolcu Listesi; Çiftçi = Müstahsil Makbuzu; Muaf Esnaf = Gider Pusulası; Avukat/SMMM = Serbest Meslek Makbuzu.",
+      "commonMistakes": [
+        "Günlük Müşteri Listesini restoranların kullandığını sanmak (restoranlarda Adisyon, otel/pansiyonlarda Günlük Müşteri Listesi kullanılır)."
+      ],
+      "realWorldExample": "Antalya'da 40 odalı bir butik otel her gün konaklayan misafirleri Günlük Müşteri Listesine işler; otelden Ankara'ya dönen misafirlerin bindiği otobüs firması ise her sefer için Yolcu Listesi düzenler.",
+      "textDiagram": "+----------------------------+-----------------------------------+\n| Sektör / İşlem             | Kullanılan Özel VUK Belgesi       |\n+----------------------------+-----------------------------------+\n| Otel, Motel, Pansiyon      | Günlük Müşteri Listesi            |\n| Şehirler Arası Otobüs      | Yolcu Listesi                     |\n| Restoran / Kafe            | Adisyon / e-Adisyon               |\n| Kuyumcu / Kıymetli Maden   | Kıymetli Maden Alım Satım Belgesi |\n| Çiftçiden Tarım Ürünü      | Müstahsil Makbuzu (e-MM)          |\n| Vergiden Muaf Esnaf / İade | Gider Pusulası                    |\n| Doktor, Avukat, SMMM       | Serbest Meslek Makbuzu (e-SMM)    |\n+----------------------------+-----------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Fatura",
+      "definition": "Satılan emtia veya yapılan iş karşılığında müşterinin borçlandığı tutarı göstermek üzere satıcı tarafından teslimden itibaren en geç 7 gün içinde düzenlenen ticari belgedir.",
+      "note": "VUK m.229"
+    },
+    {
+      "term": "Açık Fatura",
+      "definition": "Bedeli peşin tahsil edilmeyip vadeli/veresiye olarak satılan mallar için düzenlenen ve kaşe-imzası üst kısımda yer alan kâğıt faturadır.",
+      "note": "Kapalı fatura peşin satışı gösterir."
+    },
+    {
+      "term": "e-Fatura",
+      "definition": "GİB e-Fatura sistemine kayıtlı iki mükellef arasında elektronik standartlarda (UBL-TR) düzenlenip iletilen dijital faturadır.",
+      "note": "Temel ve Ticari senaryoları vardır."
+    },
+    {
+      "term": "e-Arşiv Fatura",
+      "definition": "e-Fatura mükellefi olmayan işletmelere veya nihai tüketicilere elektronik ortamda düzenlenip iletilen faturadır.",
+      "note": "GİB portalı veya özel entegratör ile kesilir."
+    },
+    {
+      "term": "Sevk İrsaliyesi",
+      "definition": "Ticari malın taşınması sırasında malın cinsini, miktarını ve fiilî sevk tarihini göstermek üzere satıcı/gönderen tarafından düzenlenen taşıma belgesidir.",
+      "note": "Fiyat bilgisi yazılması zorunlu değildir."
+    },
+    {
+      "term": "Taşıma İrsaliyesi",
+      "definition": "Ücret karşılığında eşya taşıyan nakliye firmalarının taşıdığı malı ve nakliye bedelini göstermek için düzenlediği yasal belgedir.",
+      "note": "VUK m.240"
+    },
+    {
+      "term": "Gider Pusulası",
+      "definition": "İşletmelerin vergiden muaf esnaftan veya vergi mükellefi olmayan kişilerden yaptıkları alım, hizmet ve iadeler için alıcı olarak düzenledikleri belgedir.",
+      "note": "VUK m.234"
+    },
+    {
+      "term": "Müstahsil Makbuzu",
+      "definition": "Tacirlerin defter tutmayan çiftçilerden satın aldıkları tarım ve hayvancılık ürünleri için alıcı olarak düzenledikleri fatura yerine geçen belgedir.",
+      "note": "Elektronik hâli e-Müstahsil Makbuzudur (e-MM)."
+    },
+    {
+      "term": "Serbest Meslek Makbuzu (e-SMM)",
+      "definition": "Doktor, avukat, mimar, SMMM gibi serbest meslek erbabının mesleki tahsilatları için düzenlediği elektronik belgedir.",
+      "note": "Ticari müşterilerde %20 stopaj ve %20 KDV uygulanır."
+    },
+    {
+      "term": "Adisyon",
+      "definition": "Masa servisi yapılan lokanta, restoran ve kafe gibi işletmelerde sunulan hizmetlerin cins ve miktarını izlemek için açılan belgedir.",
+      "note": "Fatura yerine geçmez; ödeme anında fiş/fatura kesilir."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Fatura en geç kaç gün içinde düzenlenmelidir ve faturaya itiraz süresi kaç gündür?",
+      "back": "Mal tesliminden itibaren en geç 7 gün içinde düzenlenir; faturayı alan kişi 8 gün içinde itiraz edebilir.",
+      "hint": "7 düzenle, 8 itiraz et",
+      "tag": "Süreler"
+    },
+    {
+      "front": "Açık Fatura ile Kapalı Fatura arasındaki fark nedir?",
+      "back": "Açık fatura bedeli vadeli/veresiye olan satışı gösterir (kaşe-imza üstte); Kapalı fatura bedeli peşin tahsil edilen satışı gösterir (kaşe-imza altta).",
+      "hint": "Üstte açık, altta kapalı",
+      "tag": "Fatura"
+    },
+    {
+      "front": "Sevk İrsaliyesi ile Taşıma İrsaliyesini kimler düzenler?",
+      "back": "Sevk İrsaliyesini malı satan/gönderen işletme; Taşıma İrsaliyesini ise malı ücret karşılığı taşıyan nakliye firması düzenler.",
+      "hint": "Sevk = Satıcı, Taşıma = Nakliyeci",
+      "tag": "İrsaliye"
+    },
+    {
+      "front": "Defter tutmayan bir çiftçiden 500 kg domates satın alan manav hangi belgeyi düzenler?",
+      "back": "Müstahsil Makbuzu (e-Müstahsil Makbuzu).",
+      "hint": "Müstahsil = Üretici/Çiftçi",
+      "tag": "Fatura Yerine Geçen"
+    },
+    {
+      "front": "Vergiden muaf bir ustaya iş yeri boyatan veya nihai tüketiciden mal iadesi alan şirket hangi belgeyi düzenler?",
+      "back": "Gider Pusulası.",
+      "hint": "Alıcı işletme keser, karşı taraf imzalar",
+      "tag": "Fatura Yerine Geçen"
+    },
+    {
+      "front": "Brüt 20.000 TL tutarındaki Serbest Meslek Makbuzunda (%20 stopaj, %20 KDV) tahsil edilecek net tutar kaç TL'dir?",
+      "back": "20.000 TL (Stopaj -4.000 TL, Net 16.000 TL, KDV +4.000 TL -> Toplam Tahsilat = 20.000 TL).",
+      "hint": "%20 çıkar + %20 ekle = Brüt",
+      "tag": "Hesaplama"
+    },
+    {
+      "front": "Otel, motel ve pansiyonlarda konaklayan müşterileri göstermek için hangi belge tutulur?",
+      "back": "Günlük Müşteri Listesi.",
+      "hint": "Oda ve yatak numaralı liste",
+      "tag": "Özel Belgeler"
+    },
+    {
+      "front": "e-Fatura ile e-Arşiv Fatura arasındaki temel fark nedir?",
+      "back": "e-Fatura iki e-Fatura mükellefi arasında kesilir; e-Arşiv Fatura ise e-Fatura mükellefi olmayan işletmelere veya nihai tüketicilere kesilir.",
+      "hint": "Alıcı e-Fatura mükellefi mi değil mi?",
+      "tag": "Dijital Belgeler"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Malın tesliminden itibaren 10 gün içinde fatura düzenlenmesi VUK'a uygundur.",
+      "isTrue": false,
+      "explanation": "Fatura, malın teslimi veya hizmetin ifasından itibaren en geç 7 gün içinde düzenlenmelidir; 7 günü aşarsa hiç düzenlenmemiş sayılır."
+    },
+    {
+      "statement": "Sevk irsaliyesinde satılan malın birim fiyatı ve KDV tutarının yazılması zorunludur.",
+      "isTrue": false,
+      "explanation": "Sevk irsaliyesi malın miktar ve hareket belgesidir; fiyat ve tutar bilgisi yazılması zorunlu değildir."
+    },
+    {
+      "statement": "İrsaliyeli fatura düzenleyen bir işletmenin ayrıca sevk irsaliyesi kesmesine gerek yoktur.",
+      "isTrue": true,
+      "explanation": "İrsaliyeli fatura, fatura ile sevk irsaliyesinin tüm yasal unsurlarını tek belgede birleştirir."
+    },
+    {
+      "statement": "Restoranlarda masaya bırakılan adisyon fatura yerine geçer, ayrıca fiş kesmeye gerek yoktur.",
+      "isTrue": false,
+      "explanation": "Adisyon sipariş izleme belgesidir; ödeme alınırken mutlaka yazar kasa fişi veya fatura düzenlenmelidir."
+    },
+    {
+      "statement": "Müstahsil Makbuzu, çiftçi tarafından değil malı satın alan 1. veya 2. sınıf tacir tarafından düzenlenir.",
+      "isTrue": true,
+      "explanation": "Defter tutmayan çiftçi belge düzenleyemediği için alıcı tacir Müstahsil Makbuzu kesip bir nüshasını çiftçiye verir."
+    },
+    {
+      "statement": "Serbest Meslek Makbuzunda hem %20 gelir vergisi stopajı hem de %20 KDV brüt ücret üzerinden hesaplanır.",
+      "isTrue": true,
+      "explanation": "KDV net tutar üzerinden değil, brüt serbest meslek kazancı üzerinden hesaplanır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Fatura, malın tesliminden veya hizmetin yapıldığı tarihten itibaren en geç ____ gün içinde düzenlenmelidir.",
+      "answer": "7",
+      "acceptableAnswers": ["yedi", "7 gün"],
+      "hint": "Bir hafta",
+      "explanation": "VUK m.231/5 uyarınca fatura düzenleme süresi azami 7 gündür."
+    },
+    {
+      "prompt": "TTK'ye göre faturayı teslim alan taraf, aldığı tarihten itibaren ____ gün içinde itiraz etmezse içeriğini kabul etmiş sayılır.",
+      "answer": "8",
+      "acceptableAnswers": ["sekiz", "8 gün"],
+      "hint": "Düzenleme süresinden 1 gün fazla",
+      "explanation": "TTK m.21/2'ye göre faturaya itiraz süresi 8 gündür."
+    },
+    {
+      "prompt": "Defter tutmayan çiftçilerden tarım ürünü satın alan işletmelerin düzenlediği belgeye ____ denir.",
+      "answer": "müstahsil makbuzu",
+      "acceptableAnswers": ["Müstahsil makbuzu", "Müstahsil Makbuzu", "e-Müstahsil Makbuzu"],
+      "hint": "Üretici anlamına gelen kelime",
+      "explanation": "VUK m.235 uyarınca çiftçilerden yapılan alımlar Müstahsil Makbuzu ile belgelenir."
+    },
+    {
+      "prompt": "Avukat, doktor ve mali müşavirlerin tahsilatları karşılığında düzenledikleri belgeye ____ denir.",
+      "answer": "serbest meslek makbuzu",
+      "acceptableAnswers": ["Serbest Meslek Makbuzu", "Serbest meslek makbuzu", "e-SMM"],
+      "hint": "Kısaltması SMM / e-SMM",
+      "explanation": "Serbest meslek erbabı mesleki gelirlerini e-SMM (Serbest Meslek Makbuzu) ile belgelendirir."
+    },
+    {
+      "prompt": "Ücret karşılığı mal taşıyan nakliye şirketinin düzenlediği belgeye ____ denir.",
+      "answer": "taşıma irsaliyesi",
+      "acceptableAnswers": ["Taşıma İrsaliyesi", "Taşıma irsaliyesi"],
+      "hint": "Sevk irsaliyesini satıcı, bunu nakliyeci keser",
+      "explanation": "Nakliye/kargo işletmeleri taşıdıkları eşya ve taşıma bedeli için Taşıma İrsaliyesi düzenler."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "Açık Fatura", "right": "Veresiye/vadeli satış (imza üstte)", "hint": "Ödeme sonra" },
+    { "left": "Kapalı Fatura", "right": "Peşin satış (imza altta)", "hint": "Ödeme anında" },
+    { "left": "Gider Pusulası", "right": "Vergiden muaf esnaf / tüketici iadesi", "hint": "Alıcı keser" },
+    { "left": "Müstahsil Makbuzu", "right": "Defter tutmayan çiftçiden tarım alımı", "hint": "VUK m.235" },
+    { "left": "Serbest Meslek Makbuzu", "right": "Avukat, doktor, SMMM tahsilatı", "hint": "%20 stopaj + %20 KDV" },
+    { "left": "Günlük Müşteri Listesi", "right": "Otel, motel, pansiyon konaklaması", "hint": "Konaklama sektörü" },
+    { "left": "Yolcu Listesi", "right": "Şehirler arası otobüs seferleri", "hint": "Taşımacılık" }
+  ],
+  "quickCheck": [
+    {
+      "question": "12 Ekim tarihinde sevk irsaliyesiyle müşteriye teslim edilen malların faturası en geç hangi tarihte düzenlenmelidir?",
+      "options": ["15 Ekim", "19 Ekim", "20 Ekim", "22 Ekim"],
+      "correctIndex": 1,
+      "explanation": "Fatura mal tesliminden itibaren en geç 7 gün içinde (12 + 7 = 19 Ekim) düzenlenmelidir."
+    },
+    {
+      "question": "Bir avukat, müvekkili olan Anonim Şirkete brüt 15.000 TL tutarında e-SMM düzenlemiştir (%20 gelir vergisi stopajı, %20 KDV). Şirketin avukata ödeyeceği net tahsilat tutarı ve vergi dairesine yatıracağı stopaj tutarı sırasıyla kaç TL'dir?",
+      "options": [
+        "12.000 TL ve 3.000 TL",
+        "15.000 TL ve 3.000 TL",
+        "14.400 TL ve 3.000 TL",
+        "18.000 TL ve 2.400 TL"
+      ],
+      "correctIndex": 1,
+      "explanation": "Stopaj = 15.000 × %20 = 3.000 TL. Net = 15.000 - 3.000 = 12.000 TL. KDV = 15.000 × %20 = 3.000 TL. Ödenecek toplam = 12.000 + 3.000 = 15.000 TL."
+    },
+    {
+      "question": "Bir fabrika, kargo/nakliye şirketi aracılığıyla başka bir şehirdeki müşterisine mal göndermektedir. Taşıma aracında aşağıdakilerden hangilerinin bulunması gerekir?",
+      "options": [
+        "Yalnızca Taşıma İrsaliyesi",
+        "Fabrikanın düzenlediği Sevk İrsaliyesi ve nakliye şirketinin düzenlediği Taşıma İrsaliyesi",
+        "Yalnızca Gider Pusulası",
+        "Yalnızca Günlük Müşteri Listesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Malı gönderen satıcı Sevk İrsaliyesi, malı ücretle taşıyan nakliye şirketi ise Taşıma İrsaliyesi düzenler; her ikisi de araçta bulunur."
+    },
+    {
+      "question": "Bir beyaz eşya mağazası, vergi mükellefi olmayan bir nihai tüketicinin 5 gün önce aldığı ve beğenmeyip iade ettiği elektrikli süpürgeyi geri alırken hangi belgeyi düzenlemelidir?",
+      "options": [
+        "Müstahsil Makbuzu",
+        "Serbest Meslek Makbuzu",
+        "Gider Pusulası",
+        "Adisyon"
+      ],
+      "correctIndex": 2,
+      "explanation": "Nihai tüketici fatura kesemeyeceği için mağaza iade aldığı ürünü Gider Pusulası düzenleyip tüketiciye imzalatarak stoklarına geri alır."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi e-Fatura mükellefi bir işletmenin, vergi mükellefi olmayan bir nihai tüketiciye internet üzerinden yaptığı satışta kesmesi gereken faturadır?",
+      "options": [
+        "Ticari e-Fatura",
+        "e-Arşiv Fatura",
+        "Müstahsil Makbuzu",
+        "Taşıma İrsaliyesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Alıcı e-Fatura mükellefi değilse (nihai tüketici veya e-Fatura dışı işletme) e-Arşiv Fatura düzenlenir."
+    },
+    {
+      "question": "Birim fiyatı KDV (%10) hariç 150 TL olan 40 paket düğme ile birim fiyatı KDV (%20) hariç 400 TL olan 10 metre kumaşın yer aldığı faturanın KDV dahil genel toplamı kaç TL'dir?",
+      "options": ["10.000 TL", "11.000 TL", "11.400 TL", "12.000 TL"],
+      "correctIndex": 2,
+      "explanation": "Düğme: 40 × 150 = 6.000 TL (+%10 KDV = 600 TL -> 6.600 TL). Kumaş: 10 × 400 = 4.000 TL (+%20 KDV = 800 TL -> 4.800 TL). Genel Toplam = 6.600 + 4.800 = 11.400 TL."
+    },
+    {
+      "question": "TTK'ye göre bir şirket, kendisine 5 Haziran'da tebliğ edilen ve hatalı fiyat içeren bir faturaya en geç hangi tarihe kadar itiraz etmelidir?",
+      "options": ["10 Haziran", "12 Haziran", "13 Haziran", "15 Haziran"],
+      "correctIndex": 2,
+      "explanation": "Fatura içeriğine itiraz süresi teslim tarihinden itibaren 8 gündür (5 + 8 = 13 Haziran)."
+    },
+    {
+      "question": "Aşağıdaki belgelerden hangisi SATICI tarafından değil, ALICI işletme tarafından düzenlenir?",
+      "options": [
+        "Fatura",
+        "Serbest Meslek Makbuzu",
+        "Müstahsil Makbuzu",
+        "Perakende Satış Fişi"
+      ],
+      "correctIndex": 2,
+      "explanation": "Müstahsil Makbuzu ve Gider Pusulası, karşı taraf belge düzenleyemediği için alıcı işletme tarafından kesilir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Toptan mal satışında malın depodan çıkışından faturanın kesinleşmesine kadar olan belge sürecini sıraya diziniz.",
+      "items": [
+        "Müşteri siparişinin alınması ve malın sevkiyata hazırlanması",
+        "Malın nakliyesi için fiilî sevk tarihini içeren Sevk İrsaliyesinin (veya e-İrsaliyenin) düzenlenmesi",
+        "Malın müşteriye teslim edilmesi ve irsaliyenin teslim alındığına dair imzalanması",
+        "Teslimden itibaren en geç 7 gün içinde Faturanın (e-Fatura / e-Arşiv) düzenlenip iletilmesi",
+        "Alıcının 8 günlük yasal itiraz süresi içinde faturayı kontrol edip onaylaması"
+      ],
+      "explanation": "Toptan satışta önce irsaliye ile mal sevk edilir, sonra 7 gün içinde fatura kesilir ve 8 günlük itiraz/kontrol süresi işler."
+    },
+    {
+      "prompt": "Serbest Meslek Makbuzunda (e-SMM) net tahsilat tutarına ulaşma hesaplama sırasını diziniz.",
+      "items": [
+        "Anlaşılan Brüt Serbest Meslek Ücretinin belirlenmesi",
+        "Brüt ücret üzerinden %20 Gelir Vergisi Stopajının hesaplanıp düşülmesi (Net Ücret)",
+        "Brüt ücret üzerinden %20 KDV tutarının hesaplanması",
+        "Net Ücrete KDV tutarı eklenerek Tahsil Edilecek Toplam Tutarın bulunması"
+      ],
+      "explanation": "e-SMM'de önce brütten %20 stopaj düşülür, sonra yine brüt üzerinden hesaplanan %20 KDV eklenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Hatalı Belge Kullanımı Denetimi",
+      "scenario": "Bir yemek üretim şirketi aynı gün içinde üç işlem yapmıştır: (1) Defter tutmayan bir köy çiftçisinden 2 ton patates almış, (2) Şirket davasına bakan avukata vekâlet ücreti ödemiş, (3) İş yeri klimasını tamir eden vergiden muaf seyyar tamirciye ödeme yapmıştır. Muhasebe elemanı bu üç işlemin tamamı için Gider Pusulası kesmiştir.",
+      "question": "Bu üç işlem için mevzuata göre hangi belgelerin düzenlenmesi gerekirdi?",
+      "options": [
+        "Üçü için de Gider Pusulası düzenlenmesi doğrudur.",
+        "1) Çiftçi için Müstahsil Makbuzu, 2) Avukat için Serbest Meslek Makbuzu (avukat düzenler), 3) Vergiden muaf tamirci için Gider Pusulası.",
+        "1) Fatura, 2) Gider Pusulası, 3) Müstahsil Makbuzu.",
+        "1) Sevk İrsaliyesi, 2) Adisyon, 3) Yazar Kasa Fişi."
+      ],
+      "correctIndex": 1,
+      "explanation": "Çiftçiden tarım ürünü alımında Müstahsil Makbuzu, serbest meslek erbabı avukattan hizmet alımında avukatın kestiği e-SMM, vergiden muaf tamircide ise Gider Pusulası kullanılır."
+    },
+    {
+      "title": "Ay Sonuna Denk Gelen Sevk İrsaliyesi",
+      "scenario": "Bir elektrik malzemeleri toptancısı 28 Şubat tarihinde müşterisine Sevk İrsaliyesi ile 80.000 TL'lik mal teslim etmiştir. Muhasebeci '7 gün sürem var' diyerek faturayı 4 Mart tarihinde düzenlemiştir.",
+      "question": "Bu faturanın 4 Mart'ta düzenlenmesi KDV mevzuatı açısından hangi soruna yol açar?",
+      "options": [
+        "Hiçbir soruna yol açmaz, 7 gün kuralı ay sonunu aşabilir.",
+        "Fatura 7 günlük sürede olsa bile ay (vergilendirme dönemi) aşıldığı için Şubat dönemi KDV'si Mart'a kaymış olur; ay sonuna denk gelen teslimlerde fatura en geç ayın son günü (28 Şubat) düzenlenmelidir.",
+        "Fatura yerine Gider Pusulası kesilmeliydi.",
+        "8 günlük itiraz süresi iptal olur."
+      ],
+      "correctIndex": 1,
+      "explanation": "KDV'de vergilendirme dönemi aylık olduğu için 7 günlük süre ay sonunu aşamaz; 28 Şubat'ta teslim edilen malın faturası en geç 28 Şubat tarihli kesilmelidir."
+    }
+  ]
+}

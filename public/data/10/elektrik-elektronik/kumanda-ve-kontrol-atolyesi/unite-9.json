@@ -1,0 +1,343 @@
+{
+  "id": "10-elektrik-elektronik-kumanda-ve-kontrol-atolyesi-u9",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Kumanda ve Kontrol Atölyesi",
+  "subjectSlug": "kumanda-ve-kontrol-atolyesi",
+  "branches": [
+    "endustriyel-bakim-onarim",
+    "otomasyon-sistemleri"
+  ],
+  "unitNumber": 9,
+  "title": "Endüstriyel Sayaçlar",
+  "estimatedMinutes": 25,
+  "sourceBook": {
+    "title": "Kumanda Ve Kontrol Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KUMANDA VE KONTROL ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "283-294",
+    "chapter": "9. Öğrenme Birimi: Endüstriyel Sayaçlar"
+  },
+  "summaryCards": [
+    {
+      "heading": "Endüstriyel Sayaç Çeşitleri (Kombi ve X5 Sayaçlar)",
+      "coreIdea": "Endüstriyel tesislerde aktif enerjinin yanında endüktif ve kapasitif reaktif enerjiyi de ölçen üç fazlı elektronik kombi sayaçlar ve yüksek akımlarda akım trafolu X5 sayaçlar kullanılır.",
+      "detailedExplanation": "Evlerde kullanılan tek fazlı aktif sayaçlardan farklı olarak işletmelerde ve sanayi tesislerinde yalnızca aktif enerji (kWh) değil, şebekeden çekilen endüktif reaktif enerji (kVArh) ve şebekeye basılan kapasitif reaktif enerji (kVArh) de faturalandırılır. Bu üç enerji türünü tek gövdede ölçen sayaçlara Kombi Sayaç denir. Bağlantı şekline göre sayaçlar ikiye ayrılır: Direk bağlı sayaçlar (genellikle 100 A'e kadar, faz iletkenleri doğrudan sayaca girer) ve Akım Trafolu (X5) sayaçlar (100 A üzeri yüksek akımlarda akım trafolarının sekonder 5 A uçları sayaca bağlanır). X5 sayaçlarda okunan endeks değerleri akım trafosu dönüştürme oranı (çarpım faktörü) ile çarpılarak gerçek tüketim bulunur.",
+      "bulletPoints": [
+        "Kombi sayaç: Aktif + Endüktif Reaktif + Kapasitif Reaktif enerjiyi aynı anda ölçer.",
+        "Direk bağlı sayaçlar genellikle 10(100) A sınıfındadır; X5 sayaçlar akım trafosu sekonderine (../5 A) bağlanır.",
+        "X5 sayaçta gerçek tüketim = (Son Endeks - İlk Endeks) × Akım Trafosu Oranı (ör. 200/5 = 40).",
+        "Sayaç klemens kapakları elektrik dağıtım şirketi tarafından mühürlenir."
+      ],
+      "examTip": "Akım trafosu oranı 300/5 olan bir X5 sayaçta çarpan katsayısı 300 / 5 = 60'tır; sayaç ekranındaki tüketim farkı 60 ile çarpılır.",
+      "commonMistakes": [
+        "X5 sayaçta akım trafosu çarpanını uygulamadan doğrudan ekrandaki kWh değerini gerçek tüketim sanmak.",
+        "Akım trafosu sekonder uçlarını (S1-S2) sayaca bağlarken enerji altında açık devre bırakmak (yüksek gerilim tehlikesi!)."
+      ],
+      "realWorldExample": "400/5 A akım trafolu bir atölyede sayaç 1.8.0 endeksi bir ayda 150 kWh ilerlediyse gerçek tüketim 150 × (400/5) = 150 × 80 = 12.000 kWh'tir.",
+      "textDiagram": "X5 Sayaç: [Akım Trafosu (ör. 200/5A)] ──(S1, S2: 5A)──► [X5 Kombi Sayaç]  |  Gerçek Tüketim = Fark × (200/5)"
+    },
+    {
+      "heading": "OBİS Endeks Kodları (T, T1, T2, T3, 1.8.0, 5.8.0, 8.8.0)",
+      "coreIdea": "Elektronik sayaç ekranında tüketimler uluslararası OBİS kodlarıyla gösterilir: 1.8.0 toplam aktif, 5.8.0 endüktif reaktif ve 8.8.0 kapasitif reaktif enerjiyi ifade eder.",
+      "detailedExplanation": "Elektronik sayaçların LCD ekranında değerler sırayla döner veya okuma butonuna basılarak gezilir. Her değerin solunda OBİS (Object Identification System) kodu yer alır. Çok zamanlı (üç tarifeli) sistemde T1 (Gündüz: 06:00–17:00), T2 (Puant: 17:00–22:00) ve T3 (Gece: 22:00–06:00) dilimleri ayrı kaydedilir; T (1.8.0) ise bunların toplamıdır. Reaktif ceza takibi için hayati önem taşıyan kodlar ise 5.8.0 (Toplam Endüktif Reaktif Enerji) ve 8.8.0 (Toplam Kapasitif Reaktif Enerji) kodlarıdır. Ayrıca 1.6.0 kodu o ayki maksimum çekilen güç (demant, kW) değerini gösterir.",
+      "bulletPoints": [
+        "1.8.0 (T): Toplam Aktif Enerji (kWh) = T1 + T2 + T3.",
+        "1.8.1 (T1): Gündüz aktif tüketimi (06:00–17:00) | 1.8.2 (T2): Puant (17:00–22:00) | 1.8.3 (T3): Gece (22:00–06:00).",
+        "5.8.0: Toplam Endüktif Reaktif Enerji (kVArh).",
+        "8.8.0: Toplam Kapasitif Reaktif Enerji (kVArh)."
+      ],
+      "examTip": "Sınavlarda en çok sorulan üç OBİS kodu: 1.8.0 (Toplam Aktif), 5.8.0 (Endüktif Reaktif) ve 8.8.0 (Kapasitif Reaktif).",
+      "commonMistakes": [
+        "5.8.0 (Endüktif) ile 8.8.0 (Kapasitif) kodlarını birbiriyle karıştırmak.",
+        "T1, T2, T3 dilim saatlerini (özellikle en pahalı dilim olan Puant T2: 17:00-22:00) karıştırmak."
+      ],
+      "realWorldExample": "Bir işletme elektrikçisi her sabah sayaçtan 1.8.0, 5.8.0 ve 8.8.0 değerlerini okuyarak kompanzasyon panosunun doğru çalışıp çalışmadığını takip eder.",
+      "textDiagram": "OBİS Kodları: 1.8.0 = Toplam Aktif (T1+T2+T3) | 5.8.0 = Endüktif Reaktif | 8.8.0 = Kapasitif Reaktif | 1.6.0 = Max Demant"
+    },
+    {
+      "heading": "Sayaç Bağlantıları ve Güvenlik Kuralları",
+      "coreIdea": "Kombi ve X5 sayaç bağlantılarında faz sırası (L1-L2-L3), akım trafosu polaritesi (k-l / S1-S2) ve gerilim uçlarının doğru eşleştirilmesi zorunludur.",
+      "detailedExplanation": "Üç fazlı direk bağlı sayaçta her fazın girişi (1, 4, 7) ve çıkışı (3, 6, 9) ile nötr (10-12) klemenslere bağlanır. X5 akım trafolu sayaçta ise her faz için ayrı akım uçları (S1-S2) ve gerilim uçları bulunur; akım trafosunun yönü (P1 şebeke, P2 yük tarafı) ters bağlanırsa sayaç tüketimi eksik veya ters (ihraç) yönlü ölçer. Ayrıca akım trafolarının S2 uçları mutlaka topraklanmalı ve sayaca giden sekonder devresi yük altındayken asla açık bırakılmamalıdır. Sayaç üzerindeki optik port veya RS-485 haberleşme çıkışı (OSOS / Otomatik Sayaç Okuma Sistemi) üzerinden veriler uzaktan okunabilir.",
+      "bulletPoints": [
+        "Akım trafosu yönü (P1 giriş, P2 çıkış) ve sekonder polaritesi (S1-S2) doğru bağlanmalıdır.",
+        "X5 sayaç değişimi sırasında akım trafosu sekonderi mutlaka kısa devre köprüsüyle kapatılmalıdır.",
+        "Faz sırası (L1-L2-L3) uyumlu olmazsa sayaç faz hatası uyarısı verir ve reaktif ölçüm sapar.",
+        "OSOS modemleri RS-485 portu üzerinden sayaç endekslerini merkeze iletir."
+      ],
+      "examTip": "Akım trafosunun sekonder uçları (S1-S2) primerden akım geçerken kesinlikle açık devre bırakılmaz; önce kısa devre edilip sonra sayaç sökülür!",
+      "commonMistakes": [
+        "Akım trafolarından birini ters geçirip (P2 şebekeye) sayacın hatalı ölçüm yapmasına neden olmak.",
+        "L1 fazının akım trafosunu L2 fazının gerilim ucuyla eşleştirmek (güç faktörü ve reaktif ölçüm tamamen bozulur)."
+      ],
+      "realWorldExample": "Yeni bağlanan X5 sayaçta ekran ters enerji uyarısı veriyorsa ilgili fazın akım trafosu yönü veya S1-S2 uçları ters bağlanmıştır.",
+      "textDiagram": "X5 Bağlantı: [P1->P2 Baradan Geçer] ──► [S1, S2 (S2 Topraklı)] ──► [Sayaç Akım Girişi] + [L1, L2, L3, N Gerilim]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Kombi Sayaç",
+      "definition": "Aktif enerjiyle birlikte endüktif ve kapasitif reaktif enerjileri de aynı anda ölçebilen çok fonksiyonlu elektronik sayaç."
+    },
+    {
+      "term": "X5 Sayaç",
+      "definition": "Yüksek akımlı tesislerde akım trafolarının sekonder (../5 A) çıkışlarına bağlanarak ölçüm yapan akım trafolu sayaç."
+    },
+    {
+      "term": "OBİS Kodu",
+      "definition": "Elektronik sayaç ekranında her enerji ve güç parametresini tanımlayan uluslararası standart sayısal kod (ör. 1.8.0, 5.8.0)."
+    },
+    {
+      "term": "Puant (T2)",
+      "definition": "Elektrik şebekesinde tüketimin en yoğun ve birim fiyatın en yüksek olduğu 17:00–22:00 saatleri arasındaki tarife dilimi."
+    },
+    {
+      "term": "Demant (1.6.0)",
+      "definition": "Fatura dönemi içinde tesisin şebekeden belirli bir zaman penceresinde (genellikle 15 dk) çektiği en yüksek ortalama aktif güç (kW)."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Kombi sayaçlarda 1.8.0, 5.8.0 ve 8.8.0 OBİS kodları neleri gösterir?",
+      "back": "1.8.0: Toplam Aktif Enerji (kWh); 5.8.0: Toplam Endüktif Reaktif Enerji (kVArh); 8.8.0: Toplam Kapasitif Reaktif Enerji (kVArh)."
+    },
+    {
+      "front": "Üç zamanlı tarifede T1, T2 ve T3 saat aralıkları nelerdir?",
+      "back": "T1 (Gündüz): 06:00–17:00, T2 (Puant): 17:00–22:00, T3 (Gece): 22:00–06:00."
+    },
+    {
+      "front": "X5 sayaç ne demektir ve gerçek tüketim nasıl hesaplanır?",
+      "back": "Akım trafosunun sekonder (5 A) çıkışına bağlanan sayaçtır. Gerçek tüketim = Sayaç farkı × Akım trafosu oranı."
+    },
+    {
+      "front": "Akım trafolu X5 sayaç sökülürken veya değiştirilirken neden önce sekonder uçlar kısa devre edilir?",
+      "back": "Primerden akım geçerken sekonder açık kalırsa çok yüksek gerilim indüklenir ve izolasyonu delip çarpılma/yangın riski yaratır."
+    },
+    {
+      "front": "1.8.0 endeksi ile T1 + T2 + T3 toplamı arasında nasıl bir ilişki vardır?",
+      "back": "1.8.0 (T) = 1.8.1 (T1) + 1.8.2 (T2) + 1.8.3 (T3) toplamına eşittir."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Kombi sayaçlar sadece aktif enerjiyi (kWh) ölçer, reaktif enerjiyi ölçemez.",
+      "isTrue": false,
+      "explanation": "Kombi sayaçlar aktif enerji ile birlikte endüktif (5.8.0) ve kapasitif (8.8.0) reaktif enerjileri de ölçer."
+    },
+    {
+      "statement": "1.8.0 OBİS kodu toplam aktif enerji tüketimini gösterir.",
+      "isTrue": true,
+      "explanation": "1.8.0, T1+T2+T3 toplam aktif tüketim (kWh) endeksidir."
+    },
+    {
+      "statement": "Akım trafosu sekonder uçları primerden yük akımı geçerken açık devre bırakılabilir.",
+      "isTrue": false,
+      "explanation": "Akım trafosu sekonderi asla açık bırakılmaz; yüksek gerilim oluşur ve tehlikelidir."
+    },
+    {
+      "statement": "Puant (T2) zaman dilimi saat 17:00 ile 22:00 arasını kapsar.",
+      "isTrue": true,
+      "explanation": "T1: 06-17, T2 (Puant): 17-22, T3 (Gece): 22-06 saatleridir."
+    },
+    {
+      "statement": "250/5 A akım trafolu X5 sayaçta gerçek tüketimi bulmak için sayaç farkı 50 ile çarpılır.",
+      "isTrue": true,
+      "explanation": "250 / 5 = 50 çarpan katsayısıdır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Elektronik kombi sayaçlarda toplam aktif enerji OBİS kodu ____ ile gösterilir.",
+      "answer": "1.8.0",
+      "acceptableAnswers": [
+        "1.8.0"
+      ],
+      "hint": "T1 + T2 + T3 toplamı.",
+      "explanation": "1.8.0 toplam aktif enerji tüketimini (kWh) gösterir."
+    },
+    {
+      "prompt": "Kombi sayaçta toplam endüktif reaktif enerji OBİS kodu ____ ile gösterilir.",
+      "answer": "5.8.0",
+      "acceptableAnswers": [
+        "5.8.0"
+      ],
+      "hint": "Endüktif tüketim kodu.",
+      "explanation": "5.8.0 endüktif reaktif enerji (kVArh) endeksidir."
+    },
+    {
+      "prompt": "Kombi sayaçta toplam kapasitif reaktif enerji OBİS kodu ____ ile gösterilir.",
+      "answer": "8.8.0",
+      "acceptableAnswers": [
+        "8.8.0"
+      ],
+      "hint": "Kapasitif tüketim kodu.",
+      "explanation": "8.8.0 kapasitif reaktif enerji (kVArh) endeksidir."
+    },
+    {
+      "prompt": "Akım trafolarının sekonder akımı standart olarak ____ A olduğu için akım trafolu sayaçlara X5 sayaç denir.",
+      "answer": "5",
+      "acceptableAnswers": [
+        "5",
+        "5 A"
+      ],
+      "hint": "X5 adındaki rakam.",
+      "explanation": "Akım trafosu sekonderleri standart 5 A çıkışlıdır."
+    },
+    {
+      "prompt": "Üç zamanlı tarifede 17:00–22:00 saatleri arasındaki en yoğun dilime ____ (T2) denir.",
+      "answer": "puant",
+      "acceptableAnswers": [
+        "puant",
+        "Puant"
+      ],
+      "hint": "1.8.2 koduyla gösterilen dilim.",
+      "explanation": "Puant saatleri şebeke yükünün zirve yaptığı zaman dilimidir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "1.8.0",
+      "right": "Toplam Aktif Enerji (kWh)",
+      "hint": "T = T1 + T2 + T3"
+    },
+    {
+      "left": "5.8.0",
+      "right": "Toplam Endüktif Reaktif Enerji (kVArh)",
+      "hint": "Motor/bobin yüklerinden doğar"
+    },
+    {
+      "left": "8.8.0",
+      "right": "Toplam Kapasitif Reaktif Enerji (kVArh)",
+      "hint": "Aşırı kondansatör devredeyken artar"
+    },
+    {
+      "left": "1.8.2 (T2)",
+      "right": "Puant dilimi (17:00–22:00)",
+      "hint": "En yüksek tarife dilimi"
+    },
+    {
+      "left": "X5 Sayaç",
+      "right": "Akım trafosu sekonderinden (5 A) ölçüm yapar",
+      "hint": "Yüksek akımlı işletme sayacı"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir endüstriyel işletmenin sayaç ekranında 5.8.0 ve 8.8.0 kodları okunmaktadır. Bu kodlar sırasıyla neleri ifade eder?",
+      "options": [
+        "Gündüz ve gece aktif tüketimini",
+        "Toplam endüktif reaktif ve toplam kapasitif reaktif enerjiyi",
+        "Maksimum akım ve maksimum gerilimi",
+        "Şebeke frekansı ve güç katsayısını"
+      ],
+      "correctIndex": 1,
+      "explanation": "5.8.0 endüktif reaktif, 8.8.0 kapasitif reaktif enerji endeksidir."
+    },
+    {
+      "question": "150/5 A oranlı akım trafolarına bağlı X5 kombi sayaçta dönem başı 1.8.0 değeri 1200 kWh, dönem sonu 1400 kWh okunmuştur. Gerçek aktif tüketim kaç kWh'tir?",
+      "options": [
+        "200 kWh",
+        "1000 kWh",
+        "6000 kWh",
+        "30000 kWh"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sayaç farkı = 1400 - 1200 = 200 kWh. Çarpan = 150 / 5 = 30. Gerçek tüketim = 200 × 30 = 6000 kWh."
+    },
+    {
+      "question": "Üç zamanlı tarifede gece (T3) dilimi hangi saatler arasını kapsar?",
+      "options": [
+        "06:00–17:00",
+        "17:00–22:00",
+        "22:00–06:00",
+        "00:00–12:00"
+      ],
+      "correctIndex": 2,
+      "explanation": "T1: 06-17, T2: 17-22, T3 (Gece): 22:00-06:00."
+    },
+    {
+      "question": "Akım trafolu X5 sayaç bağlantısında akım trafolarının sekonder S2 uçları neden topraklanır?",
+      "options": [
+        "Sayacı hızlandırmak için",
+        "Primer-sekonder arası yalıtım delinmesi hâlinde yüksek gerilime karşı güvenlik sağlamak için",
+        "Reaktif enerjiyi sıfırlamak için",
+        "T1 saatini ayarlamak için"
+      ],
+      "correctIndex": 1,
+      "explanation": "Topraklama izolasyon arızasında yüksek gerilimin sayaç ve personele ulaşmasını önler."
+    },
+    {
+      "question": "Bir sayaçta T1 = 450 kWh, T2 = 250 kWh ve T3 = 300 kWh okunuyorsa 1.8.0 (T) endeksi kaç kWh göstermelidir?",
+      "options": [
+        "700 kWh",
+        "1000 kWh",
+        "550 kWh",
+        "450 kWh"
+      ],
+      "correctIndex": 1,
+      "explanation": "1.8.0 = T1 + T2 + T3 = 450 + 250 + 300 = 1000 kWh."
+    },
+    {
+      "question": "Kombi sayaçların ev tipi standart sayaçlardan en önemli farkı nedir?",
+      "options": [
+        "Sadece tek fazda çalışması",
+        "Aktif enerjinin yanında endüktif ve kapasitif reaktif enerjileri de ölçebilmesi",
+        "Ekranının olmaması",
+        "Sadece DC ölçmesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kombi sayaçlar reaktif ceza denetimi için hem endüktif hem kapasitif reaktif enerjiyi ölçer."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "X5 akım trafolu sayaçtan gerçek aylık tüketimi hesaplama adımlarını sıraya diziniz.",
+      "items": [
+        "Sayaç ekranından dönem başı ve dönem sonu 1.8.0 endekslerini okumak",
+        "Dönem sonu endeksinden dönem başı endeksini çıkararak farkı bulmak",
+        "Panodaki akım trafosunun dönüştürme oranından (ör. 300/5 = 60) çarpanı hesaplamak",
+        "Bulunan endeks farkını çarpan katsayısı ile çarparak gerçek kWh tüketimini elde etmek"
+      ],
+      "explanation": "Fark alınır ve akım trafosu oranıyla çarpılır."
+    },
+    {
+      "prompt": "Üç zamanlı tarife dilimlerini gün içindeki kronolojik sırasına göre diziniz (06:00'dan başlayarak).",
+      "items": [
+        "T1 (1.8.1) Gündüz Dilimi: 06:00 – 17:00",
+        "T2 (1.8.2) Puant Dilimi: 17:00 – 22:00",
+        "T3 (1.8.3) Gece Dilimi: 22:00 – 06:00"
+      ],
+      "explanation": "Sabah 06:00'da T1 başlar, 17:00'de T2 puant ve 22:00'de T3 gece dilimi devreye girer."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Beklenenden Düşük Çıkan Fatura Hesabı",
+      "scenario": "Bir atölyede 200/5 A akım trafolu X5 sayaç kullanılmaktadır. Bakım teknisyeni ay sonunda 1.8.0 endeksini 250 kWh artmış görünce tesisin sadece 250 kWh tükettiğini raporluyor; ancak gelen elektrik faturası 10.000 kWh üzerinden düzenleniyor.",
+      "question": "Teknisyenin hesaplamada yaptığı hata nedir?",
+      "options": [
+        "5.8.0 kodunu okumuştur",
+        "Akım trafosu çarpanı olan 200 / 5 = 40 katsayısını sayaç farkıyla çarpmayı unutmuştur (250 × 40 = 10.000 kWh)",
+        "T2 saatini yanlış hesaplamıştır",
+        "Sayaç ters bağlanmıştır"
+      ],
+      "correctIndex": 1,
+      "explanation": "X5 sayaçlarda okunan fark mutlaka akım trafosu dönüştürme oranıyla (40) çarpılmalıdır."
+    },
+    {
+      "title": "Yeni Bağlanan X5 Sayaçta Ters Yön Uyarısı",
+      "scenario": "Yeni kurulan bir dağıtım panosunda X5 kombi sayaç enerjilendirildiğinde L2 fazında ters güç/enerji uyarısı görünüyor ve aktif tüketim eksik sayılıyor.",
+      "question": "Bu hatanın sebebi ne olabilir?",
+      "options": [
+        "L2 fazındaki akım trafosu ters yönde (P2 şebekeye gelecek şekilde) takılmıştır veya S1-S2 uçları ters bağlanmıştır",
+        "1.8.0 kodu bozuktur",
+        "Sadece T3 tarifesi açıktır",
+        "Nötr kablosu mavidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Akım trafosu yönü veya sekonder S1-S2 polaritesi ters bağlanırsa o fazın gücü negatif (ters) ölçülür."
+    }
+  ]
+}

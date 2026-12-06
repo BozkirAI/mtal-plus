@@ -1,0 +1,391 @@
+{
+  "id": "12-elektrik-elektronik-gecis-kontrol-sistemleri-u1",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Geçiş Kontrol Sistemleri",
+  "subjectSlug": "gecis-kontrol-sistemleri",
+  "branches": [
+    "guvenlik-sistemleri"
+  ],
+  "unitNumber": 1,
+  "title": "Geçiş Kontrol Sistemleri Panel Kurulumu",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Geçiş Kontrol Sistemleri 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/GEÇİŞ KONTROL SİSTEMLERİ 11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "14-169",
+    "chapter": "1. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Besleme Gerilimleri, Anahtarlama ve Röle Kullanımı",
+      "coreIdea": "Geçiş kontrol panelleri genellikle 12 V / 24 V DC ile beslenir; kilit ve bariyer gibi yüksek akımlı yükleri sürmek için kuru kontaklı röleler (COM, NO, NC) ve transistörlü sürücü katları kullanılır.",
+      "detailedExplanation": "Geçiş kontrol sistemlerinde güvenlik ve kararlı çalışma için doğru besleme ve anahtarlama bağlantısı şarttır. Besleme Devreleri: Cihazlar 12 V veya 24 V DC (akü destekli kesintisiz güç kaynağı ile) beslenir; ters polarite korumalı cihazlarda tek diyot/köprü diyot ile polarite hatası önlenirken, yönsüz AC/DC girişli kilit karşılıklarında köprü diyotlu doğrultma bulunur. Anahtarlama ve Röle: Mikrodenetleyici veya okuyucu kartların çıkışları kilit bobini gibi yüksek akımlı endüktif yükleri doğrudan süremez; bu nedenle araya transistör (NPN/MOSFET) + röle bobini ve bobine paralel ters bağlı 'koruma (flyback) diyotu' konur. Röle çıkışında COM (ortak), NO (Normalde Açık) ve NC (Normalde Kapalı) uçları kuru kontak (dry contact) olarak sunulur; böylece panel beslemesinden bağımsız farklı gerilimli kilit veya kapı tetikleri güvenle anahtarlanır.",
+      "bulletPoints": [
+        "Geçiş kontrol panelleri çoğunlukla 12 V DC (veya 24 V DC) akü tamponlu güç kaynağıyla beslenir.",
+        "Kuru kontak (Dry Contact) röle çıkışı COM, NO ve NC uçlarıyla haricî yükleri yalıtımlı tetikler.",
+        "Röle bobini transistörle sürülürken oluşan ters EMK sıçramasını sönümlemek için bobine paralel ters diyot (1N4007) bağlanır.",
+        "Fail-Safe (enerji kesilince açılan) kilitler NC kontağına, Fail-Secure (enerji verilince açılan) kilitler NO kontağına bağlanır.",
+        "Endüktif kilit bobinleri panel beslemesinden ayrı güç kaynağıyla beslenirse parazit ve resetlenme önlenir."
+      ],
+      "examTip": "Röle bobinine paralel bağlanan ters diyotun (flyback/serbest geçiş diyotu) görevini ve NC (Fail-Safe) ile NO (Fail-Secure) kontak ayrımını kesin bil!",
+      "commonMistakes": [
+        "Röle bobinine paralel koruma diyotu bağlamayıp kesim anındaki ters gerilim darbesiyle sürücü transistörü/panel çıkışını yakmak.",
+        "Kuru kontak çıkışını kendi içinde 12 V üreten bir çıkış sanıp doğrudan kilit bobinine seri bağlamadan enerji beklemek."
+      ],
+      "realWorldExample": "Bir ofis yangın çıkış kapısındaki manyetik kilit enerji kesildiğinde otomatik açılması (Fail-Safe) gerektiği için güç kaynağından gelen +12 V hat panelin COM-NC röle kontağı üzerinden geçirilir.",
+      "textDiagram": "  [MCU/Panel] -> [R_b] -> [NPN Transistör] -> [Role Bobini + 1N4007 (Ters)]\n                                                      |\n  [+12V Kilit Kaynagi] -> [COM] ---(NO/NC)---> [Elektronik Kilit] -> (-)"
+    },
+    {
+      "heading": "Geçiş Kontrol İletişim Protokolleri (Wiegand, RS-485, RS-232, TCP/IP)",
+      "coreIdea": "Okuyucular ile kontrol panelleri arasında kısa mesafede Wiegand (D0/D1), uzun mesafede RS-485 (fark sinyalli) ve bilgisayar/ağ bağlantısında TCP/IP (Ethernet) kullanılır.",
+      "detailedExplanation": "Geçiş kontrol sistemlerinde kart okuyucuların okuduğu kimlik bilgisini ana kontrol paneline veya bilgisayara hatasız iletmek için çeşitli haberleşme protokolleri kullanılır. Wiegand Protokolü: Kart okuyucular ile kontrol panelleri arasındaki en yaygın standarttır; DATA0 (D0 - genellikle yeşil) ve DATA1 (D1 - genellikle beyaz) olmak üzere iki veri hattı + ortak GND kullanır, 26-bit veya 34-bit kart verisi taşır ve maksimum ~100–150 metre mesafeye kadar çalışır. RS-232: Kısa mesafeli (~15 m) noktadan noktaya seri haberleşmedir. RS-485: Diferansiyel (A/B veya D+/D-) sinyal yapısı sayesinde gürültüye çok dayanıklıdır; 1200 metreye kadar tek bir hat üzerinde 32+ cihazı (çoklu panel ağı) bağlayabilir ve hat sonuna 120 Ω sonlandırma direnci takılır. Ayrıca tek kablolu One-Wire (iButton), kısa mesafe USB ve modern sistemlerde ağ üzerinden merkezi yazılım yönetimine imkân veren TCP/IP (RJ45 Ethernet / Wi-Fi) iletişimleri yer alır.",
+      "bulletPoints": [
+        "Wiegand protokolü D0 (DATA0) ve D1 (DATA1) hatlarıyla okuyucu-panel arası 26/34-bit veri taşır.",
+        "RS-485 diferansiyel sinyalle 1200 m mesafeye kadar çoklu panel haberleşmesi sağlar.",
+        "RS-232 yalnızca kısa mesafeli (~15 m) tekil cihaz bağlantısı için uygundur.",
+        "One-Wire (1-Wire) protokolü tek veri hattı ve GND üzerinden iButton/sıcaklık sensörü okur.",
+        "TCP/IP (Ethernet) çok şubeli ve yüksek hızlı geçiş kontrol panellerini merkezi yazılıma bağlar."
+      ],
+      "examTip": "Wiegand (D0/D1 okuyucu-panel bağlantısı, ~150 m) ile RS-485 (A/B fark sinyali, 1200 m çoklu cihaz ağı) arasındaki farkı kesinlikle bil!",
+      "commonMistakes": [
+        "Wiegand bağlantısında okuyucu ile panelin GND (0 V) uçlarını birleştirmeyi unutmak (veri okunmaz).",
+        "Wiegand okuyucuyu RS-485 A/B klemensine bağlamaya çalışmak."
+      ],
+      "realWorldExample": "Bir fabrikanın 4 farklı giriş kapısındaki Mifare okuyucular 10 metrelik ekranlı kabloyla Wiegand (D0-D1-GND) üzerinden kapı kontrol panellerine, paneller ise 300 metrelik RS-485 hattıyla güvenlik odasındaki ana merkeze bağlanır.",
+      "textDiagram": "  [Kart Okuyucu] ==(Wiegand: D0/D1/GND, <=150m)==> [Kapi Paneli]\n                                                        |\n  [Merkez PC] <==(TCP/IP veya RS-485 A/B, <=1200m)======+"
+    },
+    {
+      "heading": "Aktivatörler: Butonlar, Uzaktan Kumanda, RFID Kartlar ve Okuyucular",
+      "coreIdea": "Geçişi tetikleyen aktivatörler; çıkış butonları (temaslı/temassız), RF kumandalar, RFID kartlar (125 kHz Proximity / 13,56 MHz Mifare) ve biyometrik okuyuculardır.",
+      "detailedExplanation": "Geçiş kontrolünde kapıyı açma talebini oluşturan elemanlara Aktivatör denir. Çıkış Butonları (Exit Button) genellikle kapının iç tarafından çıkışta basılarak panelin 'PUSH/REX' ucunu tetikler; hijyen ve temas önleme için el yaklaştırmalı kızılötesi (IR) Temassız El Sensörü butonları da yaygındır. Uzaktan Kumandalar (315/433 MHz RF veya Wi-Fi) otopark bariyer ve kapılarında kullanılır. Kartlı Sistemlerde iki temel frekans standardı öne çıkar: 1) Proximity (EM) Kartlar (125 kHz): Yalnızca sabit seri numarası (UID) okunabilir, ekonomik ancak kopyalanmaya karşı güvenliği düşüktür. 2) Mifare / Akıllı Kartlar (13,56 MHz): Kriptolu bellek sektörlerine sahiptir, hem okuma hem yazma yapılabilir, yüksek güvenlikli binalarda ve ödeme/yemekhane sistemlerinde tercih edilir. Biyometrik Okuyucular (parmak izi, yüz tanıma, damar/iris) ise kart unutma veya başkasının kartını kullanma sorununu ortadan kaldırır.",
+      "bulletPoints": [
+        "Çıkış (Exit) butonları iç taraftan çıkışta veya temassız IR sensörle kapı açma komutu verir.",
+        "125 kHz Proximity (EM) kartlar salt okunur temel kimlik kartlarıdır.",
+        "13,56 MHz Mifare kartlar şifreli (kriptolu) okuma/yazma destekli yüksek güvenlikli akıllı kartlardır.",
+        "Biyometrik okuyucular (parmak izi, yüz tanıma) kişiye özgü benzersiz fiziksel veriyi doğrular.",
+        "Standalone (tek başına çalışan) okuyucular haricî panele gerek duymadan kendi içinde röle ve hafıza barındırır."
+      ],
+      "examTip": "İki RFID frekansını kesin ezberle: 125 kHz = Proximity (EM) kart, 13,56 MHz = Mifare akıllı kart!",
+      "commonMistakes": [
+        "125 kHz Proximity kartı 13,56 MHz Mifare okuyucuya okutmaya çalışmak (frekansları farklı olduğu için hiç okumaz).",
+        "Standalone okuyucuyu sadece okuyucu (Wiegand slave) sanıp röle çıkışını doğrudan kilit için kullanmamak."
+      ],
+      "realWorldExample": "Bir hastane hijyen bölgesinde içeri girişte 13,56 MHz Mifare kart okuyucu, içeriden çıkışta ise el değmeden açılan kızılötesi temassız çıkış butonu (No-Touch Exit) monte edilir.",
+      "textDiagram": "+--------------------+------------------+------------------------+\n| KART / AKTIVATOR   | FREKANS / ILKE   | OZELLIK                |\n+--------------------+------------------+------------------------+\n| Proximity (EM)     | 125 kHz RFID     | Salt okunur, ekonomik  |\n| Mifare             | 13,56 MHz RFID   | Sifreli, oku/yaz       |\n| Biyometrik         | Parmak / Yuz     | Kopyalanamaz kimlik    |\n| Temassiz Buton     | Kizilotesi (IR)  | Hijyenik cikis tetigi  |\n+--------------------+------------------+------------------------+"
+    },
+    {
+      "heading": "Elektronik Kilit Çeşitleri ve Montaj Kuralları",
+      "coreIdea": "Kapı tipine ve acil tahliye güvenliğine göre Elektrikli Kilit Karşılığı, Manyetik Kilit (Elektromıknatıs), Selenoid (Pimli) Kilit ve Akıllı Motorlu Kilitler seçilir.",
+      "detailedExplanation": "Geçiş kontrol panelinin kontrol ettiği mekanik kilitleme elemanları dört ana grupta incelenir: 1) Elektrikli Kilit Karşılığı (Strike Lock): Ahşap veya metal kapı kasasındaki dil yuvasına takılır; enerjili açılan (Fail-Secure / NO) veya enerjisiz açılan (Fail-Safe / NC) tipleri vardır. 2) Manyetik Kilit (Electromagnetic Lock / Maglock): Kapı üst kasasına takılan güçlü elektromıknatıs (ör. 280 kg veya 500 kg tutma kuvveti) ve kanattaki çelik levhadan (armatür) oluşur; yalnızca enerji varken tutar ve enerji kesildiğinde anında açılır (Fail-Safe), bu nedenle yangın çıkış kapılarında zorunludur. 3) Selenoid (Pimli / Bolt) Kilit: Çift yönlü açılan cam kapılarda (180° açılır) kapı kanadı içine giren çelik pimle kilitleme yapar. 4) Akıllı Kilitler: Parmak izi, şifre ve mobil uygulama destekli gömme kilitlerdir. Tüm kilit montajlarında kapı kasası sağlam sabitlenmeli ve acil durumlarda (yangın ihbarı veya elektrik kesintisi) insanların içeride mahsur kalmaması için tahliye senaryosu sağlanmalıdır.",
+      "bulletPoints": [
+        "Manyetik kilit (Maglock) doğası gereği Fail-Safe çalışır; elektrik kesilince kapıyı serbest bırakır.",
+        "280 kg – 500 kg tutma kuvvetli manyetik kilitlerde çelik karşılık plakası hafif esnek (lastik pullu) monte edilir.",
+        "Selenoid (Bolt) kilitler her iki yöne açılabilen çerçevesiz/çerçeveli cam kapılar için idealdir.",
+        "Elektrikli kilit karşılığı hem Fail-Safe (enerji kesilince açık) hem Fail-Secure (enerji verilince açık) üretilir.",
+        "Yangın santralinden gelen acil durum rölesi tüm kilit güç hatlarını kesebilecek şekilde seri bağlanmalıdır."
+      ],
+      "examTip": "Fail-Safe (enerji kesilince açılan -> yangın/acil çıkış kapıları için güvenli) ile Fail-Secure (enerji kesilince kilitli kalan -> yüksek güvenlikli kasa/depo kapıları) farkını unutma!",
+      "commonMistakes": [
+        "Yangın kaçış kapısına enerji kesilince kilitli kalan (Fail-Secure) kilit takıp acil durumda insanların mahsur kalmasına yol açmak.",
+        "Manyetik kilidin karşılık demir plakasını kapıya hiç esneme payı olmadan sıkıca vidalamak (plaka mıknatısa tam düz yapışamaz ve tutma kuvveti yarıya düşer)."
+      ],
+      "realWorldExample": "Bir iş merkezinin cam ana giriş kapısında yukarıdan kilitlemeli Selenoid Bolt kilit, acil yangın merdiveni kapısında ise yangın paneline bağlı 280 kg'lık Manyetik Kilit kullanılır.",
+      "textDiagram": "+----------------------+------------------+--------------------+\n| KILIT TIPI           | CALISMA MODU     | UYGUN KAPI         |\n+----------------------+------------------+--------------------+\n| Manyetik (Maglock)   | Fail-Safe (NC)   | Yangin cikis, ofis |\n| Kilit Karsiligi      | NO veya NC       | Ahsap / Metal kapi |\n| Selenoid (Bolt)      | Pimli (Gen. NC)  | Cift yonlu cam kapi|\n+----------------------+------------------+--------------------+"
+    },
+    {
+      "heading": "Panel Programlama ve Geçiş Kontrol Sistemi Krokisi Çizimi",
+      "coreIdea": "Kurulum sonrası paneller kart tanımlama, kapı açık kalma süresi ve yetki gruplarına göre programlanır; tüm cihaz ve kablo güzergâhları proje krokisinde sembollerle belgelenir.",
+      "detailedExplanation": "Fiziksel montajı biten geçiş kontrol paneli standalone (tuş takımı/master kart ile) veya bilgisayar yazılımı (TCP/IP / RS-485) üzerinden programlanır. Temel programlama parametreleri şunlardır: Master (yönetici) kart/şifre değiştirme, kullanıcı kartlarını/parmak izlerini yetki seviyelerine ve zaman dilimlerine (ör. mesai saatleri) göre tanımlama, kilit tetik süresini (genellikle 3–5 saniye) ayarlama, kapı açık kaldı (Door Forced / Door Held Open) alarm sürelerini girme ve Anti-Passback (kartın içeriden dışarı okutulmadan tekrar girişe izin verilmemesi) kuralını aktif etme. Kurulumun projelendirilmesi ve bakım kolaylığı için Geçiş Kontrol Sistemi Krokisi çizilir: mimari plan üzerinde okuyucular, çıkış butonları, manyetik kontaklar, elektronik kilitler, kontrol panelleri, güç kaynakları ve kullanılan kablo türleri (ör. 6×0,22 ekranlı Wiegand kablosu, 2×1,5 mm² kilit besleme kablosu, Cat6 ağ kablosu) standart sembollerle gösterilir.",
+      "bulletPoints": [
+        "İlk kurulumda fabrika çıkışlı varsayılan Master şifre/kart mutlaka değiştirilmelidir.",
+        "Kilit röle tetik süresi genellikle 3–5 saniye olarak programlanır.",
+        "Anti-Passback özelliği, bir kartın içerideki kişiden pencereden dışarı verilip ikinci kez giriş yapılmasını önler.",
+        "Geçiş kontrol krokisinde tüm ekipmanların konumu, adresleri ve kablo kesitleri/türleri yer alır.",
+        "Manyetik kapı kontağı (reed switch) kapının zorla açıldığını veya açık unutulduğunu panele bildirir."
+      ],
+      "examTip": "Anti-Passback özelliğinin amacını (aynı kartın çıkış yapmadan art arda girişte kullanılmasını engelleme) ve kapı kilit tetik süresinin 3-5 saniye ayarlandığını unutma.",
+      "commonMistakes": [
+        "Varsayılan yönetici şifresini (ör. 1234 / 9999) değiştirmeden sistemi müşteriye teslim etmek.",
+        "Kilit beslemesi için ince 0,22 mm² sinyal kablosu çekip gerilim düşümü yüzünden kilidin açılmamasına neden olmak."
+      ],
+      "realWorldExample": "Bir şirkette kurulan turnike ve kapı geçiş sisteminde Anti-Passback aktif edilir; çalışan sabah kartını turnikede okutup içeri girdikten sonra kartını dışarıdaki arkadaşına verse bile turnike ikinci girişi reddeder.",
+      "textDiagram": "+----------------------------------------------------------+\n|           GECIS KONTROL KROKISI VE KABLOLAMA             |\n+----------------------------------------------------------+\n|  [Okuyucu] ==(6x0,22 Ekranli Wiegand)==> [Panel]         |\n|  [Cikis Butonu] ==(2x0,22)==> [Panel REX]                |\n|  [Kilit] <==(2x1,5 mm2)== [Panel Role] <-- [12V PSU+Aku] |\n+----------------------------------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Kuru Kontak (Dry Contact)",
+      "definition": "Üzerinde kendi voltajını taşımayan, yalnızca haricî bir devreyi açıp kapatan yalıtımlı röle kontağı (COM, NO, NC)."
+    },
+    {
+      "term": "Wiegand Protokolü",
+      "definition": "Kart/biyometrik okuyucular ile geçiş kontrol panelleri arasında DATA0 ve DATA1 hatlarıyla veri ileten standart iletişim protokolü."
+    },
+    {
+      "term": "Fail-Safe / Fail-Secure",
+      "definition": "Fail-Safe: Enerji kesilince açılan kilit (acil çıkış güvenliği); Fail-Secure: Enerji kesilince kilitli kalan kilit."
+    },
+    {
+      "term": "Manyetik Kilit (Maglock)",
+      "definition": "Güçlü bir elektromıknatıs ve çelik karşılık plakasıyla kapıyı tutan, enerji kesildiğinde açılan elektronik kilit."
+    },
+    {
+      "term": "Anti-Passback",
+      "definition": "Bir kartın çıkış okuyucusundan okutulmadan yeniden giriş yapmasını engelleyen güvenlik kuralı."
+    },
+    {
+      "term": "Proximity / Mifare Kart",
+      "definition": "Proximity 125 kHz salt okunur RFID kart; Mifare ise 13,56 MHz şifreli okuma-yazma destekli akıllı kart standardıdır."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Röle bobini bir transistörle sürülürken bobine paralel ters diyot (1N4007) bağlanmasının amacı nedir?",
+      "back": "Bobinin enerjisi kesildiğinde oluşan yüksek ters EMK gerilim darbesini sönümleyerek transistörü ve kontrol kartını korumak.",
+      "hint": "Flyback / Serbest geçiş diyotu",
+      "tag": "Elektronik"
+    },
+    {
+      "front": "Wiegand haberleşme protokolünün temel kablo hatları nelerdir ve hangi cihazları birbirine bağlar?",
+      "back": "DATA0 (D0), DATA1 (D1) ve GND hatlarıyla kart/parmak izi okuyucusunu geçiş kontrol paneline bağlar.",
+      "hint": "D0 ve D1",
+      "tag": "Protokol"
+    },
+    {
+      "front": "Proximity (EM) kartlar ile Mifare kartların çalışma frekansları nelerdir?",
+      "back": "Proximity (EM): 125 kHz; Mifare: 13,56 MHz.",
+      "hint": "kHz vs MHz",
+      "tag": "RFID"
+    },
+    {
+      "front": "Yangın çıkış kapılarında neden Fail-Safe (manyetik kilit gibi enerji kesilince açılan) kilit tercih edilir?",
+      "back": "Yangın veya elektrik kesintisi anında insanların kapı arkasında mahsur kalmadan güvenle tahliye olabilmesi için.",
+      "hint": "Can güvenliği",
+      "tag": "Kilit"
+    },
+    {
+      "front": "Geçiş kontrol yazılımlarındaki 'Anti-Passback' özelliği neyi engeller?",
+      "back": "Aynı kartın çıkışta okutulmadan art arda birden fazla kişi tarafından giriş için kullanılmasını engeller.",
+      "hint": "Giriş-çıkış sırası",
+      "tag": "Programlama"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "125 kHz frekanslı bir Proximity kart, 13,56 MHz Mifare okuyucu tarafından doğrudan okunabilir.",
+      "isTrue": false,
+      "explanation": "Farklı taşıyıcı frekanslarında çalıştıkları için birbirini okuyamazlar."
+    },
+    {
+      "statement": "Manyetik kilit (Maglock) enerji kesildiğinde açıldığı için Fail-Safe sınıfında yer alır ve yangın çıkış kapılarına uygundur.",
+      "isTrue": true,
+      "explanation": "Enerji kesilince mıknatıslanma biter ve kapı serbest kalır."
+    },
+    {
+      "statement": "RS-485 haberleşme protokolü diferansiyel sinyal yapısı sayesinde 1200 metreye kadar uzun mesafeli panel bağlantılarında kullanılır.",
+      "isTrue": true,
+      "explanation": "RS-485 gürültüye dayanıklıdır ve çoklu cihaz ağı kurmaya uygundur."
+    },
+    {
+      "statement": "Rölenin kuru kontak (COM, NO, NC) çıkışları üzerinde her zaman 230 V AC gerilim bulunur.",
+      "isTrue": false,
+      "explanation": "Kuru kontak gerilimsiz bir anahtardır; hangi güç kaynağını bağlarsanız onu anahtarlar."
+    },
+    {
+      "statement": "Geçiş kontrol kurulumu tamamlandıktan sonra fabrikasyon Master şifrenin değiştirilmesine gerek yoktur.",
+      "isTrue": false,
+      "explanation": "Yetkisiz kişilerin sisteme girmesini önlemek için varsayılan Master şifre mutlaka değiştirilmelidir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Kart okuyucular ile kontrol panelleri arasında D0 ve D1 veri hatları üzerinden haberleşmeyi sağlayan standart protokol ____ protokolüdür.",
+      "answer": "Wiegand",
+      "acceptableAnswers": [
+        "wiegand"
+      ],
+      "hint": "26-bit veya 34-bit veri taşır.",
+      "explanation": "Wiegand protokolü geçiş kontrol okuyucularının evrensel arayüzüdür."
+    },
+    {
+      "prompt": "Enerji kesildiğinde kapıyı serbest bırakan kilit çalışma moduna ____ (güvenli açılma) denir.",
+      "answer": "Fail-Safe",
+      "acceptableAnswers": [
+        "fail-safe",
+        "Fail safe",
+        "NC"
+      ],
+      "hint": "Yangın kapılarında kullanılır.",
+      "explanation": "Fail-Safe kilitler enerji varken kilitli, enerji kesilince açıktır."
+    },
+    {
+      "prompt": "13,56 MHz frekansında çalışan, şifreli okuma ve yazma yapabilen akıllı kart standardına ____ denir.",
+      "answer": "Mifare",
+      "acceptableAnswers": [
+        "mifare"
+      ],
+      "hint": "125 kHz Proximity'den daha güvenlidir.",
+      "explanation": "Mifare kartlar sektör bazlı şifreleme desteği sunar."
+    },
+    {
+      "prompt": "Röle bobinine paralel ve ters yönde bağlanarak sürücü transistörü ters gerilim darbesinden koruyan eleman ____ diyotudur.",
+      "answer": "koruma",
+      "acceptableAnswers": [
+        "Koruma",
+        "flyback",
+        "serbest geçiş",
+        "1N4007"
+      ],
+      "hint": "Ters EMK'yı sönümler.",
+      "explanation": "Flyback (koruma) diyotu endüktif yük kesilirken oluşan gerilim sıçramasını kısa devre eder."
+    },
+    {
+      "prompt": "Bir kartın çıkış okuyucusundan okutulmadan tekrar giriş yapmasını engelleyen panel güvenlik özelliğine ____ denir.",
+      "answer": "Anti-Passback",
+      "acceptableAnswers": [
+        "anti-passback",
+        "antipassback"
+      ],
+      "hint": "Kartın elden ele verilmesini önler.",
+      "explanation": "Anti-Passback giriş-çıkış tutarlılığını zorunlu kılar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Wiegand (D0/D1)",
+      "right": "Okuyucu ile panel arası haberleşme",
+      "hint": "26/34-bit"
+    },
+    {
+      "left": "RS-485",
+      "right": "1200 m'ye kadar çoklu panel ağı",
+      "hint": "Diferansiyel A/B"
+    },
+    {
+      "left": "Proximity Kart",
+      "right": "125 kHz salt okunur RFID",
+      "hint": "Ekonomik"
+    },
+    {
+      "left": "Mifare Kart",
+      "right": "13,56 MHz kriptolu akıllı kart",
+      "hint": "Yüksek güvenlik"
+    },
+    {
+      "left": "Manyetik Kilit",
+      "right": "Fail-Safe elektromıknatıslı kilit",
+      "hint": "Yangın çıkışı"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir geçiş kontrol panelinde 12 V DC Fail-Safe (enerji kesilince açılan) manyetik kilit çalıştırılacaktır. Kilidin güç hattı panelin kuru kontak röle uçlarından hangilerine seri bağlanmalıdır?",
+      "options": [
+        "COM ve NO (Normalde Açık)",
+        "COM ve NC (Normalde Kapalı)",
+        "D0 ve D1",
+        "RS-485 A ve B"
+      ],
+      "correctIndex": 1,
+      "explanation": "Fail-Safe kilit normalde enerjili (kilitli) kalmalı, kart okutulunca veya enerji kesilince enerji kesilip açılmalıdır; bu nedenle COM-NC kullanılır."
+    },
+    {
+      "question": "Bina içindeki bir kart okuyucuyu 40 metre mesafedeki geçiş kontrol paneline bağlamak için en yaygın kullanılan okuyucu protokolü hangisidir?",
+      "options": [
+        "Wiegand (D0, D1, GND)",
+        "HDMI",
+        "VGA",
+        "TOSLINK"
+      ],
+      "correctIndex": 0,
+      "explanation": "Wiegand protokolü ~100-150 metreye kadar okuyucu-panel bağlantısında standarttır."
+    },
+    {
+      "question": "Aşağıdaki elektronik kilit tiplerinden hangisi her iki yöne 180° açılabilen cam kapılar için pimli kilitleme mekanizmasıyla en uygun çözümü sunar?",
+      "options": [
+        "Selenoid (Bolt / Pimli) kilit",
+        "Mekanik asma kilit",
+        "Tek yönlü kapı hidroliği",
+        "RS-232 soket"
+      ],
+      "correctIndex": 0,
+      "explanation": "Selenoid (bolt) kilitler dikey pimle kilitlediği için çift yönlü açılan cam kapılarda yaygın kullanılır."
+    },
+    {
+      "question": "Bir işletmede 13,56 MHz Mifare kart okuyucu kullanılıyorsa çalışanlara dağıtılacak kartların özelliği ne olmalıdır?",
+      "options": [
+        "13,56 MHz Mifare uyumlu kartlar",
+        "125 kHz EM Proximity kartlar",
+        "Manyetik şeritli kaset",
+        "Barkodlu kâğıt etiket"
+      ],
+      "correctIndex": 0,
+      "explanation": "Okuyucu ve kart aynı RFID çalışma frekansında (13,56 MHz) ve protokolünde olmalıdır."
+    },
+    {
+      "question": "Geçiş kontrol panelindeki röle bobini bir NPN transistör ile sürülürken bobine paralel ters diyot bağlanmazsa hangi arıza yaşanır?",
+      "options": [
+        "Röle enerjisi kesildiğinde oluşan yüksek ters gerilim transistörü bozar",
+        "Kart okuma mesafesi artar",
+        "Kilit gücü iki katına çıkar",
+        "Wiegand hızı yükselir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Endüktif bobin kesimde yüksek ters EMK üretir; koruma diyotu bu gerilimi güvenli yoldan sönümler."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir kapıya kartlı geçiş kontrol sistemi kurulum adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Kapı tipine uygun kilidi (manyetik/selenoid/karşılık), okuyucuyu ve çıkış butonunu monte et.",
+        "Okuyucuyu Wiegand (D0/D1/GND) ile, kilidi ise 2×1,5 mm² kabloyla panel rölesine (COM-NO/NC) bağla.",
+        "Akü destekli 12 V DC güç kaynağını bağlayıp polarite ve kısa devre kontrolü yap.",
+        "Master şifreyi değiştir, kullanıcı kartlarını ve kilit tetik süresini (3-5 sn) programlayıp test et."
+      ],
+      "explanation": "Mekanik montaj -> Kablolama -> Güç/kontrol -> Programlama ve test sırası izlenir."
+    },
+    {
+      "prompt": "Wiegand kartlı geçiş sisteminde kart okutulmasından kapının açılmasına kadar gerçekleşen sırayı diziniz.",
+      "items": [
+        "13,56 MHz Mifare kart okuyucuya yaklaştırılır.",
+        "Okuyucu kartın UID numarasını D0 ve D1 hatları üzerinden Wiegand sinyaliyle panele gönderir.",
+        "Panel, kart numarasının yetkili listede ve zaman diliminde olup olmadığını doğrular.",
+        "Yetki uygunsa panel rölesi 3-5 saniye tetiklenir ve elektronik kilit açılır."
+      ],
+      "explanation": "Kart okuma -> Wiegand iletimi -> Panel doğrulama -> Röle ve kilit açma sırası gerçekleşir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Enerji Kesilince Kilitli Kalan Acil Çıkış Kapısı",
+      "scenario": "Bir iş yerinin acil çıkış kapısına 12 V Fail-Secure (enerji verilince açılan) elektrikli kilit karşılığı takılmıştır. Elektrik kesintisi sırasında akü de bitince içerideki çalışanlar kapıyı dışarıdan/içeriden elektriksel olarak açamamıştır.",
+      "question": "Bu güvenlik zafiyetini gidermek için ne yapılmalıdır?",
+      "options": [
+        "Acil çıkış kapısında Fail-Safe (manyetik kilit gibi enerji kesilince otomatik açılan) kilit kullanılmalı veya içeriden mekanik panik bar eklenmelidir",
+        "Kilit röle süresi 30 saniye yapılmalıdır",
+        "125 kHz kart yerine 13,56 MHz kart verilmelidir",
+        "Wiegand kablosu kalınlaştırılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Acil tahliye kapıları enerji kesintisinde ve yangında mutlaka serbest kalacak (Fail-Safe + mekanik panik bar) yapıda olmalıdır."
+    },
+    {
+      "title": "Kilit Çektiğinde Resetlenen Okuyucu",
+      "scenario": "Standalone şifreli okuyucunun röle çıkışına 12 V selenoid kilit bağlanmıştır. Doğru şifre girildiğinde kilit açılmakta ancak aynı anda okuyucunun ekranı sönüp yeniden başlamaktadır.",
+      "question": "Bu sorunun nedeni ve çözümü nedir?",
+      "options": [
+        "Kilit bobini yüksek kalkış akımı çekip voltajı düşürmekte ve ters EMK paraziti yaratmaktadır; kilide paralel diyot takılmalı ve ayrı/yüksek amperli 12 V güç kaynağı kullanılmalıdır",
+        "Şifre çok kısadır",
+        "Wiegand D0/D1 ters bağlanmıştır",
+        "Kapı kolu gevşektir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Endüktif kilit bobini zayıf adaptörde gerilimi çökertir ve ters EMK ile MCU'yu resetler; ayrı güçlü PSU ve bobine paralel diyot (1N4007) sorunu çözer."
+    }
+  ]
+}

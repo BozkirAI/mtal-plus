@@ -1,0 +1,379 @@
+{
+  "id": "12-elektrik-elektronik-coklu-ortam-sistemleri-u2",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Çoklu Ortam Sistemleri",
+  "subjectSlug": "coklu-ortam-sistemleri",
+  "branches": [
+    "goruntu-ve-ses-sistemleri",
+    "haberlesme-sistemleri"
+  ],
+  "unitNumber": 2,
+  "title": "Blu-Ray Disk / DVD Oynatıcı",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Çoklu Ortam Sistemleri 12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/ÇOKLU ORTAM SİSTEMLERİ 12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "66-105",
+    "chapter": "2. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "DVD ve Blu-Ray Disklerin Yapısı, Formatları ve Kapasiteleri",
+      "coreIdea": "Optik disklerde veriler spiral izler üzerindeki mikro çukurlar (pit) ve düzlüklere (land) kaydedilir; Blu-Ray daha kısa dalga boylu mavi-mor lazerle DVD'den çok daha yüksek kapasiteye ulaşır.",
+      "detailedExplanation": "DVD (Digital Versatile Disc) ve Blu-Ray Disk (BD), verileri polikarbonat plastik tabaka içine basılmış spiral izler hâlinde saklayan optik depolama ortamlarıdır. Tek katmanlı standart bir DVD 4,7 GB, çift katmanlı (DL) DVD ise 8,5 GB veri depolar; salt okunur (DVD-ROM), bir kez yazılabilir (DVD-R / DVD+R) ve yeniden yazılabilir (DVD-RW / DVD+RW) formatları mevcuttur. Blu-Ray Disk ise adını okuma/yazma için kullandığı mavi-mor (405 nm) lazerden alır; dalga boyu DVD'nin kırmızı lazerinden (650 nm) çok daha kısa olduğu için izler ve çukurlar daha sık yerleştirilebilir. Bu sayede tek katmanlı Blu-Ray (BD-25) 25 GB, çift katmanlı Blu-Ray (BD-50) ise 50 GB (yüksek çözünürlüklü HD/4K video için) kapasite sunar. Ayrıca Blu-Ray disklerde veri tabakası yüzeye daha yakın (0,1 mm koruyucu tabaka altında) olduğundan çizilmelere karşı sert koruyucu kaplama uygulanır.",
+      "bulletPoints": [
+        "Tek katmanlı DVD kapasitesi 4,7 GB, çift katmanlı (DL) DVD kapasitesi 8,5 GB'tır.",
+        "Tek katmanlı Blu-Ray (BD) 25 GB, çift katmanlı Blu-Ray 50 GB veri depolar.",
+        "DVD 650 nm kırmızı lazer, Blu-Ray 405 nm mavi-mor lazer kullanır (CD ise 780 nm kızılötesi).",
+        "Kısa dalga boylu mavi lazer sayesinde disk yüzeyinde birim alana çok daha fazla veri sığdırılır.",
+        "Disk formatları: ROM (salt okunur), R (tek yazımlık), RW/RE (silinip tekrar yazılabilir)."
+      ],
+      "examTip": "Lazer dalga boyu ve kapasite farkını ezberle: DVD = 650 nm kırmızı lazer (4,7 GB), Blu-Ray = 405 nm mavi-mor lazer (25 GB).",
+      "commonMistakes": [
+        "Blu-Ray disklerin fiziksel çapının DVD'den büyük olduğunu sanmak (ikisi de 120 mm çapında ve 1,2 mm kalınlığındadır).",
+        "Eski bir DVD oynatıcının Blu-Ray diski okuyabileceğini düşünmek (kırmızı lazer 405 nm yoğunluktaki Blu-Ray izlerini okuyamaz)."
+      ],
+      "realWorldExample": "Bir Full HD (1080p) sinema filmi 4,7 GB'lık DVD'ye sığmadığı için yüksek bit hızında kayıpsız görüntü ve çok kanallı sesle 25 GB veya 50 GB'lık Blu-Ray diske basılır.",
+      "textDiagram": "+-------------+------------------+------------------+--------------+\n| DISK TURU   | LAZER RENGI/DALGA| TEK KATMAN KAP.  | CIFT KATMAN  |\n+-------------+------------------+------------------+--------------+\n| CD          | Kizilotesi 780nm | 700 MB           | -            |\n| DVD         | Kirmizi    650nm | 4,7 GB           | 8,5 GB       |\n| Blu-Ray (BD)| Mavi-Mor   405nm | 25  GB           | 50 GB        |\n+-------------+------------------+------------------+--------------+"
+    },
+    {
+      "heading": "Oynatıcıların Mekanik Yapısı ve Üç Temel Sürücü Motoru",
+      "coreIdea": "DVD ve Blu-Ray oynatıcılarda disk yükleme (Loading), disk döndürme (Spindle) ve optik kafayı kaydırma (Sled) görevlerini yerine getiren üç ayrı motor bulunur.",
+      "detailedExplanation": "Optik disk oynatıcıların mekanik yükleme ve okuma düzeneği hassas üç adet DC/step motordan oluşur: 1) Yükleme Motoru (Loading Motor): Disk tepsisini (tray) dışarı çıkarıp içeri alan ve okuma mekanizmasını diski kavrayacak konuma yükselten motordur; genellikle kayış-kasnak ve dişli grubuyla çalışır. 2) Mil / Döndürme Motoru (Spindle Motor): Diski merkezinden kavrayarak okuma sırasında yüksek hızda döndüren fırçasız DC (BLDC) motordur; diskin içinden dışına doğru ilerledikçe çizgisel hızı sabit tutmak (CLV) için devri değişir. 3) Kızak / İlerletme Motoru (Sled / Feed Motor): Lazer okuyucu kafayı (optical pick-up) diskin merkezinden dış kenarına doğru doğrusal raylar üzerinde hareket ettiren motordur. Mekanik kısımda ayrıca tepsi konumunu bildiren limit anahtarları ve diskin kaymasını önleyen manyetik baskı kapağı (clamper) yer alır.",
+      "bulletPoints": [
+        "Loading (Yükleme) Motoru: Disk tepsisini açar/kapatır ve mekanizmayı kilitler.",
+        "Spindle (Mil) Motoru: Diski döndürür; sabit çizgisel hız (CLV) için devir ayarı yapar.",
+        "Sled (Kızak) Motoru: Optik lazer kafayı diskin içinden dışına doğru raylar üzerinde ilerletir.",
+        "Manyetik baskı (Clamper) diski mil motoru tablasına sıkıca bastırarak yalpalamayı önler.",
+        "Tepsinin açılıp kapanmaması genellikle gevşemiş/kopmuş loading lastik kayışından kaynaklanır."
+      ],
+      "examTip": "Üç motorun görevini ayırt et: Loading = Tepsi aç/kapa, Spindle = Diski döndür, Sled = Lazer kafayı kaydır.",
+      "commonMistakes": [
+        "Tepsi açılmadığında doğrudan lazer kafasını sökmek (sorun çoğunlukla loading motoru kayışı veya limit switche bağlıdır).",
+        "Spindle motorunun disk okurken hep aynı sabit devirde döndüğünü sanmak (iç izlerde daha hızlı, dış izlerde daha yavaş döner)."
+      ],
+      "realWorldExample": "Bir DVD oynatıcıda 'Eject' tuşuna basıldığında motor sesi geliyor ama tepsi dışarı çıkmıyorsa kapak açılıp loading motoru ile dişli arasındaki gevşemiş lastik kayış yenilenir.",
+      "textDiagram": "+----------------------------------------------------------+\n|           OPTIK OYNATICI 3 MOTOR SISTEMI                 |\n+----------------------------------------------------------+\n|  [Loading Motor] ---> Disk tepsisini acar / kapatir      |\n|  [Spindle Motor] ---> Diski merkezden dondurur           |\n|  [Sled Motor]    ---> Lazer kafayi radyal kaydirir       |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Lazer, Lens ve Tracking (İzleme / Odaklama) Sistemi",
+      "coreIdea": "Optik okuyucu kafa (pick-up); lazer diyot, ışın bölücü prizma, fotodiyot dizisi ve odak/iz takibi yapan elektromanyetik bobinli objektif lensten oluşur.",
+      "detailedExplanation": "Disk üzerindeki mikroskobik çukurların (pit) hatasız okunabilmesi için lazer ışınının hem dikeyde odaklanması (Focusing) hem de yatayda spiral izi takip etmesi (Tracking) gerekir. Optik kafa içinde lazer diyottan çıkan ışın, kolimatör lens ve ışın bölücü prizmadan geçerek objektif lens yardımıyla diskin veri katmanına odaklanır. Disk yüzeyinden yansıyan ışın (düzlükten güçlü, çukurdan zayıf yansır) tekrar prizmadan dönerek çok bölmeli fotodiyot detektörüne düşer ve elektrik sinyaline (RF veri + hata sinyalleri) dönüşür. Diskin dönme sırasında yapabileceği hafif yalpalamaları ve iz sapmalarını telafi etmek için objektif lens iki eksenli elektromanyetik bobinler (Focus Coil ve Tracking Coil) içine asılıdır; servo kontrol devresi fotodiyottan gelen hata sinyaline göre bobinlere akım göndererek lensi saniyede binlerce kez yukarı-aşağı (odak) ve sağa-sola (izleme) hareket ettirir.",
+      "bulletPoints": [
+        "Lazer diyot (DVD: 650 nm, Blu-Ray: 405 nm) disk yüzeyine odaklanmış ışın gönderir.",
+        "Düzlük (land) ve çukur (pit) bölgelerinden farklı şiddette yansıyan ışık 1 ve 0 dijital verisini oluşturur.",
+        "Focus Coil (Odak Bobini) objektif lensi yukarı-aşağı hareket ettirerek net odak sağlar.",
+        "Tracking Coil (İzleme Bobini) lensi sağa-sola kaydırarak spiral veri izini takip eder.",
+        "Tozlanmış lens okuma hatasına ('No Disc') yol açar; özel temizleme veya izopropil alkolle nazikçe temizlenir."
+      ],
+      "examTip": "Optik kafadaki iki bobinin görevini bil: Focus bobini = Dikey odaklama (yukarı-aşağı), Tracking bobini = Yatay iz takibi (sağa-sola). Ayrıca lazer diyota kesinlikle çıplak gözle bakılmaz!",
+      "commonMistakes": [
+        "Çalışan cihazın kapağını açıp lazer lensine doğrudan yukarıdan çıplak gözle bakmak (göz retinasına kalıcı zarar verir).",
+        "Kirli lensi sert bez veya asetonla silip plastik/kaplamalı merceği matlaştırmak."
+      ],
+      "realWorldExample": "Oynatıcı sağlam bir diski taktığı hâlde 'No Disc' hatası veriyorsa, enerji kesik iken lens yüzeyi kuru/IPA nemli pamuklu çubukla çizmeden temizlenir ve kızak mili yağlanır.",
+      "textDiagram": "  [Disk Veri Katmani (Pit/Land)]\n             ^   |\n     (Lazer) |   v (Yansiyan Isin)\n     [Objektif Lens + Focus/Tracking Bobinleri]\n             ^   |\n             |   v\n  [Lazer Diyot] <-> [Prizma] --> [Fotodiyot] --> [RF & Servo Devre]"
+    },
+    {
+      "heading": "Elektronik Yapı, MPEG/H.264 Çözme ve Giriş-Çıkış Bağlantıları",
+      "coreIdea": "Oynatıcının ana kartı RF sinyali işler, MPEG/H.264 video ve Dolby/DTS ses kodlarını çözer ve HDMI, optik/koaksiyel ses ile kompozit/komponent çıkışlara aktarır.",
+      "detailedExplanation": "Fotodiyottan gelen zayıf analog RF sinyali ana kart üzerindeki RF yükselteç ve servo işlemciye (DSP) iletilir. Burada EFM+/8-16 modülasyonu çözülür, hata düzeltme (Reed-Solomon) uygulanır ve dijital veri akışı oluşturulur. Ardından ana işlemci (Dekoder) sıkıştırılmış görüntü ve ses verilerini çözer: DVD oynatıcılarda genellikle MPEG-2 video ve Dolby Digital (AC-3) / DTS ses çözülürken, Blu-Ray oynatıcılarda yüksek tanımlı H.264 (AVC), VC-1 veya HEVC video ile Dolby TrueHD / DTS-HD Master Audio kayıpsız ses formatları işlenir. Bağlantı noktaları tarafında; eski DVD oynatıcılarda Kompozit Video (sarı RCA), S-Video, Komponent (Y/Pb/Pr - yeşil/mavi/kırmızı) ve SCART çıkışları bulunurken; modern DVD ve tüm Blu-Ray oynatıcılarda hem yüksek çözünürlüklü dijital görüntü hem de çok kanallı dijital sesi tek kabloyla taşıyan HDMI çıkışı standarttır. Ses sistemine bağlamak için ayrıca Dijital Optik (TOSLINK) ve Koaksiyel (turuncu RCA) ses çıkışları ile USB ve ağ (Ethernet/Wi-Fi) portları yer alır.",
+      "bulletPoints": [
+        "RF & Servo işlemci motor hızlarını, odak/izlemeyi ve hata düzeltmeyi yönetir.",
+        "DVD'de MPEG-2 video; Blu-Ray'de yüksek çözünürlüklü H.264 / AVC video sıkıştırma standartları yaygındır.",
+        "HDMI çıkışı sıkıştırılmamış dijital görüntü ve çok kanallı dijital sesi tek kabloda iletir.",
+        "Sarı RCA kompozit video (SD kalite); Yeşil-Mavi-Kırmızı (Y/Pb/Pr) ise analog HD komponent videodur.",
+        "Dijital ses aktarımı için HDMI dışında Optik (TOSLINK) veya Koaksiyel çıkışlar kullanılır."
+      ],
+      "examTip": "Renk ve port standartlarını bil: Sarı RCA = Kompozit Video, Kırmızı/Beyaz RCA = Analog Stereo Ses, HDMI = Dijital HD Görüntü + Ses, TOSLINK = Fiber Optik Dijital Ses.",
+      "commonMistakes": [
+        "Sadece sarı-beyaz-kırmızı kompozit RCA kablosuyla Blu-Ray cihazdan 1080p Full HD görüntü almayı beklemek (kompozit en fazla SD 480i/576i taşır; HD için HDMI gerekir).",
+        "TV'de yanlış HDMI girişini (ör. HDMI-2 yerine HDMI-1) seçip cihaz bozuk sanmak."
+      ],
+      "realWorldExample": "Bir Blu-Ray oynatıcı HDMI kablosuyla Full HD televizyona bağlandığında tek kablodan 1080p görüntü giderken, ev sinema amfisine ayrıca TOSLINK optik kabloyla dijital 5.1 ses aktarılabilir.",
+      "textDiagram": "+----------------------------------------------------------+\n|           DVD / BLU-RAY BAGLANTI CIKISLARI               |\n+----------------------+-----------------------------------+\n| HDMI                 | Dijital HD/4K Goruntu + Ses       |\n| Optik (TOSLINK)      | Fiber optik dijital ses           |\n| Komponent (Y/Pb/Pr)  | Yesil-Mavi-Kirmizi analog video   |\n| Kompozit (Sari RCA)  | Standart cozunurluk analog video  |\n+----------------------+-----------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Blu-Ray Disk (BD)",
+      "definition": "405 nm mavi-mor lazer teknolojisiyle tek katmanda 25 GB, çift katmanda 50 GB veri depolayabilen yüksek kapasiteli optik disk."
+    },
+    {
+      "term": "Pit ve Land",
+      "definition": "Optik disklerin veri yüzeyinde lazer ışığını farklı oranlarda yansıtarak ikili (0 ve 1) veriyi temsil eden çukur (pit) ve düzlük (land) yapıları."
+    },
+    {
+      "term": "Spindle (Mil) Motoru",
+      "definition": "Optik diski merkezinden kavrayarak okuma/yazma sırasında döndüren fırçasız motor."
+    },
+    {
+      "term": "Sled (Kızak) Motoru",
+      "definition": "Lazer okuyucu kafayı diskin iç çapından dış çapına doğru doğrusal olarak hareket ettiren motor."
+    },
+    {
+      "term": "Tracking (İzleme) Sistemi",
+      "definition": "Objektif lensi yatay eksende hassas biçimde kaydırarak lazer ışınının diskteki spiral veri izi üzerinde kalmasını sağlayan servo sistem."
+    },
+    {
+      "term": "HDMI",
+      "definition": "Sıkıştırılmamış yüksek çözünürlüklü dijital görüntü ve çok kanallı dijital ses sinyallerini tek kablo üzerinden ileten arayüz."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "DVD ve Blu-Ray disklerin tek katmanlı depolama kapasiteleri ve kullandıkları lazer dalga boyları nelerdir?",
+      "back": "DVD: 4,7 GB (650 nm kırmızı lazer); Blu-Ray: 25 GB (405 nm mavi-mor lazer).",
+      "hint": "Kısa dalga boyu = Yüksek kapasite",
+      "tag": "Kapasite"
+    },
+    {
+      "front": "Optik disk oynatıcılardaki 3 motorun isimleri ve görevleri nelerdir?",
+      "back": "Loading Motor: Tepsiyi açar/kapatır; Spindle Motor: Diski döndürür; Sled Motor: Lazer kafayı kaydırır.",
+      "hint": "Tepsi, Dönme, Kaydırma",
+      "tag": "Mekanik"
+    },
+    {
+      "front": "Optik kafadaki Focus Coil ve Tracking Coil bobinlerinin görevi nedir?",
+      "back": "Focus bobini lensi yukarı-aşağı oynatarak odaklama yapar; Tracking bobini lensi sağa-sola oynatarak veri izini takip eder.",
+      "hint": "Dikey odak vs Yatay iz",
+      "tag": "Optik"
+    },
+    {
+      "front": "Bir DVD oynatıcıda tepsi açılmıyor veya yarıda takılıyorsa ilk bakılacak mekanik parça nedir?",
+      "back": "Loading motoru ile dişli grubu arasındaki lastik kayış (gevşemiş veya kopmuş olabilir) ve tepsi limit anahtarı.",
+      "hint": "Lastik kayış",
+      "tag": "Arıza"
+    },
+    {
+      "front": "Blu-Ray oynatıcıdan Full HD (1080p) görüntü ve dijital çok kanallı ses alabilmek için hangi çıkış kablosu kullanılmalıdır?",
+      "back": "HDMI kablosu (sarı kompozit RCA kablosu sadece SD çözünürlük taşır).",
+      "hint": "Tek kabloda dijital HD",
+      "tag": "Bağlantı"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Blu-Ray diskler DVD'ye göre daha kısa dalga boylu (405 nm) mavi-mor lazer kullandığı için çok daha fazla veri depolar.",
+      "isTrue": true,
+      "explanation": "Kısa dalga boyu lazer noktasını küçülterek disk yüzeyine çok daha sık veri yazılmasını sağlar."
+    },
+    {
+      "statement": "Spindle motoru optik okuyucu kafayı diskin merkezinden dışına doğru ray üzerinde hareket ettiren motordur.",
+      "isTrue": false,
+      "explanation": "Lazer kafayı ray üzerinde hareket ettiren motor Sled (kızak) motorudur; Spindle motoru diski döndürür."
+    },
+    {
+      "statement": "Sarı renkli kompozit RCA çıkışı Blu-Ray disklerden 1080p Full HD görüntü aktarmak için yeterlidir.",
+      "isTrue": false,
+      "explanation": "Kompozit video yalnızca standart çözünürlük (SD) taşır; Full HD için HDMI kullanılmalıdır."
+    },
+    {
+      "statement": "Optik okuyucu kafa açıkken lazer lensine doğrudan çıplak gözle bakmak göze kalıcı zarar verebilir.",
+      "isTrue": true,
+      "explanation": "Lazer ışını retina üzerinde odaklanarak kalıcı görme hasarına yol açabilir."
+    },
+    {
+      "statement": "Çift katmanlı bir Blu-Ray disk (BD-50) 50 GB veri kapasitesine sahiptir.",
+      "isTrue": true,
+      "explanation": "Tek katmanlı Blu-Ray 25 GB, çift katmanlı Blu-Ray ise 50 GB veri depolar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Blu-Ray oynatıcılarda veri okumak için 405 nm dalga boylu ____ renkli lazer diyot kullanılır.",
+      "answer": "mavi-mor",
+      "acceptableAnswers": [
+        "mavi",
+        "Mavi",
+        "Mavi-mor"
+      ],
+      "hint": "Adını bu lazer renginden alır.",
+      "explanation": "Blu-Ray (Blue-Ray) adı 405 nm mavi-mor lazer ışınından gelmektedir."
+    },
+    {
+      "prompt": "Optik oynatıcıda diski merkezinden döndüren motora ____ motoru denir.",
+      "answer": "spindle",
+      "acceptableAnswers": [
+        "Spindle",
+        "mil",
+        "Mil"
+      ],
+      "hint": "Disk tablasının altındaki motordur.",
+      "explanation": "Spindle (mil) motoru diski okuma hızına göre döndürür."
+    },
+    {
+      "prompt": "Lazer kafasını diskin iç çapından dışına doğru ilerleten motor ____ (kızak) motorudur.",
+      "answer": "sled",
+      "acceptableAnswers": [
+        "Sled",
+        "kızak",
+        "Kızak"
+      ],
+      "hint": "Ray üzerinde hareket ettirir.",
+      "explanation": "Sled motoru lazer kafanın radyal hareketini sağlar."
+    },
+    {
+      "prompt": "Tek katmanlı standart bir DVD diskin depolama kapasitesi ____ GB'tır.",
+      "answer": "4,7",
+      "acceptableAnswers": [
+        "4.7",
+        "4,7 GB"
+      ],
+      "hint": "Çift katmanlısı 8,5 GB'tır.",
+      "explanation": "Tek katmanlı DVD 4,7 GB veri depolama kapasitesine sahiptir."
+    },
+    {
+      "prompt": "Hem yüksek çözünürlüklü dijital görüntüyü hem de dijital sesi tek kabloyla televizyona aktaran bağlantı noktası ____ portudur.",
+      "answer": "HDMI",
+      "acceptableAnswers": [
+        "hdmi"
+      ],
+      "hint": "High-Definition Multimedia Interface",
+      "explanation": "HDMI, modern Blu-Ray ve DVD oynatıcıların temel dijital çıkışıdır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "DVD Lazeri",
+      "right": "650 nm kırmızı lazer (4,7 GB)",
+      "hint": "Standart DVD"
+    },
+    {
+      "left": "Blu-Ray Lazeri",
+      "right": "405 nm mavi-mor lazer (25 GB)",
+      "hint": "Yüksek kapasite"
+    },
+    {
+      "left": "Loading Motoru",
+      "right": "Disk tepsisini açıp kapatma",
+      "hint": "Lastik kayışlı"
+    },
+    {
+      "left": "Spindle Motoru",
+      "right": "Diski yüksek devirde döndürme",
+      "hint": "BLDC mil motoru"
+    },
+    {
+      "left": "Sled Motoru",
+      "right": "Optik kafayı ray üzerinde kaydırma",
+      "hint": "İlerletme"
+    },
+    {
+      "left": "TOSLINK",
+      "right": "Fiber optik dijital ses çıkışı",
+      "hint": "Işıkla ses aktarımı"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdaki disk türleri ve lazer dalga boyu eşleştirmelerinden hangisi doğrudur?",
+      "options": [
+        "DVD: 405 nm mavi lazer / Blu-Ray: 650 nm kırmızı lazer",
+        "DVD: 650 nm kırmızı lazer / Blu-Ray: 405 nm mavi-mor lazer",
+        "CD: 405 nm mavi lazer / DVD: 780 nm kızılötesi",
+        "Blu-Ray: 780 nm kızılötesi lazer"
+      ],
+      "correctIndex": 1,
+      "explanation": "CD 780 nm, DVD 650 nm kırmızı ve Blu-Ray 405 nm mavi-mor lazer kullanır."
+    },
+    {
+      "question": "Optik disk oynatıcılarda lazer ışınının disk üzerindeki spiral veri izini sağa-sola takip etmesini sağlayan sistem hangisidir?",
+      "options": [
+        "Tracking (izleme) servo sistemi",
+        "Loading tepsi motoru",
+        "HDMI kontrolcüsü",
+        "AC doğrultma köprüsü"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tracking bobini objektif lensi yatay eksende hareket ettirerek iz üzerinde tutar."
+    },
+    {
+      "question": "Bir DVD oynatıcıda disk tepsisi dışarı çıkmıyor, ancak içeriden motorun boşta dönme sesi duyuluyorsa en olası arıza nedir?",
+      "options": [
+        "Loading motoru lastik kayışının gevşemesi veya kopması",
+        "HDMI kablosunun bozulması",
+        "Lazer diyotun yanması",
+        "DAC entegresinin bozulması"
+      ],
+      "correctIndex": 0,
+      "explanation": "Motor dönüyor ama tepsi hareket etmiyorsa güç aktarımını sağlayan kauçuk loading kayışı gevşemiş veya kopmuştur."
+    },
+    {
+      "question": "Blu-Ray oynatıcının arka panelinde bulunan çıkışlardan hangisi yalnızca analog standart çözünürlüklü (SD) video taşır?",
+      "options": [
+        "HDMI",
+        "Sarı RCA (Kompozit Video)",
+        "Ethernet",
+        "Optik TOSLINK"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sarı renkli kompozit RCA portu analog SD video taşır; HD görüntü aktaramaz."
+    },
+    {
+      "question": "Oynatıcıya takılan sağlam bir DVD diskin dönmesine rağmen ekranda 'No Disc' uyarısı çıkmasının en yaygın nedeni aşağıdakilerden hangisidir?",
+      "options": [
+        "Objektif lensin tozlanması veya lazer diyotun zayıflaması",
+        "Televizyon kumandasının pilinin bitmesi",
+        "SCART kablosunun siyah olması",
+        "Loading motorunun çok hızlı dönmesi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Disk dönüyor ama okunamıyorsa lazer odaklanamıyordur; bunun ilk sebebi kirli lens veya zayıflamış lazer kafasıdır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir Blu-Ray/DVD oynatıcıda diskin takılmasından ekrana görüntü gelmesine kadar geçen süreci sıralayınız.",
+      "items": [
+        "Loading motoru tepsiyi içeri çeker ve diski Spindle motoru üzerine oturtur.",
+        "Spindle motoru diski döndürür, lazer ve servo devresi odak/iz takibi yapar.",
+        "Fotodiyottan alınan RF sinyali DSP ve dekoder tarafından MPEG/H.264 olarak çözülür.",
+        "Çözülen dijital görüntü ve ses HDMI çıkışı üzerinden televizyona aktarılır."
+      ],
+      "explanation": "Mekanik yükleme -> Optik okuma -> Dijital çözme -> HDMI çıkışı sırası izlenir."
+    },
+    {
+      "prompt": "'No Disc' hatası veren bir oynatıcıda bakım ve kontrol adımlarını sıraya diziniz.",
+      "items": [
+        "Cihazın fişini çek ve üst kapağı sök.",
+        "Disk takılıyken spindle motorunun dönüp dönmediğini ve sled raylarının temizliğini kontrol et.",
+        "Objektif lensi izopropil alkolle nemlendirilmiş pamuklu çubukla çizmeden nazikçe temizle.",
+        "Kızak milini temizleyip ince gresle yağladıktan sonra sağlam bir test diskiyle dene."
+      ],
+      "explanation": "Güvenlik (fiş çekme) -> Mekanik kontrol -> Lens temizliği -> Ray bakımı ve test sırası uygulanır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Blu-Ray Oynatıcıda Düşük Görüntü Kalitesi Şikâyeti",
+      "scenario": "Bir kullanıcı yeni aldığı Blu-Ray oynatıcıyı 4K televizyonuna bağlamış ancak görüntünün bulanık ve düşük çözünürlüklü olduğunu söylemiştir. Arka bağlantılar incelendiğinde sarı-kırmızı-beyaz RCA kompozit kablo kullanıldığı görülmüştür.",
+      "question": "Görüntünün Full HD netliğine kavuşması için ne yapılmalıdır?",
+      "options": [
+        "Kompozit RCA kablo sökülüp Blu-Ray oynatıcı ile TV arasında HDMI kablosu bağlantısı yapılmalıdır",
+        "Disk DVD ile değiştirilmelidir",
+        "Lazer lensi temizlenmelidir",
+        "Loading kayışı değiştirilmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kompozit video yalnızca 480i/576i SD görüntü aktarabilir; 1080p/4K dijital görüntü için HDMI bağlantısı şarttır."
+    },
+    {
+      "title": "Dışarı Çıkmayan Disk Tepsisi",
+      "scenario": "Atölyeye getirilen DVD oynatıcıda 'Open/Close' tuşuna basıldığında ekranda 'OPEN' yazısı çıkmakta ve içeriden vızıltı sesi gelmekte ancak tepsi açılmamaktadır.",
+      "question": "Bu arızanın en muhtemel mekanik nedeni nedir?",
+      "options": [
+        "Loading motoru ile dişli çarkı birbirine bağlayan lastik kayış eskimiş, gevşemiş ve patinaj yapmaktadır",
+        "Spindle motoru ters dönmektedir",
+        "HDMI soketi kırılmıştır",
+        "Fotodiyot yanmıştır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Motor sesi gelip tepsi hareket etmiyorsa lastik kayış gevşemiş ve tork aktaramıyordur; kayış değişimi sorunu çözer."
+    }
+  ]
+}

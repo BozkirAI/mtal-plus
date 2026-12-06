@@ -1,0 +1,410 @@
+{
+  "id": "12-elektrik-elektronik-yg-sistemleri-u4",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "YG Sistemleri",
+  "subjectSlug": "yg-sistemleri",
+  "unitNumber": 4,
+  "title": "Manevralar",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "YG Sistemleri 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/YG SİSTEMLERİ_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "65-76",
+    "chapter": "4. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Manevra Kavramı ve Çalışma Ekibinde İletişim Kuralları",
+      "coreIdea": "Manevra, YG sistemlerini kesici ve ayırıcılarla güvenli biçimde açma (enerjisizleştirme) veya kapama (enerjilendirme) işlemidir; ekip içi hatasız telsiz/telefon teyidi olmadan manevra yapılamaz.",
+      "detailedExplanation": "Yüksek gerilim tesislerinde kesici ve ayırıcılar üzerinde yapılan açma ve kapama işlemleri yüksek riskli ekip çalışması gerektirir. Manevra, elektrik sisteminin tamamını veya belirli bir fider/bölümünü güvenli biçimde enerjisiz hâle getirmek (açma manevrası) ya da yeniden enerjilendirmek (kapama manevrası) amacıyla sırasıyla uygulanan anahtarlama adımlarıdır. Sahaya çıkılmadan önce çalışma ekibi iş planını ve izlenecek manevra sırasını net biçimde tanımlamalı, sahaya ulaşınca İSG tedbirlerini alıp durum kontrolü yaptıktan sonra merkeze anlık geri bildirim vermelidir. Sahada iletişim genellikle telefonla yürütülür ancak şebeke çekim sorunları ve acil durumlar için merkez ve seyyar ünitelerden oluşan telsizler mutlaka hazır bulundurulur. Bir telsizde temel olarak açma-kapama düğmesi, kanal seçici, acil durum tuşu, susturma (squelch), güç ayarı, tuş kilidi ve tuş takımı bulunur. Yanlış anlaşılmaların ölümlü kazalara yol açmaması için telsiz konuşmaları sade, anlaşılır, kısa ve öz olmalıdır: Konuşma başında önce karşı tarafın çağrı kodu, ardından konuşan kişinin kodu söylenir; mesaj sonunda 'TAMAM' ifadesi kullanılır ve karşı tarafın 'ANLAŞILDI TAMAM' teyidi alınmadan hiçbir anahtarlama adımına geçilmez.",
+      "bulletPoints": [
+        "Manevra iki çeşittir: Açma manevrası (enerjisiz hâle getirme) ve kapama manevrası (enerjili hâle getirme).",
+        "Ekip sahada telefonun yanında mutlaka merkez ve seyyar üniteli telsiz bulundurmalıdır.",
+        "Telsiz konuşmasında önce karşı tarafın kodu, sonra kendi kodumuz söylenir; sade, kısa ve net ifadeler kullanılır.",
+        "Her komutun bitiminde 'TAMAM' denir ve karşı tarafın 'ANLAŞILDI TAMAM' onayı alınarak geri bildirim doğrulanır.",
+        "İletişim teyidi olmadan ve çalışma ekibinin tümü emniyetli bölgeye çıkmadan asla enerji verme manevrası yapılmaz."
+      ],
+      "examTip": "Telsiz protokolünde sıralamaya dikkat et: Önce karşı tarafın kodu -> sonra kendi kodun -> kısa net mesaj -> 'TAMAM' -> karşı taraftan 'ANLAŞILDI TAMAM' onayı.",
+      "commonMistakes": [
+        "Telsiz çağrısında önce kendi kodunu söyleyip karşı tarafın onayını beklemeden manevraya başlamak.",
+        "Açma manevrası ile kapama manevrasının tanımını karıştırmak (açma = enerjisizleştirme, kapama = enerjilendirme)."
+      ],
+      "realWorldExample": "154 kV indirici merkezde fider bakımı bittiğinde saha sorumlusu telsizle 'Merkez, Saha-2: 5342 fiderinde çalışma bitti, personel güvenli bölgede, topraklama kaldırıldı. TAMAM' der; kumanda operatörü 'Saha-2, Merkez: 5342 fideri anlaşıldı, enerji veriliyor. ANLAŞILDI TAMAM' onayından sonra kapama manevrasını başlatır.",
+      "textDiagram": "+----------------------------------------------------------+\n|           YG SAHASI TELSİZ İLETİŞİM PROTOKOLÜ            |\n+----------------------------------------------------------+\n|  [SAHA EKİBİ]                                [MERKEZ]    |\n|  1. 'Merkez, Saha-1: [Net Durum] TAMAM' ───────>         |\n|                                                          |\n|  2.          <─────── 'Saha-1, Merkez: ANLAŞILDI TAMAM'  |\n|                                                          |\n|  3. Teyit alındı -> Manevra Adımı Uygulanır              |\n|  4. Sonuç bildirilir -> 'Açıldı/Kapandı TAMAM' ───────>  |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "YG Tek Hat (Manevra) Şemaları, Bara Renkleri ve 4 Basamaklı Kodlama",
+      "coreIdea": "Kumanda panolarındaki tek hat şemasında baralar gerilime göre renklendirilir; kesici ve ayırıcılar ilk rakamı gerilim seviyesini, son rakamı elemanın görevini gösteren 4 basamaklı sayılarla kodlanır.",
+      "detailedExplanation": "Yüksek gerilim kumanda panolarının ön yüzünde tesisin tüm baralarını, kesicilerini, ayırıcılarını ve fider bağlantılarını sade biçimde gösteren tek hat şeması (manevra şeması) yer alır. Operatörün karmaşık bir şalt sahasında doğru ve hızlı manevra yapabilmesi bu şemadaki renk ve numara standartlarını hatasız okumasına bağlıdır. Bara renk kodlarına göre 380 kV bara kahverengi, 154 kV bara kırmızı, 34,5 kV bara yeşil veya mavi, 10,5 kV bara ise mavi veya sarı renkle gösterilir. Şemadaki her kesici ve ayırıcı dört basamaklı bir manevra koduyla tanımlanır. Kodun ilk rakamı gerilim seviyesini verir: 1 = 6,3 kV, 2 = 10,5–15 kV, 3 = 33 kV, 4 = 66 kV, 5 = 154 kV ve 9 = 380 kV. Orta rakamlar merkez ve fider numarasını ifade eder (iletken kesiti kodda yer almaz). Kodun son rakamı ise elemanın görevini belirler: 0 = Toprak ayırıcısı, tek sayılar (1, 3, 5, 7) = Ayırıcı (örneğin 1 hat ayırıcısı, 3 bara ayırıcısı), çift sayılar (2, 4, 6, 8) = Kesici ve 9 = Bypass ayırıcısıdır. Örneğin 4140 kodlu eleman ilk rakamı 4 olduğu için 66 kV gerilim seviyesinde, son rakamı 0 olduğu için toprak ayırıcısıdır; 5312 kodlu eleman ise ilk rakamı 5 (154 kV) ve son rakamı çift (2) olduğu için 154 kV kesicidir.",
+      "bulletPoints": [
+        "Bara renkleri: 380 kV = Kahverengi, 154 kV = Kırmızı, 34,5 kV = Yeşil/Mavi, 10,5 kV = Mavi/Sarı.",
+        "İlk rakam (Gerilim): 1 = 6,3 kV | 2 = 10,5–15 kV | 3 = 33 kV | 4 = 66 kV | 5 = 154 kV | 9 = 380 kV.",
+        "Son rakam (Görev): 0 = Toprak ayırıcısı | Tek sayı = Ayırıcı | Çift sayı = Kesici | 9 = Bypass ayırıcısı.",
+        "Dört basamaklı kodda gerilim seviyesi, merkez no, fider no ve görev numarası bulunur; iletken kesiti yer almaz.",
+        "Örnek: 4142 (66 kV kesici), 4141 (66 kV hat ayırıcısı), 4143 (66 kV bara ayırıcısı), 4149 (66 kV bypass ayırıcısı)."
+      ],
+      "examTip": "İlk rakam ve son rakam tablolarını ezberle! Özellikle 5 -> 154 kV, 9 -> 380 kV ve son rakam 0 -> toprak, 9 -> bypass, çift -> kesici, tek -> ayırıcı en çok çıkan sınav sorularıdır.",
+      "commonMistakes": [
+        "Son rakamı 9 olan ayırıcıyı sıradan tek sayılı hat/bara ayırıcısı sanmak (9 özel olarak bypass ayırıcısını temsil eder).",
+        "İlk rakamda 6'nın 380 kV olduğunu varsaymak (380 kV kodu 9'dur)."
+      ],
+      "realWorldExample": "Bir 154 kV indirici merkez kumanda panosunda kırmızı renkli 154 kV baraya bağlı 5342 kodlu elemanın 154 kV kesici, 5341 ve 5343'ün ayırıcı, 5349'un ise 154 kV bypass ayırıcısı olduğu tek bakışta anlaşılır.",
+      "textDiagram": "+----------------------------------------------------------+\n|           4 BASAMAKLI MANEVRA KODU ÇÖZÜMLEMESİ           |\n+----------------------------------------------------------+\n|   Örnek Kod:   5     3     4     2   (154 kV Kesici)     |\n|                │     │     │     │                       |\n|   Gerilim ─────┘     │     │     └───── Görev            |\n|   1: 6,3 kV          │     │            0: Toprak Ayırıcı|\n|   2: 10,5-15 kV      └──┬──┘            Tek: Ayırıcı     |\n|   3: 33 kV         Merkez/Fider         Çift: Kesici     |\n|   4: 66 kV            No.               9: Bypass Ayırıcı|\n|   5: 154 kV                                              |\n|   9: 380 kV        (Bara: 380=Kahve, 154=Kırmızı)        |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "AG Tesislerinde Manevralar ve Trafo Merkezlerinde Aşırı Gerilim / Geri Besleme Tedbirleri",
+      "coreIdea": "AG tesislerinde enerji kesme ve verme işlemleri termik manyetik şalter ve iletişim onayıyla sırayla yürütülür; trafo merkezleri iç, dış ve komşu şebeke aşırı gerilimlerine karşı yapısal ve koruyucu tedbirlerle korunur.",
+      "detailedExplanation": "Bakım, onarım ve arıza çalışmalarında gerilim altında çalışmak yasaktır. Alçak gerilim (AG) tesislerinde enerjiyi keserken önce kesiciler, ardından ayırıcılar açılır; sonrasında pano içindeki termik manyetik şalter (TMŞ) veya küçük akımlı devrelerde paket şalter açılır. Gerilim yokluğu kontrol edilip uyarı levhaları asılır. Bakım bittiğinde telsiz veya telefonla ekipten kesin onay alındıktan sonra ters sırayla önce TMŞ aktif edilir, ardından ayırıcılar ve son olarak kesiciler kapatılır. Trafo merkezlerinde ise işletme geriliminin tepe değerini aşan ve işletme frekansı dışındaki 'aşırı gerilimler' ile geri besleme risklerine karşı özel önlemler alınmalıdır. Aşırı gerilimler kaynağına göre üçe ayrılır: Kısa devre veya rezonans etkisiyle oluşanlar iç aşırı gerilim, yıldırım etkisiyle oluşanlar dış aşırı gerilim, bir şebekenin diğerine temas/endüksiyon etkisiyle oluşturduğu gerilim ise başka şebekenin oluşturduğu aşırı gerilimdir. Bunlara karşı trafo merkezleri hava koşullarının uygun ve yıldırım tehlikesinin az olduğu yerlere kurulmalı; enerji hatları mümkün olduğunca yamaç veya vadi gibi yıldırıma daha az açık güzergâhlardan geçirilmelidir. Ayrıca havai hatlar üstten koruma (toprak) iletkenleriyle korunmalı, trafo merkezlerinde parafudr ve eklatör (atlama aralığı) kullanılmalı, şebekeler arası geçişi önleyen yapısal tedbirler ile yeterli yaklaşma mesafeleri ve yalıtım sağlanmalıdır.",
+      "bulletPoints": [
+        "AG enerji kesme: Önce kesici -> ayırıcı -> pano içi termik manyetik şalter (veya küçük akımda paket şalter) açılır.",
+        "AG enerji verme: Ekip iletişim onayı sonrası TMŞ kapatılır -> ayırıcılar kapatılır -> kesici kapatılır.",
+        "İç aşırı gerilim kısa devre/rezonans kaynaklı, dış aşırı gerilim ise yıldırım kaynaklıdır.",
+        "Trafo merkezleri yıldırım riski düşük bölgelere kurulur; hatlar yamaç ve vadilerden geçirilip toprak iletkeniyle korunur.",
+        "Yıldırım ve aşırı gerilime karşı parafudr ve eklatör (atlama aralığı) kullanılır; şebekeler arası mesafe ve yalıtım korunur."
+      ],
+      "examTip": "Kısa devre/rezonans = İç aşırı gerilim; Yıldırım = Dış aşırı gerilim. Ayrıca hatların yamaç/vadiden geçirilmesinin nedeni hava koşullarından az etkilenme ve yıldırım riskini azaltmaktır (kolay ulaşım veya taşıt yolu olması değildir!).",
+      "commonMistakes": [
+        "Yıldırım kaynaklı aşırı gerilimi iç aşırı gerilimle karıştırmak.",
+        "Eklatörün (atlama aralığı) bir ölçü aleti olduğunu sanmak (aşırı gerilimi toprağa boşaltan koruma elemanıdır)."
+      ],
+      "realWorldExample": "Bir fabrikanın 1000 kVA dağıtım trafosunda AG pano bakımı öncesi 1600 A ana termik manyetik şalter açılıp kilitlenir; YG girişindeki parafudr ve eklatörler ise fırtınalı havalarda dış aşırı gerilim darbelerini toprağa aktararak sargıları korur.",
+      "textDiagram": "+----------------------------------------------------------+\n|           AŞIRI GERİLİM TÜRLERİ VE KORUMA                |\n+----------------------------------------------------------+\n|  1. İç Aşırı Gerilim   -> Kısa devre, anahtarlama,       |\n|                           rezonans                       |\n|  2. Dış Aşırı Gerilim  -> Yıldırım darbesi               |\n|  3. Başka Şebeke Etkisi-> Komşu hattan gerilim geçişi    |\n|                                                          |\n|  KORUMA TEDBİRLERİ:                                      |\n|  [Toprak Koruma Teli] + [Parafudr] + [Eklatör]           |\n|  + [Yamaç/Vadi Güzergâhı] + [Yaklaşma Mesafesi/Yalıtım]  |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "YG Tesislerinde Standart Enerji Kesme ve Verme Manevraları",
+      "coreIdea": "YG fiderinde standart enerji kesmede önce kesici, sonra hat ve bara ayırıcıları açılıp toprak ayırıcısı kapatılır; enerji vermede ise önce toprak ayırıcısı açılır, ardından ayırıcılar ve son olarak kesici kapatılır.",
+      "detailedExplanation": "Yüksek gerilim tesislerinde manevra öncesinde yetkisiz müdahaleyi engellemek amacıyla kilit tertibatları hazırlanır ve 'Kapamak Yasaktır' veya 'Hat Üzerinde Çalışma Var' levhaları bulundurulur. Bir YG fiderinde (örneğin 66 kV 414 numaralı fiderde) kesici bakımı için hattın enerjisini tamamen kesme manevrası kesin bir sırayı izler: Birinci adımda yük akımını kesmek için 4142 No.lu kesici açılır. İkinci adımda devre yüksüz duruma geldiği için 4141 No.lu hat ayırıcısı açılır. Üçüncü adımda 4143 No.lu bara ayırıcısı açılır. Dördüncü adımda gerilim yokluğu ve geri besleme olmadığı doğrulandıktan sonra hat üzerinde artık yük kalmaması için 4140 No.lu topraklama ayırıcısı kapatılır. Bakım tamamlanıp saha güvenliği onaylandığında enerji verme manevrası bu işlemin tam tersi elektriksel güvenlik mantığıyla yürütülür: Önce kapalı olan 4140 No.lu topraklama ayırıcısı açılır (aksi hâlde kısa devre oluşur); ardından yüksüz durumda 4143 No.lu bara ayırıcısı ve 4141 No.lu hat ayırıcısı kapatılır; son olarak yükü üzerine almak üzere 4142 No.lu kesici kapatılarak fider enerjilendirilir.",
+      "bulletPoints": [
+        "Kesme manevrası (66 kV fider örneği): 4142 Kesici AÇ -> 4141 Hat Ayırıcısı AÇ -> 4143 Bara Ayırıcısı AÇ -> 4140 Toprak Ayırıcısı KAPAT.",
+        "Verme manevrası: 4140 Toprak Ayırıcısı AÇ -> Bara ve Hat Ayırıcılarını (4143, 4141) KAPAT -> 4142 Kesiciyi KAPAT.",
+        "Geri besleme ihtimali olan hatlarda toprak ayırıcısı kapatılmadan önce mutlaka karşı merkezle teyit ve gerilim kontrolü yapılır.",
+        "Manevra sonunda kesici ve ayırıcı mekanizmalarına 'Kapamak Yasaktır / Hat Üzerinde Çalışma Var' levhaları asılır.",
+        "Toprak ayırıcısı kapalıyken hat veya bara ayırıcısının kapatılması ağır üç faz kısa devresine yol açar; kilitleme bunu önler."
+      ],
+      "examTip": "Enerji kesmede kesici İLK açılır, toprak ayırıcısı SON kapatılır. Enerji vermede toprak ayırıcısı İLK açılır, kesici SON kapatılır — simetrik kuralı asla bozma!",
+      "commonMistakes": [
+        "Enerji verme sırasında topraklama ayırıcısını açmayı unutup bara/hat ayırıcılarını kapatmaya çalışmak.",
+        "Kesiciyi ayırıcılardan önce kapatarak ayırıcıyı yük altında kapamaya zorlamak."
+      ],
+      "realWorldExample": "66 kV tek ana baralı bir merkezde 4142 kesicisinde bakım yapılacağı zaman operatör sırasıyla 4142'yi açar, 4141 hat ve 4143 bara ayırıcılarını açarak gözle görülür ayırmayı doğrular ve son olarak 4140 toprak ayırıcısını kapatır.",
+      "textDiagram": "66 kV FİDER STANDART KESME VE VERME MANEVRASI\n\n  [ANA BARA]──[4143 Bara Ay.]──[4142 KESİCİ]──[4141 Hat Ay.]──[HAT]\n                                                     │\n                                            [4140 Toprak Ay.]──> TOPRAK\n\n  ENERJİ KESME:  (1) 4142 AÇ -> (2) 4141 AÇ -> (3) 4143 AÇ -> (4) 4140 KAPAT\n  ENERJİ VERME:  (1) 4140 AÇ -> (2) 4143 & 4141 KAPAT -> (3) 4142 KAPAT"
+    },
+    {
+      "heading": "Transfer Baralı Sistemde ve Bypass Ayırıcısıyla Kesintisiz Bakım Manevraları",
+      "coreIdea": "Ana bara + transfer bara düzeninde veya bypass ayırıcılı fiderde, yük akımı paralel bypass/transfer yoluna aktarılarak kesici enerji kesintisi olmadan bakıma alınabilir.",
+      "detailedExplanation": "Kritik iletim ve dağıtım fiderlerinde bir kesicinin bakımı sırasında tüketicilerin elektriksiz kalmaması için bypass ayırıcısı veya transfer baralı sistem kullanılır. Ana bara ile transfer baradan oluşan sisteme 'transfer baralı sistem', ana bara ile transfer bara arasındaki kesici ve ayırıcıların yer aldığı bağlantıya ise 'transfer fideri' denir. Tek fider üzerinde 4142 No.lu kesiciyi hattın enerjisini kesmeden bakıma alma manevrası şu adımlarla yapılır: Öncelikle 4142 No.lu kesici enerjili (kapalı) durumdayken 4149 No.lu bypass ayırıcısı kapatılır (her iki ucu aynı potansiyelde olduğundan ark oluşmaz). Böylece akım paralel yola bölünür. Ardından 4142 No.lu kesici açılır ve tüm hat akımı bypass üzerinden akmaya devam eder. Sonra 4143 No.lu bara ayırıcısı ile 4141 No.lu hat ayırıcısı açılarak kesici her iki tarafından yalıtılır. Hat enerjili kaldığı için 4140 No.lu toprak ayırıcısı kesinlikle kapatılmaz! Bakımı biten 4142 kesicisini tekrar devreye almak için önce 4143 ve 4141 ayırıcıları kapatılır, ardından 4142 kesicisi kapatılır ve son olarak 4149 bypass ayırıcısı açılır. 154 kV transfer baralı uygulamada (ör. 5342 kesicisi bakımı) ise önce 5319-5329-5349 bypass/transfer ayırıcılarının açık olduğu doğrulanır, ardından transfer fideri ayırıcıları (5335, 5337) ile ilgili hattın transfer ayırıcısı (5349) kapatılır, transfer kesicisi (5336) kapatılarak yük transfer barasına alınır; sonra bakıma alınacak 5342 kesicisi ve onun 5341-5343 ayırıcıları açılır.",
+      "bulletPoints": [
+        "Transfer baralı sistem ana bara ve transfer baradan oluşur; ikisi arasındaki kesici-ayırıcılı kola transfer fideri denir.",
+        "Kesintisiz kesici bakımında bypass ayırıcısı (4149), kesici (4142) kapalı ve enerjiliyken kapatılır.",
+        "Bypass üzerinden besleme sürerken hat enerjili olduğundan toprak ayırıcısı (4140) kesinlikle kapatılmaz.",
+        "Bakım sonrası devreye almada: 4143 & 4141 ayırıcıları KAPAT -> 4142 kesici KAPAT -> 4149 bypass ayırıcısı AÇ.",
+        "Transfer baralı 154 kV uygulamada transfer kesicisi (5336) kapatılıp yük aktarıldıktan sonra bakıma alınacak kesici (5342) ve ayırıcıları açılır."
+      ],
+      "examTip": "Bypass ile kesintisiz bakımda kritik ayrıntı: Bypass ayırıcısı kesici KAPALIYKEN kapatılır/açılır ve hat enerjili kaldığı için toprak ayırıcısı ASLA kapatılmaz.",
+      "commonMistakes": [
+        "Bypass ayırıcısını kapatmadan önce kesiciyi açmak (hem hat enerjisiz kalır hem bypass ayırıcısı yük altında kapatılmaya çalışılmış olur).",
+        "Kesiciyi bypass ile ayırdıktan sonra fiderin toprak ayırıcısını kapatmak (enerjili hat kısa devre olur!)."
+      ],
+      "realWorldExample": "154 kV indirici merkezde bir sanayi fiderinin 5342 No.lu kesicisinde mekanizma bakımı gerekirken transfer fideri (5335, 5337, 5336) ve 5349 transfer ayırıcısı devreye alınarak fabrikada tek bir saniye bile elektrik kesintisi yaşanmadan 5342 kesicisi izole edilir.",
+      "textDiagram": "BYPASS / TRANSFER BARA İLE KESİNTİSİZ KESİCİ BAKIMI\n\n  [ANA BARA]───────┬─────────────────[5335]──[5336 Transfer Kesici]──[5337]\n                   │                                                    │\n              [5343 Bara Ay.]                                   [TRANSFER BARA]\n                   │                                                    │\n              [5342 KESİCİ] (Bakım)                              [5349 Transfer Ay.]\n                   │                                                    │\n              [5341 Hat Ay.]────────────────────────────────────────────┘\n                   │\n               [HAT FİDERİ] (Enerji kesilmez -> Toprak Ay. KAPATILMAZ!)"
+    },
+    {
+      "heading": "İndirici Transformatör Merkezleri ve Dağıtım Merkezlerinin Yapısı",
+      "coreIdea": "İndirici transformatör merkezleri yüksek gerilimi orta gerilime düşüren şalt ve kumanda sahalı tesislerdir; dağıtım merkezleri ise çoklu çıkışlı, kesici-ayırıcılarla manevra yapılan kapalı dağıtım düğümleridir.",
+      "detailedExplanation": "Elektrik enerjisinin santrallerden tüketim merkezlerine ulaşmasında iki stratejik merkez tipi öne çıkar: İndirici transformatör merkezleri (TM) ve dağıtım merkezleri (DM). İndirici transformatör merkezi, iletim şebekesinden gelen yüksek gerilimi (örneğin 154 kV veya 380 kV) bölgesel dağıtıma uygun orta gerilime (örneğin 34,5 kV) düşürmek amacıyla tüketim alanlarına yakın bölgelere kurulan tesistir. İndirici merkezler fiziksel olarak iki ana bölümden oluşur: Şalt sahası ve kumanda sahası. Açık veya kapalı alanda kurulabilen şalt sahasında ayırıcılar, kesiciler, parafudrlar, baralar, güç transformatörleri ve akım/gerilim ölçü transformatörleri yer alır. Kumanda sahasında ise kesintisiz yardımcı besleme sağlayan akü odası, koruma-kumanda panolarının bulunduğu yönetim ve takip (SCADA/kumanda) odası bulunur. Dağıtım merkezleri (DM) ise enerji iletim ve dağıtım şebekelerinin ortasında konumlanan, birden fazla orta gerilim fider çıkışına sahip, kesici ve ayırıcılarla manevra ve koruma yapılan kapalı tesislerdir. Her iki merkezde de enerji kesme ve verme manevralarının temel mantığı aynıdır (yük kesicide kesilir, ayırıcı yüksüz açılır); ancak bara düzenine (tek bara, çift bara, transfer bara) ve ring/radyal besleme yapısına göre manevra adımları tek hat şemasına göre planlanır.",
+      "bulletPoints": [
+        "İndirici transformatör merkezi yüksek gerilimi orta gerilime düşürür ve tüketim alanlarına yakın kurulur.",
+        "İndirici merkez iki ana alandan oluşur: Şalt sahası (açık/kapalı) ve kumanda sahası.",
+        "Şalt sahasında ayırıcı, kesici, parafudr, bara, güç ve ölçü transformatörleri bulunur.",
+        "Kumanda sahasında akü odası, yönetim ve takip odası yer alır (koruma ve manevra sürekliliği için).",
+        "Dağıtım merkezleri birden fazla fider çıkışı bulunan, kesici ve ayırıcılarla manevra yapılan kapalı tesislerdir."
+      ],
+      "examTip": "Şalt sahası elemanları (ayırıcı, kesici, parafudr, bara, güç/ölçü trafoları) ile kumanda sahası bölümleri (akü odası, yönetim ve takip odası) arasındaki ayrımı net bil.",
+      "commonMistakes": [
+        "İndirici transformatör merkezlerinin yüksek gerilimi doğrudan 230 V ev elektriğine düşürdüğünü sanmak (YG'yi OG'ye düşürür; OG'den AG'ye dağıtım trafoları düşürür).",
+        "Dağıtım merkezlerini açık hava şalt sahası sanmak (kitapta birden fazla çıkışı olan kapalı tesisler olarak tanımlanır)."
+      ],
+      "realWorldExample": "Bir ilçe girişindeki 154/34,5 kV indirici transformatör merkezinin açık şalt sahasından çıkan 34,5 kV yer altı fiderleri, şehir içindeki kapalı dağıtım merkezlerine (DM) girerek mahalle trafo köşklerine dağıtılır.",
+      "textDiagram": "+----------------------------------------------------------+\n|      ENERJİ İLETİM-DAĞITIM MERKEZLERİ HİYERARŞİSİ        |\n+----------------------------------------------------------+\n|  [İletim Hattı: 154/380 kV]                              |\n|              │                                           |\n|              v                                           |\n|  +----------------------------------------------------+  |\n|  | İNDİRİCİ TRANSFORMATÖR MERKEZİ (YG -> OG)          |  |\n|  |  • Şalt Sahası: Bara, Kesici, Ayırıcı, Parafudr,   |  |\n|  |                 Güç & Ölçü Transformatörleri       |  |\n|  |  • Kumanda Sahası: Akü Odası, Yönetim-Takip Odası  |  |\n|  +----------------------------------------------------+  |\n|              │ (34,5 kV OG Fiderler)                     |\n|              v                                           |\n|  +----------------------------------------------------+  |\n|  | DAĞITIM MERKEZİ (DM - Kapalı, Çoklu Çıkışlı)       |  |\n|  +----------------------------------------------------+  |\n|        │                  │                  │           |\n|     [Fider 1]          [Fider 2]          [Fider 3]      |\n+----------------------------------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Manevra",
+      "definition": "Yüksek gerilim sistemlerinin tamamını veya bir bölümünü kesici ve ayırıcılarla güvenli biçimde enerjisiz hâle getirme (açma) veya enerjilendirme (kapama) uygulamaları."
+    },
+    {
+      "term": "Tek Hat Şeması (Manevra Şeması)",
+      "definition": "Kumanda panosu üzerinde yer alan, bara renkleri ve 4 basamaklı eleman kodlarıyla sistemin işleyişini ve manevra sırasını gösteren şematik diyagram."
+    },
+    {
+      "term": "Transfer Fideri",
+      "definition": "Transfer baralı şalt sistemlerinde ana bara ile transfer barayı birbirine bağlayan, üzerinde kesici ve ayırıcıların bulunduğu bağlantı hattı."
+    },
+    {
+      "term": "İç Aşırı Gerilim",
+      "definition": "Şebeke içindeki kısa devre, anahtarlama veya rezonans etkisiyle oluşan, işletme geriliminin tepe değerini aşan aşırı gerilim."
+    },
+    {
+      "term": "Dış Aşırı Gerilim",
+      "definition": "Atmosferik deşarjların (yıldırım düşmesinin) enerji nakil hatlarına veya tesislere etkisiyle oluşan yüksek enerjili aşırı gerilim."
+    },
+    {
+      "term": "Eklatör (Atlama Aralığı)",
+      "definition": "Transformatör merkezlerini ve YG teçhizatını yıldırım ve aşırı gerilim etkisinden korumak için parafudrlarla birlikte kullanılan kontrollü atlama koruma elemanı."
+    },
+    {
+      "term": "İndirici Transformatör Merkezi",
+      "definition": "Yüksek gerilimi orta gerilime düşürmek için tüketim alanlarına yakın kurulan, şalt sahası ve kumanda sahasından oluşan ana enerji tesisi."
+    },
+    {
+      "term": "Dağıtım Merkezi (DM)",
+      "definition": "Enerji iletim ve dağıtım şebekelerinin ortasında yer alan, birden fazla çıkışı bulunan ve kesici-ayırıcılarla manevra yapılan kapalı tesis."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Manevra şemasında bara renkleri hangi gerilim seviyelerini temsil eder?",
+      "back": "Kahverengi: 380 kV | Kırmızı: 154 kV | Yeşil veya Mavi: 34,5 kV | Mavi veya Sarı: 10,5 kV.",
+      "hint": "En yüksek gerilim kahverengi, 154 kV kırmızıdır.",
+      "tag": "Tek Hat Şeması"
+    },
+    {
+      "front": "4 basamaklı manevra kodundaki ilk rakamlar (1, 2, 3, 4, 5, 9) hangi gerilimleri ifade eder?",
+      "back": "1: 6,3 kV | 2: 10,5–15 kV | 3: 33 kV | 4: 66 kV | 5: 154 kV | 9: 380 kV.",
+      "hint": "380 kV için 9 rakamı kullanılır.",
+      "tag": "Kodlama"
+    },
+    {
+      "front": "4 basamaklı manevra kodundaki son rakamlar (0, tek, çift, 9) neyi gösterir?",
+      "back": "0: Toprak ayırıcısı | Tek sayı: Ayırıcı | Çift sayı: Kesici | 9: Bypass ayırıcısı.",
+      "hint": "0 toprak, 9 bypass, çiftler kesicidir.",
+      "tag": "Kodlama"
+    },
+    {
+      "front": "Telsiz haberleşmesinde konuşma sırası ve onay ifadeleri nasıldır?",
+      "back": "Önce karşı tarafın kodu, sonra kendi kodumuz söylenir; mesaj sonunda 'TAMAM' denir ve karşı taraf 'ANLAŞILDI TAMAM' diyerek onay verir.",
+      "hint": "Kısa, sade, net ve mutlaka teyitli.",
+      "tag": "İletişim"
+    },
+    {
+      "front": "4142 No.lu kesiciyi hattın enerjisini kesmeden bypass ayırıcısı (4149) ile bakıma alma sırası nedir?",
+      "back": "1) 4149 bypass ayırıcısını kapat (4142 enerjiliyken), 2) 4142 kesiciyi aç, 3) 4143 bara ve 4141 hat ayırıcılarını aç. (4140 toprak ayırıcısı kapatılmaz!)",
+      "hint": "Bypass önce kapatılır, topraklama yapılmaz.",
+      "tag": "Bypass Manevrası"
+    },
+    {
+      "front": "İç aşırı gerilim ile dış aşırı gerilim arasındaki temel fark nedir?",
+      "back": "İç aşırı gerilim kısa devre veya rezonans kaynaklıdır; dış aşırı gerilim ise yıldırım etkisiyle oluşur.",
+      "hint": "İç = şebeke içi arıza/rezonans, Dış = atmosferik/yıldırım.",
+      "tag": "Koruma"
+    },
+    {
+      "front": "İndirici transformatör merkezinin iki ana sahası nelerdir ve içlerinde neler bulunur?",
+      "back": "Şalt sahası (ayırıcı, kesici, parafudr, bara, güç ve ölçü trafoları) ve Kumanda sahası (akü odası, yönetim ve takip odası).",
+      "hint": "Güç ekipmanı şalt sahasında, kontrol-akü kumanda sahasındadır.",
+      "tag": "Tesis Yapısı"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Yüksek gerilim sisteminin bir kısmını enerjisiz hâle getirmek için açma manevrası kullanılır.",
+      "isTrue": true,
+      "explanation": "Açma manevrası sistemi veya bir fideri enerjisiz hâle getirmek, kapama manevrası ise yeniden enerjilendirmek için uygulanır."
+    },
+    {
+      "statement": "Bypass ayırıcısı, sistemde kesicinin bakımı ve onarımı sırasında hattın enerjisini kesmeden çalışmak için kullanılır.",
+      "isTrue": true,
+      "explanation": "Bypass ayırıcısı kesiciye paralel bağlanarak bakım süresince fider enerjisinin kesintiye uğramamasını sağlar."
+    },
+    {
+      "statement": "Yüksek gerilim sahalarında güvenli bir manevra için çalışma ekibi içinde telsiz veya telefonla teyitli iletişim önemlidir.",
+      "isTrue": true,
+      "explanation": "Manevra adımları ekip çalışması gerektirir; durum kontrolü ve geri bildirim teyidi olmadan yapılan anahtarlama ağır kazalara yol açar."
+    },
+    {
+      "statement": "Bypass ayırıcısı kapatılarak kesici bakıma alındığında fiderin topraklama ayırıcısı da mutlaka kapatılmalıdır.",
+      "isTrue": false,
+      "explanation": "Fider hattı bypass ayırıcısı üzerinden hâlâ enerjili olduğu için toprak ayırıcısı kesinlikle kapatılmaz; kapatılırsa ağır kısa devre oluşur."
+    },
+    {
+      "statement": "Tek hat manevra şemasında 154 kV baralar kırmızı, 380 kV baralar ise kahverengi renkle gösterilir.",
+      "isTrue": true,
+      "explanation": "Tablo 4.1 bara renk standardına göre 380 kV kahverengi, 154 kV kırmızı, 34,5 kV yeşil/mavi, 10,5 kV mavi/sarıdır."
+    },
+    {
+      "statement": "AG tesislerinde enerjiyi keserken önce pano içi termik manyetik şalter açılır, ardından YG/AG ayırıcıları yük altında açılır.",
+      "isTrue": false,
+      "explanation": "Enerji kesme işleminde her zaman önce kesiciler, sonra ayırıcılar açılır; ardından pano içi termik manyetik şalter açılır ve uyarı levhası asılır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Yüksek gerilim devrelerinde elektrik enerjisini güvenli biçimde kesme ve verme işlemlerine ____ denir.",
+      "answer": "manevra",
+      "acceptableAnswers": ["manevra", "Manevra", "açma kapama manevrası"],
+      "hint": "Ünitenin ana başlığını oluşturan kavram.",
+      "explanation": "Manevra, YG sistemlerini kesici ve ayırıcılarla güvenli sırayla açma veya kapama uygulamasıdır."
+    },
+    {
+      "prompt": "Manevra şeması üzerinde son rakamı 9 olan ayırıcıya ____ denir.",
+      "answer": "bypass ayırıcısı",
+      "acceptableAnswers": ["bypass ayırıcısı", "bypass ayırıcı", "baypas ayırıcısı", "by-pass ayırıcısı"],
+      "hint": "Kesiciye paralel bağlanan ayırıcı.",
+      "explanation": "4 basamaklı kodlamada son rakam 9 özel olarak bypass ayırıcısını belirtir."
+    },
+    {
+      "prompt": "Kesici ve ayırıcı manevra sistem kodu 9 ile başlayan şalt sisteminin gerilimi ____ kV'tur.",
+      "answer": "380",
+      "acceptableAnswers": ["380", "380 kV"],
+      "hint": "Türkiye'deki en yüksek iletim gerilimi (kahverengi bara).",
+      "explanation": "Manevra şemasında ilk rakam 9, 380 kV gerilim seviyesindeki kesici ve ayırıcıları gösterir."
+    },
+    {
+      "prompt": "Ana bara ile transfer bara arasındaki kesici ve ayırıcıların bulunduğu bağlantı hattına ____ denir.",
+      "answer": "transfer fideri",
+      "acceptableAnswers": ["transfer fideri", "Transfer fideri"],
+      "hint": "Ana bara ve transfer barayı kuple eden fider.",
+      "explanation": "Transfer baralı sistemde ana bara ile transfer bara arasındaki anahtarlama hattı transfer fideri olarak adlandırılır."
+    },
+    {
+      "prompt": "Transformatör merkezlerini yıldırım etkisinden korumak için parafudr ile birlikte kullanılan atlama aralığı koruma aygıtına ____ denir.",
+      "answer": "eklatör",
+      "acceptableAnswers": ["eklatör", "Eklatör", "atlama aralığı"],
+      "hint": "Parafudrla birlikte anılan koruma elemanı.",
+      "explanation": "Eklatör (atlama aralığı), yüksek gerilim darbelerinde kontrollü deşarj yolu sağlayarak transformatör yalıtımını korur."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "Kod İlk Rakamı 5", "right": "154 kV gerilim seviyesi (Kırmızı bara)", "hint": "Örnek: 5342" },
+    { "left": "Kod İlk Rakamı 4", "right": "66 kV gerilim seviyesi", "hint": "Örnek: 4140" },
+    { "left": "Kod İlk Rakamı 9", "right": "380 kV gerilim seviyesi (Kahverengi bara)", "hint": "En yüksek iletim kademesi" },
+    { "left": "Kod Son Rakamı 0", "right": "Toprak ayırıcısı", "hint": "Örnek: 4140" },
+    { "left": "Kod Son Rakamı Çift (2, 4, 6)", "right": "Kesici", "hint": "Örnek: 4142, 5336" },
+    { "left": "Kod Son Rakamı 9", "right": "Bypass ayırıcısı", "hint": "Örnek: 4149, 5349" }
+  ],
+  "quickCheck": [
+    {
+      "question": "Manevra kodu 5312 olan bir devre elemanı kaç kV gerilimde çalışan hangi şalt cihazıdır?",
+      "options": [
+        "154 kV kesici",
+        "66 kV hat ayırıcısı",
+        "33 kV kesici",
+        "380 kV toprak ayırıcısı"
+      ],
+      "correctIndex": 0,
+      "explanation": "İlk rakam 5 -> 154 kV gerilim seviyesini, son rakam 2 (çift sayı) -> kesiciyi belirtir. Dolayısıyla 5312, 154 kV bir kesicidir."
+    },
+    {
+      "question": "Bir hat fiderinde kesici, hat ayırıcısı ve bara ayırıcısına paralel bağlanan ayırıcı aşağıdakilerden hangisidir?",
+      "options": ["Transfer ayırıcısı", "Toprak ayırıcısı", "Bara bölümleyici ayırıcı", "Bypass ayırıcısı"],
+      "correctIndex": 3,
+      "explanation": "Bypass ayırıcısı fiderdeki kesici ve seri ayırıcılara paralel bağlanarak kesici bakımında hattın enerjisiz kalmasını engeller."
+    },
+    {
+      "question": "Dört basamaklı manevra şeması kodunda aşağıdaki bilgilerden hangisi yer almaz?",
+      "options": ["Gerilim seviyesi", "Merkez ve fider numarası", "Elemanın görev numarası", "İletken kesiti"],
+      "correctIndex": 3,
+      "explanation": "4 basamaklı manevra kodunda ilk rakam gerilim seviyesini, orta rakamlar merkez/fider numarasını, son rakam görev numarasını gösterir; iletken kesiti kodda bulunmaz."
+    },
+    {
+      "question": "Yüksek gerilim hatları ve transformatör merkezlerinin yamaç veya vadi gibi yerlerden geçirilmesinin temel gerekçesi nedir?",
+      "options": [
+        "Taşıt yolu kenarında bakım kolaylığı sağlaması",
+        "Hava koşullarından daha az etkilenmesi ve yıldırım tehlikesinin azaltılması",
+        "Şehir merkezlerine en kısa yoldan ulaşması",
+        "İletken kesitinin yarıya indirilmesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yamaç ve vadiler açık tepelere kıyasla sert hava koşullarından ve doğrudan yıldırım düşmesi riskinden daha az etkilenir."
+    },
+    {
+      "question": "4140 numaralı şalt elemanının tek hat şemasındaki anlamı aşağıdakilerden hangisidir?",
+      "options": [
+        "66 kV toprak ayırıcısı",
+        "66 kV kesici",
+        "154 kV bypass ayırıcısı",
+        "33 kV bara ayırıcısı"
+      ],
+      "correctIndex": 0,
+      "explanation": "İlk rakam 4 = 66 kV, son rakam 0 = toprak ayırıcısıdır."
+    },
+    {
+      "question": "Bakımı tamamlanan 4142 No.lu kesiciyi bypass hattından (4149 kapalı) tekrar normal işletmeye alma sırası aşağıdakilerden hangisidir?",
+      "options": [
+        "4149 açılır -> 4142 kapatılır -> 4143 ve 4141 kapatılır",
+        "4143 ve 4141 kapatılır -> 4142 kesici kapatılır -> 4149 bypass ayırıcısı açılır",
+        "4140 toprak ayırıcısı kapatılır -> 4142 kapatılır -> 4149 açılır",
+        "4142 kapatılır -> 4149 açılır -> 4141 kapatılır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Önce 4143 bara ve 4141 hat ayırıcıları yüksüzken kapatılır, sonra 4142 kesicisi kapatılarak yük paralel paylaşılır ve en son 4149 bypass ayırıcısı açılır."
+    },
+    {
+      "question": "İndirici transformatör merkezinin kumanda sahasında aşağıdakilerden hangisi yer alır?",
+      "options": [
+        "Güç transformatörleri ve parafudrlar",
+        "Akü odası ile yönetim ve takip odası",
+        "Hat ayırıcıları ve direk temelleri",
+        "Ölçü transformatörleri ve açık hava baraları"
+      ],
+      "correctIndex": 1,
+      "explanation": "Güç/ölçü trafoları, baralar, kesici-ayırıcılar ve parafudrlar şalt sahasında; akü odası ile yönetim ve takip odası ise kumanda sahasında bulunur."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "66 kV fiderde 4142 No.lu kesicinin bakımı için hattın enerjisini tamamen kesme manevrasını doğru sıraya diziniz.",
+      "items": [
+        "4142 numaralı kesiciyi açarak yük akımını kes.",
+        "4141 numaralı hat ayırıcısını yüksüz durumda aç.",
+        "4143 numaralı bara ayırıcısını açarak gözle görülür ayırma sağla.",
+        "Gerilim yokluğunu ve geri besleme olmadığını doğruladıktan sonra 4140 numaralı topraklama ayırıcısını kapat."
+      ],
+      "explanation": "Enerji kesme manevrası sırasıyla kesici -> hat ayırıcısı -> bara ayırıcısı açılması ve en son topraklama ayırıcısının kapatılması şeklinde yürütülür."
+    },
+    {
+      "prompt": "154 kV transfer baralı sistemde 5342 No.lu kesiciyi enerji kesintisi olmadan bakıma alma adımlarını doğru sıraya diziniz.",
+      "items": [
+        "5319, 5329 ve 5349 numaralı transfer/bypass ayırıcılarının açık konumda olduğunu kontrol et.",
+        "Transfer fiderindeki 5335, 5337 ayırıcılarını ve ilgili fiderin 5349 ayırıcısını kapat.",
+        "5336 numaralı transfer kesicisini kapatarak yükü paralel yola aktar.",
+        "Bakıma alınacak 5342 numaralı kesiciyi aç.",
+        "5341 hat ve 5343 bara ayırıcılarını açarak 5342 kesicisini her iki taraftan yalıt."
+      ],
+      "explanation": "Transfer baralı sistemde önce transfer yolu yüksüzken ayırıcılarla hazırlanır, transfer kesicisi (5336) kapatılıp yük aktarılır, ardından bakıma alınacak kesici (5342) ve ayırıcıları açılır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Bypass Manevrasında Topraklama Hatası Önlemi",
+      "scenario": "Bir 66 kV trafo merkezinde 4142 No.lu kesiciye periyodik mekanizma bakımı yapılacaktır. Hat müşterilerinin elektriksiz kalmaması için 4149 bypass ayırıcısı kapatılmış, ardından 4142 kesici ve 4143-4141 ayırıcıları açılmıştır. Yeni göreve başlayan bir teknisyen, standart kesme manevrasından alışkanlıkla 4140 topraklama ayırıcısını kapatmak istemiştir.",
+      "question": "Ekip şefi teknisyeni neden derhâl durdurmalıdır?",
+      "options": [
+        "4140 numaralı eleman toprak ayırıcısı değil, transfer kesicisidir.",
+        "Fider hattı 4149 bypass ayırıcısı üzerinden hâlâ 66 kV enerjili olduğu için 4140 toprak ayırıcısı kapatılırsa doğrudan üç faz toprak kısa devresi ve ark patlaması oluşur.",
+        "Önce 4149 bypass ayırıcısının açık konuma getirilmesi gerekir, topraklama ondan sonra yapılır.",
+        "Topraklama ayırıcısı yalnızca 380 kV sistemlerde kullanılır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Kesintisiz bypass bakımında 4142 kesicisi izole edilir ancak hat fideri 4149 üzerinden tam gerilim altında beslenmeye devam eder; bu nedenle 4140 toprak ayırıcısı kesinlikle kapatılmaz."
+    },
+    {
+      "title": "Eksik Telsiz Teyidiyle Enerji Verme Riski",
+      "scenario": "Bir dağıtım merkezinde 34,5 kV fider bakımını yürüten iki ekipten Ekip-1 işini bitirip telsizle 'Bitti' mesajı göndermiş, karşı taraftan 'ANLAŞILDI TAMAM' teyidi almadan ve Ekip-2'nin hattaki topraklamayı kaldırıp kaldırmadığını sorgulamadan kumanda merkezinden kapama manevrası talep edilmiştir.",
+      "question": "Kumanda operatörünün bu durumda yapması gereken doğru işlem nedir?",
+      "options": [
+        "Zaman kaybetmemek için kesiciyi hemen kapatıp akım yükselirse tekrar açmalıdır.",
+        "Manevrayı kesinlikle başlatmamalı; çağrı kodlarıyla her iki ekipten çalışma bitişi, personel güvenliği ve topraklama kaldırılma bilgisini 'TAMAM / ANLAŞILDI TAMAM' teyidiyle net olarak doğrulamalıdır.",
+        "Sadece bara ayırıcısını kapatıp hattın durumunu voltmetreden gözlemlemelidir.",
+        "Telefonla yalnızca Ekip-1'i arayıp kapama yapmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "YG manevralarında tüm çalışma ekiplerinin güvenli bölgeye çıktığı, topraklamaların kaldırıldığı ve mesajların çağrı kodlarıyla 'TAMAM / ANLAŞILDI TAMAM' şeklinde karşılıklı teyit edildiği kesinleşmeden enerji verilemez."
+    }
+  ]
+}

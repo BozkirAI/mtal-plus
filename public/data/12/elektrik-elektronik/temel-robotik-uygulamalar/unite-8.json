@@ -1,0 +1,391 @@
+{
+  "id": "12-elektrik-elektronik-temel-robotik-uygulamalar-u8",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Temel Robotik Uygulamalar",
+  "subjectSlug": "temel-robotik-uygulamalar",
+  "unitNumber": 8,
+  "title": "Robot Kol Projesi",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Temel Robotik Uygulamalar 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TEMEL ROBOTİK UYGULAMALAR_11-12 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "210-237",
+    "chapter": "8. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Robot Kolun 5 Ana Bölümü, 5 Serbestlik Derecesi (5-DOF) ve Yetenekleri",
+      "coreIdea": "İnsan kolundan esinlenen robot kol; Taban, Omuz, Dirsek, Bilek ve Tutucu bölümlerinden oluşur ve 5 serbestlik derecesi (5-DOF) ile hassas konumlandırma, çok yönlü yaklaşım ve esnek görev yürütme kabiliyeti sunar.",
+      "detailedExplanation": "Robot kollar, insan kolunun anatomik hareket zincirini mekanik eklemlerle taklit ederek endüstride kaynak, boyama, montaj, paketleme ve cerrahide hassas işler yürütür. Bir robot kolun yapabildiği bağımsız hareket eksenlerinin sayısına 'Serbestlik Derecesi (DOF — Degree of Freedom)' denir (insan kolu yaklaşık 7 DOF'a sahiptir). MEB projesinde 3B yazıcıyla (PLA/ABS) üretilen robot kol, 5 ana mekanik bölüme (Taban, Omuz, Dirsek, Bilek, Tutucu) ve 5 eksenli serbestlik derecesine (5-DOF + 6. servo tutucu açma/kapama) sahiptir: DOF1 (Taban Dönüşü) gövdeyi yatayda sağa-sola döndürerek çalışma alanını genişletir; DOF2 (Omuz) ana kolu yukarı-aşağı kaldırıp uzanmayı sağlar; DOF3 (Dirsek) ön kolu bükerek hedefe olan mesafeyi hassas ayarlar; DOF4 (Bilek Eğimi) tutucuyu aşağı-yukarı eğerek parça alma/yerleştirme açısını verir; DOF5 (Bilek Dönüşü) tutucuyu kendi ekseni etrafında döndürür (vida sıkma, kapak çevirme vb.). İlk üç eksen (taban, omuz, dirsek) tutucuyu uzaydaki genel hedef koordinatına taşırken, son iki eksen (bilek eğimi ve dönüşü) tutucunun hedefe göre hassas açısını belirler. Bu yapı üç temel operasyonel yetenek kazandırır: Hassas konumlandırma (milimetrik tekrarlanabilirlik), farklı yönlerden çalışabilme (üstten, yandan, dar açılardan yaklaşma) ve uç aparat (tutucu/kaynak ucu) değişimiyle esnek çok yönlü kullanım.",
+      "bulletPoints": [
+        "5 ana mekanik bölüm: Taban, Omuz, Dirsek, Bilek ve Tutucu (3B yazıcı ile PLA/ABS üretilir).",
+        "5 Serbestlik Derecesi (5-DOF): DOF1 Taban Dönüşü, DOF2 Omuz, DOF3 Dirsek, DOF4 Bilek Eğimi, DOF5 Bilek Dönüşü (+ Tutucu servosu).",
+        "İlk 3 eksen (Taban-Omuz-Dirsek) genel konumu, son 2 eksen (Bilek) uç aparatın açısını/yönünü belirler.",
+        "İnsan kolu yaklaşık 7 DOF'a sahiptir; 5-DOF robot kol dar alanlarda yüksek verimle çalışır.",
+        "Üç temel operasyonel yetenek: Hassas konumlandırma, farklı yönlerden çalışabilme, esnek çok yönlü kullanım."
+      ],
+      "examTip": "Eksenlerin görev paylaşımını unutma: İlk 3 eksen (Taban, Omuz, Dirsek) = Konumlandırma; Son 2 eksen (Bilek Eğimi ve Bilek Dönüşü) = Uç aparatın yön ve açı ayarı!",
+      "commonMistakes": [
+        "Serbestlik derecesini (DOF) robotun taşıyabileceği maksimum kilogram ağırlık sanmak (DOF, bağımsız hareket ekseni sayısıdır).",
+        "Tutucunun açılıp kapanmasını gövde konumlandırma ekseni sanmak (tutucu nesneyi kavrayan uç efektördür)."
+      ],
+      "realWorldExample": "Bir elektronik kart montaj hattında 5-DOF robot kol, taban-omuz-dirsek eksenleriyle bileşeni PCB'nin tam üzerine getirir, bilek eğimi ve bilek dönüşüyle parçayı 90° çevirip sokete dik biçimde yerleştirir.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      5 EKSENLİ (5-DOF) ROBOT KOL EKLEM ZİNCİRİ               |\n+--------------------------------------------------------------+\n|  [DOF1: Taban Dönüşü] (MG996R) -> Yatay sağa-sola dönüş      |\n|          │                                                   |\n|  [DOF2: Omuz        ] (MG996R + Lastik Kayış Yük Desteği)    |\n|          │                                                   |\n|  [DOF3: Dirsek      ] (MG996R) -> Mesafe bükme               |\n|          │                                                   |\n|  [DOF4: Bilek Eğimi ] (MG90S ) -> Yukarı-aşağı açı           |\n|          │                                                   |\n|  [DOF5: Bilek Dönüş ] (MG90S ) -> Kendi ekseninde döndürme   |\n|          │                                                   |\n|  [Uç  : Tutucu      ] (MG90S ) -> Parça kavrama/bırakma      |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Servo Motor Seçimi (MG996R vs MG90S), Ayrılmış Güç Beslemesi ve Optokuplör İzolasyonu",
+      "coreIdea": "Ağır yük taşıyan alt eksenlerde yüksek torklu MG996R, hafif bilek/tutucu eksenlerinde MG90S servolar kullanılır; kontrol kartında servo gücü (5 V / 10 A) ile MCU beslemesi (9 V / 1 A) ayrılır, sinyaller PC817 optokuplörlerle izole edilir ve acil stop butonu eklenir.",
+      "detailedExplanation": "Çok eksenli robot kol tasarımında hem mekanik moment dağılımı hem de elektriksel güvenlik büyük önem taşır. Taban, omuz ve dirsek eksenleri tüm kolun ağırlığını ve kaldırılan yükün momentini taşıdığından 3 adet büyük boy metal dişli 180° 'MG996R' yüksek torklu servo motor kullanılır; özellikle tüm kol yükünü taşıyan Omuz (Servo 2) eklemine aşırı yüklenmeyi ve titreşimi azaltmak için mekanik bir 'lastik kayış' dengeleyici takılır. Kolun ucundaki bilek eğimi, bilek dönüşü ve tutucu ise ağırlığı düşük tutmak amacıyla 3 adet küçük boy metal dişli 180° 'MG90S' servo motorla tahrik edilir. Elektronik kontrol kartında (MEB 8.3, Tablo 8.1) endüstriyel güvenlik ilkeleri uygulanır: (1) Ayrılmış Güç Kaynakları: 6 servo motor aynı anda yüke bindiğinde çok yüksek akım çektiği için servolara ayrı bir '4,8–5 V ve en az 10 A' güç kaynağı bağlanır (5 V'u kesinlikle geçmemelidir!); mikrodenetleyici kart ise ayrı '9 V 1 A' (7–12 V) güç kaynağından beslenir. Bu ayrım, servo akım piklerinin mikrodenetleyiciyi resetlemesini önler. (2) PC817 Optokuplör İzolasyonu: 6 adet PC817 optokuplör (U1–U6), mikrodenetleyicinin PWM kontrol sinyallerini servo güç katından elektriksel olarak yalıtır ve gerilim sıçramalarının MCU'ya zarar vermesini engeller. (3) Filtre Kondansatörleri ve Acil Stop: 1000 µF ve 3300 µF/25 V yüksek kapasiteli kondansatörler ani servo kalkış akımlarını destekler; kontrol dışı bir harekette operatörün tek dokunuşla servo enerjisini kesmesi için 'Acil Stop Butonu' devreye seri eklenir.",
+      "bulletPoints": [
+        "Alt 3 ağır eksen (Taban, Omuz, Dirsek): 3 adet MG996R büyük boy metal dişli servo; Omuzda yük/titreşim azaltıcı lastik kayış.",
+        "Üst 3 hafif eksen (Bilek eğimi, Bilek dönüşü, Tutucu): 3 adet MG90S küçük boy metal dişli servo.",
+        "Ayrılmış güç beslemesi: Servolar için 4,8–5 V / min 10 A (5 V'u geçmemeli), MCU için 9 V / 1 A ayrı kaynak.",
+        "6 adet PC817 optokuplör (U1–U6) kontrol sinyallerini elektriksel olarak izole eder.",
+        "Acil stop butonu tehlikeli/kontrol dışı harekette tüm servo motorların besleme enerjisini anında keser."
+      ],
+      "examTip": "Robot kol kontrol kartının 4 güvenlik sütununu ezberle: (1) Servo (5 V 10 A) ve MCU (9 V 1 A) ayrı besleme; (2) PC817 optokuplör izolasyonu; (3) Acil stop butonu; (4) Omuz servoda yük azaltıcı lastik kayış!",
+      "commonMistakes": [
+        "6 adet servo motoru (3 MG996R + 3 MG90S) doğrudan mikrodenetleyici kartının 5 V çıkış pininden veya 1 A'lik küçük adaptörden beslemeye çalışmak (motorlar titrer, boşa düşer ve MCU sürekli resetlenir).",
+        "Omuz ve dirsekte küçük MG90S, tutucuda ağır MG996R kullanmak (tam tersidir: yüksek momentli alt eksenler MG996R, hafif uç eksenler MG90S olmalıdır)."
+      ],
+      "realWorldExample": "Test sırasında tutucu masaya takılıp kontrolsüz zorlandığında operatör panodaki Acil Stop butonuna basar; 5 V / 10 A servo beslemesi anında kesilirken 9 V beslemeli mikrodenetleyici seri monitör bağlantısını korur.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      ROBOT KOL İZOLE KONTROL VE GÜÇ MİMARİSİ (MEB 8.3)       |\n+--------------------------------------------------------------+\n|  [9V 1A Kaynak] ──> [MCU (3 Joystick A0..A5 & D2,D7,D8)]     |\n|                               │ (D3,5,6,9,10,11 PWM)         |\n|                               v                              |\n|                    [6 × PC817 Optokuplör (İzolasyon)]        |\n|                               │                              |\n|  [5V 10A Kaynak] ─[Acil Stop]─┴─> [3×MG996R + 3×MG90S]       |\n|                      (1000µF + 3300µF Destek Kond.)          |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Joystick Kontrollü Yumuşak Hareket, map() Sınırlandırma ve Konum Koruma Mantığı",
+      "coreIdea": "Üç adet çift eksenli joystick (A0–A5) ile 6 servo sürülür; `map()` ile güvenli mekanik açı sınırları (40°–140° veya 10°–170°) korunur, adım hızı + 20 ms döngüyle yumuşak hareket sağlanır ve artımlı (hız tabanlı) modda joystick bırakıldığında kol konumunu korur.",
+      "detailedExplanation": "MEB 8.4 uygulamasında robot kolun 6 servosu mikrodenetleyicinin 6 PWM pinine (D3: Gövde, D5: Kol1/Omuz, D6: Kol2/Dirsek, D9: Kol3/BilekYukarı, D10: BilekDönüş, D11: Tutucu), 3 adet çift eksenli joystick modülünün potansiyometre çıkışları A0–A5 analog girişlerine, 3 joystick butonu ise `INPUT_PULLUP` olarak D2, D7 ve D8 pinlerine bağlanır. Temel hareket yazılımında `map(analogRead(A0), 0, 1023, 40, 140)` fonksiyonu joystick analog değerini doğrudan 40°–140° arasında güvenli bir hedef açıya dönüştürür (kolun kendi gövdesine çarpmaması için sınırlandırılır). Servo anlık konumunu hedef açıya tek seferde zıplatmak yerine `if (pos < hedef) pos += hiz; else if (pos > hedef) pos -= hiz;` yumuşak hareket mantığı ve `ServoGonder()` içinde standart servo tepki süresi olan `delay(20)` (15–20 ms) kullanılır. Ancak yaylı joystick bırakıldığında her zaman orta konuma (512 -> 90°) döndüğü için doğrudan `map()` yönteminde kol da sürekli 90° merkeze geri döner! Bu sınırlamayı aşmak için MEB 8.5'te geliştirilen 'Artımlı Hız Kontrolü' (`HizBelirle()`) kullanılır: Joystick merkez ölü bölgesi (`470..550`) içindeyken hız `0` olur ve kol bulunduğu açıda SABİT KALIR; joystick 550'nin üzerine itildiğinde merkeze uzaklıkla orantılı pozitif artış (`+0,05..+1,20°/döngü`), 470'in altına çekildiğinde negatif artış eklenir ve `constrain(pos, 10, 170)` ile mekanik limit aşımı kesin olarak engellenir.",
+      "bulletPoints": [
+        "6 servo pini: D3 (Gövde), D5 (Omuz), D6 (Dirsek), D9 (Bilek yukarı), D10 (Bilek dönüş), D11 (Tutucu).",
+        "3 joystick (6 eksen -> A0..A5) ve 3 buton (`INPUT_PULLUP` -> D2 Kaydet, D7 Öğrenme, D8 Oynat).",
+        "Doğrudan `map()` modunda yaylı joystick bırakılınca kol 90° merkeze geri döner.",
+        "Artımlı `HizBelirle()` modunda 470–550 ölü bölgesi bırakıldığında kol bulunduğu pozisyonu korur; `constrain(pos, 10, 170)` mekanik çarpmayı önler.",
+        "15–20 ms (`delay(20)`), RC servo motorların standart 50 Hz yenileme ve tepki süresidir."
+      ],
+      "examTip": "Joystick ölü bölgesinin (470–550) ne işe yaradığını çok iyi anla: Potansiyometrenin tam 512'de durmamasından kaynaklanan istemsiz kaymayı (drift) engeller ve joystick bırakıldığında kolun yerinde sabit kalmasını sağlar!",
+      "commonMistakes": [
+        "Servo açılarını `constrain()` ile sınırlamadan artımlı hız eklemek (açı 0° altına veya 180° üstüne taşarak mekanik parçaları zorlar/kırar).",
+        "Joystick butonlarını `INPUT_PULLUP` tanımlayıp basılma koşulunu `HIGH` olarak kontrol etmek (`INPUT_PULLUP` aktif düşük mantıktır; butona basıldığında `LOW` okunur!)."
+      ],
+      "realWorldExample": "Bir cismi tutucuyla sıkıca kavrayan operatör, artımlı `HizBelirle()` yazılımı sayesinde elini joystickten çektiğinde tutucu 90°'ye geri açılmaz; cismi sıkıca tutmaya devam ederken diğer joystickle kolu hedef kutuya taşır.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      DOĞRUDAN MAP() vs. ARTIMLI KONUM KORUMA (ÖLÜ BÖLGE)     |\n+--------------------------------------------------------------+\n|  Analog (0..1023)                                            |\n|  0 ────────── 470 ====== [512] ====== 550 ────────── 1023    |\n|    (Geri Hız)   [Ölü Bölge: Hız = 0]    (İleri Hız)          |\n|                 (Kol Konumunu Korur)                         |\n|  Limit Koruması: pos = constrain(pos, 10, 170)               |\n+--------------------------------------------------------------+",
+      "codeExample": "// MEB 8.5 Olu bolgeli artimli joystick hiz fonksiyonu (konum koruma)\nfloat HizBelirle(int analogPin) {\n  int deger = analogRead(analogPin);\n  if (deger > 550)      return map(deger, 550, 1023, 5, 120) / 100.0;\n  else if (deger < 470) return map(deger, 470, 0, -5, -120) / 100.0;\n  return 0.0; // 470..550 olu bolge: kol mevcut konumunda sabit kalir\n}"
+    },
+    {
+      "heading": "Robot Kola Görev Öğretme (Teach-and-Playback) ve 2 Boyutlu Hafıza Dizisi",
+      "coreIdea": "Endüstriyel 'öğret-oynat' (teach-and-playback) yaklaşımıyla robot kol, 3 joystick butonu ve `int hafiza[50][6]` iki boyutlu dizisi sayesinde 50 farklı noktadaki 6 eksen açısını kaydedip yumuşak geçişle otonom tekrarlar.",
+      "detailedExplanation": "Endüstriyel robot kolların üretim hatlarında en sık programlanma biçimlerinden biri 'öğret ve oynat (teach-and-playback)' yöntemidir. MEB 8.5 uygulamasında bu yöntem üç joystick butonu ve 2 boyutlu bir dizi (`int hafiza[50][6]`) ile gerçekleştirilir: Dizinin 50 satırı en fazla 50 farklı hedef noktayı (`maxAdim = 50`), 6 sütunu ise her noktadaki 6 servo motorun açılarını (Gövde, Omuz, Dirsek, BilekYukarı, BilekDönüş, Tutucu) saklar. Üç butonun görevleri ve D13 dahili LED geri bildirimleri net biçimde tanımlıdır: (1) Joystick 2 Butonu (`pinOgrenme = D7`): Öğrenme modunu açar/kapatır (`ogrenmeAcik = !ogrenmeAcik`); öğrenme modu açıkken LED yanıp söner ve operatör joysticklerle kolu istediği konuma götürür. (2) Joystick 1 Butonu (`pinKaydet = D2`): Yalnızca öğrenme modu açıkken ve `kayitSayisi < 50` iken o anki 6 servo açısını `hafiza[kayitSayisi][0..5]` satırına kaydedip `kayitSayisi++` yapar; LED 150 ms anlık yanıp sönerek kaydın alındığını onaylar. (3) Joystick 3 Butonu (`pinOynat = D8`): En az 1 kayıt varsa (`kayitSayisi > 0`) öğrenme modunu kapatır, LED sürekli yanar ve `KayitOynat()` fonksiyonu 0'dan `kayitSayisi - 1`'e kadar tüm kayıtlı noktaları sırayla gezer. `KayitOynat()` içinde her eksen mevcut konumundan hedef konuma 0,7°'lik ince adımlarla (`abs(pos - hedef) > 1` iken `±0.7`) ve `delay(oynatmaHizi)` (5–30 ms; küçüldükçe hızlanır) ile aynı anda yumuşakça ilerler; oynatma bitince LED söner.",
+      "bulletPoints": [
+        "`int hafiza[50][6]`: En fazla 50 adımın (satır) her birinde 6 servo açısını (sütun) saklayan 2 boyutlu dizi.",
+        "Joystick 2 (D7 - Öğrenme): Öğrenme modunu açar/kapatır; aktifken D13 LED yanıp söner.",
+        "Joystick 1 (D2 - Kaydet): Öğrenme modunda o anki 6 açıyı hafızaya yazar; LED 150 ms anlık yanıp söner.",
+        "Joystick 3 (D8 - Oynat): Öğrenme modundan çıkar, LED sürekli yanarken kayıtlı tüm noktaları sırayla otonom oynatır.",
+        "`KayitOynat()` fonksiyonunda `oynatmaHizi` (5–30 ms) küçüldükçe kol hızlanır, büyüdükçe yavaşlar; her eksen 0,7° adımlarla hedefe varır."
+      ],
+      "examTip": "Üç butonun pin ve LED davranışını eşleştir: D7 (J2) = Öğrenme (LED yanıp söner), D2 (J1) = Kaydet (LED anlık yanıp söner), D8 (J3) = Oynat (LED sürekli yanar, bitince söner)!",
+      "commonMistakes": [
+        "`oynatmaHizi` değişkenini büyütünce robot kolun daha hızlı hareket edeceğini sanmak (kodda `delay(oynatmaHizi)` olarak kullanıldığı için değer büyüdükçe bekleme artar ve robot YAVAŞLAR!).",
+        "Hafızaya hiç nokta kaydetmeden (`kayitSayisi == 0`) Oynat butonuna basınca kolun hareket etmesini beklemek (`kayitSayisi > 0` koşulu koruma sağlar)."
+      ],
+      "realWorldExample": "Öğrenci öğrenme modunda üst üste duran iki küpü alıp yan yana dizme adımlarını (üstten yaklaş -> kavra -> kaldır -> sola dön -> bırak) 12 nokta olarak `hafiza[12][6]` dizisine kaydeder; Oynat butonuna bastığında robot kol aynı işlemi insansız olarak milimetrik tekrarlar.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      ÖĞRET-OYNAT (TEACH & PLAYBACK) DURUM MAKİNESİ           |\n+--------------------------------------------------------------+\n|  [J2 / D7: Öğrenme] ──> LED Yanıp Söner + Joystick Aktif     |\n|          │                                                   |\n|  [J1 / D2: Kaydet ] ──> hafiza[k][0..5] = 6 Açı (LED 150ms)  |\n|          │              (Maks. 50 Nokta)                     |\n|  [J3 / D8: Oynat  ] ──> LED Sabit Yanar + KayitOynat()       |\n|                         (±0,7° Yumuşak İnterpolasyon)        |\n+--------------------------------------------------------------+",
+      "codeExample": "// MEB 8.5 2D hafiza dizisi ile nokta kaydetme ozeti\nconst int maxAdim = 50;\nint hafiza[maxAdim][6]; // 50 nokta x 6 servo ekseni\nint kayitSayisi = 0;\n\nvoid noktaKaydet() {\n  if (kayitSayisi < maxAdim) {\n    hafiza[kayitSayisi][0] = (int)posG;  hafiza[kayitSayisi][1] = (int)posO;\n    hafiza[kayitSayisi][2] = (int)posD;  hafiza[kayitSayisi][3] = (int)posBY;\n    hafiza[kayitSayisi][4] = (int)posBD; hafiza[kayitSayisi][5] = (int)posT;\n    kayitSayisi++;\n  }\n}"
+    },
+    {
+      "heading": "Robot Kolun Mekanik Montajı, Kablo Güvenliği ve Enerjilendirme Test Prosedürü",
+      "coreIdea": "Robot kolun sorunsuz çalışması için tutucu mafsallarında fiberli somunlarla boşluk/sıkılık dengesi, eklem hareketini kısıtlamayan 60 cm uzatma kabloları ve önce MCU, sonra gerilim-yön kontrolü yapılarak 4,8–5 V / 10 A servo beslemesi uygulanmalıdır.",
+      "detailedExplanation": "3B yazıcıdan PLA/ABS filamentle üretilen robot kol parçalarının temizlenmesi ve montajı sırasında mekanik hassasiyet kadar elektriksel devreye alma sırası da kritiktir. Mekanik montajda önce gövdeye MG996R Servo 1 (Taban), ardından tutucusu ve yük dengeleyici lastik kayışla birlikte MG996R Servo 2 (Omuz) ve MG996R Servo 3 (Dirsek) monte edilir; uç kısma MG90S Servo 4, 5 ve 6 (bilek ve tutucu) bağlanır. Tutucu mafsal kolları ve dişli parçalar M3 fiberli somunlarla hareketi engellemeyecek şekilde sıkılır ve mafsal kolları arasındaki boşluklar ek fiberli somunlarla eşitlenir. Kablolamada 6 adet 60 cm servo uzatma kablosu, tüm 5 eksenin tam hareket sınırlarında gerilmeyecek, eklemlere sıkışmayacak biçimde düzenlenerek kontrol kartının J12–J17 pin başlıklarına bağlanır. Enerjilendirme ve test sırasında MEB 8.4/8.5 işlem basamaklarında zorunlu güvenlik sırası izlenir: (1) Önce mikrodenetleyiciye yazılım yüklenir ve bilgisayardan ayrılırsa 7–12 V (9 V 1 A) besleme verilir. (2) Servo motor bağlantıları ve servo güç kaynağının gerilim değeri (4,8–5 V arası, kesinlikle 5 V'u aşmamalı, en az 10 A akım kapasiteli) ile kutup yönü (+/-) multimetreyle doğrulanır. (3) Acil stop butonunun erişilebilir olduğu doğrulanıp servo beslemesi açılır. (4) Joystick eksenleri ve öğret-oynat görevleri (üst üste dizilmiş iki cismi yan yana taşıma ve geri dizme) test edilir; ayrıca eksen açıları seri monitörden izlenerek hata ayıklama yapılır.",
+      "bulletPoints": [
+        "Tutucu mafsal ve dişlilerde fiberli somunlar hareketi engellemeyecek şekilde sıkılır ve kol boşlukları eşitlenir.",
+        "60 cm servo uzatma kabloları eklemlerin maksimum dönüş sınırlarında gerilmeyecek şekilde düzenlenir.",
+        "Servo beslemesi açılmadan önce gerilimin 4,8–5 V arasında (≤ 5 V), akımın ≥ 10 A ve kutup yönünün doğru olduğu doğrulanır.",
+        "Önce MCU enerjilendirilip yazılım/90° başlangıç sinyali hazırlandıktan sonra servo güç beslemesi verilir.",
+        "Test aşamasında üst üste iki cismin yan yana dizilmesi ve geri taşınması ile tekrarlanabilirlik doğrulanır."
+      ],
+      "examTip": "Robot kol enerjilendirme sırasını ve iki besleme değerini unutma: Önce MCU (9 V 1 A / USB) + yazılım, sonra kutup ve voltaj kontrolü yapılarak Servo Gücü (4,8–5 V, min 10 A)!",
+      "commonMistakes": [
+        "Servo besleme kaynağı olarak 9 V veya 12 V adaptör bağlamak (MG996R ve MG90S servoların çalışma sınırı 4,8–6 V'tur; yüksek voltaj tüm servoları anında yakar!).",
+        "Servo uzatma kablolarını kol eklemlerine gergin sabitlemek (kol 140° döndüğünde kablolar kopar veya soketten çıkar)."
+      ],
+      "realWorldExample": "İlk enerjilendirmede 5 V / 10 A güç kaynağı multimetreyle ölçüldüğünde 5,02 V doğrulanıp açılır; omuz servodaki lastik kayış sayesinde kol yatay uzandığında dahi titreşimsiz ve düşük akımla duruşunu korur.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      ROBOT KOL GÜVENLİ DEVREYE ALMA VE TEST KONTROLÜ         |\n+--------------------------------------------------------------+\n|  1. Mekanik  : 3B parça temizliği + Lastik kayış + Fiberli   |\n|  2. Kablo    : 60 cm uzatma kabloları eklemlerde serbest     |\n|  3. Kontrol  : MCU (9V/1A) & Servo (4,8-5V / 10A) kutup test |\n|  4. Güvenlik : PC817 İzolasyon + Acil Stop Butonu hazır      |\n|  5. Görev    : Joystick -> Öğret -> İki cismi diz -> Oynat   |\n+--------------------------------------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Serbestlik Derecesi (DOF)",
+      "definition": "Bir robot kolun uzayda bağımsız olarak gerçekleştirebildiği hareket eksenlerinin sayısı (projede 5-DOF; insan kolu ~7 DOF)."
+    },
+    {
+      "term": "MG996R / MG90S Servo",
+      "definition": "MG996R ağır alt eksenlerde kullanılan yüksek torklu büyük boy metal dişli servo; MG90S ise bilek ve tutucuda kullanılan hafif küçük boy metal dişli servodur."
+    },
+    {
+      "term": "PC817 Optokuplör",
+      "definition": "Mikrodenetleyici kontrol sinyallerini ışık yoluyla servo güç katına aktararak elektriksel izolasyon sağlayan yarı iletken eleman."
+    },
+    {
+      "term": "Acil Stop Butonu",
+      "definition": "Robot kolun kontrol dışı veya tehlikeli hareketinde servo motorların güç beslemesini anında kesen güvenlik anahtarı."
+    },
+    {
+      "term": "Ölü Bölge (Deadband)",
+      "definition": "Joystick merkez değeri (512) etrafında tanımlanan (470–550) ve bu aralıkta hızı sıfır tutarak istemsiz kaymayı önleyen yazılım tolerans aralığı."
+    },
+    {
+      "term": "Öğret-Oynat (Teach-and-Playback)",
+      "definition": "Robot kolun joystickle istenen noktalara getirilip açılarının hafıza dizisine (`hafiza[50][6]`) kaydedilmesi ve sonra otonom olarak sırayla tekrarlanması yöntemi."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "5-DOF robot kolun 5 serbestlik derecesi (DOF1–DOF5) hangileridir?",
+      "back": "DOF1: Taban Dönüşü, DOF2: Omuz, DOF3: Dirsek, DOF4: Bilek Eğimi, DOF5: Bilek Dönüşü (+ uçta Tutucu)."
+    },
+    {
+      "front": "Robot kolda ilk 3 eksen ile son 2 eksenin görev ayrımı nedir?",
+      "back": "İlk 3 eksen (Taban, Omuz, Dirsek) robot kolu genel hedef konumuna taşır; son 2 eksen (Bilek eğimi ve Bilek dönüşü) tutucunun hedefe göre hassas yön ve açısını ayarlar."
+    },
+    {
+      "front": "Robot kolda neden 3 MG996R ve 3 MG90S olmak üzere iki farklı servo tipi kullanılır? Omuzda lastik kayış ne işe yarar?",
+      "back": "Ağır yük ve yüksek moment taşıyan alt 3 eksende (Taban, Omuz, Dirsek) güçlü MG996R, hafif uç eksenlerde (Bilek ve Tutucu) hafif MG90S kullanılır. Lastik kayış tüm yükü taşıyan Omuz (Servo 2) üzerindeki aşırı yüklenme ve titreşimi azaltır."
+    },
+    {
+      "front": "Robot kol kontrol kartında servo gücü ve MCU beslemesi neden ayrılmıştır ve PC817 optokuplör ne işe yarar?",
+      "back": "Servolar yüksek akım (5 V / min 10 A) çekerken MCU ayrı 9 V / 1 A kaynakla beslenerek resetlenme önlenir; 6 adet PC817 optokuplör PWM sinyallerini elektriksel olarak izole eder."
+    },
+    {
+      "front": "Öğret-Oynat yazılımında Joystick 1 (D2), Joystick 2 (D7) ve Joystick 3 (D8) butonlarının görevleri nelerdir?",
+      "back": "J2 (D7): Öğrenme modunu açar/kapatır (LED yanıp söner). J1 (D2): O anki 6 açıyı `hafiza[50][6]` dizisine kaydeder (LED anlık yanar). J3 (D8): Kayıtlı tüm noktaları sırayla oynatır (LED sürekli yanar)."
+    },
+    {
+      "front": "Artımlı `HizBelirle()` fonksiyonunda 470–550 ölü bölgesi ve `constrain(pos, 10, 170)` ne sağlar?",
+      "back": "470–550 ölü bölgesi joystick bırakıldığında kolun bulunduğu açıda sabit kalmasını sağlar; `constrain(pos, 10, 170)` ise servoların mekanik sınırları aşıp parçalara çarpmasını engeller."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Serbestlik derecesi (DOF), bir robot kolun gerçekleştirebildiği bağımsız hareket eksenlerinin sayısını ifade eder.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Projede 5 eksenli (5-DOF) yapı kullanılır; insan kolu yaklaşık 7 DOF'a sahiptir."
+    },
+    {
+      "statement": "Robot kol projesinde ağırlığı azaltmak için taban ve omuz eksenlerinde küçük MG90S, bilek ve tutucuda ise büyük MG996R servolar kullanılır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; tam tersidir. Yüksek yük taşıyan taban, omuz ve dirsekte büyük torklu MG996R; hafif bilek ve tutucuda küçük MG90S kullanılır."
+    },
+    {
+      "statement": "Robot kol kontrol kartında servo motor güç beslemesi (5 V / min 10 A) ile mikrodenetleyici güç beslemesi (9 V / 1 A) birbirinden ayrılmış ve kontrol sinyalleri PC817 optokuplörlerle izole edilmiştir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Ayrılmış besleme ve optokuplör izolasyonu gürültü, resetlenme ve arıza sıçramasını önler."
+    },
+    {
+      "statement": "Omuz eklemine (Servo 2) takılan lastik kayışın amacı, tüm kolun yükünü taşıyan bu servonun aşırı yüklenmesini ve titreşimini azaltmaktır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Lastik kayış yer çekimine karşı dengeleme desteği sunarak omuz servosunu rahatlatır."
+    },
+    {
+      "statement": "Öğret-Oynat yazılımındaki `oynatmaHizi` değişkeninin sayısal değeri artırıldığında (örneğin 10'dan 30'a çıkarıldığında) robot kol daha hızlı hareket eder.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. `delay(oynatmaHizi)` olarak kullanıldığı için değer büyüdükçe bekleme artar ve robot kol daha YAVAŞ hareket eder."
+    },
+    {
+      "statement": "Robot kolun 6 servo motoru için kullanılacak haricî güç kaynağının gerilimi 4,8 V ile 5 V arasında olmalı ve 5 V'u geçmemelidir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. MEB 8.4/8.5 işlem basamaklarında servo beslemesinin 4,8–5 V ve en az 10 A olması gerektiği vurgulanır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Bir robot kolun yapabildiği bağımsız hareket eksenlerinin sayısına ____ (DOF) denir.",
+      "answer": "serbestlik derecesi",
+      "acceptableAnswers": ["serbestlik derecesi", "Serbestlik derecesi", "DOF"],
+      "explanation": "Projede 5 eksenli (5-DOF) robot kol tasarlanmaktadır."
+    },
+    {
+      "prompt": "Robot kol kontrol kartında mikrodenetleyici PWM sinyallerini servo güç katından elektriksel olarak izole etmek için 6 adet ____ optokuplör kullanılır.",
+      "answer": "PC817",
+      "acceptableAnswers": ["PC817", "pc817"],
+      "explanation": "Tablo 8.1'e göre U1–U6 konumlarında 6 adet PC817 DIP kılıf optokuplör yer alır."
+    },
+    {
+      "prompt": "Robot kolun kontrol dışı hareket etmesi durumunda servo motorların enerjisini anında kesmek için devreye ____ butonu bağlanmıştır.",
+      "answer": "acil stop",
+      "acceptableAnswers": ["acil stop", "Acil stop", "acil durdurma"],
+      "explanation": "Acil stop butonu yüksek akımlı servo güç hattını tek hamlede keser."
+    },
+    {
+      "prompt": "Öğret-Oynat yazılımında en fazla 50 noktanın her biri için 6 eksen açısını saklayan iki boyutlu dizi `int hafiza[____][6];` şeklinde tanımlanır.",
+      "answer": "50",
+      "acceptableAnswers": ["50", "maxAdim"],
+      "explanation": "`maxAdim = 50` satır (nokta) ve 6 sütun (6 servo motor) tutulur."
+    },
+    {
+      "prompt": "Artımlı joystick kontrolünde servoların mekanik limitlerini (10°–170°) aşmasını engellemek için kullanılan C/C++ fonksiyonu ____ fonksiyonudur.",
+      "answer": "constrain",
+      "acceptableAnswers": ["constrain", "constrain()"],
+      "explanation": "`constrain(pos, 10, 170)` değişkeni kesin olarak 10 ile 170 derece arasında sınırlar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "DOF1 / DOF2 / DOF3",
+      "right": "Taban Dönüşü, Omuz ve Dirsek (genel konumlandırma)"
+    },
+    {
+      "left": "DOF4 / DOF5",
+      "right": "Bilek Eğimi ve Bilek Dönüşü (hassas açı ve yön ayarı)"
+    },
+    {
+      "left": "MG996R + Lastik Kayış",
+      "right": "Ağır kol yükünü taşıyan omuz servosu ve titreşim dengeleyici"
+    },
+    {
+      "left": "PC817 Optokuplör (U1–U6)",
+      "right": "MCU PWM kontrol sinyallerini servo güç katından elektriksel izole eder"
+    },
+    {
+      "left": "Joystick 2 (D7) / Joystick 1 (D2)",
+      "right": "Öğrenme modunu açma-kapama / O anki 6 açıyı hafızaya kaydetme"
+    },
+    {
+      "left": "Joystick 3 (D8)",
+      "right": "Öğrenme modundan çıkıp `KayitOynat()` ile kayıtlı noktaları otonom gezme"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "5-DOF bir robot kolda bir vidayı sıkmak veya bir şişenin kapağını çevirmek gibi ucundaki tutucunun kendi ekseni etrafında dönmesini sağlayan eksen hangisidir?",
+      "options": [
+        "DOF1 (Taban Dönüşü)",
+        "DOF2 (Omuz)",
+        "DOF3 (Dirsek)",
+        "DOF5 (Bilek Dönüşü)"
+      ],
+      "correctIndex": 3,
+      "explanation": "DOF5 (Bilek Dönüşü), robotun en ucundaki tutucunun kendi ekseni etrafında dönmesini sağlar."
+    },
+    {
+      "question": "Robot kol kontrol kartı tasarımında servo motorlar için ayrı bir 5 V / 10 A kaynak ve 6 adet PC817 optokuplör kullanılmasının temel amacı nedir?",
+      "options": [
+        "Joystick buton sayısını azaltmak",
+        "Yüksek akım çeken servoların besleme çökmesi ve parazitinin mikrodenetleyiciyi etkilemesini/resetlemesini önlemek ve elektriksel izolasyon sağlamak",
+        "Servo motorların 360° kesintisiz dönmesini sağlamak",
+        "3B yazıcı baskı süresini kısaltmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "6 servo aynı anda kalkışta yüksek akım çeker; ayrılmış 5 V / 10 A besleme ve PC817 optokuplörler MCU kararlılığını ve güvenliğini korur."
+    },
+    {
+      "question": "MEB 8.4 temel joystick kodunda `hedefGovde = map(analogRead(A0), 0, 1023, 40, 140);` kullanıldığında, operatör elini yaylı joystickten çekerse robot kol nasıl davranır?",
+      "options": [
+        "Son bırakıldığı açıda sabit kalır",
+        "Yaylı joystick orta konuma (~512) döndüğü için robot kol da 90° orta konumuna geri döner",
+        "Hafızadaki kayıtlı görevleri oynatmaya başlar",
+        "Acil stop devreye girer"
+      ],
+      "correctIndex": 1,
+      "explanation": "Doğrudan `map()` eşlemesinde 512 analog değeri 90°'ye karşılık gelir; bu yüzden kolun bırakıldığı yerde kalması için artımlı `HizBelirle()` mantığı gerekir."
+    },
+    {
+      "question": "MEB 8.5 öğret-oynat kodunda `INPUT_PULLUP` olarak tanımlanan `pinKaydet` (D2) butonuna basıldığında `digitalRead(pinKaydet)` hangi değeri döndürür?",
+      "options": [
+        "HIGH",
+        "LOW",
+        "512",
+        "1023"
+      ],
+      "correctIndex": 1,
+      "explanation": "`INPUT_PULLUP` dahili çekme direnciyle pini boşta HIGH tutar; butona basıldığında pin GND'ye çekilerek `LOW` okunur."
+    },
+    {
+      "question": "MEB 8.5 yazılımında D13 dahili LED'inin (1) yanıp sönmesi, (2) anlık 150 ms yanıp sönmesi ve (3) sürekli yanık kalması sırasıyla hangi durumları bildirir?",
+      "options": [
+        "Oynatma — Hata — Öğrenme",
+        "Öğrenme modu aktif — Nokta hafızaya kaydedildi — Kayıtlı hareketler oynatılıyor",
+        "Batarya düşük — Acil stop — Bekleme",
+        "Sensör kalibrasyonu — Yazılım yükleme — Kapanma"
+      ],
+      "correctIndex": 1,
+      "explanation": "Öğrenme modunda LED yanıp söner, Joystick 1 ile nokta kaydedilince 150 ms anlık yanar, Joystick 3 ile oynatma boyunca sürekli yanık kalır."
+    },
+    {
+      "question": "MEB 8.5 `KayitOynat()` fonksiyonunda `int oynatmaHizi = 15;` değeri `30` yapılırsa robot kolun hareket hızı nasıl değişir?",
+      "options": [
+        "İki kat hızlanır",
+        "Yaklaşık yarı hızına düşerek daha yavaş ve sakin hareket eder",
+        "Hiç değişmez",
+        "Ters yönde oynamaya başlar"
+      ],
+      "correctIndex": 1,
+      "explanation": "`oynatmaHizi` değeri her 0,7°'lik adımdan sonra `delay(oynatmaHizi)` içinde bekleme süresi (ms) olarak kullanılır; büyüdükçe hareket yavaşlar."
+    },
+    {
+      "question": "Robot kolun 3D parçalarından tutucu mafsal kolları ve dişliler monte edilirken M3 fiberli somunlar nasıl sıkılmalıdır?",
+      "options": [
+        "Mafsallar hiç dönemeyecek kadar maksimum torkla sıkılmalıdır",
+        "Hareketi engellemeyecek dengeli sıkılıkta takılmalı ve mafsal kolları arasındaki boşluklar eşitlenmelidir",
+        "Somun kullanılmadan yalnız bantla tutturulmalıdır",
+        "Sadece taban vidasına takılıp tutucu boş bırakılmalıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aşırı sıkılan fiberli somun MG90S tutucu servosunu kilitler; aşırı gevşek bırakılan somun ise tutma hassasiyetini bozar."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Robot kola Öğret-Oynat (Teach-and-Playback) yöntemiyle iki cismi taşıma görevini öğretip otomatik çalıştırma adımlarını sıraya diziniz.",
+      "items": [
+        "Önce MCU beslemesini (9 V / 1 A) verip yazılımı doğrulamak, ardından 4,8–5 V / 10 A servo beslemesini kutup kontrolüyle açmak",
+        "Joystick 2 (D7) butonuna basarak öğrenme modunu aktifleştirmek (LED yanıp sönmeye başlar)",
+        "Joysticklerle robot kolun 6 eksenini ilk hedef konuma getirip Joystick 1 (D2) butonuyla hafızaya kaydetmek (LED anlık yanar)",
+        "Cismi kavrama, kaldırma, taşıma ve bırakma için gereken tüm ara noktaları aynı şekilde sırayla kaydetmek",
+        "Joystick 3 (D8) butonuna basarak öğrenme modundan çıkıp LED sürekli yanarken kayıtlı görevi otonom oynatmak"
+      ],
+      "explanation": "Güvenli enerjilendirme -> J2 Öğrenme -> J1 Nokta kayıtları -> J3 Otonom oynatma."
+    },
+    {
+      "prompt": "Robot kolun 6 servo motorunu tabandan uca doğru mekanik montaj sırasına diziniz.",
+      "items": [
+        "Gövdeye taban dönüşünü sağlayan 1. MG996R servo motorun monte edilmesi",
+        "Ana kol (Kol 1) ile yük dengeleyici lastik kayışın 2. MG996R omuz servosuna monte edilmesi",
+        "Dirsek eklemi (Kol 2) ile 3. MG996R servo motorun monte edilmesi",
+        "Bilek dönüşü (4. MG90S) ve bilek eğimi (5. MG90S, Kol 3) servolarının monte edilmesi",
+        "Tutucu gövdesi, mafsal dişlileri ve 6. MG90S tutucu servosunun monte edilip 60 cm uzatma kablolarının bağlanması"
+      ],
+      "explanation": "Taban (MG996R) -> Omuz (MG996R + kayış) -> Dirsek (MG996R) -> Bilek (2×MG90S) -> Tutucu (MG90S) sırası izlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Çoklu Eksen Hareketinde Mikrodenetleyicinin Sürekli Resetlenmesi ve Kolun Boşa Düşmesi",
+      "scenario": "Robot kol projesini bitiren bir öğrenci, 5 V / 10 A haricî güç kaynağı yerine 5 V / 1 A'lik bir telefon şarj adaptörü kullanmış ve hem mikrodenetleyiciyi hem de 6 servo motoru aynı adaptöre paralel bağlamıştır. Tek bir küçük bilek servosu hareket ederken sistem çalışmakta, ancak omuz ve dirsek MG996R servoları birlikte hareket ettirildiğinde kol aniden titreyip düşmekte ve mikrodenetleyici yeniden başlamaktadır.",
+      "question": "Bu arızanın kesin nedeni nedir ve MEB 8.3 donanım tasarımına göre nasıl giderilmelidir?",
+      "options": [
+        "3 adet MG996R ve 3 adet MG90S birlikte yük altında 1 A'in çok üzerinde akım çektiğinden 5 V besleme gerilimi çökmekte ve MCU resetlenmektedir; servolar için ayrı en az 5 V / 10 A güç kaynağı, MCU için ayrı 9 V / 1 A kaynak kullanılmalı ve sinyaller PC817 optokuplörlerle izole edilmelidir.",
+        "Yazılımdaki `delay(20)` değeri `delay(1)` yapılmalıdır.",
+        "PC817 optokuplörlerin tamamı sökülüp kısa devre edilmelidir.",
+        "Omuz servosundaki lastik kayış kesilip çıkarılmalıdır."
+      ],
+      "correctIndex": 0,
+      "explanation": "Yüksek torklu MG996R servolar yük altında tek başına 1,5–2,5 A tepe akım çekebilir. 1 A'lik ortak adaptör gerilim çökmesine (brown-out) yol açar; ayrı 5 V / 10 A servo kaynağı ve 9 V / 1 A MCU beslemesi şarttır."
+    },
+    {
+      "title": "Joystick Bırakıldığında Tutucunun Taşıdığı Cismi Düşürmesi",
+      "scenario": "Temel hareket kodunu (`map(analogRead(A4), 0, 1023, 40, 140)`) yükleyen bir öğrenci, joysticki iterek tutucuyla küçük bir küpü kavramış ancak diğer eksenleri ayarlamak için elini tutucu joystickinden çektiği anda tutucu hemen 90° orta konumuna açılıp küpü masaya düşürmüştür.",
+      "question": "Tutucunun joystick bırakıldığında açılmasını önlemek için yazılımda nasıl bir yaklaşım uygulanmalıdır?",
+      "options": [
+        "Tutucu servosu sökülüp küp kola bantlanmalıdır.",
+        "Doğrudan `map()` yerine MEB 8.5'teki gibi ölü bölgeli (470–550) artımlı `HizBelirle()` mantığı kullanılmalıdır; böylece joystick orta konuma döndüğünde hız `0` olur ve tutucu kavradığı açıda sabit kalır.",
+        "Joystick modülünün geri dönüş yayları penseyle kesilmelidir.",
+        "Servo besleme voltajı 5 V'tan 9 V'a çıkarılmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Artımlı kontrol (`posT += HizBelirle(A4)` + `constrain(posT, 10, 170)`) sayesinde joystick merkez ölü bölgesindeyken (470–550) `HizBelirle` 0 döndürür ve tutucu son konumunu korur."
+    }
+  ]
+}

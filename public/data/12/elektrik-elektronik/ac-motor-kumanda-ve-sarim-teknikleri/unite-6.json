@@ -1,0 +1,567 @@
+{
+  "id": "12-elektrik-elektronik-ac-motor-kumanda-ve-sarim-teknikleri-u6",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "AC Motor Kumanda ve Sarım Teknikleri",
+  "subjectSlug": "ac-motor-kumanda-ve-sarim-teknikleri",
+  "unitNumber": 6,
+  "title": "Kolektörsüz Motor Montajı",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "AC Motor Kumanda ve Sarım Teknikleri 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/AC MOTOR KUMANDA VE SARIM TEKNİKLERİ_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "167-196",
+    "chapter": "6. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Bobin Bağlantıları ve Klemens Kutusu Düzeni (Yıldız - Üçgen)",
+      "coreIdea": "Üç fazlı asenkron motor sargıları klemens kutusu içinde pirinç veya demir köprülerle yıldız (Y) ya da üçgen (Δ) olarak bağlanır; üçgen bağlantıda kısa devreyi önlemek için çıkış uçları bir basamak yana kaydırılır.",
+      "detailedExplanation": "Üç fazlı asenkron motorlarda statora yerleştirilen üç ayrı faz sargısının giriş uçları U1-V1-W1 (eski gösterimle U-V-W), çıkış uçları ise klemens tablosu üzerinde W2-U2-V2 (eski gösterimle Z-X-Y) sırasında düzenlenir. Bu kaydırılmış dizilimin temel nedeni üçgen (Δ) bağlantıda köprülerin dikey olarak karşılıklı bağlandığında aynı faz sargısını kısa devre etmesini engellemektir. Yıldız (Y) bağlantıda tüm sargı çıkış uçları (W2, U2, V2) yatay köprülerle birleştirilerek tek bir yıldız noktası oluşturulur ve giriş uçlarına (U1, V1, W1) üç faz şebeke gerilimi uygulanır; bu durumda her bir faz sargısı hat geriliminin 1/√3 katı (U_f = U_L / √3) kadar gerilim alır. Üçgen (Δ) bağlantıda ise köprüler dikey yerleştirilerek U1-W2, V1-U2 ve W1-V2 uçları birleştirilir; böylece her faz sargısı doğrudan hat gerilimine (U_f = U_L) maruz kalır. Sonuç olarak üçgen bağlantıda motorun çektiği hat akımı ve ürettiği dönme momenti yıldız bağlantıya göre 3 kat fazladır (I_Δ = 3 · I_Y ve M_Δ = 3 · M_Y). Motorun yıldız mı yoksa üçgen mi bağlanacağına daima şebeke gerilimi ile motor etiketindeki anma gerilim değerleri karşılaştırılarak karar verilir. Klemens montajında iletken uçlarına mutlaka uygun kesitte yüksük veya kablo pabucu sıkılmalı, somun ve vidalar gevşeklik kalmayacak biçimde torklu sıkılmalıdır.",
+      "bulletPoints": [
+        "Klemens üst sırasında giriş uçları U1-V1-W1 (U-V-W), alt sırasında yana kaydırılmış çıkış uçları W2-U2-V2 (Z-X-Y) bulunur.",
+        "Yıldız (Y) bağlantıda köprüler yatay takılarak W2-U2-V2 uçları kısa devre edilir; sargı gerilimi U_f = U_L / √3 olur.",
+        "Üçgen (Δ) bağlantıda köprüler dikey takılarak U1-W2, V1-U2, W1-V2 birleştirilir; sargı gerilimi U_f = U_L olur.",
+        "Üçgen bağlantıda motorun hat akımı ve kalkış/dönme momenti, yıldız bağlantıya kıyasla 3 kat büyüktür.",
+        "Klemens köprüleri pirinç veya demirden üretilir; iletken bağlantıları yüksük, pabuç ve uygun pens ile sıkıca yapılır."
+      ],
+      "examTip": "Klemens tablosundaki çıkış sırasını 'W2-U2-V2 (Z-X-Y)' şeklinde kodla; üçgen bağlantının akım ve momentinin yıldızın 3 katı olduğunu (I_Δ = 3·I_Y, M_Δ = 3·M_Y) mutlaka hatırla.",
+      "commonMistakes": [
+        "Çıkış uçlarını kaydırmadan U1 karşısına U2 yerleştirip dikey üçgen köprüsü takarak sargıyı kısa devre etmek.",
+        "Etiketi Δ230V / Y380V olan bir motoru 380 V şebekede üçgen bağlayarak sargıların aşırı gerilimden yanmasına yol açmak.",
+        "Çok telli kabloları yüksük veya pabuç kullanmadan doğrudan klemens vidasının altına sıkıp temas direnci ve ısınma oluşturmak."
+      ],
+      "realWorldExample": "Etiketinde Δ230 V / Y380 V yazan 2,2 kW'lık bir atölye motoru, 380 V üç fazlı şebekede her sargının 230 V alabilmesi için klemens kutusunda yatay köprülerle yıldız (Y) bağlanır; aynı motor 380 V'ta üçgen bağlanırsa sargılara 380 V binerek yalıtım kısa sürede yanar.",
+      "textDiagram": "  YILDIZ (Y) BAĞLANTI               ÜÇGEN (Δ) BAĞLANTI\n   W2 ==== U2 ==== V2                W2     U2     V2\n    (yatay köprü)                     |      |      |   (dikey köprüler)\n   U1      V1      W1                U1     V1     W1\n    |       |       |                 |      |      |\n   L1      L2      L3                L1     L2     L3\n  U_f = U_L / √3                    U_f = U_L\n  I_Y, M_Y (referans)               I_Δ = 3·I_Y, M_Δ = 3·M_Y"
+    },
+    {
+      "heading": "Motor İzolasyonu, Bozulma Etkenleri ve Yalıtım Sınıfları",
+      "coreIdea": "Motor sargı izolasyonu iletkenleri elektriksel ve mekanik olarak korur; yalıtkanın dayanabileceği maksimum sıcaklık IEC ve NEMA standartlarına göre Y, A, E, B, F, H ve C sınıflarıyla belirlenir.",
+      "detailedExplanation": "Elektrik motorlarının güvenli ve uzun ömürlü çalışabilmesi için sargı izolasyonunun kusursuz olması gerekir. İzolasyonda meydana gelen en küçük bir hata sargıların aşırı ısınmasına, kısmi deşarjlara ve motor ömrünün hızla azalmasına neden olur. İyi bir motor izolasyonu; neme ve yağa karşı direnç göstermeli, iletkenleri birbirine kuvvetle bağlamalı, yüksek ısıya dayanmalı, mekanik sarsıntı ile merkezkaç kuvvetine dirençli olmalı, sargı içindeki hava boşluklarını dışarı atmalı, elektriksel direnci artırmalı ve pürüzsüz, düzgün bir yüzey oluşturmalıdır. Çalışma sırasında izolasyon malzemeleri dört temel olumsuz etkiye maruz kalır: Mekanik etki (titreşim, ısınma-soğumada genleşme/büzülme, merkezkaç kuvveti), Termal etki (uzun süreli yüksek sıcaklık), Kimyasal etki (toz, nem, tuz, yağ, asit ve çözücüler) ve Elektriksel etki (ark oluşumu, voltaj dayanımının düşmesi, dielektrik kaybı ve yüzeyde kaçak akım eğilimi). Uluslararası Elektroteknik Komisyonu (IEC) ve Ulusal Elektrik Üreticileri Derneği (NEMA), yalıtkan malzemeleri dayanabildikleri maksimum sıcaklığa göre sınıflandırır. Standart 40 °C ortam sıcaklığı temel alındığında yaygın yalıtım sınıfları şunlardır: Y (90 °C), A (105 °C, kızgın nokta +5 °C), E (120 °C, +5 °C), B (130 °C, +10 °C), F (155 °C, +15 °C), H (180 °C, +15 °C) ve C (180 °C üzeri).",
+      "bulletPoints": [
+        "İyi bir izolasyon nemi ve yağı iter, sargı içindeki havayı atar, iletkenleri mekanik titreşime karşı tek parça hâlinde bağlar ve pürüzsüz yüzey sağlar.",
+        "İzolasyona etki eden dört temel zorlanma: mekanik, termal, kimyasal (nem, toz, tuz, yağ) ve elektriksel (ark, dielektrik kaybı) etkilerdir.",
+        "Yalıtım sınıfları ve maksimum sıcaklıkları: Y = 90 °C, A = 105 °C, E = 120 °C, B = 130 °C, F = 155 °C, H = 180 °C, C > 180 °C.",
+        "IEC ve NEMA standartlarında ortam sıcaklığı 40 °C kabul edilir; kızgın nokta sınırı A ve E'de 5 °C, B'de 10 °C, F ve H'de 15 °C'dir.",
+        "Sıcaklık bir kimyasal etki değil, termal etkidir; dielektrik kaybı ise yalıtkan içinde ısıya dönüşen elektriksel enerji kaybıdır."
+      ],
+      "examTip": "Yalıtım sınıflarını sırasıyla 'Y-A-E-B-F-H-C' (90 - 105 - 120 - 130 - 155 - 180 - >180 °C) şeklinde ezberle. Sınavlarda 'kimyasal etki olmayan hangisidir?' sorusunun cevabı genellikle 'sıcaklık (termal etki)' olur.",
+      "commonMistakes": [
+        "Sıcaklığı kimyasal etki grubuna dahil etmek (sıcaklık termal etkidir; nem, toz, tuz ve yağ kimyasal etkidir).",
+        "İzolasyon yüzeyinin pürüzlü olmasının daha iyi tutunma sağladığını sanmak (iyi izolasyon düz, çatlak ve pürüzsüz yüzey oluşturur).",
+        "B (130 °C) ve F (155 °C) yalıtım sınıflarının sıcaklık sınırlarını birbiriyle karıştırmak."
+      ],
+      "realWorldExample": "Endüstriyel pompa motorlarının etiketinde sıkça görülen 'I.CL.F' ibaresi, motor sargılarında F sınıfı yalıtım kullanıldığını ve sargıların 40 °C ortam sıcaklığında maksimum 155 °C sıcaklığa kadar güvenle çalışabileceğini ifade eder.",
+      "textDiagram": "  IEC / NEMA YALITIM SINIFLARI (Ortam Sıcaklığı: 40 °C)\n  +-------+--------+-------------+---------------------+\n  | Sınıf | Max °C | Kızgın Nok. | Tipik Kullanım      |\n  +-------+--------+-------------+---------------------+\n  |   Y   |   90   |      -      | Emdirilmemiş pamuk  |\n  |   A   |  105   |    +5 °C    | Yağlı kağıt/pamuk   |\n  |   E   |  120   |    +5 °C    | Sentetik emaye      |\n  |   B   |  130   |   +10 °C    | Mika, cam elyafı    |\n  |   F   |  155   |   +15 °C    | Epoksi/alkid reçine |\n  |   H   |  180   |   +15 °C    | Silikon, poliimid   |\n  |   C   |  >180  |      -      | Seramik, porselen   |\n  +-------+--------+-------------+---------------------+"
+    },
+    {
+      "heading": "İzolasyon Verniği Çeşitleri ve Uygulama Yöntemleri",
+      "coreIdea": "Motor sargı vernikleri hava kurumalı yüzey vernikleri ve fırında kurutulan emprenye vernikleri olarak ikiye ayrılır; uygulama fırça, pistole, basit daldırma veya vakumla emdirme yöntemleriyle yapılır.",
+      "detailedExplanation": "Stator sarımı tamamlanan motorlarda iletkenlerin mekanik mukavemetini ve elektriksel yalıtımını yükseltmek için izolasyon vernikleri uygulanır. Vernikler kuruma mekanizmasına göre iki ana gruba ayrılır: (1) Hava Kurumalı Yüzey İzolasyon Vernikleri son kat olarak fırça, rulo veya pistole tabancasıyla uygulanır ve çatlak içermeyen düz bir koruyucu tabaka oluşturur. Bu grupta tamir işlerinde kullanılan alkollü tip (~4 saat), nemli ortamlara uygun bitümlü tip (~3 saat), tropikal olmayan yerler için yağ modifiye fenolik (~3 saat), sessiz çalışma ve yüksek mekanik mukavemet için alkid rezinli (~3 saat), kimyasal ve yüksek ısıya dayanıklı epoksi reçineli (~3 saat), dip bölgelerde bile kütle olarak anında sertleşen poliüretan rezinli (~3 saat) vernikler ile fırın gerektirmeyen nihai kırmızı boya (~4 saat) yer alır. (2) Emprenye İzolasyon Vernikleri ise fırında ısı ile kurutulur (ör. açık bobinler ve büyük trafolarda oleoresinous tip, ucuz ve nem direnci yüksek ziftli bitümlü tip; fırın kurumalı epoksi izolak 140 °C'de 3 saat, alkid-amino asit izolasyon boyası 120 °C'de 3 saat). Emprenye yönteminde sargılara önce ön ısıtma yapılarak nem uzaklaştırılır, verniğin yayılması kolaylaştırılır ve kurumanın içten dışa doğru gerçekleşmesi sağlanır. İnce telli ve dar boşluklu sargılarda vakum ile emdirme (emprenye), standart bobinlerde basit daldırma, büyük makinelerde ise sarım sırasında kat kat fırçalama ve ardından fırınlama uygulanır.",
+      "bulletPoints": [
+        "Hava kurumalı vernikler (alkollü, bitümlü, fenolik, alkid, epoksi, poliüretan, nihai kırmızı boya) son kat yüzey koruması için fırça veya pistole ile uygulanır.",
+        "Poliüretan rezinli vernikler yağa, çözücülere ve kimyasallara çok dayanıklıdır; sarım diplerinde bile kütle hâlinde sertleşir.",
+        "Emprenye (fırın kurumalı) verniklerde ön ısıtma; nemi atar, verniğin sargı içine nüfuzunu artırır ve kurumanın içten dışa olmasını sağlar.",
+        "Vakum ile emdirme (emprenye) yöntemi özellikle boşluğu az olan ince telli sargılarda hava kabarcıklarını yok etmek için tercih edilir.",
+        "Fırın kurumalı epoksi izolak 140 °C'de 3 saatte, fırın kurumalı izolasyon boyası ve alkid-sentetik epoksi izolak 120 °C'de 3 saatte kürlenir."
+      ],
+      "examTip": "Emprenye verniklemede 'ön ısıtma neden yapılır?' sorusunun üç kilit cevabını unutma: (1) Nemi gidermek, (2) Vernik yayılımını kolaylaştırmak, (3) İçten dışa kurumayı sağlamak.",
+      "commonMistakes": [
+        "Ön ısıtma yapmadan kalın ve sıkı sargıyı soğuk verniğe daldırıp iç kısımda nem ve hava boşluğu hapsetmek.",
+        "Yağ ve çözücü bulunan ortamlarda çalışan motorlarda alkollü veya bitümlü vernik seçmek (bu iki tip yağa dayanıksızdır; poliüretan veya epoksi seçilmelidir).",
+        "Nihai kırmızı boyayı fırınlamaya sokmaya çalışmak (fırınlama gerektirmez, havada ~4 saatte kurur)."
+      ],
+      "realWorldExample": "Atölyede yeniden sarılan 1,5 kW'lık bir üç fazlı stator, neminin atılması için önce 100 °C'de ön ısıtmaya alınır, ardından daldırma tankında emprenye verniği emdirilir, süzüldükten sonra 120-140 °C fırında 3 saat kurutularak sargılar tek blok hâline getirilir.",
+      "textDiagram": "  EMPRENYE (DALDIRMA / VAKUM) VERNİKLEME AKIŞI\n  [1. Ön Isıtma] ---> [2. Vernik Tankına Daldırma / Vakum]\n   (nem atılır,          (sargı boşlukları tamamen dolar)\n    içten dışa                                |\n    kuruma)                                   v\n  [4. Fırında Kurutma] <--- [3. Tanktan Çıkarma ve Süzme]\n   (120-140 °C, ~3 saat)      (fazla vernik akıtılır)"
+    },
+    {
+      "heading": "Motor Testi: Avometre ve Toprak Ölçüm Cihazı (İzolasyon) Kontrolleri",
+      "coreIdea": "Montaj öncesi ve arıza tespitinde motor sargılarının sağlamlığı avometre (ohm kademesi) ile, sargılar arası ve gövdeye karşı yalıtkanlığı ise toprak/izolasyon ölçüm cihazıyla (meger) test edilir.",
+      "detailedExplanation": "Kolektörsüz bir asenkron motorun elektriksel ve mekanik olarak sağlamlığından emin olmadan enerji verilmemelidir. Motor testinde iki temel ölçü aleti kullanılır: Avometre ve toprak (izolasyon) ölçüm cihazı. Üç fazlı motorun avometre ile ölçümünde önce ölçü aleti ohm (Ω) kademesine alınır, motor klemens kutusu açılır ve bağlantı köprüleri mutlaka çıkarılır. Ardından aynı faz sargısına ait uç çiftleri (U1-U2, V1-V2, W1-W2 / aynı renkli kablolar) sırasıyla ölçülür. Üç fazın omik direnç değerleri birbirine eşit veya çok yakınsa faz sargıları sağlamdır; değerler arasında belirgin fark varsa kısa devre, sonsuz (OL) çıkıyorsa sargıda kopukluk vardır. Bir fazlı motorlarda ise farklı olarak ana sargı ile yardımcı sargı ayrı ayrı ölçülür; kesit ve sipir sayıları farklı olduğundan iki sargının direnç değerlerinin birbirinden farklı (yardımcı sargı direnci genellikle daha yüksek) çıkması motorun sağlam olduğunu gösterir. İkinci aşamada toprak/izolasyon ölçüm cihazı ile önce farklı faz sargıları arasında, sonra her bir sargı ile motorun metal gövdesi (toprak) arasında yalıtım ölçümü yapılır; her iki kontrolde de çok yüksek direnç (sonsuz direnç) okunması izolasyon kaçağı olmadığını kanıtlar. Son olarak rulmanlar ve mil elle/gözle kontrol edilir, yağ durumu incelenir, arızalı parça değiştirildikten sonra enerji verilerek yüksüz ve yüklü çalışma ile bobin gerilimleri kontrol edilir.",
+      "bulletPoints": [
+        "Avometre ile direnç ölçümüne başlamadan önce motor enerjisi kesilir, klemens kutusu açılır ve bağlantı köprüleri mutlaka sökülür.",
+        "3 fazlı sağlam motorda üç faz sargısının (U-X, V-Y, W-Z) omik direnç değerleri birbirine eşit veya çok yakın olmalıdır.",
+        "1 fazlı sağlam motorda ana sargı ve yardımcı sargı ayrı ayrı ölçülür; iki sargının direnç değerleri birbirinden farklıdır.",
+        "Toprak/izolasyon ölçüm cihazıyla sargılar arası ve sargı-gövde arası ölçümde yüksek (sonsuz) direnç okunması kaçağın olmadığını gösterir.",
+        "Elektriksel testlere ek olarak rulman boşluğu, mil sürtünmesi ve yağlama durumu mekanik olarak kontrol edilir."
+      ],
+      "examTip": "3 fazlı motorda sargı dirençleri EŞİT/YAKIN, 1 fazlı motorda (ana-yardımcı) sargı dirençleri FARKLI, izolasyon/gövde testinde ise direnç SONSUZ (çok yüksek) olmalıdır.",
+      "commonMistakes": [
+        "Klemens köprülerini sökmeden faz dirençlerini ölçmeye çalışarak paralel sargılar yüzünden hatalı direnç okumak.",
+        "Sargı-gövde ölçümünü boyalı gövde yüzeyinden yapıp boyanın yalıtkanlığı yüzünden var olan gövde kaçağını fark edememek (topraklama vidası veya boyasız metal kısım kullanılmalıdır).",
+        "Bir fazlı motorda ana ve yardımcı sargının farklı direnç göstermesini arıza sanmak."
+      ],
+      "realWorldExample": "Arızalı olarak atölyeye gelen 3 fazlı bir motorda köprüler sökülüp avometreyle ölçüldüğünde U1-U2 = 4,2 Ω, V1-V2 = 4,3 Ω, W1-W2 = 1,1 Ω bulunursa W fazında sipirler arası kısa devre olduğu; W1 ile gövde arasında 0,5 kΩ okunursa gövdeye yalıtım kaçağı bulunduğu kesinleşir.",
+      "textDiagram": "  MOTOR TEST SIRALAMASI\n  [Köprüleri Sök] --> [Avometre (Ω): Faz Sargıları]\n                         |-- 3 Faz: R_U ≈ R_V ≈ R_W (Sağlam)\n                         +-- 1 Faz: R_ana ≠ R_yardımcı (Sağlam)\n                               |\n                               v\n  [Mekanik/Rulman Kontrol] <-- [Toprak/İzolasyon Ölçüm Cihazı]\n   (elle dönüş, yağ)              |-- Sargılar arası = ∞ Ω\n                                  +-- Sargı - Gövde  = ∞ Ω"
+    },
+    {
+      "heading": "Kolektörsüz Motorun Parçaları ve Montaj Sırası",
+      "coreIdea": "Motor montajı söküm işleminin tam tersi sırada yapılır; kapak ve parçaların yerine oturtulmasında stator ve gövdeye zarar vermemek için yalnızca plastik çekiç veya tokmak kullanılır.",
+      "detailedExplanation": "Sarım, bandajlama, vernikleme ve klemens bağlantısı tamamlanan kolektörsüz bir asenkron motorun mekanik birleştirilmesi (montajı), söküm sırasında izlenen sıranın tam tersi olarak gerçekleştirilir. Söküm esnasında kapakların gövdeye göre konumları işaretlenmeli ve parçaların sırası not alınmalıdır. Kolektörsüz bir asenkron motorun 12 temel parçası şunlardır: (1) Pervane kapağı, (2) Pervane, (3) Ara/arka kapak, (4) Etiket, (5) Klemens kutusu, (6) Stator sargıları, (7) Gövde, (8) Gövde ayağı, (9) Rotor, (10) Ön ve arka rulmanlar, (11) Rotor mili ve (12) Ön kapak. Montaja geçilirken önce stator iç yüzeyindeki fazla vernik artıkları temizlenir ve klemens bağlantıları uygun şekilde (Y veya Δ) tamamlanır. Ardından stator sargı başlarına ve oluk yalıtkanlarına çarptırmadan, kontrollü biçimde ön ve arka rulmanları takılı hâldeki rotor gövde içine yerleştirilir. Daha sonra ön ve arka gövde kapakları takılır; kapakların yatağına tam oturması için kesinlikle metal çekiç değil, plastik çekiç veya tokmak ile dengeli ve hafif vuruşlar yapılır. Kapak cıvataları çapraz sırada sıkıldıktan sonra rotor milinin elle rahat ve sürtünmesiz döndüğü kontrol edilir. Son aşamada soğutma pervanesi, pervane koruma kapağı ve gövde ayağı sallanmayacak biçimde monte edilir.",
+      "bulletPoints": [
+        "Motor montajı daima söküm işleminin tam tersi sırasıyla ve kontrollü biçimde yapılır.",
+        "Parçaları ve kapakları yerine oturtmak için yalnızca plastik çekiç veya tokmak kullanılır; metal çekiç döküm gövdeyi çatlatır ve parçalara zarar verir.",
+        "Rotor, ön ve arka rulmanlarla birlikte stator sargılarına sürtmeden ve çarptırmadan gövdeye geçirilir.",
+        "Sırasıyla: Klemens bağlantısı -> Rotor ve rulmanlar -> Ön/arka kapaklar -> Pervane -> Pervane kapağı -> Gövde ayağı montajı yapılır.",
+        "Kapaklar sıkıldıktan sonra rotor milinin elle rahatça dönüp dönmediği kontrol edilmeden enerji verilmez."
+      ],
+      "examTip": "Sınavlarda montajda hangi el aletinin kullanılmayacağı sık sorulur: 'Metal çekiç kullanılmaz, plastik çekiç/tokmak kullanılır.' Ayrıca karteksin bir motor parçası değil, teknik bilgi kartı olduğunu unutma.",
+      "commonMistakes": [
+        "Alüminyum veya dökme demir motor kapaklarına metal çekiçle vurarak kapak flanşını kırmak ya da rulman yatağını bozmak.",
+        "Rotoru statora sokarken ağırlığını sargı başlarına bindirip emaye yalıtımı zedelemek.",
+        "Kapak cıvatalarını çapraz sıkmayarak kapağın eğri oturmasına ve rotorun statora sürtüp sıkışmasına neden olmak."
+      ],
+      "realWorldExample": "Yeni rulman takılmış bir 4 kW pompa motorunun arka kapağı çapraz sıkılmadığı için rotor mili elle çevrildiğinde kasma yapmıştır; cıvatalar gevşetilip plastik tokmakla dengeli oturtulduğunda mil serbestçe dönmüştür.",
+      "textDiagram": "  KOLEKTÖRSÜZ ASENKRON MOTOR MONTAJ DİZİLİMİ (Soldan Sağa)\n  [Pervane ]-[Pervane]-[Arka ]-[  Gövde + Stator Sargıları  ]-[ Ön  ]\n  [ Kapağı ]           [Kapak]   [Klemens Kutusu / Etiket]    [Kapak]\n                          |      [Arka Rulman + Rotor + Ön R.]   |\n                          +============= Rotor Mili =============+--> Mil Ucu\n                                      [Gövde Ayağı]\n  Montaj Sırası: Klemens -> Rotor+Rulman -> Kapaklar (Plastik Tokmak) -> Pervane -> Pervane Kapağı"
+    },
+    {
+      "heading": "Motorun Son Kontrolleri: Akım, Gerilim, Güç ve cosφ Ölçümleri",
+      "coreIdea": "Montajı biten üç fazlı dengeli motorun son kontrolünde faz akımı, gerilim, aktif güç ve güç katsayısı (cosφ) ölçülür; kalkış akımının normale inmesi ve akımların etiket değeriyle uyumu doğrulanır.",
+      "detailedExplanation": "Montajı tamamlanan motorun işletmeye alınmadan önceki son kontrolleri, elektriksel performansının ve dengesinin etiket değerleriyle uyumlu olduğunu doğrulamayı amaçlar. Üç fazlı dengeli yüklü bir motorda tek bir fazın gerilimi (U_f), akımı (I_f) ve güç katsayısı (cosφ) ölçülerek bir fazın aktif gücü P_f = U_f · I_f · cosφ formülüyle hesaplanır; toplam üç fazlı aktif güç ise P = 3 · P_f = 3 · U_f · I_f · cosφ (hat değerleriyle P = √3 · U_L · I_L · cosφ) olarak bulunur. Alternatif akım devrelerinde akım ile gerilim arasındaki faz açısı φ, bu açının kosinüsü ise 0 ile 1 arasında değer alan güç katsayısı (cosφ) olarak adlandırılır. Akım ve gerilim aynı fazda ise yük omiktir (cosφ = 1); açı farkı varsa yük endüktif (asenkron motorlarda geri fazlı) veya kapasitiftir. Güç katsayısı doğrudan Cosφ metre ile ölçülebilir; bu cihaz yoksa ampermetre, voltmetre ve wattmetre birlikte bağlanarak cosφ = P_f / (U_f · I_f) eşitliğinden hesaplanır. Üç fazlı kontrolde her bir faza seri ampermetre ve fazlar arasına paralel voltmetre bağlanır. Motora enerji verildiğinde ilk kalkış anında normalden yüksek bir kalkış (demeraj) akımı çekilir ve motor anma devrine ulaştığında akım normal çalışma seviyesine iner. Üç fazın çektiği akımlar birbirine eşit ve motor etiketindeki anma akım sınırları içindeyse motor kullanıma hazırdır.",
+      "bulletPoints": [
+        "Bir fazın aktif gücü P_f = U_f · I_f · cosφ; dengeli üç fazlı motorun toplam gücü P = 3 · P_f = √3 · U_L · I_L · cosφ formülüyle hesaplanır.",
+        "Güç katsayısı (cosφ) 0 ile 1 arasında değer alır; akım ile gerilim arasındaki faz farkı açısının kosinüsüdür.",
+        "Cosφ metre bulunmadığında ampermetre, voltmetre ve wattmetre bağlantısıyla güç ve güç katsayısı ölçülebilir.",
+        "Motor enerji aldığı ilk anda yüksek kalkış akımı çeker, devrini alınca akım normal seviyesine düşer.",
+        "Üç fazın akımları birbirine eşitse ve normal çalışma akımı etiket değerini aşmıyorsa son kontrol başarıyla tamamlanır."
+      ],
+      "examTip": "Motora enerji verildiğinde ilk anda DÜŞÜK değil, YÜKSEK kalkış akımı çektiğini unutma. Ayrıca Cosφ metre yoksa hangi 3 ölçü aletinin kullanıldığını (ampermetre, voltmetre, wattmetre) ezberle.",
+      "commonMistakes": [
+        "İlk kalkış anındaki yüksek akımı sargı arızası sanıp motorun devirlenmesini beklemeden hatalı teşhis koymak.",
+        "3 fazlı toplam gücü bulurken P_f = U_f · I_f · cosφ sonucunu 3 ile çarpmayı unutmak veya hat gerilimi ile faz akımını karıştırmak.",
+        "Ampermetreyi fazlar arasına paralel, voltmetreyi faza seri bağlayarak ölçüm devresinde kısa devre oluşturmak."
+      ],
+      "realWorldExample": "Yeni sarılmış 2,2 kW, 380 V yıldız bağlı bir motor son kontrolde 380 V (faz gerilimi 220 V) ile çalıştırıldığında ilk anda 24 A civarında kalkış akımı çekmiş, 1-2 saniye içinde yüksüz akım üç fazda da dengeli 1,8 A'ya ve tam yükte etiket değeri olan 5,0 A'ya oturmuştur.",
+      "textDiagram": "  3 FAZLI MOTOR SON KONTROL ÖLÇÜM DEVRESİ\n  L1 ----( A1 )----+-----------------> U1\n                   |   [ V ]           |\n  L2 ----( A2 )----+---+---( W )-----> V1   [ 3~ MOTOR ]\n                       |   [cosφ]      |\n  L3 ----( A3 )--------+-------------> W1\n\n  P_f = U_f · I_f · cosφ     |   P_toplam = 3 · P_f = √3 · U_L · I_L · cosφ\n  Kalkış anı: I_kalkış (yüksek) ---> Normal çalışma: I_L1 ≈ I_L2 ≈ I_L3 <= I_etiket"
+    },
+    {
+      "heading": "Motor Karteksi Hazırlama ve Motor Etiketinin Okunması",
+      "coreIdea": "Motor karteksi, arızalı bir motorun söküm öncesi tüm müşteri, etiket, nüve ve bobin verilerini kaydeden teknik bilgi kartıdır; motor etiketi ise makinenin elektriksel ve mekanik standart değerlerini içerir.",
+      "detailedExplanation": "Bakım veya yeniden sarım için atölyeye alınan bir motorun sargıları sökülmeden önce tüm teknik verilerinin ve şemalarının işlendiği bilgi kartına motor karteksi denir (günümüzde dijital ortamda da tutulmaktadır). Motor karteksinin ön yüzü dört ana bölümden oluşur: (1) Müşteri bilgileri (ad soyad, adres, telefon, teslim alınma/edilme tarihleri, arıza açıklaması), (2) Makine bilgileri (etiketten alınan marka, model-tip, seri no, akım/gerilim, çalışma şekli, devir sayısı, dönüş yönü, kutup sayısı), (3) Manyetik nüve bilgileri (kumpas ile ölçülen çap ve uzunluk, oluk sayısı, oluk şekli çizimi, yalıtkan malzeme cinsi ve ölçüleri) ve (4) Bobin bilgileri (tel cinsi, mikrometre ile ölçülen tel kalınlığı, oluk adımı, bobin sayısı, spir sayısı, sarım yönü, sarım tipi [el/yarım/tam/özel] ve bir oluktaki bobin kenarı sayısı). Karteksin arka yüzüne sarım şeması ve sarım sayısı notları işlenir. Motor etiketinde ise 1 fazlı motorlar için TS 4239, 3 fazlı motorlar için TS 3067 standardı esas alınır. Etiket üzerindeki tipik kodlar: 1~/3~ (faz sayısı), VM90L-2 (gövde 90L, 2 kutup), S1 (sürekli çalışma), IM B3 (ayaklı normal kapaklı yapı), IP55 (toz birikimine ve fışkıran suya korumalı), I.CL.F (F yalıtım sınıfı), EFF2 (verimlilik sınıfı), V (Δ230/Y380 V), Hz (50/60 Hz), A (anma hat akımı), kW (anma gücü), cosφ (güç katsayısı), 1/min (devir hızı), 1 fazlıda Cap (daimi ve kalkış kondansatörü µF) ve Seri No (ilk 6 basamak seri no, 7-10. basamaklar üretim yılı). Yeni motor etiketlerinde karekod da yer alır.",
+      "bulletPoints": [
+        "Motor karteksi; müşteri, makine (etiket), manyetik nüve (kumpasla çap/uzunluk) ve bobin (mikrometreyle tel kalınlığı, adım, spir) bölümlerinden oluşur.",
+        "1 fazlı kondansatörlü asenkron motorlar TS 4239, 3 fazlı asenkron motorlar TS 3067 standardına göre etiketlenir.",
+        "S1 sürekli çalışmayı, IM B3 ayaklı yapı biçimini, IP55 toza ve fışkıran suya korumayı, I.CL.F ise F sınıfı (155 °C) yalıtımı belirtir.",
+        "Seri numarasının ilk 6 basamağı motor seri numarasını, 7-8-9-10. basamakları ise üretim yılını gösterir.",
+        "1 fazlı motor etiketinde daimi devre kondansatörü (ör. 30 µF 400 V) ve kalkış kondansatörü (ör. 189-227 µF 250 V) değerleri yer alır."
+      ],
+      "examTip": "Etiket kodlarını eşleştirerek öğren: S1 = Sürekli çalışma, IM B3 = Ayaklı gövde, IP55 = Toz + fışkıran su koruması, I.CL.F = F yalıtım sınıfı, EFF2 = Verimlilik sınıfı. Nüve KUMPAS ile, tel çapı MİKROMETRE ile ölçülür.",
+      "commonMistakes": [
+        "Tel kalınlığını kumpasla, nüve çapını mikrometreyle ölçmeye çalışmak (tam tersidir: nüve çap/uzunluğu kumpasla, bobin tel çapı 0,01 mm hassasiyetli mikrometreyle ölçülür).",
+        "Motor etiketindeki 'IP55' kodunu yalıtım sınıfı sanmak (IP koruma sınıfıdır, yalıtım sınıfı 'I.CL.F' şeklinde yazılır).",
+        "Motor karteksini sarım bittikten sonra doldurmaya çalışmak (karteks sargı sökülmeden önce ve söküm sırasında doldurulmalıdır)."
+      ],
+      "realWorldExample": "Etiketinde '3~ MOTOR | VM90L-2 | EFF2 | S1 | IM B3 | IP55 | I.CL.F | Δ230/Y380V 50Hz | 8,6/5,0A | 2,2kW | cosφ 0,85 | 2840 1/min | TS 3067' yazan bir motor; 2 kutuplu, sürekli çalışan, ayaklı, F yalıtımlı, 380 V yıldızda 5 A çeken 2,2 kW'lık bir üç fazlı asenkron motordur.",
+      "textDiagram": "  +------------------------------------------------------------+\n  |                  MOTOR KARTEKSİ YAPISI                     |\n  +-----------------------------+------------------------------+\n  | MÜŞTERİ BİLGİLERİ           | MAKİNE (ETİKET) BİLGİLERİ    |\n  | Ad-Soyad, Adres, Tel        | Marka, Tip, Seri No (TS)     |\n  | Teslim Alış/Veriş, Arıza    | V/A, kW, d/dk, Kutup, S1/IP  |\n  +-----------------------------+------------------------------+\n  | MANYETİK NÜVE (Kumpas)      | BOBİNLER (Mikrometre)        |\n  | Çap, Uzunluk, Oluk Sayısı   | Tel Cinsi/Kalınlığı, Adım    |\n  | Oluk Şekli, Yalıtkan Ölçüsü | Bobin/Spir Sayısı, Sarım Tipi|\n  +-----------------------------+------------------------------+\n  | Arka Yüz: Stator Sarım Şeması ve Sarım Sayısı Kayıtları    |\n  +------------------------------------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Klemens Kutusu",
+      "definition": "Motor sargı giriş (U1-V1-W1) ve çıkış (W2-U2-V2) uçlarının çıkarıldığı, yıldız veya üçgen köprü bağlantılarının yapıldığı yalıtımlı bağlantı bölümüdür.",
+      "note": "Plastik veya mika malzemeden üretilir; pirinç ya da demir köprüler kullanılır."
+    },
+    {
+      "term": "Emprenye İzolasyon Verniği",
+      "definition": "Sargılara ön ısıtma yapıldıktan sonra daldırma veya vakumla emdirilen ve fırında yüksek sıcaklıkta kurutularak sertleştirilen yalıtım verniğidir.",
+      "note": "Ön ısıtma sayesinde nem uzaklaştırılır ve kuruma içten dışa doğru gerçekleşir."
+    },
+    {
+      "term": "Dielektrik Kaybı",
+      "definition": "Alternatif gerilim altında çalışan bir yalıtkan (izolasyon) malzeme içinde ısı enerjisi biçiminde harcanan elektriksel enerji kaybıdır.",
+      "note": "İzolasyon bozulduğunda dielektrik kaybı artar ve sargı daha hızlı ısınır."
+    },
+    {
+      "term": "Yalıtım Sınıfı",
+      "definition": "IEC ve NEMA standartlarına göre motor sargı yalıtkanlarının uzun süre güvenle dayanabileceği maksimum sıcaklık sınırını gösteren harf kodudur (Y, A, E, B, F, H, C).",
+      "note": "Örneğin B sınıfı 130 °C, F sınıfı 155 °C, H sınıfı 180 °C sınırı ifade eder."
+    },
+    {
+      "term": "Toprak Ölçüm Cihazı (İzolasyon Test Cihazı)",
+      "definition": "Motor sargıları arasındaki ve sargılar ile metal gövde arasındaki yüksek yalıtım direncini ölçerek kaçak olup olmadığını belirleyen ölçü aletidir.",
+      "note": "Sağlam bir motorda sargı-gövde ve sargılar arası direnç çok yüksek (sonsuz) okunur."
+    },
+    {
+      "term": "Güç Katsayısı (cosφ)",
+      "definition": "Alternatif akım devresinde akım ile gerilim arasındaki faz farkı açısının kosinüsüdür ve 0 ile 1 arasında değer alır.",
+      "note": "Aktif gücün görünür güce oranıdır; Cosφ metre veya V-A-W ölçümüyle bulunur."
+    },
+    {
+      "term": "Motor Karteksi",
+      "definition": "Bakım veya sarım için gelen motorun müşteri, etiket, manyetik nüve, bobin ölçüleri ve sarım şemasının kaydedildiği teknik bilgi kartıdır.",
+      "note": "Sargılar sökülmeden önce ve söküm sırasında eksiksiz doldurulmalıdır."
+    },
+    {
+      "term": "IP Koruma Sınıfı",
+      "definition": "Motor gövdesinin katı cisimlere (toz) ve sıvılara (su) karşı koruma derecesini gösteren iki basamaklı uluslararası standart kodudur.",
+      "note": "Örneğin IP55, toz birikimine ve her yönden fışkıran suya karşı korumayı ifade eder."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Üç fazlı motor klemens kutusunda çıkış uçları neden U2-V2-W2 yerine W2-U2-V2 şeklinde sıralanır?",
+      "back": "Üçgen (Δ) bağlantıda dikey köprü takıldığında aynı faz sargısının kısa devre olmasını engellemek için çıkış uçları bir basamak yana kaydırılır.",
+      "hint": "U1 karşısına U2 gelirse dikey köprü ne yapar?",
+      "tag": "Bağlantı"
+    },
+    {
+      "front": "Üçgen (Δ) bağlantıda akım ve dönme momenti yıldız (Y) bağlantıya göre nasıl değişir?",
+      "back": "Üçgen bağlantıda hem hat akımı hem de dönme momenti yıldız bağlantıya göre 3 kat fazladır (I_Δ = 3·I_Y, M_Δ = 3·M_Y).",
+      "hint": "Sargı gerilimi √3 kat artınca güç ve akım 3 katına çıkar.",
+      "tag": "Formül"
+    },
+    {
+      "front": "Y, A, E, B, F, H ve C yalıtım sınıflarının maksimum sıcaklık sınırları nelerdir?",
+      "back": "Y: 90 °C, A: 105 °C, E: 120 °C, B: 130 °C, F: 155 °C, H: 180 °C, C: 180 °C üzeri.",
+      "hint": "Ortam sıcaklığı 40 °C baz alınır; B=130, F=155, H=180 en sık sorulanlardır.",
+      "tag": "Standart"
+    },
+    {
+      "front": "Emprenye vernikleme öncesinde sargılara ön ısıtma yapılmasının üç temel amacı nedir?",
+      "back": "1) Sargı içindeki nemi uzaklaştırmak, 2) Verniğin sargı boşluklarına yayılımını kolaylaştırmak, 3) Kurumanın içten dışa doğru olmasını sağlamak.",
+      "hint": "Nem, yayılım ve kuruma yönü.",
+      "tag": "İzolasyon"
+    },
+    {
+      "front": "Avometre ile 3 fazlı ve 1 fazlı sağlam motor ölçüm sonuçları nasıl yorumlanır?",
+      "back": "3 fazlı motorda üç fazın sargı dirençleri birbirine eşit/yakın; 1 fazlı motorda ise ana ve yardımcı sargı dirençleri birbirinden farklı olmalıdır.",
+      "hint": "Ölçümden önce klemens köprüleri mutlaka çıkarılır.",
+      "tag": "Test"
+    },
+    {
+      "front": "Motor montajında kapakları yerine oturtmak için neden metal çekiç kullanılmaz?",
+      "back": "Metal çekiç döküm gövdeye, kapak flanşlarına ve rulman yataklarına zarar verebileceği için yalnızca plastik çekiç veya tokmak kullanılır.",
+      "hint": "Yumuşak darbe veren el aleti.",
+      "tag": "Montaj"
+    },
+    {
+      "front": "3 fazlı dengeli yükte bir faz gücü (P_f) ve toplam aktif güç (P) nasıl hesaplanır?",
+      "back": "Bir faz gücü P_f = U_f · I_f · cosφ; toplam üç fazlı güç ise P = 3 · P_f = √3 · U_L · I_L · cosφ formülüyle bulunur.",
+      "hint": "Dengeli yükte tek faz gücü 3 ile çarpılır.",
+      "tag": "Formül"
+    },
+    {
+      "front": "Motor etiketindeki S1, IM B3, IP55 ve I.CL.F kısaltmaları ne anlama gelir?",
+      "back": "S1: Sürekli çalışma, IM B3: Ayaklı tip normal kapaklı yapı, IP55: Toz birikimine ve fışkıran suya korumalı, I.CL.F: F sınıfı (155 °C) sargı yalıtımı.",
+      "hint": "İşletme türü, mekanik yapı, koruma ve yalıtım sınıfı.",
+      "tag": "Etiket"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Motor karteksi doldurulurken makine bilgileri motor etiketine bakılarak yazılır.",
+      "isTrue": true,
+      "explanation": "Marka, model-tip, seri no, gerilim/akım, devir, çalışma şekli ve kutup sayısı gibi makine verileri motor etiketinden alınarak kartekse kaydedilir."
+    },
+    {
+      "statement": "Motor etiketinin üzerinde anma frekansı dâhil motor ile ilgili teknik bilgiler bulunur.",
+      "isTrue": true,
+      "explanation": "Motor etiketinde anma çalışma frekansı (50 Hz / 60 Hz), anma gerilimi, akımı, gücü, devir hızı, güç katsayısı, yalıtım ve koruma sınıfı yer alır."
+    },
+    {
+      "statement": "Motora enerji verildiğinde motor ilk çalışma anında düşük akım çeker, sonra akım yükselir.",
+      "isTrue": false,
+      "explanation": "Asenkron motor enerji aldığı ilk anda yüksek kalkış akımı çeker; motor normal devrine ulaştıkça akım anma seviyesine düşer."
+    },
+    {
+      "statement": "Üç fazlı asenkron motorlarda üçgen bağlantıdaki dönme momenti ve akım, yıldız bağlantıya göre 3 kat fazladır.",
+      "isTrue": true,
+      "explanation": "Üçgen bağlantıda her sargı hat geriliminin tamamını aldığı için hat akımı ve moment yıldız bağlantının 3 katı olur."
+    },
+    {
+      "statement": "Bir fazlı sağlam bir motorda avometre ile ölçülen ana sargı ve yardımcı sargı direnç değerleri birbirinden farklıdır.",
+      "isTrue": true,
+      "explanation": "Ana ve yardımcı sargıların tel kesiti ve sipir sayısı farklı olduğu için omik dirençlerinin farklı çıkması motorun sağlam olduğunu gösterir."
+    },
+    {
+      "statement": "Motor kapaklarının yerine tam oturması için metal çekiçle kuvvetlice vurulmalıdır.",
+      "isTrue": false,
+      "explanation": "Metal çekiç kapaklara ve gövdeye zarar verir; kapakları oturtmak için mutlaka plastik çekiç veya tokmak kullanılmalıdır."
+    },
+    {
+      "statement": "Toprak ölçüm cihazı ile sargı ve motor gövdesi arasında yapılan izolasyon testinde sıfır ohm okunması izolasyonun sağlam olduğunu gösterir.",
+      "isTrue": false,
+      "explanation": "Sıfır veya düşük ohm gövdeye kısa devre/kaçak olduğunu gösterir; sağlam izolasyonda yüksek direnç (sonsuz direnç) okunmalıdır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Motor sargı direnç testi için ölçü aleti olarak ____ kullanılır.",
+      "answer": "avometre",
+      "acceptableAnswers": [
+        "Avometre",
+        "avometre",
+        "multimetre",
+        "Multimetre",
+        "ohmmetre"
+      ],
+      "hint": "Ohm kademesinde sargı direncini ölçen çok amaçlı ölçü aleti.",
+      "explanation": "Motor sargı süreklilik ve direnç ölçümleri ohm kademesindeki avometre ile yapılır."
+    },
+    {
+      "prompt": "Üç fazlı asenkron motorun sargıları klemens kutusunda ____ ve üçgen olarak bağlanır.",
+      "answer": "yıldız",
+      "acceptableAnswers": [
+        "yıldız",
+        "Yıldız",
+        "Y"
+      ],
+      "hint": "Çıkış uçlarının yatay köprüyle tek noktada birleştirildiği bağlantı türü.",
+      "explanation": "Üç fazlı asenkron motorlar şebeke ve etiket gerilimine göre yıldız (Y) veya üçgen (Δ) bağlanır."
+    },
+    {
+      "prompt": "Motor sargılarının yalıtımını ve mekanik mukavemetini artırmak amacıyla motor izolasyonu için ____ kullanılır.",
+      "answer": "vernik",
+      "acceptableAnswers": [
+        "vernik",
+        "Vernik",
+        "izolasyon verniği",
+        "İzolasyon verniği"
+      ],
+      "hint": "Hava kurumalı veya emprenye (fırın kurumalı) çeşitleri olan yalıtkan sıvı.",
+      "explanation": "Sargı izolasyonu ve mekanik sabitleme için hava kurumalı veya emprenye izolasyon verniği uygulanır."
+    },
+    {
+      "prompt": "Akım ile gerilim arasındaki faz farkı açısının kosinüsünü ölçen cihaza ____ denir.",
+      "answer": "Cosφ metre",
+      "acceptableAnswers": [
+        "Cosφ metre",
+        "cosφ metre",
+        "cosfi metre",
+        "Cosfi metre",
+        "güç katsayısı ölçer"
+      ],
+      "hint": "Güç katsayısı sembolüyle anılan ölçü aleti.",
+      "explanation": "Güç katsayısı doğrudan Cosφ metre ile, bu cihaz yoksa ampermetre-voltmetre-wattmetre ile ölçülür."
+    },
+    {
+      "prompt": "Bakım ve onarım öncesinde motorun müşteri, etiket, nüve ve bobin bilgilerinin kaydedildiği teknik bilgi kartına ____ denir.",
+      "answer": "motor karteksi",
+      "acceptableAnswers": [
+        "motor karteksi",
+        "Motor karteksi",
+        "karteks",
+        "Karteks"
+      ],
+      "hint": "Ön yüzünde tablo, arka yüzünde sarım şeması bulunan bilgi kartı.",
+      "explanation": "Motor karteksi arızalı motorun tüm mekanik ve elektriksel verilerinin kayıt altına alındığı belgedir."
+    },
+    {
+      "prompt": "Yalıtım sınıfları tablosuna göre F sınıfı yalıtkanların dayanabileceği maksimum sıcaklık ____ °C'dir.",
+      "answer": "155",
+      "acceptableAnswers": [
+        "155",
+        "155 °C",
+        "155 C"
+      ],
+      "hint": "B sınıfı 130 °C, H sınıfı 180 °C olduğuna göre ikisinin arasındaki değerdir.",
+      "explanation": "IEC/NEMA standartlarına göre F sınıfı yalıtımın maksimum sıcaklık sınırı 155 °C'dir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "F sınıfı yalıtım (I.CL.F)",
+      "right": "Maksimum 155 °C sıcaklık dayanımı",
+      "hint": "B = 130 °C, H = 180 °C arasındadır."
+    },
+    {
+      "left": "IM B3",
+      "right": "Ayaklı tip normal kapaklı motor yapı biçimi",
+      "hint": "Motorun mekanik montaj şekli."
+    },
+    {
+      "left": "IP55",
+      "right": "Toz birikimine ve fışkıran suya karşı koruma",
+      "hint": "Gövde dış etken koruma derecesi."
+    },
+    {
+      "left": "S1",
+      "right": "Sürekli çalışma işletme türü",
+      "hint": "Motorun çalışma rejimi kodu."
+    },
+    {
+      "left": "Poliüretan rezinli vernik",
+      "right": "Yağ/çözücülere çok dayanıklı, diplerde bile kütle hâlinde sertleşen vernik",
+      "hint": "Çift bileşenli hava kurumalı güçlü yalıtım."
+    },
+    {
+      "left": "Vakum ile emdirme (emprenye)",
+      "right": "Az boşluklu ince telli sargılarda ön ısıtma ve fırınlamalı vernikleme",
+      "hint": "Hava kabarcığı bırakmadan derin yalıtım."
+    },
+    {
+      "left": "TS 3067",
+      "right": "Üç fazlı asenkron motorların TSE standardı",
+      "hint": "1 fazlı motorlar TS 4239'dur."
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi üç fazlı asenkron motor bobin sargılarının klemens bağlantı yöntemlerinden biridir?",
+      "options": [
+        "Daire bağlantı",
+        "Dikdörtgen bağlantı",
+        "Üçgen bağlantı",
+        "Elips bağlantı"
+      ],
+      "correctIndex": 2,
+      "explanation": "Üç fazlı asenkron motor sargıları klemens kutusunda yıldız (Y) veya üçgen (Δ) olarak bağlanır."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi motor izolasyonunda kullanılan sıvıların maruz kaldığı kimyasal etkilerden biri değildir?",
+      "options": [
+        "Sıcaklık",
+        "Nem",
+        "Tuz",
+        "Yağ"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nem, toz, tuz ve yağ kimyasal etkilerdir; sıcaklık ise termal etki sınıfındadır."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi iyi bir motor izolasyonunun özelliklerinden biri değildir?",
+      "options": [
+        "Isıya ve neme karşı dayanıklı olması",
+        "İletkenleri birbirine kuvvetli bağlaması",
+        "İzolasyon yapılan zeminin pürüzlü olması",
+        "Titreşim ve merkezkaç kuvvetine dayanması"
+      ],
+      "correctIndex": 2,
+      "explanation": "İyi bir izolasyon düz, çatlak içermeyen ve pürüzsüz bir yüzey oluşturmalıdır; pürüzlü zemin istenmez."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi kolektörsüz bir asenkron motorun mekanik veya elektriksel parçalarından biri değildir?",
+      "options": [
+        "Rotor",
+        "Rulman",
+        "Pervane",
+        "Karteks"
+      ],
+      "correctIndex": 3,
+      "explanation": "Rotor, rulman, pervane ve gövde motor parçalarıdır; karteks ise motorun teknik verilerinin yazıldığı bilgi kartıdır."
+    },
+    {
+      "question": "Klemens kutusunda üçgen (Δ) bağlantı yapıldığında kısa devre oluşmaması için alt sıradaki çıkış uçları hangi sırayla dizilir?",
+      "options": [
+        "U2 - V2 - W2",
+        "W2 - U2 - V2",
+        "V2 - W2 - U2",
+        "W1 - V1 - U1"
+      ],
+      "correctIndex": 1,
+      "explanation": "Giriş uçları U1-V1-W1 sırasındayken çıkış uçları bir basamak kaydırılarak W2-U2-V2 (Z-X-Y) şeklinde yerleştirilir."
+    },
+    {
+      "question": "Üç fazlı dengeli bir asenkron motorun bir faz gerilimi U_f = 220 V, faz akımı I_f = 5 A ve güç katsayısı cosφ = 0,85 ölçülmüştür. Motorun toplam aktif gücü yaklaşık kaç Watt'tır?",
+      "options": [
+        "935 W",
+        "1870 W",
+        "2805 W",
+        "3300 W"
+      ],
+      "correctIndex": 2,
+      "explanation": "Bir faz gücü P_f = 220 · 5 · 0,85 = 935 W; üç faz toplam gücü P = 3 · P_f = 3 · 935 = 2805 W bulunur."
+    },
+    {
+      "question": "Motor karteksini doldururken manyetik nüvenin çapı/uzunluğu ile bobin telinin kalınlığı sırasıyla hangi ölçü aletleriyle ölçülür?",
+      "options": [
+        "Kumpas - Mikrometre",
+        "Mikrometre - Avometre",
+        "Avometre - Kumpas",
+        "Wattmetre - Cetvel"
+      ],
+      "correctIndex": 0,
+      "explanation": "Manyetik nüvenin çap ve uzunluğu kumpas ile, bobin telinin ince kalınlığı ise 0,01 mm hassasiyetli mikrometre ile ölçülür."
+    },
+    {
+      "question": "Bir üç fazlı motorun etiketindeki seri numarasının 7, 8, 9 ve 10. basamakları hangi bilgiyi verir?",
+      "options": [
+        "Motorun devir sayısını",
+        "Motorun üretim yılını",
+        "Motorun anma akımını",
+        "Motorun yalıtım sınıfını"
+      ],
+      "correctIndex": 1,
+      "explanation": "Motor etiketindeki seri numarasının ilk 6 basamağı seri numarasını, 7-8-9-10. basamakları ise üretim yılını ifade eder."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Avometre ve toprak ölçüm cihazı ile 3 fazlı motor test adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Motorun enerjisini kes, klemens kutusunu aç ve bağlantı köprülerini sök.",
+        "Avometreyi ohm (Ω) kademesine alarak üç faz sargısının dirençlerini ayrı ayrı ölç ve eşitliğini kontrol et.",
+        "Toprak ölçüm cihazıyla sargılar arası ve sargı-gövde arası yalıtım direncinin sonsuz olduğunu doğrula.",
+        "Rulmanları, mil dönüşünü ve yağ durumunu mekanik olarak kontrol edip arızalı parçaları değiştir.",
+        "Motora kontrollü enerji vererek yüksüz ve yüklü çalışma ile bobin gerilimlerini test et."
+      ],
+      "explanation": "Önce enerjisiz elektriksel direnç ve izolasyon testleri, ardından mekanik kontrol ve en son enerjili çalışma testi yapılır."
+    },
+    {
+      "prompt": "Kolektörsüz bir asenkron motorun montaj işlem basamaklarını doğru sıraya diziniz.",
+      "items": [
+        "Sarım ve yalıtımı tamamlanan statorun klemens kutusu bağlantılarını (Y veya Δ) yap.",
+        "Ön ve arka rulmanları takılı rotoru stator sargılarına zarar vermeden gövdeye yerleştir.",
+        "Ön ve arka kapakları takıp plastik tokmakla hafifçe vurarak yerlerine oturt ve cıvataları sık.",
+        "Soğutma pervanesini milin arka ucuna monte et ve pervane koruma kapağını tak.",
+        "Gövde ve gövde ayağı montajını sallanmayacak biçimde tamamlayıp enerji vererek kontrol et."
+      ],
+      "explanation": "Montaj söküm sırasının tam tersi biçimde içten dışa doğru ilerler; plastik tokmakla kapaklar oturtulur ve en son pervane ile kapağı takılır."
+    },
+    {
+      "prompt": "Vakum ile emdirme (emprenye) izolasyon vernikleme sürecini doğru sıraya diziniz.",
+      "items": [
+        "Sargılardaki nemi uzaklaştırmak için statoru ön ısıtmaya tabi tut.",
+        "Sargıları emprenye vernik tankına yerleştir ve vakum altında belirli süre sabit tut.",
+        "Parçayı tanktan çıkar ve fazla verniğin akması bitene kadar süzülmesini bekle.",
+        "Uygun sıcaklıktaki kurutma fırınına yerleştirip vernik tamamen sertleşinceye kadar pişir.",
+        "Soğuma sonrasında stator iç yüzeyinde biriken fazla vernik tabakalarını temizle."
+      ],
+      "explanation": "Ön ısıtma nemi atar, daldırma/vakum boşlukları doldurur, süzme ve fırınlama ise içten dışa homojen sertleşme sağlar."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Klemens Köprüsü Kaynaklı Kısa Devre Vakası",
+      "scenario": "Bir öğrenci, etiketinde Δ230 V / Y380 V yazan üç fazlı asenkron motoru 380 V atölye şebekesine bağlarken klemens kutusundaki üç köprüyü dikey olarak U1-W2, V1-U2 ve W1-V2 uçlarına takmıştır. Motora enerji verildiğinde akım hızla yükselmiş ve koruma şalteri devreyi açmıştır.",
+      "question": "Bu arızanın temel nedeni nedir ve doğru klemens bağlantısı nasıl yapılmalıdır?",
+      "options": [
+        "Motor 380 V şebekede üçgen bağlandığı için sargılara 230 V yerine 380 V binmiştir; köprüler yatay takılarak W2-U2-V2 kısa devre edilip yıldız (Y) bağlantı yapılmalıdır.",
+        "Köprüler pirinç yerine demirden yapıldığı için şalter atmıştır; yalnızca köprü malzemesi değiştirilmelidir.",
+        "Motorun kutup sayısı fazladır; U1 ve V1 uçları yer değiştirilerek üçgen bağlantıda devam edilmelidir.",
+        "Motor 1 fazlıdır; devreye 30 µF daimi kondansatör eklenmelidir."
+      ],
+      "correctIndex": 0,
+      "explanation": "Δ230 V / Y380 V etiketli bir motorun her bir faz sargısı 230 V'a dayanıklıdır. 380 V şebekede yıldız bağlanırsa sargılar 380/√3 ≈ 220 V alır; üçgen bağlanırsa 380 V binerek aşırı akım çeker ve yanar."
+    },
+    {
+      "title": "Avometre ve İzolasyon Testinde Kaçak Teşhisi",
+      "scenario": "Bakıma gelen 3 fazlı asenkron motorun klemens köprüleri sökülerek test edilmiştir. Avometre ile faz sargıları U1-U2 = 6,4 Ω, V1-V2 = 6,5 Ω, W1-W2 = 6,4 Ω ölçülmüştür. Ancak toprak ölçüm cihazı ile V1 ucu ile motor gövdesi arasında 2 kΩ direnç okunmuş, diğer fazlarda ise sonsuz direnç görülmüştür.",
+      "question": "Bu ölçüm sonuçlarına göre teknisyenin yapması gereken doğru değerlendirme hangisidir?",
+      "options": [
+        "Üç fazın omik direnci eşit olduğu için motor tamamen sağlamdır, doğrudan enerji verilebilir.",
+        "V fazı sargısında gövdeye karşı yalıtım kaçağı vardır; motor enerjilendirilmeden stator izolasyon arızası giderilmelidir.",
+        "W fazı sargısında kopukluk vardır; sadece W fazı klemens vidası sıkılmalıdır.",
+        "Motor 1 fazlı olduğu için dirençlerin eşit çıkması normal değildir; yardımcı sargı eklenmelidir."
+      ],
+      "correctIndex": 1,
+      "explanation": "Faz dirençleri dengeli olsa bile sargı-gövde arası yalıtım direnci sonsuz (çok yüksek) olmalıdır. 2 kΩ gibi düşük bir değer V fazında gövde kaçağı olduğunu gösterir ve elektrik çarpması/kısa devre riski taşır."
+    },
+    {
+      "title": "Son Kontrolde Dengesiz Faz Akımı İncelemesi",
+      "scenario": "Montajı tamamlanan 380 V, 50 Hz, etiket anma akımı 5,0 A olan üç fazlı asenkron motorun son kontrolünde her faza ampermetre bağlanmıştır. Kalkış anında akım 22 A'ya çıkıp kısa sürede düşmüştür; ancak sürekli çalışmada L1 = 4,8 A, L2 = 4,9 A iken L3 = 7,6 A okunmuş ve motor normalden fazla gürültü ve ısınma göstermiştir.",
+      "question": "Bu bulgulara dayanarak en doğru teknik yorum aşağıdakilerden hangisidir?",
+      "options": [
+        "Kalkış akımının 22 A olması arızadır; motor ilk anda etiket akımından düşük akım çekmelidir.",
+        "Faz akımları dengesizdir ve L3 fazı etiket değerini aşmaktadır; motor kullanıma alınmamalı, W fazı sargı/bağlantı ve besleme gerilimi kontrol edilmelidir.",
+        "L1 ve L2 etiket değerinin altında kaldığı için motor sağlıklıdır, yüklenerek çalıştırılabilir.",
+        "Ampermetreler fazlar arasına paralel bağlandığı için L3 fazla göstermiştir."
+      ],
+      "correctIndex": 1,
+      "explanation": "Kalkış akımının yüksek olup düşmesi normaldir; ancak kararlı çalışmada üç fazın çektiği akımlar birbirine eşit ve etiket değerinin (5,0 A) altında olmalıdır. L3'teki 7,6 A'lik dengesizlik sargı, klemens veya faz gerilimi arızasına işaret eder."
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "id": "11-elektrik-elektronik-mikrodenetleyiciler-ve-guvenlik-atolyesi-u5",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Mikrodenetleyiciler ve Güvenlik Atölyesi",
+  "subjectSlug": "mikrodenetleyiciler-ve-guvenlik-atolyesi",
+  "branches": [
+    "guvenlik-sistemleri"
+  ],
+  "unitNumber": 5,
+  "title": "Hırsız Alarm Sistemleri",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Mikrodenetleyiciler Ve Güvenlik Atölyesi 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/MİKRODENETLEYİCİLER VE GÜVENLİK ATÖLYESİ-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "352-421",
+    "chapter": "5. Öğrenme Birimi: Hırsız Alarm Sistemleri"
+  },
+  "summaryCards": [
+    {
+      "heading": "Hırsız Alarm Santrali, Dedektörler ve Tamper Koruması",
+      "coreIdea": "Hırsız alarm sistemleri; santral (panel), keypad, PIR/manyetik/cam kırılma/beam dedektörleri, harici siren ve GSM/LAN haberleşme modülleriyle izinsiz girişleri 7/24 denetler.",
+      "detailedExplanation": "Hırsız alarm sistemleri kablolu veya kablosuz mimaride kurulur. Sistemin merkezinde 230 V AC beslemeli ve 12 V 7 Ah akü yedekli Hırsız Alarm Santrali yer alır. Kullanıcı sistemi Keypad (tuş takımı), uzaktan kumanda veya mobil uygulama ile kurup (Arm) çözer (Disarm). Başlıca algılayıcılar: PIR Dedektörü (ortam içi vücut ısısı hareketi algılar; kapı üstü köşelere ~2,2 m yüksekliğe takılır), Manyetik Kontak (kapı ve pencerelerin açılmasını mıknatısla algılar), Cam Kırılma / Darbe Dedektörü, Beam (Işın) Dedektörü (bahçe/çevre güvenliğinde karşılıklı IR ışın bariyeri) ve Su Basma/Panik butonlarıdır. Tüm cihaz kapaklarının altında sistem kurulu olmasa bile kapağın açılmasını veya kablo kesilmesini 24 saat algılayan 'Tamper (Sabotaj) Anahtarı' bulunur.",
+      "bulletPoints": [
+        "Temel elemanlar: Alarm Santrali (+ 12 V akü), Keypad, PIR, Manyetik Kontak, Beam/Cam kırılma, Harici/Dahili Siren.",
+        "Tamper (sabotaj) hattı sistem kurulu değilken (Disarm) bile 24 saat aktiftir; kapak açılırsa sabotaj alarmı verir.",
+        "Dedektör bağlantılarında NC, DEOL (Çift Hat Sonu Dirençli) bağlantı ile hem alarm hem tamper/kesilme tek hat üzerinden izlenebilir.",
+        "LAN veya GSM/GPRS modülü alarm bilgisini Alarm İzleme Merkezine (AİM) ve kullanıcının telefonuna iletir."
+      ],
+      "examTip": "Hırsız alarm sisteminde bir dedektörün veya harici sirenin kapağı açıldığında sistem kurulu olmasa dahi alarm verilmesini sağlayan koruma 'Tamper (Sabotaj)' kontağıdır.",
+      "commonMistakes": [
+        "PIR dedektörünü doğrudan klima üfleyen veya güneş ışığı/kalorifer üzerine bakan bir noktaya takmak (yanlış alarm üretir).",
+        "Harici sirenin akü/tamper bağlantısını yapmadan yalnızca tetik ucunu bağlamak."
+      ],
+      "realWorldExample": "Bir mağazada giriş kapısına Manyetik Kontak, iç salona PIR Dedektörü, vitrin camlarına Cam Kırılma Dedektörü ve dış cepheye ışıklı-akülü Harici Siren monte edilir.",
+      "textDiagram": "[PIR / Manyetik / Beam] ──(Zone + EOL/Tamper)──► [Hırsız Alarm Santrali (12V Akü)] ─┬─► [Keypad & Siren]\n                                                                                         └─► [LAN / GSM -> AİM]"
+    },
+    {
+      "heading": "Zone Tipleri, Gecikme Süreleri ve Alarm Programlama",
+      "coreIdea": "Alarm santralinde her bölge (Zone) kullanım amacına göre Gecikmeli (Giriş-Çıkış), Ani (Instant), Takipçi (Follower) veya 24 Saat Tamper/Panik olarak programlanır.",
+      "detailedExplanation": "Hırsız alarm sisteminin doğru çalışması için Keypad üzerinden Mühendislik/Kurulum Programlaması yapılır. İlk adım fabrikasyon mühendislik şifresiyle menüye girmek ve Zone (Bölge) tiplerini tanımlamaktır: 1) Gecikmeli Bölge (Entry/Exit Delay): Giriş kapısındaki manyetik kontağa atanır; kullanıcı sistemi kurup çıkabilsin ve eve girdiğinde şifreyi girebilsin diye örneğin 30 sn çıkış / 20 sn giriş gecikmesi tanınır. 2) Takipçi Bölge (Follower): Giriş kapısı ile keypad arasındaki koridordaki PIR'a atanır; gecikme süresi içindeyken alarm vermez ama kapı açılmadan pencereden girilirse anında alarm verir! 3) Ani Bölge (Instant): Pencere ve diğer odalardaki dedektörlere atanır; ihlal edildiği anda beklemeden sireni çaldırır. 4) 24 Saat Zone: Panik butonu ve tamper hatlarıdır; sistem kapalıyken bile aktiftir. Ayrıca PGM (Programlanabilir Çıkış) uçları ile alarmda ışık yakma/kapı kilitleme yapılabilir.",
+      "bulletPoints": [
+        "Giriş kapısı -> Gecikmeli (Delay) Zone; Koridor PIR -> Takipçi (Follower) Zone; Pencere/Oda -> Ani (Instant) Zone; Panik/Tamper -> 24 Saat Zone.",
+        "Bölümlendirme (Partition) özelliğiyle tek santral iki ayrı bağımsız alan (ör. Ev + Garaj) gibi yönetilebilir.",
+        "Kurulum sonrası mutlaka fabrikasyon mühendislik ve kullanıcı şifreleri değiştirilmelidir.",
+        "PGM çıkışları belirli olaylarda (alarm, kurulum, arıza) harici röle veya cihazları tetikler."
+      ],
+      "examTip": "Giriş kapısı ile keypad arasındaki koridorda bulunan PIR dedektörü 'Gecikmeli' değil 'Takipçi (Follower)' zone olarak programlanmalıdır; böylece kapıdan girince şifre süresini bekler ama pencereden girilirse anında alarm verir!",
+      "commonMistakes": [
+        "Giriş kapısı manyetik kontağını 'Ani (Instant)' tanımlayıp kapı açılır açılmaz şifre girmeye fırsat kalmadan sirenin çalmasına sebep olmak.",
+        "Kurulum bitiminde fabrikasyon mühendislik şifresini değiştirmeyi unutmak."
+      ],
+      "realWorldExample": "Kullanıcı evden çıkarken Keypad'den şifreyi girer; 30 saniyelik çıkış gecikmesi boyunca giriş kapısından çıkıp kapıyı kapatır ve sistem kurulur.",
+      "textDiagram": "Zone Tipleri: [Kapı -> Gecikmeli] | [Koridor PIR -> Takipçi] | [Oda/Pencere -> Ani] | [Panik/Tamper -> 24 Saat]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Tamper (Sabotaj) Anahtarı",
+      "definition": "Dedektör, siren veya santral kapağının yetkisiz açılmasını sistem kurulu olmasa bile 24 saat algılayan mikro anahtar."
+    },
+    {
+      "term": "Gecikmeli / Ani / Takipçi Zone",
+      "definition": "Gecikmeli: Giriş-çıkış süresi tanır; Ani: Beklemeden alarm verir; Takipçi: Gecikmeli kapı açıldıysa bekler, doğrudan girilirse ani alarm verir."
+    },
+    {
+      "term": "Beam (Işın) Dedektörü",
+      "definition": "Karşılıklı verici ve alıcı üniteleri arasındaki kızılötesi ışın demetinin kesilmesiyle bahçe/çevre ihlalini algılayan dedektör."
+    },
+    {
+      "term": "PGM Çıkışı",
+      "definition": "Hırsız alarm santralinde belirli bir olay (alarm, kurma, yangın) gerçekleştiğinde aktif olacak şekilde programlanabilen çıkış ucu."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Hırsız alarm sisteminde giriş kapısı, koridor PIR'ı ve pencere kontağı hangi Zone tiplerine programlanır?",
+      "back": "Giriş kapısı: Gecikmeli (Delay); Koridor PIR: Takipçi (Follower); Pencere kontağı: Ani (Instant)."
+    },
+    {
+      "front": "Tamper (Sabotaj) kontağı sistem kurulu değilken (Disarm) aktif midir?",
+      "back": "Evet, tamper hatları 24 saat koruma sağlar; kapak açılır veya kablo kesilirse sistem kurulu olmasa da sabotaj uyarısı verir."
+    },
+    {
+      "front": "PIR dedektörü montajında yanlış alarmları önlemek için nelere dikkat edilir?",
+      "back": "Doğrudan güneş ışığına, klimaya, kalorifer peteğine veya hareketli perdeye bakmayacak şekilde köşeye (~2,2 m yüksekliğe) monte edilir."
+    },
+    {
+      "front": "Alarm İzleme Merkezine (AİM) sinyal göndermek için santrale hangi haberleşme modülleri eklenir?",
+      "back": "LAN (İnternet/IP) modülü, GSM/GPRS modülü veya PSTN telefon hattı."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Giriş kapısındaki manyetik kontak 'Ani (Instant)' olarak programlanırsa kullanıcı eve girdiğinde şifre girmeye fırsat bulamadan siren çalar.",
+      "isTrue": true,
+      "explanation": "Giriş kapısı kullanıcıya şifre girme süresi tanımak için 'Gecikmeli (Entry/Exit Delay)' programlanmalıdır."
+    },
+    {
+      "statement": "Hırsız alarm sisteminde Tamper (Sabotaj) koruması yalnızca alarm kurulu (Arm) iken çalışır.",
+      "isTrue": false,
+      "explanation": "Tamper koruması 24 saat aktiftir; sistem kapalıyken bile kapak açılırsa sabotaj algılanır."
+    },
+    {
+      "statement": "Beam (Işın) dedektörleri genellikle geniş açık alanların ve bina çevrelerinin korunmasında kullanılır.",
+      "isTrue": true,
+      "explanation": "Karşılıklı kızılötesi ışın bariyeri ile bahçe ve duvar üstü çevre güvenliği sağlar."
+    },
+    {
+      "statement": "PIR dedektörünü doğrudan sıcak hava üfleyen bir klimanın karşısına monte etmek en verimli yerleşimdir.",
+      "isTrue": false,
+      "explanation": "Ani ısı değişimleri PIR sensöründe sürekli yanlış alarma neden olur."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Dedektör veya siren kapağının izinsiz açılmasını 24 saat algılayan sabotaj anahtarına ____ denir.",
+      "answer": "tamper",
+      "acceptableAnswers": [
+        "tamper",
+        "Tamper",
+        "sabotaj"
+      ],
+      "hint": "Kapak altı yaylı mikro anahtar.",
+      "explanation": "Tamper anahtarı cihaza müdahaleyi 24 saat izler."
+    },
+    {
+      "prompt": "Giriş kapısı ile keypad arasındaki koridorda bulunan PIR dedektörü ____ (Follower) zone olarak programlanır.",
+      "answer": "takipçi",
+      "acceptableAnswers": [
+        "takipçi",
+        "Takipçi",
+        "follower"
+      ],
+      "hint": "Gecikme süresini takip eden zone.",
+      "explanation": "Takipçi zone kapı açıldıysa bekler, pencereden girildiyse anında alarm verir."
+    },
+    {
+      "prompt": "Kullanıcının sistemi kurup çözmesi ve teknisyenin programlama yapması için kullanılan tuş takımına ____ denir.",
+      "answer": "Keypad",
+      "acceptableAnswers": [
+        "Keypad",
+        "keypad",
+        "tuş takımı"
+      ],
+      "hint": "Şifre girilen kontrol paneli.",
+      "explanation": "Keypad sistemin kullanıcı ve programlama arayüzüdür."
+    },
+    {
+      "prompt": "Kapı ve pencerelerin açıldığını mıknatıs ve reed röle ile algılayan elemana ____ kontak denir.",
+      "answer": "manyetik",
+      "acceptableAnswers": [
+        "manyetik",
+        "Manyetik"
+      ],
+      "hint": "Kapı kasasına takılan iki parçalı sensör.",
+      "explanation": "Kapı açılınca mıknatıs uzaklaşır ve kontak açılır."
+    },
+    {
+      "prompt": "Santral üzerinde alarm veya kurma gibi olaylara göre harici cihazları tetikleyebilen programlanabilir çıkışa ____ denir.",
+      "answer": "PGM",
+      "acceptableAnswers": [
+        "PGM",
+        "pgm"
+      ],
+      "hint": "Programmable Output kısaltması.",
+      "explanation": "PGM çıkışı otomasyon ve ek uyarı cihazlarını sürer."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Gecikmeli Zone",
+      "right": "Giriş kapısı için şifre girme süresi tanır",
+      "hint": "Entry/Exit Delay"
+    },
+    {
+      "left": "Takipçi (Follower) Zone",
+      "right": "Giriş koridoru PIR'ı; kapıdan girilirse bekler",
+      "hint": "Pencereden girilirse ani alarm"
+    },
+    {
+      "left": "Ani (Instant) Zone",
+      "right": "Pencere ve iç odalarda beklemeden alarm verir",
+      "hint": "Süre tanımaz"
+    },
+    {
+      "left": "Tamper (Sabotaj)",
+      "right": "Cihaz kapağı açıldığında 24 saat uyarı verir",
+      "hint": "Sabotaj koruması"
+    },
+    {
+      "left": "Beam Dedektörü",
+      "right": "Bahçe/çevre hattında IR ışın bariyeri kurar",
+      "hint": "Alıcı-verici çift"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir evin giriş kapısında manyetik kontak, giriş holünde ise Keypad'i gören bir PIR dedektörü vardır. Ev sahibi kapıdan girdiğinde alarm çalmadan şifre girebilmesi için kapı ve hol PIR'ı nasıl programlanmalıdır?",
+      "options": [
+        "İkisi de Ani (Instant)",
+        "Kapı: Gecikmeli (Delay), Hol PIR: Takipçi (Follower)",
+        "İkisi de 24 Saat Panik",
+        "Kapı: Ani, PIR: Kapalı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kapı gecikme başlatır, Takipçi PIR bu sürede alarm vermez; ancak hırsız pencereden hole girerse gecikme başlamadığı için PIR anında alarm verir."
+    },
+    {
+      "question": "Hırsız alarm sistemi kapalıyken (Disarm) birisi dış cephedeki harici sirenin kapağını açmaya çalışırsa hangi koruma devreye girer?",
+      "options": [
+        "Gecikmeli zone",
+        "24 saat aktif olan Tamper (Sabotaj) koruması",
+        "PIR hareket algılama",
+        "Hiçbiri"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tamper hattı sistem kurulu olmasa bile 24 saat aktiftir."
+    },
+    {
+      "question": "PIR dedektörü montajı için aşağıdakilerden hangisi YANLIŞ bir montaj yeridir?",
+      "options": [
+        "Odanın köşesine, 2,2 m yüksekliğe",
+        "Doğrudan klima üfleme ağzının veya güneş alan pencerenin tam karşısına",
+        "Giriş kapısını çapraz gören köşeye",
+        "Titreşimsiz sağlam duvara"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sıcaklık dalgalanmaları ve doğrudan güneş ışığı PIR sensöründe hatalı tetiklemeye yol açar."
+    },
+    {
+      "question": "Geniş bir fabrika bahçesinin duvar üstü çevre güvenliği için hangi dedektör tipi en uygundur?",
+      "options": [
+        "Manyetik kontak",
+        "Beam (Işın) dedektörü",
+        "Su basma dedektörü",
+        "Optik duman dedektörü"
+      ],
+      "correctIndex": 1,
+      "explanation": "Beam dedektörleri uzun mesafeli (50–100+ m) görünmez kızılötesi bariyer oluşturur."
+    },
+    {
+      "question": "Alarm kurulumu tamamlandıktan sonra teknisyenin güvenlik açısından mutlaka yapması gereken işlem nedir?",
+      "options": [
+        "Fabrikasyon mühendislik şifresini (ör. 1234) değiştirip özgün şifre tanımlamak",
+        "Aküyü sökmek",
+        "Tamperi iptal etmek",
+        "Siren sesini kapatmak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Varsayılan fabrika şifreleri herkesçe bilindiği için mutlaka değiştirilmelidir."
+    },
+    {
+      "question": "Hırsız alarm santralinde 'PGM' çıkışı ne amaçla kullanılır?",
+      "options": [
+        "Aküyü şarj etmek için",
+        "Alarm veya kurulum durumunda bahçe ışığı yakma, kapı kilitleme gibi harici cihazları tetiklemek için",
+        "Zone sayısını azaltmak için",
+        "Keypad'i sökmek için"
+      ],
+      "correctIndex": 1,
+      "explanation": "PGM programlanabilir tetikleme çıkışıdır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Hırsız alarm sistemi kurulum ve programlama adımlarını sıraya diziniz.",
+      "items": [
+        "Santral, keypad, dedektörler ve harici sireni uygun konumlara monte edip kablolamak",
+        "Santrale 230 V AC besleme ve 12 V yedek aküyü bağlamak",
+        "Keypad'den mühendislik şifresiyle girip zone tiplerini, süreleri ve şifreleri programlamak",
+        "Tüm dedektörlerin algılama, tamper ve siren/AİM bildirim testlerini yaparak teslim etmek"
+      ],
+      "explanation": "Montaj/kablolama -> Besleme/Akü -> Programlama -> Fonksiyon ve sabotaj testi."
+    },
+    {
+      "prompt": "Gecikmeli giriş bölgesinden eve giren kullanıcının alarmı kapatma sırasını oluşturunuz.",
+      "items": [
+        "Giriş kapısının açılmasıyla manyetik kontağın giriş gecikme süresini başlatması",
+        "Keypad'in ikaz bip sesi vererek kullanıcıya süre saydığını bildirmesi",
+        "Gecikme süresi dolmadan kullanıcının Keypad'e geçerli şifresini girmesi",
+        "Sistemin çözülmesi (Disarm) ve sirenin çalmaması"
+      ],
+      "explanation": "Kapı açılışı -> Giriş gecikmesi & uyarı -> Şifre girişi -> Disarm."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Kapı Açılır Açılmaz Çalan Siren",
+      "scenario": "Yeni kurulan bir iş yeri hırsız alarmında akşam alarm kurulup çıkılıyor. Ertesi sabah çalışan ana kapıyı açtığı anda şifre girmeye hiç fırsat kalmadan dış siren anında çalmaya başlıyor.",
+      "question": "Programlamada yapılan hata nedir?",
+      "options": [
+        "Giriş kapısındaki manyetik kontak 'Gecikmeli (Delay)' yerine 'Ani (Instant)' zone olarak programlanmıştır",
+        "Harici siren bozuktur",
+        "12 V akü doludur",
+        "Tamper anahtarı kapalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Giriş kapısı mutlaka yeterli giriş gecikme süresiyle 'Gecikmeli' zone olarak tanımlanmalıdır."
+    },
+    {
+      "title": "Gece Kendi Kendine Çalan Salon PIR'ı",
+      "scenario": "Evde kimse yokken gece 03:00'te salon bölgesindeki PIR dedektörü alarm veriyor. Kontrol edildiğinde salon radyatörünün üzerindeki tül perdenin kalorifer çalıştığında dalgalandığı ve PIR'ın tam karşısında olduğu görülüyor.",
+      "question": "Yanlış alarmı önlemek için ne yapılmalıdır?",
+      "options": [
+        "PIR dedektörünün konumu ısı kaynağına ve hareketli perdeye doğrudan bakmayacak şekilde değiştirilmelidir",
+        "Siren sökülmelidir",
+        "Keypad şifresi değiştirilmelidir",
+        "Manyetik kontak çıkarılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Isı kaynağından yükselen sıcak hava ve hareket eden perde PIR sensörünü tetikler."
+    }
+  ]
+}

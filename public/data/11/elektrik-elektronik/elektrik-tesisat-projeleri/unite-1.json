@@ -1,0 +1,494 @@
+{
+  "id": "11-elektrik-elektronik-elektrik-tesisat-projeleri-u1",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Elektrik Tesisat Projeleri",
+  "subjectSlug": "elektrik-tesisat-projeleri",
+  "unitNumber": 1,
+  "title": "Bilgisayarlı Çizim (CAD)",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Elektrik Tesisat Projeleri 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/ELEKTRİK TESİSAT PROJELERİ-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "18-97",
+    "chapter": "1. Öğrenme Birimi: Bilgisayarlı Çizim (CAD)"
+  },
+  "summaryCards": [
+    {
+      "heading": "CAD Yazılımı, Hukuki Sorumluluk, Ana Ekran ve 13 Temel Menü",
+      "coreIdea": "CAD (Computer Aided Design), elektrik, inşaat ve makine projelerinin 2D/3D vektörel tabanlı olarak *.dwg ve *.dxf formatlarında hızlı, hatasız ve revizyona açık biçimde çizilmesini sağlayan bilgisayar destekli tasarım yazılımıdır.",
+      "detailedExplanation": "Klasik kâğıt-kalem yöntemiyle hazırlanan teknik projelerde en küçük bir değişiklik bile tüm paftanın baştan çizilmesini gerektirir. Vektörel tabanlı CAD yazılımları ise nesneleri matematiksel koordinatlarla sakladığından, yakınlaştırma (Zoom) yapıldığında görüntü kalitesi bozulmaz; çizgi kalınlıkları, stiller, semboller ve ölçüler saniyeler içinde güncellenebilir. CAD dosyalarının standart uzantıları yerel çalışma için *.dwg, farklı yazılımlar arasında veri değişimi için *.dxf biçimindedir. Yazılımlar ülkemizde 5846 sayılı Fikir ve Sanat Eserleri Kanunu, TCK'nın 243-244. maddeleri (3 yıla kadar ceza) ve 6102 sayılı Türk Ticaret Kanunu (haksız rekabet, 2 yıla kadar hapis) kapsamında korunur; bu nedenle lisanslı, ücretsiz (freeware) ya da öğrenci/deneme (trial/student) sürümleri kullanılmalıdır. Program açıldığında kullanıcıyı menü çubuğu, şerit araç çubukları (Ribbon), dosya sekmeleri, özellikler (Properties) penceresi, tasarım alanı, koordinat göstergesi, komut satırı (kapanırsa Ctrl+9 ile açılır), durum düğmeleri ve 3D gezinme düğmesi karşılar. Üst bölümdeki 13 temel menü (File, Edit, View, Insert, Format, Tools, Draw, Dimension, Modify, Parametric, Window, Help, Express) tüm çizim ve ayar süreçlerini düzenli gruplar hâlinde sunar.",
+      "bulletPoints": [
+        "Vektörel çizim prensibiyle çalışır; temel dosya uzantıları *.dwg ve *.dxf'tir.",
+        "Lisanssız yazılım kullanımı 5846 sayılı FSEK, TCK 243-244 ve 6102 sayılı TTK kapsamında suç teşkil eder.",
+        "Draw menüsü yeni nesne oluşturma, Modify menüsü mevcut nesneleri düzenleme, Dimension menüsü ölçülendirme araçlarını içerir.",
+        "Insert menüsü dışarıdan PDF, JPG, DGN gibi dosyaları çağırmak; Format menüsü birim, yazı, ölçü ve katman ayarlarını yapmak için kullanılır.",
+        "Komut satırı ekranın alt kısmında yer alır; kazara kapatılırsa Ctrl+9 kısayoluyla geri getirilir."
+      ],
+      "examTip": "Sınavlarda menü görevleri sıkça sorulur: yeni çizim elemanı oluşturma 'Draw', var olan nesneyi değiştirme 'Modify', ölçü ekleme 'Dimension', dış dosya ekleme 'Insert' menüsündedir.",
+      "commonMistakes": [
+        "Komut satırı kapandığında programı yeniden kurmaya çalışmak (Ctrl+9 ile anında geri açılır).",
+        "Draw (çizim) menüsü ile Modify (düzenleme) menüsündeki komutları birbirine karıştırmak.",
+        "Vektörel *.dwg dosyaları ile piksel tabanlı resim dosyalarının (JPG/PNG) aynı mantıkla büyütüldüğünü sanmak."
+      ],
+      "realWorldExample": "Bir elektrik proje bürosunda mimardan gelen *.dwg kat planı, aynı dosyada yeni katmanlar açılarak kuvvetli akım ve zayıf akım projelerine dönüştürülür; mimari duvar değişikliği olduğunda tüm tesisat baştan çizilmeden dakikalar içinde revize edilir.",
+      "textDiagram": "+------------------------------------------------------------------+\n| [Menüler: File Edit View Insert Format Tools Draw Dim Modify...] |\n| [Ribbon Araç Çubukları: Home | Insert | Annotate | Output]       |\n+---------------+--------------------------------------------------+\n| Özellikler    |   Dosya Sekmeleri: [Proje1.dwg] [Semboller.dwg]  |\n| (Properties)  |                                                  |\n| - Color       |          2D / 3D ÇİZİM (TASARIM) ALANI           |\n| - Layer       |                 (+) Fare İmleci                  |\n| - Linetype    |                                     [3D Küp]     |\n+---------------+--------------------------------------------------+\n| Komut Satırı (Ctrl+9): Command: CIRCLE                           |\n| [Koordinat X,Y,Z] [GRID F7] [SNAP F9] [ORTHO F8] [OSNAP F3] [LW] |\n+------------------------------------------------------------------+",
+      "codeExample": "NEW / QNEW   -> Yeni şablonlu çizim dosyası aç (Ctrl+N)\nOPEN         -> Kayıtlı .dwg dosyasını aç (Ctrl+O)\nSAVE / QSAVE -> Mevcut dosyayı kaydet (Ctrl+S)\nSAVEAS       -> Farklı ad veya sürümle kaydet (Ctrl+Shift+S)\nIMPORT (IMP) -> PDF, DGN vb. dış dosyayı çizime aktar\nEXPORT (EXP) -> Çizimi farklı formatlarda dışa aktar\nUNITS        -> Uzunluk (mm/cm/m), hassasiyet ve açı birimi ayarla\nQUIT / EXIT  -> Programı kapat (Ctrl+Q)"
+    },
+    {
+      "heading": "Temel Dosya Ayarları ve Çizim (Draw) Komutları",
+      "coreIdea": "Doğru ölçekli bir elektrik projesi, UNITS komutuyla birimlerin tanımlanması ve LINE, PLINE, CIRCLE, ARC, RECTANG, POLYGON, SPLINE, HATCH gibi temel çizim komutlarının uygun seçeneklerle kullanılmasıyla başlar.",
+      "detailedExplanation": "Yeni bir proje açıldığında ilk adım Format > Units (veya komut satırında UNITS) penceresinden uzunluk tipini (Decimal), hassasiyeti, açı birimini ve Insertion Scale (mm veya cm) değerini belirlemektir. Çalışma alanı arka planı sağ tık > Options > Drafting > Colors yolundan 2D model space için siyah veya beyaz olarak ayarlanır. Çizim aşamasında en temel iki komut LINE ve PLINE'dır: LINE her tıklamada bağımsız doğru parçaları üretirken, PLINE (Polyline) tüm kırıkları tek bir birleşik nesne hâlinde çizer; tesisat hatlarının ve kapalı mahallerin alan hesabında PLINE büyük kolaylık sağlar. CIRCLE komutu altı yöntemle (Center-Radius, Center-Diameter, 2-Point, 3-Point, Tan-Tan-Radius, Tan-Tan-Tan) daire çizer; ARC komutu 3-Point, Start-Center-End, Start-End-Radius gibi 11 yöntemle yay oluşturur. RECTANG ölçülü dikdörtgen için 'D' (Dimensions) seçeneğiyle kenar uzunlukları girilerek kullanılır. POLYGON komutunda kenar sayısı girildikten sonra çokgenin daire içine (I - Inscribed) veya dışına (C - Circumscribed) çizileceği seçilir. Ayrıca ELLIPSE elips, SPLINE (Fit veya CV) serbest eğri, DONUT iç-dış çaplı dolu/boş halka (ek/buat sembollerinde ideal), XLINE ve RAY yardımcı sonsuz doğrular üretir. DIVIDE bir çizgiyi girilen parça sayısına bölerken MEASURE girilen sabit aralıkla noktalar atar. REGION kapalı sınırları 2D bölgeye dönüştürür; HATCH (veya Gradient) ise mutlaka kapalı olması gereken alanları desen veya renkle tarar.",
+      "bulletPoints": [
+        "LINE bağımsız doğru parçaları, PLINE (Polyline) ise tek parça birleşik çoklu çizgi oluşturur.",
+        "POLYGON komutunda 'I' (Inscribed) daire içine, 'C' (Circumscribed) daire dışına düzgün çokgen çizer.",
+        "DIVIDE çizgiyi eşit sayıda parçaya böler; MEASURE çizgi üzerinde belirli aralık uzunluğuyla noktalar yerleştirir.",
+        "HATCH (dolgu taraması) yalnızca sınırları tam kapalı alanlarda uygulanabilir; açık köşe varsa tarama hata verir.",
+        "DONUT komutu iç çapı 0 girildiğinde içi tam dolu nokta/buat işareti üretmek için elektrik projelerinde sıkça kullanılır."
+      ],
+      "examTip": "DIVIDE ile MEASURE farkı sınavların gözdesidir: çizgiyi '8 eşit parçaya' bölmek için DIVIDE, çizgi üzerinde '800 birim aralıklarla' nokta koymak için MEASURE kullanılır.",
+      "commonMistakes": [
+        "Çizime başlamadan UNITS birim ayarını kontrol etmeden milimetre yerine inç ölçeğinde proje çizmek.",
+        "Açık kalan bir dikdörtgen veya kolon kesitine HATCH uygulamaya çalışıp 'boundary not closed' hatası almak.",
+        "POLYLINE yerine LINE ile çizilen elektrik sembollerini tek tıkla taşıyabileceğini düşünmek."
+      ],
+      "realWorldExample": "Bir elektrik panosu yerleşim planında buat bağlantıları için iç çapı 0 mm, dış çapı 3 mm olan DONUT; sigorta ve pano çerçeveleri için RECTANG; kolon kesit taraması için HATCH ve eş aralıklı armatür ekseni işaretlemek için DIVIDE komutları bir arada kullanılır.",
+      "textDiagram": "LINE (3 ayrı parça)      PLINE (Tek parça nesne)     POLYGON (Altıgen)\n  p1----p2                 p1----p2                      /---\\\n         \\                        \\                    /  o  \\  I: Daire içi\n          p3----p4                 p3----p4            \\     /  C: Daire dışı\n                                                        \\---/\n\nDIVIDE (4 eşit parça):   +-----+-----+-----+-----+\nMEASURE (sabit aralık):  +-------+-------+-------+---",
+      "codeExample": "Command: RECTANG\nSpecify first corner point: (tıkla)\nSpecify other corner point or [Dimensions]: D\nSpecify length for rectangles: 400\nSpecify width for rectangles: 250\n\nCommand: POLYGON\nEnter number of sides: 6\nSpecify center of polygon: (tıkla)\nEnter an option [Inscribed in circle/Circumscribed about circle]: I\nSpecify radius of circle: 50"
+    },
+    {
+      "heading": "Katman (Layer) Yönetimi, Nesne Özellikleri ve Özel Çizgi Tipi (MKLTYPE)",
+      "coreIdea": "Katmanlar (Layer), bir elektrik projesindeki mimari plan, aydınlatma, priz, kuvvet ve zayıf akım hatlarını renk, çizgi tipi ve çizgi kalınlığına göre gruplandırarak düzenli yönetim ve seçici çıktı almayı sağlar.",
+      "detailedExplanation": "Karmaşık bir bina elektrik tesisat projesinde tüm çizgilerin tek bir katmanda (varsayılan 0 katmanı) çizilmesi projeyi okunaksız ve düzenlenemez hâle getirir. LAYER komutuyla açılan Layer Properties Manager penceresinden her sistem için ayrı katman (ör. Mimari, Aydinlatma, Priz, Zayif_Akim, Topraklama) tanımlanır. Her katmanda Name (ad), Color (renk), Linetype (sürekli, kesikli, noktalı çizgi), Lineweight (en fazla 2.11 mm çizgi kalınlığı), Transparency (0-90 şeffaflık) ve Description alanları belirlenir. Katman kontrol sütunları kritik farklar taşır: On (lamba) kapatıldığında katman ekranda ve çıktıda görünmez ancak program hesaplamalarına dâhil edilir; Freeze (kar tanesi) aktif edildiğinde katman dondurulur, ne görünür ne de hesaplamalara katılır (büyük projelerde performans artırır); Lock (kilit) katmanı görünür tutar ancak düzenlemeyi engeller; Plot kapatılırsa katman ekranda görünür fakat yazıcı çıktısında çıkmaz. Nesne özellikleri PROPS (Properties) ile katmandan bağımsız da düzenlenebilir; MATCH (Match Properties) komutu ise birinci seçilen nesnenin tüm görsel özelliklerini ikinci nesneye anında kopyalar. Standart çizgi kütüphanesi zayıf akım projelerindeki ---TV---, ---TEL---, ---Y--- (yangın) gibi harfli çizgileri içermediğinden Express Tools > Make Linetype (MKLTYPE) komutuyla özel *.lin çizgi tipleri üretilir ve gerektiğinde Not Defteri ile düzenlenir.",
+      "bulletPoints": [
+        "Varsayılan başlangıç katmanı 0 (Layer-0) katmanıdır; katman çizgi kalınlığı en fazla 2.11 mm seçilebilir.",
+        "On (Off) yapılan katman gizlenir ama hesaplamalarda yer alır; Freeze yapılan katman gizlenir ve hesaplamalara dâhil edilmez.",
+        "Lock yapılan katman ekranda görünmeye devam eder fakat yanlışlıkla silinmesi veya kaydırılması önlenir.",
+        "Plot simgesi kapatılan katman (ör. yardımcı eksenler) ekranda görünür ancak kâğıt/PDF çıktısında basılmaz.",
+        "MATCH komutu bir nesnenin renk, katman ve çizgi tipi özelliklerini başka nesnelere aktarır; MKLTYPE özel harfli zayıf akım çizgi tipi oluşturur."
+      ],
+      "examTip": "On/Off ile Freeze farkı ve Lock ile Plot farkı kritik sınav sorusudur: 'Freeze' hesaplamalara katmaz, 'Lock' sadece düzenlemeyi kilitler, 'Plot' sadece yazıcı çıktısını kapatır.",
+      "commonMistakes": [
+        "Mimari altlık katmanını kilitlemeden (Lock) elektrik çizimi yaparken yanlışlıkla duvarları silmek veya kaydırmak.",
+        "Katman Lineweight değerini ayarladığı hâlde durum çubuğundan Show/Hide Lineweight (LWDISPLAY) düğmesini açmadığı için kalınlıkları görememek.",
+        "Özel TV/Telefon çizgi tipini her seferinde tek tek çizgi ve harf koyarak çizmek (MKLTYPE ile tek çizgide otomatik tekrarlanır)."
+      ],
+      "realWorldExample": "Bir apartman projesinde mimari plan gri renkte ve kilitli (Lock) bir katmanda tutulurken; aydınlatma linyeleri kırmızı sürekli çizgi, priz linyeleri mavi kesikli çizgi, TV tesisatı ise MKLTYPE ile üretilmiş '--- TV ---' özel çizgi tipinde ayrı katmanlarda çizilir.",
+      "textDiagram": "LAYER PROPERTIES MANAGER (Elektrik Projesi Örneği)\n+----------------+-------+--------+------+------+---------+-------------+\n| Katman Adı     | On    | Freeze | Lock | Plot | Renk    | Linetype    |\n+----------------+-------+--------+------+------+---------+-------------+\n| 0 (Varsayılan) | Açık  | Çözük  | Açık | Var  | Beyaz   | Continuous  |\n| MIMARI_PLAN    | Açık  | Çözük  | KİLİT| Var  | Gri (8) | Continuous  |\n| AYDINLATMA     | Açık  | Çözük  | Açık | Var  | Kırmızı | Continuous  |\n| PRIZ_LINYE     | Açık  | Çözük  | Açık | Var  | Mavi    | Dashed      |\n| ZAYIF_TV       | Açık  | Çözük  | Açık | Var  | Yeşil   | --TV-- (.lin|\n| YARDIMCI_EKSEN | Açık  | Çözük  | Açık | YOK  | Sarı    | Center      |\n+----------------+-------+--------+------+------+---------+-------------+",
+      "codeExample": ";; Özel TV Zayıf Akım Çizgi Tipi (.lin dosya formatı - MKLTYPE çıktısı)\n*TV_HATTI, TV Anten Tesisat Hatti ---TV---\nA,10,-2,[\"TV\",STANDARD,S=2.5,R=0.0,X=-1.5,Y=-1.25],-4\n\n;; Komut Satırı Akışı:\nLAYER    -> Katman Yöneticisini aç\nPROPS    -> Seçili nesne özelliklerini aç\nMATCH    -> Kaynak nesne özelliklerini hedef nesnelere kopyala\nMKLTYPE  -> Seçili çizgi ve harften yeni .lin çizgi tipi oluştur"
+    },
+    {
+      "heading": "Yazı (TEXT/MTEXT) ve Ölçülendirme (DIMENSION/DIMSTYLE) İşlemleri",
+      "coreIdea": "Teknik projelerde okunaklılık ve standartlaşma, STYLE ile yazı şablonları oluşturarak MTEXT/TEXT kullanımı ve DIMSTYLE (ISO-25) ayarlarıyla doğru ölçülendirme komutlarının uygulanmasıyla sağlanır.",
+      "detailedExplanation": "Elektrik projelerinde pano isimleri, kablo kesitleri (ör. 3x2,5 mm² NYM), oda adları ve antet bilgileri yazı komutlarıyla eklenir. CAD ortamında iki temel yazı komutu bulunur: tek satırlı basit harf ve kodlar için TEXT, paragraf düzeni ve zengin metin editörü gerektiren tüm proje notları için MTEXT (Multiline Text). Yazıların proje genelinde aynı font, yükseklik ve genişlik faktörüne sahip olması için STYLE komutuyla (Text Style penceresi) özel stiller oluşturulur. Çizilen geometri ve yerleşim mesafelerinin hatasız okunabilmesi için Dimension (ölçülendirme) araçları kullanılır: yatay/dikey ölçüler için DIMLINEAR, eğimli kenarlara paralel ölçüler için DIMALIGNED, iki çizgi arasındaki açı için DIMANGULAR, daire/yay yarıçapı için DIMRADIUS ve daire çapı için DIMDIAMETER komutları devreye girer. Tüm ölçülendirmelerin görsel standardını belirlemek için DIMSTYLE (Dimension Style Manager) penceresi kullanılır ve teknik resimlerde en uygun standart stil 'ISO-25'tir. Modify Dimension Style penceresinde 7 temel sekme bulunur: Lines (ölçü ve uzatma çizgileri), Symbols and Arrows (ok tipleri, merkez işaretleri), Text (yazı stili, rengi, hizası), Fit (ok ve yazı sığdırma yerleşimi), Primary Units (ondalık basamak ve birim), Alternate Units (ikincil birim) ve Tolerances (kabul edilebilir hata payı).",
+      "bulletPoints": [
+        "TEXT tek satırlı basit metinler, MTEXT çok satırlı ve zengin metin editörlü açıklamalar için kullanılır.",
+        "STYLE komutuyla projeye özel standart yazı şablonları (font, yükseklik, genişlik) tanımlanır.",
+        "DIMLINEAR yatay/dikey, DIMALIGNED eğimli, DIMANGULAR açısal, DIMRADIUS yarıçap, DIMDIAMETER çap ölçülendirir.",
+        "Teknik çizimlerde önerilen standart ölçülendirme stili ISO-25'tir; DIMSTYLE değişiklikleri tüm çizimi etkiler.",
+        "DIMSTYLE içindeki Primary Units virgülden sonraki basamak sayısını, Symbols and Arrows ise ok biçimi ve boyutunu belirler."
+      ],
+      "examTip": "Bir dairenin çapını ölçmek için 'DIMDIAMETER', yarıçapını ölçmek için 'DIMRADIUS', eğimli bir duvarın gerçek boyunu ölçmek için 'DIMALIGNED' komutunun kullanıldığını mutlaka ayırt et.",
+      "commonMistakes": [
+        "Eğimli bir kenarın gerçek uzunluğunu DIMLINEAR ile ölçmeye çalışıp sadece yatay/dikey izdüşüm değerini elde etmek.",
+        "Ölçü yazıları çok küçük göründüğünde tek tek ölçeklemeye çalışmak yerine DIMSTYLE > Fit/Text ayarından tüm stili güncellememek.",
+        "Her yazı için ayrı font seçmek yerine STYLE komutuyla tek standart stil tanımlamamak."
+      ],
+      "realWorldExample": "Bir pano yerleşim projesinde pano dış boyutları DIMLINEAR, kablolama kanalı eğimli geçişi DIMALIGNED, kablo rakoru delik çapları DIMDIAMETER ile ölçülendirilir; pano etiketleri ve malzeme açıklamaları ISO-25 stiline uyumlu MTEXT bloklarıyla yazılır.",
+      "textDiagram": "ÖLÇÜLENDİRME KOMUTLARI ÖZETİ\n\n  |<--- 120 --->|       / 85 (DIMALIGNED)      Ø 40 (DIMDIAMETER)\n  +-------------+      /                      .---.\n  |  DIMLINEAR  |     /   45° (DIMANGULAR)   /  o--\\--> R 20\n  +-------------+    +--------              '---'   (DIMRADIUS)\n\nDIMSTYLE (ISO-25) Sekmeleri:\n[Lines] -> [Symbols & Arrows] -> [Text] -> [Fit] -> [Primary Units] -> [Alt. Units] -> [Tolerances]",
+      "codeExample": "STYLE       -> Yeni yazı stili oluştur (ör. Arial / Calibri, 20 pt)\nMTEXT       -> Çok satırlı proje notu ve pano başlığı yaz\nDIMSTYLE    -> ISO-25 ölçülendirme stilini seç ve düzenle\nDIMLINEAR   -> Yatay/dikey mesafe ölç\nDIMALIGNED  -> Eğimli kenar gerçek uzunluğunu ölç\nDIMDIAMETER -> Daire çapını (Ø) ölç\nDIMRADIUS   -> Yay/daire yarıçapını (R) ölç"
+    },
+    {
+      "heading": "Düzenleme (Modify) Komutları ve Çizim Sıralaması (Draworder)",
+      "coreIdea": "Modify komutları; mevcut nesneleri taşıma, kopyalama, döndürme, simetri alma, kırpma, uzatma, yuvarlatma, öteleme, dizi çoğaltma ve parçalama işlemleriyle çizim süresini kat kat kısaltır.",
+      "detailedExplanation": "CAD'de hızlı çizim yapmanın sırrı her şekli sıfırdan çizmek değil, Modify (Düzenleme) komutlarıyla mevcut çizimleri dönüştürmektir. Temel dönüşüm komutları: MOVE (taşıma), COPY (kopyalama), ROTATE (döndürme; Ortho açıksa 90° katları, kapalıysa serbest açı), MIRROR (belirli eksende ayna görüntüsü alma; kaynak nesnenin silinip silinmeyeceği sorulur), STRETCH (sağdan sola pencereyle seçilen kısmı esneterek uzatma/kısaltma) ve SCALE (1'den büyük değerle büyütme, 1'den küçük değerle küçültme). Kesişen fazlalıkları budamak için TRIM, bir çizgiyi karşıdaki sınıra kadar uzatmak için EXTEND, uzunluğu sayısal veya yüzdelik değiştirmek için LENGTHEN kullanılır. Köşe düzenlemelerinde FILLET belirlenen yarıçap (R) ile köşeyi yuvarlatırken, CHAMFER belirlenen iki mesafe (D) veya açı (A) ile pah kırar; her ikisinde de 'P' seçeneği tüm Polyline köşelerine tek seferde uygulanır. OFFSET seçili nesneyi paralel mesafede kopyalar (duvar kalınlığı ve kablo kanalı çiziminde vazgeçilmezdir). ARRAY komutu nesneleri üç biçimde dizi hâlinde çoğaltır: ARRAYRECT (satır-sütun), ARRAYPATH (bir eğri/yol boyunca) ve ARRAYPOLAR (merkez etrafında dairesel). Array çıktıları blok yapısında olduğundan düzenleme için EXPLODE (patlatma) ile bileşenlere ayrılır. Ayrıca ERASE silme, ALIGN hizalama/taşıma, BREAK iki nokta arası bölme, BREAKATPOINT tek noktadan boşluksuz bölme, JOIN ayrık parçaları birleştirme ve DRAWORDER (Bring to Front, Send to Back, Send Hatches to Back vb.) üst üste binen nesnelerin görsel sıralamasını belirleme görevini üstlenir.",
+      "bulletPoints": [
+        "TRIM kesişen fazla çizgileri kırpar, EXTEND çizgiyi hedef sınıra uzatır, OFFSET nesneyi paralel olarak öteler.",
+        "FILLET yarıçapla köşe yuvarlatır; CHAMFER mesafe veya açıyla doğrusal pah kırar.",
+        "ARRAYRECT dikdörtgensel, ARRAYPATH yol boyunca, ARRAYPOLAR dairesel dizi oluşturur; düzenleme için EXPLODE gerekir.",
+        "STRETCH komutunda esnetilecek bölge mutlaka sağdan sola (crossing) pencere seçimiyle alınmalıdır.",
+        "BREAK iki nokta arasında boşluk bırakarak böler; BREAKATPOINT boşluksuz böler; JOIN bölünmüş parçaları tekrar birleştirir.",
+        "DRAWORDER komutları (Bring to Front, Send Hatches to Back vb.) tarama, yazı ve nesnelerin üst-alt görünüm sırasını ayarlar."
+      ],
+      "examTip": "Sınavda en sık karıştırılan çiftler: FILLET (yay ile yuvarlatma) vs CHAMFER (düz pah kırma); EXPLODE (bloğu/polyline'ı parçalama) vs JOIN (bölünen çizgileri birleştirme); ARRAYRECT / ARRAYPATH / ARRAYPOLAR farkları.",
+      "commonMistakes": [
+        "STRETCH komutunda nesneyi soldan sağa seçip esnetmek yerine nesnenin tamamını taşımak.",
+        "ARRAY ile çoğaltılan armatürlerden sadece birini silmeye çalışırken tüm dizinin silinmesi (önce EXPLODE edilmeli veya dizi düzenlenmelidir).",
+        "SCALE komutunda %60 küçültme yapmak için 60 yazmak (doğrusu 0.6 katsayısıdır)."
+      ],
+      "realWorldExample": "Bir okul koridorunda 12 adet LED armatürü 3 metre aralıkla yerleştirmek için tek bir armatür çizilip ARRAYRECT (veya koridor kavisliyse ARRAYPATH) ile saniyeler içinde çoğaltılır; duvar içi sıva kalınlığı OFFSET 20 cm ile çizilir ve kapı boşlukları TRIM ile açılır.",
+      "textDiagram": "FILLET (R=10)       CHAMFER (D1=10,D2=10)      OFFSET (d=20)\n  +-----               /-----                   +-----------+\n /                    /                         | +-------+ |\n |                    |                         | |       | |\n |                    |                         | +-------+ |\n                                                +-----------+\nARRAYRECT (3x2):   [o] [o] [o]     ARRAYPOLAR:      [o]\n                   [o] [o] [o]                   [o] + [o]\n                                                    [o]",
+      "codeExample": "OFFSET   -> 20 -> Enter -> Duvar çizgisini seç -> Yön tıkla (Paralel ötele)\nFILLET   -> R -> 15 -> Enter -> P -> Polyline seç (Tüm köşeleri yuvarlat)\nCHAMFER  -> D -> 10 -> 10 -> Köşe kenarlarını seç (Pah kır)\nTRIM     -> Enter -> Kırpılacak fazlalıkları tıkla\nARRAYRECT / ARRAYPATH / ARRAYPOLAR -> Dizi kopyalama\nEXPLODE  -> Blok veya diziyi tekil nesnelere ayır\nJOIN     -> Bölünmüş iki doğruyu tek nesnede birleştir"
+    },
+    {
+      "heading": "Görünüm Ayarları, Yardımcı Modlar (F3/F7/F8/F9) ve Yakalama (OSNAP)",
+      "coreIdea": "Hassas ve boşluksuz teknik çizim; gerçek boyutları değiştirmeyen ZOOM komutları ile F3 (OSNAP), F7 (GRID), F8 (ORTHO), F9 (SNAP) ve LWDISPLAY yardımcı durum modlarının etkin kullanımına dayanır.",
+      "detailedExplanation": "Çizim ekranında çok küçük bir priz sembolünden büyük bir fabrika vaziyet planına kadar rahat çalışabilmek için ZOOM komutu kullanılır; Zoom yalnızca ekran görüntüsünü yakınlaştırıp uzaklaştırır, nesnelerin gerçek ölçüsünü kesinlikle değiştirmez. Başlıca Zoom alt komutları şunlardır: Zoom All (A - tüm çizimi sınırlarla birlikte gösterir), Zoom Extents (E veya fare tekerleğine çift tık - çizili tüm nesneleri ekrana tam sığdırır), Zoom Window (W - çizilen pencereyi büyütür), Zoom Dynamic (D - çerçeveyle seçilen alanı yakınlaştırır), Zoom Center (C - merkez ve yarıçapla), Zoom Scale (S - katsayıyla), Zoom Previous (P - önceki görünüme döner) ve Zoom Object (O - seçili nesneyi büyütür). Çizimlerin hatasız ve uç uca eklenmesi için durum çubuğu kısayolları hayati önem taşır: F3 (OSNAP - Object Snap) nesnelerin Endpoint (uç), Midpoint (orta), Center (daire merkezi), Quadrant (çeyrek nokta), Intersection (kesişim), Tangent (teğet), Perpendicular (dik), Node (nokta), Geometric Center, Extension, Insertion, Parallel, Apparent Intersection ve Nearest noktalarını milimetrik olarak yakalar. F7 (GRID) arka plan ızgarasını açar/kapatır; F8 (ORTHO) imleci yalnızca yatay ve dikey 90° eksenlerde kilitler; F9 (SNAP) imlecin belirli adım aralıklarıyla atlamasını sağlar (serbest nokta yakalamayı zorlaştırdığından genelde kapalı tutulur); LWDISPLAY (Show/Hide Lineweight) ise çizgi kalınlıklarının ekranda görünürlüğünü açar/kapatır.",
+      "bulletPoints": [
+        "ZOOM komutları nesnenin gerçek ölçüsünü değiştirmez; fare tekerleğine çift tık Zoom Extents işlemini yapar.",
+        "F3 (OSNAP): Endpoint, Midpoint, Center, Quadrant, Intersection, Tangent, Perpendicular gibi noktaları tam yakalar.",
+        "F7 (GRID) ızgara görünümünü, F8 (ORTHO) yatay-dikey diklik kilidini, F9 (SNAP) adım kenetlemeyi açar/kapatır.",
+        "LWDISPLAY (Show/Hide Lineweight) aktif edilmezse katmanlara verilen çizgi kalınlıkları ekranda ince görünür.",
+        "OSNAP işaretçilerinin boyutu sağ tık > Options > Drafting > AutoSnap Marker Size alanından büyütülebilir."
+      ],
+      "examTip": "Klavye fonksiyon tuşları sınavda doğrudan sorulur: F3 = OSNAP (Obje Yakalama), F7 = GRID (Izgara), F8 = ORTHO (Diklik Modu), F9 = SNAP (Adım Kenetleme). Ayrıca Tangent'in teğet, Quadrant'ın çeyrek nokta yakaladığını unutma.",
+      "commonMistakes": [
+        "OSNAP (F3) kapalıyken göz kararı çizgi birleştirip yakınlaştırıldığında hatlarda kopukluk ve HATCH hatası yaşamak.",
+        "SNAP (F9) yanlışlıkla açık kaldığında imlecin takılarak hareket etmesini bilgisayar donması sanmak.",
+        "ZOOM işlemiyle şeklin gerçek boyutunun büyüdüğünü veya küçüldüğünü zannetmek (gerçek boyutu SCALE değiştirir)."
+      ],
+      "realWorldExample": "Bir tek hat şemasında sigorta sembolünü bara çizgisine tam dik bağlamak için F8 (ORTHO) ve OSNAP içindeki Perpendicular ile Endpoint seçenekleri açık tutulur; böylece iletken bağlantıları ne taşar ne de arada boşluk bırakır.",
+      "textDiagram": "DURUM ÇUBUĞU KISAYOLLARI ve OSNAP YAKALAMA NOKTALARI\n+--------+------------------+---------------------------------------+\n| Tuş    | Komut / Mod      | Görevi                                |\n+--------+------------------+---------------------------------------+\n| F3     | OSNAP            | Uç, orta, merkez, teğet, dik yakala   |\n| F7     | GRID             | Arka plan ızgarasını göster/gizle     |\n| F8     | ORTHO            | Sadece 0°/90° yatay-dikey çizim yap   |\n| F9     | SNAP             | İmleci sabit adım aralıklarına kilitle|\n| LW     | LWDISPLAY        | Çizgi kalınlıklarını ekranda göster   |\n+--------+------------------+---------------------------------------+\n\nOSNAP Simgeleri: [ ] Endpoint | /\\ Midpoint | (o) Center | <> Quadrant | X Intersection",
+      "codeExample": "ZOOM -> E   (Zoom Extents: Tüm çizimi ekrana sığdır / Fare tekeri 2x tık)\nZOOM -> W   (Zoom Window: Pencere ile seçilen bölgeyi büyüt)\nZOOM -> P   (Zoom Previous: Bir önceki ekran görünümüne dön)\nOSNAP       (F3: Yakalama noktaları penceresini aç)\nGRID        (F7: Izgara aç/kapa)\nORTHO       (F8: Diklik modu aç/kapa)\nLWDISPLAY   (Çizgi kalınlığı görünümünü ON/OFF yap)"
+    },
+    {
+      "heading": "Blok (BLOCK/INSERT), Tablo (TABLE), Açıklama (LEADER) ve Çıktı (PLOT)",
+      "coreIdea": "Tekrarlı elektrik sembolleri BLOCK ile kütüphaneye dönüştürülür, proje antet ve yükleme cetvelleri TABLE ile oluşturulur, teknik çağrılar LEADER ile eklenir ve PLOT penceresindeki CTB/ölçek ayarlarıyla kâğıt veya PDF çıktısı alınır.",
+      "detailedExplanation": "Elektrik tesisat projelerinde komütatör anahtar, priz, sigorta, armatür gibi semboller yüzlerce kez kullanılır. Bu semboller bir kez çizilip BLOCK (kısayol B) komutuyla tek parça kontrollü nesne hâline getirilir. Block Definition penceresinde Name (blok adı), Base Point (tutma noktası - Pick Point), Objects (Select Objects ile seçim; Retain orijinali bırakır, Convert to Block bloğa çevirir, Delete orijinali siler), Behavior (Annotative, Scale uniformly, Allow exploding) ve Settings (birim) ayarlanır. Oluşturulan bloklar INSERT (kısayol I) komutuyla Current Drawing, Recent veya Other Drawing sekmelerinden ekleme noktası, ölçek (Scale), dönüş açısı (Rotation) ve isteğe bağlı Explode seçenekleriyle çizime çağrılır. Proje kapakları, antetler ve sembol/yükleme tabloları için TABLE komutu kullanılır; burada Data Rows alanına yalnızca veri satırı sayısı girilir (Title ve Header satırları ayrıca eklenir). Tablo seçildiğinde açılan Table Cell şeridinden satır/sütun ekleme, hücre birleştirme (Merge Cells) ve kilitleme yapılır. Çizim üzerine okla teknik not düşmek için LEADER, yeni ok eklemek için MLEADEREDIT (Add Leader), hizalamak için MLEADERALIGN, tek okta toplamak için MLEADERCOLLECT ve stil düzenlemek için MLEADERSTYLE kullanılır. Son aşamada PLOT (PRINT veya Ctrl+P) komutuyla çıktı alınır: Printer/Plotter (yazıcı veya Microsoft Print to PDF), Paper Size (A4, A3, A1 vb.), Plot Area (Display, Extents, Limits, Window), Plot Offset (Center the plot), Plot Scale (Fit to paper veya 1:50 / 1:100 özel ölçek) ve Plot Style Table kalem atamaları (acad.ctb renkli, grayscale.ctb gri tonlamalı, monochrome.ctb siyah-beyaz) ayarlanıp Preview ile kontrol edildikten sonra baskı alınır.",
+      "bulletPoints": [
+        "BLOCK (B) sık kullanılan elektrik sembollerini tek parça kütüphane elemanına dönüştürür; INSERT (I) ile çizime çağrılır.",
+        "TABLE komutunda Data Rows sadece veri satırlarını sayar; Title (ana başlık) ve Header (alt başlık) buna dâhil değildir.",
+        "LEADER tek okla açıklama ekler; Add Leader ok ekler, Align hizalar, Collect birden fazla açıklamayı tek okta toplar.",
+        "PLOT (Ctrl+P) penceresinde Plot Area (Window/Extents/Limits/Display), Scale (1:50 vb.) ve Center the plot ayarlanır.",
+        "Plot Style Table'da acad.ctb renkli, grayscale.ctb gri tonlamalı, monochrome.ctb ise standart siyah-beyaz proje çıktısı üretir."
+      ],
+      "examTip": "PLOT kalem tabloları (acad.ctb = renkli, grayscale.ctb = gri, monochrome.ctb = siyah-beyaz) ile LEADER alt komutları (Add Leader, Align, Collect) hem yazılı sınavlarda hem uygulama değerlendirmelerinde sıkça sorulur.",
+      "commonMistakes": [
+        "BLOCK oluştururken Base Point (tutma noktası) seçmeyi unuttuğu için bloğun imleçten çok uzakta (0,0 orijininde) gelmesi.",
+        "1:50 ölçekli mimari/elektrik projesini yazdırırken 'Fit to paper' işaretini kaldırmadığı için ölçeğin bozulması.",
+        "Siyah-beyaz çıktı almak isterken monochrome.ctb seçmediği için sarı/açık yeşil çizgilerin kâğıtta soluk ve okunaksız çıkması."
+      ],
+      "realWorldExample": "Bir elektrik teknisyeni tüm zayıf ve kuvvetli akım sembollerini (priz, vaviyen, buat, sigorta) ayrı ayrı BLOCK olarak 'semboller_CAD.dwg' kütüphanesinde saklar; proje sonunda antetini TABLE ile oluşturur, pano açıklamalarını MLEADERCOLLECT ile düzenler ve belediye onayı için monochrome.ctb + Microsoft Print to PDF ayarıyla 1:50 ölçekli PDF çıktısı alır.",
+      "textDiagram": "PROJE BİTİRME VE ÇIKTI (PLOT) İŞ AKIŞI\n[Sembol Çiz] --> [BLOCK (B): Name + Base Point + Objects]\n                       |\n                       v\n                 [INSERT (I): Projeye Yerleştir]\n                       |\n                       v\n  [TABLE: Antet & Yükleme Cetveli] + [LEADER: Pano/Hat Notları]\n                       |\n                       v\n  [PLOT (Ctrl+P)]: Printer/PDF -> Plot Area (Window) -> Scale (1:50)\n                   -> Style (monochrome.ctb) -> Preview -> OK",
+      "codeExample": "BLOCK (B)       -> Seçili elektrik sembolünü blok kütüphanesine kaydet\nINSERT (I)      -> Kayıtlı bloğu çizim alanına yerleştir\nTABLE           -> Antet, sembol listesi veya yükleme cetveli oluştur\nLEADER          -> Tek oklu teknik açıklama ekle\nMLEADERCOLLECT  -> Birden fazla açıklamayı tek ok altında topla\nPLOT / PRINT    -> Ctrl+P ile yazıcı veya Microsoft Print to PDF çıktısı al"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "CAD (Computer Aided Design)",
+      "definition": "Mühendislik ve teknik projelerin 2D veya 3D olarak vektörel tabanda çizilmesini, düzenlenmesini ve saklanmasını sağlayan bilgisayar destekli tasarım yazılımı.",
+      "note": "Temel dosya uzantıları *.dwg ve *.dxf'tir."
+    },
+    {
+      "term": "Katman (Layer)",
+      "definition": "Bir çizimdeki farklı tesisat ve mimari elemanları renk, çizgi tipi, çizgi kalınlığı ve görünürlük bakımından ayrı gruplarda yönetmeye yarayan şeffaf çalışma düzlemi.",
+      "note": "Varsayılan başlangıç katmanı 0 (Layer-0) katmanıdır."
+    },
+    {
+      "term": "Object Snap (OSNAP)",
+      "definition": "Çizim yaparken mevcut nesnelerin uç, orta, merkez, kesişim, teğet ve dik gibi geometrik noktalarını tam olarak yakalamayı sağlayan yardımcı mod.",
+      "note": "Klavye kısayolu F3 tuşudur."
+    },
+    {
+      "term": "Ortho Mode",
+      "definition": "Fare imlecinin çizim ve düzenleme sırasında yalnızca yatay ve dikey (90° ve katları) eksenlerde hareket etmesini sağlayan diklik modu.",
+      "note": "Klavye kısayolu F8 tuşudur."
+    },
+    {
+      "term": "Blok (Block)",
+      "definition": "Elektrik sembolleri gibi tekrarlı kullanılan birden fazla çizim elemanının tek parça ve kontrol edilebilir kütüphane nesnesi hâline getirilmiş biçimi.",
+      "note": "BLOCK ile oluşturulur, INSERT ile çağrılır, EXPLODE ile parçalanır."
+    },
+    {
+      "term": "Polyline (PLINE)",
+      "definition": "Birden çok doğru ve yay parçasının tek bir birleşik nesne olarak çizilmesini sağlayan çoklu çizgi komutu.",
+      "note": "LINE komutunun aksine tek tıklamayla bütünü seçilebilir."
+    },
+    {
+      "term": "Hatch",
+      "definition": "Sınırları tamamen kapalı olan 2D alanları desen, tarama çizgisi, katı renk veya degrade dolguyla doldurma komutu.",
+      "note": "Kapalı olmayan alanlarda sınır hatası verir."
+    },
+    {
+      "term": "Plot Style Table (.ctb)",
+      "definition": "CAD çiziminin yazıcıdan veya PDF olarak çıktısı alınırken renklerin kâğıda hangi renk ve kalem kalınlığında basılacağını belirleyen stil tablosu.",
+      "note": "acad.ctb renkli, grayscale.ctb gri, monochrome.ctb siyah-beyaz çıktı verir."
+    },
+    {
+      "term": "MKLTYPE",
+      "definition": "Express Tools altında yer alan ve TV, telefon gibi harf barındıran özel tesisat çizgi tiplerini (*.lin) oluşturmaya yarayan komut.",
+      "note": "Zayıf akım projelerinde standart hat gösterimi için kullanılır."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "CAD yazılımlarının standart dosya uzantıları nelerdir?",
+      "back": "*.dwg (yerel çizim dosyası) ve *.dxf (yazılımlar arası veri değişim formatı).",
+      "hint": "Drawing ve Drawing Exchange Format kısaltmaları.",
+      "tag": "Temel Kavramlar"
+    },
+    {
+      "front": "Çizim ekranında komut satırı kazara kapanırsa hangi kısayol tuşuyla geri getirilir?",
+      "back": "Ctrl + 9",
+      "hint": "Ctrl ile bir rakam tuşunun birleşimidir.",
+      "tag": "Kısayollar"
+    },
+    {
+      "front": "F3, F7, F8 ve F9 fonksiyon tuşları CAD ortamında hangi modları açıp kapatır?",
+      "back": "F3: Object Snap (OSNAP), F7: Grid (Izgara), F8: Ortho Mode (Diklik), F9: Snap Mode (Adım Kenetleme).",
+      "hint": "Durum çubuğundaki en temel dört yardımcı çizim modudur.",
+      "tag": "Kısayollar"
+    },
+    {
+      "front": "Katman (Layer) yönetiminde 'On/Off' ile 'Freeze' arasındaki temel fark nedir?",
+      "back": "Her ikisi de katmanı ekranda ve çıktıda gizler; ancak Off yapılan katman program hesaplamalarına dâhil edilirken, Freeze yapılan katman dondurulur ve hesaplamalara dâhil edilmez.",
+      "hint": "Lamba simgesi ve kar tanesi simgesini düşün.",
+      "tag": "Katmanlar"
+    },
+    {
+      "front": "DIVIDE ve MEASURE komutları arasındaki fark nedir?",
+      "back": "DIVIDE çizgiyi girilen parça sayısına göre eşit böler; MEASURE ise çizgi üzerinde girilen sabit mesafe aralığıyla noktalar yerleştirir.",
+      "hint": "Biri parça adedi, diğeri aralık ölçüsü ister.",
+      "tag": "Çizim Komutları"
+    },
+    {
+      "front": "FILLET ile CHAMFER komutlarının işlev farkı nedir?",
+      "back": "FILLET köşeleri belirlenen yarıçapta yay ile yuvarlatır; CHAMFER ise belirlenen mesafe veya açı ile köşeye doğrusal pah kırar.",
+      "hint": "R (Radius) ve D (Distance) alt seçeneklerini hatırla.",
+      "tag": "Düzenleme"
+    },
+    {
+      "front": "Eğimli bir çizginin gerçek uzunluğunu ve bir dairenin çapını ölçen komutlar hangileridir?",
+      "back": "Eğimli kenar için DIMALIGNED, daire çapı için DIMDIAMETER kullanılır.",
+      "hint": "DIM ön ekli ölçülendirme komutları.",
+      "tag": "Ölçülendirme"
+    },
+    {
+      "front": "PLOT penceresinde acad.ctb, grayscale.ctb ve monochrome.ctb ne tür çıktılar üretir?",
+      "back": "acad.ctb renkli, grayscale.ctb gri tonlamalı, monochrome.ctb siyah-beyaz çıktı üretir.",
+      "hint": "Mono tek renk (siyah-beyaz) anlamındadır.",
+      "tag": "Çıktı Alma"
+    },
+    {
+      "front": "ARRAY komutuyla çoğaltılan nesnelerin tek tek düzenlenebilmesi için önce hangi komut uygulanmalıdır?",
+      "back": "EXPLODE (Patlatma) komutu; çünkü Array ile oluşturulan diziler blok yapısındadır.",
+      "hint": "Blokları bileşenlerine ayıran Modify komutu.",
+      "tag": "Düzenleme"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "ZOOM komutu ile çizim ekranı yakınlaştırıldığında nesnelerin gerçek ölçüleri de büyür.",
+      "isTrue": false,
+      "explanation": "ZOOM yalnızca ekrandaki görüntüleme oranını değiştirir; nesnelerin gerçek boyutlarında hiçbir değişiklik olmaz. Gerçek boyutu SCALE komutu değiştirir."
+    },
+    {
+      "statement": "PLINE (Polyline) komutu ile çizilen çoklu kırıklı çizgiler tek bir nesne olarak seçilebilir.",
+      "isTrue": true,
+      "explanation": "LINE her parçayı bağımsız doğru olarak oluştururken, PLINE tüm segmentleri tek parça birleşik nesne hâlinde çizer."
+    },
+    {
+      "statement": "HATCH komutu ile tarama yapılabilmesi için taranacak bölgenin sınırlarının tamamen kapalı olması gerekir.",
+      "isTrue": true,
+      "explanation": "HATCH (dolgu taraması) yalnızca kapalı sınırlar içinde çalışır; sınırda açıklık varsa tarama yapılamaz."
+    },
+    {
+      "statement": "Katman (Layer) penceresinde 'Lock' özelliği aktif edilen bir katmandaki çizimler ekranda görünmez.",
+      "isTrue": false,
+      "explanation": "Lock (kilitleme) katmanı gizlemez; çizimler ekranda görünmeye devam eder ancak üzerinde düzenleme veya silme yapılması engellenir."
+    },
+    {
+      "statement": "Ortho Mode (F8) aktifken döndürme ve çizim işlemleri 90 derecelik katlar şeklinde gerçekleşir.",
+      "isTrue": true,
+      "explanation": "Ortho Mode aktif olduğunda imleç yatay ve dikey eksenlerde kilitlenir; döndürme ve ayna görüntüsü alma işlemleri 90° katlarıyla yapılır."
+    },
+    {
+      "statement": "TABLE komutu ile tablo oluşturulurken 'Data Rows' kutusuna ana başlık ve alt başlık satırları da dâhil edilerek toplam satır sayısı yazılır.",
+      "isTrue": false,
+      "explanation": "Data Rows bölümüne yalnızca veri satırlarının sayısı girilir; Title (ana başlık) ve Header (alt başlık) satırları bu sayıya dâhil değildir."
+    },
+    {
+      "statement": "Zayıf akım projelerinde kullanılan harfli çizgi tipleri (ör. ---TV---) Express Tools altındaki MKLTYPE komutu ile oluşturulabilir.",
+      "isTrue": true,
+      "explanation": "Standart çizgi kütüphanesinde yer almayan harfli tesisat çizgi tipleri MKLTYPE (Make Linetype) komutu ile oluşturulup *.lin dosyası olarak kaydedilir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Çizim komutlarının çalıştırıldığı ve temel çizim elemanlarının yer aldığı üst menü ____ menüsüdür.",
+      "answer": "Draw",
+      "acceptableAnswers": ["draw", "DRAW", "Çizim"],
+      "hint": "İngilizce 'çizmek' fiilidir.",
+      "explanation": "Draw (Çizim) menüsü LINE, CIRCLE, ARC, POLYGON gibi yeni nesne oluşturma komutlarını barındırır."
+    },
+    {
+      "prompt": "CAD yazılımında çizim uzunluk ve açı birimlerinin ayarlandığı komut ____ komutudur.",
+      "answer": "UNITS",
+      "acceptableAnswers": ["units", "Units"],
+      "hint": "İngilizce 'birimler' anlamına gelir.",
+      "explanation": "Format > Units yolundan veya komut satırına UNITS yazılarak uzunluk birimi, hassasiyet ve açı ayarlanır."
+    },
+    {
+      "prompt": "Bir nesnenin kendisine paralel ve belirtilen mesafe kadar uzağa kopyalanmasını sağlayan düzenleme komutu ____ komutudur.",
+      "answer": "OFFSET",
+      "acceptableAnswers": ["offset", "Offset"],
+      "hint": "Türkçesi 'öteleme'dir.",
+      "explanation": "OFFSET komutu seçilen çizgi, yay veya kapalı çokgeni belirli bir paralel mesafe uzağa kopyalar."
+    },
+    {
+      "prompt": "Birden fazla açıklama çizgisini ve yazısını tek bir açıklama çizgisinde toplamak için ____ (Collect) komutu kullanılır.",
+      "answer": "MLEADERCOLLECT",
+      "acceptableAnswers": ["mleadercollect", "Collect", "collect"],
+      "hint": "Multileader Collect komutunun adıdır.",
+      "explanation": "MLEADERCOLLECT komutu seçilen birden çok açıklamayı düzenli biçimde tek bir ok çizgisinde birleştirir."
+    },
+    {
+      "prompt": "PLOT (çıktı alma) penceresinde siyah-beyaz teknik proje çıktısı almak için Plot Style Table bölümünden ____ seçilir.",
+      "answer": "monochrome.ctb",
+      "acceptableAnswers": ["monochrome", "MONOCHROME.CTB"],
+      "hint": "Tek renk anlamına gelen 'mono' kelimesiyle başlar.",
+      "explanation": "monochrome.ctb tüm renkli katmanları siyah-beyaz olarak, tanımlı çizgi kalınlıklarıyla yazdırır."
+    },
+    {
+      "prompt": "Object Snap (OSNAP) modunda daire ve yayların teğet noktalarını yakalamak için ____ seçeneği aktif edilmelidir.",
+      "answer": "Tangent",
+      "acceptableAnswers": ["tangent", "TANGENT"],
+      "hint": "Teğet kelimesinin İngilizcesidir.",
+      "explanation": "OSNAP içindeki Tangent seçeneği çizgilerin daire veya yaylara tam teğet bağlanmasını sağlar."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "F3 (OSNAP)", "right": "Uç, orta, merkez ve teğet noktalarını yakalama", "hint": "Obje yakalama modu" },
+    { "left": "F8 (ORTHO)", "right": "İmleci yatay ve dikey 90° eksenlere kilitleme", "hint": "Diklik modu" },
+    { "left": "TRIM", "right": "Kesişen nesnelerin fazla kısımlarını kırpma", "hint": "Budama komutu" },
+    { "left": "EXPLODE", "right": "Blok veya Polyline nesneyi parçalara ayırma", "hint": "Patlatma komutu" },
+    { "left": "DIMDIAMETER", "right": "Daire çap ölçülendirmesi yapma", "hint": "Çap (Ø) ölçümü" },
+    { "left": "MATCH", "right": "Bir nesnenin özelliklerini diğerine kopyalama", "hint": "Match Properties" },
+    { "left": "LWDISPLAY", "right": "Çizgi kalınlıklarını ekranda gösterme/gizleme", "hint": "Lineweight görünümü" }
+  ],
+  "quickCheck": [
+    {
+      "question": "Çizim komutlarının çalıştırıldığı ve temel geometrik şekil oluşturma araçlarının bulunduğu menü aşağıdakilerden hangisidir?",
+      "options": ["Dimension", "Draw", "Insert", "Tools"],
+      "correctIndex": 1,
+      "explanation": "Draw (Çizim) menüsü çizgi, daire, yay, çokgen ve tarama gibi tüm çizim oluşturma komutlarını içerir."
+    },
+    {
+      "question": "Bir elektrik tesisat projesinde çizgiyi tam olarak 8 eşit parçaya bölmek için hangi komut kullanılmalıdır?",
+      "options": ["MEASURE", "DIVIDE", "OFFSET", "BREAK"],
+      "correctIndex": 1,
+      "explanation": "DIVIDE komutu bir çizgiyi belirtilen adet kadar eşit parçaya böler; MEASURE ise sabit bir uzunluk aralığı girilerek nokta atar."
+    },
+    {
+      "question": "Bir dairenin çapının (Ø) ölçüsünü çizime eklemek için aşağıdaki komutlardan hangisi kullanılır?",
+      "options": ["DIMLINEAR", "DIMALIGNED", "DIMRADIUS", "DIMDIAMETER"],
+      "correctIndex": 3,
+      "explanation": "DIMDIAMETER dairenin çap ölçüsünü, DIMRADIUS ise yarıçap ölçüsünü verir."
+    },
+    {
+      "question": "CAD ortamında çizgi kalınlıklarının ekranda görünür olup olmamasını kontrol eden durum çubuğu komutu hangisidir?",
+      "options": ["OSNAP", "GRID", "ORTHO", "LWDISPLAY"],
+      "correctIndex": 3,
+      "explanation": "LWDISPLAY (Show/Hide Lineweight) komutu katman veya nesnelere atanan çizgi kalınlıklarının ekranda gösterilmesini sağlar."
+    },
+    {
+      "question": "Ortho Mode (diklik modu) özelliğini klavyeden aktif veya pasif hâle getiren fonksiyon tuşu hangisidir?",
+      "options": ["F3", "F7", "F8", "F9"],
+      "correctIndex": 2,
+      "explanation": "F8 tuşu Ortho Mode'u açar/kapatır. F3 OSNAP, F7 GRID, F9 ise SNAP modunun kısayoludur."
+    },
+    {
+      "question": "Layer Properties Manager penceresinde hangi ayar aktif edildiğinde o katmandaki çizimler ekranda görünmez ve program hesaplamalarına da dâhil edilmez?",
+      "options": ["Lock", "Freeze", "On", "Plot"],
+      "correctIndex": 1,
+      "explanation": "Freeze (dondurma) katmanı hem ekrandan hem çıktıdan gizler hem de hesaplamaların dışında tutar. On/Off yalnızca gizler ama hesaplamaya dâhil eder."
+    },
+    {
+      "question": "Çizim ekranında çizilmiş tüm nesneleri tek seferde ekrana tam olarak sığdıran Zoom alt komutu hangisidir?",
+      "options": ["Zoom Dynamic", "Zoom Scale", "Zoom Extents", "Zoom Previous"],
+      "correctIndex": 2,
+      "explanation": "Zoom Extents (E veya fare tekerleğine çift tıklama) çizilmiş tüm nesneleri ekran sınırlarına tam sığdırır."
+    },
+    {
+      "question": "Daire dışına teğet olacak şekilde düzgün bir dokuzgen çizmek isteyen kullanıcı, POLYGON komutunda kenar sayısı (9) ve merkez seçiminden sonra hangi seçeneği girmelidir?",
+      "options": ["Inscribed in circle (I)", "Circumscribed about circle (C)", "Dimensions (D)", "Radius (R)"],
+      "correctIndex": 1,
+      "explanation": "POLYGON komutunda 'I' (Inscribed) daire içine, 'C' (Circumscribed) ise daire dışına çokgen çizer."
+    },
+    {
+      "question": "Farklı renklerdeki katmanlardan oluşan bir elektrik tesisat projesini siyah-beyaz olarak PDF'e aktarmak için PLOT penceresinde hangi ikili birlikte seçilmelidir?",
+      "options": ["acad.ctb ve Display", "monochrome.ctb ve Microsoft Print to PDF", "grayscale.ctb ve Limits", "acad.ctb ve Fit to paper"],
+      "correctIndex": 1,
+      "explanation": "Microsoft Print to PDF sanal yazıcısı dosyayı *.pdf olarak kaydeder; monochrome.ctb kalem tablosu ise tüm renkli çizgileri net siyah-beyaz çıktıya dönüştürür."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "CAD yazılımında sık kullanılan bir komütatör anahtar sembolünü blok (BLOCK) hâline getirme adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Komütatör anahtar sembolünü uygun katman ve ölçülerde çiz.",
+        "Komut satırına B (veya BLOCK) yazarak Block Definition penceresini aç.",
+        "Name alanına blok adını yaz ve Select Objects ile sembol elemanlarını seçip Enter'a bas.",
+        "Base Point bölümünden Pick Point ile bloğun tutma noktasını belirle.",
+        "Behavior ve birim ayarlarını kontrol edip OK butonuna basarak bloğu kaydet."
+      ],
+      "explanation": "Blok oluşturmadan önce sembol çizilmiş olmalı; ardından ad, nesne seçimi ve tutma noktası tanımlanarak blok kütüphaneye kaydedilmelidir."
+    },
+    {
+      "prompt": "Zayıf akım projesi için özel '---TV---' çizgi tipini MKLTYPE komutuyla oluşturma adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Çizim alanında örnek kısa çizgileri ve araya 'TV' harflerini uygun boyutta çiz.",
+        "Express Tools menüsünden Make Linetype seç veya komut satırına MKLTYPE yaz.",
+        "Açılan pencerede *.lin dosya adını ve kaydedileceği klasörü belirle.",
+        "Komut satırında çizgi tipi adını ve açıklamasını gir.",
+        "Örnek çizginin başlangıç ve bitiş noktalarını tıklayıp tüm şekli seçerek Enter'a bas."
+      ],
+      "explanation": "MKLTYPE mevcut bir çizgi+metin desenini tarayarak tekrarlanabilir *.lin çizgi tipi dosyasına dönüştürür."
+    },
+    {
+      "prompt": "Tamamlanmış bir elektrik tesisat projesinin 1:50 ölçekli siyah-beyaz PDF çıktısını PLOT penceresinden alma adımlarını sıraya diziniz.",
+      "items": [
+        "Ctrl+P veya PLOT komutu ile Plot-Model penceresini aç.",
+        "Printer/Plotter listesinden Microsoft Print to PDF ve uygun Paper Size seç.",
+        "Plot Area bölümünden Window seçerek yazdırılacak pafta çerçevesini işaretle.",
+        "Fit to paper işaretini kaldırıp Scale alanından 1:50 ölçeğini ve Center the plot seçeneğini ayarla.",
+        "Plot Style Table alanından monochrome.ctb seçip Preview ile kontrol ettikten sonra OK ile kaydet."
+      ],
+      "explanation": "Ölçekli çıktı alırken Fit to paper kapatılmalı, pencere alanı ve monochrome.ctb kalem stili ön izleme (Preview) ile doğrulanmalıdır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "HATCH Tarama Hatası ve Kopuk Köşe Sorunu",
+      "scenario": "Bir öğrenci, pano yerleşim projesinde betonarme kolon kesitini çizmek için LINE komutunu kullanarak dört kenar çizmiş, ardından HATCH komutuyla kolonu taramak istediğinde program 'A closed boundary could not be determined' uyarısı vermiştir. Öğrenci köşeye ZOOM ile yaklaştığında çizgilerin uçlarının birbirine değmediğini ve 2 mm boşluk kaldığını fark etmiştir.",
+      "question": "Bu hatanın temel nedeni ve en doğru çözüm yolu aşağıdakilerden hangisidir?",
+      "options": [
+        "Çizim birimi santimetre seçildiği için HATCH çalışmamıştır; UNITS ayarı inç yapılmalıdır.",
+        "OSNAP (F3) kapalı çizim yapıldığından sınır açık kalmıştır; OSNAP (Endpoint) açılarak köşeler birleştirilmeli veya FILLET (R=0) / EXTEND ile kapatılmalıdır.",
+        "Katman rengi siyah seçildiği için tarama görünmemektedir; katman Freeze yapılmalıdır.",
+        "LINE komutuyla çizilen hiçbir kapalı alana HATCH uygulanamaz; sadece CIRCLE taranabilir."
+      ],
+      "correctIndex": 1,
+      "explanation": "HATCH komutu yalnızca tamamen kapalı sınırları tarayabilir. OSNAP (F3) kapalı çalışıldığında uç noktalar tam birleşmez; Endpoint yakalama veya FILLET (R=0)/EXTEND ile sınır kapatıldığında tarama sorunsuz uygulanır."
+    },
+    {
+      "title": "Mimari Altlıkta Yanlışlıkla Silinen Duvarlar ve Soluk Çıktı",
+      "scenario": "Proje ofisinde bir elektrik teknisyeni mimari plan üzerine aydınlatma linyelerini çizerken yanlışlıkla birkaç mimari duvar çizgisini silmiş; ayrıca projeyi yazıcıdan çıkardığında sarı renkte çizdiği zayıf akım hatlarının beyaz kâğıt üzerinde neredeyse okunmadığını görmüştür.",
+      "question": "Teknisyen bu iki sorunu kalıcı olarak çözmek için sırasıyla hangi CAD özelliklerini kullanmalıdır?",
+      "options": [
+        "Mimari katmanı Freeze yapmalı ve çıktıyı acad.ctb ile almalıdır.",
+        "Mimari katmanı Lock (kilitli) yapmalı ve PLOT penceresinde Plot Style Table olarak monochrome.ctb seçmelidir.",
+        "Mimari katmanı On/Off ile kapatmalı ve çıktıyı Fit to paper ile almalıdır.",
+        "Mimari planı EXPLODE ile patlatmalı ve çıktı çözünürlüğünü düşürmelidir."
+      ],
+      "correctIndex": 1,
+      "explanation": "Mimari katmanı Lock (kilitli) yapmak duvarların görünür kalmasını sağlarken yanlışlıkla silinmesini engeller; monochrome.ctb ise sarı gibi açık renkli katmanları kâğıda net siyah olarak basar."
+    },
+    {
+      "title": "Dizi Kopyalanan Armatürlerden Birinin Kaldırılması",
+      "scenario": "Bir atölye tavan aydınlatma planında 4 sütun ve 3 satır olacak şekilde ARRAYRECT komutuyla 12 adet floresan armatür yerleştirilmiştir. Ancak tavan ortasında havalandırma kanalı geçtiği için yalnızca ortadaki bir armatürün silinmesi gerekmektedir. Öğrenci ERASE ile o armatüre tıkladığında 12 armatürün tamamı seçilmektedir.",
+      "question": "Yalnızca tek bir armatürü silip diğer 11 armatürü koruyabilmek için ilk olarak ne yapılmalıdır?",
+      "options": [
+        "Armatür katmanı kilitlenip TRIM komutu çalıştırılmalıdır.",
+        "ARRAY sonucu oluşan blok yapısı EXPLODE komutu ile patlatılıp bileşenlerine ayrılmalı, ardından ilgili armatür ERASE ile silinmelidir.",
+        "JOIN komutu ile tüm armatürler birleştirilip BREAK uygulanmalıdır.",
+        "ZOOM Extents yapılıp STRETCH komutu ile armatür dışarı çekilmelidir."
+      ],
+      "correctIndex": 1,
+      "explanation": "Array komutlarıyla oluşturulan diziler tek bir ilişkili blok yapısındadır. EXPLODE komutuyla dizi bağımsız nesnelere ayrıldığında istenen tek armatür rahatlıkla silinebilir veya taşınabilir."
+    }
+  ]
+}

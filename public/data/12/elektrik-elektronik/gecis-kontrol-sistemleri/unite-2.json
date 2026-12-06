@@ -1,0 +1,406 @@
+{
+  "id": "12-elektrik-elektronik-gecis-kontrol-sistemleri-u2",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Geçiş Kontrol Sistemleri",
+  "subjectSlug": "gecis-kontrol-sistemleri",
+  "branches": [
+    "guvenlik-sistemleri"
+  ],
+  "unitNumber": 2,
+  "title": "Geçiş Kontrol Sistemleri ve Cihazları",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Geçiş Kontrol Sistemleri 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/GEÇİŞ KONTROL SİSTEMLERİ 11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "170-486",
+    "chapter": "2. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Otopark Sistemleri: Bahçe Kapıları, Bariyerler ve Güvenlik Sensörleri",
+      "coreIdea": "Otopark ve bahçe kapısı otomasyonunda motorlu mekanizmaların araç ve yayalara çarpmasını önlemek için emniyet fotoseli, loop dedektör, safety edge ve flaşör lamba kullanılır.",
+      "detailedExplanation": "Araç geçiş kontrolünde yana kayar/dairesel bahçe kapıları ve kollu otopark bariyerleri kullanılır. Bariyerler kol uzunluğuna (3–6 m) göre uygun dengeleme yayıyla ayarlanır ve motor kontrol kartı üzerinden açılma/kapanma hızı ile otomatik kapanma süresi programlanır. Araç ve yaya güvenliği için zorunlu koruma elemanları vardır: 1) Emniyet Fotoseli (IR): Karşılıklı alıcı-verici arasında görünmez kızılötesi ışın oluşturur; kapı/bariyer kapanırken araya araç veya insan girerse ışın kesilir ve sistem derhal durup geri açılır. 2) Loop (Manyetik Kütle) Dedektörü: Asfalt/zemin altına yerleştirilen tel bobinin endüktans değişimiyle yalnızca metal araç kütlelerini algılar (insanları algılamaz); araç bariyer altındayken kolun inmesini engeller veya çıkışta otomatik açma tetiği verir. 3) Safety Edge (Pnömatik/Elektrikli Emniyet Lastiği): Kapı veya bariyer alt kenarına takılan basınca duyarlı lastik profil, engele dokunduğu anda hareketi geri çevirir. 4) Flaşör Lamba: Kapı/bariyer hareket hâlindeyken yanıp sönerek çevredekileri görsel olarak uyarır.",
+      "bulletPoints": [
+        "Emniyet fotoseli (IR) kapanma sırasında araya engel girdiğinde kapıyı/bariyeri durdurup geri açar.",
+        "Loop dedektör zemin altındaki indüktif döngüyle yalnızca metal araç varlığını algılar.",
+        "Safety Edge emniyet lastiği fiziksel temas anında ezilmeyi önlemek için kapıyı geri döndürür.",
+        "Bariyer kolu değişiminde veya kısaltılmasında kol ağırlığına göre dengeleme yayı yeniden ayarlanmalıdır.",
+        "Flaşör lamba hareket süresince ikaz verir; HGS/OGS (UHF RFID) ve Plaka Tanıma (PTS) ise temassız hızlı araç geçişi sağlar."
+      ],
+      "examTip": "Emniyet fotoseli ile Loop dedektör farkını kesin bil: Emniyet fotoseli ışın kesen her şeyi (insan+araç) algılar; Loop dedektör ise zemin altı bobiniyle yalnızca METAL araç kütlesini algılar!",
+      "commonMistakes": [
+        "Otopark bariyerinde emniyet fotoseli olmadan otomatik zamanlı kapanma açmak (kol aracın tavanına çarpabilir).",
+        "Bariyer kolunun ucunu kesip kısalttıktan sonra dengeleme yayını gevşetmemek (kol yukarı fırlayarak mekanizmaya zarar verir)."
+      ],
+      "realWorldExample": "Bir site otoparkında girişe Plaka Tanıma Sistemi (PTS) kamerası kurulur; bariyer altında hem emniyet fotoseli hem de asfalt içinde loop dedektörü bulunarak aracın üzerine kolun inmesi çift güvenlikli olarak önlenir.",
+      "textDiagram": "+----------------------------------------------------------+\n|           OTOPARK BARIYER GUVENLIK ELEMANLARI            |\n+----------------------------------------------------------+\n| [Flasor Lamba]   -> Hareket uyari isigi                  |\n| [Emniyet Fotosel]-> IR isin kesilince dur/geri ac        |\n| [Safety Edge]    -> Temas aninda geri donus lastigi      |\n| [Loop Dedektor]  -> Zemin alti metal arac algilama       |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "HGS/OGS, Plaka Tanıma (PTS) ve Araç Altı Görüntüleme Sistemleri",
+      "coreIdea": "Modern araç geçişlerinde UHF RFID etiketli HGS/OGS sistemleri, OCR tabanlı Plaka Tanıma Sistemleri (PTS) ve yüksek güvenlikli tesislerde Araç Altı Görüntüleme sistemleri kullanılır.",
+      "detailedExplanation": "Büyük otoparklarda ve sitelerde araç kuyruklarını önlemek için temassız tanımlama teknolojileri kullanılır. HGS/OGS (UHF RFID 860-960 MHz) sistemlerinde araç ön camına yapıştırılan pasif UHF etiketler, direk üzerindeki uzun menzilli anten tarafından 5–10 metre uzaktan okunur ve yetkili listedeyse bariyer otomatik açılır. Plaka Tanıma Sistemlerinde (PTS) ise özel IR aydınlatmalı ve yüksek enstantaneli IP kameralar gece dahi far parlamasından etkilenmeden araç plakasının fotoğrafını çeker; OCR (Optik Karakter Tanıma) yazılımı plakayı metne çevirerek veri tabanındaki izinli listeyle karşılaştırır ve geçiş kaydı tutar. Yüksek güvenlikli tesislerde (askeriye, elçilik, kritik kurumlar) ek olarak yol zeminine gömülen Araç Altı Görüntüleme (UVSS) tarayıcıları ile aracın şasi altı yüksek çözünürlüklü taranarak yabancı cisim/patlayıcı kontrolü yapılır. Ayrıca AVM otoparklarında boş/dolu park yerlerini ultrasonik sensörlerle gösteren Otopark Yönlendirme Sistemleri yer alır.",
+      "bulletPoints": [
+        "HGS/OGS otopark sistemleri UHF RFID (860-960 MHz) ile 5-10 m mesafeden etiket okur.",
+        "Plaka Tanıma (PTS) yüksek hızlı IR kameralar ve OCR yazılımı ile plakayı otomatik okuyup bariyeri tetikler.",
+        "Metalize (kurşunlu/ısı camlı) araç ön camları UHF RFID okuma mesafesini düşürebilir (far üstü etiket kullanılır).",
+        "Araç Altı Görüntüleme (UVSS) kritik tesis girişlerinde şasi altını tarar.",
+        "Ücretli otoparklarda bilet makinesi, bariyer ve çıkış ödeme noktası merkezi yazılımla haberleşir."
+      ],
+      "examTip": "Plaka Tanıma Sisteminin (PTS) plakadaki harf ve rakamları görüntüden metne çevirmek için 'OCR (Optik Karakter Tanıma)' teknolojisini kullandığını unutma.",
+      "commonMistakes": [
+        "PTS kamerasını normal CCTV güvenlik kamerası gibi yüksekten ve geniş açıyla takıp plaka karakterlerini okuyamamak (PTS kamerası dar açılı ve far parlamasını kesen IR filtreli olmalıdır).",
+        "HGS/OGS UHF etiketini metal cam sileceği veya metalize cam arkasına yapıştırmak."
+      ],
+      "realWorldExample": "Bir hastane otoparkı girişinde loop dedektör aracın geldiğini algılayıp PTS kamerasını tetikler; OCR yazılımı plakayı 0,3 saniyede okuyup bariyeri açar ve geçiş fotoğrafını veri tabanına kaydeder.",
+      "textDiagram": "  [Arac Gelir] -> [Loop Tetigi] -> [PTS Kamera (IR)] -> [OCR Yazilimi]\n                                                              |\n  [Bariyer Acilir] <----(Yetkili Plaka?)----------------------+ "
+    },
+    {
+      "heading": "Otomatik Kapı Sistemleri (Kayar, Döner, Kepenk ve Seksiyonel)",
+      "coreIdea": "Otomatik kayar, döner, kepenk ve seksiyonel kapılar; yaklaşım radarı, perde fotosel, pnömatik/topuk emniyet lastikleri ve limit switche dayalı güvenli hareket kontrolü sağlar.",
+      "detailedExplanation": "Ticari ve endüstriyel yapılarda yoğun kullanılan otomatik kapılar beş ana grupta toplanır: 1) Radarlı Otomatik Kayar Kapılar: Üstteki mikrodalga/IR hareket radarı yaklaşan kişiyi algılayıp DC motor + triger kayışla kanatları açar; kapanma sırasında arada duran kişiyi korumak için mutlaka kapı boşluğuna Emniyet Fotoseli veya kombine perde radar-fotosel takılır (hareket etmeyen kişiyi de görür). 2) Otomatik Döner Kapılar: Isı kaybını (hava akımını) önler; kanat kenarlarında dikey ve topuk emniyet lastikleri (sıkışma önleyici) bulunur. 3) Panjur ve Kepenk Sistemleri: Genellikle boru tipi Tüp Motorlar (230 V AC, dâhili mekanik/elektronik alt-üst limit switcli) ile sürülür ve uzaktan kumanda alıcısıyla kontrol edilir. 4) Seksiyonel (Garaj/Fabrika) Kapılar: Tavan rayları boyunca yukarı katlanan panellerden oluşur; yay dengelemeli ve pnömatik alt emniyet sensörlüdür. 5) Hızlı PVC Kapılar: Lojistik ve gıda tesislerinde ısı/hijyen izolasyonu için saniyede 1-2 m hızla açılır ve boy fotoseli/lazer sensörle korunur.",
+      "bulletPoints": [
+        "Otomatik kayar kapıda mikrodalga radar yalnızca hareketli cismi algılar; sabit duran kişiyi korumak için emniyet fotoseli şarttır.",
+        "Otomatik döner kapılarda sıkışmayı önlemek için dikey ve topuk emniyet lastikleri bulunur.",
+        "Panjur ve kepenk sistemlerinde genellikle boru içine gizlenen mekanik limit switcli Tüp Motorlar kullanılır.",
+        "Seksiyonel ve hızlı PVC kapılarda alt kenar pnömatik sensör ve boy fotoseli çarpma güvenliği sağlar.",
+        "Elektrik kesintisinde otomatik kapıların elle açılabilmesi için mekanik boşa alma (debrayaj) kolu veya akü kiti bulunur."
+      ],
+      "examTip": "Radarlı kayar kapıda 'mikrodalga radarın sabit duran insanı algılayamadığını', bu nedenle araya sabit duran birini ezmemesi için mutlaka 'Emniyet Fotoseli' bağlandığını unutma!",
+      "commonMistakes": [
+        "Tüp motorun alt ve üst durma limit vidalarını ayarlamadan kepengi çalıştırıp mekanizmayı kırmak.",
+        "Kayar kapının yalnızca radarla güvenli olduğunu sanıp emniyet fotoselini iptal etmek."
+      ],
+      "realWorldExample": "Bir mağaza girişindeki otomatik kayar kapıda müşteri tam kapı ortasında durup telefonuna bakarken radar hareket algılamasa bile emniyet fotoseli ışını kesildiği için kapı kapanmaz ve güvenli kalır.",
+      "textDiagram": "+----------------------------------------------------------+\n|           OTOMATIK KAYAR KAPI GUVENLIK MANTIGI           |\n+----------------------------------------------------------+\n|  [Mikrodalga Radar] -> Hareketli kisiyi gorur -> Acar    |\n|  [Emniyet Fotoseli] -> Sabit duran kisiyi gorur -> Kapatmaz\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Turnikeler, Metal Arama Dedektörleri ve X-Ray Cihazları",
+      "coreIdea": "Yaya geçiş kontrolünde tripod/hızlı turnikeler, güvenlik taramasında ise el/kapı tipi elektromanyetik metal dedektörleri ve bagaj içi X-Ray görüntüleme cihazları kullanılır.",
+      "detailedExplanation": "Bina girişlerinde kontrollü ve tekil yaya geçişi için Turnikeler kullanılır: Tripod (3 kollu) turnikeler (en yaygın, düşen kol/drop-arm özelliğiyle yangında kolu aşağı düşürerek serbest kaçış sağlar), Hızlı Geçiş (Speed Gate) turnikeleri, Engelli Geçiş (VIP) turnikeleri ve Tam Boy (Boy) turnikeler. Turnike elektronik kontrol kartı; kart okuyucudan veya buton/kumandadan gelen kuru kontak tetiğiyle selenoid kilidi açar ve optik/enkoder sensörle kişinin geçtiğini doğrulayıp tekrar kilitler. Güvenlik Tarama Cihazları: 1) El Tipi ve Kapı Tipi Metal Arama Dedektörleri: Verici bobinin oluşturduğu alternatif manyetik alanın metal nesnelerde indüklediği girdap akımlarını algılayarak sesli/ışıklı alarm verir; kapı tipi dedektörlerde çoklu bölge (zone) göstergesi metalin vücuttaki yüksekliğini gösterir ve hassasiyet ayarı yapılır. 2) X-Ray Bagaj Kontrol Cihazı: X-ışınlarının maddelerin atom numarasına ve yoğunluğuna göre farklı soğurulması ilkesiyle çalışır; ekranda organik maddeler turuncu, inorganik/karışık maddeler yeşil, ağır metaller ise mavi/siyah renkte gösterilir. Kurşun perdeler radyasyon sızıntısını önler.",
+      "bulletPoints": [
+        "Tripod turnikelerde 'Drop-Arm (Düşen Kol)' özelliği acil durum/yangın anında kolu düşürerek yolu açar.",
+        "Turnike kontrol kartında geçiş süresi aşımı (ör. 5 sn geçilmezse kilitle) ve tek/çift yön modu ayarlanır.",
+        "Metal arama dedektörleri elektromanyetik indüksiyon ilkesiyle metal nesneleri tespit eder.",
+        "X-Ray cihazlarında renk kodlaması: Organik = Turuncu, İnorganik = Yeşil, Metal = Mavi/Siyah.",
+        "X-Ray cihazlarında giriş-çıkış kurşun perdelerinin yırtık olmaması radyasyon güvenliği için zorunludur."
+      ],
+      "examTip": "X-Ray cihazındaki ekran renk kodlarını kesin ezberle: Turuncu = Organik madde, Yeşil = İnorganik/karışık, Mavi/Siyah = Metal! Ayrıca tripod turnikedeki 'Drop-Arm' özelliğini unutma.",
+      "commonMistakes": [
+        "İki adet kapı tipi metal dedektörü birbirine çok yakın koyup manyetik alanlarının birbirini parazitlemesine yol açmak.",
+        "X-Ray cihazı çalışırken elini kurşun perdeden içeri tünele sokmak (radyasyon güvenliği ihlali!)."
+      ],
+      "realWorldExample": "Bir adliye binası girişinde ziyaretçiler çok bölgeli kapı tipi metal dedektöründen geçerken çantaları X-Ray tüneline konur; ekranda turuncu görünen şişe (organik sıvı) ve mavi görünen anahtarlık kolayca ayırt edilir.",
+      "textDiagram": "+----------------------------------------------------------+\n|           X-RAY BAGAJ GORUNTULEME RENK KODLARI            |\n+----------------------+-----------------------------------+\n| TURUNCU              | Organik maddeler (kagit, sivi, vb)|\n| YESIL                | Inorganik / karisik maddeler      |\n| MAVI / SIYAH         | Metaller ve yuksek yogunluk       |\n+----------------------+-----------------------------------+"
+    },
+    {
+      "heading": "Bekçi Tur Kontrol, Sıramatik ve Araç Takip Sistemleri",
+      "coreIdea": "Güvenlik görevlisi devriyeleri RFID/NFC Bekçi Tur sistemleriyle, müşteri yoğunluğu Sıramatik sistemleriyle, filo araçları ise GPS/GSM tabanlı Araç Takip sistemleriyle izlenir.",
+      "detailedExplanation": "Geçiş kontrol teknolojileri yalnızca kapı ve bariyerlerle sınırlı değildir. Bekçi Tur Kontrol Sistemleri: Güvenlik görevlilerinin belirlenen noktalara (kontrol noktalarına monte edilen pasif RFID/iButton etiketlere) belirtilen saatlerde gidip gitmediğini denetler; görevli elindeki dayanıklı okuyucu kalemi/terminali noktalara okutur ve veriler USB/GSM üzerinden yazılıma aktarılarak devriye raporu alınır. Sıramatik Sistemleri: Banka, hastane ve kamu kurumlarında bilet dağıtıcı kiosk (termal yazıcı), çağrı terminalleri, ana gösterge panoları (LED/LCD) ve sesli anons ünitesinden oluşur; RS-485 veya TCP/IP ile haberleşerek sıra düzeni sağlar. Araç Takip Sistemleri: Araçlara gizlice monte edilen GPS (uydu konum) + GSM/GPRS (mobil veri) modüllü cihazlar aracın anlık konumunu, hızını, rölanti süresini, güzergâhını ve yakıt/kapı sensörü bilgilerini harita sunucusuna gönderir; acil durumda uzaktan motor blokajı (röle üzerinden) yapabilir.",
+      "bulletPoints": [
+        "Bekçi tur sisteminde kontrol noktaları pasif RFID/NFC etiketlerdir; pil gerektirmez ve her hava şartında çalışır.",
+        "Bekçi tur yazılımı eksik veya geç kalınan devriye noktalarını raporlar.",
+        "Sıramatik sistemleri bilet kiosku, banka/gişe çağırma ünitesi ve LED/LCD göstergelerden oluşur.",
+        "Araç takip cihazları konum bilgisini GPS uydularından alır, GSM/GPRS ağıyla merkeze iletir.",
+        "Araç takip sistemlerinde haricî röle ile yetkisiz kullanımda yakıt/marş devresi güvenli şekilde bloke edilebilir."
+      ],
+      "examTip": "Araç takip sisteminde konumun GPS uydularından alındığını, bu konum verisinin merkeze GSM/GPRS hücresel ağıyla gönderildiğini karıştırma!",
+      "commonMistakes": [
+        "GPS modülünün veriyi uyduya geri gönderdiğini sanmak (GPS sadece uydudan tek yönlü konum sinyali alır; merkeze veri GSM/GPRS üzerinden gider).",
+        "Bekçi tur kontrol noktalarının pilli verici olduğunu düşünmek (pasif RFID/iButton etiketler pilsizdir)."
+      ],
+      "realWorldExample": "Bir fabrikanın 12 noktalı gece devriyesinde güvenlik görevlisi her saat başı elindeki bekçi tur cihazını duvarlardaki pasif RFID noktalara okutur; sabah vardiya amiri bilgisayardan tüm devriye saatlerini kontrol eder.",
+      "textDiagram": "  [GPS Uydulari] --(Konum)--> [Arac Takip Cihazi] --(GSM/GPRS)--> [Merkez Sunucu]\n\n  [Bekci Tur Kalemi] <--(Pasif RFID Nokta)-- [Devriye Raporu (PC)]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Emniyet Fotoseli",
+      "definition": "Kapanan kapı veya bariyer aralığında görünmez kızılötesi ışın oluşturarak araya cisim girdiğinde sistemi durdurup geri açan güvenlik sensörü."
+    },
+    {
+      "term": "Loop Dedektör",
+      "definition": "Yol zemini altına gömülen tel döngünün endüktans değişimiyle yalnızca metal araçların varlığını algılayan dedektör."
+    },
+    {
+      "term": "Safety Edge",
+      "definition": "Kapı veya bariyer kenarına takılan ve fiziksel temas anında basıncı algılayarak hareketi tersine çeviren emniyet lastiği."
+    },
+    {
+      "term": "Plaka Tanıma Sistemi (PTS)",
+      "definition": "IR kamera ile çekilen araç plaka görüntüsünü OCR (Optik Karakter Tanıma) yazılımıyla metne çevirerek otomatik geçiş sağlayan sistem."
+    },
+    {
+      "term": "Drop-Arm (Düşen Kol)",
+      "definition": "Tripod turnikelerde elektrik kesintisi veya yangın alarmı geldiğinde kolun aşağı düşerek acil kaçış yolunu açması özelliği."
+    },
+    {
+      "term": "X-Ray Bagaj Kontrol Cihazı",
+      "definition": "X-ışınlarının soğurulma farkına göre çanta içindeki organik (turuncu), inorganik (yeşil) ve metal (mavi) nesneleri görüntüleyen cihaz."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Emniyet fotoseli ile Loop dedektör arasındaki algılama farkı nedir?",
+      "back": "Emniyet fotoseli ışını kesen her nesneyi (insan, hayvan, araç) algılar; Loop dedektör ise yalnızca zemin üzerindeki metal araç kütlesini algılar.",
+      "hint": "IR ışın vs Manyetik kütle",
+      "tag": "Otopark"
+    },
+    {
+      "front": "Radarlı otomatik kayar kapıda mikrodalga radara ek olarak neden mutlaka emniyet fotoseli bağlanır?",
+      "back": "Mikrodalga radar yalnızca hareket eden cisimleri algılar; kapı aralığında hareketsiz duran bir kişinin sıkışmasını önlemek için emniyet fotoseli şarttır.",
+      "hint": "Hareketsiz cisim güvenliği",
+      "tag": "Otomatik Kapı"
+    },
+    {
+      "front": "X-Ray bagaj kontrol cihazı ekranında Turuncu, Yeşil ve Mavi/Siyah renkler hangi maddeleri temsil eder?",
+      "back": "Turuncu: Organik maddeler; Yeşil: İnorganik/karışık maddeler; Mavi/Siyah: Metaller ve yüksek yoğunluklu cisimler.",
+      "hint": "Atom numarasına göre renk",
+      "tag": "X-Ray"
+    },
+    {
+      "front": "Tripod turnikelerdeki 'Drop-Arm (Düşen Kol)' özelliğinin amacı nedir?",
+      "back": "Yangın alarmı veya elektrik kesintisi durumunda kolun otomatik aşağı düşerek insanların serbestçe tahliye olmasını sağlamak.",
+      "hint": "Acil kaçış",
+      "tag": "Turnike"
+    },
+    {
+      "front": "Araç takip sisteminde konum bilgisi nereden alınır ve merkez sunucuya hangi ağla gönderilir?",
+      "back": "Konum GPS uydularından alınır; merkez sunucuya GSM/GPRS (mobil hücresel ağ) üzerinden gönderilir.",
+      "hint": "GPS + GSM",
+      "tag": "Araç Takip"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Asfalt altına döşenen loop dedektör yayaların geçişini algılayarak bariyeri açar.",
+      "isTrue": false,
+      "explanation": "Loop dedektör indüktans değişimiyle çalıştığı için yalnızca büyük metal kütleleri (araçları) algılar, yayaları algılamaz."
+    },
+    {
+      "statement": "Otomatik kayar kapıda mikrodalga radar sabit duran bir insanı algılayamadığı için kapı boşluğunda mutlaka emniyet fotoseli bulunmalıdır.",
+      "isTrue": true,
+      "explanation": "Emniyet fotoseli kapı arasında hareketsiz duran kişiyi algılayıp kapanmayı durdurur."
+    },
+    {
+      "statement": "X-Ray bagaj kontrol cihazında organik maddeler turuncu, metaller ise mavi/siyah renkte görüntülenir.",
+      "isTrue": true,
+      "explanation": "X-Ray cihazlarında atom numarasına göre standart renk kodlaması uygulanır."
+    },
+    {
+      "statement": "Bariyer kolu kısaltıldığında kol hafiflediği için dengeleme yayının ayarının kontrol edilmesine gerek yoktur.",
+      "isTrue": false,
+      "explanation": "Kol kısalıp hafiflediğinde eski sert yay ayarı kolu yukarı fırlatır; yay gerginliği mutlaka yeniden ayarlanmalıdır."
+    },
+    {
+      "statement": "Bekçi tur kontrol sistemindeki duvar noktaları pilsiz pasif RFID veya iButton etiketlerden oluşur.",
+      "isTrue": true,
+      "explanation": "Pasif noktalar enerjiyi görevlinin elindeki okuyucudan aldığı için pil gerektirmez."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Yol zemini altına gömülen tel döngü ile yalnızca metal araçların varlığını algılayan sisteme ____ dedektör denir.",
+      "answer": "loop",
+      "acceptableAnswers": [
+        "Loop",
+        "manyetik kütle",
+        "indüktif"
+      ],
+      "hint": "İngilizce halka/döngü anlamına gelir.",
+      "explanation": "Loop dedektör araç geldiğinde veya altındayken bobin endüktansındaki değişimi algılar."
+    },
+    {
+      "prompt": "Plaka Tanıma Sistemlerinde (PTS) kamera görüntüsündeki plaka karakterlerini metne çeviren yazılıma ____ (Optik Karakter Tanıma) denir.",
+      "answer": "OCR",
+      "acceptableAnswers": [
+        "ocr"
+      ],
+      "hint": "Optical Character Recognition",
+      "explanation": "OCR algoritması görüntüdeki harf ve rakamları dijital veriye dönüştürür."
+    },
+    {
+      "prompt": "Panjur ve kepenk sistemlerinde borunun içine gizlenerek çalışan motora ____ motor denir.",
+      "answer": "tüp",
+      "acceptableAnswers": [
+        "Tüp",
+        "boru"
+      ],
+      "hint": "Silindirik boru şeklindeki motordur.",
+      "explanation": "Tüp motorlar dahili limit anahtarlarıyla panjur ve kepenkleri sürer."
+    },
+    {
+      "prompt": "X-Ray cihazının ekranında ____ maddeler turuncu, metaller ise ____/siyah renkte görünür.",
+      "answer": "organik",
+      "acceptableAnswers": [
+        "Organik"
+      ],
+      "hint": "Gıda, kâğıt, plastik gibi maddelerdir.",
+      "explanation": "Organik maddeler turuncu, inorganik maddeler yeşil, metaller mavi/siyah gösterilir."
+    },
+    {
+      "prompt": "Tripod turnikelerde yangın anında kolun aşağı düşerek serbest geçiş sağlamasına ____ özelliği denir.",
+      "answer": "Drop-Arm",
+      "acceptableAnswers": [
+        "drop-arm",
+        "düşen kol",
+        "Düşen kol"
+      ],
+      "hint": "İngilizce 'düşen kol' anlamına gelir.",
+      "explanation": "Drop-Arm özelliği acil tahliye güvenliği için zorunludur."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Emniyet Fotoseli",
+      "right": "IR ışınla kapı/bariyer arası sıkışma önleme",
+      "hint": "İnsan + araç"
+    },
+    {
+      "left": "Loop Dedektör",
+      "right": "Zemin altı bobinle metal araç algılama",
+      "hint": "Otopark"
+    },
+    {
+      "left": "Tüp Motor",
+      "right": "Panjur ve kepenk boru içi tahrik motoru",
+      "hint": "Limit switcli"
+    },
+    {
+      "left": "X-Ray Turuncu Renk",
+      "right": "Organik madde görüntüsü",
+      "hint": "Atom numarası"
+    },
+    {
+      "left": "PTS (OCR)",
+      "right": "Plakayı kameradan otomatik okuma",
+      "hint": "Karakter tanıma"
+    },
+    {
+      "left": "GPS + GSM/GPRS",
+      "right": "Araç takip konum alma ve iletme",
+      "hint": "Filo izleme"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir otomatik otopark bariyerinin altına sabit olarak yerleştirilen ve yalnızca üzerinden metal bir araç geçerken tetiklenen sensör aşağıdakilerden hangisidir?",
+      "options": [
+        "Loop (manyetik kütle) dedektörü",
+        "Mikrodalga yaya radarı",
+        "Ses sensörü",
+        "Sıcaklık termistörü"
+      ],
+      "correctIndex": 0,
+      "explanation": "Loop dedektör zemindeki tel döngünün endüktans değişimiyle yalnızca metal araç kütlelerini algılar."
+    },
+    {
+      "question": "Radarlı bir otomatik kayar kapının kapanırken arada hareketsiz duran bir kişiyi sıkıştırmasını önlemek için aşağıdakilerden hangisi mutlaka kullanılmalıdır?",
+      "options": [
+        "Kapı boşluğu emniyet fotoseli (veya kombine perde fotosel)",
+        "Flaşör lamba",
+        "Tripod düşen kol",
+        "OCR yazılımı"
+      ],
+      "correctIndex": 0,
+      "explanation": "Radar yalnızca hareketi görür; sabit duran kişiyi korumak için emniyet fotoseli şarttır."
+    },
+    {
+      "question": "X-Ray bagaj tarama cihazının operatör ekranında mavi veya koyu siyah renkte görünen bir nesne büyük olasılıkla hangi gruptadır?",
+      "options": [
+        "Organik gıda veya kâğıt",
+        "Metal veya yüksek yoğunluklu alaşım",
+        "Sadece su",
+        "Pamuklu kumaş"
+      ],
+      "correctIndex": 1,
+      "explanation": "X-Ray renk kodlamasında metaller mavi/siyah, inorganikler yeşil, organikler turuncu renkte gösterilir."
+    },
+    {
+      "question": "Bir metro veya iş merkezi girişindeki tripod turnikenin yangın alarmı geldiğinde elektrik kesilince kolunu aşağı bırakarak yolu tamamen açmasını sağlayan özellik hangisidir?",
+      "options": [
+        "Drop-Arm (Düşen Kol)",
+        "Anti-Passback",
+        "Safety Edge",
+        "Keystone"
+      ],
+      "correctIndex": 0,
+      "explanation": "Drop-Arm mekanizması acil durumlarda kolu mekanik olarak düşürerek hızlı yaya tahliyesi sağlar."
+    },
+    {
+      "question": "Araç takip sistemlerinde aracın koordinat bilgisini alan birim ile bu bilgiyi merkez sunucuya ileten birim hangi seçenekte doğru verilmiştir?",
+      "options": [
+        "Konumu GPS alır, merkeze GSM/GPRS iletir",
+        "Konumu GSM alır, merkeze GPS iletir",
+        "Her ikisini de Wiegand yapar",
+        "Konumu X-Ray alır, Loop iletir"
+      ],
+      "correctIndex": 0,
+      "explanation": "GPS alıcısı uydulardan konum hesaplar, GSM/GPRS modem ise veriyi mobil şebekeden sunucuya gönderir."
+    },
+    {
+      "question": "İki kapı tipi metal üst arama dedektörünün yan yana çok yakın yerleştirilmesi hâlinde ortaya çıkan temel sorun nedir?",
+      "options": [
+        "İki dedektörün alternatif manyetik alanları birbirine karışarak yanlış/sürekli alarmlara yol açar",
+        "Dedektörler daha hassas çalışır",
+        "X-Ray renkleri değişir",
+        "Hiçbir sorun oluşmaz"
+      ],
+      "correctIndex": 0,
+      "explanation": "Metal dedektörler arasında parazit (interferans) olmaması için yeterli mesafe bırakılmalı veya frekans kanalları ayrılmalıdır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir site otoparkına kollu bariyer ve güvenlik elemanlarının kurulum adımlarını sıraya diziniz.",
+      "items": [
+        "Bariyer gövdesini beton kaideye ankre et ve kol uzunluğuna göre dengeleme yayını ayarla.",
+        "Asfalt altına loop dedektör kablosunu döşe ve karşılıklı emniyet fotosellerini hizala.",
+        "Flaşör lambayı, okuyucu/PTS tetik ucunu ve güvenlik sensörlerini kontrol kartına bağla.",
+        "Otomatik kapanma süresini ve araç altında kolun inmediğini test ederek devreye al."
+      ],
+      "explanation": "Mekanik/yay ayarı -> Zemin/fotosel sensör montajı -> Elektriksel bağlantı -> Güvenlik ve süre testi sırası izlenir."
+    },
+    {
+      "prompt": "Plaka Tanıma Sistemli (PTS) bir otoparkta aracın giriş sürecini sıraya koyunuz.",
+      "items": [
+        "Araç bariyer önündeki zemin loop dedektörünün üzerine gelir ve sistemi tetikler.",
+        "IR aydınlatmalı PTS kamera aracın plaka görüntüsünü yakalar.",
+        "OCR yazılımı plakayı metne çevirip yetkili araç veri tabanında sorgular.",
+        "Yetki onaylandığında kontrol kartı bariyer kolunu açar ve geçişi loglar."
+      ],
+      "explanation": "Loop tetiği -> Kamera görüntüsü -> OCR/Veritabanı sorgusu -> Bariyer açma sırası gerçekleşir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Otopark Bariyerinin Aracın Tavanına İnmesi",
+      "scenario": "Bir site otoparkında zaman ayarlı otomatik kapanma aktif edilmiş, ancak yalnızca girişte 1 adet emniyet fotoseli bırakılmıştır. Araç bariyere biraz geç girdiğinde ön kısmı fotoseli geçmiş, arka kısmı tam bariyer kolunun altındayken süre dolup kol aracın tavanına inmiştir.",
+      "question": "Bu kazayı önlemek için bariyer altına hangi güvenlik elemanı eklenmelidir?",
+      "options": [
+        "Bariyer kolunun tam altına asfalt içi Loop Dedektör (ve/veya kol altı Safety Edge emniyet lastiği) eklenmelidir",
+        "Flaşör lamba sökülmelidir",
+        "Bariyer kolu uzatılmalıdır",
+        "HGS etiketi arka cama yapıştırılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Emniyet fotoseli sadece ince bir çizgiyi korur; aracın tamamı kol altındayken kolun inmesini engelleyen asıl eleman tam kol altındaki Loop dedektörü ve Safety Edge lastiğidir."
+    },
+    {
+      "title": "Kapanırken Sabit Duran Müşteriye Çarpan Kayar Kapı",
+      "scenario": "Bir mağazanın otomatik kayar kapısında müşteri tam kapı eşiğinde durup beklerken kapı kanatlarının üzerine doğru kapanmaya başladığı görülmüştür. Kapının üstünde yalnızca hareket radarı takılıdır.",
+      "question": "Sorunun teknik sebebi ve kalıcı çözümü nedir?",
+      "options": [
+        "Mikrodalga radar yalnızca hareketi algılar; kapı kasasına sabit cisimleri algılayan Emniyet Fotoseli (veya kombine perde sensör) takılmalıdır",
+        "Radar hassasiyeti sıfırlanmalıdır",
+        "Motor hızı artırılmalıdır",
+        "Tüp motor takılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Otomatik kayar kapılarda sabit duran yayaları korumak için emniyet fotoseli standart zorunluluktur."
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "id": "11-elektrik-elektronik-bilgisayarli-asansor-tasarimi-u3",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Bilgisayarlı Asansör Tasarımı",
+  "subjectSlug": "bilgisayarli-asansor-tasarimi",
+  "branches": [
+    "asansor-sistemleri"
+  ],
+  "unitNumber": 3,
+  "title": "Aydınlatma Simülasyonu",
+  "estimatedMinutes": 30,
+  "sourceBook": {
+    "title": "Bilgisayarlı Asansör Tasarımı 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/BİLGİSAYARLI ASANSÖR TASARIMI-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "121-152",
+    "chapter": "3. Öğrenme Birimi: Aydınlatma Simülasyonu"
+  },
+  "summaryCards": [
+    {
+      "heading": "Aydınlatma Simülasyonu Yazılımları ve Işıklık (LDT/IES) Dosyaları",
+      "coreIdea": "Aydınlatma simülasyon yazılımları (DIALux vb.), üreticilerin EULUMDAT (.ldt) veya .ies ışıklık dosyalarını kullanarak mekân içi aydınlık düzeyini (lüks) önceden hesaplar.",
+      "detailedExplanation": "Aydınlatma projelerinde armatür yerleşiminin göz kararı yapılması yetersiz aydınlanmaya veya gereksiz enerji tüketimine yol açar. Bu nedenle DIALux, Relux gibi aydınlatma simülasyonu yazılımları kullanılır. Simülasyonun gerçekçi sonuç verebilmesi için aydınlatma üreticilerinin sunduğu fotometrik veri dosyaları (EULUMDAT .ldt veya IESNA .ies) programa yüklenir. Bu dosyalar armatürün ışık akısını (Lümen, lm), gücünü (Watt, W), ışık dağılım eğrisini, renk sıcaklığını (Kelvin, K) ve renksel geriverim indeksini (CRI / Ra) içerir. Simülasyon sonucunda çalışma düzlemindeki ortalama aydınlık düzeyi (E_ort, birimi Lüks = lm/m²), düzgünlük (uniformity) ve kamaşma (UGR) değerleri standartlarla karşılaştırılır.",
+      "bulletPoints": [
+        "Temel fotometrik büyüklükler: Işık Akısı (Lümen, lm), Aydınlık Düzeyi (Lüks, lx = lm/m²), Etkinlik Faktörü (lm/W).",
+        "Üretici ışıklık dosyaları genellikle .ldt (EULUMDAT) ve .ies formatındadır.",
+        "Renk sıcaklığı (Kelvin): 2700–3000 K sıcak beyaz, 4000 K nötr beyaz, 5000–6500 K soğuk/gün ışığı.",
+        "Asansör makine dairesi (en az 200 lx) ve kuyu içi/kabin aydınlatması standart lüks değerlerini sağlamalıdır."
+      ],
+      "examTip": "Aydınlık düzeyinin birimi Lüks (lx = lm/m²), armatür ışık akısının birimi Lümen (lm), üretici fotometrik dosya uzantıları ise .ldt ve .ies'tir.",
+      "commonMistakes": [
+        "Armatürün yalnızca Watt değerine bakarak aydınlatma hesabı yapmak (yüksek verimli LED daha az Watt ile daha çok Lümen verir).",
+        "Duvar, tavan ve zemin yansıtma katsayılarını (ör. koyu renk duvar) hesaba katmamak."
+      ],
+      "realWorldExample": "Bir asansör makine dairesi veya atölye projesinde üretici sitesinden indirilen 40 W 4800 lm LED panelin .ldt dosyası DIALux'a yüklenerek kaç adet panel gerektiği simüle edilir.",
+      "textDiagram": "[Üretici Fotometrik Verisi (.ldt / .ies)] ──► [Simülasyon Motoru] ──► [Lüks Haritası + UGR + Düzgünlük Raporu]"
+    },
+    {
+      "heading": "CAD Çizimlerinin Simülasyona Aktarılması ve 3B Modelleme",
+      "coreIdea": "Mimari kat planları (.dwg/.dxf) aydınlatma simülasyonu yazılımına ölçekli olarak aktarılır; oda konturları, tavan yüksekliği, pencere ve kapılar tanımlanır.",
+      "detailedExplanation": "Aydınlatma simülasyonuna sıfırdan oda çizmek yerine CAD programında hazırlanmış mimari plan (.dwg veya .dxf) yazılıma içe aktarılır (Import). İçe aktarma sırasında çizim biriminin (mm, cm, m) doğru eşleştirilmesi kritik önem taşır; aksi hâlde oda 100 kat büyük veya küçük çıkar. Altlık plan üzerinden duvar sınırları çizilerek 3 boyutlu oda hacmi oluşturulur, tavan yüksekliği ve çalışma düzlemi yüksekliği (ör. masa/tezgâh için 0,80 m, koridor/makine dairesi zemini için 0 m) girilir. Kapı, pencere ve makine/mobilya gibi engeller de 3B sahneye eklenerek gölgeleme etkileri gerçekçi hâle getirilir.",
+      "bulletPoints": [
+        "CAD planı aktarılırken ölçek birimi (cm/m) mutlaka doğrulanmalıdır.",
+        "Duvar, tavan ve zemin yüzeylerinin malzeme/renk yansıtma faktörleri (ör. beyaz tavan %70–80, açık duvar %50) ayarlanır.",
+        "Bakım faktörü (Maintenance Factor, ör. temiz ofis 0,80; tozlu atölye 0,67) kirlenme ve ışık kaybını hesaba katar.",
+        "Çalışma düzlemi yüksekliği kullanım amacına göre belirlenir."
+      ],
+      "examTip": "DWG planı simülasyon programına aktarılırken ölçü birimi (mm/cm/m) yanlış seçilirse tüm lüks hesapları hatalı çıkar.",
+      "commonMistakes": [
+        "DWG dosyasını aktardıktan sonra mesafe ölçüm aracıyla bilinen bir kapı veya duvar ölçüsünü doğrulamadan armatür yerleştirmek.",
+        "Bakım faktörünü 1,0 bırakarak zamanla oluşacak tozlanma ve LED ışık akısı düşüşünü ihmal etmek."
+      ],
+      "realWorldExample": "CAD'den 100 cm kapı genişliği aktarıldıktan sonra simülasyon programında ölçülerek 1,00 m olduğu doğrulanır ve ardından 3B oda yükseltilir.",
+      "textDiagram": "[DWG / DXF Plan] ──(Birim Doğrulama)──► [3B Oda & Yükseklik] ──► [Yüzey Yansıtma & Bakım Faktörü]"
+    },
+    {
+      "heading": "Armatür Yerleşimi, Hesaplama ve Çıktı Raporları",
+      "coreIdea": "Simülasyonda hedef lüks değerine göre armatürler sıralı/bireysel yerleştirilir; hesaplama sonrası sahte renk (false color) ve izolüks haritalarıyla rapor alınır.",
+      "detailedExplanation": "3B model hazırlandıktan sonra seçilen ışıklık dosyasına sahip armatürler alana otomatik sıra düzeni (Field Arrangement) veya tekli yerleşimle yerleştirilir. Program hedef aydınlık düzeyini (ör. ofis 500 lx, atölye 300–500 lx, makine dairesi 200 lx) yakalamak için gerekli armatür sayısını yaklaşık önerir. Hesaplama (Calculate) çalıştırıldığında yazılım her noktadaki direkt ve yansıyan ışığı hesaplar. Sonuçlar sahte renk (False Color) görselleştirmesi, İzolüks (eş aydınlık) eğrileri ve 3B fotorealistik render olarak görüntülenir; PDF rapor çıktısı alınarak proje dosyasına eklenir.",
+      "bulletPoints": [
+        "İzolüks eğrileri aynı aydınlık düzeyine sahip noktaları birleştirerek karanlık köşeleri ortaya çıkarır.",
+        "Sahte renk (False Color) haritası kırmızı-sarı-yeşil-mavi renk skalasıyla lüks dağılımını görselleştirir.",
+        "Düzgünlük oranı (U0 = E_min / E_ort) mekânda aşırı parlak-karanlık farkı olmamasını sağlar.",
+        "Hesaplanan rapor PDF olarak dışa aktarılıp mimari elektrik projesine kanıt doküman olarak konur."
+      ],
+      "examTip": "Simülasyon çıktılarında aynı lüks değerine sahip noktaları birleştiren eğrilere 'İzolüks Eğrileri', renk skalasıyla dağılımı gösteren haritaya ise 'Sahte Renk (False Color)' görünümü denir.",
+      "commonMistakes": [
+        "Ortalama lüks tutsa bile köşelerde çok düşük aydınlık (kötü düzgünlük) bırakan yerleşimi onaylamak.",
+        "Armatür montaj yüksekliğini veya yönünü (aşağı bakış açısını) kontrol etmemek."
+      ],
+      "realWorldExample": "Atölye aydınlatma simülasyonunda orta kısım 600 lx, kenar tezgâhlar 150 lx çıkıyorsa armatürler kenarlara daha dengeli yayılarak düzgünlük oranı iyileştirilir.",
+      "textDiagram": "[Armatür Yerleşimi] ──► [Hesaplama] ──► [E_ort (lx) & Düzgünlük (U0)] ──► [İzolüks / Sahte Renk PDF Raporu]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Lümen (lm)",
+      "definition": "Bir ışık kaynağının tüm yönlere yaydığı toplam ışık miktarını (ışık akısını) ifade eden birim."
+    },
+    {
+      "term": "Lüks (lx)",
+      "definition": "Birim yüzeye (1 m²) düşen ışık akısı miktarı olan aydınlık düzeyi birimi (1 lx = 1 lm/m²)."
+    },
+    {
+      "term": "EULUMDAT (.ldt) / IES",
+      "definition": "Armatür üreticilerinin sağladığı, ışık dağılım eğrisi ve ışık akısı gibi fotometrik verileri içeren simülasyon dosya formatları."
+    },
+    {
+      "term": "İzolüks Eğrisi",
+      "definition": "Aydınlatma simülasyonunda çalışma düzlemindeki eşit aydınlık düzeyine (lüks) sahip noktaları birleştiren eğri."
+    },
+    {
+      "term": "Bakım Faktörü",
+      "definition": "Zamanla armatürlerde oluşacak tozlanma, kirlenme ve lamba ışık akısı düşüşünü hesaba katan azaltma katsayısı."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Aydınlatma simülasyonu programlarında kullanılan üretici fotometrik dosya uzantıları nelerdir?",
+      "back": ".ldt (EULUMDAT) ve .ies (IESNA)."
+    },
+    {
+      "front": "Işık akısı ve aydınlık düzeyi birimleri nelerdir?",
+      "back": "Işık akısı: Lümen (lm); Aydınlık düzeyi: Lüks (lx = lm/m²)."
+    },
+    {
+      "front": "CAD çizimi (.dwg/.dxf) simülasyon programına aktarılırken ilk kontrol edilmesi gereken şey nedir?",
+      "back": "Çizim ölçü biriminin (mm, cm, m) doğru seçildiğini bilinen bir ölçüyle doğrulamak."
+    },
+    {
+      "front": "Aydınlatma simülasyonunda bakım faktörü (Maintenance Factor) neden 1,0'dan küçük seçilir?",
+      "back": "Zamanla lamba/LED ışık akısının azalması ve ortam/armatür kirlenmesi nedeniyle oluşacak ışık kaybını telafi etmek için."
+    },
+    {
+      "front": "Simülasyon raporunda eşit aydınlık düzeyine sahip noktaları gösteren eğrilere ne ad verilir?",
+      "back": "İzolüks eğrileri."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Aydınlık düzeyinin birimi Lüks (lx), ışık akısının birimi ise Lümen (lm)'dir.",
+      "isTrue": true,
+      "explanation": "1 lüks, 1 metrekarelik yüzeye düşen 1 lümenlik ışık akısına eşittir."
+    },
+    {
+      "statement": "İki armatürün Watt değerleri eşitse yaydıkları toplam ışık akısı (Lümen) da her zaman birbirine eşittir.",
+      "isTrue": false,
+      "explanation": "Etkinlik faktörü (lm/W) farklı olduğu için aynı Watt'taki bir LED armatür eski akkor/floresana göre çok daha fazla lümen üretir."
+    },
+    {
+      "statement": "Aydınlatma simülasyonlarında gerçekçi sonuç için üreticilerin .ldt veya .ies fotometrik dosyaları kullanılır.",
+      "isTrue": true,
+      "explanation": "Bu dosyalar armatürün gerçek ışık dağılım eğrisini ve lümen değerini içerir."
+    },
+    {
+      "statement": "Duvar ve tavanların koyu veya açık renk olması mekân içi aydınlık düzeyini hiç etkilemez.",
+      "isTrue": false,
+      "explanation": "Açık renkli yüzeyler ışığı yüksek oranda yansıtarak ortalama aydınlık düzeyini belirgin şekilde artırır."
+    },
+    {
+      "statement": "CAD planı simülasyon yazılımına aktarılırken ölçü birimi hatalı seçilirse hesaplanan lüks değerleri yanlış çıkar.",
+      "isTrue": true,
+      "explanation": "Alan (m²) yanlış ölçeklenirse aynı ışık akısı çok farklı yüzey alanına bölünür."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Birim alana düşen ışık akısını ifade eden aydınlık düzeyi birimi ____ (lx)'tür.",
+      "answer": "lüks",
+      "acceptableAnswers": [
+        "lüks",
+        "Lüks",
+        "lux"
+      ],
+      "hint": "1 lm/m²'ye eşit birim.",
+      "explanation": "Aydınlık düzeyi lüksmetre ile veya simülasyonda lüks olarak ölçülür."
+    },
+    {
+      "prompt": "Aydınlatma simülasyonu yazılımlarına yüklenen üretici ışıklık dosyaları ____ veya .ies uzantılıdır.",
+      "answer": ".ldt",
+      "acceptableAnswers": [
+        ".ldt",
+        "ldt",
+        "EULUMDAT"
+      ],
+      "hint": "EULUMDAT dosya uzantısı.",
+      "explanation": ".ldt (EULUMDAT) Avrupa aydınlatma standart dosya formatıdır."
+    },
+    {
+      "prompt": "Aydınlatma simülasyonunda eşit lüks değerine sahip noktaları birleştiren eğrilere ____ eğrileri denir.",
+      "answer": "izolüks",
+      "acceptableAnswers": [
+        "izolüks",
+        "İzolüks",
+        "eş aydınlık"
+      ],
+      "hint": "İzo (eşit) + lüks.",
+      "explanation": "İzolüks haritası mekândaki aydınlık dağılımını gösterir."
+    },
+    {
+      "prompt": "Zamanla oluşacak kirlenme ve ışık akısı azalmasını hesaba katan katsayıya ____ faktörü denir.",
+      "answer": "bakım",
+      "acceptableAnswers": [
+        "bakım",
+        "Bakım",
+        "kirlenme"
+      ],
+      "hint": "Maintenance Factor (ör. 0,80).",
+      "explanation": "Bakım faktörü tesisin kullanım ömrü boyunca yeterli aydınlıkta kalmasını sağlar."
+    },
+    {
+      "prompt": "Bir ışık kaynağının toplam ışık çıkış gücü ____ (lm) birimiyle ölçülür.",
+      "answer": "lümen",
+      "acceptableAnswers": [
+        "lümen",
+        "Lümen"
+      ],
+      "hint": "Işık akısı birimi.",
+      "explanation": "Lümen kaynağın yaydığı toplam görünür ışık miktarıdır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Lümen (lm)",
+      "right": "Işık kaynağı tarafından yayılan toplam ışık akısı",
+      "hint": "Kaynak çıktısı"
+    },
+    {
+      "left": "Lüks (lx)",
+      "right": "Metrekareye düşen aydınlık düzeyi (lm/m²)",
+      "hint": "Yüzey aydınlanması"
+    },
+    {
+      "left": ".ldt / .ies Dosyası",
+      "right": "Armatürün fotometrik dağılım verisi",
+      "hint": "Işıklık dosyası"
+    },
+    {
+      "left": "İzolüks Eğrisi",
+      "right": "Eşit aydınlık düzeyine sahip noktaları birleştirir",
+      "hint": "Dağılım grafiği"
+    },
+    {
+      "left": "Bakım Faktörü",
+      "right": "Kirlenme ve yaşlanma kaybını hesaba katar",
+      "hint": "Genellikle 0,67–0,80"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aydınlatma simülasyonu yazılımında gerçek bir armatürün ışık dağılımını modelleyebilmek için hangi dosya formatları kullanılır?",
+      "options": [
+        ".mp4 ve .avi",
+        ".ldt (EULUMDAT) veya .ies",
+        ".docx ve .xlsx",
+        ".hex ve .bin"
+      ],
+      "correctIndex": 1,
+      "explanation": "Üreticilerin sunduğu .ldt ve .ies dosyaları gerçek fotometrik ışık dağılım eğrilerini içerir."
+    },
+    {
+      "question": "Bir elektrik projesinde CAD çizimi aydınlatma simülasyonu programına aktarıldığında odanın gerçekte 5 m olan duvarı 500 m görünüyorsa hata nerededir?",
+      "options": [
+        "Lüks birimi yanlıştır",
+        "DWG içe aktarma sırasında çizim birimi (ör. cm yerine m) yanlış seçilmiştir",
+        "Bakım faktörü 0,80'dir",
+        "Tavan beyaz renktedir"
+      ],
+      "correctIndex": 1,
+      "explanation": "CAD çizimindeki birimle (cm/mm) simülasyon içe aktarma birimi eşleştirilmelidir."
+    },
+    {
+      "question": "Aydınlatma simülasyonunda bir mekânın ortalama aydınlık düzeyi (E_ort) 300 lx çıktığı hâlde tezgâhların bir köşesi 60 lx kalıyorsa hangi ölçüt bozulmuştur?",
+      "options": [
+        "Renk sıcaklığı",
+        "Aydınlatma düzgünlüğü (Uniformity)",
+        "Şebeke frekansı",
+        "Kablo kesiti"
+      ],
+      "correctIndex": 1,
+      "explanation": "Düzgünlük oranı (E_min / E_ort) mekândaki aydınlığın homojen dağılıp dağılmadığını gösterir."
+    },
+    {
+      "question": "Işık akısı 4000 lm olan bir armatürün harcadığı güç 40 W ise bu armatürün etkinlik faktörü kaç lm/W'tır?",
+      "options": [
+        "10 lm/W",
+        "40 lm/W",
+        "100 lm/W",
+        "160 lm/W"
+      ],
+      "correctIndex": 2,
+      "explanation": "Etkinlik faktörü = 4000 lm / 40 W = 100 lm/W."
+    },
+    {
+      "question": "Aydınlatma simülasyonunda çalışma düzlemi yüksekliği neyi ifade eder?",
+      "options": [
+        "Binanın toplam yüksekliğini",
+        "Aydınlık düzeyinin hesaplanacağı masa/tezgâh veya zemin yüksekliğini",
+        "Prizlerin yerden yüksekliğini",
+        "Asansör kuyu derinliğini"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ofis ve atölyelerde masa/tezgâh seviyesi (ör. 0,80 m), koridor ve makine dairesinde ise zemin (0 m) çalışma düzlemi alınır."
+    },
+    {
+      "question": "Simülasyon sonrası alınan çıktılardan hangisi odadaki lüks dağılımını renk skalasıyla (mavi-yeşil-sarı-kırmızı) gösterir?",
+      "options": [
+        "Sahte Renk (False Color) haritası",
+        "Tek hat şeması",
+        "Yükleme cetveli",
+        "Malzeme listesi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sahte renk görünümü hangi bölgelerin az veya çok aydınlandığını görsel olarak hızla gösterir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Aydınlatma simülasyonu proje adımlarını doğru sıraya diziniz.",
+      "items": [
+        "CAD mimari planını (.dwg/.dxf) doğru ölçü birimiyle simülasyon yazılımına aktarmak",
+        "3B oda hacmini, tavan yüksekliğini, yüzey yansıtmalarını ve bakım faktörünü tanımlamak",
+        "Üretici ışıklık dosyalarını (.ldt/.ies) yükleyip armatürleri alana yerleştirmek",
+        "Hesaplamayı çalıştırıp lüks/düzgünlük sonuçlarını inceleyerek PDF raporu almak"
+      ],
+      "explanation": "Plan aktarımı -> 3B oda ve parametreler -> Armatür yerleşimi -> Hesap ve rapor sırası izlenir."
+    },
+    {
+      "prompt": "Bir mekân için doğru armatür seçimi ve simülasyon doğrulama adımlarını sıraya koyunuz.",
+      "items": [
+        "Mekânın kullanım amacına göre standart hedef lüks değerini belirlemek",
+        "Uygun renk sıcaklığı (Kelvin) ve etkinlik faktörüne sahip armatürün .ldt/.ies dosyasını indirmek",
+        "Armatürleri simülasyonda yerleştirip hedef E_ort ve U0 düzgünlüğünü kontrol etmek",
+        "Gerekirse armatür sayısını veya dizilimini güncelleyerek raporu kesinleştirmek"
+      ],
+      "explanation": "Hedef belirleme -> Veri dosyası -> Simülasyon kontrolü -> Optimizasyon."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Tozlu Atölyede Beklenenden Düşük Lüks",
+      "scenario": "Yeni kurulan bir asansör montaj atölyesinde bakım faktörü 1,00 alınarak yapılan aydınlatma hesabıyla armatürler takılıyor; ancak 6 ay sonra tozlanma nedeniyle tezgâh üzerindeki ışık seviyesi hedefin oldukça altına düşüyor.",
+      "question": "Simülasyon aşamasında bu hatayı önlemek için ne yapılmalıydı?",
+      "options": [
+        "Tozlu/endüstriyel ortamlar için uygun düşük bir bakım faktörü (ör. 0,67–0,75) seçilip armatür sayısı ona göre belirlenmeliydi",
+        "DWG yerine PDF aktarılmalıydı",
+        "Çalışma düzlemi 3 metre alınmalıydı",
+        "İzolüks eğrileri kapatılmalıydı"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bakım faktörü kirlenme ve ışık akısı düşüşünü önceden hesaba katarak uzun vadede yeterli aydınlık sağlar."
+    },
+    {
+      "title": "Ölçek Hatası Nedeniyle Yanlış Çıkan Armatür Sayısı",
+      "scenario": "Öğrenci 4x5 metrelik bir makine dairesinin DWG planını simülasyon programına aktarıyor ancak birim ayarını 'metre' yerine 'milimetre' seçtiği için yazılım odayı 4000x5000 metre sanıp binlerce armatür öneriyor.",
+      "question": "Öğrenci aktarım sonrasında bunu nasıl fark edip düzeltmelidir?",
+      "options": [
+        "Simülasyon programındaki ölçü cetveliyle bir duvarı ölçüp aktarım birimini doğru birime (cm veya m) çevirerek planı yeniden aktarmalıdır",
+        "Armatürlerin Watt değerini 1000 W yapmalıdır",
+        "Bakım faktörünü 0,1 almalıdır",
+        "Sahte renk modunu açmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "DWG/DXF içe aktarımında mutlaka birim doğrulaması yapılmalıdır."
+    }
+  ]
+}

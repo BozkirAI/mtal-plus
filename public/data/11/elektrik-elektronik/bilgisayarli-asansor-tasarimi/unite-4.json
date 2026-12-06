@@ -1,0 +1,365 @@
+{
+  "id": "11-elektrik-elektronik-bilgisayarli-asansor-tasarimi-u4",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Bilgisayarlı Asansör Tasarımı",
+  "subjectSlug": "bilgisayarli-asansor-tasarimi",
+  "branches": [
+    "asansor-sistemleri"
+  ],
+  "unitNumber": 4,
+  "title": "Bilgisayarla Asansör Projesi Çizimi",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Bilgisayarlı Asansör Tasarımı 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/BİLGİSAYARLI ASANSÖR TASARIMI-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "153-201",
+    "chapter": "4. Öğrenme Birimi: Bilgisayarla Asansör Projesi Çizimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Asansör Avan Projesi, Trafik ve Taşıma Kapasitesi Hesabı",
+      "coreIdea": "Asansör avan projesi, binadaki kullanıcı yoğunluğunu (trafik hesabı) inceleyerek gerekli kabin kapasitesini (kişi/kg), hızı ve asansör sayısını belirler.",
+      "detailedExplanation": "Asansör projelendirilmesi Avan Proje (ön tasarım ve kuyu boyutlandırma) ile başlar ve Uygulama Projesi (detaylı mekanik/elektrik çizimleri) ile devam eder. Avan projesinde ilk olarak binanın kullanım amacına (konut, ofis, hastane, otel) ve kat/daire sayısına göre Trafik Hesabı yapılır. Trafik hesabında 5 dakikalık zirve taşıma kapasitesi (%5–%15 arası bina türüne göre) ve bekleme süresi (interval) kriterleri dikkate alınarak kabinin beyan yükü (Q, ör. 4 kişi = 320 kg, 8 kişi = 630 kg, 13 kişi = 1000 kg; kişi başı 75–80 kg standart) ve nominal hızı (v, ör. 1,0 m/s, 1,6 m/s) belirlenir. Bu değerlere göre standart TS EN 81-20/50 ölçülerinde kuyu genişliği, kuyu derinliği, kuyu dibi çukuru ve kuyu üstü (son kat) yüksekliği belirlenerek CAD'de kuyu planı ve dikey kesiti çizilir.",
+      "bulletPoints": [
+        "Avan projesi kapak sayfası, trafik hesabı, kuyu yatay kesiti, kuyu dikey kesiti ve makine dairesi planını içerir.",
+        "Trafik hesabında bina nüfusu, kat sayısı, durak sayısı, seyir mesafesi ve 5 dakikalık taşıma yüzdesi kullanılır.",
+        "Kişi sayısı arttıkça kabin net taban alanı (m²) TS EN 81-20 tablosuna uygun seçilmelidir (aşırı büyük tabana düşük kg yazılamaz).",
+        "Kuyu üst boşluğu ve kuyu dibi derinliği asansör hızı arttıkça güvenlik payı nedeniyle büyür."
+      ],
+      "examTip": "Asansör avan projesinde trafik hesabı yapılmadan rastgele küçük kabin seçilirse binada uzun bekleme kuyrukları oluşur; standartlarda kabin taban alanı ile beyan yükü (kg) doğrudan ilişkilidir.",
+      "commonMistakes": [
+        "Kabin taban alanını çok büyük çizip beyan yükünü düşük (ör. 320 kg) göstermek (aşırı kalabalıkta halat yükü aşılır).",
+        "Kuyu dikey kesitinde kuyu dibi çukuru ve üst boşluk (kafa mesafesi) ölçülerini göstermeyi unutmak."
+      ],
+      "realWorldExample": "10 katlı ve her katta 4 dairesi olan bir konut binasında trafik hesabı sonucu tek asansör yerine 2 adet 630 kg (8 kişilik) 1,6 m/s asansör projelendirilir.",
+      "textDiagram": "Avan Proje Akışı: [Bina Nüfusu & Kat] ─► [Trafik Hesabı (Q, v, Adet)] ─► [Kuyu Yatay/Dikey Kesit] ─► [Makine Dairesi]"
+    },
+    {
+      "heading": "Asansör Kuvvet Hesapları ve Ray/Halat Kontrolleri",
+      "coreIdea": "Projede kabin ağırlığı (G_kabin), beyan yükü (Q) ve karşı ağırlık (G_KA) üzerinden halat yükleri, kılavuz ray burkulma kuvvetleri ve kuyu dibi reaksiyon kuvvetleri hesaplanır.",
+      "detailedExplanation": "Asansör tasarımında mekanik güvenliğin kanıtlanması için statik ve dinamik kuvvet hesapları yapılır. Karşı ağırlık kütlesi genellikle G_KA = G_kabin + 0,5 · Q olarak belirlenir; böylece yarı yüklü kabinde motor neredeyse sıfır statik dengesizlikle çalışır. Tam yüklü kabinde (G_kabin + Q) ile karşı ağırlık arasındaki maksimum dengesiz kuvvet F_dengesiz = 0,5 · Q · g kadardır. Ayrıca paraşüt freninin devreye girdiği veya kabinin tampona çarptığı anlardaki dinamik kuvvetler kılavuz raylara ve kuyu dibi döşemesine aktarılır; bu kuvvetlere göre kabin/karşı ağırlık kılavuz ray profilleri (ör. T70, T89, T125) ve halat sayısı/çapı güvenlik katsayısına (en az 12 kat) göre seçilir.",
+      "bulletPoints": [
+        "Karşı ağırlık dengesi: G_KA = G_kabin + 0,5 · Q.",
+        "Taşıyıcı çelik halatlarda güvenlik katsayısı TS EN 81-20 gereği en az 12 olmalıdır.",
+        "Paraşüt freni tuttuğunda tüm düşey yük konsollar üzerinden kılavuz raylara ve kuyu dibine aktarılır.",
+        "Tahrik kasnağı üzerindeki halat kayma kontrolü (sürtünme tahriki) statik ve acil frenleme durumları için doğrulanır."
+      ],
+      "examTip": "Elektrikli asansörlerde karşı ağırlık genellikle 'Kabin Kütlesi + Beyan Yükünün Yarısı (G_kabin + 0,5·Q)' şeklinde hesaplanır.",
+      "commonMistakes": [
+        "Kuvvet hesaplarında kütle (kg) ile kuvveti (Newton, N = kg · 9,81) birbirine karıştırmak.",
+        "Paraşüt frenleme anındaki dinamik darbe katsayısını ray hesabına katmamak."
+      ],
+      "realWorldExample": "G_kabin = 700 kg ve Q = 630 kg olan asansörde karşı ağırlık 700 + 315 = 1015 kg olarak hesaplanır; halatlar kopma yükü güvenlik katsayısı ≥ 12 olacak şekilde 4 veya 5 adet 10 mm seçilir.",
+      "textDiagram": "G_KA = G_kabin + 0,5 · Q  |  F_statik_net = (G_kabin + Q - G_KA) · g  |  Güvenlik Katsayısı ≥ 12"
+    },
+    {
+      "heading": "Asansör Motor Gücü Hesabı",
+      "coreIdea": "Asansör tahrik motorunun gücü; net dengesiz kuvvet, kabin nominal hızı (v) ve mekanik sistemin toplam verimi (η) kullanılarak hesaplanır.",
+      "detailedExplanation": "Asansör projesinde doğru motor seçimi için güç hesabı yapılır. Motorun kaldırması gereken en büyük statik dengesiz kütle, kabin tam yüklüyken G_kabin + Q - G_KA = 0,5 · Q'dur (örneğin Q = 630 kg için dengesiz kütle 315 kg). Bu kütleye yerçekimi ivmesi (g = 9,81 m/s²) uygulandığında net kuvvet F = 0,5 · Q · g elde edilir. Motor şaft gücü mekanik güç formülü P = (F · v) / (1000 · η) (kW) bağıntısıyla hesaplanır; burada v kabinin m/s cinsinden nominal hızı, η ise dişli redüktör, kasnak ve ray sürtünmelerini kapsayan toplam mekanik verimdir (dişlili sistemde yaklaşık 0,65–0,75; dişlisiz sistemde 0,85–0,92). Hızlanma (ivmelenme) momenti ve elektrik motoru ısıtma faktörü için bulunan değere emniyet payı eklenerek standart motor gücü (ör. 5,5 kW, 7,5 kW, 11 kW) seçilir.",
+      "bulletPoints": [
+        "Net dengesiz kuvvet: F = (G_kabin + Q - G_KA) · g (Newton).",
+        "Gerekli motor gücü (kW): P = (F · v) / (1000 · η).",
+        "Dişlisiz (gearless) sistemlerin verimi (η ≈ 0,85–0,92) dişlili sistemlere (η ≈ 0,65–0,75) göre daha yüksek olduğundan daha düşük güçlü motor yeterlidir.",
+        "Seçilen motor gücü hem elektrik panosu tasarımının hem de gerilim düşümü hesabının temel girdisidir."
+      ],
+      "examTip": "Motor gücü hesabında P (kW) = (F · v) / (1000 · η) formülünde F Newton (N), v ise m/s cinsinden girilmelidir; sonucun 1000'e bölünmesi Watt'ı kW'a çevirir.",
+      "commonMistakes": [
+        "Verim (η) değerini paydaya yazmak yerine çarparak motor gücünü olduğundan küçük bulmak.",
+        "Karşı ağırlığı hesaba katmadan tüm (G_kabin + Q) ağırlığını kaldıracakmış gibi aşırı büyük motor seçmek."
+      ],
+      "realWorldExample": "Q = 800 kg, v = 1,0 m/s ve verimi η = 0,70 olan dişlili bir asansörde net kuvvet F = 400 · 9,81 = 3924 N; güç P = 3924 · 1,0 / (1000 · 0,70) ≈ 5,61 kW çıkar ve standart 7,5 kW motor seçilir.",
+      "textDiagram": "P (kW) = [ (G_kabin + Q - G_KA) · g · v ] / (1000 · η)"
+    },
+    {
+      "heading": "Asansör Panosu Gerilim Düşümü ve Akım Kontrolü Hesabı",
+      "coreIdea": "Asansör ana besleme hattının kablo kesiti, hem akım taşıma kapasitesine (I_n ve kalkış akımı) hem de %3–%5 gerilim düşümü sınırına göre kontrol edilir.",
+      "detailedExplanation": "Asansör elektrik projesinde motor gücü belirlendikten sonra binanın ana dağıtım panosundan makine dairesi/asansör panosuna çekilecek besleme kablosunun kesiti hesaplanır ve iki kritere göre doğrulanır: 1) Akım Kontrolü: Üç fazlı motorun nominal akımı I = P / (√3 · U · cos φ · η_motor) ile hesaplanır; seçilen kablo ve sigorta/TMŞ bu akımı ve kalkış akımını güvenle taşımalıdır. 2) Gerilim Düşümü Hesabı (%e): Uzun kolon hatlarında kablo direnci nedeniyle voltaj düşerse asansör motoru kalkışta zorlanır veya VVVF sürücü düşük gerilim hatası verir. Üç fazlı sistemlerde %e = (100 · L · P) / (κ · S · U²) formülüyle yüzde gerilim düşümü hesaplanır (κ: bakır iletkenliği = 56 m/(Ω·mm²), L: hat uzunluğu m, S: kablo kesiti mm², U: 400 V) ve yönetmelik sınırları içinde kaldığı doğrulanır.",
+      "bulletPoints": [
+        "Üç fazlı gerilim düşümü formülü: %e = (100 · L · P) / (κ · S · U²), bakır için κ = 56.",
+        "Kablo kesiti yalnızca gerilim düşümüne göre değil, aynı zamanda kablo akım taşıma kapasitesi (Iz ≥ In) tablosuna göre de kontrol edilir.",
+        "Asansör kuvvet devresi kolon hattı ayrı çekilmeli, aydınlatma/priz linyeleriyle karıştırılmamalıdır.",
+        "Proje paftalarında kuyu planı, kesit, kuvvet/kumanda şemaları, motor hesabı ve gerilim düşümü/akım kontrolü birlikte sunulur."
+      ],
+      "examTip": "Kablo kesiti seçiminde iki koşul birden sağlanmalıdır: 1) Yüzde gerilim düşümü (%e) sınırın altında kalmalı, 2) Kablo akım taşıma kapasitesi akım kontrolünü geçmelidir!",
+      "commonMistakes": [
+        "Gerilim düşümü formülünde gücü kW yerine Watt (veya tam tersi) girip 1000 kat hatalı sonuç bulmak (P Watt cinsindendir).",
+        "Gerilim düşümü uygun çıktı diye kısa mesafede motor akımını taşımayacak ince kesitli kablo seçmek."
+      ],
+      "realWorldExample": "40 metre mesafedeki 11 kW (11.000 W) asansör panosu için 400 V'ta %e ≤ %1,5 hedeflendiğinde S = 10 mm² bakır kablo hem akım kontrolünü hem de gerilim düşümünü rahatlıkla sağlar.",
+      "textDiagram": "Akım: I = P / (√3 · U · cos φ)  |  Gerilim Düşümü: %e = (100 · L · P_Watt) / (56 · S · U²)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Avan Proje",
+      "definition": "Asansörün trafik hesabı, kabin kapasitesi, hızı, kuyu ve makine dairesi boyutlarını belirleyen ön tasarım projesi."
+    },
+    {
+      "term": "Trafik Hesabı",
+      "definition": "Binanın türüne, kat ve nüfus yoğunluğuna göre asansör sayısını, hızını ve taşıma kapasitesini belirleyen mühendislik hesabı."
+    },
+    {
+      "term": "Beyan Yükü (Q)",
+      "definition": "Asansörün güvenli şekilde taşımak üzere tasarlandığı maksimum yolcu veya yük kütlesi (kg)."
+    },
+    {
+      "term": "Gerilim Düşümü (%e)",
+      "definition": "Besleme kablosunun uzunluğu ve direnci nedeniyle yük ucunda oluşan voltaj kaybının yüzde oranı."
+    },
+    {
+      "term": "Akım Kontrolü",
+      "definition": "Seçilen kablo kesitinin ve koruma şalterinin motorun nominal ve kalkış akımını ısınmadan taşıyabildiğinin doğrulanması."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Asansör projelendirmesinde Avan Proje hangi temel hesap ve çizimleri içerir?",
+      "back": "Kapak sayfası, trafik hesabı, kuvvet hesabı, motor gücü hesabı, gerilim düşümü/akım kontrolü ile kuyu yatay-dikey kesit çizimlerini."
+    },
+    {
+      "front": "Elektrikli asansörlerde karşı ağırlık kütlesi (G_KA) standart olarak nasıl hesaplanır?",
+      "back": "G_KA = G_kabin + 0,5 · Q (kabin ağırlığı + beyan yükünün yarısı)."
+    },
+    {
+      "front": "Asansör motor gücü (kW) hesabı formülü nedir?",
+      "back": "P = (F_net · v) / (1000 · η), burada F_net = (G_kabin + Q - G_KA) · 9,81."
+    },
+    {
+      "front": "Üç fazlı asansör besleme hattında yüzde gerilim düşümü (%e) formülü nedir?",
+      "back": "%e = (100 · L · P_Watt) / (κ · S · U²), bakır iletken için κ = 56."
+    },
+    {
+      "front": "Kablo kesiti belirlenirken neden hem gerilim düşümü hem de akım kontrolü ayrı ayrı yapılır?",
+      "back": "Kısa mesafede gerilim düşümü düşük çıksa bile ince kablo aşırı akımdan yanabilir; uzun mesafede ise kalınlık akıma yetse bile gerilim düşümü sınırı aşabilir."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Asansör trafik hesabı binanın kullanım amacına (konut, ofis, hastane) ve nüfus yoğunluğuna göre asansör kapasitesini belirler.",
+      "isTrue": true,
+      "explanation": "Farklı bina tiplerinin 5 dakikalık zirve taşıma gereksinimleri farklıdır."
+    },
+    {
+      "statement": "Asansör motor gücü hesabında sistemin mekanik verimi (η) düştükçe gereken motor gücü azalır.",
+      "isTrue": false,
+      "explanation": "Verim (η) formülün paydasındadır; verim düştükçe sürtünme kayıpları arttığı için gereken motor gücü artar."
+    },
+    {
+      "statement": "Bakır iletkenli üç fazlı gerilim düşümü hesabında iletkenlik katsayısı κ = 56 m/(Ω·mm²) alınır.",
+      "isTrue": true,
+      "explanation": "Bakır için κ = 56, alüminyum için κ = 35 kullanılır."
+    },
+    {
+      "statement": "Taşıyıcı çelik halatların güvenlik katsayısı asansör projelerinde en az 2 olması yeterlidir.",
+      "isTrue": false,
+      "explanation": "TS EN 81-20 standardına göre çelik halatların güvenlik katsayısı en az 12 olmalıdır."
+    },
+    {
+      "statement": "Kabin taban alanı ile beyan yükü (kg) birbiriyle uyumlu olmalıdır; büyük alana düşük kg beyan yükü yazılamaz.",
+      "isTrue": true,
+      "explanation": "İnsanların sığabileceği alan büyüdükçe aşırı yükleme riskini önlemek için minimum beyan yükü de artar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Bina yoğunluğuna göre asansör sayısı, kabin kapasitesi ve hızının belirlendiği hesaba ____ hesabı denir.",
+      "answer": "trafik",
+      "acceptableAnswers": [
+        "trafik",
+        "Trafik"
+      ],
+      "hint": "Yolcu taşıma yoğunluğu hesabı.",
+      "explanation": "Trafik hesabı avan projenin ilk adımıdır."
+    },
+    {
+      "prompt": "Asansör motor gücü P (kW) = (F · v) / (1000 · η) formülünde η sistemin mekanik ____ değerini gösterir.",
+      "answer": "verim",
+      "acceptableAnswers": [
+        "verim",
+        "verimini",
+        "Verim"
+      ],
+      "hint": "Dişli ve kasnak kayıplarını gösteren katsayı.",
+      "explanation": "Verim mekanik kayıpları hesaba katar."
+    },
+    {
+      "prompt": "Gerilim düşümü formülünde bakır kablo için iletkenlik katsayısı κ = ____ alınır.",
+      "answer": "56",
+      "acceptableAnswers": [
+        "56"
+      ],
+      "hint": "Bakırın öziletkenliği.",
+      "explanation": "Bakır için κ = 56 m/(Ω·mm²) kullanılır."
+    },
+    {
+      "prompt": "Elektrikli asansörlerde karşı ağırlık kütlesi kabin kütlesi ile beyan yükünün ____ toplamına eşittir.",
+      "answer": "yarısının",
+      "acceptableAnswers": [
+        "yarısının",
+        "0,5 katının",
+        "%50'sinin"
+      ],
+      "hint": "G_kabin + 0,5·Q.",
+      "explanation": "Yarım yük dengelemesi motor gücünü ve enerji tüketimini optimize eder."
+    },
+    {
+      "prompt": "Asansör kolon kablosu seçiminde gerilim düşümü hesabının yanında kablonun akım taşıma kapasitesini doğrulayan ____ kontrolü yapılır.",
+      "answer": "akım",
+      "acceptableAnswers": [
+        "akım",
+        "Akım"
+      ],
+      "hint": "Iz ≥ In kontrolü.",
+      "explanation": "Akım kontrolü kablonun aşırı ısınıp yanmamasını garanti eder."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Trafik Hesabı",
+      "right": "Asansör kapasitesi, hızı ve sayısını belirler",
+      "hint": "Bina nüfusuna göre"
+    },
+    {
+      "left": "Kuvvet Hesabı",
+      "right": "Karşı ağırlık, halat ve ray yüklerini belirler",
+      "hint": "G_KA ve güvenlik katsayısı"
+    },
+    {
+      "left": "Motor Gücü Hesabı",
+      "right": "Net kuvvet, hız ve verimle kW değerini bulur",
+      "hint": "P = (F·v) / (1000·η)"
+    },
+    {
+      "left": "Gerilim Düşümü (%e)",
+      "right": "Hat uzunluğuna bağlı voltaj kaybını denetler",
+      "hint": "κ = 56 bakır"
+    },
+    {
+      "left": "Akım Kontrolü",
+      "right": "Kablonun nominal akımı ısınmadan taşımasını doğrular",
+      "hint": "Iz ≥ In"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Kabin ağırlığı 600 kg ve beyan yükü 800 kg olan elektrikli bir asansörde karşı ağırlık kaç kg olarak hesaplanır?",
+      "options": [
+        "600 kg",
+        "800 kg",
+        "1000 kg",
+        "1400 kg"
+      ],
+      "correctIndex": 2,
+      "explanation": "G_KA = G_kabin + 0,5 · Q = 600 + (0,5 · 800) = 600 + 400 = 1000 kg."
+    },
+    {
+      "question": "Net dengesiz kuvveti F = 3500 N, hızı v = 1,0 m/s ve toplam mekanik verimi η = 0,70 olan asansörün gerekli motor gücü yaklaşık kaç kW'tır?",
+      "options": [
+        "2,45 kW",
+        "3,50 kW",
+        "5,00 kW",
+        "7,50 kW"
+      ],
+      "correctIndex": 2,
+      "explanation": "P = (F · v) / (1000 · η) = (3500 · 1,0) / (1000 · 0,70) = 3500 / 700 = 5,00 kW."
+    },
+    {
+      "question": "Asansör avan projesinde trafik hesabı yapılırken aşağıdakilerden hangisi dikkate alınmaz?",
+      "options": [
+        "Binanın kullanım amacı (konut, iş merkezi, hastane)",
+        "Durak ve kat sayısı ile bina nüfusu",
+        "Seyir yüksekliği",
+        "Kabin içindeki aynanın çerçeve rengi"
+      ],
+      "correctIndex": 3,
+      "explanation": "Trafik hesabı taşıma kapasitesi, hız ve bekleme süresiyle ilgilidir; dekoratif renkler hesaba girmez."
+    },
+    {
+      "question": "Üç fazlı 400 V şebekede L = 50 m mesafeye P = 11.200 W güç taşıyan S = 10 mm² bakır (κ = 56) kablonun yüzde gerilim düşümü (%e) kaçtır?",
+      "options": [
+        "%0,625",
+        "%1,25",
+        "%2,50",
+        "%5,00"
+      ],
+      "correctIndex": 0,
+      "explanation": "%e = (100 · 50 · 11200) / (56 · 10 · 400²) = 56.000.000 / (560 · 160.000) = 56.000.000 / 89.600.000 = %0,625."
+    },
+    {
+      "question": "Dişlisiz (gearless) asansörlerde mekanik verimin (η) dişlili asansörlere göre daha yüksek olmasının motor gücüne etkisi nedir?",
+      "options": [
+        "Aynı yük ve hız için daha düşük güçlü motor yeterli olur",
+        "Çok daha büyük motor gerekir",
+        "Gerilim düşümü iki katına çıkar",
+        "Karşı ağırlık iptal edilir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Verim η arttıkça payda büyür ve gereken motor gücü P azalır; enerji tasarrufu sağlanır."
+    },
+    {
+      "question": "Asansör kabininin aşırı kalabalıklaşarak halatların kopma sınırına yaklaşmasını önlemek için projede hangi kural uygulanır?",
+      "options": [
+        "Kabin taban alanı (m²) beyan yüküne (kg) göre standart tablodan sınırlanır",
+        "Kabin yüksekliği 1 metreye düşürülür",
+        "Kapı kaldırılır",
+        "Trafik hesabı yapılmaz"
+      ],
+      "correctIndex": 0,
+      "explanation": "TS EN 81-20 standardı her beyan yükü için izin verilen maksimum kabin iç taban alanını sınırlar."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bilgisayarla asansör projesi hazırlama adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Bina bilgilerine göre trafik hesabını yaparak kabin kapasitesi, hız ve adedini belirlemek",
+        "Kuvvet ve motor gücü hesaplarını yaparak mekanik ve elektriksel değerleri çıkarmak",
+        "Asansör panosu gerilim düşümü ve akım kontrolü hesabıyla besleme kablosu kesitini seçmek",
+        "CAD ortamında kapak, kuyu yatay/dikey kesiti, makine dairesi ve elektrik şemalarını çizmek"
+      ],
+      "explanation": "Trafik -> Kuvvet/Motor -> Elektrik/Kablo hesapları -> CAD pafta çizimleri sırası izlenir."
+    },
+    {
+      "prompt": "Asansör motor gücü hesaplama adımlarını sıraya koyunuz.",
+      "items": [
+        "Kabin ağırlığı (G_kabin) ve beyan yükünden (Q) karşı ağırlığı (G_KA) bulmak",
+        "Maksimum dengesiz kütleyi yerçekimi ivmesiyle (9,81) çarparak net kuvveti (F) hesaplamak",
+        "F · v çarpımını 1000 · η değerine bölerek gerekli kW gücünü bulmak",
+        "Bulunan değere göre bir üst standart güçte asansör motorunu seçmek"
+      ],
+      "explanation": "Denge yükü -> Net kuvvet -> Mekanik güç/verim -> Standart motor seçimi."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Uzun Kolon Hattında Gerilim Düşümü Sorunu",
+      "scenario": "Büyük bir site projesinde ana elektrik odasından 110 metre uzaklıktaki bloğun asansör makine dairesine 15 kW motor için yalnızca akım taşıma kapasitesine bakılarak 4 mm² kablo çekilmiştir. Asansör kalkış yaptığında VVVF sürücü 'Düşük DC Bara Gerilimi' hatası verip durmaktadır.",
+      "question": "Proje çizimi aşamasında hangi hesap ihmal edilmiştir?",
+      "options": [
+        "Trafik hesabı",
+        "Asansör panosu gerilim düşümü (%e) hesabı",
+        "Kuyu dibi aydınlatma hesabı",
+        "Karşı ağırlık hesabı"
+      ],
+      "correctIndex": 1,
+      "explanation": "110 metre gibi uzun bir mesafede 4 mm² kablo akımı taşısa bile gerilim düşümü %5 sınırını aşar; %e hesabıyla daha kalın kesit seçilmeliydi."
+    },
+    {
+      "title": "Hastane Asansöründe Yetersiz Kapasite",
+      "scenario": "6 katlı bir hastane binasının avan projesinde trafik hesabı yapılmadan konut tipi 4 kişilik (320 kg) küçük bir asansör çizilmiştir. İnşaat aşamasında sedye sığmadığı ve bekleme süresinin çok uzadığı fark edilmiştir.",
+      "question": "Bu proje hatasının temel nedeni nedir?",
+      "options": [
+        "Gerilim düşümü hesabının yanlış yapılması",
+        "Bina türüne (hastane/sedye gereksinimi) uygun trafik hesabı ve kabin boyutlandırmasının yapılmaması",
+        "Bakır yerine alüminyum kablo seçilmesi",
+        "CAD'de Ortho modunun açık bırakılması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Her bina türünün (konut, ofis, hastane) trafik hesabı ve minimum kabin ölçü gereksinimleri farklıdır."
+    }
+  ]
+}

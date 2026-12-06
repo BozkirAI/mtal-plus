@@ -1,0 +1,475 @@
+{
+  "id": "12-elektrik-elektronik-temel-robotik-uygulamalar-u1",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Temel Robotik Uygulamalar",
+  "subjectSlug": "temel-robotik-uygulamalar",
+  "unitNumber": 1,
+  "title": "Robotik Sistemler",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Temel Robotik Uygulamalar 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TEMEL ROBOTİK UYGULAMALAR_11-12 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "15-45",
+    "chapter": "1. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Robotik Sistemlerin Özellikleri, Yapısı ve Çalışma Döngüsü",
+      "coreIdea": "Robotik sistemler mekanik yapı, elektriksel bileşenler ve yazılımdan oluşur; sürekli bir algıla-planla-hareket et geri besleme döngüsüyle çevresel değişimlere tepki verir.",
+      "detailedExplanation": "Bir robotik sistem, mekanik aksamın taşıyıcılığı, elektriksel donanımın algılama-sürme gücü ve kontrolcü belleğindeki yazılım algoritmasının karar mekanizmasını tek bir bütünde birleştirir. Robotun performansı otonomi (tam veya yarı otonom karar alma), hareketlilik, tekrarlanabilirlik (aynı görevi aynı şartlarda tutarlı biçimde yineleme), hassasiyet (hedef değere yaklaşma doğruluğu), esneklik, algılama, yapay zekâ destekli karar verme, insan-robot etkileşimi, dayanıklılık ve güvenlik ölçütleriyle değerlendirilir. Çalışma prensibi üç aşamalı kapalı bir döngüye dayanır: İlk aşama olan algılamada sensörler çevresel mesafe, ışık veya çizgi verisini toplar. İkinci aşama olan planlama ve karar vermede kontrol birimi bu verileri yazılımdaki eşik ve algoritmalarla işler (örneğin engel 50 cm'den yakınsa dur ve sola dön). Üçüncü aşamada eyleyicilere komut gönderilerek fiziksel hareket üretilir. Bu üç adım birbirinden kopuk değildir; hareket sırasında sensörlerden gelen yeni verilerle milisaniyeler içinde hata düzeltmesi yapan sürekli bir geri besleme (feedback) döngüsü kurulur.",
+      "bulletPoints": [
+        "Temel yapı üç ana sütundan oluşur: mekanik yapı, elektriksel bileşenler ve kontrolcü yazılımı.",
+        "Tekrarlanabilirlik aynı noktaya tutarlı dönüşü, hassasiyet ise hedef konuma yaklaşma doğruluğunu ifade eder.",
+        "Çalışma döngüsü sırasıyla Algılama -> Planlama ve Karar Verme -> Hareket Etme aşamalarından oluşur.",
+        "Geri besleme döngüsü sayesinde robot yalnızca sabit komutları değil, değişen çevre koşullarını da dinamik olarak yönetir.",
+        "Güvenlik ölçütü, özellikle insanla aynı ortamda çalışırken acil durdurma ve darbe sınırlama önlemlerini kapsar."
+      ],
+      "examTip": "Sınavlarda robotik sistemin çalışma döngüsü sıralaması (Algıla -> Planla -> Hareket et) ile tekrarlanabilirlik-hassasiyet farkı sıkça sorulur.",
+      "commonMistakes": [
+        "Tekrarlanabilirlik ile hassasiyeti eş anlamlı sanmak (robot hep aynı yanlış noktaya gidiyorsa tekrarlanabilirliği yüksek ama hassasiyeti düşüktür).",
+        "Geri besleme döngüsünü tek seferlik doğrusal bir akış gibi düşünmek."
+      ],
+      "realWorldExample": "Bir engelden kaçan eğitim robotu ultrasonik sensörle 45 cm mesafede duvarı algılar, kontrolcü 50 cm eşiğinin altında kalındığına karar verip her iki DC motoru durdurarak sola dönüş komutunu uygular ve yeni sensör verisiyle yolu yeniden kontrol eder.",
+      "textDiagram": "+--------------------+      +------------------------+      +---------------------+\n|     ALGILAMA       | ---> | PLANLAMA VE KARAR VERME| ---> |    HAREKET ETME     |\n| (IR, HC-SR04, IMU) |      |   (MCU + Algoritma)    |      | (Motor, Servo, Valf)|\n+--------------------+      +------------------------+      +---------------------+\n          ^                                                            |\n          |                 SUREKLI GERI BESLEME DONGUSU               |\n          +------------------------------------------------------------+",
+      "codeExample": "// Algila -> Planla -> Hareket Et dongusu (Arduino C++)\nconst int TRIG_PIN = 9, ECHO_PIN = 10;\nconst int SOL_PWM = 5, SAG_PWM = 6;\n\nvoid setup() {\n  pinMode(TRIG_PIN, OUTPUT); pinMode(ECHO_PIN, INPUT);\n  pinMode(SOL_PWM, OUTPUT);  pinMode(SAG_PWM, OUTPUT);\n}\n\nlong mesafeOkuCm() {\n  digitalWrite(TRIG_PIN, LOW);  delayMicroseconds(2);\n  digitalWrite(TRIG_PIN, HIGH); delayMicroseconds(10);\n  digitalWrite(TRIG_PIN, LOW);\n  long sure = pulseIn(ECHO_PIN, HIGH, 25000);\n  return (sure == 0) ? 400 : (sure * 0.0343) / 2;\n}\n\nvoid loop() {\n  long mesafe = mesafeOkuCm();     // 1. Algilama\n  if (mesafe < 50) {               // 2. Planlama ve karar\n    analogWrite(SOL_PWM, 0);       // 3. Hareket: sola don\n    analogWrite(SAG_PWM, 160);\n  } else {\n    analogWrite(SOL_PWM, 180);\n    analogWrite(SAG_PWM, 180);\n  }\n}"
+    },
+    {
+      "heading": "Endüstriyel, Hizmet ve Mobil Robot Çeşitleri",
+      "coreIdea": "Robotlar kinematik yapılarına ve görev alanlarına göre endüstriyel, hizmet, mobil ile eğitim-hobi sınıflarına ayrılır.",
+      "detailedExplanation": "Robot çeşitleri; kullanım alanı, mekanik kinematik yapı ve hareket serbestliğine göre dört ana grupta incelenir. Endüstriyel robotlar üretim hatlarında verimliliği artırıp hata oranını düşüren manipülatörlerdir: Eklemli robotlar insan koluna benzeyen 4-6 serbestlik dereceli (DOF) yapılarıyla kaynak, boyama ve montajda kullanılır; SCARA robotlar sabit gövde üzerinde yatay düzlemde dönel-doğrusal, Z ekseninde kısa dikey hareket yaparak elektronik dizgi ve paketlemede hız kazanır; Kartezyen robotlar yalnızca X, Y, Z doğrusal kızakları kullandığından basit ve rijittir (CNC, 3D yazıcı); Delta robotlar paralel kinematikli üç veya daha fazla kolla gıda ve ilaç sektöründe çok yüksek çevrim hızına ulaşır; İş Birlikçi Robotlar (Cobot) kuvvet sınırlayıcı sensörlerle insanlarla aynı çalışma alanını güvenle paylaşır. Hizmet robotları üretim hattı dışında ev içi (kişisel) veya sağlık, tarım, lojistik (profesyonel) görevlerde çalışır. Mobil robotlar ise fiziksel bir noktaya sabitlenmeden ortam haritalama ve rota planlama yapar; depo taşıyıcıları, insansı robotlar, uçan robotlar (drone) ve su altı inceleme araçları bu sınıftadır.",
+      "bulletPoints": [
+        "Eklemli robotlar 4-6 eksenli dönel eklemleriyle kaynak, boyama ve montajda geniş çalışma hacmi sunar.",
+        "SCARA robotlar yatay düzlemde hızlı konumlama ve Z ekseninde kısa dikey strok ile elektronik montajda öne çıkar.",
+        "Kartezyen robotlar dönel eklem içermez; X, Y, Z doğrusal kızaklarıyla CNC ve 3D yazıcı yapısının temelidir.",
+        "Delta robotlar paralel kinematik yapı sayesinde gıda ve ilaç paketlemede çok yüksek hız ve hassasiyet sağlar.",
+        "Cobot'lar insanla fiziksel etkileşimde güvenli duruş sağlayan iş birlikçi endüstriyel robotlardır."
+      ],
+      "examTip": "SCARA ve Delta robotlar hizmet robotu değil, endüstriyel robot sınıfındadır; doğru/yanlış sorularında bu tuzak sık kullanılır.",
+      "commonMistakes": [
+        "SCARA robotları hizmet robotu kategorisine yerleştirmek.",
+        "Paralel kinematikli Delta robotları eğitim/hobi robotu özellikleriyle karıştırmak."
+      ],
+      "realWorldExample": "Bir elektronik fabrikasında SMD bileşenlerin PCB üzerine hızlı yerleştirilmesinde SCARA robot, otomotiv gövde punta kaynağında 6 eksenli eklemli robot, ambar içi palet taşımada ise otonom mobil robot (AMR) kullanılır.",
+      "textDiagram": "ENDUSTRIYEL ROBOT KINEMATIK KARSILASTIRMASI\n----------------------------------------------------------\nEklemli (4-6 DOF) : [Donel]-[Donel]-[Donel] -> Genis hacim\nSCARA             : [Yatay Donel] + [Kisa Z] -> Elektronik\nKartezyen         : [X Ray] + [Y Ray] + [Z Ray] -> 3D/CNC\nDelta (Paralel)   : / | \\ 3 es zamanli kol -> Hizli paket\nCobot             : Kuvvet/tork algilamali -> Insanla guvenli",
+      "codeExample": "// Endustriyel robot turu ve DOF secim yardimcisi (C++ ornegi)\nstruct RobotProfil {\n  const char* tur;\n  int dof;\n  const char* kinematik;\n};\n\nRobotProfil profiller[] = {\n  {\"Eklemli\",   6, \"Seri donel eklem\"},\n  {\"SCARA\",     4, \"Yatay donel + kisa Z\"},\n  {\"Kartezyen\", 3, \"Dogrusal X-Y-Z\"},\n  {\"Delta\",     3, \"Paralel kinematik\"}\n};\n\nvoid setup() {\n  Serial.begin(9600);\n  for (int i = 0; i < 4; i++) {\n    Serial.print(profiller[i].tur);\n    Serial.print(\" -> DOF: \");\n    Serial.println(profiller[i].dof);\n  }\n}\nvoid loop() {}"
+    },
+    {
+      "heading": "Eğitim-Hobi Robotları ve Yön Kontrol Yöntemleri",
+      "coreIdea": "Eğitim robotları küçük ölçekli ve tek amaçlı yapılardır; yön kontrolünde diferansiyel, Ackermann veya omni-yönlü sürüş yöntemleri kullanılır.",
+      "detailedExplanation": "Eğitim ve hobi robotları; öğrenme, keşfetme ve yarışma amacıyla erişilebilir mikrodenetleyici kartları üzerine kurulan, belirli bir göreve odaklanan sistemlerdir. Çizgi izleyen robotlar kızılötesi yansımayla siyah-beyaz kontrastı izleyerek basit otonom davranış sergiler; ışığı takip eden robotlar LDR sensörleriyle ışık yoğunluğunun fazla olduğu yöne döner; uzaktan kontrollü robotlar verici kumandadan gelen kablosuz komutları uyguladığı için otonom değildir. Buna karşın yön kontrollü robotlar program algoritmasıyla kendi başına rota değiştirebilir. Yön kontrolünde üç temel sürüş mekanizması kullanılır: Diferansiyel sürücüde iki bağımsız motorlu tekerlek ve bir denge tekerleği bulunur; tekerlek hız farkı veya ters yönle robot kendi ekseni etrafında dahi dönebilir. Ackermann direksiyon sisteminde arka tekerlekler sabit tutulur, virajda içteki ön tekerlek daha dar daire çizdiği için dış tekerlekten daha büyük açıyla döndürülür. Omni-yönlü sürücü ise özel açılı silindirli omni veya mecanum tekerleklerle robotun yönünü çevirmeden yana ve çapraz kaymasını sağlar. Ayrıca yüksek torklu ve ön bıçaklı sumo robotlar, 3-6 DOF'lu robot kollar, engebeli zeminde kararlı 4-6-8 bacaklı örümcek robotlar ve görüntü işleme/yapay zekâ/IoT çalıştıran bilgisayar tabanlı robotlar eğitim ortamında yaygın kullanılır.",
+      "bulletPoints": [
+        "Diferansiyel sürücü iki bağımsız motor ve bir sarhoş (denge) tekerlek ile yüksek manevra kabiliyeti sağlar.",
+        "Ackermann sisteminde viraj alırken içteki ön tekerlek dıştakine göre daha büyük açıyla döner.",
+        "Omni ve mecanum tekerlekler, gövde yönünü değiştirmeden yanlamasına ve çapraz (holonomik) hareket sunar.",
+        "Sumo robotlarda hızdan çok yüksek tork, ağırlık, ön itici plaka ile rakip ve ring kenarı sensörleri kritik önem taşır.",
+        "Bilgisayar tabanlı robotlar görsel algı (kamera), yapay zekâ (ses/yüz tanıma) ve IoT görevlerini üstlenir."
+      ],
+      "examTip": "Uzaktan kontrollü robotlar insan komutu olmadan yön değiştiremediği için otonom değildir; yön kontrollü robotlar ise algoritmayla otonom manevra yapabilir.",
+      "commonMistakes": [
+        "Ackermann direksiyon sisteminde iç ve dış ön tekerleklerin aynı açıyla döndüğünü varsaymak.",
+        "Sumo robot tasarımında yalnızca yüksek devirli (RPM) motor seçip tork ihtiyacını göz ardı etmek."
+      ],
+      "realWorldExample": "Dar depo koridorlarında palet hizalaması yapan otonom taşıyıcılar mecanum tekerlekli omni-yönlü sürücü kullanırken, standart çizgi izleyen yarışma robotları hafifliği ve basitliği nedeniyle diferansiyel sürücüyü tercih eder.",
+      "textDiagram": "SURUS YONTEMLERI\n[Diferansiyel]       [Ackermann]          [Omni / Mecanum]\n  (O)---[ ]---(O)     /  ---  \\ (Ic>Dis)   [\\]---[ ]---[/]\n         |                |                        |\n        (o)          [ ]-----[ ]           [/]---[ ]---[\\]\n  Sol != Sag hiz      Arka sabit           Her yone kayma",
+      "codeExample": "// Diferansiyel surucu temel hareket fonksiyonlari (L298N)\nconst int IN1 = 7, IN2 = 8, ENA = 5;\nconst int IN3 = 12, IN4 = 13, ENB = 6;\n\nvoid motorSur(int solHiz, int sagHiz) {\n  digitalWrite(IN1, solHiz >= 0); digitalWrite(IN2, solHiz < 0);\n  digitalWrite(IN3, sagHiz >= 0); digitalWrite(IN4, sagHiz < 0);\n  analogWrite(ENA, constrain(abs(solHiz), 0, 255));\n  analogWrite(ENB, constrain(abs(sagHiz), 0, 255));\n}\n\nvoid loop() {\n  motorSur(200, 200);  delay(1000); // Ileri git\n  motorSur(180, -180); delay(400);  // Yerinde saga don\n  motorSur(0, 0);      delay(500);  // Dur\n}"
+    },
+    {
+      "heading": "Robotik Sistemin Mekanik Parçaları ve Malzeme Özellikleri",
+      "coreIdea": "Şasi yükü taşır, gövde korur, güç aktarım elemanları hız-tork dönüşümü sağlar ve uç efektörler çevreyle doğrudan fiziksel etkileşim kurar.",
+      "detailedExplanation": "Robotun fiziksel iskeleti olan şasi; motor, batarya, sensör ve elektronik kartların monte edildiği ana taşıyıcıdır. Malzeme seçimi göreve göre yapılır: alüminyum hafiflik ve işlenebilirlik, çelik yüksek dayanım, akrilik düşük maliyet ve lazer kesim kolaylığı, karbon fiber kompozitler ise en iyi ağırlık/mukavemet oranı için tercih edilir. Gövde ise şasinin dışını sararak iç bileşenleri toz, su ve darbelerden koruyan kabuktur. Hareket mekanizmasında standart dairesel tekerlekler düz zeminlerde enerji verimliliği sunarken omni ve mecanum tekerlekler çok yönlü manevra sağlar; robot kollarda ve ayaklı robotlarda her bir eklem bir serbestlik derecesine (DOF) karşılık gelir. Eyleyiciden gelen mekanik gücü optimize eden güç aktarım sistemleri dişliler (yüksek devri düşük devir ve yüksek torka dönüştürme), mil-bağlantı çubukları ve sessiz aktarım yapan kasnak-kayışlardan oluşur. Robotun çevreyle doğrudan temas eden eli olan uç efektörler ise mekanik tutucular (gripper), düz yüzeyler için vakum pompa tutucular veya kaynak/boya/matkap aparatları şeklinde seçilir. Mekanik kalitede düşük sürtünme, yüksek sertlik, düşük dişli boşluğu (backlash) ve yüksek aşınma direnci hassasiyeti doğrudan artırır.",
+      "bulletPoints": [
+        "Şasi taşıyıcı iskelet, gövde ise dış etkenlere (toz, su, darbe) karşı koruyucu dış kabuktur.",
+        "Dişli kutuları motor hızını düşürürken torku (kaldırma/itme kuvvetini) oran nispetinde artırır.",
+        "Uç efektörler göreve göre parmaklı mekanik tutucu, vakum tutucu veya kaynak/matkap aparatı olabilir.",
+        "Düşük boşluk (backlash) ve yüksek mekanik sertlik, konumlandırma hassasiyeti ile tekrarlanabilirliği yükseltir.",
+        "Optimal ağırlık/mukavemet oranı robotun ivmelenmesini artırırken batarya tüketimini düşürür."
+      ],
+      "examTip": "Şasi ile gövde ayrımını unutma: Şasi tüm bileşenlerin monte edildiği taşıyıcı iskelet, gövde ise koruyucu dış kaportadır.",
+      "commonMistakes": [
+        "Şasi ile gövde kavramlarını aynı görevmiş gibi karıştırmak.",
+        "Dişli oranını artırırken hem hızın hem torkun aynı anda artacağını sanmak (hız düşer, tork artar)."
+      ],
+      "realWorldExample": "Bir cam taşıma robotunda parmaklı mekanik tutucu camı çatlatabileceği için pürüzsüz yüzeylere zarar vermeyen vakum pompa tutucu uç efektör olarak seçilir.",
+      "textDiagram": "[MOTOR (Yuksek Devir, Dusuk Tork)]\n        |\n   (Kaplin + Mil)\n        v\n[DISLI KUTUSU / REDUKSIYON (1:48)]\n        |\n   (Dusuk Devir, Yuksek Tork)\n        v\n[EKLEM / TEKERLEK] ---> [UC EFEKTOR (Tutucu / Vakum)]",
+      "codeExample": "// Disli orani (reduksiyon) ile cikis devri ve tork hesabi\nfloat motorDevirRPM = 12000.0; // Yuksuz ic motor devri\nfloat reduksiyon = 48.0;       // 1:48 TT motor disli orani\nfloat motorTorkNcm = 0.25;\nfloat verim = 0.80;\n\nvoid setup() {\n  Serial.begin(9600);\n  float cikisRPM = motorDevirRPM / reduksiyon;         // 250 RPM\n  float cikisTork = motorTorkNcm * reduksiyon * verim; // 9.6 N.cm\n  Serial.print(\"Cikis Devri: \"); Serial.print(cikisRPM); Serial.println(\" RPM\");\n  Serial.print(\"Cikis Torku: \"); Serial.print(cikisTork); Serial.println(\" N.cm\");\n}\nvoid loop() {}"
+    },
+    {
+      "heading": "Kontrol Birimleri, Yardımcı Kartlar ve Yazılım Ortamları",
+      "coreIdea": "MCU, CPU, DSP ve FPGA farklı işlem ihtiyaçlarına yanıt verir; geliştirme kartları, motor sürücüler ve genişleme kartları donanım entegrasyonunu sağlar.",
+      "detailedExplanation": "Robotik sistemin beyni olan kontrol birimi görev karmaşıklığına göre seçilir: Mikrodenetleyici (MCU), işlemci çekirdeği, bellek (örneğin 32 KB Flash, 2 KB SRAM) ve giriş/çıkış birimlerini tek çipte toplar; sensör okuma ve motor sürme gibi tekrarlayan görevler için idealdir. Mikroişlemci (CPU) daha güçlüdür ancak haricî bellek ve depolama gerektirir; Linux işletim sistemi, görüntü işleme ve yapay zekâ uygulamalarında kullanılır. DSP çipleri matematiksel sinyal işleme ve hassas gerçek zamanlı motor kontrolüne, FPGA çipleri ise donanım düzeyinde paralel yürütme gerektiren endüstriyel sistemlere yöneliktir. Bu çipler tek başına kullanılmaz; besleme, osilatör, USB programlama arayüzü ve GPIO pinlerini sunan geliştirme kartları üzerine yerleştirilir. Kontrol kartı pinleri (tipik 20 mA) motorları doğrudan süremeyeceği için düşük güçlü kontrol sinyalini yüksek akıma çeviren ve hız/yön/koruma sağlayan motor sürücü kartları (örneğin H-köprülü L298N) kullanılır. Ayrıca Bluetooth/Wi-Fi/GPS ekleyen modül kartlar ve doğrudan geliştirme kartı üzerine oturan genişleme kartları (shield) kablolamayı sadeleştirir. Yazılım ortamları ise başlangıç için blok tabanlı (sürükle-bırak), ileri uygulamalar için metin tabanlı (C/C++, Python) olarak tercih edilir.",
+      "bulletPoints": [
+        "MCU tek çipte CPU + bellek + I/O barındırır; CPU ise haricî bellek ve depolama ile çalışır.",
+        "DSP hassas motor/sinyal kontrolünde, FPGA ise eş zamanlı paralel donanım işlemlerinde öne çıkar.",
+        "Geliştirme kartı çipe güç, saat sinyali, USB programlama ve GPIO erişimi sunar.",
+        "Motor sürücüler kontrolcü pinlerini aşırı akımdan koruyarak motor yönü ve PWM hız kontrolünü gerçekleştirir.",
+        "Genişleme kartları (shield) doğrudan geliştirme kartının üstüne takılarak kablolama karmaşasını azaltır."
+      ],
+      "examTip": "Geliştirme kartı ile genişleme kartını karıştırma: Geliştirme kartı MCU/CPU çipini barındıran ana karttır; genişleme kartı onun üstüne takılan ek karttır.",
+      "commonMistakes": [
+        "DC motoru doğrudan mikrodenetleyici dijital çıkış pinine bağlamaya çalışmak (pin yanar veya kart resetlenir).",
+        "CPU ile MCU arasındaki haricî bellek/çevre birimi farkını gözden kaçırmak."
+      ],
+      "realWorldExample": "Arduino Uno (ATmega328P, 16 MHz, 32 KB Flash, 2 KB SRAM) üzerine takılan bir motor sürücü shield'i ile 4 adet DC motor ve 2 servo motor tek kart üzerinden düzenli biçimde kontrol edilebilir.",
+      "textDiagram": "+--------------------+   5V Sinyal (20 mA)   +----------------------+\n|  GELISTIRME KARTI  | --------------------> | MOTOR SURUCU (L298N) |\n|  (MCU: 16 MHz)     |   PWM + Yon (IN1/2)   | (H-Koprusu, 2 A/knl) |\n+--------------------+                       +----------+-----------+\n          ^                                             | Yuksek Akim\n          | (Ustune takilir)                            v\n+--------------------+                       +----------------------+\n| GENISLEME KARTI    |                       |   DC MOTORLAR + PIL  |\n| (Sensor Shield)    |                       |   (7.4 V - 12 V)     |\n+--------------------+",
+      "codeExample": "// Motor surucu uzerinden PWM hiz kontrolu ve yonu degistirme\nconst int ENA = 9, IN1 = 7, IN2 = 8;\n\nvoid setup() {\n  pinMode(ENA, OUTPUT); pinMode(IN1, OUTPUT); pinMode(IN2, OUTPUT);\n}\n\nvoid loop() {\n  // Ileri yonde yavasca hizlan (0 -> 255 PWM)\n  digitalWrite(IN1, HIGH); digitalWrite(IN2, LOW);\n  for (int hiz = 80; hiz <= 255; hiz += 25) {\n    analogWrite(ENA, hiz);\n    delay(200);\n  }\n  // Frenleme (her iki giris LOW)\n  digitalWrite(IN1, LOW); digitalWrite(IN2, LOW);\n  delay(500);\n}"
+    },
+    {
+      "heading": "Sensörler ve Eyleyiciler (Aktüatörler)",
+      "coreIdea": "Sensörler çevresel büyüklükleri elektrik sinyaline, eyleyiciler ise kontrol sinyallerini fiziksel harekete dönüştürür.",
+      "detailedExplanation": "Sensörler robotun duyu organlarıdır ve ölçüm aralığı, hassasiyet, tepki süresi ile güç tüketimi ölçütlerine göre seçilir. Kızılötesi (IR) çizgi sensörleri yüzeye gönderilen IR ışığın yansıma farkıyla siyah-beyaz ayrımı yapar. Ultrasonik mesafe sensörleri (örneğin HC-SR04: 5 VDC, 15 mA çalışma akımı, 40 kHz çalışma frekansı, 2 cm–4 m menzil, 3 mm hassasiyet, 15° görüş açısı) ses dalgasının gidiş-dönüş süresinden mesafe hesaplar; IR mesafe sensörleri ise yansıyan kızılötesi yoğunluğu ölçer. Işık sensörleri (LDR) ortam parlaklığını algılarken konum-hareket grubundaki enkoderler tekerlek dönüş miktarı ve hızını, ivmeölçerler doğrusal ivme ve eğimi, jiroskoplar ise açısal dönme hızını ölçerek IMU birimini oluşturur. Eyleyiciler (aktüatörler) elektrik, pnömatik veya hidrolik enerjiyi harekete dönüştürür. Eğitim robotlarında üç temel motor kullanılır: Sürekli dönen ve gerilim/PWM ile hız kontrolü yapılan DC motorlar (örneğin sarı TT motor: 3–12 VDC, 6 VDC'de 95 mA, maks. 160 mA, 250 RPM, 1:48 redüksiyon, 29 g); içinde DC motor + dişli kutusu + konum potansiyometresi barındıran ve 50 Hz (20 ms periyot) 1–2 ms darbe genişliğiyle hassas açıya kilitlenen servo motorlar; sabit açılı adımlarla yüksek tutma torku sunan step (adım) motorlar.",
+      "bulletPoints": [
+        "HC-SR04 ultrasonik sensör 5 VDC ile 40 kHz'de çalışır, 2 cm-4 m arası 3 mm hassasiyetle ve 15° açıyla ölçüm yapar.",
+        "Enkoder yol/hız ölçümü, ivmeölçer eğim/ivme, jiroskop dönme hızı ölçer; ivmeölçer + jiroskop IMU yapısını oluşturur.",
+        "Sarı DC TT motor 1:48 redüksiyonlu olup 6 VDC'de 95 mA (maks. 160 mA) akımla 250 RPM hız üretir.",
+        "Servo motorlar dahili konum geri beslemesine sahiptir; 50 Hz (20 ms) PWM sinyalinde 1 ms (0°), 1,5 ms (90°), 2 ms (180°) konumlanır.",
+        "Step motorlar dururken yüksek tutma torku sağlar; 3D yazıcı ve CNC tezgâhlarında hassas adım kontrolü için kullanılır."
+      ],
+      "examTip": "Elektrik enerjisini fiziksel harekete dönüştüren eleman sensör değil eyleyicidir (aktüatör). HC-SR04'ün 2 cm-4 m menzil ve 40 kHz değerlerini aklında tut.",
+      "commonMistakes": [
+        "Sensör ile eyleyici tanımlarını ters söylemek.",
+        "Servo motoru 50 Hz standart PWM (1-2 ms) yerine rastgele DC voltajla konumlandırmaya çalışmak."
+      ],
+      "realWorldExample": "Bir robot kolun omuz ekleminde yüksek tork ve kesin açı kontrolü için metal dişlili servo motor, 3D yazıcının ekstrüder ve eksen sürücülerinde ise açık çevrim adım doğruluğu nedeniyle step motor kullanılır.",
+      "textDiagram": "SERVO PWM KONTROL SINYALI (50 Hz -> Periyot T = 20 ms)\n+--+                                +--+            1.0 ms ->   0 derece\n|  |________________________________|  |________\n|<-20 ms--------------------------->|\n+----+                              +----+          1.5 ms ->  90 derece\n|    |______________________________|    |______\n+------+                            +------+        2.0 ms -> 180 derece\n|      |____________________________|      |____",
+      "codeExample": "// Servo motor aci kontrolu ve ultrasonik mesafe okuma\n#include <Servo.h>\nServo tarayici;\nconst int TRIG = 9, ECHO = 10;\n\nvoid setup() {\n  tarayici.attach(6); // 50 Hz PWM (1-2 ms darbe)\n  pinMode(TRIG, OUTPUT); pinMode(ECHO, INPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  for (int aci = 30; aci <= 150; aci += 60) {\n    tarayici.write(aci);\n    delay(300);\n    digitalWrite(TRIG, LOW);  delayMicroseconds(2);\n    digitalWrite(TRIG, HIGH); delayMicroseconds(10);\n    digitalWrite(TRIG, LOW);\n    float cm = pulseIn(ECHO, HIGH, 25000) * 0.0343 / 2.0;\n    Serial.print(\"Aci \"); Serial.print(aci); Serial.print(\": \"); Serial.println(cm);\n  }\n}"
+    },
+    {
+      "heading": "Haberleşme, Güç Yönetimi ve Robotik Aksesuarlar",
+      "coreIdea": "Kablosuz haberleşme menzil-hız-güç dengesine göre seçilir; batarya kapasitesi (mAh) çalışma süresini, C değeri ise ani akım verebilme kapasitesini belirler.",
+      "detailedExplanation": "Haberleşme elemanları robotun telefon, bilgisayar veya ağlarla veri alışverişini sağlar. Bluetooth (örneğin 3,3 VDC, 50 mA, 2,4 GHz, 10–20 m menzil) düşük güç tüketimiyle mobil kontrol ve veri izleme için idealdir; Wi-Fi yüksek veri hızı ve geniş menziliyle kamera aktarımı ile IoT projelerinde kullanılır ancak daha fazla enerji tüketir; Kızılötesi (IR) ise kısa menzilli ve görüş hattı gerektiren düşük hızlı tek yönlü kontrol sunar. Güç kaynağı seçiminde gerilim uyumu, kapasite (mAh) ve deşarj oranı (C değeri) kritik ölçütlerdir. Örneğin bir 18650 Lityum iyon pil 3,7 VDC nominal gerilim, 2500 mAh kapasite, 12C deşarj oranı, 45 g ağırlık ve 18 mm × 65 mm boyutlara sahiptir; bu pil teorik olarak 2,5 Ah × 12C = 30 A'e kadar ani akım verebilir. Voltaj dalgalanmalarını önlemek için regülatör devreleri, güvenlik için sigorta ve diyot korumaları şarttır. Aksesuarlar ise zorunlu olmamakla birlikte sistemi tamamlar: vida, somun, kablo bağı, motor braketi, kaplin, dişli kutusu ve koruyucu kapak mekanik aksesuarları; şarj cihazı, jumper kablo, konnektör, breadboard, LED, LCD, buzzer, tuş takımı ve kumanda kolu ise elektriksel aksesuarları oluşturur.",
+      "bulletPoints": [
+        "Bluetooth 2,4 GHz'de 10-20 m menzil ve düşük enerji tüketimi sunarken Wi-Fi yüksek bant genişliği için daha çok akım çeker.",
+        "Batarya kapasitesi (mAh) çalışma süresini, C değeri ise motorların kalkışındaki ani akım ihtiyacını karşılama gücünü gösterir.",
+        "2500 mAh ve 12C değerli bir 18650 pil, teorik olarak 2,5 A × 12 = 30 A anlık deşarj akımına dayanabilir.",
+        "Voltaj regülatörleri, sigorta ve diyot koruma devreleri kontrol kartını gerilim çökmesi ve ters kutuplamadan korur.",
+        "Jumper kablolar ve breadboard lehimleme yapmadan hızlı prototipleme sağlayan temel elektriksel aksesuarlardır."
+      ],
+      "examTip": "18650 pil kodundaki rakamlar boyutunu verir: 18 mm çap, 65 mm uzunluk, 0 ise silindirik form! Ayrıca C değeri × kapasite (Ah) = maks. akım (A) formülünü bil.",
+      "commonMistakes": [
+        "3,3 V lojik seviyeli Bluetooth modülünün RX ucunu voltaj bölücü olmadan doğrudan 5 V MCU TX pinine bağlamak.",
+        "Sadece pil voltajına bakıp C deşarj değerini ihmal ederek motor kalkışında kontrolcünün resetlenmesine yol açmak."
+      ],
+      "realWorldExample": "İki seri bağlı 18650 pil (7,4 V nominal, 2500 mAh) toplam 500 mA ortalama akım çeken bir eğitim robotunu teorik olarak 2500 / 500 = 5 saat çalıştırabilir; pratikte %80 deşarj sınırıyla yaklaşık 4 saat güvenli kullanım sunar.",
+      "textDiagram": "[2x 18650 Li-Ion (7.4V, 2500mAh, 12C)]\n          |\n     [Sigorta + Anahtar]\n          +-----------------------+-------------------+\n          |                       |                   |\n   [5V Regulator]          [L298N Motor]      [3.3V Regulator]\n          |                       |                   |\n     [MCU Karti]             [DC Motor]       [Bluetooth 2.4GHz]",
+      "codeExample": "// Bluetooth (UART) uzerinden kablosuz komut alma ornegi\nconst int LED_PIN = 13;\nchar komut;\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n  Serial.begin(9600); // Bluetooth varsayilan baud hizi\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    komut = Serial.read();\n    if (komut == 'F') {\n      digitalWrite(LED_PIN, HIGH); // Ileri komut göstergesi\n      Serial.println(\"Ileri hareket aktif\");\n    } else if (komut == 'S') {\n      digitalWrite(LED_PIN, LOW);  // Dur komutu\n      Serial.println(\"Robot durduruldu\");\n    }\n  }\n}"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Otonomi",
+      "definition": "Bir robotun insan müdahalesi olmadan veya sınırlı denetimle bağımsız karar alıp görev yürütme yeteneği.",
+      "note": "Tam otonom ve yarı otonom olmak üzere iki düzeyde değerlendirilir."
+    },
+    {
+      "term": "Tekrarlanabilirlik",
+      "definition": "Robotun aynı görevi aynı koşullar altında her seferinde tutarlı bir sapma aralığı içinde yineleyebilme kabiliyeti.",
+      "note": "Hassasiyetten farklı olarak hedefe değil önceki vuruş noktasına yakınlığı ölçer."
+    },
+    {
+      "term": "Uç Efektör",
+      "definition": "Robot kolunun veya hareket mekanizmasının en ucunda yer alarak çevreyle doğrudan fiziksel etkileşim kuran el veya aparat.",
+      "note": "Mekanik tutucu, vakum pompa veya kaynak torcu şeklinde olabilir."
+    },
+    {
+      "term": "Eyleyici (Aktüatör)",
+      "definition": "Elektrik, pnömatik veya hidrolik enerjiyi doğrusal ya da dönel fiziksel harekete dönüştüren bileşen.",
+      "note": "DC, servo ve step motorlar robotikte en yaygın eyleyicilerdir."
+    },
+    {
+      "term": "Geri Besleme Döngüsü",
+      "definition": "Robot hareket ettikçe sensörlerden anlık veri toplayıp kararları ve eyleyici komutlarını sürekli güncelleyen kapalı kontrol akışı."
+    },
+    {
+      "term": "Diferansiyel Sürücü",
+      "definition": "İki bağımsız tahrik tekerleğinin hız ve yön farkıyla robotun ileri, geri ve kendi ekseninde dönmesini sağlayan sürüş yöntemi."
+    },
+    {
+      "term": "İş Birlikçi Robot (Cobot)",
+      "definition": "Koruyucu kafes gerektirmeden insanlarla aynı fiziksel çalışma alanında güvenli biçimde görev yapabilen endüstriyel robot."
+    },
+    {
+      "term": "Deşarj Oranı (C Değeri)",
+      "definition": "Bir pilin nominal kapasitesinin kaç katı kadar akımı güvenli şekilde anlık olarak sağlayabileceğini gösteren katsayı.",
+      "note": "Maksimum akım = Kapasite (Ah) × C değeri."
+    },
+    {
+      "term": "IMU (Ataletsel Ölçüm Birimi)",
+      "definition": "İvmeölçer ve jiroskop sensörlerinin bir araya getirilmesiyle robotun eğim, ivme ve dönme hızını ölçen sensör grubu."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Robotik sistemin 3 aşamalı çalışma döngüsü sırasıyla nedir?",
+      "back": "1) Algılama -> 2) Planlama ve Karar Verme -> 3) Hareket Etme (sürekli geri besleme ile tekrarlanır).",
+      "hint": "Sensör -> Kontrolcü -> Eyleyici",
+      "tag": "Temel Kavram"
+    },
+    {
+      "front": "Şasi ile gövde arasındaki temel görev farkı nedir?",
+      "back": "Şasi tüm motor, kart ve pillerin monte edildiği taşıyıcı iskelettir; gövde ise iç bileşenleri toz, su ve darbelerden koruyan dış kabuktur.",
+      "hint": "İskelet ve kaporta benzetmesi",
+      "tag": "Mekanik"
+    },
+    {
+      "front": "SCARA robotların hareket ekseni özelliği ve başlıca kullanım alanı nedir?",
+      "back": "Yatay düzlemde hızlı dönme/uzanma, dikey (Z) eksende kısa aşağı-yukarı hareket yapar; elektronik montaj ve paketlemede kullanılır.",
+      "hint": "Endüstriyel robot türü",
+      "tag": "Robot Türleri"
+    },
+    {
+      "front": "HC-SR04 ultrasonik mesafe sensörünün çalışma frekansı, menzili ve hassasiyeti nedir?",
+      "back": "5 VDC besleme, 40 kHz frekans, 2 cm – 4 m ölçüm menzili, 3 mm hassasiyet ve 15° görüş açısı.",
+      "hint": "Tablo 1.1 teknik verileri",
+      "tag": "Sensör"
+    },
+    {
+      "front": "Ackermann direksiyon sisteminde viraj alırken ön tekerleklerin açıları nasıldır?",
+      "back": "İçteki ön tekerlek daha dar bir daire çizdiği için dıştaki ön tekerleğe göre daha büyük açıyla döner; arka tekerlekler sabittir.",
+      "hint": "Otomobil direksiyon geometrisi",
+      "tag": "Sürüş"
+    },
+    {
+      "front": "2500 mAh kapasiteli ve 12C deşarj oranlı bir 18650 pil maksimum kaç Amper ani akım sağlayabilir?",
+      "back": "2,5 Ah × 12C = 30 Amper.",
+      "hint": "mAh değerini önce Ah'ye çevir (2500 mAh = 2,5 Ah)",
+      "tag": "Hesaplama"
+    },
+    {
+      "front": "Servo motorun içindeki üç temel yapı nedir?",
+      "back": "Bir DC motor, bir dişli kutusu (redüksiyon) ve bir konum sensörü (potansiyometre/enkoder) tek pakettedir.",
+      "hint": "Kapalı çevrim konum kontrolü",
+      "tag": "Eyleyici"
+    },
+    {
+      "front": "MCU, CPU, DSP ve FPGA kontrol birimleri hangi işlerde öne çıkar?",
+      "back": "MCU: basit/tekrarlayan kontrol; CPU: işletim sistemi ve görüntü işleme; DSP: hassas sinyal/motor kontrolü; FPGA: paralel donanım yürütme.",
+      "hint": "Kontrol birimi seçimi",
+      "tag": "Elektronik"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Robotik sistemler mekanik bileşenler, elektronik bileşenler ve yazılım bileşenlerinin birleşiminden oluşur.",
+      "isTrue": true,
+      "explanation": "Doğrudur; mekanik yapı, elektriksel donanım ve kontrolcü belleğindeki yazılım robotik sistemin üç temel parçasıdır."
+    },
+    {
+      "statement": "SCARA robotlar ev ortamında çalışan kişisel hizmet robotları sınıfındadır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; SCARA robotlar elektronik montaj ve paketleme hatlarında kullanılan endüstriyel robotlardır."
+    },
+    {
+      "statement": "Çizgi izleyen robotlar sensör verisini işleyip kendi yönünü belirlediği için basit anlamda otonom davranış sergiler.",
+      "isTrue": true,
+      "explanation": "Doğrudur; operatör komutu olmadan kızılötesi sensör geri beslemesiyle çizgiyi takip ederler."
+    },
+    {
+      "statement": "Elektrik enerjisini fiziksel harekete dönüştüren elemanlara sensör denir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; enerjiyi fiziksel harekete dönüştüren elemanlar eyleyici (aktüatör), çevresel büyüklükleri algılayanlar ise sensördür."
+    },
+    {
+      "statement": "Motor sürücü kartları, kontrol biriminden gelen düşük güçlü sinyalleri kullanarak motorlara gerekli yüksek akımı yönlendirir.",
+      "isTrue": true,
+      "explanation": "Doğrudur; ayrıca motor hızını, dönme yönünü yönetir ve kontrol kartını aşırı akımdan korur."
+    },
+    {
+      "statement": "Uzaktan kontrollü robotlar çevrelerini algılayıp insan komutu olmadan kendi başlarına karar veren tam otonom sistemlerdir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; uzaktan kontrollü robotlar operatörün verici kumandadan gönderdiği komutları uygular ve otonom değildir."
+    },
+    {
+      "statement": "Dişli kutuları motorların yüksek dönüş hızını daha düşük bir hıza ve daha yüksek bir torka dönüştürür.",
+      "isTrue": true,
+      "explanation": "Doğrudur; redüksiyon oranı arttıkça çıkış devri düşer, buna karşılık yük taşıma ve itme torku artar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Üretim ve imalat süreçlerini otomatikleştirmek için tasarlanan manipülatörlü robotlara ____ robotlar denir.",
+      "answer": "endüstriyel",
+      "acceptableAnswers": ["Endüstriyel", "endüstriyel robot"],
+      "hint": "Fabrika ve üretim hatlarında kullanılır.",
+      "explanation": "Eklemli, SCARA, kartezyen, delta ve cobot robotlar endüstriyel robot sınıfındadır."
+    },
+    {
+      "prompt": "Robot kolunun en ucunda yer alarak nesneleri tutma, vakumlama veya işleme görevini yapan elemana ____ denir.",
+      "answer": "uç efektör",
+      "acceptableAnswers": ["Uç efektör", "uç efektörler"],
+      "hint": "Robotta el görevi görür.",
+      "explanation": "Uç efektör, robotun çevresiyle doğrudan fiziksel etkileşim kuran en uç bileşenidir."
+    },
+    {
+      "prompt": "Bir DC motor, dişli kutusu ve konum sensörünü tek pakette birleştiren yüksek konum hassasiyetli eyleyiciye ____ denir.",
+      "answer": "servo motor",
+      "acceptableAnswers": ["Servo motor", "servo"],
+      "hint": "Robot kol eklemlerinde sık kullanılır.",
+      "explanation": "Servo motor dahili konum geri beslemesi sayesinde belirlenen açıya hassas şekilde kilitlenir."
+    },
+    {
+      "prompt": "Motor, batarya, sensör ve elektronik kartların monte edildiği ana yapısal taşıyıcı çerçeveye ____ denir.",
+      "answer": "şasi",
+      "acceptableAnswers": ["Şasi"],
+      "hint": "Arabanın iskeleti ile benzer görevdedir.",
+      "explanation": "Şasi robotun tüm yükünü taşır ve bileşenlere sağlam montaj yüzeyi sağlar."
+    },
+    {
+      "prompt": "Motorun veya tekerleğin dönüş miktarını ölçerek gidilen yolu ve hızı hesaplamaya yarayan sensöre ____ denir.",
+      "answer": "enkoder",
+      "acceptableAnswers": ["Enkoder", "encoder"],
+      "hint": "Konum ve hareket sensörleri grubundadır.",
+      "explanation": "Enkoderler kapalı çevrim hız ve mesafe kontrolünde kritik geri besleme sağlar."
+    },
+    {
+      "prompt": "Özel açılarla yerleştirilmiş silindirleri sayesinde robotun her yöne ve çapraz hareket etmesini sağlayan tekerlek türü ____ tekerlektir.",
+      "answer": "mecanum",
+      "acceptableAnswers": ["Mecanum", "mekanum"],
+      "hint": "Omni-yönlü sürücüde kullanılır.",
+      "explanation": "Mecanum tekerleklerin 45° açılı silindirleri, gövdeyi çevirmeden ileri, yan ve çapraz hareket üretir."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "Eklemli Robot", "right": "İnsan koluna benzer 4-6 eksenli kaynak/montaj robotu", "hint": "Seri dönel eklemler" },
+    { "left": "Delta Robot", "right": "Paralel kinematikli çok hızlı gıda/ilaç paketleme robotu", "hint": "Üç veya daha fazla eş zamanlı kol" },
+    { "left": "Kartezyen Robot", "right": "X, Y, Z doğrusal kızaklı CNC ve 3D yazıcı yapısı", "hint": "Dönel eklem içermez" },
+    { "left": "HC-SR04 Sensör", "right": "40 kHz ses dalgasıyla 2 cm – 4 m mesafe ölçümü", "hint": "Ultrasonik" },
+    { "left": "Jiroskop", "right": "Robotun açısal dönme hızını ölçen hareket sensörü", "hint": "IMU bileşeni" },
+    { "left": "Geliştirme Kartı", "right": "MCU/CPU'ya besleme, osilatör ve USB programlama sunan kart", "hint": "Ana kontrol kartı" },
+    { "left": "Genişleme Kartı (Shield)", "right": "Geliştirme kartının üstüne takılarak pin/port artıran kart", "hint": "Kablolamayı azaltır" }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi eğitim ve hobi robotlarının genel özelliklerinden biri DEĞİLDİR?",
+      "options": [
+        "Belirli bir yazılım algoritmasına sahip olması",
+        "Çizgi izleme veya rakip itme gibi tek bir amaca odaklanması",
+        "Paralel kinematik yapıya sahip üç veya daha fazla endüstriyel koldan oluşması",
+        "Genellikle mikrodenetleyici tabanlı geliştirme kartları üzerine kurulması"
+      ],
+      "correctIndex": 2,
+      "explanation": "Paralel kinematikli üç veya daha fazla koldan oluşan yapı eğitim robotlarının değil, endüstriyel Delta robotların ayırt edici özelliğidir."
+    },
+    {
+      "question": "Robotik sistemin çalışma döngüsü aşağıdakilerin hangisinde doğru sırada verilmiştir?",
+      "options": [
+        "Planla -> Algıla -> Hareket et",
+        "Algıla -> Planla ve Karar Ver -> Hareket et",
+        "Hareket et -> Algıla -> Planla",
+        "Algıla -> Hareket et -> Planla"
+      ],
+      "correctIndex": 1,
+      "explanation": "Robot önce sensörlerle veri toplar (algılama), kontrol birimi veriyi işleyip karar verir (planlama), ardından eyleyiciler fiziksel hareketi üretir."
+    },
+    {
+      "question": "Aynı anda birden fazla işlemin donanım düzeyinde paralel yürütülmesi gereken gerçek zamanlı endüstriyel kontrol uygulamalarında hangi kontrol çipi tercih edilir?",
+      "options": [
+        "8-bit MCU",
+        "FPGA",
+        "LDR",
+        "L298N"
+      ],
+      "correctIndex": 1,
+      "explanation": "FPGA (Alana Programlanabilir Kapı Dizisi), aynı anda birden fazla işlemi paralel olarak yürütebildiği için ileri seviye gerçek zamanlı endüstriyel sistemlerde kullanılır."
+    },
+    {
+      "question": "6 VDC gerilimde 95 mA normal ve 160 mA maksimum akım çeken, 1:48 redüksiyon oranlı 2 adet sarı TT motor kullanan bir robotun motorları aynı anda tam yükte zorlandığında toplam motor akımı en fazla kaç mA olur?",
+      "options": [
+        "95 mA",
+        "190 mA",
+        "320 mA",
+        "480 mA"
+      ],
+      "correctIndex": 2,
+      "explanation": "Her bir TT motor maksimum 160 mA çektiğine göre paralel çalışan 2 motorun toplam maksimum akımı 2 × 160 mA = 320 mA olur."
+    },
+    {
+      "question": "Tablo 1.4'e göre 3,7 V nominal gerilimli, 2500 mAh kapasiteli ve 12C deşarj oranına sahip bir 18650 Lityum iyon pilin verebileceği teorik maksimum ani deşarj akımı kaç Amperdir?",
+      "options": [
+        "12 A",
+        "25 A",
+        "30 A",
+        "44,4 A"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kapasite Ah cinsinden 2500 mAh = 2,5 Ah'dir. Maksimum deşarj akımı = Kapasite × C değeri = 2,5 × 12 = 30 A bulunur."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi robotik sistemlerde kullanılan kontrol üniteleri için İSTENEN bir özellik değildir?",
+      "options": [
+        "Yeterli dijital, analog ve PWM giriş/çıkış pin sayısı",
+        "Yüksek hız ve yeterli Flash/SRAM bellek kapasitesi",
+        "Aşırı güç tüketimi",
+        "Zengin haberleşme arayüzleri ve geniş topluluk desteği"
+      ],
+      "correctIndex": 2,
+      "explanation": "Özellikle batarya ile çalışan mobil robotlarda kontrol ünitesinin aşırı değil düşük güç tüketimine sahip olması istenir."
+    },
+    {
+      "question": "Düz ve pürüzsüz cam levhaları çizmeden kaldırmak için bir endüstriyel robot kolun ucuna hangi uç efektör takılmalıdır?",
+      "options": [
+        "Punta kaynak torcu",
+        "Vakum pompa tutucu",
+        "Dişli kutusu",
+        "Ön itici sumo plakası"
+      ],
+      "correctIndex": 1,
+      "explanation": "Vakum pompa tutucular cam ve metal levha gibi düz ve pürüzsüz yüzeyli nesneleri zarar vermeden kaldırmak için idealdir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Uzaktan kontrollü bir robotta operatörün kumanda tuşuna basmasından robotun hareket etmesine kadar geçen sinyal akışını doğru sıraya diziniz.",
+      "items": [
+        "Operatör kumanda üzerindeki butona basar veya joystick'i hareket ettirir.",
+        "Kumandadaki mikrodenetleyici fiziksel hareketi dijital sinyale dönüştürerek kablosuz olarak gönderir.",
+        "Robot üzerindeki alıcı modül kablosuz sinyali yakalar ve kontrol kartına iletir.",
+        "Kontrol kartı komutu yorumlayarak motor sürücüye yön ve hız sinyali gönderir.",
+        "Motor sürücü güç kaynağından gelen yüksek akımı motorlara aktararak fiziksel hareketi başlatır."
+      ],
+      "explanation": "Uzaktan kontrollü sistemlerde sinyal vericiden alıcıya, oradan kontrol kartına, motor sürücüye ve son olarak eyleyicilere iletilir."
+    },
+    {
+      "prompt": "Bir otonom engelden kaçan robotun kapalı çevrim geri besleme döngüsü adımlarını sıraya diziniz.",
+      "items": [
+        "Ultrasonik sensör 40 kHz ses dalgası gönderip yansıma süresinden engel mesafesini ölçer.",
+        "Kontrol birimi ölçülen mesafeyi yazılımdaki güvenlik eşik değeri (ör. 50 cm) ile karşılaştırır.",
+        "Kontrol birimi engele çarpışmayı önlemek için durma ve sola dönme kararını üretir.",
+        "Motor sürücü üzerinden sol ve sağ motorlara dönüş komutları uygulanır.",
+        "Robot yeni yönüne döndüğünde sensör tekrar ölçüm yaparak döngüyü günceller."
+      ],
+      "explanation": "Algılama -> Değerlendirme -> Karar -> Eylem -> Yeni algılama sırası sürekli geri besleme döngüsünü oluşturur."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Sumo Robotunda Kalkışta Resetlenme ve İtme Gücü Sorunu",
+      "scenario": "Bir öğrenci ekibi yüksek torklu iki DC motor kullandığı sumo robotunu tek bir zayıf 9 V alkalin pille beslemiştir. Robot rakibe temas edip motorlar zorlandığı anda mikrodenetleyici kartı sürekli yeniden başlamakta (resetlenmekte) ve robot rakibini itememektedir.",
+      "question": "Bu sorunun temel elektriksel nedeni ve en doğru mühendislik çözümü aşağıdakilerden hangisidir?",
+      "options": [
+        "9 V pilin yüksek C değeri kartı yakmıştır; pili 1,5 V kalem pille değiştirmek gerekir.",
+        "9 V alkalin pilin iç direnci yüksek ve ani akım (C) kapasitesi düşüktür; yüksek deşarj oranlı Li-Ion/Li-Po batarya ve ayrı regüleli kontrolcü beslemesi kullanılmalıdır.",
+        "Ultrasonik sensörün frekansı 40 kHz olduğu için motorları durdurmuştur; sensör sökülmelidir.",
+        "Şasi alüminyum yerine akrilik yapılırsa motorların çektiği kalkış akımı sıfırlanır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Standart 9 V blok piller yüksek ani akım veremez; motorlar zorlandığında gerilim 5 V'un altına çöker ve MCU resetlenir. Yüksek C değerli Li-Ion/Li-Po batarya ve regülatörlü güç yönetimi sorunu çözer."
+    },
+    {
+      "title": "Kablolama ve Sürüş Mekanizması Seçimi",
+      "scenario": "Bir depo içi eğitim prototipinin dar koridorlarda kendi ekseni etrafında dönmeye vakit kaybetmeden hem ileri hem de gövde yönünü hiç değiştirmeden tam yana ve çapraz hareket etmesi istenmektedir.",
+      "question": "Bu hareket gereksinimini karşılamak için en uygun tekerlek ve sürüş sistemi hangisidir?",
+      "options": [
+        "İki standart tekerlek ve bir sarhoş tekerlekten oluşan diferansiyel sürücü",
+        "Ön tekerlekleri açılı dönen, arka tekerlekleri sabit Ackermann direksiyon sistemi",
+        "Dört adet bağımsız motorla sürülen mecanum tekerlekli omni-yönlü sürücü",
+        "Tek DC motorlu sabit akslı düz sürüş sistemi"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mecanum tekerleklerin özel açılı silindirleri, her tekerleğin hız ve yönü bağımsız kontrol edildiğinde robotun gövde yönünü çevirmeden yanlamasına ve çapraz kaymasına olanak tanır."
+    }
+  ]
+}

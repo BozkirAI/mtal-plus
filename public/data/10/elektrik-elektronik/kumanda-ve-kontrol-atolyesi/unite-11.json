@@ -1,0 +1,350 @@
+{
+  "id": "10-elektrik-elektronik-kumanda-ve-kontrol-atolyesi-u11",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Kumanda ve Kontrol Atölyesi",
+  "subjectSlug": "kumanda-ve-kontrol-atolyesi",
+  "branches": [
+    "endustriyel-bakim-onarim",
+    "otomasyon-sistemleri"
+  ],
+  "unitNumber": 11,
+  "title": "Kompanzasyon Panoları",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Kumanda Ve Kontrol Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KUMANDA VE KONTROL ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "317-340",
+    "chapter": "11. Öğrenme Birimi: Kompanzasyon Panoları"
+  },
+  "summaryCards": [
+    {
+      "heading": "AC Güç Üçgeni ve Reaktif Güç Kompanzasyonu",
+      "coreIdea": "Kompanzasyon, motor ve trafo gibi endüktif yüklerin çektiği reaktif gücü (Q_L) kondansatörlerle (Q_C) yerinde karşılayarak güç katsayısını (cos φ) 1'e yaklaştırır.",
+      "detailedExplanation": "Alternatif akım devrelerinde üç tür güç vardır: İş yapan Aktif Güç (P, birimi W/kW), manyetik alan oluşturan Reaktif Güç (Q, birimi VAr/kVAr) ve ikisinin vektörel toplamı olan Görünür Güç (S, birimi VA/kVA). Güç üçgeninde S² = P² + Q² ve cos φ = P / S bağıntıları geçerlidir. Sanayi tesislerindeki asenkron motorlar, kaynak makineleri ve trafolar şebekeden sürekli endüktif reaktif güç (Q_L) çeker; bu durum hat akımını artırır, gerilim düşümüne ve iletim kayıplarına yol açar. Kompanzasyon panosunda sisteme paralel bağlanan güç kondansatörleri kapasitif reaktif güç (Q_C) üreterek endüktif gücü dengeler (Q_toplam = Q_L - Q_C). Böylece şebekeden çekilen reaktif akım azalır ve elektrik faturasındaki reaktif ceza önlenir.",
+      "bulletPoints": [
+        "Aktif güç P (kW), Reaktif güç Q (kVAr), Görünür güç S (kVA); S = √(P² + Q²) ve P = S · cos φ.",
+        "Gerekli kompanzasyon kondansatör gücü: Q_C = P · (tan φ_1 - tan φ_2).",
+        "Amaç tan φ oranını düşürerek güç katsayısını (cos φ) 0,98–1,00 aralığına yaklaştırmaktır.",
+        "Kablolu/uzun boşta çalışan sistemlerde aşırı kapasitif yük oluşursa şönt reaktör devreye alınarak kapasitif ceza önlenir."
+      ],
+      "examTip": "Güç üçgeninde Q_C = P · (tan φ_1 - tan φ_2) formülü ve P, Q, S birimleri (kW, kVAr, kVA) mutlaka bilinmelidir.",
+      "commonMistakes": [
+        "Aktif güç (kW) ile Görünür gücü (kVA) aynı sanmak.",
+        "Yalnızca sabit bir kondansatör bağlayıp tesis yüksüzken kapasitif cezaya düşmek."
+      ],
+      "realWorldExample": "100 kW aktif güç çeken bir atölyede cos φ = 0,75 (tan φ_1 ≈ 0,88) iken cos φ = 0,98'e (tan φ_2 ≈ 0,20) çıkarmak için Q_C = 100 · (0,88 - 0,20) = 68 kVAr kondansatör gücü gerekir.",
+      "textDiagram": "Güç Üçgeni:  S² = P² + Q²  |  cos φ = P / S  |  Q_C = P · (tan φ_1 - tan φ_2)"
+    },
+    {
+      "heading": "Kompanzasyon Panosu Elemanları ve Deşarj Bobinli Kontaktörler",
+      "coreIdea": "Kompanzasyon panosu; Reaktif Güç Kontrol Rölesi (RGKR), akım trafosu, kondansatör kontaktörleri, güç kondansatörleri, şönt reaktörler ve sigortalardan oluşur.",
+      "detailedExplanation": "Otomatik kompanzasyon panosunun beyni Reaktif Güç Kontrol Rölesidir (RGKR). RGKR, ana girişten akım trafosu (veya 3 faz akım trafosu) ile gerilim bilgisini alarak sistemin anlık cos φ değerini ve reaktif ihtiyacını ölçer; ihtiyaca göre çıkış röleleriyle kondansatör veya şönt reaktör kademelerini sırayla devreye alır/çıkarır. Kondansatörler ilk devreye girerken çok yüksek ani şarj akımı çektikleri için standart kontaktörlerin kontakları kaynaklanır; bunu önlemek için ön dirençli özel kondansatör kontaktörü kullanılır. Ayrıca kondansatörlerin içinde devreden çıktıktan sonra kalan yüksek DC gerilimi hızla boşaltan deşarj dirençleri bulunur; kondansatör devreden çıktıktan sonra tekrar devreye alınmadan önce deşarj süresi (en az 30–60 sn) beklenmelidir.",
+      "bulletPoints": [
+        "Özel kondansatör kontaktörleri ön yükleme dirençleriyle ani demeraj akımını sınırlar ve kontak yapışmasını önler.",
+        "Deşarj dirençleri, kondansatör enerjisi kesildiğinde üzerinde kalan tehlikeli gerilimi 1 dakika içinde 50 V altına düşürür.",
+        "Harmonikli (AC sürücü, UPS yoğun) tesislerde kondansatörlerin şişmesini önlemek için harmonik filtre reaktörlü kademeler kullanılır.",
+        "Pano içi sıcaklığı kondansatör ömrünü doğrudan etkilediği için termostatlı havalandırma fanı şarttır."
+      ],
+      "examTip": "Kondansatörlerin devreye alınmasında normal kontaktör yerine neden 'ön dirençli kondansatör kontaktörü' kullanılır? Çünkü boş kondansatör ilk anda kısa devre gibi aşırı şarj akımı çeker ve normal kontakları yakar!",
+      "commonMistakes": [
+        "Enerjisi kesilen kompanzasyon panosunda kondansatör uçlarını deşarj olup olmadığını ölçmeden ellemek.",
+        "Akım trafosu yönünü (k-l / S1-S2) ters bağlayıp RGKR'nin hatalı kademe açmasına yol açmak."
+      ],
+      "realWorldExample": "Gece fabrikadaki tüm motorlar durduğunda yalnızca güvenlik aydınlatması ve uzun kablolar kalırsa sistem kapasitif bölgeye geçer; yeni nesil RGKR şönt reaktörü devreye alarak kapasitif cezayı engeller.",
+      "textDiagram": "[Ana Giriş] ─► [Akım Trafosu] ─► [RGKR] ─► [Kondansatör Kontaktörleri] ─► [Güç Kondansatörleri / Şönt Reaktör]"
+    },
+    {
+      "heading": "Kombi Sayaç Endeksinden Reaktif Ceza Oranı Hesabı",
+      "coreIdea": "Türkiye'deki yönetmeliğe göre aylık endüktif reaktif tüketim aktifin %20'sini, kapasitif reaktif tüketim ise aktifin %15'ini aşarsa reaktif ceza uygulanır.",
+      "detailedExplanation": "Kombi sayaçtan okunan 1.8.0 (Aktif kWh), 5.8.0 (Endüktif kVArh) ve 8.8.0 (Kapasitif kVArh) dönem farkları kullanılarak işletmenin ceza sınırında olup olmadığı hesaplanır. Güncel sınırlar (kurulu gücü 50 kVA ve üzeri işletmeler için): Endüktif Oran = (5.8.0 farkı / 1.8.0 farkı) × 100 ≤ %20 olmalıdır. Kapasitif Oran = (8.8.0 farkı / 1.8.0 farkı) × 100 ≤ %15 olmalıdır. Örneğin bir işletmede aylık aktif tüketim 10.000 kWh, endüktif tüketim 2.500 kVArh ise oran %25 çıkar ve %20 sınırını aştığı için endüktif reaktif ceza faturaya yansır. Kapasitif tüketim 1.800 kVArh ise oran %18 çıkar ve %15 sınırını aştığı için kapasitif ceza gelir.",
+      "bulletPoints": [
+        "Endüktif Reaktif Sınırı: Endüktif (5.8.0) / Aktif (1.8.0) ≤ %20.",
+        "Kapasitif Reaktif Sınırı: Kapasitif (8.8.0) / Aktif (1.8.0) ≤ %15.",
+        "Endüktif oran yüksekse kondansatör kademeleri veya RGKR ayarı kontrol edilir (kondansatör sigortası atmış olabilir).",
+        "Kapasitif oran yüksekse kondansatör kontaktörü yapışmış veya şönt reaktör devreden çıkmış olabilir."
+      ],
+      "examTip": "Reaktif ceza sınırlarını ezbere bilmelisiniz: Endüktif ≤ %20, Kapasitif ≤ %15!",
+      "commonMistakes": [
+        "Endüktif (%20) ve Kapasitif (%15) sınır oranlarını birbirine karıştırmak.",
+        "Sayaçtan o anki toplam endeksi okuyup önceki ayın endeksini çıkarmadan oran hesaplamak."
+      ],
+      "realWorldExample": "Bir işletmede 1.8.0 tüketimi 20.000 kWh, 5.8.0 tüketimi 1.600 kVArh (%8 < %20) ve 8.8.0 tüketimi 4.000 kVArh (%20 > %15) ise işletme endüktiften değil KAPASİTİF cezaya girmiştir.",
+      "textDiagram": "Endüktif % = (Δ5.8.0 / Δ1.8.0) × 100 ≤ %20  |  Kapasitif % = (Δ8.8.0 / Δ1.8.0) × 100 ≤ %15"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Kompanzasyon",
+      "definition": "Endüktif yüklerin çektiği reaktif gücü kondansatör veya reaktörlerle dengeleyerek güç katsayısını (cos φ) 1'e yaklaştırma işlemi."
+    },
+    {
+      "term": "Reaktif Güç Kontrol Rölesi (RGKR)",
+      "definition": "Şebekedeki akım ve gerilim arasındaki faz farkını ölçerek kondansatör ve şönt reaktör kademelerini otomatik yöneten cihaz."
+    },
+    {
+      "term": "Kondansatör Kontaktörü",
+      "definition": "Ön yükleme dirençli yardımcı kontakları sayesinde kondansatörlerin yüksek ani şarj akımını sınırlayarak kontak yapışmasını önleyen kontaktör."
+    },
+    {
+      "term": "Şönt Reaktör",
+      "definition": "Sistemde aşırı kapasitif yük oluştuğunda endüktif reaktif akım çekerek kapasitif cezayı önleyen bobinli eleman."
+    },
+    {
+      "term": "Güç Katsayısı (cos φ)",
+      "definition": "Aktif gücün görünür güce oranı (P/S); 1'e ne kadar yakınsa elektrik sistemi o kadar verimli çalışır."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Kombi sayaç verilerine göre işletmelerde endüktif ve kapasitif reaktif ceza sınırları yüzde kaçtır?",
+      "back": "Endüktif reaktif sınır: %20; Kapasitif reaktif sınır: %15."
+    },
+    {
+      "front": "Kompanzasyonda gerekli kondansatör gücü (Q_C) hangi formülle hesaplanır?",
+      "back": "Q_C = P · (tan φ_1 - tan φ_2)."
+    },
+    {
+      "front": "Kondansatör kademelerinde neden standart kontaktör yerine ön dirençli kondansatör kontaktörü kullanılır?",
+      "back": "Kondansatörlerin ilk devreye girişteki yüksek ani şarj akımını sınırlayıp kontaktör kontaklarının kaynaklanmasını önlemek için."
+    },
+    {
+      "front": "Enerjisi kesilen bir kompanzasyon panosunda kondansatörlere dokunmadan önce ne beklenir ve ne yapılır?",
+      "back": "Deşarj dirençlerinin boşaltması için en az 1 dakika beklenir ve ölçü aletiyle DC voltajın sıfırlandığı doğrulanır."
+    },
+    {
+      "front": "Tesis yüksüzken veya uzun kablolar nedeniyle kapasitif cezaya giriyorsa panoya ne eklenir?",
+      "back": "Şönt reaktör (endüktif kademe)."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Türkiye'deki uygulamaya göre endüktif reaktif enerji oranı %15'i, kapasitif reaktif oranı ise %20'yi geçerse ceza uygulanır.",
+      "isTrue": false,
+      "explanation": "Tam tersidir: Endüktif sınır %20, Kapasitif sınır %15'tir."
+    },
+    {
+      "statement": "Kompanzasyon işlemi şebekeden çekilen aktif gücü (kW) azaltmaz, görünür gücü (kVA) ve hat akımını azaltır.",
+      "isTrue": true,
+      "explanation": "Motorların iş yapmak için çektiği aktif güç değişmez; yalnızca reaktif akım azaldığı için toplam akım ve kVA düşer."
+    },
+    {
+      "statement": "Kondansatörlerin üzerindeki deşarj dirençleri enerji kesildikten sonra üzerinde biriken yüksek gerilimi boşaltır.",
+      "isTrue": true,
+      "explanation": "Güvenlik için kondansatörler deşarj direnciyle donatılır."
+    },
+    {
+      "statement": "Kompanzasyon panosunda akım trafosu yalnızca RGKR cihazına bağlanır, kombi sayacın akım trafosu ayrıdır (veya seri değil uygun düzenekle).",
+      "isTrue": true,
+      "explanation": "Dağıtım şirketi sayaç akım trafosunu mühürler; kompanzasyon rölesi için pano içinde ayrı akım trafosu kullanılır."
+    },
+    {
+      "statement": "Kapasitif cezaya giren bir işletmede daha fazla kondansatör devreye almak sorunu çözer.",
+      "isTrue": false,
+      "explanation": "Kapasitif ceza aşırı kondansatör/kapasitif yükten kaynaklanır; kondansatör azaltılmalı veya şönt reaktör devreye alınmalıdır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Güç üçgeninde Aktif güç P, Reaktif güç Q ve Görünür güç S arasındaki bağıntı S² = ____ şeklindedir.",
+      "answer": "P² + Q²",
+      "acceptableAnswers": [
+        "P² + Q²",
+        "P²+Q²",
+        "P^2+Q^2"
+      ],
+      "hint": "Pisagor bağıntısı.",
+      "explanation": "Aktif ve reaktif güç birbirine dik bileşenlerdir."
+    },
+    {
+      "prompt": "Bir işletmede endüktif reaktif enerjinin aktif enerjiye oranı %____ sınırını aşarsa endüktif ceza uygulanır.",
+      "answer": "20",
+      "acceptableAnswers": [
+        "20",
+        "%20"
+      ],
+      "hint": "Kapasitif %15, endüktif %...",
+      "explanation": "Endüktif tüketim aktif tüketimin %20'sini geçmemelidir."
+    },
+    {
+      "prompt": "Bir işletmede kapasitif reaktif enerjinin aktif enerjiye oranı %____ sınırını aşarsa kapasitif ceza uygulanır.",
+      "answer": "15",
+      "acceptableAnswers": [
+        "15",
+        "%15"
+      ],
+      "hint": "Endüktif %20, kapasitif %...",
+      "explanation": "Kapasitif tüketim aktif tüketimin %15'ini geçmemelidir."
+    },
+    {
+      "prompt": "Kompanzasyon panosunda kondansatör kademelerini otomatik devreye alıp çıkaran cihaza ____ (RGKR) denir.",
+      "answer": "Reaktif Güç Kontrol Rölesi",
+      "acceptableAnswers": [
+        "Reaktif Güç Kontrol Rölesi",
+        "reaktif güç kontrol rölesi",
+        "RGKR"
+      ],
+      "hint": "Panonun beyni olan röle.",
+      "explanation": "RGKR anlık cos φ değerine göre kademeleri yönetir."
+    },
+    {
+      "prompt": "Aşırı kapasitif yüklenmeyi dengelemek için kompanzasyon panosuna bağlanan endüktif elemana ____ denir.",
+      "answer": "şönt reaktör",
+      "acceptableAnswers": [
+        "şönt reaktör",
+        "Şönt reaktör",
+        "reaktör"
+      ],
+      "hint": "Kapasitif cezayı önleyen bobin.",
+      "explanation": "Şönt reaktör endüktif akım çekerek kapasitif gücü dengeler."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "RGKR",
+      "right": "cos φ değerini ölçüp kademeleri otomatik yönetir",
+      "hint": "Reaktif Güç Kontrol Rölesi"
+    },
+    {
+      "left": "Ön Dirençli Kontaktör",
+      "right": "Kondansatörün ani şarj akımını sınırlar",
+      "hint": "Kontak yapışmasını önler"
+    },
+    {
+      "left": "Şönt Reaktör",
+      "right": "Kapasitif cezayı önlemek için endüktif güç çeker",
+      "hint": "Gece/boşta çalışma dengesi"
+    },
+    {
+      "left": "Endüktif Ceza Sınırı",
+      "right": "Aktif tüketimin %20'si",
+      "hint": "5.8.0 / 1.8.0"
+    },
+    {
+      "left": "Kapasitif Ceza Sınırı",
+      "right": "Aktif tüketimin %15'i",
+      "hint": "8.8.0 / 1.8.0"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir işletmede aylık aktif tüketim (1.8.0) 10.000 kWh, endüktif tüketim (5.8.0) 2.400 kVArh ve kapasitif tüketim (8.8.0) 800 kVArh ölçülmüştür. Ceza durumu nedir?",
+      "options": [
+        "Ceza yoktur",
+        "Endüktif oran %24 olduğu için endüktif ceza vardır; kapasitif oran (%8) sınırın altındadır",
+        "Sadece kapasitif ceza vardır",
+        "Her iki ceza da vardır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Endüktif oran = 2400/10000 = %24 (> %20 ceza!). Kapasitif oran = 800/10000 = %8 (≤ %15 normal)."
+    },
+    {
+      "question": "Kompanzasyon panosunda kondansatörler devreden çıktıktan hemen sonra tekrar devreye alınırsa ne tehlike oluşur?",
+      "options": [
+        "Motor hızlanır",
+        "Tam deşarj olmamış kondansatör ters polariteye denk gelirse aşırı akım darbesiyle patlayabilir veya kontaktör yanabilir",
+        "Aktif güç artar",
+        "Sayaç sıfırlanır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bu nedenle RGKR cihazlarında kademe tekrar devreye alma bekleme süresi (deşarj süresi) ayarlanır."
+    },
+    {
+      "question": "Kompanzasyon yapılmış bir tesiste aşağıdakilerden hangisi azalır?",
+      "options": [
+        "Motorların şaft gücü",
+        "Hattan çekilen toplam akım, görünür güç (kVA) ve kablo/trafo kayıpları",
+        "Şebeke frekansı",
+        "Şebeke gerilimi 100 V'a düşer"
+      ],
+      "correctIndex": 1,
+      "explanation": "Reaktif akım yerel kondansatörlerden karşılandığı için şebekeden çekilen toplam akım azalır."
+    },
+    {
+      "question": "Kompanzasyon panosunda kondansatörlerin şişip bozulmasını hızlandıran iki temel etken nedir?",
+      "options": [
+        "Düşük akım ve soğuk hava",
+        "Yüksek pano içi sıcaklık ve şebekedeki harmonikler",
+        "Sarı-yeşil kablo kullanımı",
+        "C tipi sigorta kullanımı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aşırı sıcaklık ve yüksek frekanslı harmonikler kondansatör dielektriğini hızla bozar."
+    },
+    {
+      "question": "Bir tesisin kapasitif cezaya (8.8.0 > %15) girmesinin en olası nedeni nedir?",
+      "options": [
+        "Kondansatör kontaktörlerinden birinin kontaklarının yapışıp sürekli devrede kalması veya şönt reaktör olmaması",
+        "Tüm motorların tam yükte çalışması",
+        "Ana sigortanın atması",
+        "Aktif tüketimin çok yüksek olması"
+      ],
+      "correctIndex": 0,
+      "explanation": "Yapışmış bir kondansatör kontaktörü gece tesis durduğunda bile sisteme kapasitif güç basmaya devam eder."
+    },
+    {
+      "question": "50 kW aktif güç çeken bir sistemde cos φ_1 = 0,80 (tan φ_1 = 0,75) değerinden cos φ_2 = 0,96 (tan φ_2 = 0,29) değerine düzeltme yapmak için yaklaşık kaç kVAr kondansatör gerekir?",
+      "options": [
+        "10 kVAr",
+        "23 kVAr",
+        "50 kVAr",
+        "75 kVAr"
+      ],
+      "correctIndex": 1,
+      "explanation": "Q_C = P · (tan φ_1 - tan φ_2) = 50 · (0,75 - 0,29) = 50 · 0,46 = 23 kVAr."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Kompanzasyon panosunda bakım yaparken izlenecek güvenli adımları sıraya diziniz.",
+      "items": [
+        "Ana besleme şalterini kapatıp kilitlemek",
+        "Kondansatörlerin deşarj dirençleriyle boşalması için en az 1–2 dakika beklemek",
+        "Multimetre ile kondansatör uçlarında kalan DC/AC gerilimin sıfır olduğunu ölçmek",
+        "Kapasite ölçerle kondansatör değerlerini ve kontaktör kontaklarını kontrol etmek"
+      ],
+      "explanation": "Kondansatörler enerji kesildikten sonra da şarj tutabileceği için bekleme ve gerilim ölçümü hayati önem taşır."
+    },
+    {
+      "prompt": "Otomatik kompanzasyon sisteminin çalışma döngüsünü sıraya koyunuz.",
+      "items": [
+        "Akım trafosu ve gerilim girişinin anlık faz farkını RGKR'ye iletmesi",
+        "RGKR'nin cos φ değerini ve gerekli reaktif gücü hesaplaması",
+        "RGKR'nin ilgili kademe çıkışını tetikleyerek ön dirençli kontaktörü çekmesi",
+        "Kondansatörün devreye girerek cos φ değerini hedef aralığa getirmesi"
+      ],
+      "explanation": "Ölçüm -> Hesaplama -> Kontaktör tetikleme -> Dengeleme döngüsü sürekli işler."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Faturada Yüksek Kapasitif Ceza",
+      "scenario": "Bir tekstil atölyesinde aylık sayaç okumasında aktif tüketim 15.000 kWh, endüktif tüketim 900 kVArh (%6) ve kapasitif tüketim 3.300 kVArh (%22) olarak görülüyor. Teknisyen panoyu açtığında gece tüm makineler kapalıyken 20 kVAr'lık kondansatör kademesinin devrede kaldığını fark ediyor.",
+      "question": "Bu arızanın sebebi ve çözümü nedir?",
+      "options": [
+        "20 kVAr kondansatörün kontaktör kontakları yapışmıştır (veya RGKR çıkışı arızalıdır); kontaktör değiştirilmeli ve gerekirse şönt reaktör eklenmelidir",
+        "Akım trafosu büyütülmelidir",
+        "Ana şalter kapatılmalıdır",
+        "Tesis endüktif cezaya girmiştir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gece devrede kalan kondansatör kapasitif sayacı (%22 > %15) doldurarak cezaya yol açmıştır."
+    },
+    {
+      "title": "Devreye Girmeyen ve Endüktif Ceza Veren Pano",
+      "scenario": "Endüktif ceza uyarısı alan bir işletmede RGKR ekranında kademelerin devreye alındığı (LED'lerin yandığı) görülüyor ancak pens ampermetreyle ölçüldüğünde kondansatör kablolarından 0 A akım geçtiği tespit ediliyor.",
+      "question": "Bunun en yaygın iki sebebi nedir?",
+      "options": [
+        "Kondansatör kademe sigortaları atmıştır veya kondansatörler kapasitesini tamamen kaybetmiştir",
+        "Sayaç 1.8.0 kodu bozuktur",
+        "Pano havalandırma fanı hızlı dönüyordur",
+        "Topraklama barası bağlıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "RGKR çıkış verse bile kademe sigortası atmışsa veya kondansatör kurumuşsa akım çekmez ve kompanzasyon yapılmaz."
+    }
+  ]
+}

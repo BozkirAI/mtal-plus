@@ -1,0 +1,329 @@
+{
+  "id": "11-elektrik-elektronik-tesisatli-ev-cihazlari-atolyesi-u6",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Tesisatlı Ev Cihazları Atölyesi",
+  "subjectSlug": "tesisatli-ev-cihazlari-atolyesi",
+  "branches": [
+    "elektrikli-ev-aletleri"
+  ],
+  "unitNumber": 6,
+  "title": "Mikrodalga ve Gazlı Ocaklı Elektrikli Fırınlar",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Tesisatlı Ev Cihazları Atölyesi 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TESİSATLI EV CİHAZLARI ATÖLYESİ-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "179-205",
+    "chapter": "6. Öğrenme Birimi: Mikrodalga ve Gazlı Ocaklı Elektrikli Fırınlar"
+  },
+  "summaryCards": [
+    {
+      "heading": "Mikrodalga Fırınların Yapısı, Magnetron ve Yüksek Gerilim Güvenliği",
+      "coreIdea": "Mikrodalga fırınlar 2450 MHz frekansında elektromanyetik dalga üreten Magnetron ile gıdadaki su moleküllerini titreştirerek ısıtır; yüksek gerilim kondansatörü fiş çekilse bile ölümcül voltaj tutar.",
+      "detailedExplanation": "Mikrodalga fırınlar klasik rezistanslı ısıtmadan farklı olarak gıdayı doğrudan içindeki su moleküllerini saniyede 2,45 milyar kez (2450 MHz) titreştirerek ısıtır. Yüksek gerilim katı şu parçalardan oluşur: Yüksek Gerilim Trafosu (MOT — 230 V'u ~2100 V AC'ye yükseltir ve magnetron filamanı için ~3,2 V verir), Yüksek Gerilim Kondansatörü (~1 µF, 2100 V AC), Yüksek Gerilim Diyodu (yarı dalga voltaj katlayıcı ile ~4000 V DC üretir) ve Magnetron. Mikrodalga dalgaları dalga kılavuzu (waveguide) ve mika plaka üzerinden pişirme odasına girer. Kapak güvenliği için 3 adet seri/monitör kapı emniyet mikro anahtarı bulunur; kapak açıldığında magnetron kesinlikle durur. Onarım öncesi yüksek gerilim kondansatörü mutlaka izoleli direnç/tornavidayla şaseye boşaltılmalıdır.",
+      "bulletPoints": [
+        "Çalışma frekansı: 2450 MHz (2,45 GHz) ISM bandı.",
+        "Yüksek gerilim devresi: MOT Trafo + Yüksek Gerilim Kondansatörü + Yüksek Gerilim Diyodu -> Magnetron (~4000 V DC).",
+        "ÖNEMLİ GÜVENLİK: Fiş çekildikten sonra bile yüksek gerilim kondansatörü ~2000–4000 V tutabilir; müdahale öncesi mutlaka deşarj edilmelidir!",
+        "Pişirme odası yan duvarındaki mika kapak yağlanıp yanarsa fırın içinde kıvılcım/ark atlaması oluşur."
+      ],
+      "examTip": "Mikrodalga fırın kapağı açılmadan önce yüksek gerilim kondansatörü mutlaka deşarj edilmelidir; ayrıca cihaz çalışırken yüksek gerilim trafosu çıkışında multimetreyle ölçüm yapılmaz!",
+      "commonMistakes": [
+        "Mikrodalga fırını içinde hiç gıda/su yokken boş çalıştırmak (magnetron yansıyan enerjiyle hızla bozulur).",
+        "Yüksek gerilim diyodunu normal 9 V'luk multimetre diyot kademesinde ölçüp açık devre sanmak (yüksek gerilim diyodu ~7–10 V eşik gerektirir)."
+      ],
+      "realWorldExample": "Mikrodalga fırın çalışıyor, tabağı dönüyor ve ışığı yanıyor ama suyu ısıtmıyorsa arıza genellikle yüksek gerilim sigortası, diyot/kondansatör veya magnetrondadır.",
+      "textDiagram": "[230V + Kapı Switchleri] ─► [YG Trafosu] ─► [YG Kondansatör + YG Diyot (~4kV DC)] ─► [Magnetron (2450MHz)] ─► [Mika Kapak]"
+    },
+    {
+      "heading": "Gazlı Ocaklı Elektrikli Fırınların Yapısı ve Onarımı",
+      "coreIdea": "Gazlı ocaklı elektrikli fırınlarda üst ocak gözleri gaz musluğu, buji çakmak ve termokupl alev güvenliğiyle çalışırken, alt fırın bölümü alt/üst/turbo rezistans, komütatör, termostat ve fanla çalışır.",
+      "detailedExplanation": "Kombine (gazlı ocaklı elektrikli) fırınlar iki bölümü birleştirir: Üstteki gazlı ocak bölümünde ateşleme trafosu, bujiler (seramik elektrotlar) ve alev söndüğünde gazı kesen Termokupl + Magnet Valf (Gaz Emniyet Sistemi) bulunur. Termokupl alevle ısınınca ~20–30 mV üretir ve musluk içindeki magnet valfi açık tutar; rüzgâr veya taşma alevi söndürürse termokupl soğur ve gazı otomatik keser. Alt elektrikli fırın bölümünde ise alt rezistans, üst (ızgara) rezistans, turbo (fanlı) dairesel rezistans, çok konumlu fırın komütatör şalteri, kapiler termostat (50–250 °C), soğutma/turbo fanı ve aşırı ısınma termik sigortası yer alır.",
+      "bulletPoints": [
+        "Ocak düğmesine basılı tutup çakmak çaktıktan sonra alev yanıyor ama el çekilince sönüyorsa termokupl veya musluk magnet valfi arızalıdır.",
+        "Fırın bölümünde alt-üst-turbo rezistansları komütatör şalter yönetir; sadece turbo çalışmıyorsa dairesel turbo rezistansı veya fan kontrol edilir.",
+        "Fırın kapak contası yıpranmışsa ısı dışarı kaçar ve kontrol düğmeleri aşırı ısınır.",
+        "Yüksek ısı nedeniyle fırın içi kabloları cam elyaf/silikon izoleli olmalıdır."
+      ],
+      "examTip": "Gazlı ocakta düğmeye basılı tutunca ocak yanıyor ama elinizi çektiğiniz anda gaz kesilip sönüyorsa, alevi algılayıp valfi tutan Termokupl (veya musluk içi magnet valf) arızalıdır!",
+      "commonMistakes": [
+        "Termokupl arızasında güvenlik sistemini iptal edip gazın açık kalmasına yol açmak.",
+        "Fırın komütatör şalterinin çok sayıdaki kablosunu işaretlemeden sökmek."
+      ],
+      "realWorldExample": "Elektrikli fırında ızgara (üst) kızarıyor ama alt taban pişirmiyorsa alt rezistans kopmuş veya komütatörün alt rezistans kontağı yanmıştır.",
+      "textDiagram": "Gazlı Ocak: [Buji Çakmak] ─► [Alev] ─► [Termokupl (~25mV)] ─► [Magnet Valf (Gazı Açık Tutar)]\nElektrikli Fırın: [Komütatör] ─► [Kapiler Termostat] ─► [Alt / Üst / Turbo Rezistanslar + Fan]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Magnetron",
+      "definition": "Mikrodalga fırınlarda yüksek DC gerilimle beslenerek 2450 MHz frekansında elektromanyetik dalga üreten vakum tüpü."
+    },
+    {
+      "term": "Yüksek Gerilim Kondansatörü",
+      "definition": "Mikrodalga fırında trafo ve diyotla birlikte ~4000 V DC üreten ve fiş çekilse bile şarj tutan tehlikeli kondansatör."
+    },
+    {
+      "term": "Mika Kapak (Dalga Kılavuzu Kapağı)",
+      "definition": "Mikrodalga fırın iç duvarında magnetron antenini yemek sıçramalarından ve buhardan koruyan yalıtkan levha."
+    },
+    {
+      "term": "Termokupl (Gaz Emniyet Sensörü)",
+      "definition": "Gazlı ocakta alev ısısıyla milivolt gerilim üreterek magnet valfi açık tutan, alev sönünce gazı kesen emniyet elemanı."
+    },
+    {
+      "term": "Fırın Komütatörü",
+      "definition": "Elektrikli fırında alt, üst, ızgara ve turbo rezistanslar ile fanların çalışma kombinasyonlarını seçen çok kontaklı döner şalter."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Mikrodalga fırının kapağını açıp müdahale etmeden önce hangi güvenlik işlemi zorunludur?",
+      "back": "Fişi çektikten sonra yüksek gerilim kondansatörünü uygun yalıtımlı şekilde deşarj etmek (üzerinde 2000+ V kalabilir)."
+    },
+    {
+      "front": "Mikrodalga fırınlarda kullanılan magnetron hangi frekansta dalga üretir?",
+      "back": "2450 MHz (2,45 GHz)."
+    },
+    {
+      "front": "Mikrodalga fırın çalışırken iç duvarındaki mika kapaktan kıvılcım çıkıyorsa sebebi nedir?",
+      "back": "Mika kapak yağlanıp karbonlaşmıştır; yenisiyle değiştirilmeli ve iç yüzey temizlenmelidir."
+    },
+    {
+      "front": "Gazlı ocak gözü düğmeye basılıyken yanıyor ama el çekilince sönüyorsa hangi parça arızalıdır?",
+      "back": "Alevi algılayıp gaz valfini açık tutan Termokupl (veya musluk içi magnet valf)."
+    },
+    {
+      "front": "Mikrodalga fırın ışık yanıp tabak döndüğü hâlde ısıtmıyorsa hangi bileşenler kontrol edilir?",
+      "back": "Yüksek gerilim sigortası, yüksek gerilim diyodu, yüksek gerilim kondansatörü ve magnetron."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Mikrodalga fırının fişi prizden çekildikten sonra yüksek gerilim kondansatörüne çıplak elle dokunmak güvenlidir.",
+      "isTrue": false,
+      "explanation": "Yüksek gerilim kondansatörü ölümcül voltaj tutar; mutlaka deşarj edilmeden dokunulmamalıdır."
+    },
+    {
+      "statement": "Mikrodalga fırınlar 2450 MHz frekansında elektromanyetik dalga yayarak gıdadaki su moleküllerini titreştirir.",
+      "isTrue": true,
+      "explanation": "2,45 GHz frekansı su moleküllerinin hızlı ısınmasını sağlar."
+    },
+    {
+      "statement": "Gazlı ocakta alev söndüğünde gaz akışını otomatik kesen güvenlik elemanı termokupl + magnet valftir.",
+      "isTrue": true,
+      "explanation": "Termokupl soğuyunca milivolt kesilir ve magnet valf kapanır."
+    },
+    {
+      "statement": "Mikrodalga fırın içinde boşken (gıda veya su olmadan) uzun süre çalıştırılması magnetron ömrünü uzatır.",
+      "isTrue": false,
+      "explanation": "Enerjiyi emecek su/gıda olmazsa dalgalar magnetrona geri yansıyarak magnetronu aşırı ısıtıp bozar."
+    },
+    {
+      "statement": "Elektrikli fırınlarda sıcaklık ayarı genellikle kapiler tüplü termostat ile yapılır.",
+      "isTrue": true,
+      "explanation": "Kapiler termostat fırın iç sıcaklığını 50–250 °C aralığında kontrol eder."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Mikrodalga fırında 2450 MHz frekansında mikrodalga enerjisi üreten ana elemana ____ denir.",
+      "answer": "magnetron",
+      "acceptableAnswers": [
+        "magnetron",
+        "Magnetron"
+      ],
+      "hint": "Yüksek voltajla çalışan vakum tüpü.",
+      "explanation": "Magnetron mikrodalga fırının kalbidir."
+    },
+    {
+      "prompt": "Mikrodalga fırında onarım öncesi mutlaka deşarj edilmesi gereken tehlikeli eleman yüksek gerilim ____dür.",
+      "answer": "kondansatörü",
+      "acceptableAnswers": [
+        "kondansatörü",
+        "kondansatör"
+      ],
+      "hint": "2100 V AC sınıfı kondansatör.",
+      "explanation": "Kondansatör fiş çekildikten sonra da yüksek şarj tutabilir."
+    },
+    {
+      "prompt": "Gazlı ocakta alev söndüğünde gazı otomatik olarak kesen sensör elemana ____ denir.",
+      "answer": "termokupl",
+      "acceptableAnswers": [
+        "termokupl",
+        "Termokupl"
+      ],
+      "hint": "Alev ısısıyla mV üreten güvenlik sensörü.",
+      "explanation": "Termokupl gaz zehirlenmesi ve patlamayı önler."
+    },
+    {
+      "prompt": "Mikrodalga fırın içindeki dalga kılavuzu ağzını yemek sıçramalarından koruyan levhaya ____ kapak denir.",
+      "answer": "mika",
+      "acceptableAnswers": [
+        "mika",
+        "Mika"
+      ],
+      "hint": "Isıya dayanıklı ince yalıtkan levha.",
+      "explanation": "Mika kapak yağlanırsa ark oluşur ve değiştirilmelidir."
+    },
+    {
+      "prompt": "Elektrikli fırında alt, üst ve turbo rezistans modlarını seçen çok kontaklı döner anahtara ____ denir.",
+      "answer": "komütatör",
+      "acceptableAnswers": [
+        "komütatör",
+        "Komütatör",
+        "kademe şalteri"
+      ],
+      "hint": "Program seçici şalter.",
+      "explanation": "Komütatör pişirme modlarına göre ilgili rezistans ve fanları devreye alır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Magnetron",
+      "right": "2450 MHz mikrodalga enerjisi üretir",
+      "hint": "Mikrodalga fırın üreteci"
+    },
+    {
+      "left": "Yüksek Gerilim Kondansatörü",
+      "right": "Onarım öncesi mutlaka deşarj edilmelidir",
+      "hint": "Ölümcül voltaj riski"
+    },
+    {
+      "left": "Mika Kapak",
+      "right": "Yağlanırsa fırın içinde ark/kıvılcım çıkarır",
+      "hint": "Dalga kılavuzu penceresi"
+    },
+    {
+      "left": "Termokupl",
+      "right": "Gazlı ocakta alev sönünce gazı keser",
+      "hint": "mV üreten alev sensörü"
+    },
+    {
+      "left": "Fırın Komütatörü",
+      "right": "Alt, üst ve turbo rezistansları seçer",
+      "hint": "Çok kontaklı şalter"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Mikrodalga fırın onarımı için arka kapak açıldığında teknisyenin ilk yapması gereken hayati güvenlik işlemi nedir?",
+      "options": [
+        "Magnetronu sökmek",
+        "Fişin çekili olduğundan emin olduktan sonra yüksek gerilim kondansatörünü güvenli şekilde deşarj etmek",
+        "Mika kapağı çıkarmak",
+        "Döner tabak motorunu ölçmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yüksek gerilim kondansatörü fiş çekilse bile ölümcül yüksek voltaj barındırabilir."
+    },
+    {
+      "question": "Mikrodalga fırın çalıştırıldığında içinde metal kap olmadığı hâlde sağ iç duvardan kıvılcım (ark) çıkıyorsa ilk bakılacak parça hangisidir?",
+      "options": [
+        "Kapı ışığı",
+        "Dalga kılavuzu ağzındaki yanmış/yağlanmış mika kapak",
+        "Termokupl",
+        "Fırın komütatörü"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yağlanan mika kapak mikrodalga altında ısınarak karbonlaşır ve ark atlamasına neden olur."
+    },
+    {
+      "question": "Gazlı bir ocak gözünde düğmeye basıp çakmak çakıldığında alev yanıyor ancak el düğmeden çekildiği anda alev hemen sönüyor. Arızalı parça hangisidir?",
+      "options": [
+        "Çakmak bujisi",
+        "Termokupl veya musluk içi magnet valf",
+        "Turbo fan",
+        "Fırın rezistansı"
+      ],
+      "correctIndex": 1,
+      "explanation": "El basılıyken mekanik olarak açık tutulan valf, el çekilince termokupl akımıyla tutulamıyorsa termokupl soğuk/bozuktur."
+    },
+    {
+      "question": "Mikrodalga fırının kapağı açıkken magnetronun kesinlikle çalışmamasını sağlayan güvenlik elemanları nelerdir?",
+      "options": [
+        "Döner tabak motoru",
+        "Kapı kilit mekanizmasındaki çoklu emniyet mikro anahtarları",
+        "Yüksek gerilim diyodu",
+        "Mika kapak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kapı açıldığında mikro anahtarlar hem birincil beslemeyi keser hem de monitör (kısa devre) koruması sağlar."
+    },
+    {
+      "question": "Elektrikli fırın yalnızca ızgara konumunda ısıtıyor ama alt-üst konumunda alt taraf hiç ısınmıyorsa arıza nerededir?",
+      "options": [
+        "Alt rezistans kopmuştur veya komütatör şalterin ilgili kontağı arızalıdır",
+        "Termokupl bozuktur",
+        "Magnetron yanmıştır",
+        "Gaz valfi kapalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Üst rezistansın çalışması termostatın sağlam olduğunu gösterir; alt rezistans veya komütatör kontağı arızalıdır."
+    },
+    {
+      "question": "Mikrodalga fırın içindeki gıdanın eşit ısınmasını sağlayan iki mekanizma hangileridir?",
+      "options": [
+        "Termokupl ve gaz valfi",
+        "Döner cam tabak motoru ve dalga karıştırıcı/dalga kılavuzu",
+        "Turbo rezistans ve kondenser",
+        "Sirkülasyon pompası"
+      ],
+      "correctIndex": 1,
+      "explanation": "Döner tabak gıdayı hareket ettirerek duran dalgaların sıcak-soğuk noktalarını dengeler."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Mikrodalga fırın onarımında güvenli müdahale adımlarını sıraya diziniz.",
+      "items": [
+        "Fırının fişini prizden çekip kapağını sökmek",
+        "Yüksek gerilim kondansatörünü izoleli direnç/aletle güvenli şekilde deşarj etmek",
+        "Yüksek gerilim sigortası, diyot, kondansatör ve magnetron sargı/yalıtım ölçümlerini yapmak",
+        "Onarım ve mika kapak temizliği sonrası kapağı kapatıp su dolu bir kapla ısıtma testi yapmak"
+      ],
+      "explanation": "Fiş çekme -> Kondansatör deşarjı -> Ölçüm -> Kapak kapalı suyla test."
+    },
+    {
+      "prompt": "Gazlı ocakta güvenli ateşleme ve emniyet sisteminin çalışma sırasını oluşturunuz.",
+      "items": [
+        "Ocak düğmesine basılıp çevrilerek bujinin gazı ateşlemesi",
+        "Düğme birkaç saniye basılı tutularak alevin termokupl ucunu ısıtması",
+        "Termokuplun ~25 mV üreterek musluk içi magnet valfi çekili tutması",
+        "Alev kazara sönerse termokuplun soğuyup magnet valfi kapatarak gazı kesmesi"
+      ],
+      "explanation": "Ateşleme -> Termokupl ısınması -> Magnet valf tutuşu -> Alev sönünce gaz kesme."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "İçinde Kıvılcım Çıkaran Mikrodalga Fırın",
+      "scenario": "Müşteri mikrodalga fırının içine porselen kâse koyup çalıştırdığında sağ iç duvardan yüksek sesle şimşek gibi kıvılcım çıktığını söylüyor. İçerideki mika levhanın üzerinde yanık siyah yağ lekeleri görülüyor.",
+      "question": "Teknisyen nasıl bir onarım yapmalıdır?",
+      "options": [
+        "Yanmış mika kapağı söküp dalga kılavuzu ağzını temizledikten sonra yeni mika kapak takmalı ve magnetron anten ucunu kontrol etmelidir",
+        "Mika kapağı tamamen çıkarıp boş bırakmalıdır",
+        "Yüksek gerilim trafosunu sökmelidir",
+        "Döner tabağı çıkarmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Yanmış mika kapak ark yapar; boş bırakılırsa magnetron içerisine yemek sıçrar. Yeni mika kapak takılmalıdır."
+    },
+    {
+      "title": "El Çekilince Sönen Ocak Gözü",
+      "scenario": "Gazlı ocaklı elektrikli fırının büyük ocak gözü çakmakla yanıyor ancak kullanıcı 10 saniye basılı tuttuktan sonra bile elini düğmeden çektiği anda gaz kesilip alev sönüyor.",
+      "question": "Bu arızanın nedeni ve çözümü nedir?",
+      "options": [
+        "Termokupl ucu alevden yeterince ısınmıyor/yerinden kaymıştır veya termokupl/magnet valf arızalıdır; konumu düzeltilip arızalıysa değiştirilmelidir",
+        "Fırın komütatörü bozuktur",
+        "Turbo rezistans yanmıştır",
+        "Magnetron bozuktur"
+      ],
+      "correctIndex": 0,
+      "explanation": "Termokupl gerilim üretip magnet valfi tutamazsa düğme bırakıldığı anda gaz kesilir."
+    }
+  ]
+}

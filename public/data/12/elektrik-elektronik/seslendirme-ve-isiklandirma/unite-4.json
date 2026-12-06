@@ -1,0 +1,313 @@
+{
+  "id": "12-elektrik-elektronik-seslendirme-ve-isiklandirma-u4",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Seslendirme ve Işıklandırma",
+  "subjectSlug": "seslendirme-ve-isiklandirma",
+  "branches": [
+    "goruntu-ve-ses-sistemleri"
+  ],
+  "unitNumber": 4,
+  "title": "Işıklandırma Sistemleri",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Seslendirme Ve Işıklandırma 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/SESLENDİRME VE IŞIKLANDIRMA_11-12 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "240-310",
+    "chapter": "4. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Sahne, Stüdyo ve Etkinlik Işıklandırma Cihazları",
+      "coreIdea": "Sahne ve stüdyo ışıklandırmasında; alan boyama için LED Par/Wash, hareketli efektler için Moving Head (Spot/Beam), keskin odaklama için Follow Spot ve özel efektler için Strobe/Sis makineleri kullanılır.",
+      "detailedExplanation": "Seslendirme ile bütünleşen sahne, konser, tiyatro ve TV stüdyosu ışıklandırmasında amaca uygun farklı armatürler kullanılır: 1) LED Par (Parabolic) ve Wash Armatürler: Sahneyi ve arka fonu geniş açıyla renkli (RGBW/RGBA) boyamak için kullanılır. 2) Moving Head (Hareketli Kafa) Robot Işıklar: Pan (yatay ~540°) ve Tilt (dikey ~270°) eksenlerinde motorlarla dönebilen, renk/gobo (desen) tekerleği ve prizma efektleri içeren akıllı armatürlerdir (Spot, Beam ve Wash tipleri vardır). 3) Follow Spot (Takip Spotu): Sahnedeki solist veya konuşmacıyı manuel olarak takip eden yüksek güçlü odaklanmış projektördür. 4) Strobe (Flaş) ve Lazer Efektler: Kısa süreli yüksek hızlı ışık patlamaları ve geometrik ışın efektleri üretir. 5) Sis / Hazer Makineleri: Işık hüzmelerinin havada görünür olmasını sağlar. Stüdyo çekimlerinde ise renk doğruluğu için yüksek CRI (Ra >= 95) değerine sahip Fresnel ve softbox LED paneller seçilir.",
+      "bulletPoints": [
+        "LED Par / Wash armatürler sahneyi geniş açıyla renkli boyamak için kullanılır.",
+        "Moving Head (Robot) ışıklar motorlu Pan-Tilt hareketi, Gobo desen ve renk değişimi yapar.",
+        "Follow Spot sahnedeki kişiyi odaklanmış dar ışıkla takip eder.",
+        "Sis/Hazer makineleri Beam ve Lazer ışınlarının havada görünür olmasını sağlar.",
+        "Yüksek truss (alüminyum kafes) üzerine asılan her armatürde mutlaka çelik güvenlik halatı (safety wire) takılmalıdır."
+      ],
+      "examTip": "Sahne ışıklarında 'Gobo'nun ışık önüne konan desen şablonu olduğunu ve truss'a asılan her armatüre mutlaka ikincil çelik güvenlik halatı (safety wire) takıldığını unutma!",
+      "commonMistakes": [
+        "Sahne truss sistemine ağır Moving Head ışıkları yalnızca tek klemensle asıp güvenlik halatı takmamak.",
+        "TV stüdyosu aydınlatmasında düşük CRI'lı (Ra < 80) ucuz sahne ışıkları kullanıp yüz renklerini bozmak."
+      ],
+      "realWorldExample": "Bir okul tiyatro sahnesinde arka perde LED Par ışıklarla maviye boyanırken, iki adet Moving Head Spot cihazı zemine Gobo ile yıldız desenleri yansıtır ve solist Follow Spot ile takip edilir.",
+      "textDiagram": "+----------------------------------------------------------+\n|           SAHNE ISIKLANDIRMA CIHAZLARI                   |\n+-------------------+--------------------------------------+\n| LED Par / Wash    | Genis acili RGBW renk boyama         |\n| Moving Head       | Motorlu Pan-Tilt + Gobo + Prizma     |\n| Follow Spot       | Solist/konusmaci takip isigi         |\n| Strobe / Hazer    | Flas efekti / Isin gorunurlugu (Sis) |\n+-------------------+--------------------------------------+"
+    },
+    {
+      "heading": "DMX512 Protokolü, Adresleme ve Sonlandırma (120 Ω)",
+      "coreIdea": "Sahne ışık cihazları RS-485 tabanlı DMX512 protokolüyle papatya zinciri (daisy-chain) şeklinde bağlanır; her cihaza kanal aralığına göre başlangıç adresi verilir ve hat sonuna 120 Ω sonlandırıcı takılır.",
+      "detailedExplanation": "Sahne ışık masası (DMX Controller) ile armatürler arasındaki dijital haberleşme DMX512 standardıyla yapılır. Bir DMX evreni (Universe) 1'den 512'ye kadar kanal içerir. Cihazlar birbirine DMX-IN ve DMX-OUT portlarından 3 pinli veya 5 pinli XLR kablolarla (110 Ω empedanslı DMX kablosu!) Papatya Zinciri (Daisy-Chain) topolojisinde art arda bağlanır (Y-ayrıcı kullanılmaz, gerekirse aktif DMX Splitter kullanılır). Her cihaza dijital ekranı veya DIP switch üzerinden başlangıç adresi atanır: Örneğin 6 kanallı bir LED Par'a adres '001' verilirse 1–6. kanalları kullanır; bir sonraki cihaza çakışmaması için '007' adresi verilmelidir. En son cihazın boş kalan DMX-OUT çıkışına sinyal yansımasını ve ışıkların titremesini önlemek için pin 2 ve 3 arasına bağlı 120 Ω'luk bir DMX Sonlandırıcı (Terminator) takılır.",
+      "bulletPoints": [
+        "DMX512 protokolünde bir evrende 512 adet kontrol kanalı (1–512) bulunur.",
+        "Cihazlar birbirine seri papatya zinciri (Daisy-Chain) hâlinde DMX-OUT -> DMX-IN olarak bağlanır.",
+        "Her cihazın başlangıç adresi, bir önceki cihazın adres + kanal sayısından sonra seçilmelidir (çakışmamalıdır).",
+        "Hattın en son cihazının DMX-OUT portuna 120 Ω sonlandırma direnci (Terminator) takılmalıdır.",
+        "DMX bağlantısında normal mikrofon kablosu yerine 110 Ω empedanslı DMX kablosu tercih edilir."
+      ],
+      "examTip": "DMX adresleme hesabını ve sonlandırma direncini kesin bil: 1. cihaz 8 kanallı ve adresi 001 ise 2. cihazın adresi 009 olmalıdır; hat sonuna mutlaka 120 Ω Terminator takılır!",
+      "commonMistakes": [
+        "İki farklı cihaza aynı DMX adresini verip ikisinin de kontrolsüz aynı anda hareket etmesine yol açmak (aynı anda bağımsız kontrol için adresler ayrılmalıdır).",
+        "Uzun DMX hattının sonuna 120 Ω sonlandırıcı takmayıp ışıkların kendi kendine yanıp sönmesine (flicker) neden olmak."
+      ],
+      "realWorldExample": "Sahne masasına bağlanan 16 kanallı bir Moving Head'e adres 001 (1-16. kanallar), ardından gelen 7 kanallı LED Par'a ise adres 017 (17-23. kanallar) verilir ve son cihazın çıkışına 120 Ω XLR terminator takılır.",
+      "textDiagram": "  [DMX Masa] -> [Cihaz 1 (Adr:001, 6ch)] -> [Cihaz 2 (Adr:007, 16ch)] -> [120Ω Terminator]\n                (Kanallar: 1..6)            (Kanallar: 7..22)"
+    },
+    {
+      "heading": "Dimmer Üniteleri, Güç Dağıtımı ve Sahne Işık Kurulum Güvenliği",
+      "coreIdea": "Geleneksel halojen sahne projektörleri triyaklı DMX Dimmer üniteleriyle kontrol edilirken LED ve Moving Head cihazları doğrudan sabit şebeke elektriğiyle beslenir; tüm sistemde topraklama ve mekanik askı güvenliği zorunludur.",
+      "detailedExplanation": "Sahne ışıklandırmasında cihazların elektriksel beslemesi cihaz türüne göre ayrılır: Geleneksel halojen/flamanlı sahne spotları (Fresnel, PC, Profil spot) parlaklık ayarı için DMX kontrollü Triyaklı Dimmer Pack ünitelerinin çıkışına bağlanır. Buna karşın LED Par, Moving Head, Strobe ve sis makineleri içlerinde anahtarlamalı güç kaynağı (SMPS) ve motor barındırdığı için ASLA dimmer çıkışına bağlanmaz; doğrudan sabit 230 V AC (veya Switch Pack) üzerinden beslenir (dimmer çıkışına bağlanırsa güç kartları ve motorları yanar!). Büyük sahnelerde üç fazlı (L1, L2, L3) güç dağıtım panoları kullanılır ve fazlar arası yük dengeli dağıtılır; her hat 30 mA kaçak akım rölesi ve uygun sigortalarla korunur. Mekanik montajda ise truss sistemine asılan her armatür C-kelepçe (clamp) ile sıkılır ve ayrıca çelik güvenlik halatı (safety cable) ile bağlanır.",
+      "bulletPoints": [
+        "Halojen/flamanlı sahne spotları DMX Dimmer çıkışına; LED ve Moving Head cihazlar ise doğrudan sabit 230 V AC hatta bağlanır.",
+        "LED veya Moving Head cihazını triyaklı dimmer çıkışına bağlamak cihazın güç kaynağını bozar.",
+        "Üç fazlı sahne güç dağıtımında yükler L1, L2 ve L3 fazlarına dengeli paylaştırılmalıdır.",
+        "Tüm metal sahne trussları ve armatür gövdeleri topraklanmalı ve 30 mA RCD ile korunmalıdır.",
+        "Yüksekte asılı her armatür C-kanca kelepçeye ek olarak çelik emniyet halatıyla güvenceye alınır."
+      ],
+      "examTip": "Moving Head ve LED armatürlerin kesinlikle DMX Dimmer çıkışına değil, doğrudan sabit 230 V şebeke prizine (veya Switch Pack'e) takıldığını ve ışığının DMX veri kablosuyla kısıldığını unutma!",
+      "commonMistakes": [
+        "LED Par veya Moving Head cihazını halojen spot sanıp dimmer ünitesinin çıkış kanalına takmak.",
+        "Tüm yüksek güçlü sahne projektörlerini tek faza yükleyip faz sigortasını attırmak."
+      ],
+      "realWorldExample": "Bir tiyatro sahnesinde 4 adet 1000 W halojen Fresnel spot 4 kanallı DMX dimmer ünitesine bağlanırken, 8 adet LED Par ve 2 adet Moving Head sabit 230 V güç dağıtım kutusuna takılıp yalnızca DMX kablolarıyla masadan dimlenir.",
+      "textDiagram": "  [3 Faz Pano] --+--> [DMX Dimmer] --------> [Halojen Spotlar]\n                 +--> [Sabit 230V Priz] ---> [LED Par / Moving Head]\n                 (DMX Sinyal Kablosu her ikisini de masadan kontrol eder)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Moving Head (Hareketli Kafa)",
+      "definition": "DMX üzerinden yatay (Pan), dikey (Tilt), renk, gobo ve odak hareketleri kontrol edilebilen motorlu sahne robot ışığı."
+    },
+    {
+      "term": "Gobo",
+      "definition": "Moving Head veya profil spot içinde ışık hüzmesinin önüne yerleştirilerek sahneye desen, logo veya doku yansıtan metal/cam şablon."
+    },
+    {
+      "term": "DMX Terminator (Sonlandırıcı)",
+      "definition": "DMX512 hattındaki son cihazın DMX-OUT çıkışına takılan ve sinyal yansımasını önleyen 120 Ω dirençli XLR fiş."
+    },
+    {
+      "term": "Papatya Zinciri (Daisy-Chain)",
+      "definition": "DMX cihazlarının birinin çıkışından (DMX-OUT) diğerinin girişine (DMX-IN) sırayla art arda bağlandığı kablo topolojisi."
+    },
+    {
+      "term": "Safety Wire (Güvenlik Halatı)",
+      "definition": "Truss üzerine asılan sahne armatürlerinin ana kelepçesi gevşerse düşmesini önleyen ikincil çelik emniyet halatı."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "DMX512 hattındaki son armatürün DMX-OUT çıkışına neden 120 Ω sonlandırıcı (Terminator) takılır?",
+      "back": "Kablo ucundan geri dönen yüksek frekanslı sinyal yansımalarını (parazit ve titremeyi) önlemek için.",
+      "hint": "RS-485 sinyal yansıması",
+      "tag": "DMX"
+    },
+    {
+      "front": "12 kanallı bir Moving Head armatürüne DMX adresi '001' verilirse, hemen sonrasındaki cihazın başlangıç adresi en az kaç olmalıdır?",
+      "back": "013 (çünkü ilk cihaz 1'den 12'ye kadar olan kanalları kullanır).",
+      "hint": "1 + 12 = 13",
+      "tag": "Adresleme"
+    },
+    {
+      "front": "LED Par veya Moving Head cihazları neden triyaklı bir DMX Dimmer ünitesinin çıkışına bağlanmamalıdır?",
+      "back": "İçlerinde anahtarlamalı güç kaynağı (SMPS) ve motor bulunduğu için faz kesmeli dimmer gerilimi cihazı bozar; sabit 230 V besleme verilir.",
+      "hint": "Sabit 230 V + DMX kontrol",
+      "tag": "Güvenlik"
+    },
+    {
+      "front": "Sahne ışıklandırmasında 'Gobo' ne işe yarar?",
+      "back": "Işık kaynağı önüne yerleştirilerek zemine veya perdeye şekil, desen ve doku yansıtılmasını sağlar.",
+      "hint": "Desen şablonu",
+      "tag": "Efekt"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "DMX512 sisteminde tüm cihazlar yalnızca yıldız topolojide basit T-kablo ekleriyle paralel bağlanmalıdır.",
+      "isTrue": false,
+      "explanation": "DMX512 cihazları DMX-OUT'tan DMX-IN'e papatya zinciri (daisy-chain) şeklinde bağlanır; dallanma gerekiyorsa aktif DMX Splitter kullanılır."
+    },
+    {
+      "statement": "DMX hattının en son cihazına 120 Ω sonlandırma direnci (Terminator) takılması sinyal yansımasını önler.",
+      "isTrue": true,
+      "explanation": "120 Ω terminator hattın empedansını eşitleyerek ışıkların titremesini engeller."
+    },
+    {
+      "statement": "Moving Head robot ışıklar mutlaka triyaklı DMX Dimmer ünitesi çıkışından beslenmelidir.",
+      "isTrue": false,
+      "explanation": "Moving Head ve LED cihazlar doğrudan sabit 230 V AC hattan beslenir, dimleme işlemini kendi içlerinden DMX komutuyla yaparlar."
+    },
+    {
+      "statement": "Sahne truss sistemine asılan her ışık cihazı kelepçeye ek olarak çelik güvenlik halatı (safety wire) ile sabitlenmelidir.",
+      "isTrue": true,
+      "explanation": "Çelik emniyet halatı ana kelepçe arızasında cihazın sahnedekilerin üzerine düşmesini önler."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "DMX512 kontrol hattının en son cihazının çıkışına sinyal yansımasını önlemek için ____ Ω'luk sonlandırıcı (Terminator) takılır.",
+      "answer": "120",
+      "acceptableAnswers": [
+        "120 Ω",
+        "120 ohm"
+      ],
+      "hint": "RS-485 standart sonlandırma değeridir.",
+      "explanation": "120 Ω direnç kablo sonundaki sinyal yankısını sönümler."
+    },
+    {
+      "prompt": "Moving Head cihazının içinde ışık önüne gelerek perdeye veya zemine desen yansıtan şablona ____ denir.",
+      "answer": "Gobo",
+      "acceptableAnswers": [
+        "gobo"
+      ],
+      "hint": "Metal veya cam desen diskidir.",
+      "explanation": "Gobo sahne atmosferine görsel desenler katar."
+    },
+    {
+      "prompt": "10 kanallı bir DMX cihazı 001 adresine ayarlandıysa, yanındaki ikinci cihazın çakışmaması için başlangıç adresi ____ olmalıdır.",
+      "answer": "011",
+      "acceptableAnswers": [
+        "11"
+      ],
+      "hint": "1'den 10'a kadar 1. cihaz kullanır.",
+      "explanation": "1-10 kanalları dolu olduğu için sonraki boş kanal 11'dir."
+    },
+    {
+      "prompt": "DMX cihazlarının birbirine DMX-OUT'tan DMX-IN'e sırayla bağlandığı kablo düzenine ____ zinciri (Daisy-Chain) denir.",
+      "answer": "papatya",
+      "acceptableAnswers": [
+        "Papatya"
+      ],
+      "hint": "Art arda seri bağlantı düzenidir.",
+      "explanation": "Papatya zinciri DMX512'nin standart fiziksel bağlantı şeklidir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "LED Par / Wash",
+      "right": "Geniş açılı sahne renk boyama",
+      "hint": "RGBW"
+    },
+    {
+      "left": "Moving Head",
+      "right": "Pan-Tilt hareketli robot ışık + Gobo",
+      "hint": "Spot/Beam"
+    },
+    {
+      "left": "120 Ω Terminator",
+      "right": "DMX hat sonunda sinyal yansımasını önleme",
+      "hint": "Son cihaz"
+    },
+    {
+      "left": "Triyaklı Dimmer",
+      "right": "Halojen/flamanlı sahne spotlarını kısma",
+      "hint": "LED bağlanmaz"
+    },
+    {
+      "left": "Safety Wire",
+      "right": "Truss'tan düşmeyi önleyen çelik güvenlik halatı",
+      "hint": "İş güvenliği"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir sahne ışıklandırma kurulumunda her biri 8 kanal kullanan 3 adet LED Par cihazı bağımsız olarak kontrol edilmek isteniyor. Cihazların DMX adresleri sırasıyla nasıl ayarlanmalıdır?",
+      "options": [
+        "001, 009, 017",
+        "001, 001, 001",
+        "001, 008, 016",
+        "001, 005, 010"
+      ],
+      "correctIndex": 0,
+      "explanation": "1. cihaz 1-8, 2. cihaz 9-16, 3. cihaz 17-24 kanallarını kullanır; bu nedenle adresler 001, 009 ve 017 olmalıdır."
+    },
+    {
+      "question": "Uzun bir DMX512 ışık zincirinde ışıkların komut gelmediği hâlde kendi kendine rastgele yanıp söndüğü (titrediği) görülüyorsa ilk kontrol edilecek eksik parça hangisidir?",
+      "options": [
+        "Son cihazın DMX-OUT portuna 120 Ω DMX Terminator (sonlandırıcı) takılıp takılmadığı",
+        "Hazer makinesinin sıvısı",
+        "Gobo tekerleği",
+        "Follow spot rengi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sonlandırılmamış DMX hatlarında sinyal geri yansıyarak sahte veri ve titreme üretir."
+    },
+    {
+      "question": "Aşağıdaki sahne ışık cihazlarından hangisi kesinlikle triyaklı bir DMX Dimmer ünitesinin çıkışına bağlanmamalı, doğrudan sabit 230 V prizden beslenmelidir?",
+      "options": [
+        "1000 W halojen Fresnel spot",
+        "500 W akkor sahne lambası",
+        "Moving Head (robot ışık) ve LED Par armatürler",
+        "Standart 300 W halojen projektör"
+      ],
+      "correctIndex": 2,
+      "explanation": "SMPS güç kaynağı ve motor içeren cihazlar triyaklı dimmerin kıyılmış dalga şekliyle zarar görür."
+    },
+    {
+      "question": "Alüminyum sahne truss'ı üzerine 20 kg ağırlığında bir Moving Head cihazı asılırken kelepçenin gevşemesi ihtimaline karşı zorunlu olan ek önlem nedir?",
+      "options": [
+        "Armatür gövdesini çelik güvenlik halatı (Safety Wire) ile truss'a bağlamak",
+        "Cihazı DMX kablosundan asmak",
+        "Sadece plastik kablo bağı kullanmak",
+        "Dimmer sürmek"
+      ],
+      "correctIndex": 0,
+      "explanation": "Her asılı sahne cihazında kelepçeye ek olarak mutlaka çelik güvenlik halatı kullanılmalıdır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "DMX512 kontrollü sahne ışık sisteminin kurulum ve adresleme adımlarını sıraya diziniz.",
+      "items": [
+        "Armatürleri kelepçe ve çelik güvenlik halatıyla (safety wire) truss üzerine sabitle.",
+        "LED/Moving Head cihazlarını sabit 230 V AC hatlara (fazlara dengeli) bağla.",
+        "DMX masadan başlayarak cihazları DMX-OUT -> DMX-IN şeklinde bağla ve sona 120 Ω terminator tak.",
+        "Her cihaza çakışmayan DMX başlangıç adresleri verip masadan Pan/Tilt ve renk testi yap."
+      ],
+      "explanation": "Mekanik güvenlik -> Sabit güç -> DMX zinciri & terminator -> Adresleme ve test sırası izlenir."
+    },
+    {
+      "prompt": "3 cihazlı bir DMX zincirinde kanal adreslerini baştan sona sıralayınız (Cihaz 1: 6 kanal, Cihaz 2: 12 kanal, Cihaz 3: 4 kanal).",
+      "items": [
+        "Cihaz 1 Başlangıç Adresi: 001 (Kanallar 1–6)",
+        "Cihaz 2 Başlangıç Adresi: 007 (Kanallar 7–18)",
+        "Cihaz 3 Başlangıç Adresi: 019 (Kanallar 19–22)",
+        "Sonraki boş kanal: 023 (120 Ω Terminator takılı)"
+      ],
+      "explanation": "Her sonraki adres, önceki adres + önceki cihazın kanal sayısı formülüyle bulunur."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Birbiriyle Karışan Moving Head ve LED Par",
+      "scenario": "Sahne kurulumunda 16 kanallı bir Moving Head '001' adresine, 6 kanallı bir LED Par ise '010' adresine ayarlanmıştır. Işık masasında Moving Head'in 10. kanalındaki Gobo düğmesi oynatıldığında LED Par'ın da aynı anda renk değiştirip yanıp söndüğü görülmüştür.",
+      "question": "Bu çakışmanın nedeni ve çözümü nedir?",
+      "options": [
+        "Moving Head 1–16. kanalları kullandığı için LED Par'ın 010 adresi çakışmıştır; LED Par adresi en az '017' yapılmalıdır",
+        "DMX kablosu kısaltılmalıdır",
+        "120 Ω terminator sökülmelidir",
+        "LED Par dimmer çıkışına bağlanmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kanal aralıkları üst üste binerse iki cihaz aynı DMX kanalını dinler; çakışmasız adresleme (001 ve 017) sorunu çözer."
+    },
+    {
+      "title": "Dimmer Çıkışına Takılıp Arızalanan LED Par",
+      "scenario": "Bir teknisyen halojen spotların takılı olduğu DMX Dimmer Rack'in boş bir çıkış kanalına yeni aldığı 18×10 W RGBW LED Par armatürü bağlamıştır. Dimmer kanalı %40'a kısıldığında LED Par'ın titreyip bir süre sonra güç kartının yandığı görülmüştür.",
+      "question": "Bu arızanın temel sebebi nedir?",
+      "options": [
+        "İçinde SMPS elektronik sürücü bulunan LED Par, faz kesmeli triyaklı dimmer çıkışına değil doğrudan sabit 230 V AC prize bağlanmalıydı",
+        "DMX adresi 001 yapılmamıştır",
+        "Safety wire takılmamıştır",
+        "120 Ω terminator yoktur"
+      ],
+      "correctIndex": 0,
+      "explanation": "LED ve robot ışıkların parlaklığı dış dimmerle değil, kendi iç elektronik devresine giden DMX sinyaliyle kısılır."
+    }
+  ]
+}

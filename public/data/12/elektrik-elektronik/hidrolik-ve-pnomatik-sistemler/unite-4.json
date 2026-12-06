@@ -1,0 +1,377 @@
+{
+  "id": "12-elektrik-elektronik-hidrolik-ve-pnomatik-sistemler-u4",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Hidrolik ve Pnömatik Sistemler",
+  "subjectSlug": "hidrolik-ve-pnomatik-sistemler",
+  "unitNumber": 4,
+  "title": "Elektrohidrolik Sistemler",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Hidrolik ve Pnömatik Sistemler 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/HİDROLİK VE PNÖMATİK SİSTEMLER_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "161-192",
+    "chapter": "4. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Elektrohidrolik Sistemin Yapısı ve Eleman Seçim Ölçütleri",
+      "coreIdea": "Elektrohidrolik sistem, büyük kuvvet üreten hidrolik güç devresini 24 V DC elektrik kumanda devresi, röleler, sensörler ve PLC ile birleştirerek hassas ve yüksek güçlü otomasyon sağlar.",
+      "detailedExplanation": "Hidrolik iş elemanlarının (hidrolik silindir ve hidrolik motorların) basınçlı madensel yağ ile çalışırken kumanda ve kontrol işlemlerinin elektrik enerjisiyle yapıldığı sisteme 'elektrohidrolik sistem' denir. Modern ağır sanayi, CNC tezgâhları, presler ve mobil iş makinelerinde klasik mekanik kollu hidrolik kumandanın yerini hız, hassasiyet, uzaktan yönetim ve PLC entegrasyonu nedeniyle elektrohidrolik sistemler almıştır. Elektrohidrolik bir devre iki ana bölümden oluşur: Elektrik kumanda devresi (güç kaynağı, butonlar, anahtarlar, sınır anahtarları, sensörler, röleler, PLC) ve hidrolik güç devresi (hidrolik güç ünitesi, elektrohidrolik selenoid valfler, silindirler, motorlar, boru ve hortumlar). Verimli ve güvenli bir çalışma için eleman seçiminde temel kurallara uyulmalıdır: Tüm elemanlar TSE ve ISO standartlarında olmalıdır; özel devreler hariç elektrik kumanda elemanları ve selenoid bobinler 24 V DC gerilime göre seçilmelidir; buton, anahtar ve rölelerin kontak akım değerleri selenoid bobininin çektiği akıma uygun olmalıdır; selenoid valflerin, silindirlerin ve motorların çalışma basıncı güç ünitesinin ürettiği sistem basıncına uygun seçilmelidir; yağ tankı sızdırmaz ve paslanmaz olmalı, yağ ISO sınıfına göre seçilmeli; sabit tesislerde çelik boru, hareketli sistemlerde ise esnek hidrolik hortum kullanılmalıdır.",
+      "bulletPoints": [
+        "Elektrohidrolik = Elektrik kumanda devresi (24 V DC) + Hidrolik güç devresi (basınçlı madensel yağ).",
+        "Özel devreler hariç tüm kumanda elemanları ve selenoid valf bobinleri 24 V DC gerilime göre seçilir.",
+        "Buton, anahtar ve röle kontaklarının akım taşıma kapasitesi, sürdükleri selenoid bobininin akımına uygun olmalıdır.",
+        "Sabit hidrolik tesislerde çelik boru, hareketli sistemlerde esnek hidrolik hortum kullanılır (tersi yanlıştır).",
+        "Tüm devre elemanları TSE ve ISO standartlarında, çalışma basıncına ve ISO yağ sınıfına uygun seçilmelidir."
+      ],
+      "examTip": "Doğru/yanlış sorularındaki iki klasik tuzağı yakala: (1) Sabit sistemde çelik boru, hareketli sistemde esnek hortum kullanılır; (2) Elektrohidrolik yön kontrol valfleri yalnız tek bobinli değil, tek bobinli VE çift bobinli olarak üretilir!",
+      "commonMistakes": [
+        "Sabit hidrolik tesislerde esnek hortum, hareketli sistemlerde çelik boru kullanıldığını söylemek (tam tersidir).",
+        "Rölenin bobin gerilimi 24 V DC olduğu için kontak akım değerini kontrol etmeye gerek olmadığını sanmak (bobin akımı kontak akımını aşarsa röle kontakları yapışır)."
+      ],
+      "realWorldExample": "Bir 250 tonluk sac şekillendirme presinde hidrolik güç devresi 250 bar basınçta sabit çelik borularla beslenirken, kumanda işlemleri 24 V DC PLC panosu, güvenlik ışık perdeleri ve 24 V DC selenoid valflerle yürütülür.",
+      "textDiagram": "+----------------------------------------------------------+\n|           ELEKTROHİDROLİK SİSTEM MİMARİSİ                |\n+----------------------------------------------------------+\n|  [ELEKTRİK KUMANDA (24V DC)]   (Yukarıdan Aşağıya Çizim) |\n|   Güç Kaynağı -> Buton/Sensör -> Röle (K) / PLC          |\n|                                     │ (Kontak Akımı >=   |\n|                                     v  Bobin Akımı)      |\n|  [HİDROLİK GÜÇ (Madensel Yağ)] (Aşağıdan Yukarıya Çizim) |\n|   Güç Ünitesi -> Selenoid / Oransal Valf -> Silindir/Mtr |\n|   (Sabit: Çelik Boru | Hareketli: Esnek Hortum)          |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Elektrohidrolik Selenoid Valfler, Açık/Kapalı Merkez ve Oransal Valfler",
+      "coreIdea": "Tek/çift bobinli 4/2 ve 4/3 (açık/kapalı merkez) selenoid valfler aç-kapa yön kontrolü yaparken; oransal yön ve basınç valfleri elektrik sinyaliyle orantılı hassas hız, pozisyon ve basınç kontrolü sağlar.",
+      "detailedExplanation": "Elektrohidrolik güç devresinin kalbi olan bobinli yön kontrol valfleri (selenoid valfler), elektrik kumanda devresinden gelen sinyallere göre hidrolik yağı yönlendirir. Bu valfler tek bobinli yay geri dönüşlü (enerji kesilince ilk konuma döner) veya çift bobinli (iki yönlü komut veya impuls) olarak üretilir. Dört akış yollu iki konumlu valf '4/2 valf', dört akış yollu üç konumlu valf ise '4/3 valf' şeklinde adlandırılır. 4/3 valflerde orta (normal/nötr) konum hidrolik devrenin davranışını belirler: '4/3 açık merkez valf' normal (orta) konumundayken pompa (P) ile yağ tankı (T) arasında serbest yağ dolaşımına izin verir; böylece örneğin bir hidrolik motor durduğunda pompa yağı basınçsız olarak P->T üzerinden tanka dönüp ısınma ve güç kaybını önler. '4/3 kapalı merkez valf' ise normal (orta) konumundayken P, T, A ve B portlarının tümünü kapatarak basınçlı yağ yolunu keser ve silindiri bulunduğu konumda hidrolik olarak kilitler. Standart aç-kapa (on-off) valflerin ötesinde yüksek hassasiyet gerektiren modern sistemlerde iki özel oransal valf kullanılır: (1) Elektrohidrolik oransal yön kontrol valfi: Bobinine oransal sürücü (veya mobil makinelerde joystick kumanda kolu / PLC) üzerinden uygulanan elektrik sinyalinin büyüklüğüyle orantılı olarak valf sürgüsünü açar; böylece akışkan debisini kademesiz değiştirerek silindir hızını ve piston pozisyonunu çok hassas biçimde kontrol eder. (2) Elektrohidrolik oransal basınç kontrol valfi: Oransal sürücüden gelen elektrik giriş sinyaliyle orantılı olarak hidrolik sistem basıncını kademesiz ayarlar.",
+      "bulletPoints": [
+        "Elektrohidrolik yön kontrol valfleri tek bobinli (yay dönüşlü) veya çift bobinli olabilir (3/2, 4/2, 4/3).",
+        "4/3 açık merkez valf orta (normal) konumda P -> T bağlantısını açık tutar; motor/silindir durduğunda yağ tanka boşta döner.",
+        "4/3 kapalı merkez valf orta (normal) konumda basınçlı yağ yolunu tamamen kapatır ve yükü konumunda kilitler.",
+        "Oransal yön kontrol valfi, elektrik sinyaliyle orantılı debi ayarı yaparak hassas hız ve piston pozisyon kontrolü sağlar.",
+        "Oransal valfler bobin sürgüsünü tam kontrol edebilmek için oransal valf sürücüleri (ve mobil makinelerde joystick / PLC) ile kullanılır."
+      ],
+      "examTip": "Üç kritik valf ayrımını netleştir: 4/3 açık merkez = normal konumda P-T açık (yağ tanka döner); 4/3 kapalı merkez = normal konumda basınçlı yağ yolu kapalı; elektrik sinyaliyle orantılı pozisyon kontrolü = oransal valf!",
+      "commonMistakes": [
+        "Açık merkez 4/3 valfin orta konumunda silindire sürekli yağ gönderdiğini sanmak (yağı iş elemanına değil P'den T'ye yani doğrudan tanka döndürür).",
+        "Oransal yön kontrol valfinin yalnızca aç-kapa butonla sürülebileceğini düşünmek (kademesiz kontrol için oransal sürücü veya PLC analog çıkışı/joystick gerekir)."
+      ],
+      "realWorldExample": "Bir hidrolik vinçte operatör joystick kolunu az eğdiğinde oransal sürücü valf bobinine düşük akım vererek bomun milimetrik yavaşlıkta hareket etmesini, kolu tam eğdiğinde ise yüksek akımla maksimum debi ve hızlı kaldırmayı sağlar.",
+      "textDiagram": "+----------------------------------------------------------+\n|      4/3 MERKEZ KONUMLARI VE ORANSAL VALF KONTROLÜ       |\n+----------------------------------------------------------+\n|  4/3 AÇIK MERKEZ (Normal)     4/3 KAPALI MERKEZ (Normal) |\n|     A     B                      A     B                 |\n|     │     │                      ┴     ┴  (Kilitli)      |\n|     ├──┬──┘ (P->T Açık)          ┬     ┬  (Yol Kapalı)   |\n|     P  T   (Pompa boşta)         P     T                 |\n+----------------------------------------------------------+\n|  ORANSAL KONTROL: [Joystick/PLC] -> [Oransal Sürücü]     |\n|                    -> [Oransal Valf] -> Hassas Hız/Konum |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Elemanların Kullanıma Hazırlanması, Simülasyon ve Güvenlik Kontrolleri",
+      "coreIdea": "Elektrohidrolik devre kurulmadan önce AVOmetre ile elektrik elemanları ve selenoid bobinleri, gözle ve elle ise yağ seviyesi, filtre kirliliği, sızıntılar ve basınç uygunluğu kontrol edilmelidir.",
+      "detailedExplanation": "Elektrohidrolik sistemler hem elektrik hem de yüksek basınçlı hidrolik enerjiyi bir arada barındırdığından arızalı bir elemanın devreye bağlanması hem devrenin çalışmamasına hem de ciddi iş kazalarına yol açabilir. Kurulum öncesi hazırlık ve kontrol prosedürü dokuz temel adımı kapsar: (1) Güç kaynağı (24 V DC), butonlar, anahtarlar, röleler, PLC ve bağlantı kablolarının sağlamlığı AVOmetre (multimetre) ile ölçülür. (2) Selenoid valf bobinlerinin kopuk veya kısa devre olmadığı AVOmetre ile direnç/süreklilik kademesinde test edilir. (3) Hidrolik silindir ve motorların giriş-çıkış rakorları gözle, piston milleri ise elle kontrol edilir. (4) Yağ pompası elektrik bağlantılarında ve hidrolik boru/hortum eklerinde sızıntı olup olmadığı incelenir. (5) Güç ünitesindeki yağ seviye göstergesinden tank doluluğu, dönüş filtresi üzerindeki kirlilik göstergesinden filtrenin durumu kontrol edilir. (6) Yön kontrol valfinin tipinin (3/2, 4/2, 4/3) ve boru-hortum çaplarının proje ile güç ünitesi basıncına uygunluğu doğrulanır. Bilgisayar simülasyonunda ise hidrolik ve elektrohidrolik için aynı yazılım kullanılır: Elektrik kumanda devresi yukarıdan aşağıya, hidrolik güç devresi aşağıdan yukarıya aynı sayfada çizilip numaralandırılır ve Start komutuyla sanal test yapılır.",
+      "bulletPoints": [
+        "Elektrik elemanları (güç kaynağı, buton, röle, PLC) ve selenoid valf bobinleri montaj öncesi AVOmetre ile test edilir.",
+        "Hidrolik yağ basıncı manometre ile, yağ sıcaklığı termometre ile, filtre tıkanıklığı kirlilik göstergesi ile izlenir.",
+        "Silindir rakorları gözle, pistonlar elle kontrol edilir; tank yağ seviyesi ve boru bağlantı sızıntıları giderilir.",
+        "Hidrolik ve elektrohidrolik devrelerin bilgisayar çizim ve simülasyonunda aynı yazılım kullanılır.",
+        "Fiziksel kurulumda iş eldiveni ve koruyucu iş gözlüğü takılır; önce hidrolik güç devresi, sonra 1,5 mm² NYAF kablolarla elektrik kumanda devresi kurulur."
+      ],
+      "examTip": "Ölçü aleti eşleştirmelerini karıştırma: Selenoid bobin ve elektrik eleman testi = AVOmetre; hidrolik yağ basıncı = Manometre; yağ sıcaklığı = Termometre!",
+      "commonMistakes": [
+        "Hidrolik yağ basıncını AVOmetre veya voltmetre ile ölçmeye çalışmak (basınç manometre ile ölçülür).",
+        "Kirlilik göstergesi uyarı verirken veya rakordan yağ sızarken yüksek basınç altında denemeye devam etmek."
+      ],
+      "realWorldExample": "Atölyede kurulan elektrohidrolik devrede S1 butonuna basıldığı hâlde silindir hareket etmediğinde teknisyen önce güç ünitesini kapatıp AVOmetre ile Y1 selenoid bobin direncini ölçer ve açık devre (yanık bobin) arızasını saniyeler içinde tespit eder.",
+      "textDiagram": "+----------------------------------------------------------+\n|      ELEKTROHİDROLİK KURULUM ÖNCESİ KONTROL LİSTESİ      |\n+----------------------------------------------------------+\n|  [ELEKTRİK - AVOmetre]       | [HİDROLİK - Göz/Gösterge] |\n|  • 24V DC Güç Kaynağı        | • Tank yağ seviyesi       |\n|  • Buton, Röle, PLC uçları   | • Dönüş filtresi kirlilik |\n|  • Selenoid bobin sağlamlığı | • Boru/rakor sızıntıları  |\n|  • 1,5 mm² NYAF kablolar     | • Manometre basınç ayarı  |\n+----------------------------------------------------------+\n|  KKD: İş Eldiveni + Koruyucu İş Gözlüğü (Zorunlu!)       |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Tek ve Çift Etkili Silindirlerle VE/VEYA Mantığı ve Açık Merkez Motor Kontrolü",
+      "coreIdea": "Elektrohidrolikte VE (seri buton) ve VEYA (paralel buton) mantığı elektrik kumanda devresinde kurulur; 4/2 valf çift etkili silindiri ileri-geri sürerken, 4/3 açık merkez valf hidrolik motoru iki yönde döndürüp orta konumda durdurur.",
+      "detailedExplanation": "Elektrohidrolik uygulamalarda elektrik kumanda devresi hidrolik güç devresine tam esneklik kazandırır. Tek etkili hidrolik silindir kontrolünde S butonuna basıldığında K rölesi Y selenoid bobinini enerjilendirir, 3/2 selenoid valf konum değiştirerek basınçlı yağı silindire gönderir ve piston ileri hareket eder; butondan el çekilince bobin enerjisiz kalır, silindir içindeki yay pistonu geri iter ve yağ valfin A-T uçlarından tanka boşalır. 'VE' mantığıyla kontrolde S1 ve S2 start butonları elektrik devresinde SERİ bağlanır; ikisine birden basılmadıkça K rölesi ve Y bobini enerjilenmez (pres çift el güvenliği). 'VEYA' mantığıyla kontrolde ise S1 ve S2 PARALEL bağlanır; herhangi birine veya ikisine birden basıldığında devre çalışır, yalnızca ikisine de basılmadığında durur. Çift etkili hidrolik silindirin 4/2 yay dönüşlü selenoid valfle kontrolünde S butonuna basılınca Y bobini konum değiştirip P-A üzerinden pistonu ileri iter (ön yağ B-T'den tanka döner); el çekilince yayla dönen valf P-B üzerinden pistonu geri iter (arka yağ A-T'den tanka döner). Çift yönlü hidrolik motorun 4/3 açık merkez selenoid valfle kontrolünde ise S1 -> K1 -> Y1 motoru ileri döndürür (yağ B-T'den tanka), S2 -> K2 -> Y2 motoru geri döndürür (yağ A-T'den tanka); her iki butondan el çekildiğinde valf orta açık merkez konumuna döner, pompadan gelen yağ P-T yolundan doğrudan tanka aktığı için motora ulaşmaz ve motor güvenle durur.",
+      "bulletPoints": [
+        "Tek etkili hidrolik silindirde yağ basıncı kesilince iç yay pistonu geri iter ve yağ valfin A-T yolundan tanka döner.",
+        "VE mantığında S1-S2 seri (ikisine birlikte basılmalı), VEYA mantığında S1-S2 paralel (birine basmak yeterli) bağlanır.",
+        "4/2 yay dönüşlü valfte buton bırakılınca P-B basınç hattı pistonu geri iter, arka odacıktaki yağ A-T'den tanka boşalır.",
+        "4/3 açık merkez valfle hidrolik motor kontrolünde S1 ileri (Y1), S2 geri (Y2) döndürür; serbest bırakınca P-T açık olduğu için motor durur.",
+        "Açık merkez valf motor dururken pompanın boşa yüksek basınç üretip yağı ısıtmasını engeller."
+      ],
+      "examTip": "4/2 valfte buton bırakılınca tanka dönen yağ 'A ve T' uçlarından, 4/3 açık merkez valfte buton bırakılınca pompadan gelen yağ 'P ve T' uçlarından tanka döner — bu iki port yolunu ezberle!",
+      "commonMistakes": [
+        "4/3 açık merkez valfte S1 butonundan el çekildiğinde yağın emniyet valfinden taşarak tanka döndüğünü sanmak (doğrudan valfin P-T açık merkez yolundan döner).",
+        "Tek etkili hidrolik silindirin geri dönüşü için ikinci bir yağ basınç hattı gerektiğini düşünmek (içindeki yay geri döndürür)."
+      ],
+      "realWorldExample": "Bir mermer kesme tezgâhının besleme tamburunu çeviren hidrolik motor, 4/3 açık merkez selenoid valfle kumanda edilir; operatör ileri (S1) veya geri (S2) butonunu bıraktığında motor anında durur ve yağ P-T üzerinden basınçsız olarak tanka dönerek enerji tasarrufu sağlar.",
+      "textDiagram": "4/3 AÇIK MERKEZ VALF İLE HİDROLİK MOTOR KONTROLÜ\n\n  [S1 Basılı] -> K1 -> Y1 Enerjili -> P->A, B->T  => Motor İLERİ\n  [S2 Basılı] -> K2 -> Y2 Enerjili -> P->B, A->T  => Motor GERİ\n  [Boşta    ] -> Y1=0, Y2=0        -> P->T (Açık) => Motor DURUR\n                                     (Pompa yağı tanka serbest döner)"
+    },
+    {
+      "heading": "Çok Silindirli Sıralı Çalışma, Sensörlü-Mühürlemeli Devreler ve PLC Kontrolü",
+      "coreIdea": "A+ A- B+ B- C+ C- veya sıkıştırma-bükme gibi çok silindirli elektrohidrolik otomasyonlarda sensör geri bildirimi, röle mühürlemesi veya PLC programı ile tam otomatik ve güvenli çevrimler kurulur.",
+      "detailedExplanation": "Endüstriyel hidrolik tezgâhlarda tek bir silindir yerine birden fazla silindirin belirli bir teknolojik sırayla ve yüksek tekrarlanabilirlikle çalışması gerekir. Örneğin üç adet çift etkili hidrolik silindirin sırasıyla A+ A- B+ B- C+ C- çalıştığı bir otomasyonda veya bir metal parçayı önce 1.0 silindiriyle sıkıştıran, ardından 2.0 silindiriyle büken pres istasyonunda sensörler (A1, B1) ve röle mühürleme devreleri kullanılır. Metal parça sıkıştırma ve bükme uygulamasında S1 start butonuna basıldığında K1 rölesi mühürlenerek 1.0 silindirini ileri gönderip parçayı sıkıştırır; 1.0 silindiri ileri sonuna ulaştığında birinci sensör parçanın sıkıştığını algılayıp K2 rölesini enerjilendirir ve 2.0 bükme silindirini harekete geçirir. İkinci sensör B1 noktasında bükme işleminin bittiğini algıladığında K3 rölesini enerjilendirir; K3 rölesi mühürleme hattındaki normalde kapalı (NC) kontağını açarak mühürlemeyi sıfırlar (resetler), enerjisi kesilen röleler ve yay dönüşlü 4/2 selenoid valfler başlangıç konumuna dönerek her iki silindiri otomatik geri çeker. Karmaşık çok silindirli devrelerde onlarca röle ve kablo yerine PLC kullanılır: Elektrik kumanda devresinin kontrol mantığını içeren yazılım (program) bilgisayarda hazırlanıp PLC belleğine yüklenir; butonlar, stop anahtarı ve sensörler PLC girişlerine, hidrolik selenoid bobinleri ise PLC çıkışlarına bağlanarak arıza riski azalır ve çalışma sırası tek bir program güncellemesiyle kolayca değiştirilebilir.",
+      "bulletPoints": [
+        "Çok silindirli elektrohidrolik sıralı çalışmada (A+ A- B+ B- C+ C-) konum geri bildirimi sınır anahtarı veya sensörlerle alınır.",
+        "Sıkıştırma-bükme devresinde B1 sensörü K3 rölesini çeker, K3'ün NC kontağı mühürlemeyi açıp iki silindiri otomatik geri döndürür.",
+        "PLC kontrolünde elektrik kumanda devresinin mantığını içeren yazılım (program) PLC'ye yüklenir.",
+        "Tüm otomatik elektrohidrolik çevrimlerde devreyi herhangi bir anda acilen durdurmak için NC stop butonu yer alır.",
+        "PLC kullanımı röle ve kablo karmaşasını azaltır, bakım ve senaryo değişimini hızlandırır."
+      ],
+      "examTip": "Sıralı otomatik çevrimlerde 'PLC'ye elektrik devresinin PROGRAMI (yazılımı) yüklenir' ve mühürlemeyi kesip silindirleri geri döndüren elemanın 'son sensörün enerjilendirdiği rölenin NC kontağı' olduğunu iyi kavra.",
+      "commonMistakes": [
+        "PLC'nin hidrolik yağı doğrudan kendi içinden geçirerek silindiri sürdüğünü sanmak (PLC yalnız 24 V DC elektrik sinyaliyle selenoid valf bobinini sürer).",
+        "Otomatik çevrimli mühürleme devresinde acil durdurma (stop) butonunu normalde açık (NO) paralel bağlamak (stop daima NC ve seri bağlanır)."
+      ],
+      "realWorldExample": "Bir otomotiv yan sanayi sac bükme presinde tek etkili tutucu ve çift etkili bükme hidrolik silindirleri tek bir 24 V DC PLC ile kontrol edilir; kalıp değiştiğinde panoda tek kablo sökülmeden PLC yazılımındaki zaman ve sıralama parametreleri güncellenir.",
+      "textDiagram": "SIKIŞTIRMA VE BÜKME OTOMATİK ÇEVRİM AKIŞI (PLC / RÖLE)\n\n  [S1 Start] ──> [K1 Mühürle] ──> [1.0 Sıkıştır (A+)]\n                                          │\n                                    (A1 Sensörü)\n                                          v\n  [Stop (NC)] ─> Acil Dur         [K2 -> 2.0 Bük (B+)]\n                                          │\n                                    (B1 Sensörü)\n                                          v\n                    [K3 Çeker -> K3(NC) Mühürlemeyi Açar]\n                                          │\n                                          v\n                   [Y1 & Y2 Kesilir -> 1.0 & 2.0 Geri Döner]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Elektrohidrolik Sistem",
+      "definition": "Hidrolik iş elemanlarının basınçlı madensel yağ ile çalışırken kumanda işlemlerinin 24 V DC elektrik devreleri, sensörler, röleler ve PLC ile yönetildiği otomasyon sistemi."
+    },
+    {
+      "term": "Oransal Yön Kontrol Valfi",
+      "definition": "Bobinine uygulanan elektrik giriş sinyalinin büyüklüğüyle orantılı olarak akışkan debisini kademesiz ayarlayıp silindir hızı ve piston pozisyonunu hassas biçimde kontrol eden valf."
+    },
+    {
+      "term": "Oransal Basınç Kontrol Valfi",
+      "definition": "Oransal sürücüden gelen elektrik giriş sinyaliyle orantılı olarak hidrolik sistem basıncını kademesiz biçimde düzenleyen valf."
+    },
+    {
+      "term": "4/3 Açık Merkez Valf",
+      "definition": "Dört yollu üç konumlu olup normal (orta) konumundayken pompa (P) ile tank (T) arasında serbest yağ dolaşımına izin veren yön kontrol valfi."
+    },
+    {
+      "term": "4/3 Kapalı Merkez Valf",
+      "definition": "Dört yollu üç konumlu olup normal (orta) konumundayken basınçlı yağ yolunu (P, T, A, B) tamamen kapatarak iş elemanını konumunda kilitleyen valf."
+    },
+    {
+      "term": "Oransal Valf Sürücüsü",
+      "definition": "Kumanda kolu (joystick) veya PLC'den aldığı düşük seviyeli kontrol sinyalini, oransal valf sürgüsünü hassas biçimde hareket ettirecek bobin akımına dönüştüren elektronik sürücü kartı."
+    },
+    {
+      "term": "Mühürleme Devresi",
+      "definition": "Start butonundan el çekildikten sonra rölenin kendi açık kontağı üzerinden enerjili kalmasını sağlayan ve stop butonu ya da son konum rölesinin kapalı kontağıyla kesilen elektrik kumanda bağlantısı."
+    },
+    {
+      "term": "Hidrolik Motor",
+      "definition": "Basınçlı hidrolik yağın enerjisini yüksek torklu dairesel dönme hareketine dönüştüren dişli, kanatlı veya pistonlu iş elemanı."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "4/3 açık merkez valf ile 4/3 kapalı merkez valfin normal (orta) konumdaki farkı nedir?",
+      "back": "Açık merkez valf normal konumda P ve T yolunu açık bırakarak pompa yağının tanka serbest dönmesini sağlar; kapalı merkez valf ise basınçlı yağ yolunu tamamen kapatır.",
+      "hint": "Açık = P->T serbest dolaşım; Kapalı = tüm yollar kapalı.",
+      "tag": "4/3 Valfler"
+    },
+    {
+      "front": "Elektrohidrolik oransal yön kontrol valfi ne işe yarar ve hangi elemanla sürülür?",
+      "back": "Bobinine uygulanan elektrik sinyaliyle orantılı olarak yağ debisini değiştirip silindir hızını ve piston pozisyonunu hassasça kontrol eder; oransal valf sürücüsü (ve joystick/PLC) ile sürülür.",
+      "hint": "Kademesiz hassas hız ve pozisyon kontrolü.",
+      "tag": "Oransal Valfler"
+    },
+    {
+      "front": "Elektrohidrolik sistemde sabit tesislerde ve hareketli sistemlerde hangi boru/hortum tipleri kullanılır?",
+      "back": "Sabit hidrolik sistemlerde çelik boru ve bağlantı elemanları; hareketli iş makinelerinde esnek hidrolik hortum ve bağlantı elemanları kullanılır.",
+      "hint": "Sabit = Çelik boru | Hareketli = Esnek hortum.",
+      "tag": "Eleman Seçimi"
+    },
+    {
+      "front": "Selenoid valfler montaj öncesi kullanıma hazırlanırken bobinleri hangi ölçü aletiyle kontrol edilir?",
+      "back": "AVOmetre (multimetre) ile bobin sağlamlığı (süreklilik/direnç) kontrol edilir.",
+      "hint": "Elektrik elemanları AVOmetre, yağ basıncı manometre ile ölçülür.",
+      "tag": "Hazırlık"
+    },
+    {
+      "front": "Hidrolik devrenin PLC ile kontrol edilebilmesi için PLC'ye ne yüklenmelidir?",
+      "back": "Elektrik kumanda devresinin kontrol mantığını içeren yazılım (program) yüklenir.",
+      "hint": "PLC hafızasında saklanan kontrol algoritması.",
+      "tag": "PLC"
+    },
+    {
+      "front": "Dört akış yollu iki konumlu selenoid yön kontrol valfi nasıl yazılır ve hangi silindirde kullanılır?",
+      "back": "4/2 valf şeklinde yazılır ve çift etkili hidrolik silindirlerin ileri-geri kontrolünde kullanılır.",
+      "hint": "Tek etkili silindirde 3/2, çift etkili silindirde 4/2 veya 4/3 kullanılır.",
+      "tag": "Valf Adlandırma"
+    },
+    {
+      "front": "Elektrohidrolik kumanda devresinde buton ve röle seçiminde hangi iki elektriksel değer mutlaka bobinle uyumlu olmalıdır?",
+      "back": "Çalışma gerilimi (standart 24 V DC) ve buton/röle kontak akım değeri (selenoid bobininin çektiği akımdan küçük olmamalıdır).",
+      "hint": "Gerilim (24 V DC) ve kontak akımı.",
+      "tag": "Eleman Seçimi"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Elektrohidrolik sistemin güç devresinde akışkan olarak madensel yağ kullanılır.",
+      "isTrue": true,
+      "explanation": "Elektrohidrolik sistemde kumanda devresi elektrik (24 V DC), güç devresi ise basınçlı madensel yağ ile çalışır."
+    },
+    {
+      "statement": "Elektrohidrolik devrede rölenin kontak akım değeri, sürdüğü selenoid bobininin çektiği akıma uygun olmalıdır.",
+      "isTrue": true,
+      "explanation": "Kontak akım kapasitesi selenoid bobininin akımından düşük olursa röle kontakları ark yaparak aşınır ve yapışır."
+    },
+    {
+      "statement": "Hidrolik devre kurulurken sabit sistemlerde esnek hortum, hareketli sistemlerde ise çelik boru kullanılır.",
+      "isTrue": false,
+      "explanation": "Tam tersidir: Sabit hidrolik sistemlerde çelik boru, hareketli sistemlerde ise esnek hidrolik hortum kullanılır."
+    },
+    {
+      "statement": "Elektrohidrolik sistemde kullanılan yön kontrol valfleri yalnızca tek bobinli olarak üretilir.",
+      "isTrue": false,
+      "explanation": "Elektrohidrolik yön kontrol valfleri devrenin ihtiyacına göre hem tek bobinli hem de çift bobinli olarak üretilir."
+    },
+    {
+      "statement": "4/3 açık merkez valf, normal (orta) konumundayken pompa ile yağ tankı arasında serbest yağ dolaşımına izin verir.",
+      "isTrue": true,
+      "explanation": "Açık merkezli 4/3 valfte orta konumda P ve T portları birbirine bağlı olduğundan pompa yağı basınçsız olarak tanka döner."
+    },
+    {
+      "statement": "Elektrohidrolik devrede 'VE' mantığı kurmak için iki start butonu elektrik kumanda devresinde birbirine seri bağlanır.",
+      "isTrue": true,
+      "explanation": "S1 ve S2 butonları seri bağlandığında ancak ikisine aynı anda basılırsa K rölesi ve Y selenoid bobini enerjilenir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Dört akış yollu ve iki konumlu selenoid yön kontrol valfi standart olarak ____ şeklinde yazılır.",
+      "answer": "4/2",
+      "acceptableAnswers": ["4/2", "4/2 valf"],
+      "hint": "Önce yol sayısı, sonra konum sayısı yazılır.",
+      "explanation": "Valf kodlamasında ilk sayı akış yolu (4), ikinci sayı konum sayısıdır (2) -> 4/2."
+    },
+    {
+      "prompt": "Elektrohidrolik selenoid valfler kullanıma hazırlanırken bobinlerinin elektriksel sağlamlığı ____ ile kontrol edilmelidir.",
+      "answer": "AVOmetre",
+      "acceptableAnswers": ["AVOmetre", "avometre", "multimetre", "ohmmetre"],
+      "hint": "Akım, voltaj ve direnç ölçen çok amaçlı ölçü aleti.",
+      "explanation": "Selenoid bobinlerin kopuk veya kısa devre kontrolü montaj öncesi AVOmetre ile yapılır."
+    },
+    {
+      "prompt": "Girişine verilen yağ basıncı kesilince içindeki yay ile pistona geri yönde baskı yaparak yağı tanka boşaltan eleman ____ hidrolik silindirdir.",
+      "answer": "tek etkili",
+      "acceptableAnswers": ["tek etkili", "Tek etkili"],
+      "hint": "3/2 valf ile sürülen yay geri dönüşlü silindir.",
+      "explanation": "Tek etkili hidrolik silindir ileri hareketini yağ basıncıyla, geri dönüşünü ise içindeki yayla gerçekleştirir."
+    },
+    {
+      "prompt": "Elektrohidrolik devrenin otomatik kontrolünde kullanılan PLC'nin hafızasına elektrik kumanda devresinin ____ yüklenir.",
+      "answer": "programı",
+      "acceptableAnswers": ["programı", "yazılımı", "program", "yazılım"],
+      "hint": "Bilgisayarda hazırlanıp PLC'ye aktarılan komutlar bütünü.",
+      "explanation": "PLC, hafızasına yüklenen programa göre giriş verilerini işleyip selenoid valflere çıkış verir."
+    },
+    {
+      "prompt": "4/3 kapalı merkez valf, ____ konumundayken basınçlı yağ yolu tamamen kapalıdır.",
+      "answer": "normal",
+      "acceptableAnswers": ["normal", "orta", "nötr", "Normal", "Orta"],
+      "hint": "Her iki bobin de enerjisizken valfin bulunduğu merkez konum.",
+      "explanation": "4/3 kapalı merkez valf bobinleri enerjisizken normal (orta) konumda kalır ve P-T-A-B yollarını kapatır."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "Manometre", "right": "Hidrolik yağ basıncını bar/psi olarak gösteren ölçü aleti", "hint": "Güç ünitesi göstergesi" },
+    { "left": "AVOmetre", "right": "Güç kaynağı 24 V DC çıkışı ve selenoid bobin testi", "hint": "Elektrik ölçümü" },
+    { "left": "Hidrolik Motor", "right": "Basınçlı yağ ile dairesel dönme hareketi üretir", "hint": "Dişli/kanatlı/pistonlu" },
+    { "left": "Oransal Yön Valfi", "right": "Elektrik sinyaliyle orantılı hız ve pozisyon kontrolü", "hint": "Oransal sürücü ile" },
+    { "left": "4/3 Açık Merkez Valf", "right": "Normal konumda P -> T yağ dolaşımına izin verir", "hint": "Motor durdurmada pompa rahatlar" },
+    { "left": "Buton", "right": "Manuel (elle) kumandalı elektrik kumanda elemanı", "hint": "Start / Stop" }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi hidrolik sistemdeki yağ basıncını gösteren ölçü aletidir?",
+      "options": ["AVOmetre", "Ampermetre", "Manometre", "Termometre"],
+      "correctIndex": 2,
+      "explanation": "Hidrolik ve pnömatik sistemlerde akışkan basıncı manometre ile ölçülür; termometre yağ sıcaklığını, AVOmetre elektriksel büyüklükleri ölçer."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi basınçlı hidrolik yağ ile çalışarak dairesel mekanik hareket üreten iş elemanıdır?",
+      "options": ["Hidrolik motor", "Hidrolik pompa", "Selenoid bobin", "Hidrolik silindir"],
+      "correctIndex": 0,
+      "explanation": "Hidrolik silindir doğrusal hareket, hidrolik motor ise dairesel dönme hareketi üreten iş elemanıdır; pompa mekanik enerjiyi hidrolik enerjiye çevirir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi elektrohidrolik devrede manuel (elle) kumandalı elektrik kumanda elemanıdır?",
+      "options": ["Basınç şalteri", "Buton", "Röle", "Sınır anahtarı"],
+      "correctIndex": 1,
+      "explanation": "Buton ve anahtarlar operatör tarafından elle kumanda edilir; basınç şalteri basınçla, röle bobin enerjisiyle, sınır anahtarı ise pistonun mekanik temasıyla çalışır."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi bobinine uygulanan elektrik sinyaliyle orantılı olarak debiyi değiştirip silindirin hassas pozisyon kontrolünü yapan elemandır?",
+      "options": ["3/2 valf", "Emniyet valfi", "Çek valf", "Oransal yön kontrol valfi"],
+      "correctIndex": 3,
+      "explanation": "Elektrohidrolik oransal yön kontrol valfleri elektrik giriş sinyaliyle orantılı debi ayarı yaparak hassas hız ve piston pozisyon kontrolü sağlar."
+    },
+    {
+      "question": "Aşağıdaki devre elemanlarından hangisi doğrudan hidrolik güç ünitesinin içinde yer alır?",
+      "options": ["Elektrik motoru", "PLC", "Hidrolik silindir", "Akış kontrol valfi"],
+      "correctIndex": 0,
+      "explanation": "Hidrolik güç ünitesi içinde yağ tankı, elektrik motoru, yağ pompası, emiş-dönüş filtreleri, emniyet valfi, çek valf, manometre ve termometre bulunur."
+    },
+    {
+      "question": "4/3 açık merkez selenoid valf ile kumanda edilen bir hidrolik motor devresinde S1 butonundan el çekilip valf orta konumuna döndüğünde pompadan gelen yağ hangi yolu izler?",
+      "options": [
+        "A ve B uçlarından motora girerek hızı artırır",
+        "Açık merkez valfin P ve T uçlarından doğrudan yağ tankına döner",
+        "L sızıntı hattından dışarı atılır",
+        "Emniyet valfi patlayarak yağ boşalır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Açık merkezli 4/3 valfte her iki bobin enerjisiz kaldığında valf orta konuma geçer ve P-T hattı açıldığı için pompa yağı doğrudan tanka döner, motor durur."
+    },
+    {
+      "question": "Metal parçayı 1.0 silindiriyle sıkıştırıp 2.0 silindiriyle büken mühürlemeli elektrohidrolik devrede B1 sensörü bükme bittiğini algıladığında K3 rölesi hangi işlemi yapar?",
+      "options": [
+        "Hidrolik pompayı ters yönde döndürür",
+        "Mühürleme hattındaki normalde kapalı (NC) kontağını açarak mühürlemeyi sıfırlar ve her iki silindiri geri döndürür",
+        "Güç kaynağını 220 V AC'ye yükseltir",
+        "Start butonunu mekanik olarak kilitler"
+      ],
+      "correctIndex": 1,
+      "explanation": "B1 sensörü K3 rölesini enerjilendirir; K3'ün mühürleme devresindeki NC kontağı açılınca K1, K2 ve selenoid bobinlerin enerjisi kesilir, yay dönüşlü valfler iki silindiri başlangıca geri çeker."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Metal parçayı önce 1.0 silindiriyle sıkıştıran, sonra 2.0 silindiriyle büküp başlangıca dönen otomatik elektrohidrolik çevrimi doğru sıraya diziniz.",
+      "items": [
+        "S1 start butonuna basılır; K1 rölesi mühürlenir ve Y1 selenoidi 1.0 silindirini ileri hareket ettirerek parçayı sıkıştırır.",
+        "1.0 silindiri sıkıştırma sonuna ulaşınca birinci sensör algılama yaparak K2 rölesini enerjilendirir.",
+        "K2 rölesi Y2 selenoidini enerjilendirerek 2.0 bükme silindirini ileri hareket ettirir.",
+        "2.0 silindiri B1 noktasında bükmeyi tamamlayınca ikinci sensör K3 rölesini enerjilendirir.",
+        "K3 rölesinin mühürleme devresindeki NC kontağı açılarak tüm bobinlerin enerjisini keser ve iki silindir geri döner."
+      ],
+      "explanation": "Sıkıştırma (A+) -> Sensör 1 -> Bükme (B+) -> Sensör 2 (B1) -> K3(NC) ile reset -> Her iki silindirin geri dönüşü."
+    },
+    {
+      "prompt": "Bir elektrohidrolik devrenin eleman kontrolünden çalıştırmaya kadar kurulum adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Devreyi simülasyon yazılımında elektrik kumanda ve hidrolik güç devresi olarak çizip sanal doğrula.",
+        "İş eldiveni ve koruyucu gözlüğü tak; AVOmetre ile 24 V DC güç kaynağını, buton/röleleri ve selenoid bobinlerini test et.",
+        "Tank yağ seviyesini, filtre kirlilik göstergesini ve hortum-rakor basınç uygunluğunu kontrol et.",
+        "Önce hidrolik güç devresi hortumlarını, ardından 1,5 mm² NYAF kablolarla elektrik kumanda devresini bağla.",
+        "Öğretmen gözetiminde güç ünitesini çalıştırıp basıncı ayarla ve kumanda butonlarıyla çalışmayı test et."
+      ],
+      "explanation": "Simülasyon -> KKD ve AVOmetre/hidrolik kontrolü -> Hidrolik montaj -> Elektrik bağlantısı -> Kontrollü enerjilendirme."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Hidrolik Motorda Boşta Beklerken Aşırı Yağ Isınması",
+      "scenario": "Bir konveyör tahrikinde çift yönlü hidrolik motor, 4/3 kapalı merkez selenoid valfle sürülmektedir. Motor sık sık durup beklerken hidrolik güç ünitesi sürekli çalışmakta, yağ sıcaklığı hızla 70 °C'ye yükselmekte ve emniyet valfinden sürekli tıslama sesi gelmektedir.",
+      "question": "Bu aşırı ısınma ve enerji kaybının nedeni ile en doğru valf değişikliği aşağıdakilerden hangisidir?",
+      "options": [
+        "4/3 kapalı merkez valf orta konumda P yolunu tıkadığı için pompa yağı sürekli yüksek basınçta emniyet valfinden taşmaktadır; motorun yük kilitlemesi gerekmiyorsa 4/3 açık merkez valf kullanılarak orta konumda yağın P-T'den basınçsız tanka dönmesi sağlanmalıdır.",
+        "Emniyet valfi tamamen sökülüp yerine kör tapa takılmalıdır.",
+        "Selenoid bobin gerilimi 24 V DC'den 48 V DC'ye çıkarılmalıdır.",
+        "Hidrolik motor yerine tek etkili pnömatik silindir bağlanmalıdır."
+      ],
+      "correctIndex": 0,
+      "explanation": "Kapalı merkez valfte orta konumda P yolu kapalı olduğundan pompa bastığı tüm yağı yüksek basınçta emniyet valfinden geçirip ısıya dönüştürür. Açık merkezli 4/3 valf orta konumda P-T yolunu açarak pompayı yüksüz döndürür ve ısınmayı önler."
+    },
+    {
+      "title": "Ağır Pres Tezgâhında Röle Kontaklarının Yapışması",
+      "scenario": "Bir elektrohidrolik sac presinde S1 start butonuna basıldığında K1 rölesi üzerinden 24 V DC, 2,5 A çeken büyük bir hidrolik selenoid bobini sürülmektedir. Birkaç gün sonra K1 rölesinin kontağının yapışık kaldığı ve butondan el çekilmesine rağmen presin geri dönmediği tespit edilmiştir. İncelemede panoya 1 A kontak kapasiteli minyatür bir röle takıldığı anlaşılmıştır.",
+      "question": "Elektrohidrolik eleman seçim kurallarına göre bu tehlikeli arızanın nedeni ve kalıcı çözümü nedir?",
+      "options": [
+        "Hidrolik yağ viskozitesi yüksek olduğu için röle yapışmıştır.",
+        "Rölenin 1 A kontak akım değeri 2,5 A'lik selenoid bobin akımının altında kaldığından kontaklar arkla kaynamıştır; kontak akımı bobin akımının üzerinde (ör. ≥ 5 A) 24 V DC röle seçilmeli ve acil stop devresi kontrol edilmelidir.",
+        "Selenoid bobin gerilimi 12 V DC'ye düşürülmelidir.",
+        "Kablo kesiti 1,5 mm² yerine 0,25 mm² yapılmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Eleman seçim kurallarına göre buton, anahtar ve rölelerin kontak akım değerleri sürdükleri selenoid bobininin çektiği akıma uygun (yeterli güvenlik payıyla daha büyük) olmalıdır."
+    }
+  ]
+}

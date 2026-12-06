@@ -1,0 +1,372 @@
+{
+  "id": "12-elektrik-elektronik-ileri-mikrodenetleyici-uygulamalari-u1",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "İleri Mikrodenetleyici Uygulamaları",
+  "subjectSlug": "ileri-mikrodenetleyici-uygulamalari",
+  "branches": [
+    "otomasyon-sistemleri",
+    "savunma-elektronik",
+    "haberlesme-sistemleri"
+  ],
+  "unitNumber": 1,
+  "title": "Mikrodenetleyici ile Dijital Uygulamalar",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "İleri Mikrodenetleyici Uygulamaları 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/İLERİ MİKRODENETLEYİCİ UYGULAMALARI_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "16-137",
+    "chapter": "1. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Mikrodenetleyici Platformları (PIC, Arduino, ARM32) ve Dijital Çıkışlar",
+      "coreIdea": "Mikrodenetleyiciler (PIC, Arduino/AVR, ARM Cortex-M) dijital giriş-çıkış (GPIO) portları üzerinden LED animasyonları, şerit RGB LED'ler, kayan yazı ve havada yazı (POV) devrelerini sürer.",
+      "detailedExplanation": "İleri mikrodenetleyici uygulamalarında tek yongalı PIC serisi, açık kaynaklı Arduino (ATmega328P/2560) ve yüksek performanslı 32-bit ARM Cortex-M (ARM32) kontrol kartları yaygın olarak kullanılır. Dijital çıkış (GPIO Output) uygulamalarında her pin lojik 1 (+5 V veya +3,3 V) ya da lojik 0 (0 V) üreterek akım sınırlama dirençleri (genelde 220-330 Ω) üzerinden LED'leri sürer. Çok sayıda LED kontrolü gerektiren LED animasyon, ay-yıldız, kayan yazı (dot-matrix LED matris + 74HC595 kaydırmalı yazmaç veya MAX7219 sürücü) ve şerit RGB LED devrelerinde yüksek akım ihtiyacı nedeniyle mikrodenetleyici pinleri doğrudan yükü beslemez; araya ULN2003/ULN2803 Darlington sürücü entegreleri veya N-kanal MOSFET/transistörler konur. Havada yazı (POV - Persistence of Vision) devresinde ise tek sütunluk LED dizisi DC motorla hızlı döndürülüp zamanlamalı yanıp sönmeyle insan gözünün görme kalıcılığı sayesinde havada sabit yazı görüntüsü oluşturulur.",
+      "bulletPoints": [
+        "GPIO çıkış pinleri doğrudan en fazla ~20-40 mA verebilir; yüksek akımlı şerit LED ve röleler MOSFET/ULN2003 ile sürülür.",
+        "74HC595 kaydırmalı yazmaç (shift register) yalnızca 3 dijital pinle 8 veya daha fazla çıkışı seri olarak kontrol etmeyi sağlar.",
+        "Havada yazı (POV) devreleri gözün görme kalıcılığı (Persistence of Vision) ilkesiyle senkron tarama yapar.",
+        "ARM32 (Cortex-M) mikrodenetleyiciler 32-bit veri yolu, yüksek saat frekansı ve gelişmiş çevre birimleri sunar.",
+        "Trafik lambası ve dijital saat uygulamalarında kesme (Interrupt) ve donanım zamanlayıcıları (Timer) hassas zamanlama sağlar."
+      ],
+      "examTip": "Çok sayıda LED/matris sürerken pin tasarrufu için '74HC595 kaydırmalı yazmaç' kullanıldığını ve yüksek akımlı yüklerde MOSFET/ULN2003 sürücü katı gerektiğini unutma!",
+      "commonMistakes": [
+        "12 V şerit RGB LED'i doğrudan Arduino dijital çıkış pinine bağlayıp pini yakmak.",
+        "LED'lere seri akım sınırlama direnci (220-330 Ω) bağlamadan 5 V çıkışa bağlamak."
+      ],
+      "realWorldExample": "8×32 LED matrisli kayan yazı panosu devresinde mikrodenetleyici, yalnızca 3 SPI/veri pini üzerinden 4 adet 74HC595 veya MAX7219 entegresine seri veri göndererek yüzlerce LED'i tarar.",
+      "textDiagram": "  [MCU (3 Pin)] --(DATA/CLK/LATCH)--> [74HC595] -> [8x LED / Matris]\n  [MCU PWM]     --(Gate)--> [MOSFET] ------------> [12V RGB Serit]"
+    },
+    {
+      "heading": "Paralel, Seri (I2C) ve Grafik LCD Ekran Uygulamaları",
+      "coreIdea": "Mikrodenetleyiciler bilgi görüntülemek için 4-bit/8-bit paralel bağlantılı karakter LCD (2×16), 2 telli I2C seri LCD veya piksel tabanlı Grafik LCD (GLCD/Nokia 5110) kullanır.",
+      "detailedExplanation": "Dijital sistemlerde kullanıcıya metin, saat ve sensör verisi göstermek için en yaygın kullanılan modül HD44780 tabanlı karakter LCD'lerdir (2×16 veya 4×20). Paralel İletişimli LCD bağlantısında 8-bit modda D0-D7 veri pinleri kullanılırken, pin tasarrufu sağlayan 4-bit modda yalnızca D4-D7 veri pinleri ile RS (Komut/Veri seçimi), EN (Etkinleştirme) ve RW (Okuma/Yazma - genelde GND) pinleri bağlanır; kontrast ayarı için VEE (VO) pinine 10 kΩ potansiyometre bağlanır. Seri İletişimli (I2C) LCD modüllerinde ise LCD arkasına takılan PCF8574 I2C dönüştürücü kartı sayesinde ekran yalnızca 2 veri hattı (SDA ve SCL) + VCC/GND ile sürülür. Grafik LCD (128×64 GLCD veya Nokia 5110 SPI LCD) uygulamalarında ise karakterlerin yanında özel logolar, grafikler ve dalga şekilleri piksel bazında çizilebilir.",
+      "bulletPoints": [
+        "Paralel 2×16 LCD'de 4-bit mod seçilerek 4 veri pini (D4-D7) + RS ve EN olmak üzere 6 pinle çalışma sağlanır.",
+        "LCD kontrastı (yazıların görünürlüğü) VO pinine bağlı 10 kΩ trimpot/potansiyometre ile ayarlanır.",
+        "I2C seri LCD modülü yalnızca SDA (veri) ve SCL (saat) olmak üzere 2 iletişim pini kullanır.",
+        "RS = 0 iken LCD'ye komut (ekranı temizle, imleç taşı), RS = 1 iken ekrana yazılacak karakter verisi gönderilir.",
+        "Grafik LCD'ler (GLCD / Nokia 5110) piksel adresleme sayesinde şekil ve grafik çizebilir."
+      ],
+      "examTip": "I2C seri LCD'nin yalnızca 2 veri hattı (SDA ve SCL) kullandığını, paralel LCD'de ise kontrastın VO pinindeki 10 kΩ potansiyometreyle ayarlandığını kesinlikle bil!",
+      "commonMistakes": [
+        "Paralel LCD'de her şeyi doğru bağlayıp VO kontrast pinini boşta bırakarak ekranda hiç yazı görememek.",
+        "I2C LCD'de yanlış I2C adresini (ör. 0x27 yerine 0x3F) kullanıp ekranı çalıştıramamak."
+      ],
+      "realWorldExample": "Dijital kronometre ve şifreli kilit projesinde mikrodenetleyici pinlerini tuş takımı ve röleye ayırmak için 2×16 LCD ekran I2C modülü üzerinden yalnızca SDA ve SCL pinlerine bağlanır.",
+      "textDiagram": "+--------------------+----------------------+--------------------+\n| LCD BAGLANTI TIPI  | GEREKEN VERI PINI    | KONTROL / OZELLIK  |\n+--------------------+----------------------+--------------------+\n| Paralel 8-Bit      | 8 (D0-D7) + RS, EN   | Hizli ama cok pin  |\n| Paralel 4-Bit      | 4 (D4-D7) + RS, EN   | Standart 6 pin     |\n| Seri I2C (PCF8574) | 2 (SDA, SCL)         | En az pin (Adresli)|\n+--------------------+----------------------+--------------------+"
+    },
+    {
+      "heading": "Matris Tuş Takımı (Keypad), Şifreli Kilit ve Hesap Makinesi",
+      "coreIdea": "4×4 matris tuş takımı 16 tuşu yalnızca 8 dijital pinle satır-sütun taraması yaparak okur; şifreli kilit ve hesap makinesi projelerinde giriş birimi olarak kullanılır.",
+      "detailedExplanation": "Şifreli kilit veya dijital hesap makinesi gibi çok tuşlu uygulamalarda 16 tuş için 16 ayrı giriş pini harcamak yerine 4×4 Matris Tuş Takımı (Keypad) kullanılır. Bu yapıda 4 satır (Row) ve 4 sütun (Column) iletkeni kesişir; her tuş bir satır ile bir sütunu birleştirir. Mikrodenetleyici satır pinlerini çıkış, sütun pinlerini ise dahili Pull-Up dirençli giriş olarak tanımlar (veya tam tersi). Sırayla her satıra lojik 0 (LOW) gönderip sütunları tarar; hangi sütun 0 okunursa o satır ve sütunun kesişimindeki tuşa basıldığı anlaşılır. Mekanik butonlarda basma anında oluşan kontak sıçramasını (debouncing) önlemek için yazılımda 20–50 ms bekleme veya kontrol uygulanır. Şifreli kilit devresinde girilen şifre EEPROM bellekte saklanan şifreyle karşılaştırılır; doğruysa röle üzerinden elektronik kilit açılır ve yeşil LED yanar, yanlışsa buzzer ile uyarı verilir.",
+      "bulletPoints": [
+        "4×4 matris tuş takımı 16 tuşu yalnızca 4 satır + 4 sütun = 8 mikrodenetleyici piniyle okur.",
+        "Tarama yönteminde satırlara sırayla lojik 0 verilip pull-up'lı sütunlar kontrol edilir.",
+        "Buton arkı/sıçraması (debouncing) için 20-50 ms yazılımsal gecikme eklenmelidir.",
+        "Şifreli kilitte şifrenin elektrik kesilince silinmemesi için kalıcı EEPROM bellek kullanılır.",
+        "Ses ve piyano uygulamalarında dijital pinlerden farklı frekanslarda kare dalga (tone) üretilerek buzzer/hoparlör sürülür."
+      ],
+      "examTip": "4×4 matris tuş takımının 16 tuş için 8 pin (4 satır + 4 sütun) kullandığını ve şifrelerin elektrik kesilse bile kaybolmaması için 'EEPROM' belleğe kaydedildiğini unutma!",
+      "commonMistakes": [
+        "Giriş pinlerinde Pull-Up veya Pull-Down direnci kullanmayıp pinlerin havada (floating) kalarak rastgele tuş okumasına yol açmak.",
+        "Şifreyi yalnızca RAM değişkende tutup elektrik kesilince yeni şifrenin sıfırlanmasına neden olmak."
+      ],
+      "realWorldExample": "Şifreli kilit devresinde kullanıcı '*' tuşuna basıp yeni şifresini girdiğinde mikrodenetleyici bu veriyi EEPROM'a yazar; enerji kesilip tekrar verildiğinde sistem yeni şifreyle çalışmaya devam eder.",
+      "textDiagram": "  [MCU Out: R1..R4] ---> [4x4 Matris Tus Takimi] ---> [MCU In (Pull-Up): C1..C4]\n                                |\n                        [Dogru Sifre?] --Evet--> [Role + Kilit Ac] + [EEPROM]"
+    },
+    {
+      "heading": "Sensörlü Dijital Uygulamalar ve Elektronik PLC Devresi",
+      "coreIdea": "Dijital girişlere bağlanan ses (alkış), renk algılama (TCS3200) ve endüstriyel optokuplörlü giriş/röleli çıkış katlarıyla mikrodenetleyici tabanlı Elektronik PLC devreleri tasarlanır.",
+      "detailedExplanation": "Mikrodenetleyiciler çeşitli dijital sensörlerle çevresel olayları algılayıp karar verebilir: Alkışla Yanan Lamba devresinde mikrofon modülü (veya kondansatörlü mikrofon + op-amp karşılaştırıcı) ortamdaki ses darbesini dijital darbeye çevirir; mikrodenetleyici kesme veya dijital okuma ile röle durumunu tersleyerek (toggle) lambayı yakıp söndürür. Renk Algılama devresinde (TCS230/TCS3200 sensörü) sensör üzerindeki kırmızı, yeşil, mavi (RGB) ve filtresiz fotodiyot dizileri seçilerek renk şiddeti kare dalga frekansına dönüştürülür ve mikrodenetleyici bu frekansı ölçerek nesnenin rengini belirler. Elektronik PLC Devresinde ise mikrodenetleyici endüstriyel gürültüden izole edilir: 24 V DC dijital girişler optokuplörler (ör. PC817) üzerinden mikrodenetleyiciye aktarılırken, çıkışlar yine transistör/optokuplör üzerinden 24 V rölelere veya triyaklara bağlanır; böylece merdiven diyagramı (Ladder) veya C/C++ mantığıyla sanayi otomasyon panosu kontrolü sağlanır.",
+      "bulletPoints": [
+        "Elektronik PLC devresinde girişler 24 V -> 5 V/3,3 V dönüşümü ve elektriksel yalıtım için optokuplörle izole edilir.",
+        "Optokuplör (ör. PC817) giriş ve çıkış arasında ışıkla iletişim kurarak yüksek gerilim sıçramalarının MCU'yu yakmasını önler.",
+        "TCS3200 renk sensörü algıladığı RGB ışık şiddetine orantılı frekans (kare dalga) çıkışı verir.",
+        "Alkış sensöründe yüksek ses darbesi mikrodenetleyicide durum değiştirme (toggle) tetiği oluşturur.",
+        "Dijital saat ve kronometrelerde haricî RTC (DS1302/DS3231) modülleri pil desteğiyle saati kesintisiz tutar."
+      ],
+      "examTip": "Mikrodenetleyici tabanlı Elektronik PLC devresinde endüstriyel 24 V girişlerin mikrodenetleyiciyi yakmaması için mutlaka 'Optokuplör' ile elektriksel izolasyon sağlandığını unutma!",
+      "commonMistakes": [
+        "Endüstriyel 24 V sensör sinyalini optokuplör veya gerilim bölücü olmadan doğrudan 5 V MCU pinine bağlamak.",
+        "Dijital saat devresinde pil destekli RTC (DS3231/DS1307) kullanmayıp elektrik kesilince saatin sıfırlanmasına yol açmak."
+      ],
+      "realWorldExample": "Mikrodenetleyicili Elektronik PLC kartında konveyör üzerindeki 24 V endüktif sensör sinyali PC817 optokuplör LED'ini yakar, fototransistör tarafı ise Arduino'nun 5 V dijital girişini güvenli biçimde lojik 0'a çeker.",
+      "textDiagram": "  [24V Endustriyel Sensor] -> [R] -> [Optokuplor LED | Fototransistor] -> [5V MCU]\n                                          (Elektriksel Izolasyon!)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "74HC595 (Kaydırmalı Yazmaç)",
+      "definition": "Mikrodenetleyiciden aldığı seri veriyi 8 paralel çıkışa dönüştürerek az sayıda pinle çok sayıda LED sürmeyi sağlayan entegre."
+    },
+    {
+      "term": "I2C (Inter-Integrated Circuit)",
+      "definition": "SDA (veri) ve SCL (saat) olmak üzere iki hat üzerinden LCD, RTC ve sensörlerle adresli haberleşen seri iletişim protokolü."
+    },
+    {
+      "term": "Matris Tuş Takımı (Keypad)",
+      "definition": "Satır ve sütun taraması sayesinde 16 tuşu yalnızca 8 dijital pinle okuyabilen giriş birimi."
+    },
+    {
+      "term": "Optokuplör (Optoizolatör)",
+      "definition": "İçindeki LED ve fototransistör yardımıyla iki devreyi fiziksel bağlantı olmadan ışıkla haberleştiren elektriksel yalıtım elemanı."
+    },
+    {
+      "term": "EEPROM",
+      "definition": "Elektriksel olarak silinip yazılabilen, enerji kesildiğinde dahi şifre veya ayar verilerini koruyan kalıcı bellek."
+    },
+    {
+      "term": "Debouncing (Kontak Sıçrama Önleme)",
+      "definition": "Mekanik butonlara basıldığında oluşan kısa süreli titreşimli aç-kapa darbelerinin yazılımsal veya donanımsal olarak filtrelenmesi."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "2×16 karakter LCD'yi yalnızca 2 veri piniyle (SDA, SCL) sürmek için hangi modül kullanılır?",
+      "back": "PCF8574 tabanlı I2C seri LCD dönüştürücü modülü.",
+      "hint": "SDA ve SCL hatları",
+      "tag": "LCD"
+    },
+    {
+      "front": "4×4 matris tuş takımı 16 farklı tuşu okumak için mikrodenetleyicide kaç adet dijital pin kullanır?",
+      "back": "8 adet pin (4 satır + 4 sütun).",
+      "hint": "4 + 4",
+      "tag": "Giriş"
+    },
+    {
+      "front": "Şifreli kilit devresinde kullanıcının belirlediği şifrenin elektrik kesildiğinde silinmemesi için nereye kaydedilmelidir?",
+      "back": "Mikrodenetleyicinin kalıcı EEPROM belleğine.",
+      "hint": "RAM uçucudur",
+      "tag": "Bellek"
+    },
+    {
+      "front": "Elektronik PLC devresinde 24 V endüstriyel sinyalleri 5 V mikrodenetleyiciden izole etmek için hangi eleman kullanılır?",
+      "back": "Optokuplör (optoizolatör, ör. PC817).",
+      "hint": "Işıkla yalıtım",
+      "tag": "PLC"
+    },
+    {
+      "front": "Mikrodenetleyici ile kayan yazı veya çoklu LED kontrolünde 3 pinle 8 çıkış elde etmek için hangi entegre kullanılır?",
+      "back": "74HC595 seri giriş-paralel çıkış kaydırmalı yazmaç (shift register).",
+      "hint": "Shift register",
+      "tag": "Entegre"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "I2C seri LCD modülü mikrodenetleyiciye yalnızca SDA ve SCL veri hatları ile bağlanır.",
+      "isTrue": true,
+      "explanation": "I2C arayüzü 2 telli seri haberleşme ile LCD pin sayısını 6-10'dan 2'ye düşürür."
+    },
+    {
+      "statement": "12 V şerit RGB LED'ler doğrudan mikrodenetleyicinin 5 V dijital çıkış pinlerinden beslenmelidir.",
+      "isTrue": false,
+      "explanation": "MCU pinleri düşük akımlı ve 5 V/3,3 V seviyesindedir; 12 V şerit LED'ler MOSFET veya transistör sürücü katıyla sürülmelidir."
+    },
+    {
+      "statement": "Elektronik PLC devresinde giriş sinyallerini elektriksel olarak yalıtmak için optokuplör kullanılır.",
+      "isTrue": true,
+      "explanation": "Optokuplör yüksek gerilim ve endüstriyel gürültünün mikrodenetleyiciye geçmesini engeller."
+    },
+    {
+      "statement": "4×4 matris tuş takımında 16 tuşun her biri için mikrodenetleyicide 16 ayrı giriş pini kullanmak zorunludur.",
+      "isTrue": false,
+      "explanation": "Satır-sütun tarama mantığıyla 16 tuş yalnızca 8 pinle okunur."
+    },
+    {
+      "statement": "Mekanik buton okurken kontak sıçramasını (debouncing) önlemek için yazılımda kısa bir bekleme (20-50 ms) uygulanır.",
+      "isTrue": true,
+      "explanation": "Debouncing tek bir basışın birden fazla kez algılanmasını önler."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Karakter LCD'yi yalnızca SDA ve SCL hatlarıyla sürmek için ____ seri haberleşme arayüzü kullanılır.",
+      "answer": "I2C",
+      "acceptableAnswers": [
+        "i2c",
+        "I²C"
+      ],
+      "hint": "İki telli adresli iletişim protokolüdür.",
+      "explanation": "I2C arayüzü pin tasarrufu sağlayarak LCD ve sensör bağlantısını kolaylaştırır."
+    },
+    {
+      "prompt": "Şifreli kilit uygulamasında elektrik kesildiğinde şifrenin silinmemesi için veriler ____ belleğe yazılır.",
+      "answer": "EEPROM",
+      "acceptableAnswers": [
+        "eeprom"
+      ],
+      "hint": "Kalıcı okuma-yazma belleğidir.",
+      "explanation": "EEPROM enerji yokken bile verileri korur."
+    },
+    {
+      "prompt": "Mikrodenetleyici tabanlı PLC devresinde 24 V sinyallerin MCU'ya zarar vermemesi için giriş katında ____ kullanılır.",
+      "answer": "optokuplör",
+      "acceptableAnswers": [
+        "Optokuplör",
+        "optoizolatör"
+      ],
+      "hint": "LED ve fototransistörden oluşur.",
+      "explanation": "Optokuplör elektriksel izolasyon sağlar."
+    },
+    {
+      "prompt": "4×4 matris tuş takımı, satır-sütun taramasıyla toplam ____ adet mikrodenetleyici pini kullanır.",
+      "answer": "8",
+      "acceptableAnswers": [
+        "sekiz"
+      ],
+      "hint": "4 satır + 4 sütun",
+      "explanation": "4 satır ve 4 sütun toplam 8 dijital pin gerektirir."
+    },
+    {
+      "prompt": "Paralel bağlı 2×16 LCD ekranda yazıların görünürlük (kontrast) ayarı VO pinine bağlanan ____ ile yapılır.",
+      "answer": "potansiyometre",
+      "acceptableAnswers": [
+        "Potansiyometre",
+        "trimpot",
+        "Trimpot"
+      ],
+      "hint": "10 kΩ ayarlı dirençtir.",
+      "explanation": "10 kΩ potansiyometre VO pinindeki gerilimi ayarlayarak kontrastı netleştirir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "74HC595",
+      "right": "3 pinle 8 dijital çıkış sürme (Shift Register)",
+      "hint": "Pin tasarrufu"
+    },
+    {
+      "left": "I2C LCD",
+      "right": "SDA ve SCL üzerinden 2 pinle ekran sürme",
+      "hint": "PCF8574"
+    },
+    {
+      "left": "4×4 Keypad",
+      "right": "8 pinle 16 tuş tarama",
+      "hint": "Satır-sütun"
+    },
+    {
+      "left": "Optokuplör",
+      "right": "PLC girişinde elektriksel yalıtım",
+      "hint": "24 V -> 5 V"
+    },
+    {
+      "left": "EEPROM",
+      "right": "Enerji kesilince silinmeyen şifre belleği",
+      "hint": "Kalıcı hafıza"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir elektronik PLC devresinde sahadaki 24 V DC buton ve sensör sinyallerini 5 V ile çalışan mikrodenetleyiciye güvenli şekilde aktarmak için hangi eleman kullanılır?",
+      "options": [
+        "Optokuplör (ör. PC817)",
+        "74HC595 kaydırmalı yazmaç",
+        "10 µF kondansatör",
+        "Piezo buzzer"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optokuplör 24 V sahadaki parazit ve yüksek gerilimi mikrodenetleyiciden tamamen yalıtır."
+    },
+    {
+      "question": "Paralel 2×16 LCD devresi kurulduğunda ekranın arka ışığı yanıyor ancak kare kutucuklar veya yazılar hiç görünmüyorsa ilk kontrol edilmesi gereken pin hangisidir?",
+      "options": [
+        "VO (VEE) kontrast pini ve 10 kΩ potansiyometre ayarı",
+        "SDA pini",
+        "Buzzer pini",
+        "Reset butonu"
+      ],
+      "correctIndex": 0,
+      "explanation": "VO pinine uygun kontrast gerilimi (genelde 0-1 V civarı) verilmezse yazılar ekranda görünmez."
+    },
+    {
+      "question": "Şifreli kapı kilidi projesinde kullanıcı şifreyi değiştirdikten sonra elektrik kesilip geri geldiğinde eski fabrika şifresine dönüyorsa yazılımda yapılan hata nedir?",
+      "options": [
+        "Yeni şifre yalnızca geçici RAM değişkeninde tutulmuş, EEPROM belleğe yazılmamıştır",
+        "4×4 tuş takımı ters bağlanmıştır",
+        "I2C adresi yanlıştır",
+        "Optokuplör bozuktur"
+      ],
+      "correctIndex": 0,
+      "explanation": "RAM uçucu bellektir; kalıcı saklama için EEPROM.write()/update() kullanılmalıdır."
+    },
+    {
+      "question": "Havada yazı (POV) devresinin dönen tek sütunlu LED dizisiyle havada okunaklı kelimeler oluşturabilmesi hangi prensibe dayanır?",
+      "options": [
+        "İnsan gözünün görme kalıcılığı (Persistence of Vision) ve motor devriyle senkron LED taraması",
+        "Optokuplör yalıtımı",
+        "EEPROM bellek hızı",
+        "I2C saat sinyali"
+      ],
+      "correctIndex": 0,
+      "explanation": "LED'ler dönüş hızıyla senkronize çok hızlı yanıp söndüğünde göz görüntüyü bir bütün olarak algılar."
+    },
+    {
+      "question": "4×4 matris tuş takımında bir tuşa tek bir kez basıldığında ekrana aynı rakamın 3-4 kez yazılması hangi sorundan kaynaklanır ve nasıl önlenir?",
+      "options": [
+        "Kontak sıçraması (bounce); yazılımda 20-50 ms debouncing gecikmesi eklenerek önlenir",
+        "I2C hızının düşük olmasından",
+        "74HC595 entegresinin ısınmasından",
+        "EEPROM doluluğundan"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mekanik kontaklar kapanırken birkaç milisaniye titreşir; debouncing bu sahte darbeleri filtreler."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Şifreli kilit projesinde şifre doğrulama ve kapı açma algoritmasını sıraya diziniz.",
+      "items": [
+        "4×4 matris tuş takımından basılan tuşları debouncing ile oku ve LCD'de '*' olarak göster.",
+        "Girilen 4 haneli şifreyi EEPROM'da kayıtlı şifreyle karşılaştır.",
+        "Şifre doğruysa yeşil LED yak ve röle çıkışını 3 saniye aktif ederek kilidi aç.",
+        "Şifre yanlışsa kırmızı LED yak, buzzer ile sesli uyarı ver ve girişi sıfırla."
+      ],
+      "explanation": "Tuş okuma -> EEPROM karşılaştırma -> Doğruysa kilit açma / Yanlışsa uyarı sırası izlenir."
+    },
+    {
+      "prompt": "Elektronik PLC devresinde girişten çıkışa sinyal işleme akışını sıraya koyunuz.",
+      "items": [
+        "24 V saha sensörü veya start butonu aktif olur.",
+        "Giriş katındaki optokuplör sinyali izole ederek 5 V/3,3 V MCU girişine aktarır.",
+        "Mikrodenetleyici programı lojik koşulları ve zamanlayıcıları işler.",
+        "MCU çıkışı transistör/sürücü üzerinden 24 V çıkış rölesini veya kontaktörü çeker."
+      ],
+      "explanation": "24 V Giriş -> Optokuplör izolasyonu -> MCU lojik işleme -> Sürücü ve çıkış rölesi sırası izlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Pin Yetmezliği Yaşanan Akıllı Kilit ve Saat Projesi",
+      "scenario": "Bir öğrenci 14 dijital pini olan mikrodenetleyici kartına 4×4 tuş takımı (8 pin), paralel 2×16 LCD (6 pin), röle (1 pin), buzzer (1 pin) ve 2 LED (2 pin) bağlamak istemiş ancak toplam 18 pin gerektiği için pin sayısı yetmemiştir.",
+      "question": "Donanım değiştirmeden pin sayısını düşürmenin en pratik yolu nedir?",
+      "options": [
+        "Paralel LCD'ye I2C modülü (PCF8574) ekleyerek 6 pini 2 pine (SDA/SCL) düşürmek",
+        "Tuş takımının yarısını sökmek",
+        "Buzzer'ı 230 V prize bağlamak",
+        "Röleyi çıkarmak"
+      ],
+      "correctIndex": 0,
+      "explanation": "I2C modülü LCD pin ihtiyacını 6'dan 2'ye düşürerek başka sensör ve çıkışlar için boş pin kazandırır."
+    },
+    {
+      "title": "Röle Çektiğinde Donan Mikrodenetleyici",
+      "scenario": "Elektronik PLC projesinde mikrodenetleyiciye bağlı 12 V röle endüktif bir selenoid valfi açıp kapatırken, valf her kapandığında LCD ekranda anlamsız karakterler çıkmakta ve mikrodenetleyici kilitlenmektedir.",
+      "question": "Bu sorunun nedeni ve çözümü nedir?",
+      "options": [
+        "Endüktif yük kesilirken oluşan ters EMK/ark paraziti MCU'yu etkilemektedir; röle ve yük için optokuplör izolasyonu, paralel diyot ve RC/varistör bastırıcı kullanılmalıdır",
+        "LCD kontrast potansiyometresi bozuktur",
+        "EEPROM belleği dolmuştur",
+        "Tuş takımı 4×4 yerine 3×4 yapılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Endüktif yüklerin oluşturduğu elektromanyetik gürültü ve ters gerilim sıçramaları optokuplör + flyback diyot + ayrı besleme ile tamamen kesilir."
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "id": "12-elektrik-elektronik-seslendirme-ve-isiklandirma-u3",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Seslendirme ve Işıklandırma",
+  "subjectSlug": "seslendirme-ve-isiklandirma",
+  "branches": [
+    "goruntu-ve-ses-sistemleri"
+  ],
+  "unitNumber": 3,
+  "title": "Oto Seslendirme Sistemleri",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Seslendirme Ve Işıklandırma 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/SESLENDİRME VE IŞIKLANDIRMA_11-12 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "182-239",
+    "chapter": "3. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Oto Ses Sisteminin Bileşenleri ve ISO Soket Bağlantıları",
+      "coreIdea": "Oto seslendirme sistemleri; 12 V DC araç aküsünden beslenen ana ünite (teyp/multimedya), kapı/pandizot hoparlörleri, haricî oto amplifikatörü ve subwoofer'dan oluşur.",
+      "detailedExplanation": "Araç içi seslendirme sistemleri 12 V DC (çalışır motorda ~13,8–14,4 V DC) araç elektrik tesisatı üzerinden beslenir. Sistemin merkezinde yer alan Ana Ünite (Oto Teyp / Multimedya), radyo, USB, Bluetooth ve ekran özelliklerini taşır ve standart 16 pinli ISO Soketi üzerinden araca bağlanır. ISO A (Güç) soketinde şu kritik uçlar bulunur: Kalın Sarı kablo (+12 V Sürekli Akü / Memory B+, saat ve radyo hafızasını korur), Kırmızı kablo (+12 V Kontak / ACC, kontak açılınca cihazı çalıştırır), Siyah kablo (GND / Şase) ve Mavi/Beyaz kablo (REM / Remote, haricî amfiyi veya otomatik anteni tetikler). ISO B soketi ise 4 hoparlörün (Ön Sol/Sağ, Arka Sol/Sağ) (+) ve (-) uçlarını taşır; tüm hoparlörlerde aynı polarite korunmalıdır.",
+      "bulletPoints": [
+        "ISO güç soketinde Sarı kablo sürekli +12 V (hafıza), Kırmızı kablo ise kontak +12 V (ACC) ucudur.",
+        "Siyah kablo GND (şase), Mavi/Beyaz kablo ise haricî amplifikatörü açan Remote (REM) tetik ucudur.",
+        "Araç hoparlörleri genellikle 4 Ω empedanslıdır (koaksiyel veya ayrı tweeter+midbas komponent).",
+        "Teyp hafızası kontak kapatılınca sıfırlanıyorsa Sarı ve Kırmızı kablolar ters bağlanmıştır.",
+        "Montaj öncesi araç aküsünün (-) kutup başı sökülerek kısa devre riski önlenir."
+      ],
+      "examTip": "Oto teyp ISO soket renklerini kesin ezberle: Sarı = Sürekli +12 V (Hafıza), Kırmızı = Kontak +12 V (ACC), Siyah = Şase (GND), Mavi = Remote (+12 V Amfi Tetik)!",
+      "commonMistakes": [
+        "Kontak kapatılınca radyo kanalları silindiği hâlde sorunun teypte olduğunu sanmak (Sarı ve Kırmızı kablolar ters bağlanmıştır).",
+        "Araç hoparlörlerinin (-) ucunu doğrudan araç sac şasesine bağlamak (modern teypler BTL köprü çıkışlı olduğu için hoparlörün iki ucu da şaseden bağımsız teybe gitmelidir, şaseye değerse çıkış entegresi yanar!)."
+      ],
+      "realWorldExample": "Yeni takılan multimedya teyp kontak her kapatıldığında tüm Bluetooth ve radyo ayarlarını unutuyorsa, teknisyen ISO soketindeki Sarı ve Kırmızı fişleri yer değiştirerek hafıza beslemesini sürekli +12 V'a alır.",
+      "textDiagram": "+----------------------------------------------------------+\n|              OTO TEYP ISO SOKET RENK KODLARI             |\n+-------------------+--------------------------------------+\n| SARI   (+12V B+)  | Akuden surekli +12V (Hafiza)         |\n| KIRMIZI (+12V ACC)| Kontaktan +12V (Acma / Kapama)       |\n| SIYAH  (GND)      | Sase / Eksi (-)                      |\n| MAVI   (REM)      | Harici oto amfi / anten tetik (+12V) |\n+-------------------+--------------------------------------+"
+    },
+    {
+      "heading": "Haricî Oto Amplifikatörü, Sigorta, Kapasitör ve Kablo Güvenliği",
+      "coreIdea": "Yüksek güçlü oto amplifikatörleri doğrudan akünün (+) kutbundan kalın kesitli ve sigortalı güç kablosuyla beslenir; sinyal (RCA) kabloları paraziti önlemek için güç kablosundan ayrı taraftan çekilir.",
+      "detailedExplanation": "Haricî bir oto amplifikatörü (ör. 4 kanallı veya Mono Subwoofer amfisi) 12 V DC gerilimde yüksek güç ürettiği için çok yüksek akım (30–100 A+) çeker. Bu nedenle güç kablosu asla teyp arkasından alınmaz; doğrudan akünün (+) kutbundan uygun kesitte (ör. 4 AWG veya 8 AWG çok telli esnek OFC bakır kablo) çekilir ve aküden en fazla 30–40 cm mesafeye ana koruma sigortası (ANL/AGU sigorta) konur. Şase (-) kablosu ise mümkün olduğunca kısa (<1 m) tutularak amfiye yakın boyasız bir şase cıvatasına sıkılır. Teyp kapalıyken amfinin aküyü bitirmemesi için teybin Mavi Remote (REM) ucu amfinin REM klemensine bağlanır. Çok yüksek bas darbelerinde akü voltajının çökmesini (farların kısılmasını) azaltmak için amfi yakınına paralel 1–2 Farad Güç Kapasitörü bağlanabilir. Paraziti (motor devriyle artan alternatör vızıltısını) önlemek için RCA ses kabloları aracın bir yanından, +12 V kalın güç kablosu ise diğer yanından çekilir.",
+      "bulletPoints": [
+        "Akü (+) kutbundan en fazla 30-40 cm uzaklığa mutlaka hat sigortası takılmalıdır (yangın güvenliği).",
+        "Amfi şase (-) kablosu aküye kadar uzatılmaz, amfi yakınına kısa ve kalın olarak temiz metal şaseye bağlanır.",
+        "RCA ses kabloları ile kalın +12 V güç kablosu paraziti önlemek için aracın zıt taraflarından geçirilir.",
+        "Remote (REM) kablosu teyp açıldığında amfiyi açar, kapanınca kapatarak akü boşalmasını önler.",
+        "Kablo kesiti amfi akımına ve uzunluğuna göre seçilir (ince kablo ısınır ve voltaj düşürür)."
+      ],
+      "examTip": "Akü yanına (maks. 30-40 cm) sigorta konmasının yangını önlediğini, ayrıca alternatör/motor vızıltısını engellemek için güç kablosu ile RCA kablosunun aracın ayrı yanlarından çekildiğini unutma!",
+      "commonMistakes": [
+        "Akü kutup başı yanına sigorta koymadan uzun güç kablosunu bagaja çekip kaza/ezilme anında araç yangınına davetiye çıkarmak.",
+        "Amfi REM ucunu doğrudan +12 V aküye bağlayıp teyp kapansa bile amfinin sabaha kadar açık kalarak aküyü bitirmesine yol açmak."
+      ],
+      "realWorldExample": "Bagaja 600 W RMS subwoofer amfisi kurulurken akü çıkışına 25 cm mesafede 60 A ANL sigorta konur; sol kapı eşiğinden 4 AWG kırmızı güç kablosu, sağ kapı eşiğinden ise çift ekranlı RCA ses kablosu bagaja taşınır.",
+      "textDiagram": "  [Aku (+)] --(<=30cm)--> [Ana Sigorta] ===(Sol Esik: Kalin 4AWG)===> [Amfi +12V]\n  [Teyp RCA] ============================(Sag Esik: RCA Kablo)=====> [Amfi Input]\n  [Teyp Mavi REM] --------------------------------------------------> [Amfi REM]\n  [Boyasiz Arac Sase] --(<1m Kalin Kablo)---------------------------> [Amfi GND]"
+    },
+    {
+      "heading": "Oto Seslendirme Ayarları ve Parazit/Arıza Giderme",
+      "coreIdea": "Oto amfisinde Gain, LPF/HPF frekans kesim filtreleri doğru ayarlanmalı; motor devriyle artan vızıltı (alternatör paraziti) durumunda ise şase ve RCA bağlantıları kontrol edilmelidir.",
+      "detailedExplanation": "Montaj tamamlandıktan sonra oto amplifikatörü üzerindeki ayarlar hoparlörlerin ömrünü belirler: Gain (Level) düğmesi ses açma düğmesi değil, teybin RCA çıkış voltajıyla amfi girişini eşitleme ayarıdır (sonuna kadar açılırsa Clip/bozulma olur). Frekans Filtreleri (Crossover): Subwoofer süren kanalda LPF (Alçak Geçiren Filtre, ~80-100 Hz) açılarak sadece basların gitmesi sağlanır; kapı hoparlörlerinde ise HPF (Yüksek Geçiren Filtre, ~80 Hz) açılarak kapı hoparlörlerinin aşırı basla boğulup yırtılması önlenir. Arızalarda; motor çalıştırıldığında gaza basınca tizleşen bir vızıltı (alternatör paraziti) duyuluyorsa amfi şase (-) bağlantısı boyalı metale yapılmıştır, RCA kablosu güç kablosunun yanından geçiyordur veya teyp RCA şase sigortası atmıştır. Sistem yüksek seste kapanıyorsa amfi şasesi gevşektir veya akü/alternatör voltajı düşüyordur.",
+      "bulletPoints": [
+        "LPF (Alçak Geçiren Filtre) yalnızca Subwoofer kanalında (~80 Hz altı) kullanılır.",
+        "HPF (Yüksek Geçiren Filtre) kapı/midbas hoparlörlerini derin bas yükünden korur.",
+        "Gain ayarı sonuna kadar açılmamalıdır; teyp çıkışıyla eşleştirilerek distorsiyon önlenir.",
+        "Gaza basınca artan ıslık/vızıltı sesi (alternatör paraziti) genellikle zayıf amfi şasesi veya RCA parazitinden kaynaklanır.",
+        "Yüksek seste amfinin kapanması ince güç kablosu, gevşek sigorta yuvası veya zayıf aküyü gösterir."
+      ],
+      "examTip": "Subwoofer için LPF (Alçak Geçiren Filtre), kapı hoparlörleri için HPF (Yüksek Geçiren Filtre) seçildiğini ve gaza basınca artan ıslık sesinin zayıf şase/RCA parazitinden kaynaklandığını unutma!",
+      "commonMistakes": [
+        "Subwoofer kanalında HPF seçip bas yerine sadece boğuk orta ses duymak.",
+        "Amfi şase (-) kablosunu bagajdaki boyalı sac vidaya zımparalamadan bağlayıp parazit ve kapanma sorunu yaşamak."
+      ],
+      "realWorldExample": "Montaj sonrası araç çalıştırıldığında hoparlörden gaza bastıkça artan ince bir ıslık sesi geliyorsa, bagajdaki amfi şase noktasının boyası zımparayla kazınıp temiz metale sıkılır ve ıslık sesi tamamen kesilir.",
+      "textDiagram": "+----------------------------------------------------------+\n|           OTO AMFI CROSSOVER VE ARIZA OZETI              |\n+----------------------------------------------------------+\n|  Subwoofer Kanali -> LPF (~80 Hz alti)                   |\n|  Kapi Hoparloru   -> HPF (~80 Hz ustu)                   |\n|  Alternator Isligi-> Zayif GND sasesi / RCA paraziti     |\n+----------------------------------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "ISO Soket",
+      "definition": "Oto teyplerde güç (A soketi) ve hoparlör (B soketi) bağlantılarını renk kodlarıyla standartlaştıran 16 pinli bağlantı soketi."
+    },
+    {
+      "term": "Remote (REM) Ucu",
+      "definition": "Ana ünite açıldığında +12 V vererek haricî oto amplifikatörünü otomatik çalıştıran mavi/beyaz tetik kablosu."
+    },
+    {
+      "term": "LPF / HPF Filtre",
+      "definition": "LPF yalnızca düşük bas frekansları (Subwoofer), HPF ise yalnızca belirli frekansın üzerindeki orta/tiz sesleri geçiren filtre."
+    },
+    {
+      "term": "Alternatör Paraziti",
+      "definition": "Zayıf şase veya güç kablosuna yakın RCA hattı nedeniyle motor devriyle birlikte artan tiz vızıltı/ıslık gürültüsü."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Oto teyp ISO güç soketinde Sarı, Kırmızı, Siyah ve Mavi kabloların görevleri nelerdir?",
+      "back": "Sarı: Sürekli +12 V (Hafıza), Kırmızı: Kontak +12 V (ACC), Siyah: Şase (GND), Mavi: Amfi/Anten tetik (Remote).",
+      "hint": "Standart ISO renkleri",
+      "tag": "Bağlantı"
+    },
+    {
+      "front": "Haricî oto amplifikatörü akünün (+) kutbundan beslenirken ana sigorta nereye takılmalıdır?",
+      "back": "Akünün (+) kutup başından en fazla 30–40 cm mesafeye takılmalıdır.",
+      "hint": "Araç yangını koruması",
+      "tag": "Güvenlik"
+    },
+    {
+      "front": "Oto ses tesisatında RCA ses kabloları neden +12 V kalın güç kablosundan ayrı taraftan çekilir?",
+      "back": "Yüksek akımlı güç kablosunun oluşturduğu manyetik alanın RCA hattına parazit (alternatör vızıltısı) bindirmesini önlemek için.",
+      "hint": "Sağ ve sol eşik ayrı",
+      "tag": "Montaj"
+    },
+    {
+      "front": "Oto amplifikatöründe Subwoofer kanalı için LPF mi yoksa HPF filtresi mi aktif edilmelidir?",
+      "back": "LPF (Alçak Geçiren Filtre — ör. 80-100 Hz altı) aktif edilmelidir.",
+      "hint": "Low Pass Filter",
+      "tag": "Ayar"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Oto teyp ISO soketindeki Sarı kablo sürekli +12 V aküye, Kırmızı kablo ise kontak anahtarına (ACC) bağlanır.",
+      "isTrue": true,
+      "explanation": "Sarı kablo teybin hafızasını korur, kırmızı kablo ise kontakla açılıp kapanmasını sağlar."
+    },
+    {
+      "statement": "Bagaja kurulan oto amplifikatörünün ana koruma sigortası akü yanında değil, mutlaka amfinin hemen dibinde olmalıdır.",
+      "isTrue": false,
+      "explanation": "Sigorta aküden çıkan kablo boyunca oluşabilecek şase kısa devrelerine karşı akünün (+) kutbundan maks. 30-40 cm mesafeye konmalıdır."
+    },
+    {
+      "statement": "Araç çalıştırıldığında gaza bastıkça hoparlörlerden artan bir vızıltı geliyorsa amfi şase bağlantısı veya RCA kablo güzergâhı kontrol edilmelidir.",
+      "isTrue": true,
+      "explanation": "Kötü şase teması ve güç kablosuna bitişik RCA hattı alternatör parazitine yol açar."
+    },
+    {
+      "statement": "Subwoofer bağlanan amplifikatör kanalında HPF (Yüksek Geçiren Filtre) seçilmelidir.",
+      "isTrue": false,
+      "explanation": "Subwoofer yalnızca alçak bas frekansları çaldığı için LPF (Alçak Geçiren Filtre) seçilmelidir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Oto teyp açıldığında bagajdaki haricî amplifikatörün de otomatik açılmasını sağlayan mavi renkli tetik ucuna ____ (REM) denir.",
+      "answer": "Remote",
+      "acceptableAnswers": [
+        "remote",
+        "REM"
+      ],
+      "hint": "Uzaktan tetik ucudur.",
+      "explanation": "Remote ucu amfinin teyp kapalıyken aküyü bitirmesini önler."
+    },
+    {
+      "prompt": "Haricî oto amplifikatörü besleme hattındaki ana koruma sigortası akü (+) kutbundan en fazla ____ cm mesafeye konmalıdır.",
+      "answer": "30-40",
+      "acceptableAnswers": [
+        "30",
+        "40",
+        "30 cm",
+        "40 cm"
+      ],
+      "hint": "Aküye çok yakın olmalıdır.",
+      "explanation": "Kısa mesafe araç gövdesine sürten kablonun yangın çıkarmasını engeller."
+    },
+    {
+      "prompt": "Oto teyp kontak kapatıldığında radyo kanallarını ve saat ayarlarını unutuyorsa ____ ve ____ kabloları ters bağlanmıştır.",
+      "answer": "sarı",
+      "acceptableAnswers": [
+        "Sarı",
+        "kırmızı",
+        "Kırmızı"
+      ],
+      "hint": "Sürekli +12 V ile kontak +12 V kablolarıdır.",
+      "explanation": "Sarı kablo sürekli +12 V'a bağlı değilse hafıza silinir."
+    },
+    {
+      "prompt": "Subwoofer hoparlörüne yalnızca 80 Hz altındaki bas frekansların gitmesini sağlayan filtre ____ (Alçak Geçiren Filtre) ayarıdır.",
+      "answer": "LPF",
+      "acceptableAnswers": [
+        "lpf"
+      ],
+      "hint": "Low Pass Filter kısaltmasıdır.",
+      "explanation": "LPF yüksek sesleri keserek subwoofer'ın yalnızca bas çalmasını sağlar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Sarı Kablo (ISO)",
+      "right": "Sürekli +12 V akü (Hafıza)",
+      "hint": "Memory B+"
+    },
+    {
+      "left": "Kırmızı Kablo (ISO)",
+      "right": "Kontak +12 V (ACC)",
+      "hint": "Açma/Kapama"
+    },
+    {
+      "left": "Mavi Kablo (REM)",
+      "right": "Haricî oto amfisi tetikleme",
+      "hint": "Akü koruma"
+    },
+    {
+      "left": "LPF (~80 Hz)",
+      "right": "Subwoofer bas frekans filtresi",
+      "hint": "Alçak geçiren"
+    },
+    {
+      "left": "Zıt Eşik Kablolama",
+      "right": "+12 V güç ile RCA ses kablosunu ayırma",
+      "hint": "Parazit önleme"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Yeni monte edilen bir oto teyp her kontak kapatılıp açıldığında tüm kayıtlı radyo istasyonlarını ve saat ayarını sıfırlıyorsa montajda ne hata yapılmıştır?",
+      "options": [
+        "ISO soketindeki Sarı (sürekli +12 V) ve Kırmızı (kontak +12 V) kabloları ters bağlanmıştır veya sarı uçta sürekli enerji yoktur",
+        "Hoparlörler ters polaritede bağlanmıştır",
+        "RCA kablosu güç kablosunun yanından çekilmiştir",
+        "Amfi sigortası büyüktür"
+      ],
+      "correctIndex": 0,
+      "explanation": "Teyp hafızası sürekli +12 V besleme (Sarı kablo) gerektirir."
+    },
+    {
+      "question": "Oto ses sistemlerinde yüksek akım çeken haricî amplifikatörün (+) güç kablosuna takılan ana sigortanın yeri neresi olmalıdır?",
+      "options": [
+        "Akünün (+) kutup başından en fazla 30–40 cm uzaklıkta",
+        "Bagajdaki amfi klemensinin hemen 5 cm önünde",
+        "Teybin arka soketinde",
+        "Kapı hoparlörünün içinde"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kablonun araç sacına sürtüp şase yapması durumunda tüm hattı korumak için sigorta aküye en yakın noktada olmalıdır."
+    },
+    {
+      "question": "Araç çalıştırıldıktan sonra gaza basıldıkça hoparlörlerden motor devriyle yükselen ince bir vızıltı (alternatör paraziti) geliyorsa ilk olarak ne kontrol edilmelidir?",
+      "options": [
+        "Amfi şase (-) bağlantısının boyasız temiz metale sıkılığı ve RCA kablosunun güç kablosundan ayrı çekilip çekilmediği",
+        "Teyp ekran parlaklığı",
+        "Subwoofer kutu rengi",
+        "Arka cam rezistansı"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kötü şase teması ve güç-RCA yakınlığı alternatör parazitinin birincil nedenleridir."
+    },
+    {
+      "question": "Oto amplifikatörünün Mavi 'REM' ucu yanlışlıkla akünün sürekli +12 V ucuna bağlanırsa ne olur?",
+      "options": [
+        "Kontak kapatılıp teyp kapansa bile amfi sürekli açık kalır ve bir gecede araç aküsünü boşaltır",
+        "Amfi hiç çalışmaz",
+        "Hoparlörler 8 Ω olur",
+        "Teyp hafızası silinir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Amfinin yalnızca teyp açıkken çalışması için REM ucu teybin Mavi Remote çıkışına bağlanmalıdır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Araca haricî oto amplifikatörü ve subwoofer montaj adımlarını güvenli sıraya diziniz.",
+      "items": [
+        "Kısa devreyi önlemek için araç aküsünün eksi (-) kutup başını sök.",
+        "Akü (+) tarafından 30 cm sigortalı kalın güç kablosunu bir eşikten, RCA ve REM kablolarını diğer eşikten bagaja çek.",
+        "Amfi şase (-) kablosunu bagajda boyası kazınmış temiz metale kısa ve sıkı bağla.",
+        "Akü kutbunu tak, LPF/HPF ve Gain ayarlarını yaparak sistemi test et."
+      ],
+      "explanation": "Akü sökümü -> Ayrı eşiklerden kablolama -> Temiz şase -> Ayar ve test sırası izlenir."
+    },
+    {
+      "prompt": "Oto teyp ISO soketi bağlanırken yapılacak kontrolleri sıraya koyunuz.",
+      "items": [
+        "Avometre ile araç soketindeki sürekli +12 V, kontak +12 V ve GND uçlarını doğrula.",
+        "Sarı (sürekli), Kırmızı (kontak), Siyah (GND) ve Mavi (REM) bağlantıları eşleştir.",
+        "Hoparlör çiftlerini polariteye dikkat ederek ISO B soketine bağla.",
+        "Kontağı kapatıp açarak teyp hafızasının korunduğunu test et."
+      ],
+      "explanation": "Uç ölçümü -> Güç eşleştirme -> Hoparlör bağlantısı -> Hafıza testi sırası izlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Sabah Çalışmayan Araç ve Boşalmış Akü",
+      "scenario": "Bir araca bagaj amplifikatörü monte edildikten sonraki sabah aracın marş basmadığı ve akünün tamamen bittiği görülmüştür. İncelemede amfinin üzerindeki yeşil güç LED'inin teyp ve kontak kapalıyken bile yanmaya devam ettiği fark edilmiştir.",
+      "question": "Bu hatanın sebebi nedir?",
+      "options": [
+        "Amfinin REM (Remote) tetik ucu teybin mavi çıkışına değil, doğrudan +12 V sürekli akü beslemesine köprülenmiştir",
+        "Subwoofer LPF ayarı açıktır",
+        "RCA kablosu sağ eşikten çekilmiştir",
+        "Akü yanında sigorta vardır"
+      ],
+      "correctIndex": 0,
+      "explanation": "REM ucu sürekli +12 V'a bağlanırsa amfi 24 saat açık kalır ve aküyü tüketir."
+    },
+    {
+      "title": "Gaza Basınca Artan Islık Sesi",
+      "scenario": "Oto ses sistemi montajı bittikten sonra araç rölantide ve stop hâlindeyken ses çok temiz çıkmakta, ancak motor çalıştırılıp gaza basıldığında hoparlörlerden devirle birlikte tizleşen bir ıslık sesi gelmektedir.",
+      "question": "Bu paraziti gidermek için ilk olarak hangi iki nokta düzeltilmelidir?",
+      "options": [
+        "Amfi şase (-) bağlantısı boyasız temiz metal gövdeye alınmalı ve RCA ses kabloları kalın +12 V güç kablosundan uzaklaştırılmalıdır",
+        "Subwoofer ters bağlanmalıdır",
+        "Ana sigorta çıkarılmalıdır",
+        "Sarı ve kırmızı kablo değiştirilmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Alternatör gürültüsü zayıf şase (ground loop) veya güç kablosundan RCA'ya endüklenen parazitten kaynaklanır."
+    }
+  ]
+}

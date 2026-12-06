@@ -1,0 +1,440 @@
+{
+  "id": "12-elektrik-elektronik-3d-modelleme-u1",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "3D Modelleme",
+  "subjectSlug": "3d-modelleme",
+  "branches": [
+    "endustriyel-bakim-onarim",
+    "otomasyon-sistemleri",
+    "asansor-sistemleri"
+  ],
+  "unitNumber": 1,
+  "title": "3D Yazıcılar ve Özellikleri",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "3D Modelleme 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/3D MODELLEME_11-12 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "16-128",
+    "chapter": "1. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "3D Yazıcıların Tarihçesi, Kullanım Alanları ve Temel Özellikleri",
+      "coreIdea": "Üç boyutlu (3D) yazıcılar, dijital ortamda tasarlanan katı modelleri katmanlı üretim (eklemeli imalat) prensibiyle fiziksel nesnelere dönüştüren elektromekanik üretim sistemleridir.",
+      "detailedExplanation": "Üç boyutlu baskı teknolojisinin temelleri 1980'li yılların başında Hızlı Prototipleme (Rapid Prototyping - RP) ihtiyacıyla atılmıştır. 1981 yılında Japon araştırmacı Hideo Kodama katmanlı üretim üzerine ilk patent başvurusunu yapmış, 1983-1984 yıllarında Amerikalı mucit Chuck Hull sıvı reçinenin lazerle kürlenmesine dayanan Stereolitografi (SLA) yöntemini geliştirerek 1986'da patent almış ve 1987-1988'de ilk ticari 3D yazıcı olan SLA-1'i piyasaya sürmüştür. Ardından Carl Deckard Seçici Lazer Sinterleme (SLS), Scott Crump (Stratasys) ise Eriyik Biriktirme Modelleme (FDM) teknolojisini geliştirmiştir. 2005 yılında Adrian Bowyer tarafından başlatılan açık kaynaklı RepRap Projesi, kendi parçalarını basabilen masaüstü yazıcıların önünü açarak maliyetleri düşürmüş ve eğitim kurumlarına kadar yaygınlaşmasını sağlamıştır. Günümüzde 3D yazıcılar elektrik-elektronik alanında özel muhafaza kutuları, sensör tutucular, prototip kart yuvaları ve yedek aparatların üretiminde; ayrıca sağlık (protez, diş kalıbı), havacılık, otomotiv, mimarlık ve inşaat sektörlerinde aktif olarak kullanılmaktadır. Geleneksel talaşlı imalatın (eksiltmeli üretim) aksine yalnızca ihtiyaç duyulan bölgelere malzeme eklediği için fire oranı düşüktür; ancak büyük ölçekli seri üretimde enjeksiyon kalıplamaya göre daha yavaş kalabilir ve katman çizgileri nedeniyle yüzey son işlemi gerektirebilir.",
+      "bulletPoints": [
+        "1981'de Hideo Kodama ilk katmanlı üretim fikrini ortaya koymuş, 1984'te Chuck Hull SLA yöntemini icat etmiştir.",
+        "2005'te RepRap açık kaynak projesi masaüstü FDM yazıcıların hızla yaygınlaşmasını sağlamıştır.",
+        "Eklemeli imalat (additive manufacturing) mantığı sayesinde karmaşık geometriler kalıp maliyeti olmadan üretilir.",
+        "Elektrik-elektronik atölyelerinde pano aparatları, motor kaplinleri, sensör braketleri ve PCB kutuları basılabilir.",
+        "Başarısız baskılar ve destek (support) artıkları granül hâline getirilip rPET/geri dönüştürülmüş filamana çevrilebilir."
+      ],
+      "examTip": "Sınavlarda kronolojik sırayı (Kodama -> Hull/SLA -> Crump/FDM -> RepRap) ve 3D baskının talaşlı imalattan farkının 'eklemeli (katmanlı) üretim' olduğunu mutlaka hatırla.",
+      "commonMistakes": [
+        "3D yazıcıların sadece plastik eriterek (FDM) çalıştığını sanmak; metal tozu, sıvı reçine ve seramik kullanan yöntemler de vardır.",
+        "3D baskının her durumda enjeksiyon kalıplamadan hızlı olduğunu düşünmek; 3D yazıcı prototip ve az adetli üretimde avantajlıdır."
+      ],
+      "realWorldExample": "Bir otomasyon atölyesinde konveyör bandı üzerindeki optik sensörün kırılan montaj braketi, 3D tasarım yazılımında ölçülendirilip FDM yazıcıda PETG filaman ile 45 dakikada yeniden basılarak makine duruş süresi en aza indirilir.",
+      "textDiagram": "+----------------------------------------------------------+\n|           EKLEMELI IMALAT (3D BASKI) SURECI              |\n+----------------------------------------------------------+\n| [CAD 3D Model] -> [Dilimleme / G-Code] -> [3D Yazici]    |\n|                                             |            |\n|   Katman N     =========================    |            |\n|   Katman 2     ========================= <--+            |\n|   Katman 1     =========================                 |\n|               [Isitici Tabla / Platform]                 |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "3D Yazıcılarda Katmanlama Teknikleri (FDM, SLA, DLP, SLS, SLM)",
+      "coreIdea": "Katmanlama teknikleri; termoplastik filaman eritme (FDM), sıvı fotopolimer reçine kürleme (SLA/DLP) ve toz sinterleme/eritme (SLS/SLM/DMLS/EBM) esaslarına göre ayrılır.",
+      "detailedExplanation": "3D yazıcının dijital modeli fiziksel parçaya dönüştürürken kullandığı fiziksel yöntem katmanlama tekniğini belirler. En yaygın masaüstü yöntem olan FDM (Fused Deposition Modelling - Eriyik Biriktirme Modelleme), makaradaki termoplastik filamanın (PLA, ABS, PETG, TPU) ısıtıcı nozul (hotend) içinde eritilip X-Y-Z eksenlerinde hareket ettirilerek katman katman serilmesi esasına dayanır; ekonomik ve bakımı kolaydır. SLA (Stereolitografi) tekniğinde sıvı fotopolimer reçine haznesi içindeki malzeme, UV lazer ışınıyla noktasal olarak katılaştırılır; çok yüksek yüzey pürüzsüzlüğü ve mikron düzeyinde detay sunar. DLP (Digital Light Processing) tekniği de sıvı reçine kullanır ancak lazer noktası yerine dijital projektör ile tüm katmanı tek seferde pozlayarak SLA'dan daha hızlı baskı alır. SLS (Selective Laser Sintering) yönteminde naylon veya poliamid gibi polimer tozlar lazerle sinterlenerek birleştirilir; eritilmemiş toz çevrelediği için ayrıca destek (support) yapısına ihtiyaç duyulmaz. Metal parça üretiminde ise SLM (Seçici Lazer Ergitme), DMLS (Doğrudan Metal Lazer Sinterleme) ve vakum altında elektron ışını kullanan EBM (Electron Beam Melting) teknikleri tercih edilir. Ayrıca kağıt/folyo tabakaları yapıştırıp kesen LOM ve mürekkep püskürtmeli bağlayıcı kullanan Binder Jetting (3DP) ile MJF teknikleri de endüstride yer alır.",
+      "bulletPoints": [
+        "FDM: Termoplastik filamanı (PLA, ABS, PETG) sıcak nozulda eriterek katman katman biriktirir.",
+        "SLA: Sıvı fotopolimer reçineyi UV lazer ışını ile nokta nokta sertleştirir; yüksek yüzey kalitesi verir.",
+        "DLP: Reçineyi projektör ışığıyla katman bazlı tek seferde kürler; küçük parçalarda SLA'dan hızlıdır.",
+        "SLS: Polimer tozlarını lazerle sinterler; baskı sırasındaki serbest toz doğal destek görevi görür.",
+        "SLM / DMLS / EBM: Havacılık, savunma ve medikal alanlarda tam yoğunluklu metal parça üretir."
+      ],
+      "examTip": "Hangi yöntemde hangi hammadde kullanıldığını eşleştir: FDM = Filaman, SLA/DLP = Sıvı reçine (UV), SLS/SLM = Toz (lazer).",
+      "commonMistakes": [
+        "SLA ve SLS yöntemlerini karıştırmak: SLA sıvı reçine (Stereolithography), SLS toz malzeme (Selective Laser Sintering) kullanır.",
+        "SLS yazıcılarda FDM'deki gibi çıkarılabilir plastik destek (support) ağacı basıldığını düşünmek."
+      ],
+      "realWorldExample": "Diş hekimliğinde hastanın çene kalıbı yüksek hassasiyet gerektiği için DLP/SLA reçine yazıcıda basılırken, atölyede kullanılacak darbe dayanımlı kablo kanalı tutucusu FDM yazıcıda ABS/PETG ile üretilir.",
+      "textDiagram": "+--------------------+--------------------+--------------------+\n|        FDM         |      SLA / DLP     |     SLS / SLM      |\n+--------------------+--------------------+--------------------+\n| Hammadde: Filaman  | Hammadde: Recine   | Hammadde: Toz      |\n| Enerji  : Isitici  | Enerji  : UV Isin  | Enerji  : Lazer    |\n| Destek  : Gerekli  | Destek  : Gerekli  | Destek  : Toz kendisi|\n| Kullanim: Prototip | Kullanim: Hassas   | Kullanim: Endustri |\n+--------------------+--------------------+--------------------+"
+    },
+    {
+      "heading": "3D Yazıcıların Mekanik ve Elektronik Bileşenleri",
+      "coreIdea": "Bir 3D yazıcı; alüminyum sigma profil şase, X-Y-Z doğrusal hareket mekanizması, step motorlar, kontrol anakartı, güç kaynağı, ekstrüder ve ısıtıcı tabladan oluşur.",
+      "detailedExplanation": "Hatasız üç boyutlu baskı alabilmek için mekanik yapı ile elektronik kontrol donanımının tam senkron çalışması gerekir. Mekanik kısımda ana omurgayı hafif, rijit ve kanallı alüminyum sigma profiller ile köşe bağlantı sacları oluşturur; kauçuk şase ayakları titreşimi sönümler. Doğrusal hareket sistemi; X, Y ve Z eksenlerinde milleri, lineer rulmanları (veya V-slot tekerlekleri), triger kayış-kasnak düzeneklerini ve Z ekseninde hassas kaldırma sağlayan trapez vidalı milleri (lead screw) kapsar. Elektronik kısımda ise şebekeden gelen 230 V AC gerilimi 12 V veya 24 V DC'ye dönüştüren anahtarlamalı güç kaynağı (PSU), tüm eksenleri ve sıcaklıkları yöneten mikrodenetleyici tabanlı anakart (ör. RAMPS/Arduino veya 32-bit kontrol kartları), adım hassasiyeti yüksek NEMA 17 step motorlar ve motor sürücüleri (A4988, TMC2208 vb.) bulunur. Ekstrüder sistemi filamanı iten besleme dişlisinden (soğuk uç) ve filamanı 190-260 °C aralığında eriten ısıtıcı blok, termistör (NTC sıcaklık sensörü), soğutma fanı ve nozuldan (hotend) oluşur. Ayrıca eksen başlangıç noktalarını (Home) belirleyen limit anahtarları (endstop), ısıtıcı tabla (hotbed) ve kullanıcı arayüzü için LCD kontrol paneli/SD kart okuyucu sistemin temel parçalarıdır.",
+      "bulletPoints": [
+        "Şase: Alüminyum sigma profiller, köşe bağlantıları ve titreşim önleyici kauçuk ayaklardan oluşur.",
+        "Doğrusal hareket: X/Y eksenlerinde genellikle GT2 triger kayış-kasnak, Z ekseninde trapez vidalı mil kullanılır.",
+        "Step motorlar (genellikle NEMA 17) adım açısı (1,8° = 200 adım/tur) ve mikro adım sürücülerle hassas konumlama yapar.",
+        "Hotend (sıcak uç): Isıtıcı fişek (cartridge heater), sıcaklık ölçen termistör (NTC), barel, soğutucu blok ve nozul içerir.",
+        "Limit anahtarları (Endstop): Mekanik, optik veya endüktif sensörlerle X=0, Y=0, Z=0 referans noktasını algılar."
+      ],
+      "examTip": "Ekstrüderde sıcaklığı ölçen elemanın termistör (NTC), ısıyı üreten elemanın ısıtıcı fişek, filamanı dışarı akıtan ucun ise nozul (genellikle 0,4 mm pirinç) olduğunu unutma.",
+      "commonMistakes": [
+        "Step motorların geri beslemesiz (açık çevrim) çalışmasında kayış gevşekliğinin katman kaymasına (layer shifting) yol açacağını göz ardı etmek.",
+        "Hotend soğutma fanını baskı soğutma (part cooling) fanıyla karıştırmak; hotend fanı sürekli çalışarak filamanın üst bölgede erken erimesini önler."
+      ],
+      "realWorldExample": "Baskı sırasında X ekseninde katmanların sağa doğru kaydığı gözlemlenirse ilk olarak X ekseni GT2 kayış gerginliği, motor kasnağı setskur vidası ve step motor sürücü akım ayarı kontrol edilir.",
+      "textDiagram": "  [230V AC] --> [Guc Kaynagi 24V DC] --> [Anakart / MCU]\n                                            |     |     |\n              +-----------------------------+     |     +----------------+\n              v                                   v                      v\n     [Step Suruculer]                   [Hotend & Termistor]    [Isitici Tabla]\n     (X, Y, Z, E Motorlari)             (190-260 C + Fan)       (60-110 C + NTC)"
+    },
+    {
+      "heading": "Elektriksel Bağlantılar, Donanımlar ve Aksesuarlar",
+      "coreIdea": "3D yazıcının güvenli çalışması için 230 V AC girişi topraklamalı ve sigortalı yapılmalı, düşük gerilim DC güç ve sinyal kabloları kablo taşıyıcılarda düzenli yönlendirilmelidir.",
+      "detailedExplanation": "3D yazıcı montajında elektriksel bağlantılar yüksek gerilim (230 V AC) ve düşük gerilim (12/24 V DC) hatları olarak iki güvenlik kademesinde ele alınır. Şebeke girişinde sigortalı ve anahtarlı C14 güç konnektörü kullanılır; faz (L), nötr (N) ve koruma toprağı (PE) bağlantıları metal şaseye topraklama devamlılığı sağlayacak şekilde sıkıca bağlanır. Güç kaynağından anakarta giden kalın kesitli DC besleme kabloları ile ısıtıcı tabla ve hotend akım hatlarında gevşek klemens bağlantısı ark ve ısınma riski oluşturacağından kablo yüksüğü (ferrule) kullanılması önerilir. Hareketli eksenlere giden motor, termistör ve fan kabloları sürtünme ve kopmayı önlemek amacıyla kablo kanalları ve esnek kablo taşıyıcı zincirler (drag chain) içine alınır. Donanım ve aksesuar tarafında ise otomatik tabla seviyeleme sensörleri (BLTouch / endüktif prob), filaman bitme sensörü (filament runout sensor), manyetik PEI veya cam baskı yüzeyleri, uzaktan izleme/kontrol sağlayan kamera ve Wi-Fi modülleri (OctoPrint vb.) ile baskı ortam sıcaklığını sabit tutan kapalı kabin sistemleri yer alır. Bağlantılar tamamlandıktan sonra enerji verilmeden önce multimetre ile kısa devre ve polarite kontrolü yapılmalıdır.",
+      "bulletPoints": [
+        "230 V AC girişte sigortalı konnektör ve metal gövdeye kesintisiz topraklama (PE) bağlantısı zorunludur.",
+        "Yüksek akım çeken ısıtıcı tabla ve hotend kabloları uygun kesitte seçilmeli, klemenslere yüksükle bağlanmalıdır.",
+        "Hareketli eksen kabloları kablo taşıyıcı zincir (drag chain) ve spiral koruyucularla mekanik aşınmadan korunur.",
+        "BLTouch/endüktif sensör tabla eğikliğini haritalayarak ilk katman yapışmasını iyileştirir.",
+        "Filaman sensörü makara bittiğinde veya filaman koptuğunda yazıcıyı otomatik duraklatır (pause)."
+      ],
+      "examTip": "Enerji vermeden önce yapılacak ilk işlem multimetrenin kısa devre (buzzer) kademesiyle 24 V DC ve 230 V AC hatlarda kısa devre ile ters polarite olup olmadığını kontrol etmektir.",
+      "commonMistakes": [
+        "Lehimli kablo uçlarını doğrudan vidalı klemense sıkmak; zamanla lehim akması (creep) nedeniyle temas gevşer ve klemens erir.",
+        "Termistör kablolarının yönüne (polarite) takılmak (termistör polaritesizdir), ancak DC fan ve güç girişinde (+)/(-) polariteyi ters bağlamak."
+      ],
+      "realWorldExample": "Atölyede kurulan bir Prusa/CoreXY tipi yazıcıda ısıtıcı tabla kabloları her Y ekseni hareketinde büküldüğü için esnek silikon izoleli kablo ve drag chain kullanılarak kablo kırılması engellenir.",
+      "textDiagram": "+----------------------------------------------------------+\n|           3D YAZICI GUVENLI ELEKTRIK BAGLANTISI          |\n+----------------------------------------------------------+\n|  Sebeke (230V AC) -> [Sigorta + Anahtar] -> [PSU 24V DC] |\n|         |                                      |         |\n|      (PE Toprak) -> [Metal Sase]        (+24V / GND)     |\n|                                                v         |\n|  [Anakart] ==(Kablo Zinciri)==> [Motorlar / Hotend / Fan]|\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Baskı Ürünlerinin Yerleşimi ve 3D Yazıcı Periyodik Bakımı",
+      "coreIdea": "Doğru tabla yerleşimi destek ihtiyacını ve çarpılmayı azaltırken; günlük, haftalık, aylık ve uzun dönemli periyodik bakımlar yazıcının ömrünü ve baskı kalitesini korur.",
+      "detailedExplanation": "Baskı ürünlerinin tablaya yerleştirilmesi (oryantasyon) hem mekanik dayanımı hem de baskı süresini doğrudan etkiler. Parçanın en geniş düz yüzeyi tablaya oturtulmalı, 45 dereceden büyük çıkıntılar (overhang) için destek (support) veya yön değiştirme uygulanmalı ve katmanların çekme/kesme kuvvetine maruz kalacağı yönler dikkate alınmalıdır. Tabla yapışmasını artırmak için Skirt (nozul temizleme çerçevesi), Brim (parça tabanını genişleten kenarlık) veya Raft (parça altı ızgara taban) seçenekleri kullanılır. Yazıcının kararlı çalışması için bakım dört periyoda ayrılır: Günlük bakımda baskı tablası izopropil alkol (IPA) ile temizlenir, nozul ucundaki filaman artıkları pirinç tel fırçayla alınır ve eksenlerde artık parça olup olmadığı kontrol edilir. Haftalık bakımda lineer miller ve trapez vida temizlenip PTFE/lityum bazlı yağ ile yağlanır, soğutma fanlarındaki tozlar basınçlı hava ile temizlenir ve kayış gerginliği kontrol edilir. Aylık bakımda şase vidaları ve kasnak setskurları sıkılır, PTFE boru (Bowden tüp) ucu yanık/deformasyon açısından incelenir ve nozul aşınması kontrol edilir. Uzun dönemli bakımda ise aşınmış nozul, rulman, kayış ve termistör gibi sarf elemanları yenilenir ve tam kalibrasyon yapılır.",
+      "bulletPoints": [
+        "Yerleşimde geniş taban yüzeyi tablaya temas ettirilmeli, katman ayrılmasını önlemek için yük yönü hesaplanmalıdır.",
+        "Günlük bakım: Tablanın temizlenmesi, nozul ucunun silinmesi ve baskı alanı artıklarının toplanması.",
+        "Haftalık bakım: Doğrusal millerin ve Z vidasının temizlenip yağlanması, fan tozlarının alınması.",
+        "Aylık bakım: Şase cıvatalarının, kayış gerginliğinin, PTFE boru ve elektrik klemens sıkılıklarının kontrolü.",
+        "Uzun dönem bakım: Aşınan pirinç nozulun, rulmanların ve triger kayışların değiştirilip PID/eksen kalibrasyonunun yenilenmesi."
+      ],
+      "examTip": "Skirt sadece akışı başlatır (parçaya değmez), Brim tabana yapışarak köşe kalkmasını (warping) önler, Raft ise parçanın altına tamamen ek katman örer.",
+      "commonMistakes": [
+        "Sıcak cam tablaya soğuk su veya sert metal spatula ile müdahale ederek camı çatlatmak ya da PEI kaplamayı çizmek.",
+        "Trapez Z milini hiç temizlemeden üst üste gres sürmek; eski tozlu yağ birikintisi Z ekseninde adım atlamasına (Z-wobble) neden olur."
+      ],
+      "realWorldExample": "ABS ile basılan geniş bir elektrik pano kapağının köşeleri kalkıyorsa (warping), dilimleyicide 8 mm Brim eklenir, tabla sıcaklığı 100 °C'ye alınır ve yazıcı kapağı kapatılarak ortam hava akımı kesilir.",
+      "textDiagram": "+----------------------------------------------------------+\n|              3D YAZICI BAKIM TAKVIMI                     |\n+--------------+-------------------------------------------+\n| GUNLUK       | Tabla temizligi (IPA), nozul ucu kontrolu |\n| HAFTALIK     | Mil/vida yaglama, fan toz temizligi       |\n| AYLIK        | Vida/kayis gerginligi, klemens kontrolu   |\n| UZUN DONEM   | Nozul/rulman/kayis degisimi, kalibrasyon  |\n+--------------+-------------------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "FDM (Eriyik Biriktirme Modelleme)",
+      "definition": "Termoplastik filamanın ısıtılmış nozuldan eritilerek katmanlar hâlinde tabla üzerine biriktirilmesiyle üretim yapan 3D baskı tekniği.",
+      "note": "En yaygın masaüstü 3D yazıcı teknolojisidir."
+    },
+    {
+      "term": "SLA (Stereolitografi)",
+      "definition": "Sıvı fotopolimer reçinenin UV lazer ışını ile katman katman sertleştirilmesine dayanan yüksek hassasiyetli 3D baskı yöntemi.",
+      "note": "1984'te Chuck Hull tarafından geliştirilmiştir."
+    },
+    {
+      "term": "SLS (Seçici Lazer Sinterleme)",
+      "definition": "Toz hâlindeki polimer malzemelerin lazer ışını ile sinterlenerek birleştirildiği, ek destek yapısı gerektirmeyen katmanlı üretim tekniği."
+    },
+    {
+      "term": "Ekstrüder (Extruder)",
+      "definition": "3D yazıcıda filamanı makaradan çekip sıcak uca (hotend) iten besleme mekanizması ve ısıtıcı baskı kafası grubu."
+    },
+    {
+      "term": "Hotend",
+      "definition": "Isıtıcı blok, ısıtıcı fişek, termistör, soğutucu blok ve nozuldan oluşan, filamanın eritildiği sıcak uç düzeneği."
+    },
+    {
+      "term": "Termistör (NTC)",
+      "definition": "Sıcaklık değişimine bağlı olarak direnci değişen, hotend ve ısıtıcı tabla sıcaklığını anakarta bildiren sensör."
+    },
+    {
+      "term": "Limit Anahtarı (Endstop)",
+      "definition": "X, Y ve Z eksenlerinin sıfır (Home) başlangıç konumunu algılayarak mekanik çarpmayı önleyen anahtar veya sensör."
+    },
+    {
+      "term": "Sigma Profil",
+      "definition": "Kanallı alüminyum yapısı sayesinde 3D yazıcı şaselerinde kolay montaj ve yüksek rijitlik sağlayan gövde profili."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "İlk ticari 3D yazıcı (SLA-1) hangi teknolojiyle ve kim tarafından geliştirilmiştir?",
+      "back": "Stereolitografi (SLA) teknolojisiyle Chuck Hull tarafından geliştirilmiştir.",
+      "hint": "Sıvı reçine + UV lazer",
+      "tag": "Tarihçe"
+    },
+    {
+      "front": "Açık kaynaklı masaüstü 3D yazıcıların yaygınlaşmasını sağlayan 2005 tarihli proje nedir?",
+      "back": "Adrian Bowyer tarafından başlatılan RepRap Projesi.",
+      "hint": "Kendi parçalarını basabilen yazıcı",
+      "tag": "Tarihçe"
+    },
+    {
+      "front": "DLP tekniğinin SLA tekniğinden temel farkı nedir?",
+      "back": "DLP, UV lazer noktası yerine dijital projektör kullanarak tüm katmanı tek seferde pozlar.",
+      "hint": "Projektör vs Lazer",
+      "tag": "Teknik"
+    },
+    {
+      "front": "SLS yönteminde neden ayrıca destek (support) basmaya gerek yoktur?",
+      "back": "Sinterlenmeyen çevre tozu, baskı sırasında parçayı alttan doğal olarak destekler.",
+      "hint": "Toz yatak",
+      "tag": "Teknik"
+    },
+    {
+      "front": "3D yazıcıda X ve Y eksenleri ile Z ekseninde hangi mekanik aktarım elemanları yaygındır?",
+      "back": "X ve Y'de GT2 triger kayış-kasnak; Z'de trapez vidalı mil (lead screw).",
+      "hint": "Kayış vs Vidalı mil",
+      "tag": "Mekanik"
+    },
+    {
+      "front": "Hotend üzerindeki sıcaklık bilgisini anakarta hangi eleman iletir?",
+      "back": "Termistör (NTC sıcaklık sensörü).",
+      "hint": "Direnci sıcaklıkla değişir",
+      "tag": "Elektronik"
+    },
+    {
+      "front": "Baskı tablasında köşelerin kalkmasını (warping) önlemek için kullanılan kenarlık seçeneği nedir?",
+      "back": "Brim (parça tabanına bitişik genişletilmiş ilk katman kenarlığı).",
+      "hint": "Skirt parçaya değmez, Brim değer",
+      "tag": "Baskı"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "3D yazıcılar talaşlı imalat (eksiltmeli üretim) prensibiyle çalışır.",
+      "isTrue": false,
+      "explanation": "3D yazıcılar malzemeyi kesip atarak değil, katman katman ekleyerek (eklemeli imalat / katmanlı üretim) parça üretir."
+    },
+    {
+      "statement": "FDM tekniğinde ham madde olarak termoplastik filamanlar (PLA, ABS, PETG) kullanılır.",
+      "isTrue": true,
+      "explanation": "FDM (Eriyik Biriktirme Modelleme) yazıcılarda makaradaki filaman sıcak nozulda eritilerek serilir."
+    },
+    {
+      "statement": "Hotend soğutma fanı yalnızca baskı bittikten sonra çalıştırılmalıdır.",
+      "isTrue": false,
+      "explanation": "Hotend soğutma fanı baskı boyunca sürekli çalışarak ısının soğuk bölgeye çıkmasını ve filamanın nozul üstünde tıkanmasını önler."
+    },
+    {
+      "statement": "3D yazıcılarda 230 V AC şebeke girişinde metal şasenin topraklanması iş güvenliği açısından zorunludur.",
+      "isTrue": true,
+      "explanation": "Kaçak akım durumunda elektrik çarpmasını önlemek için güç kaynağı ve metal şase koruma toprağına (PE) bağlanmalıdır."
+    },
+    {
+      "statement": "Kullanılmış PET şişeler ve başarısız baskı artıkları granül hâline getirilip geri dönüştürülmüş filaman (rPET) olarak kullanılabilir.",
+      "isTrue": true,
+      "explanation": "Yeşil dönüşüm kapsamında temizlenen ve öğütülen plastik atıklar ekstrüzyonla yeniden 3D filamana dönüştürülebilir."
+    },
+    {
+      "statement": "Skirt seçeneği parçanın tabanına doğrudan yapışarak köşe kalkmasını engeller.",
+      "isTrue": false,
+      "explanation": "Parçaya bitişik olan Brim'dir; Skirt parçanın etrafında boşluklu bir çevre çizgisi çekerek nozul akışını hazırlar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Sıvı fotopolimer reçinenin UV lazerle katılaştırılmasına dayanan 3D baskı teknolojisine ____ denir.",
+      "answer": "SLA",
+      "acceptableAnswers": [
+        "sla",
+        "Stereolitografi",
+        "stereolitografi"
+      ],
+      "hint": "Chuck Hull tarafından geliştirilmiştir.",
+      "explanation": "SLA (Stereolithography), sıvı reçinenin UV lazer ışınıyla katman katman kürlenmesi esasına dayanır."
+    },
+    {
+      "prompt": "3D yazıcı gövde şasesinin oluşturulmasında hafifliği ve kanallı yapısı nedeniyle genellikle alüminyum ____ profil kullanılır.",
+      "answer": "sigma",
+      "acceptableAnswers": [
+        "Sigma",
+        "SİGMA"
+      ],
+      "hint": "Endüstriyel T-kanallı profil türüdür.",
+      "explanation": "Sigma profiller modüler bağlantı parçalarıyla kolayca birleştirilerek rijit bir 3D yazıcı iskeleti oluşturur."
+    },
+    {
+      "prompt": "Eksenlerin başlangıç (Home) sıfır noktasını algılamak için ____ anahtarları kullanılır.",
+      "answer": "limit",
+      "acceptableAnswers": [
+        "Limit",
+        "endstop",
+        "Endstop",
+        "sınır"
+      ],
+      "hint": "İngilizce endstop olarak da bilinir.",
+      "explanation": "Limit (endstop) anahtarları eksenlerin sıfır konumuna ulaştığını anakarta bildirir."
+    },
+    {
+      "prompt": "Hotend sıcaklığını ölçerek anakarta geri bildirim gönderen sensöre ____ adı verilir.",
+      "answer": "termistör",
+      "acceptableAnswers": [
+        "Termistör",
+        "NTC",
+        "ntc"
+      ],
+      "hint": "NTC direnç elemanıdır.",
+      "explanation": "Termistör, sıcaklıkla direnci değişen bir sensördür ve PID sıcaklık kontrolünü sağlar."
+    },
+    {
+      "prompt": "3D yazıcıda X ve Y eksenlerinin hareketini iletmek için genellikle GT2 tipi ____ kayış ve kasnak kullanılır.",
+      "answer": "triger",
+      "acceptableAnswers": [
+        "Triger",
+        "dişli",
+        "zaman"
+      ],
+      "hint": "Adım kaçırmayı önleyen dişli kayıştır.",
+      "explanation": "GT2 triger kayışlar dişli yapısı sayesinde step motor hareketini kayma olmadan eksenlere aktarır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "FDM",
+      "right": "Termoplastik filaman eritme",
+      "hint": "PLA, ABS, PETG"
+    },
+    {
+      "left": "SLA / DLP",
+      "right": "UV ışıkla sıvı reçine kürleme",
+      "hint": "Yüksek yüzey hassasiyeti"
+    },
+    {
+      "left": "SLS",
+      "right": "Polimer tozunu lazerle sinterleme",
+      "hint": "Desteksiz baskı"
+    },
+    {
+      "left": "SLM / EBM",
+      "right": "Metal tozunu tam ergitme",
+      "hint": "Havacılık ve savunma"
+    },
+    {
+      "left": "Termistör (NTC)",
+      "right": "Nozul ve tabla sıcaklık ölçümü",
+      "hint": "Sıcaklık sensörü"
+    },
+    {
+      "left": "Trapez Vidalı Mil",
+      "right": "Z ekseni dikey hareketi",
+      "hint": "Hassas katman yüksekliği"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi 3D yazıcıların geleneksel talaşlı imalat yöntemlerine göre temel avantajlarından biridir?",
+      "options": [
+        "Kalıp maliyeti olmadan karmaşık geometrili prototiplerin hızlı üretilmesi",
+        "Milyonlarca adetlik seri üretimde enjeksiyon kalıplamadan daha hızlı olması",
+        "Baskı sonrasında hiçbir zaman yüzey temizliği veya destek sökümü gerektirmemesi",
+        "Sadece tek tip metal alaşım kullanabilmesi"
+      ],
+      "correctIndex": 0,
+      "explanation": "3D yazıcılar kalıp gerektirmeden katmanlı üretim yaptığı için karmaşık geometrili prototip ve az adetli özel parçalarda çok ekonomiktir."
+    },
+    {
+      "question": "Sıvı fotopolimer reçine haznesindeki malzemeyi dijital projektörle tüm katmanı tek seferde pozlayarak katılaştıran teknik hangisidir?",
+      "options": [
+        "FDM",
+        "DLP",
+        "SLS",
+        "LOM"
+      ],
+      "correctIndex": 1,
+      "explanation": "DLP (Digital Light Processing), sıvı reçineyi projektör ışığıyla katman bazlı olarak tek seferde sertleştirir."
+    },
+    {
+      "question": "Bir FDM 3D yazıcıda step motorların konum bilgisini sıfırlamak (Home işlemi) için kullanılan eleman aşağıdakilerden hangisidir?",
+      "options": [
+        "Termistör",
+        "Isıtıcı fişek",
+        "Limit anahtarı (Endstop)",
+        "Trapez somun"
+      ],
+      "correctIndex": 2,
+      "explanation": "Limit anahtarları (mekanik, optik veya endüktif endstop) eksenlerin X=0, Y=0, Z=0 başlangıç noktalarını belirler."
+    },
+    {
+      "question": "Elektrik güvenliği açısından 3D yazıcı güç bağlantısı yapılırken aşağıdakilerden hangisi yanlıştır?",
+      "options": [
+        "230 V AC girişinde sigortalı ve anahtarlı soket kullanmak",
+        "Metal şaseyi koruma topraklamasına (PE) bağlamak",
+        "Yüksek akım çeken ısıtıcı tabla uçlarını lehimleyip doğrudan klemense sıkmak",
+        "Enerji vermeden önce multimetre ile kısa devre kontrolü yapmak"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lehimli uçlar vidalı klemens altında zamanla ezilip gevşer ve yüksek akımda ısınmaya/yangına yol açabilir; mutlaka kablo yüksüğü (ferrule) kullanılmalıdır."
+    },
+    {
+      "question": "Baskı sırasında tablaya yapışmayı artırmak ve parçanın köşelerinin kalkmasını (warping) önlemek için parça tabanına bitişik örülen kenarlık hangisidir?",
+      "options": [
+        "Skirt",
+        "Brim",
+        "Infill",
+        "Retraction"
+      ],
+      "correctIndex": 1,
+      "explanation": "Brim, parçanın ilk katman tabanına doğrudan bitişik geniş bir kenarlık ekleyerek tabla tutunmasını artırır."
+    },
+    {
+      "question": "Aşağıdaki bakım işlemlerinden hangisi 3D yazıcının haftalık bakım rutini içinde yer alır?",
+      "options": [
+        "Doğrusal millerin ve Z ekseni trapez vidasının temizlenip yağlanması",
+        "Her baskı öncesi cam tablanın IPA ile silinmesi",
+        "Tüm rulmanların ve triger kayışların sıfırdan değiştirilmesi",
+        "Yazıcının gövde sigma profillerinin kesilmesi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Doğrusal millerin, Z vidasının yağlanması ve fan tozlarının temizlenmesi haftalık bakım işlemleri arasındadır; tabla temizliği ise günlük/baskı öncesi yapılır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Yeni montajı tamamlanan bir 3D yazıcıya ilk kez enerji vermeden önceki kontrol adımlarını sıralayınız.",
+      "items": [
+        "Şase vidalarını, kayış gerginliğini ve eksenlerin elle serbest hareketini kontrol et.",
+        "230 V AC topraklama (PE) ve DC güç polarite (+/-) bağlantılarını gözle doğrula.",
+        "Multimetre ile güç girişlerinde kısa devre olmadığını ölç.",
+        "Yazıcıyı enerjilendirip anakart üzerinden Home (sıfırlama) ve ısıtma testlerini yap."
+      ],
+      "explanation": "Önce mekanik serbestlik, sonra elektriksel polarite ve kısa devre ölçümü yapılmadan cihaza enerji verilmemelidir."
+    },
+    {
+      "prompt": "3D yazıcının haftalık mekanik bakım adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Yazıcının enerjisini kes ve sıcak parçaların soğumasını bekle.",
+        "Lineer milleri ve trapez vidayı eski yağ ve tozlardan bezle temizle.",
+        "Temizlenen millere uygun PTFE veya lityum bazlı ince yağ uygula.",
+        "Kayış gerginliğini ve eksenlerin akıcı hareketini test et."
+      ],
+      "explanation": "Eski kirli yağ temizlenmeden yeni yağ sürülmemeli ve tüm bakım işlemleri enerji kesik/soğuk durumda yapılmalıdır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Atölyede X Ekseni Katman Kayması (Layer Shifting)",
+      "scenario": "Bir öğrenci FDM tipi 3D yazıcıda 4 saatlik bir motor muhafaza kutusu basarken, baskının ortasından itibaren üst katmanların X ekseni yönünde yaklaşık 5 mm sağa kaydığını fark etmiştir.",
+      "question": "Bu arızanın en olası mekanik/elektriksel nedeni ve ilk kontrol adımı aşağıdakilerden hangisidir?",
+      "options": [
+        "X ekseni GT2 kayışının gevşemesi veya motor kasnağı setskur vidasının gevşeyip adım kaçırması",
+        "Isıtıcı tablanın 60 °C yerine 58 °C olması",
+        "SD karttaki dosya adının Türkçe karakter içermesi",
+        "Nozul çapının 0,4 mm yerine 0,6 mm seçilmesi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Açık çevrim çalışan step motorlarda eksen kayışının gevşekliği, kasnak setskurunun gevşemesi veya aşırı hız/düşük sürücü akımı katman kaymasına yol açar."
+    },
+    {
+      "title": "Hotend Tıkanıklığı ve Erken Filaman Yumuşaması",
+      "scenario": "Baskı başladıktan 15 dakika sonra nozuldan filaman akışı tamamen durmuş, besleme dişlisi filamanı sıyırmaya başlamıştır. Kontrolde hotend üzerindeki soğutma fanının dönmediği görülmüştür.",
+      "question": "Soğutma fanının çalışmamasının tıkanıklığa yol açma nedeni nedir?",
+      "options": [
+        "Isı, soğutucu bloktan yukarı taşarak filamanı barel içinde erken eritmiş ve şişmesine neden olmuştur",
+        "Fan dönmeyince anakart 24 V beslemeyi kesmiştir",
+        "Isıtıcı tabla sıcaklığı 200 °C'ye çıkmıştır",
+        "Z ekseni limit anahtarı basılı kalmıştır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hotend soğutma fanı ısı bariyerini soğuk tutar. Fan durursa ısı yukarı tırmanır (heat creep) ve filaman erime bölgesi dışında şişerek kanalı tıkar."
+    }
+  ]
+}

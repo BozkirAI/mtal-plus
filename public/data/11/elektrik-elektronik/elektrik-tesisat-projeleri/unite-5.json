@@ -1,0 +1,390 @@
+{
+  "id": "11-elektrik-elektronik-elektrik-tesisat-projeleri-u5",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Elektrik Tesisat Projeleri",
+  "subjectSlug": "elektrik-tesisat-projeleri",
+  "unitNumber": 5,
+  "title": "Bilgisayarlı YG Sistemleri Tek Hat Projeleri",
+  "estimatedMinutes": 30,
+  "sourceBook": {
+    "title": "Elektrik Tesisat Projeleri 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/ELEKTRİK TESİSAT PROJELERİ-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "318-349",
+    "chapter": "5. Öğrenme Birimi: Bilgisayarlı YG Sistemleri Tek Hat Projeleri"
+  },
+  "summaryCards": [
+    {
+      "heading": "Gerilim Seviyeleri, YG İletim-Dağıtım Zinciri ve YG Proje Sembolleri",
+      "coreIdea": "Elektrik enerjisini düşük kayıpla uzak mesafelere iletmek için gerilim trafolarla yükseltilir; şebekeler AG (0–1 kV), OG (1–34,5 kV), YG (34,5–154 kV) ve ÇYG (>154 kV) olarak sınıflandırılır.",
+      "detailedExplanation": "Santrallerde generatörler tarafından üretilen elektrik enerjisinin akım değerini ve dolayısıyla hatlardaki I²·R omik kayıplarını en aza indirerek uzak mesafelere güvenli biçimde taşınabilmesi için güç transformatörleriyle yükseltilmesi gerekir. Ders kitabındaki sınıflandırmaya göre gerilim kademeleri şunlardır: Alçak Gerilim (AG) 0–1 kV arası, Orta Gerilim (OG) 1 kV–34,5 kV arası, Yüksek Gerilim (YG) 34,5 kV–154 kV arası ve Çok Yüksek Gerilim (ÇYG) 154 kV ve üzeri. Enerji yol haritasında santralden çıkan enerji yükseltici trafo merkezleriyle yükseltilir, enerji nakil hatları (ENH) ile iletilir, iletim ve dağıtım trafo merkezlerinde orta gerilim düzeyine indirilir ve yerleşim yerlerindeki direk veya bina tipi trafo merkezlerinde 0,4 kV (400/230 V) alçak gerilime dönüştürülerek tüketicilere ulaştırılır. YG tesis projelerinde kullanılan başlıca teçhizatlar; yük ayırıcısı, yük kesicisi (SF6/vakum), havai hat iletkenleri, XLPE yer altı kabloları, akım ve gerilim ölçü transformatörleri, güç transformatörleri, generatör, parafudr (aşırı gerilim/yıldırım koruyucu), elektrik sayacı, ampermetre, voltmetre, topraklama bıçakları/ekipmanları ve direklerdir. Bu ekipmanların her biri CAD projelerinde standart sembollerle çizilir ve projede mutlaka ayrı bir semboller listesi (lejant) sayfasında açıklanır.",
+      "bulletPoints": [
+        "Gerilim kademeleri: AG (0–1 kV), OG (1–34,5 kV), YG (34,5–154 kV) ve ÇYG (154 kV ve üzeri).",
+        "Yüksek gerilim kullanımının temel amacı iletim hatlarındaki akımı düşürerek enerji kayıplarını minimuma indirmektir.",
+        "Enerji nakil hatları (ENH) üzerinden gelen gerilim son dağıtım trafosunda 0,4 kV (400 V) alçak gerilime düşürülür.",
+        "YG projelerinde yük ayırıcısı, kesici, güç trafosu, akım/gerilim ölçü trafosu ve parafudr gibi elemanlar kullanılır; alçak gerilim sigortası YG tarafında yer almaz.",
+        "Üretici firmalara göre sembol detayları değişebileceğinden her YG projesinde mutlaka açıklayıcı bir semboller listesi bulunur."
+      ],
+      "examTip": "Gerilim aralıkları (AG: 0–1 kV, OG: 1–34,5 kV, YG: 34,5–154 kV, ÇYG: ≥154 kV) ve YG projelerinde hangi elemanların kullanılıp kullanılmadığı (ör. AG sigortası kullanılmaz) sınavda doğrudan sorulur.",
+      "commonMistakes": [
+        "0–1 kV arasını yüksek gerilim sanmak (0–1 kV alçak gerilimdir; YG 34,5–154 kV arasıdır).",
+        "Parafudru aşırı akım sigortası sanmak (parafudr yıldırım ve açma-kapama kaynaklı aşırı gerilimleri toprağa deşarj eder)."
+      ],
+      "realWorldExample": "Bir hidroelektrik santralde 15 kV düzeyinde üretilen enerji yükseltici trafoyla 154 kV veya 380 kV seviyesine çıkarılıp ENH ile şehirlere taşınır, indirici merkezde 34,5 kV'a ve mahalle trafosunda 0,4 kV'a düşürülerek binalara dağıtılır.",
+      "textDiagram": "ELEKTRİK ENERJİSİ İLETİM VE DAĞITIM ZİNCİRİ\n[Santral (Generatör)] --> [Yükseltici Trafo] ===(ENH: YG / ÇYG)===> [İndirici TM]\n                                                                            |\n                                                                       (OG: 34,5 kV)\n                                                                            v\n  [Tüketici AG Pano] <---(AG: 0,4 kV)--- [Direk / Bina Tipi Trafo] <--------+ "
+    },
+    {
+      "heading": "YG Tesisleri Modüler Hücreleri ve Tek Hat Şemalarının Çizimi",
+      "coreIdea": "YG tesis tek hat şeması; enerjinin giriş noktasından 400 V AG panosuna kadar modüler hücreleri (giriş, ölçü, çıkış/trafo koruma) ile içlerindeki ayırıcı, kesici, ölçü trafosu ve XLPE kabloları TEDAŞ şartnamelerine uygun biçimde gösterir.",
+      "detailedExplanation": "Yüksek gerilim tesislerinin tek hat şemaları; yürürlükteki Elektrik İç Tesisleri Proje Hazırlama Yönetmeliği ve TEDAŞ (Türkiye Elektrik Dağıtım A.Ş.) Teknik Şartnameleri esas alınarak CAD ortamında (uygun katman/layer, çizgi kalınlığı ve Arial/Times New Roman yazı standardıyla) hazırlanır. Üç fazlı karmaşık sistemin tek bir ana hat çizgisiyle sade ve okunabilir biçimde gösterilmesine tek hat şeması denir. Tipik bir 36 kV (34,5 kV işletme gerilimli) modüler hücreli YG tesisinin tek hat şeması üç temel hücreden oluşur: (1) Giriş Hücresi: Enerji nakil hattı direğinden veya şebeke ringinden XLPE izoleli kablolarla gelen enerjinin yük ayırıcısı ve topraklama bıçağı üzerinden bara sistemine alındığı hücredir. (2) Ölçü Hücresi: Tesisin orta/yüksek gerilim tarafında enerji ölçümü yapabilmek için akım ölçü transformatörleri (AT) ve gerilim ölçü transformatörlerinin (GT) bulunduğu ve sekonder uçlarının elektrik sayacına bağlandığı hücredir. (3) Çıkış (Trafo Koruma) Hücresi: Sigortalı yük ayırıcısı veya kesici üzerinden güç transformatörünün primer sargılarına enerji aktaran hücredir. Güç transformatörü primer gerilimi sekonderde 400 V (0,4 kV) alçak gerilime düşürerek tüketicinin alçak gerilim ana dağıtım panosunu besler. CAD çiziminde hücre çerçeveleri, bara hatları, hücre içi semboller, kablo etiketleri ve teknik açıklamalar ayrı katmanlarda düzenli olarak gösterilir.",
+      "bulletPoints": [
+        "YG tek hat şemaları Elektrik İç Tesisleri Proje Hazırlama Yönetmeliği ve TEDAŞ Teknik Şartnamelerine göre çizilir.",
+        "Modüler YG tesisi temel olarak Giriş Hücresi, Ölçü Hücresi ve Çıkış (Trafo Koruma) Hücresinden oluşur.",
+        "Ölçü hücresinde akım ve gerilim ölçü transformatörleri yer alır; enerji tüketimi bunlara bağlı sayaç üzerinden ölçülür.",
+        "Çıkış hücresi güç transformatörünün primerini besler; trafo sekonderi 400 V alçak gerilimle tüketici AG panosuna bağlanır.",
+        "Hücreler arası ve saha bağlantılarında YG/OG sınıfı XLPE yalıtımlı kablolar ve kesici/ayırıcı kombinasyonları gösterilir."
+      ],
+      "examTip": "36 kV modüler YG tesisinin üç ana hücresini (Giriş → Ölçü → Çıkış) ve her hücredeki ana elemanların görevini (Ölçü hücresinde akım + gerilim ölçü trafosu ve sayaç) sıralı şekilde bil.",
+      "commonMistakes": [
+        "Yük ayırıcısı ile yük kesicisinin görevini karıştırmak (kesiciler kısa devre akımlarını da kesebilir; ayırıcılar ise yüksüz veya anma yük akımında gözle görülür ayırma sağlar).",
+        "Ölçü hücresinde sayacın doğrudan 34,5 kV baraya bağlandığını sanmak (mutlaka akım ve gerilim ölçü trafoları üzerinden bağlanır)."
+      ],
+      "realWorldExample": "Bir organize sanayi tesisinin 36 kV beton köşk trafo merkezinde enerji önce giriş hücresindeki yük ayırıcısından baraya alınır, ölçü hücresindeki akım/gerilim trafolarıyla sayaç ölçümü yapılır ve çıkış hücresindeki kesiciden 1.000 kVA güç trafosuna verilerek fabrikanın 400 V AG panosu beslenir.",
+      "textDiagram": "36 kV MODÜLER YG TESİSİ TEK HAT ŞEMASI AKIŞI\n\n [ENH Direği / Şebeke] --(XLPE Kablo)--> +------------------+------------------+------------------+\n                                         |  1. GİRİŞ HÜCRESİ |  2. ÖLÇÜ HÜCRESİ | 3. ÇIKIŞ HÜCRESİ |\n                                         |  Yük Ayırıcısı    |  Akım Trafosu    | Kesici / YG Sig. |\n                                         |  Topraklama Bıçağı|  Gerilim Trafosu |        |         |\n                                         +---------+--------+--------+---------+--------+---------+\n                                                   |                 |                  |\n                                                   |            [Sayaç]                 v\n                                                   +---(36 kV Bara)--+          [Güç Trafosu]\n                                                                                 (34,5/0,4 kV)\n                                                                                        |\n                                                                                        v\n                                                                              [400 V AG Panosu]"
+    },
+    {
+      "heading": "Direk Tipi Trafo Tesisleri, Güvenlik ve Topraklama Standartları",
+      "coreIdea": "Direk tipi trafo tesislerinde maksimum 400 kVA güçte transformatör kullanılır; girişte YG sigortası, topraklı ayırıcı ve parafudr yer alır, koruma ve işletme topraklamaları standart kesitlerle ayrı ayrı güvence altına alınır.",
+      "detailedExplanation": "Kırsal yerleşimler, küçük işletmeler veya tarımsal sulama gibi orta ölçekli yüklerin beslenmesinde bina köşk yerine daha ekonomik olan direk tipi trafo tesisleri kullanılır. Direk üzerine monte edilen güç transformatörlerinin kapasitesi mekanik taşıma ve güvenlik sınırları gereği en fazla 400 kVA olabilir (400 kVA üzeri trafolar bina/köşk tipi tesislere kurulur). Direk tipi trafolar insanların kolaylıkla erişemeyeceği güvenli yükseklikte konumlandırılır ve çevresi metal koruma profilleriyle muhafaza altına alınır. Trafonun YG giriş tarafında mutlaka üç temel koruma/kumanda elemanı bulunur: (1) Aşırı akım/kısa devre koruması için YG sigortası, (2) bakım sırasında güvenli ayırma ve topraklama için topraklı ayırıcı ve (3) yıldırım ile atmosferik aşırı gerilimlere karşı parafudr. Direk tipi trafo bağlantı şemasında topraklama hayati önem taşır: Direk gövdesinin koruma topraklaması için 2 m uzunluğunda 65×65×7 mm galvanizli köşebent profil, trafonun yıldız noktası işletme topraklaması için ise 1×50 mm² NYY kablo kullanılır. Ayrıca Elektrik Tesislerinde Topraklamalar Yönetmeliği'ne göre geleneksel 50×100 cm topraklama levhası yerine 30×3,5 mm galvaniz şerit kullanılması önerilir; çünkü aynı malzemeden elde edilen 50×100 levhanın kendi yayılma direnci 47,14 Ω iken, 16,3 m uzunluğundaki 30×3,5 mm galvaniz şeridin direnci 15,3 Ω'a düşerek üç kattan fazla iyileşme sağlar.",
+      "bulletPoints": [
+        "Direk tipi trafo tesislerinde en fazla 400 kVA gücünde transformatör kullanılabilir; daha büyük trafolar köşk/bina tipine alınır.",
+        "Direk tipi trafo yüksek gerilim hattını beslemek için değil, YG/OG hattından aldığı enerjiyi alçak gerilime (0,4 kV) düşürerek tüketiciye dağıtmak için kullanılır.",
+        "Giriş korumaları: YG sigortası, topraklı ayırıcı ve yıldırım/aşırı gerilime karşı parafudr.",
+        "Topraklama elemanları: Direk koruma topraklamasında 2 m 65×65×7 mm galvanizli profil; işletme topraklamasında 1×50 mm² NYY kablo.",
+        "50×100 topraklama levhasının direnci 47,14 Ω iken, aynı malzeme 16,3 m (30×3,5 mm) galvaniz şerit yapıldığında direnç 15,3 Ω'a düşer."
+      ],
+      "examTip": "Maksimum 400 kVA sınırı, 2 m 65×65×7 mm galvaniz profil (koruma), 1×50 mm² NYY (işletme), parafudrun görevi ve 47,14 Ω levha vs. 15,3 Ω şerit karşılaştırması önemli sınav detaylarıdır.",
+      "commonMistakes": [
+        "Direk tipi trafonun yüksek gerilim hattını beslediğini sanmak (tam tersine YG/OG hattından beslenip AG şebekesini besler).",
+        "400 kVA sınırını aşan 630 kVA veya 1.000 kVA trafoların da direk üzerine konabileceğini düşünmek.",
+        "Topraklama levhasının aynı kütledeki galvaniz şeritten daha düşük direnç verdiğini zannetmek (şerit 15,3 Ω ile çok daha etkilidir)."
+      ],
+      "realWorldExample": "Bir tarımsal sulama kooperatifi için kurulan 250 kVA direk tipi trafo tesisinde 34,5 kV ENH girişine topraklı ayırıcı, parafudr ve YG sigortası bağlanır; direk koruma topraklaması 65×65×7 mm profil ve 30×3,5 mm şeritle, trafo işletme topraklaması ise 1×50 mm² NYY kablo ile ayrı noktadan toprağa indirilir.",
+      "textDiagram": "DİREK TİPİ TRAFO TESİSİ KORUMA VE TOPRAKLAMA YAPISI\n\n  [OG/YG Havai Hat (ENH)]\n            |\n    [Topraklı Ayırıcı] ---+---> [Parafudr] ---> (Toprak)\n            |             |\n      [YG Sigortası]      |\n            |             |\n  +-------------------+   |\n  | Güç Trafosu       |   |  (Maks. 400 kVA, yüksekte & profilli)\n  | (34,5 / 0,4 kV)   |   |\n  +---+-----------+---+   |\n      |           |       +-- Direk Koruma Topraklaması: 2m 65x65x7 mm Galvaniz Profil\n  (0,4 kV AG)     +---------- Trafo İşletme Topraklaması: 1x50 mm2 NYY Kablo\n      v\n  [AG Dağıtım Panosu]"
+    },
+    {
+      "heading": "Mevcut Nakil Hatlarında Değişikliklere Ait Deplase İşlemleri",
+      "coreIdea": "Mevcut elektrik hatlarının (havai hat, yer altı kablosu veya trafo) yerinin ya da güzergâh yönünün değiştirilmesine deplase denir; doğal afetler, yeni hat bölünmesi, arazi şartları veya taşıma şekli değişikliği sebebiyle uygulanır.",
+      "detailedExplanation": "Şehirleşme, yol genişletme, imar değişiklikleri, yeni trafo ilaveleri veya doğal afetler sebebiyle mevcut enerji nakil hatlarının bulunduğu yerden kaldırılıp başka bir güzergâha taşınması gerekebilir. Elektrik hatlarının yerinin değiştirilmesi ya da yerleştirilen hatların yönlerinin değiştirilmesi işlemine deplase (yer değiştirme) denir. Deplase işlemleri havai hatlarda, yer altı kablolarında ve trafo tesislerinde uygulanabilir ve yetkili özel elektrik mühendislik/taahhüt şirketleri tarafından yürütülür. Deplase ihtiyacını doğuran dört temel durum vardır: (1) Mevcut hatların deprem, toprak kayması, sel gibi doğal afetlerden dolayı yerinin değişmesi zorunluluğu, (2) enerji hattının belirli bir noktasının bölünerek yeni bir enerji hattı veya ek trafo/hücre (ör. mevcut sisteme 1 trafo ve 2 hücre eklenmesi) oluşturulması, (3) arazi şartlarında ortaya çıkan sorunlar nedeniyle farklı güzergâhtan aktarım yapılması ve (4) enerji hattındaki taşıma şeklinin değiştirilmesi (ör. havai hattın yer altı XLPE kablosuna alınması). Deplase uygulama aşamaları altı sistemli adımda yürütülür: teknik bilgilerin araştırılması, değiştirilecek eski hat bölgesinin tespiti, taşınacak yeni alan ve bölünme noktasının belirlenmesi, gerekli resmî/yasal izinlerin alınması, yer değiştirme ve yeni hat bağlantısının yapılması, son olarak hat çekiminin tamamlanıp kapatma ve bağlama işlemlerinin bitirilmesi.",
+      "bulletPoints": [
+        "Deplase; mevcut elektrik hatlarının veya trafoların yerinin ya da yönünün değiştirilmesi işlemidir.",
+        "Deplase nedenleri: doğal afetler (deprem/sel/heyelan), hattın bölünerek yeni hat/trafo eklenmesi, arazi engelleri ve taşıma şekli değişikliği (havai -> yer altı).",
+        "Havai hatlar, yer altı hatları ve trafo merkezleri deplase kapsamına girebilir.",
+        "Deplase yapımında fiziksel çalışmaya başlamadan önce teknik etüt, güzergâh tespiti ve yasal izinlerin alınması şarttır.",
+        "Mevcut bir sisteme trafo ilave edilmesi gerektiğinde deplase tek hat şemasında yeni hücreler ve trafo açıkça belirtilir."
+      ],
+      "examTip": "Deplase kavramının tanımı ('hatların yerinin veya yönünün değiştirilmesi'), deplase gerektiren 4 neden ve uygulama işlem sırası sınavlarda hem boşluk doldurma hem D/Y hem de sıralama sorusu olarak karşımıza çıkar.",
+      "commonMistakes": [
+        "Deplase işleminin sadece havai direklerin sökülmesi olduğunu sanmak (yer altı kabloları ve trafo ilaveleri de deplase projesidir).",
+        "Yasal izin ve dağıtım şirketi onayı alınmadan mevcut enerji hattında yer değiştirme çalışmasına başlamak."
+      ],
+      "realWorldExample": "Yeni açılan bir bulvarın ortasında kalan 34,5 kV havai nakil hattının kaldırılarak yol kenarından yer altı XLPE kablosuyla geçirilmesi ve güzergâha yeni bir 630 kVA köşk trafo (2 modüler hücre + 1 trafo) eklenmesi için kapsamlı bir deplase projesi hazırlanır.",
+      "textDiagram": "DEPLASE İŞLEMİ UYGULAMA SIRASI\n[1. Teknik Araştırma] -> [2. Eski Hat Bölgesini Belirle] -> [3. Yeni Güzergâh & Bölme Noktası]\n                                                                            |\n[6. Hat Çekimi, Kapatma & Bağlama] <- [5. Yeni Hat Taşıma & Bağlantı] <- [4. Yasal İzinler]"
+    },
+    {
+      "heading": "Deplase Projesi Dosyası İçeriği, Hesaplamaları ve CAD Çizim Standartları",
+      "coreIdea": "Bir deplase projesi dosyası yalnızca tek hat şemasından ibaret değildir; gerekçe raporu, keşif/direk listesi, OG kablo kesit ve kısa devre hesapları, kanal detayı, topraklama, vaziyet planı ve ENH profil planını eksiksiz içerir.",
+      "detailedExplanation": "Dağıtım şirketi (TEDAŞ/EDAŞ) onayına sunulacak bilgisayarlı bir YG deplase projesi, hem hesap dosyalarını hem de CAD (*.dwg) çizim paftalarını bütünleşik olarak barındırmalıdır. Ders kitabında belirtildiği üzere standart bir deplase projesinde şu 11 temel bileşen yer alır: (1) Deplase projesi gerekçe raporu (hattın neden taşındığının teknik ve idari açıklaması), (2) Keşif listesi (kullanılacak tüm kablo, direk, izolatör, hücre ve aksesuarların metrajı), (3) Direk listesi (yeni ve demonte edilecek direklerin tipleri, tepe kuvvetleri ve numaraları), (4) OG kablo kesit hesabı (yük akımı ve gerilim düşümüne göre XLPE kablo kesitinin doğrulanması), (5) Kısa devre hesabı (kesicilerin, baraların ve kabloların termik/dinamik kısa devre dayanım kontrolü), (6) Sembol tablosu, (7) Yer altı kablosu kanal detayı (kazı derinliği, kum yatağı, ikaz bandı, koruma tuğlası/borusu kesit çizimi), (8) Topraklama projesi, (9) Vaziyet planı (eski ve yeni güzergâhın harita üzerinde gösterimi), (10) Deplase tek hat şeması (eski/yeni hücre ve bağlantılar) ve (11) Enerji nakil hattı (ENH) profil planı (arazi eğimi, direk aralıkları ve iletken sehim/gabari kontrolü). CAD çizimlerinde proje kapağı, vaziyet planı, hücreler, tek hat ve direk bağlantı şemaları için ayrı katmanlar (layer) ve uygun çizgi kalınlıkları oluşturulur; yazılarda Arial veya Times New Roman kullanılır ve dosya standart isimle (*.dwg) arşivlenir.",
+      "bulletPoints": [
+        "Deplase projesinin zorunlu mühendislik hesapları: OG kablo kesit hesabı ve kısa devre hesabı.",
+        "İdari ve metraj belgeleri: Deplase gerekçe raporu, keşif listesi ve direk listesi.",
+        "Teknik çizim paftaları: Vaziyet planı, deplase tek hat şeması, ENH profil planı, yer altı kablo kanal detayı, topraklama projesi ve sembol tablosu.",
+        "CAD çiziminde hücreler, kablolar, semboller ve açıklamalar için ayrı layer'lar (katmanlar) ve okunaklı standart fontlar (Arial / Times New Roman) kullanılır.",
+        "Yüksek gerilim tesislerinde çalışma güvenliği ve kaçak akım/topraklama kontrolleri proje ve saha kabulünün ayrılmaz parçasıdır."
+      ],
+      "examTip": "Deplase projesinde bulunan temel doküman ve hesapları (gerekçe raporu, keşif/direk listesi, OG kablo kesit ve kısa devre hesabı, kanal detayı, topraklama, vaziyet, tek hat ve ENH profil planı) gruplayarak aklında tut.",
+      "commonMistakes": [
+        "Deplase projesinde sadece vaziyet planı çizmenin yeterli olacağını düşünmek (OG kablo kesit hesabı, kısa devre hesabı ve ENH profil planı gibi kritik hesaplar zorunludur).",
+        "CAD projesinde eski hat ile yeni deplase hattını aynı katman ve renkte çizerek şemayı okunamaz hâle getirmek."
+      ],
+      "realWorldExample": "Bir fabrika arazisinden geçen 34,5 kV ENH'nin arsa sınırına taşınması projesinde mühendis; gerekçe raporu, direk/keşif listesi, OG XLPE kablo kesit ve kısa devre hesapları ile vaziyet, kanal detayı, topraklama, profil ve deplase tek hat paftalarını tek bir CAD dosya setinde onay makamına sunar.",
+      "textDiagram": "DEPLASE PROJESİ DOSYA YAPISI (11 TEMEL BİLEŞEN)\n+------------------------+------------------------+-------------------------+\n| İDARİ & METRAJ         | MÜHENDİSLİK HESAPLARI  | CAD ÇİZİM PAFTALARI     |\n+------------------------+------------------------+-------------------------+\n| 1. Gerekçe Raporu      | 4. OG Kablo Kesit Hes. | 6. Sembol Tablosu       |\n| 2. Keşif Listesi       | 5. Kısa Devre Hesabı   | 7. Kablo Kanal Detayı   |\n| 3. Direk Listesi       |                        | 8. Topraklama Projesi   |\n|                        |                        | 9. Vaziyet Planı        |\n|                        |                        | 10. Deplase Tek Hat Şem.|\n|                        |                        | 11. ENH Profil Planı    |\n+------------------------+------------------------+-------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Yüksek Gerilim (YG)",
+      "definition": "Santrallerde üretilen enerjinin trafolarla yükseltilip iletim hatlarıyla taşındığı, ders kitabına göre 34,5 kV–154 kV aralığındaki gerilim kademesidir.",
+      "note": "AG: 0–1 kV, OG: 1–34,5 kV, ÇYG: ≥154 kV."
+    },
+    {
+      "term": "Tek Hat Şeması",
+      "definition": "Üç fazlı yüksek gerilim sistemindeki giriş, ölçü ve çıkış hücreleri ile kesici, ayırıcı, ölçü trafosu, XLPE kablo ve güç trafosu bağlantılarının tek çizgiyle gösterildiği standart şemadır."
+    },
+    {
+      "term": "Modüler Hücre",
+      "definition": "YG tesislerinde giriş, ölçü ve çıkış (trafo koruma) işlevlerini ayrı metal muhafazalı bölmelerde toplayan fabrikasyon anahtarlama ünitesidir."
+    },
+    {
+      "term": "Parafudr",
+      "definition": "Yüksek gerilim tesislerini ve transformatörleri yıldırım düşmesi veya şebeke manevralarından kaynaklanan aşırı gerilim darbelerine karşı toprağa deşarj ederek koruyan elemandır."
+    },
+    {
+      "term": "Direk Tipi Trafo Tesisi",
+      "definition": "En fazla 400 kVA gücündeki dağıtım trafosunun insanların erişemeyeceği yükseklikte direk üzerine monte edilip YG sigortası, topraklı ayırıcı ve parafudrla korunduğu tesistir."
+    },
+    {
+      "term": "Deplase (Yer Değiştirme)",
+      "definition": "Mevcut havai hat, yer altı kablosu veya trafo tesislerinin doğal afet, imar, arazi şartı ya da hat bölünmesi sebebiyle yerinin veya yönünün değiştirilmesi işlemidir."
+    },
+    {
+      "term": "ENH (Enerji Nakil Hattı)",
+      "definition": "Elektrik enerjisini üretim santrallerinden trafo merkezlerine ve dağıtım noktalarına taşıyan yüksek/orta gerilim iletim hattıdır."
+    },
+    {
+      "term": "XLPE Kablo",
+      "definition": "Çapraz bağlı polietilen yalıtımlı, yüksek gerilim ve orta gerilim yer altı/hücre bağlantılarında yüksek elektriksel ve termal dayanımı nedeniyle kullanılan güç kablosudur."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "AG, OG, YG ve ÇYG şebekelerinin gerilim aralıkları nelerdir?",
+      "back": "AG: 0–1 kV, OG: 1–34,5 kV, YG: 34,5–154 kV, ÇYG: 154 kV ve üzeri.",
+      "hint": "1 kV, 34,5 kV ve 154 kV eşik değerlerini hatırla.",
+      "tag": "Gerilim Seviyeleri"
+    },
+    {
+      "front": "36 kV modüler YG tesisinin tek hat şemasında bulunan üç temel hücre hangileridir?",
+      "back": "Giriş hücresi, Ölçü hücresi (akım ve gerilim ölçü trafosu + sayaç) ve Çıkış (trafo koruma) hücresi.",
+      "hint": "Giriş -> Ölçüm -> Çıkış sırası.",
+      "tag": "Tek Hat Şeması"
+    },
+    {
+      "front": "Direk tipi trafo tesislerinde en fazla kaç kVA güçte trafo kullanılabilir ve girişte hangi 3 koruma elemanı yer alır?",
+      "back": "En fazla 400 kVA trafo kullanılır; girişte YG sigortası, topraklı ayırıcı ve parafudr bulunur.",
+      "hint": "400 kVA üzeri bina/köşk tipi olur.",
+      "tag": "Direk Tipi Trafo"
+    },
+    {
+      "front": "Direk tipi trafo tesisinde koruma ve işletme topraklaması için hangi malzemeler kullanılır?",
+      "back": "Direk koruma topraklamasında 2 m uzunluğunda 65×65×7 mm galvanizli profil; trafo işletme topraklamasında 1×50 mm² NYY kablo kullanılır.",
+      "hint": "Profil (koruma) ve 50 mm² NYY (işletme).",
+      "tag": "Topraklama"
+    },
+    {
+      "front": "Topraklama levhası (50×100 cm) yerine neden 30×3,5 mm galvaniz şerit önerilir?",
+      "back": "50×100 cm levhanın kendi direnci 47,14 Ω iken, aynı malzeme 16,3 m uzunluğunda 30×3,5 mm şerit yapıldığında direnç 15,3 Ω'a düşer.",
+      "hint": "Yayılma direnci üç kattan fazla azalır.",
+      "tag": "Topraklama"
+    },
+    {
+      "front": "Deplase nedir ve hangi dört durumda deplase işlemine ihtiyaç duyulur?",
+      "back": "Elektrik hatlarının yerinin veya yönünün değiştirilmesidir. Nedenleri: (1) Doğal afetler, (2) hattın bölünüp yeni hat/trafo eklenmesi, (3) arazi şartları, (4) taşıma şeklinin değişmesi.",
+      "hint": "Yer değiştirme projesi.",
+      "tag": "Deplase"
+    },
+    {
+      "front": "Bir YG deplase projesinde bulunması gereken iki temel mühendislik hesabı hangileridir?",
+      "back": "OG kablo kesit hesabı ve kısa devre hesabı.",
+      "hint": "Biri akım/gerilim düşümü, diğeri arıza dayanımı içindir.",
+      "tag": "Deplase Projesi"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "0–1 kV arası gerilim değerine sahip elektrik tesislerine yüksek gerilim (YG) tesisleri denir.",
+      "isTrue": false,
+      "explanation": "0–1 kV arası Alçak Gerilim (AG) tesisleridir; Yüksek Gerilim (YG) 34,5 kV–154 kV aralığındadır."
+    },
+    {
+      "statement": "Yüksek gerilim tesis projelerinde malzemelerin standart gösterimi için semboller kullanılır ve bunların anlamları ayrı bir sembol listesinde verilir.",
+      "isTrue": true,
+      "explanation": "Üreticilere göre ufak farklılıklar olabileceğinden kullanılan tüm YG sembolleri projede sembol listesi sayfasında açıklanır."
+    },
+    {
+      "statement": "Enerji hattının belli bir noktasının bölünüp yeni bir enerji hattı veya trafo ilavesi yapılması gereken durumlarda deplase projesi hazırlanır.",
+      "isTrue": true,
+      "explanation": "Hat bölünmesi, güzergâh değişikliği veya mevcut hatta yeni hücre/trafo eklenmesi deplase projesi kapsamındadır."
+    },
+    {
+      "statement": "Direk tipi trafo tesislerinde 1.000 kVA gücüne kadar olan transformatörler direk üzerine monte edilebilir.",
+      "isTrue": false,
+      "explanation": "Direklerde en fazla 400 kVA gücüne kadar transformatörler kullanılabilir; daha büyük güçler için bina/köşk tipi tesis gerekir."
+    },
+    {
+      "statement": "50×100 cm topraklama levhası yerine 30×3,5 mm galvaniz şerit kullanıldığında topraklama direnci 47,14 Ω'dan 15,3 Ω'a düşer.",
+      "isTrue": true,
+      "explanation": "Elektrik Tesislerinde Topraklamalar Yönetmeliği bu büyük direnç düşüşü sebebiyle levha yerine 30×3,5 mm galvaniz şerit kullanımını önerir."
+    },
+    {
+      "statement": "YG tesis tek hat şemaları Elektrik İç Tesisleri Proje Hazırlama Yönetmeliği ve TEDAŞ Teknik Şartnameleri dikkate alınarak hazırlanır.",
+      "isTrue": true,
+      "explanation": "Resmî onay ve işletme güvenliği için TEDAŞ şartnameleri ve ilgili yönetmeliklere uyum zorunludur."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Santrallerde generatörler ile üretilen elektrik enerjisinin trafolar yardımıyla yükseltilip iletim hatları ile taşındığı gerilim çeşidine ____ denir.",
+      "answer": "yüksek gerilim",
+      "acceptableAnswers": ["yüksek gerilim", "Yüksek gerilim", "YG", "yüksek gerilim (YG)"],
+      "hint": "Kısaltması YG'dir.",
+      "explanation": "Enerjinin uzak mesafelere düşük kayıpla taşınması için yükseltildiği gerilim yüksek gerilimdir (YG)."
+    },
+    {
+      "prompt": "Elektrik hatlarının yerinin değiştirilmesi ya da yerleştirilen hatların yönlerinin değiştirilmesi işlemine ____ denir.",
+      "answer": "deplase",
+      "acceptableAnswers": ["deplase", "Deplase", "yer değiştirme"],
+      "hint": "Fransızca kökenli 'yer değiştirme' anlamındaki teknik terim.",
+      "explanation": "Mevcut nakil hatlarının yer veya yön değişikliği işlemi deplase olarak adlandırılır."
+    },
+    {
+      "prompt": "Yüksek gerilim, yerleşim yerlerindeki direk veya bina tipi ____ ile 0,4 kV alçak gerilime düşürülerek tüketicilere dağıtılır.",
+      "answer": "trafo merkezleri",
+      "acceptableAnswers": ["trafo merkezleri", "trafo", "transformatörler", "güç transformatörü", "trafo merkezi"],
+      "hint": "Gerilim seviyesini düşüren tesis.",
+      "explanation": "Direk veya bina tipi trafo merkezlerindeki güç transformatörleri gerilimi 0,4 kV'a düşürür."
+    },
+    {
+      "prompt": "Direk tipi trafo tesislerinde trafonun girişinde yıldırımdan ve aşırı gerilimden korunmak amacıyla ____ kullanılır.",
+      "answer": "parafudr",
+      "acceptableAnswers": ["parafudr", "Parafudr", "parafudrlar"],
+      "hint": "Aşırı gerilim darbesini toprağa aktaran koruyucu eleman.",
+      "explanation": "Parafudr, yıldırım ve şebeke aşırı gerilimlerini toprağa akıtarak trafoyu korur."
+    },
+    {
+      "prompt": "Direk tipi trafo tesislerinde kullanılabilecek maksimum transformatör gücü ____ kVA'dır.",
+      "answer": "400",
+      "acceptableAnswers": ["400", "400 kVA"],
+      "hint": "300 ile 500 arasında standart trafo gücü.",
+      "explanation": "Direklerde en fazla 400 kVA'ya kadar trafolar monte edilir."
+    },
+    {
+      "prompt": "Modüler YG tek hat şemasında elektrik sayacı, akım ve gerilim ölçü transformatörlerinin bulunduğu ____ hücresine bağlanır.",
+      "answer": "ölçü",
+      "acceptableAnswers": ["ölçü", "Ölçü", "ölçü hücresi"],
+      "hint": "Giriş ve çıkış hücrelerinin ortasında yer alır.",
+      "explanation": "Ölçü hücresindeki akım ve gerilim ölçü trafoları üzerinden sayaç tüketimi ölçer."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "AG (Alçak Gerilim)", "right": "0 – 1 kV arası", "hint": "Tüketici 0,4 kV şebekesi" },
+    { "left": "OG (Orta Gerilim)", "right": "1 kV – 34,5 kV arası", "hint": "Şehir içi dağıtım" },
+    { "left": "YG (Yüksek Gerilim)", "right": "34,5 kV – 154 kV arası", "hint": "İletim hatları" },
+    { "left": "ÇYG (Çok Yüksek Gerilim)", "right": "154 kV ve üzeri", "hint": "Ulusal ana iletim omurgası" },
+    { "left": "Direk koruma topraklaması", "right": "2 m 65×65×7 mm galvanizli profil", "hint": "Direk gövdesi güvenliği" },
+    { "left": "Trafo işletme topraklaması", "right": "1×50 mm² NYY kablo", "hint": "Yıldız noktası toprağı" }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdaki malzemelerden hangisi yüksek gerilim (YG) projelerinde YG tarafında KULLANILMAZ?",
+      "options": ["Güç transformatörü", "Yük ayırıcısı", "Parafudr", "Alçak gerilim sigortası"],
+      "correctIndex": 3,
+      "explanation": "YG tarafında YG sigortası, yük ayırıcısı, yük kesicisi, güç/ölçü transformatörü ve parafudr kullanılır; alçak gerilim sigortası YG devresinde kullanılmaz."
+    },
+    {
+      "question": "Direk tipi trafo tesisleri ile ilgili aşağıdaki ifadelerden hangisi YANLIŞTIR?",
+      "options": [
+        "Direk ve trafo mutlaka topraklanmalıdır.",
+        "Direklerdeki trafo insanların kolayca erişemeyeceği yükseklikte konumlandırılır.",
+        "Direk tipi trafo, yüksek gerilim hattını beslemek için kullanılır.",
+        "Girişte yıldırım ve aşırı gerilimden korunmak için parafudr kullanılır."
+      ],
+      "correctIndex": 2,
+      "explanation": "Direk tipi trafo yüksek gerilim hattını beslemez; aksine YG/OG hattından aldığı enerjiyi 0,4 kV alçak gerilime düşürerek tüketicileri besler."
+    },
+    {
+      "question": "Ders kitabındaki sınıflandırmaya göre Yüksek Gerilim (YG) tesisleri hangi gerilim değerleri arasındadır?",
+      "options": ["0 – 1 kV arası", "1 – 34,5 kV arası", "34,5 – 154 kV arası", "154 kV üzeri"],
+      "correctIndex": 2,
+      "explanation": "AG: 0–1 kV, OG: 1–34,5 kV, YG: 34,5–154 kV ve ÇYG: 154 kV ve üzeridir."
+    },
+    {
+      "question": "50×100 cm topraklama levhası yerine aynı malzemeden elde edilen 16,3 m (30×3,5 mm) galvaniz şerit kullanıldığında topraklama direncinde nasıl bir değişim olur?",
+      "options": [
+        "47,14 Ω'dan 15,3 Ω'a düşer",
+        "15,3 Ω'dan 47,14 Ω'a yükselir",
+        "Direnç değeri hiç değişmez",
+        "Sıfır Ohm'a iner"
+      ],
+      "correctIndex": 0,
+      "explanation": "Aynı kütleli malzeme şerit hâlinde toprağa yayıldığında temas yüzeyi/uzunluğu arttığından direnç 47,14 Ω'dan 15,3 Ω'a düşer."
+    },
+    {
+      "question": "36 kV modüler YG tesisinin tek hat şemasında enerji tüketiminin ölçüldüğü hücrede hangi iki temel ölçü elemanı bulunur?",
+      "options": [
+        "Parafudr ve topraklama bıçağı",
+        "Akım ölçü trafosu ve gerilim ölçü trafosu",
+        "Alçak gerilim pako şalteri ve zil trafosu",
+        "Kaçak akım rölesi ve B tipi otomatik sigorta"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ölçü hücresine akım ve gerilim ölçü transformatörleri yerleştirilerek sekonderlerinden elektrik sayacı beslenir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi bir deplase projesi dosyasında yer alan teknik doküman veya hesaplardan biri DEĞİLDİR?",
+      "options": [
+        "OG kablo kesit hesabı ve kısa devre hesabı",
+        "Yer altı kablosu kanal detayı ve ENH profil planı",
+        "Deplase gerekçe raporu, keşif ve direk listesi",
+        "İç mekân LED aydınlatma simülasyonu raporu"
+      ],
+      "correctIndex": 3,
+      "explanation": "Deplase projesi gerekçe raporu, keşif/direk listesi, OG kablo kesit ve kısa devre hesabı, kanal detayı, topraklama, vaziyet, tek hat ve ENH profil planını kapsar; iç mekân aydınlatma simülasyonu içermez."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Santralde üretilen elektrik enerjisinin tüketiciye ulaşana kadar izlediği iletim-dağıtım sırasını diziniz.",
+      "items": [
+        "Santraldeki generatörlerde elektrik enerjisinin üretilmesi",
+        "Yükseltici trafo merkezinde gerilimin YG / ÇYG seviyesine yükseltilmesi",
+        "Enerji nakil hatları (ENH) ile uzak mesafelere düşük kayıpla taşınması",
+        "İndirici dağıtım trafo merkezinde orta gerilime (OG) düşürülmesi",
+        "Direk veya bina tipi son trafoda 0,4 kV alçak gerilime indirilip tüketicilere dağıtılması"
+      ],
+      "explanation": "Gerilim önce kayıpları azaltmak için yükseltilir, ardından kademeli olarak tüketim gerilimine (0,4 kV) düşürülür."
+    },
+    {
+      "prompt": "Mevcut bir nakil hattında deplase (yer değiştirme) işleminin yapım adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Deplase ile ilgili teknik bilgilerin araştırılması",
+        "Değiştirilecek eski hat bölgesinin belirlenmesi",
+        "Hattın taşınacağı yeni alanın ve bölünme noktasının belirlenmesi",
+        "İşlem ile ilgili gerekli yasal izinlerin alınması",
+        "Yer değiştirme işleminin yapılıp yeni hattın bağlanması ve kapatma işlemlerinin tamamlanması"
+      ],
+      "explanation": "Deplase işleminde saha montajına geçmeden önce etüt, güzergâh planlaması ve yasal onay süreçleri tamamlanmalıdır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "500 kVA Güç Talebinde Direk Tipi vs. Modüler Köşk Trafo Seçimi",
+      "scenario": "Yeni kurulan bir soğuk hava deposu için 500 kVA trafo gücü hesaplanmıştır. İşletme sahibi maliyeti düşürmek için 500 kVA transformatörün doğrudan beton direk üzerine monte edilmesini istemektedir.",
+      "question": "YG tesis standartlarına göre proje sorumlusunun vereceği doğru teknik karar nedir?",
+      "options": [
+        "Direk tipi trafo tesislerinde en fazla 400 kVA trafo kullanılabilir; 500 kVA için bina/köşk tipi modüler hücreli (giriş, ölçü, çıkış) YG tesisi projelendirilmelidir",
+        "500 kVA trafo iki adet 65×65×7 mm profil ile tek direğe güvenle monte edilebilir",
+        "Trafonun girişindeki parafudr ve YG sigortası çıkarılarak ağırlık azaltılır ve direğe takılır",
+        "Tesis 0–1 kV alçak gerilimle beslenirse 500 kVA direk tipi trafo kurulabilir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Standartlara göre direklerde maksimum 400 kVA'ya kadar trafolar kullanılabilir. 500 kVA güç için giriş, ölçü ve çıkış hücrelerini içeren bina/köşk tipi YG tek hat projesi hazırlanmalıdır."
+    },
+    {
+      "title": "Heyelan Riski Altındaki ENH İçin Deplase Projesi",
+      "scenario": "34,5 kV'luk mevcut bir havai enerji nakil hattının geçtiği yamaçta toprak kayması (heyelan) riski tespit edilmiştir. Hattın güvenli yeni güzergâha taşınması ve bir bölümünün yol geçişinde yer altı XLPE kablosuna alınması planlanmaktadır.",
+      "question": "Bu işlem hangi proje türüne girer ve onay dosyasında hangi kritik unsurlar mutlaka bulunmalıdır?",
+      "options": [
+        "İç tesisat tadilat projesidir; yalnızca yükleme cetveli yeterlidir",
+        "Deplase projesidir; gerekçe raporu, keşif/direk listesi, OG kablo kesit ve kısa devre hesabı, yer altı kablo kanal detayı, topraklama, vaziyet planı, deplase tek hat şeması ve ENH profil planı hazırlanmalıdır",
+        "Aydınlatma simülasyonu projesidir; sadece Dialux EVO raporu yeterlidir",
+        "Yasal izin gerekmez; mevcut direkler sökülüp hemen yeni yere dikilmelidir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Doğal afet nedeniyle güzergâh değişikliği ve havai hattın yer altına alınması doğrudan deplase kapsamındadır; yasal izinlerle birlikte tüm hesap ve CAD paftaları eksiksiz hazırlanmalıdır."
+    }
+  ]
+}

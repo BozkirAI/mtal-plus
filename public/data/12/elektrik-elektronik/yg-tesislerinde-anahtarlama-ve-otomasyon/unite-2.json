@@ -1,0 +1,414 @@
+{
+  "id": "12-elektrik-elektronik-yg-tesislerinde-anahtarlama-ve-otomasyon-u2",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "YG Tesislerinde Anahtarlama ve Otomasyon",
+  "subjectSlug": "yg-tesislerinde-anahtarlama-ve-otomasyon",
+  "branches": [
+    "yuksek-gerilim-sistemleri",
+    "elektrik-tesisatlari-ve-dagitim"
+  ],
+  "unitNumber": 2,
+  "title": "YG Şalt Sahaları ve Kumanda Panoları",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Yg Tesislerinde Anahtarlama Ve Otomasyon 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/YG TESİSLERİNDE ANAHTARLAMA VE OTOMASYON_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "66-115",
+    "chapter": "2. Öğrenme Birimi: YG Şalt Sahaları ve Kumanda Panoları"
+  },
+  "summaryCards": [
+    {
+      "heading": "Enterkonnekte Sistem ve YG Şalt Sahası Çeşitleri",
+      "coreIdea": "Santrallerde üretilen enerjinin 154 kV–380 kV seviyelerinde toplandığı, dönüştürüldüğü ve dağıtıldığı yüksek gerilim istasyonlarına şalt sahası (transformatör merkezi) denir.",
+      "detailedExplanation": "Elektrik enerjisi santrallerde üretildikten sonra güç transformatörleriyle 154 kV veya 380 kV seviyelerine yükseltilerek santralleri birbirine bağlayan enterkonnekte şebekeye verilir. Şalt sahaları arasında kalan hatlara iletim hattı, şalt sahasından tüketiciye giden hatlara dağıtım hattı, ikisinin birleşimine ise enerji nakil hattı (ENH) denir. Kesici, ayırıcı ve ölçü transformatörlerinden oluşan şalt sahası blok yapılarına fider adı verilir. Tüm sistem Ankara/Gölbaşı'ndaki Millî Yük Tevzi Merkezi ve Bölgesel Yük Tevzi Merkezleri tarafından SCADA ile izlenir. İzolasyon şekline göre şalt sahaları Hava İzoleli ve Gaz İzoleli (GIS) olarak ikiye ayrılır. Hava izoleli sahalar arazi koşullarına göre cihaz tipi (pilonlu, engebeli arazi), kiriş tipi (kafes kiriş, depreme dayanıklı ve dar arazi) ve toprak üstü (beton tabanlı, düz ve geniş arazi) şeklinde tesis edilir. GIS şalt sahaları ise SF6 gazı yalıtımlı metal muhafazalı olup hava izoleli sahalara göre 10 kat daha az yer kaplar.",
+      "bulletPoints": [
+        "Fider: Kesici, ayırıcı ve ölçü transformatörleriyle işlevsel bütün oluşturan blok yapı.",
+        "Hava izoleli tipler: Cihaz tipi, kiriş tipi ve toprak üstü şalt sahaları.",
+        "GIS (Gaz İzoleli Şalt Sahası): SF6 gazlıdır, 10 kat küçüktür, atmosfer şartlarından etkilenmez.",
+        "İşletme kontrolü Bölgesel Yük Tevzi Merkezleri ve Millî Yük Tevzi Merkezi tarafından yürütülür."
+      ],
+      "examTip": "GIS şalt sahalarının hava izoleli sahalara göre yaklaşık 10 kat daha küçük alan kapladığını ve özellikle şehir merkezleri ile dar vadilerde tercih edildiğini unutmayın.",
+      "commonMistakes": [
+        "İletim hattı ile dağıtım hattını karıştırmak (iletim şalt sahaları arası, dağıtım son tüketiciye doğrudur).",
+        "Toprak üstü şalt sahalarının gevşek ve deprem riskli zeminler için uygun olduğunu düşünmek (bu zeminlerde kiriş tipi tercih edilir)."
+      ],
+      "realWorldExample": "İstanbul şehir merkezindeki bir 154 kV trafo merkezinde arazi maliyeti ve kısıtlı alan nedeniyle kapalı bina içinde GIS şalt sahası kurulur.",
+      "textDiagram": "Santral (<=35 kV) -> Yükseltici Trafo -> [154/380 kV İletim & Şalt Sahası] -> Dağıtım -> Tüketici\n                                              |\n                                   Millî Yük Tevzi (SCADA)"
+    },
+    {
+      "heading": "Şalt Sahası Ana Donanımları: Güç Trafosu, Kesici ve Ayırıcılar",
+      "coreIdea": "Güç transformatörleri gerilim seviyesini değiştirirken, kesiciler yüklü devrelerde ark söndürür; ayırıcılar ise yüksüz izolasyon ve topraklama sağlar.",
+      "detailedExplanation": "Şalt sahasının kalbi olan güç transformatörlerinde yağ genleşme tankı, sargı/yağ sıcaklık göstergesi, gaz birikimini algılayan Buchholz rölesi, nem alıcı silika jel, basınç emniyet valfi, geçit izolatörleri ve kademe değiştirici gibi hayati elemanlar bulunur. Kesiciler ise yük ve kısa devre akımlarını açarken oluşan arkı SF6 gazı veya vakum ortamında söndürür. Ayırıcılar (seksiyonerler) yüksüz devreyi fiziki olarak ayırır; yapısına göre tek/çift döner izolatörlü, pantograf, yük ayırıcı ve bıçaklı tiplere ayrılır. Görevlerine göre ise hat ayırıcısı (hat-kesici arası), bara ayırıcısı (bara-kesici arası), toprak ayırıcısı (artık enerjiyi toprağa aktaran), baypas ayırıcısı (kesici bakımdayken fidere paralel enerji veren), transfer kuplaj ayırıcısı ve bara kuplaj ayırıcısı olarak adlandırılır. Arıza veya mekanik sıkışma hâlinde ıstaka adı verilen yalıtkan çubukla manuel müdahale yapılabilir.",
+      "bulletPoints": [
+        "Buchholz rölesi yağlı güç transformatörlerinde iç arıza sonucu oluşan gazı ve yağ akışını algılar.",
+        "Hat ayırıcısı ve bara ayırıcısı, kesici açık olmadan kesinlikle açılıp kapatılmaz.",
+        "Baypas ayırıcısı, kesici bakıma alındığında fiderin enerjisiz kalmaması için paralel bağlanır.",
+        "Toprak ayırıcısı yalnızca ilgili hat ve bara ayırıcıları açıkken kapatılabilen kilitli yapıdadır."
+      ],
+      "examTip": "Silika jelin normalde mavi/turuncu, nem aldığında ise pembe/şeffaf renge dönüştüğünü ve Buchholz rölesinin yağlı trafolarda gaz koruması yaptığını not edin.",
+      "commonMistakes": [
+        "Ayırıcıyı yük altında açmaya çalışmak (büyük faz-toprak ve fazlar arası ark oluşturur).",
+        "Transfer kuplaj ayırıcısı ile bara kuplaj ayırıcısını karıştırmak."
+      ],
+      "realWorldExample": "Bir 154 kV fider kesicisi bakıma alınacağında yük kesilmeden baypas ayırıcısı kapatılır, ardından kesici açılıp hat ve bara ayırıcılarıyla izole edilir.",
+      "textDiagram": "Tek Baralı Fider Dizilimi:\n[Ana Bara] -- (Bara Ayırıcısı 5413) -- [Kesici 5412] -- (Hat Ayırıcısı 5411) -- (Toprak 5410) -- Hat\n                    \\_______________________ (Baypas Ayırıcısı 5419) _______________________/"
+    },
+    {
+      "heading": "Ölçü Transformatörleri, Parafudr, Hat Tıkacı, Bara ve İzolatörler",
+      "coreIdea": "Akım ve gerilim transformatörleri koruma ve ölçme cihazlarını yüksek gerilimden yalıtırken, parafudr aşırı gerilimleri, hat tıkacı ise yüksek frekanslı haberleşme sinyallerini yönetir.",
+      "detailedExplanation": "Şalt sahalarında yüksek akım ve gerilimler doğrudan ölçü aletlerine ve rölelere verilemez; bu nedenle akım transformatörleri (sekonderi genellikle 1 A veya 5 A) ve gerilim transformatörleri (faz-faz 100–120 V) kullanılır. Akım trafolarının sekonder uçları (S1-S2) çalışırken kesinlikle açık bırakılmamalıdır, aksi hâlde yüksek gerilim indüklenerek trafo patlayabilir; S2 ucu mutlaka topraklanır. Gerilim trafolarında ölçme sınıfları Cl 0,1–5, koruma sınıfları 3P/6P şeklinde belirtilir. Parafudrlar yıldırım veya manevra kaynaklı aşırı gerilim şoklarında direncini aniden düşürerek darbeyi toprağa akıtır (normalde yalıtkandır). Hat tıkacı ise enerji nakil hattına seri bağlanarak kuranportör haberleşme sinyallerinin trafo merkezine girmesini önler. Baralar bakır, alüminyum veya çelik-alüminyum (st-al) malzemeden lama, boru veya iletken formunda yapılır. İzolatörler ise mesnet, zincir ve geçit tipleriyle iletkenleri taşır ve yalıtır.",
+      "bulletPoints": [
+        "Akım trafosu sekonderi çalışırken açık devre bırakılmaz; mutlaka kısa devre veya yüklü tutulur.",
+        "Gerilim trafosu P1 hatta, P2 toprağa; S1 sigorta üzerinden röle/sayaca, S2 toprağa bağlanır.",
+        "Parafudrlar hat ile toprak veya trafo yıldız noktası ile toprak arasına bağlanır.",
+        "YG şalt sahalarında maliyet nedeniyle bakır yerine alüminyum boru veya st-al iletken bara tercih edilir."
+      ],
+      "examTip": "Akım transformatörü sekonderinin açık bırakılmasının doğuracağı tehlike (aşırı gerilim ve izolasyon delinmesi) en sık sorulan güvenlik sorularındandır.",
+      "commonMistakes": [
+        "Gerilim trafosunun sekonderini kısa devre etmek (sigorta attırır ve sargıyı yakar; kısa devre edilmeyen gerilim, açık bırakılmayan akım trafosudur).",
+        "Lama baraların 380 kV açık şalt sahalarında kullanıldığını sanmak (380 kV'ta boru ve st-al iletken bara kullanılır)."
+      ],
+      "realWorldExample": "Bir 154 kV şalt sahasında parafudr üzerine yerleştirilen darbe sayacı sayesinde yıldırım düşme sayısı periyodik bakımlarda okunur.",
+      "textDiagram": "Akım Trafosu:  Hat ---> [P1  P2] ---> Fider   |   S1 ---> Ampermetre/Röle ---> S2 (Topraklı)\nGerilim Traf.: Hat ---> [P1]       [P2->Toprak] |   S1 -(Sigorta)-> Voltmetre/Röle -> S2 (Toprak)"
+    },
+    {
+      "heading": "YG Kumanda Panoları, Semboller ve Mimik Diyagramlar",
+      "coreIdea": "Şalt sahası elemanlarının uzaktan izlenmesi ve güvenli sıralamayla kumanda edilmesi, üzerinde mimik diyagram ve kilitleme düzenekleri bulunan YG kumanda panolarından yapılır.",
+      "detailedExplanation": "YG şalt sahalarında saha ekipmanları açıkta olduğundan, operatörler normal açma-kapama işlemlerini kumanda binası içindeki YG kumanda panolarından gerçekleştirir. Pano ön yüzünde şalt sahasının tek hat şemasını birebir yansıtan mimik diyagram yer alır. Mimik diyagram üzerinde kesici, bara ayırıcısı, hat ayırıcısı, baypas ayırıcısı ve topraklama ayırıcısının konumunu gösteren kumanda şalterleri, sinyal lambaları, ampermetre, voltmetre, wattmetre, varmetre, cosφ metre ve frekansmetre gibi ölçü aletleri bulunur. Ayrıca pano içinde aşırı akım, mesafe (empedans), diferansiyel ve gerilim koruma röleleri ile yardımcı röleler ve klemens grupları yer alır. Pano kapakları ve şalterlerde uluslararası standartlara uygun yüksek gerilim kumanda sembolleri kullanılır; her fiderin numaralandırması (örneğin 5412 kesici, 5411 hat ayırıcısı, 5413 bara ayırıcısı, 5410 toprak ayırıcısı) standart kurallara göre yapılır.",
+      "bulletPoints": [
+        "Mimik diyagram saha elemanlarının açık/kapalı durumunu anlık olarak operatöre gösterir.",
+        "Kumanda panolarında konum şalteri (yakın/uzak), açma-kapama şalterleri ve alarm sinyalleri bulunur.",
+        "Koruma röleleri arıza anında açma bobinine sinyal göndererek kesiciyi otomatik açtırır.",
+        "Her manevra öncesi güvenlik kartları (etiketleme/kilitleme) ve konum göstergeleri kontrol edilir."
+      ],
+      "examTip": "Tek baralı bir fiderde 5410 toprak, 5411 hat, 5412 kesici, 5413 bara ve 5419 baypas ayırıcısı numaralandırmalarının görevlerini eşleştirebilmelisiniz.",
+      "commonMistakes": [
+        "Yalnızca kumanda panosundaki sinyal lambasına bakıp saha kontaklarını gözlemlemeden manevraya devam etmek.",
+        "Konum şalteri 'uzak' (SCADA) konumundayken saha panosundan manuel kumanda vermeye çalışmak."
+      ],
+      "realWorldExample": "Bir şalt teknisyeni 5412 numaralı kesiciyi kumanda panosundan açtığında önce sinyal bloğunu izler, ardından saha kamerası veya gözlemle ayırıcı manevrasına geçer.",
+      "textDiagram": "Kumanda Panosu Ön Yüzü:\n[Ampermetre] [Voltmetre] [Frekansmetre] [Koruma Rölesi]\n----------------------------------------------------\nMimik Diyagram:  (5413 Bara Ay.) --- [5412 Kesici] --- (5411 Hat Ay.) --- (5410 Toprak)"
+    },
+    {
+      "heading": "YG Manevra Kuralları ve İş Güvenliği Ekipmanları",
+      "coreIdea": "Tek baralı veya baypas ayırıcılı sistemlerde açma ve kapama manevraları katı sıralama kurallarına ve KKD kullanımına bağlıdır.",
+      "detailedExplanation": "Yüksek gerilim tesislerinde yapılan her manevra hayati risk taşır; bu nedenle manevraya başlamadan önce gerilim seviyesine uygun izole iş kıyafeti, izole ayakkabı, baret, ark vizörü, dielektrik eldiven giyilmeli ve pano önüne izolasyon paspası serilmelidir. Tek baralı sistemde fideri enerjisiz bırakma (açma) manevrasında sıralama şu şekildedir: Önce yük altındaki kesici açılır, akımın sıfırlandığı görülür; sonra hat veya bara ayırıcısı açılır, ardından diğer ayırıcı açılır ve en son topraklama ayırıcısı kapatılır. Kapama (enerjileme) manevrasında ise bu sıra tamamen tersine çevrilir: Topraklama ayırıcısı açılır, bara ve hat ayırıcıları kapatılır, güvenlik kartları sökülür ve en son kesici kapatılır. Baypas ayırıcılı sistemde fider kesicisi devreden çıkarılırken önce bara ve hat ayırıcıları açık değil, kapalıyken baypas ayırıcısı kapatılır, sonra kesici açılır ve kesicinin iki yanındaki bara/hat ayırıcıları açılır.",
+      "bulletPoints": [
+        "Açma sırası: Kesici AÇ -> Ayırıcıları AÇ -> Toprak Ayırıcısını KAPAT.",
+        "Kapama sırası: Toprak Ayırıcısını AÇ -> Ayırıcıları KAPAT -> Kesiciyi KAPAT.",
+        "Baypas geçişinde: Önce Baypas Ayırıcısını KAPAT -> Sonra Kesiciyi AÇ -> Sonra Bara ve Hat Ayırıcılarını AÇ.",
+        "Normal işletmeye dönüşte baypas ayırıcısı mutlaka açık konuma getirilmelidir."
+      ],
+      "examTip": "Manevra sorularında 'İlk açılan kesici, son kapanan kesici' kuralını ve baypasta enerjisiz bırakmamak için paralel yolun önce kapatıldığını hatırlayın.",
+      "commonMistakes": [
+        "Kapama manevrasında topraklama ayırıcısını açmayı unutup bara/hat ayırıcısını kapatmaya çalışmak.",
+        "Baypas ayırıcılı sistemde kesiciyi kapattıktan sonra baypas ayırıcısını açık konuma almadan sistemi bırakmak (korumasız paralel hat kalır)."
+      ],
+      "realWorldExample": "Bir 154 kV fiderin kesicisi yıllık bakım için devreden çıkarılırken, müşterilerin elektriksiz kalmaması için baypas ayırıcısı üzerinden enerji aktarımı sürdürülür.",
+      "textDiagram": "Açma Manevrası:  [Kesici AÇ] -> [Hat/Bara Ayırıcı AÇ] -> [Topraklama KAPAT]\nKapama Manevrası:[Topraklama AÇ] -> [Bara/Hat Ayırıcı KAPAT] -> [Kesici KAPAT]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Enterkonnekte Sistem",
+      "definition": "Ülke genelindeki elektrik üretim santrallerinin ve tüketim merkezlerinin yüksek gerilim iletim hatlarıyla birbirine bağlandığı ulusal şebeke yapısı."
+    },
+    {
+      "term": "Fider",
+      "definition": "Şalt sahasında kesici, ayırıcı ve ölçü transformatörleriyle işlevsel bir bütün oluşturan giriş veya çıkış hattı blok yapısı."
+    },
+    {
+      "term": "GIS (Gaz İzoleli Şalt Sahası)",
+      "definition": "Ekipmanlar arası yalıtımı SF6 gazıyla sağlanan, metal muhafazalı ve hava izoleli sahalara göre çok daha az yer kaplayan şalt sahası."
+    },
+    {
+      "term": "Istaka",
+      "definition": "Ayırıcıların normal mekanizmasıyla açılamadığı durumlarda kontaklara doğrudan müdahale etmek için kullanılan yüksek gerilime dayanıklı yalıtkan çubuk."
+    },
+    {
+      "term": "Baypas Ayırıcısı",
+      "definition": "Fider kesicisi bakıma alındığında enerji akışının kesilmemesi için kesiciye paralel bağlanan ayırıcı."
+    },
+    {
+      "term": "Parafudr",
+      "definition": "Yıldırım düşmesi veya manevra kaynaklı aşırı gerilim darbelerini toprağa ileterek şalt ekipmanlarını koruyan eleman."
+    },
+    {
+      "term": "Buchholz Rölesi",
+      "definition": "Yağlı güç transformatörlerinde iç arıza sonucu oluşan gaz birikimini ve ani yağ akışını algılayarak alarm veya açma komutu veren koruma rölesi."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Hava izoleli şalt sahaları arazi özelliklerine göre hangi üç tipte tesis edilir?",
+      "back": "Cihaz tipi (engebeli/sınırlı arazi), kiriş tipi (dar ve deprem riskli arazi) ve toprak üstü (geniş ve düz arazi) şalt sahaları.",
+      "hint": "Üç farklı mekanik taşıyıcı yapı.",
+      "tag": "Şalt Sahası"
+    },
+    {
+      "front": "Akım transformatörünün sekonder uçları (S1-S2) çalışırken neden açık bırakılmamalıdır?",
+      "back": "Sekonder açık bırakılırsa manyetik akı doyar ve sekonder uçlarında can ve cihaz güvenliğini tehlikeye atan çok yüksek gerilim indüklenir.",
+      "hint": "Kısa devre veya ölçü yükü bağlı kalmalıdır.",
+      "tag": "Ölçü Trafoları"
+    },
+    {
+      "front": "Normal işletme şartlarında baypas ayırıcısı neden açık tutulmalıdır?",
+      "back": "Baypas ayırıcısı kapalı kalırsa kesici devre dışı kalır (kısa devre edilir) ve koruma röleleri arıza anında fideri açamaz.",
+      "hint": "Kesicinin koruma görevini devralması için.",
+      "tag": "Manevra"
+    },
+    {
+      "front": "Tek baralı bir sistemde fideri enerjilendirme (kapama) manevrası hangi elemanla başlar, hangisiyle biter?",
+      "back": "Topraklama ayırıcısının açılmasıyla başlar; bara ve hat ayırıcılarının kapatılmasının ardından en son kesicinin kapatılmasıyla biter.",
+      "hint": "Yükü en son kesici alır.",
+      "tag": "Manevra"
+    },
+    {
+      "front": "Güç transformatörlerinde nem alıcı (silika jel) hangi görevi yapar?",
+      "back": "Yağ genleşme tankına giren havanın nemini tutarak trafo yağının dielektrik dayanımının düşmesini önler.",
+      "hint": "Renk değişimiyle doygunluğu gösterir.",
+      "tag": "Trafo Donanımı"
+    },
+    {
+      "front": "Şalt sahalarında hat tıkacı nereye ve nasıl bağlanır?",
+      "back": "Kuranportör haberleşme sinyallerinin trafo merkezine girmesini önlemek için faz hattı üzerine seri olarak bağlanır.",
+      "hint": "Kapasitör ve ayar kutusuyla birlikte çalışır.",
+      "tag": "Haberleşme"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Gaz izoleli şalt sahaları (GIS), hava izoleli şalt sahalarına göre boyut olarak yaklaşık 10 kat daha küçüktür.",
+      "isTrue": true,
+      "explanation": "SF6 gazının yüksek yalıtım dayanımı sayesinde faz-faz ve faz-toprak mesafeleri küçülür."
+    },
+    {
+      "statement": "Standart bara ve hat ayırıcıları, kesici kapalı ve fider yüklü durumdayken de güvenle açılabilir.",
+      "isTrue": false,
+      "explanation": "Bara ve hat ayırıcıları ark söndürme düzenine sahip değildir; yalnızca kesici açılıp devre yüksüz hale getirildikten sonra açılabilir."
+    },
+    {
+      "statement": "YG şalt sahalarında maliyetinin düşük olması nedeniyle bakır boru baralar alüminyum baralara göre daha çok tercih edilir.",
+      "isTrue": false,
+      "explanation": "Bakır baralar yüksek maliyetli olduğundan YG şalt sahalarında daha çok alüminyum boru veya çelik-alüminyum (st-al) iletken baralar kullanılır."
+    },
+    {
+      "statement": "Gerilim transformatörlerinin ölçme sınıfı Cl 0,1–5 ile, koruma sınıfı ise 3P veya 6P ifadeleriyle gösterilir.",
+      "isTrue": true,
+      "explanation": "Ölçü ve koruma sargılarının doğruluk sınıfları standart etiketlerde bu kodlarla belirtilir."
+    },
+    {
+      "statement": "Baypas ayırıcılı fiderlerde kesici kapatıldıktan sonra baypas ayırıcısı açılmalıdır.",
+      "isTrue": true,
+      "explanation": "Kesici devreye alındıktan sonra baypas ayırıcısı açılmazsa fider korumasız kalır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Kesici, ayırıcı ve ölçü transformatörleriyle işlevsel bir bütün oluşturan şalt sahası blok yapılarına ____ denir.",
+      "answer": "fider",
+      "acceptableAnswers": [
+        "fider",
+        "Fider"
+      ],
+      "hint": "Giriş veya çıkış hattı bloğu.",
+      "explanation": "Şalt sahalarında her hat veya trafo gözü bir fider olarak adlandırılır."
+    },
+    {
+      "prompt": "Ülkemizde tüm enerji üretim ve iletim şebekesinin en üst kontrol merkezi Ankara/Gölbaşı'nda bulunan ____ Merkezidir.",
+      "answer": "Millî Yük Tevzi",
+      "acceptableAnswers": [
+        "Millî Yük Tevzi",
+        "Milli Yük Tevzi",
+        "Millî Yük Tevzi Merkezi"
+      ],
+      "hint": "TEİAŞ ana kontrol merkezi.",
+      "explanation": "Millî Yük Tevzi Merkezi SCADA ile bölgesel merkezleri ve şalt sahalarını yönetir."
+    },
+    {
+      "prompt": "Yüksek gerilimde ayırıcının normal işlevini yapamadığı durumlarda manuel müdahale için kullanılan yalıtkan çubuğa ____ denir.",
+      "answer": "ıstaka",
+      "acceptableAnswers": [
+        "ıstaka",
+        "Istaka"
+      ],
+      "hint": "Hareketli kontağa takılan yalıtkan çubuk.",
+      "explanation": "Istaka, operatörün gerilim mesafesini koruyarak ayırıcıyı açıp kapatmasını sağlar."
+    },
+    {
+      "prompt": "Çelik-alüminyum (st-al) iletken baraların sıcaklıkla sarkmasını önlemek amacıyla uçlarına ____ bağlanır.",
+      "answer": "ağırlık",
+      "acceptableAnswers": [
+        "ağırlık",
+        "gergi ağırlığı"
+      ],
+      "hint": "Mekanik gerginliği sabit tutan kütle.",
+      "explanation": "Hava sıcaklığı arttıkça uzayan st-al iletken baraların gergisini korumak için uçlara ağırlık asılır."
+    },
+    {
+      "prompt": "Kesicisi bakıma alınan bir fiderin enerjisiz kalmaması için fidere paralel bağlanan ayırıcıya ____ ayırıcısı denir.",
+      "answer": "baypas",
+      "acceptableAnswers": [
+        "baypas",
+        "by-pass",
+        "Baypas"
+      ],
+      "hint": "Paralel geçiş yolu.",
+      "explanation": "Baypas ayırıcısı kesici devreden çıkarılırken enerji sürekliliğini sağlar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Cihaz Tipi Şalt Sahası",
+      "right": "Engebeli ve sınırlı arazide pilon direkler üzerine kurulan saha",
+      "hint": "En ekonomik dış mekan tipi."
+    },
+    {
+      "left": "Kiriş Tipi Şalt Sahası",
+      "right": "Depreme dayanıklı, kafes kirişli dar alan şalt sahası",
+      "hint": "Yüksek mekanik dayanım."
+    },
+    {
+      "left": "Hat Ayırıcısı",
+      "right": "Kesici ile giriş-çıkış enerji nakil hattı arasına konan ayırıcı",
+      "hint": "5411 numaralı ayırıcı."
+    },
+    {
+      "left": "Bara Ayırıcısı",
+      "right": "Fider kesicisi ile ana bara arasına bağlanan ayırıcı",
+      "hint": "5413 numaralı ayırıcı."
+    },
+    {
+      "left": "Parafudr",
+      "right": "Yıldırım ve şalt aşırı gerilimlerini toprağa akıtan koruma elemanı",
+      "hint": "Normalde yalıtkandır."
+    },
+    {
+      "left": "Pantograf Ayırıcı",
+      "right": "Hareketli koluyla üstteki barayı kavrayıp bırakan ayırıcı",
+      "hint": "Yatay veya dikey hareketli."
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Tek baralı bir şalt sahasında enerjili bir fideri devreden çıkarma (açma) manevrasında ilk ve son adımlar hangileridir?",
+      "options": [
+        "İlk adım toprak ayırıcısını kapatmak, son adım kesiciyi açmaktır",
+        "İlk adım kesiciyi açmak, son adım topraklama ayırıcısını kapatmaktır",
+        "İlk adım hat ayırıcısını açmak, son adım kesiciyi açmaktır",
+        "İlk adım bara ayırıcısını açmak, son adım baypas ayırıcısını kapatmaktır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yük akımı yalnızca kesici ile kesilebilir; ardından hat/bara ayırıcıları açılır ve en son topraklama ayırıcısı kapatılır."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi Gaz İzoleli Şalt Sahalarının (GIS) avantajlarından biri DEĞİLDİR?",
+      "options": [
+        "Hava izoleli sahalara göre 10 kat küçük alan kaplaması",
+        "Atmosferik olaylardan ve nemden etkilenmemesi",
+        "Kurulum maliyetinin hava izoleli sahalara göre çok düşük olması",
+        "Bakım ve işletme maliyetlerinin düşük olması"
+      ],
+      "correctIndex": 2,
+      "explanation": "GIS tesisleri kapalı SF6 muhafaza teknolojisi nedeniyle ilk kurulum maliyeti yüksek sistemlerdir."
+    },
+    {
+      "question": "Bir gerilim transformatörünün etiketinde 'Cl 0,5' ve '3P' ifadeleri görülüyorsa bunlar sırasıyla neyi ifade eder?",
+      "options": [
+        "Çalışma gerilimi ve izolasyon gerilimi",
+        "Ölçme doğruluk sınıfı ve koruma doğruluk sınıfı",
+        "Kuru tip ve yağlı tip izolasyon",
+        "Primer ve sekonder sargı direnci"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cl ifadesi ölçme sargısının hata sınıfını, 3P/6P ifadeleri ise koruma sargısının doğruluk sınıfını belirtir."
+    },
+    {
+      "question": "Baypas ayırıcılı bir fiderde 5412 numaralı kesiciyi bakıma almak için hangi işlem sırası uygulanır?",
+      "options": [
+        "5412 kesiciyi aç -> 5419 baypas ayırıcısını kapat -> 5411 ve 5413 ayırıcılarını aç",
+        "5419 baypas ayırıcısını kapat -> 5412 kesiciyi aç -> 5413 bara ve 5411 hat ayırıcılarını aç",
+        "5410 toprak ayırıcısını kapat -> 5419 baypas ayırıcısını kapat -> 5412 kesiciyi aç",
+        "5413 bara ayırıcısını aç -> 5412 kesiciyi aç -> 5419 baypas ayırıcısını kapat"
+      ],
+      "correctIndex": 1,
+      "explanation": "Enerji kesintisi olmaması için önce paralel baypas yolu (5419) kapatılır, sonra kesici (5412) açılır ve ardından bara/hat ayırıcıları açılır."
+    },
+    {
+      "question": "Güç transformatörlerinde sargı izolasyonunda nem tutarak yağın bozulmasını önleyen eleman hangisidir?",
+      "options": [
+        "Basınç emniyet valfi",
+        "Ark boynuzu",
+        "Silika jel (nem alıcı)",
+        "Kademe değiştirici"
+      ],
+      "correctIndex": 2,
+      "explanation": "Silika jel genleşme tankının hava girişinde bulunur ve havanın nemini emer."
+    },
+    {
+      "question": "YG şalt sahalarında manevra yapacak operatörün pano önüne mutlaka sermesi gereken koruyucu ekipman hangisidir?",
+      "options": [
+        "Topraklama halatı",
+        "İzolasyon paspası",
+        "Alüminyum levha",
+        "Nem tutucu örtü"
+      ],
+      "correctIndex": 1,
+      "explanation": "Adım ve temas gerilimine karşı manevra yapılacak kumanda panosu önüne gerilim seviyesine uygun izolasyon paspası serilir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Tek baralı bir sistemde şalt sahası kumanda panosu üzerinden fideri enerjilendirme (kapama) adımlarını sıraya koyunuz.",
+      "items": [
+        "KKD (baret, vizör, eldiven, izole ayakkabı) giymek ve izolasyon paspasını sermek",
+        "5410 topraklama ayırıcısının açık olduğunu gözlemleyip doğrulamak (gerekirse açmak)",
+        "5413 bara ayırıcısını ve 5411 hat ayırıcısını kapatmak, güvenlik kartlarını sökmek",
+        "5412 numaralı kesiciyi kapatmak ve ölçü aletlerinden enerji akışını doğrulamak"
+      ],
+      "explanation": "Güvenlik hazırlığının ardından toprak ayırıcısı açık konuma getirilir, bara/hat ayırıcıları kapatılır ve en son kesici ile enerji verilir."
+    },
+    {
+      "prompt": "Baypas ayırıcılı fiderde kesici bakımı sonrası normal işletmeye dönüş (kapama) manevrasını sıraya koyunuz.",
+      "items": [
+        "5419 baypas ayırıcısının kapalı, 5410/5411/5413/5412'nin açık olduğunu doğrulamak",
+        "5413 bara ayırıcısı ve 5411 hat ayırıcısını kapatmak",
+        "5412 numaralı hat kesicisini kapatmak",
+        "5419 numaralı baypas ayırıcısını açarak korumayı kesiciye devretmek"
+      ],
+      "explanation": "Kesici ve seri ayırıcıları kapatıldıktan sonra paralel baypas ayırıcısı mutlaka açılır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Manevra Sırasında Açılmayan Tek Faz Ayırıcı Kontağı",
+      "scenario": "Bir 154 kV şalt sahasında operatör, saha içi kumanda panosundan motorlu ayırıcıya açma komutu verir. Ancak görsel kontrolde L1 ve L2 faz kontaklarının tamamen açıldığı, L3 faz kontağının ise mekanik sıkışma nedeniyle yarı açık kaldığı görülür.",
+      "question": "Bu durumda teknisyen nasıl hareket etmelidir?",
+      "options": [
+        "L3 kontağına çıplak elle müdahale ederek açmaya çalışmalıdır",
+        "Topraklama ayırıcısını hemen kapatarak kısa devre yaptırmalıdır",
+        "L3 fazındaki hattın enerjisi diğer taraftan da kontrol edilip güvenli mesafeden ıstaka (yalıtkan çubuk) veya yetkili arıza prosedürüyle mekanik kontağı açtırmalıdır",
+        "Durumu önemsemeyip kesiciyi tekrar kapatmalıdır"
+      ],
+      "correctIndex": 2,
+      "explanation": "Açılmayan kontak enerji taşıyor olabilir; çıplak elle yaklaşılmaz ve toprak ayırıcısı kapatılmaz. Yalıtkan ıstaka ve yetkili manevra prosedürü uygulanır."
+    },
+    {
+      "title": "Dar ve Deprem Riskli Vadide Trafo Merkezi Tasarımı",
+      "scenario": "Karadeniz bölgesinde hidroelektrik santral çıkışına kurulacak 154 kV şalt sahası için ayrılan arazi oldukça dar, engebeli ve birinci derece deprem kuşağındadır. Açık hava yalıtımlı bir çözüm istenmektedir.",
+      "question": "Hangi hava izoleli şalt sahası tipi en doğru mühendislik seçimi olur?",
+      "options": [
+        "Toprak üstü beton tabanlı şalt sahası",
+        "Yatay ve dikey kafes kirişlerden oluşan kiriş tipi şalt sahası",
+        "AG lama baralı kapalı pano",
+        "İzolatörsüz direk tipi bağlantı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kiriş tipi şalt sahaları dar arazide alan avantajı sağlar ve kafes kiriş yapısı sayesinde depreme karşı yüksek dayanım sunar."
+    }
+  ]
+}

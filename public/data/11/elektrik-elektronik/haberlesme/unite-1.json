@@ -1,0 +1,349 @@
+{
+  "id": "11-elektrik-elektronik-haberlesme-u1",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Haberleşme",
+  "subjectSlug": "haberlesme",
+  "branches": [
+    "haberlesme-sistemleri"
+  ],
+  "unitNumber": 1,
+  "title": "Haberleşmenin Temelleri",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Haberleşme 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/HABERLEŞME-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "18-53",
+    "chapter": "1. Öğrenme Birimi: Haberleşmenin Temelleri"
+  },
+  "summaryCards": [
+    {
+      "heading": "Haberleşme Sisteminin Bileşenleri ve İletim Yönleri",
+      "coreIdea": "Her haberleşme sistemi bilgi kaynağı, verici, iletim kanalı (ortam), alıcı ve hedeften oluşur; iletim yönü Simpleks, Half-Duplex veya Full-Duplex olabilir.",
+      "detailedExplanation": "Telekomünikasyon, bilginin (ses, görüntü, veri) elektriksel, optik veya elektromanyetik sinyallerle uzak mesafelere iletilmesidir. Temel bir haberleşme sisteminde: Bilgi Kaynağı mesajı üretir, Verici (Transmitter) mesajı iletim kanalına uygun sinyale (modülasyon/kodlama) dönüştürür, İletim Kanalı (bakır kablo, fiber optik veya atmosfer/boşluk) sinyali taşır, Alıcı (Receiver) bozulmuş ve gürültü karışmış sinyali geri çözer (demodülasyon) ve Hedef bilgiyi alır. Bilgi gönderme yönüne göre üç sistem vardır: Simpleks (tek yönlü: TV ve radyo yayını), Half-Duplex (yarı çift yönlü, aynı anda tek taraf konuşabilir: telsiz), Full-Duplex (tam çift yönlü, aynı anda iki taraf da gönderip alabilir: telefon).",
+      "bulletPoints": [
+        "Temel bloklar: Kaynak -> Verici -> Kanal (+ Gürültü) -> Alıcı -> Hedef.",
+        "Simpleks: Yalnızca tek yöne iletim (radyo, TV, uydu yayını).",
+        "Half-Duplex (Yarı Çift Yönlü): İki yönlüdür ancak aynı anda sadece bir taraf iletim yapar (bas-konuş telsiz).",
+        "Full-Duplex (Tam Çift Yönlü): Her iki taraf aynı anda eşzamanlı veri gönderip alabilir (telefon, Ethernet)."
+      ],
+      "examTip": "Sınavda iletim yönleri sık sorulur: TV/Radyo = Simpleks, Telsiz (Bas-Konuş) = Half-Duplex, Telefon = Full-Duplex!",
+      "commonMistakes": [
+        "Telsiz haberleşmesini Full-Duplex sanmak (aynı frekansta bas-konuş yapılan klasik telsiz Half-Duplex'tir).",
+        "Gürültünün yalnızca vericide oluştuğunu düşünmek (gürültü çoğunlukla iletim kanalında eklenir)."
+      ],
+      "realWorldExample": "Bir telefon görüşmesinde iki kişi aynı anda konuşup birbirini duyabildiği için telefon Full-Duplex haberleşme sistemidir.",
+      "textDiagram": "[Kaynak] ─► [Verici] ─► [İletim Kanalı (+ Gürültü)] ─► [Alıcı] ─► [Hedef]"
+    },
+    {
+      "heading": "Sinyaller, Elektromanyetik Spektrum ve Dalga Boyu",
+      "coreIdea": "Alternatif dalga formları genlik, frekans (f = 1/T) ve faz ile tanımlanır; elektromanyetik dalga hızı c ≈ 3·10⁸ m/s olup dalga boyu λ = c / f bağıntısıyla bulunur.",
+      "detailedExplanation": "Haberleşmede bilgi analog (sürekli zamanlı ve sürekli genlikli) veya sayısal (ayrık seviyeli, 0 ve 1 bitleri) sinyallerle taşınır. Periyodik bir AC/RF sinyalin saniyedeki tekrar sayısına Frekans (f, birimi Hertz), bir tam çevrim süresine ise Periyot (T = 1/f) denir. Elektromanyetik spektrum; radyo dalgaları (ELF, VLF, LF, MF, HF, VHF, UHF, SHF, EHF), kızılötesi, görünür ışık, morötesi, X-ışınları ve gama ışınlarını kapsar. Boşlukta/havada ışık hızıyla (c = 3 · 10⁸ m/s) yayılan bir sinyalin dalga boyu λ = c / f formülüyle hesaplanır; frekans arttıkça dalga boyu kısalır (ör. 300 MHz'de λ = 1 m).",
+      "bulletPoints": [
+        "Frekans-Periyot bağıntısı: f = 1 / T (Hz = 1 / sn).",
+        "Dalga boyu formülü: λ = c / f (c = 3 · 10⁸ m/s).",
+        "Radyo frekans bantları: VHF (30–300 MHz, FM radyo), UHF (300 MHz–3 GHz, GSM/Wi-Fi), SHF (3–30 GHz, Uydu/Radar).",
+        "Güç ve gerilim kazançları/kayıpları logaritmik Desibel (dB) birimiyle ifade edilir: G_dB = 10·log10(P_2/P_1)."
+      ],
+      "examTip": "Dalga boyu hesabı λ = c / f = (3·10⁸) / f formülüyle yapılır; frekans MHz verilmişse 10⁶ ile, GHz verilmişse 10⁹ ile çarpılmalıdır.",
+      "commonMistakes": [
+        "λ = c / f hesabında MHz birimini Hz'e çevirmeden bölme yapmak.",
+        "Desibel (dB) formülünde güç oranı için 10·log yerine gerilim oranı katsayısı olan 20·log kullanmak."
+      ],
+      "realWorldExample": "100 MHz frekanslı bir FM radyo istasyonunun havadaki dalga boyu λ = 3·10⁸ / 100·10⁶ = 3 metredir.",
+      "textDiagram": "f = 1/T  |  λ = c / f (c = 3·10⁸ m/s)  |  P_dB = 10·log10(P2/P1)  |  dBm = 10·log10(P / 1mW)"
+    },
+    {
+      "heading": "İletim Ortamı Problemleri, Gürültü (SNR) ve Bant Genişliği",
+      "coreIdea": "İletim kanalında zayıflama, distorsiyon ve gürültü oluşur; haberleşme kalitesi Sinyal-Gürültü Oranı (SNR) ile, bilgi taşıma hızı ise Bant Genişliği (BW) ile belirlenir.",
+      "detailedExplanation": "Sinyal iletim ortamında ilerlerken üç temel bozulmaya uğrar: Zayıflama (Attenuation: mesafe arttıkça sinyal genliğinin düşmesi), Distorsiyon (şekil/faz bozulması) ve Gürültü (Noise: termal gürültü, çapraz konuşma/crosstalk, yıldırım/motor darbe gürültüsü). Haberleşme kalitesinin en önemli ölçütü Sinyal-Gürültü Oranıdır (SNR = P_sinyal / P_gürültü; dB cinsinden SNR_dB = 10·log10(P_s/P_n)). Bir kanalın geçirebildiği en yüksek ve en düşük frekans farkına Bant Genişliği (BW = f_max - f_min) denir. Shannon-Hartley teoremine göre kanalın teorik maksimum veri kapasitesi C = BW · log2(1 + SNR) bps olup, hem bant genişliği hem de SNR arttıkça kanal kapasitesi yükselir.",
+      "bulletPoints": [
+        "Zayıflama yükselteç (amfi) veya tekrarlayıcı (repeater) ile telafi edilir; ancak analog sistemde yükselteç gürültüyü de yükseltir.",
+        "SNR (Signal-to-Noise Ratio) ne kadar yüksekse iletim o kadar temiz ve hatasız olur.",
+        "Bant genişliği: BW = f_üst - f_alt (ör. klasik telefon sesi 300–3400 Hz -> BW = 3100 Hz).",
+        "Shannon kapasitesi: C = BW · log2(1 + SNR)."
+      ],
+      "examTip": "Bant genişliği BW = f_max - f_min ile bulunur; SNR_dB ise 10·log10(P_sinyal / P_gürültü) formülüyle hesaplanır.",
+      "commonMistakes": [
+        "Gürültü gücünü artırıp SNR'nin arttığını sanmak (gürültü artarsa SNR düşer).",
+        "Bant genişliğini yalnızca f_max sanmak (alt sınır f_min çıkarılmalıdır)."
+      ],
+      "realWorldExample": "Sinyal gücü 100 mW ve gürültü gücü 1 mW olan bir hatta SNR = 100 ve SNR_dB = 10·log10(100) = 20 dB'dir.",
+      "textDiagram": "BW = f_max - f_min  |  SNR_dB = 10·log10(P_s / P_n)  |  Kapasite: C = BW · log2(1 + SNR)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Simpleks / Half-Duplex / Full-Duplex",
+      "definition": "Simpleks: Tek yönlü; Half-Duplex: Sırayla çift yönlü; Full-Duplex: Aynı anda eşzamanlı çift yönlü haberleşme."
+    },
+    {
+      "term": "Dalga Boyu (λ)",
+      "definition": "Elektromanyetik dalganın bir tam periyotta kat ettiği mesafe: λ = c / f."
+    },
+    {
+      "term": "SNR (Sinyal-Gürültü Oranı)",
+      "definition": "İstenen sinyal gücünün kanaldaki istenmeyen gürültü gücüne oranı (genellikle dB cinsinden ifade edilir)."
+    },
+    {
+      "term": "Bant Genişliği (BW)",
+      "definition": "Bir kanalın veya sinyalin kapsadığı en yüksek frekans ile en düşük frekans arasındaki fark (f_max - f_min)."
+    },
+    {
+      "term": "Zayıflama (Attenuation)",
+      "definition": "Sinyalin iletim ortamı boyunca mesafeye ve kablo/ortam direncine bağlı olarak genlik/güç kaybetmesi."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Simpleks, Half-Duplex ve Full-Duplex haberleşmeye birer günlük örnek veriniz.",
+      "back": "Simpleks: TV/Radyo yayını; Half-Duplex: Bas-konuş telsiz; Full-Duplex: Telefon görüşmesi."
+    },
+    {
+      "front": "150 MHz frekansındaki bir radyo dalgasının boşluktaki dalga boyu (λ) kaç metredir?",
+      "back": "λ = 3·10⁸ / (150·10⁶) = 2 metre."
+    },
+    {
+      "front": "Alt frekansı 300 Hz, üst frekansı 3400 Hz olan bir ses kanalının bant genişliği (BW) kaç Hz'dir?",
+      "back": "BW = 3400 - 300 = 3100 Hz."
+    },
+    {
+      "front": "Sinyal gücü gürültü gücünün 1000 katı olan bir sistemde SNR kaç dB'dir?",
+      "back": "SNR_dB = 10 · log10(1000) = 10 · 3 = 30 dB."
+    },
+    {
+      "front": "Shannon-Hartley teoremine göre bir kanalın bilgi kapasitesi (bps) hangi iki büyüklüğe bağlıdır?",
+      "back": "Kanalın Bant Genişliği (BW) ve Sinyal-Gürültü Oranı (SNR): C = BW · log2(1 + SNR)."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Televizyon ve FM radyo yayıncılığı Full-Duplex haberleşme örnekleridir.",
+      "isTrue": false,
+      "explanation": "Alıcı yalnızca alır, geri gönderemez; bu nedenle Simpleks (tek yönlü) haberleşmedir."
+    },
+    {
+      "statement": "Elektromanyetik dalganın frekansı arttıkça dalga boyu kısalır.",
+      "isTrue": true,
+      "explanation": "λ = c / f olduğundan frekans ile dalga boyu ters orantılıdır."
+    },
+    {
+      "statement": "Sinyal-Gürültü Oranı (SNR) ne kadar yüksekse haberleşme kalitesi o kadar iyidir.",
+      "isTrue": true,
+      "explanation": "Yüksek SNR sinyalin gürültüye göre çok güçlü ve anlaşılır olduğunu gösterir."
+    },
+    {
+      "statement": "Bant genişliği bir sinyalin sahip olduğu en yüksek frekans ile en düşük frekansın toplamına eşittir.",
+      "isTrue": false,
+      "explanation": "Toplamına değil farkına (f_max - f_min) eşittir."
+    },
+    {
+      "statement": "Half-Duplex haberleşmede iki taraf da veri gönderebilir ancak aynı anda yalnızca bir taraf gönderim yapabilir.",
+      "isTrue": true,
+      "explanation": "Telsiz haberleşmesi sırayla gönderim yaptığı için Half-Duplex'tir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Aynı anda her iki tarafın da eşzamanlı gönderim ve alım yapabildiği haberleşme yönüne ____ denir.",
+      "answer": "Full-Duplex",
+      "acceptableAnswers": [
+        "Full-Duplex",
+        "full-duplex",
+        "tam çift yönlü"
+      ],
+      "hint": "Telefon görüşmesi tipi.",
+      "explanation": "Full-Duplex eşzamanlı çift yönlü iletim sağlar."
+    },
+    {
+      "prompt": "Bir sinyalin kapsadığı en yüksek frekans ile en düşük frekans arasındaki farka ____ genişliği denir.",
+      "answer": "bant",
+      "acceptableAnswers": [
+        "bant",
+        "Bant"
+      ],
+      "hint": "BW = f_max - f_min.",
+      "explanation": "Bant genişliği kanalın frekans aralığını tanımlar."
+    },
+    {
+      "prompt": "İletim hattındaki istenen sinyal gücünün gürültü gücüne oranına ____ (Sinyal-Gürültü Oranı) denir.",
+      "answer": "SNR",
+      "acceptableAnswers": [
+        "SNR",
+        "snr",
+        "S/N"
+      ],
+      "hint": "Signal-to-Noise Ratio kısaltması.",
+      "explanation": "SNR haberleşme kalitesinin temel göstergesidir."
+    },
+    {
+      "prompt": "Boşlukta c = 3·10⁸ m/s hızla yayılan bir dalganın dalga boyu λ = ____ formülüyle hesaplanır.",
+      "answer": "c/f",
+      "acceptableAnswers": [
+        "c/f",
+        "c / f"
+      ],
+      "hint": "Işık hızı bölü frekans.",
+      "explanation": "Dalga boyu frekansla ters orantılıdır."
+    },
+    {
+      "prompt": "Sadece vericiden alıcıya tek yönde yapılan yayın (ör. TV/radyo) ____ haberleşme olarak adlandırılır.",
+      "answer": "Simpleks",
+      "acceptableAnswers": [
+        "Simpleks",
+        "simpleks",
+        "simplex"
+      ],
+      "hint": "Tek yönlü iletim.",
+      "explanation": "Simpleks kanalda geri dönüş yolu yoktur."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Simpleks",
+      "right": "Tek yönlü iletim (TV, Radyo)",
+      "hint": "Geri dönüş yok"
+    },
+    {
+      "left": "Half-Duplex",
+      "right": "Sırayla iki yönlü iletim (Telsiz)",
+      "hint": "Bas-konuş"
+    },
+    {
+      "left": "Full-Duplex",
+      "right": "Aynı anda çift yönlü iletim (Telefon)",
+      "hint": "Eşzamanlı"
+    },
+    {
+      "left": "SNR",
+      "right": "Sinyal gücünün gürültü gücüne oranı",
+      "hint": "dB ile ölçülür"
+    },
+    {
+      "left": "Bant Genişliği (BW)",
+      "right": "f_max - f_min frekans aralığı",
+      "hint": "Hertz cinsinden aralık"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "300 MHz frekansında yayın yapan bir vericinin boşluktaki dalga boyu (λ) kaç metredir?",
+      "options": [
+        "0,1 m",
+        "1 m",
+        "10 m",
+        "300 m"
+      ],
+      "correctIndex": 1,
+      "explanation": "λ = 3·10⁸ / (300·10⁶) = 1 metre."
+    },
+    {
+      "question": "Aşağıdaki sistemlerden hangisi Half-Duplex (yarı çift yönlü) haberleşmeye örnektir?",
+      "options": [
+        "FM radyo yayını",
+        "Bas-konuş (PTT) el telsizi",
+        "Klasik telefon görüşmesi",
+        "Uydu TV yayını"
+      ],
+      "correctIndex": 1,
+      "explanation": "El telsizinde bir kişi konuşurken diğeri dinlemek zorundadır."
+    },
+    {
+      "question": "Alt frekansı 20 Hz, üst frekansı 20 kHz (20.000 Hz) olan insan işitme/ses sinyalinin bant genişliği nedir?",
+      "options": [
+        "20.020 Hz",
+        "19.980 Hz",
+        "1000 Hz",
+        "20 Hz"
+      ],
+      "correctIndex": 1,
+      "explanation": "BW = f_max - f_min = 20.000 - 20 = 19.980 Hz."
+    },
+    {
+      "question": "Bir haberleşme kanalında sinyal gücü 1 W, gürültü gücü 0,01 W ise SNR değeri dB cinsinden kaçtır?",
+      "options": [
+        "10 dB",
+        "20 dB",
+        "30 dB",
+        "100 dB"
+      ],
+      "correctIndex": 1,
+      "explanation": "SNR = 1 / 0,01 = 100 -> SNR_dB = 10 · log10(100) = 20 dB."
+    },
+    {
+      "question": "Periyodu T = 2 milisaniye (0,002 sn) olan bir periyodik sinyalin frekansı kaç Hz'dir?",
+      "options": [
+        "50 Hz",
+        "200 Hz",
+        "500 Hz",
+        "2000 Hz"
+      ],
+      "correctIndex": 2,
+      "explanation": "f = 1 / T = 1 / 0,002 = 500 Hz."
+    },
+    {
+      "question": "İletim ortamında mesafeye bağlı olarak sinyal gücünün düşmesi olayına ne ad verilir?",
+      "options": [
+        "Modülasyon",
+        "Zayıflama (Attenuation)",
+        "Senkronizasyon",
+        "Kodlama"
+      ],
+      "correctIndex": 1,
+      "explanation": "Zayıflama sinyalin kanal boyunca enerji kaybetmesidir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Temel bir haberleşme sisteminde bilginin kaynaktan hedefe gidiş sırasını diziniz.",
+      "items": [
+        "Bilgi kaynağının mesajı (ses, veri, görüntü) üretmesi",
+        "Vericinin mesajı kanala uygun sinyale dönüştürüp göndermesi",
+        "Sinyalin iletim kanalından geçerken zayıflama ve gürültüye maruz kalması",
+        "Alıcının sinyali çözüp hedefe iletmesi"
+      ],
+      "explanation": "Kaynak -> Verici -> Kanal -> Alıcı -> Hedef."
+    },
+    {
+      "prompt": "Radyo frekans spektrumu bantlarını düşük frekanstan yüksek frekansa doğru sıralayınız.",
+      "items": [
+        "MF / HF (Orta ve Yüksek Frekans: 300 kHz – 30 MHz)",
+        "VHF (Çok Yüksek Frekans: 30 MHz – 300 MHz)",
+        "UHF (Ultra Yüksek Frekans: 300 MHz – 3 GHz)",
+        "SHF (Süper Yüksek Frekans: 3 GHz – 30 GHz)"
+      ],
+      "explanation": "Frekans sırası: MF/HF < VHF < UHF < SHF."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Düşük SNR Nedeniyle Kesilen Telsiz Linki",
+      "scenario": "İki bina arasındaki kablosuz veri linkinde verici gücü sabitken yakındaki bir sanayi motorundan kaynaklanan elektromanyetik gürültü 10 kat artıyor ve alıcıdaki veri paketleri bozulmaya başlıyor.",
+      "question": "Bu durumda hatta ne değişmiştir?",
+      "options": [
+        "Gürültü arttığı için SNR (Sinyal-Gürültü Oranı) 10 dB düşmüş ve Shannon kanal kapasitesi azalmıştır",
+        "Dalga boyu uzamıştır",
+        "Sistem Simpleks olmuştur",
+        "Periyot sıfırlanmıştır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gürültü gücü 10 kat artarsa SNR_dB 10 dB azalır ve hata oranı yükselir."
+    },
+    {
+      "title": "Anten Boyu ve Frekans İlişkisi",
+      "scenario": "Bir teknisyen 150 MHz frekansında çalışan VHF telsiz için yarım dalga (λ/2) dipol anten yapacaktır.",
+      "question": "Bu antenin yaklaşık fiziksel uzunluğu kaç metre olmalıdır?",
+      "options": [
+        "1 metre (λ = 2 m olduğu için λ/2 = 1 m)",
+        "2 metre",
+        "4 metre",
+        "0,1 metre"
+      ],
+      "correctIndex": 0,
+      "explanation": "λ = 3·10⁸ / 150·10⁶ = 2 m; yarım dalga anten uzunluğu λ/2 = 1 m olur."
+    }
+  ]
+}

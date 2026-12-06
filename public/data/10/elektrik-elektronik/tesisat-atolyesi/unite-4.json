@@ -1,0 +1,470 @@
+{
+  "id": "10-elektrik-elektronik-tesisat-atolyesi-u4",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Tesisat Atölyesi",
+  "subjectSlug": "tesisat-atolyesi",
+  "unitNumber": 4,
+  "title": "Telefon ve Anten Tesisatları",
+  "sourceBook": {
+    "title": "Tesisat Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TESİSAT ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "95-122",
+    "chapter": "4. Öğrenme Birimi"
+  },
+  "estimatedMinutes": 35,
+  "summaryCards": [
+    {
+      "id": "sc-1",
+      "heading": "Bina İçi Telefon Tesisatı, Terminal Kutuları ve Reglet Bağlantıları",
+      "coreIdea": "Bina içi (ankastre) telefon tesisatı, sesi elektriksel sinyale çeviren telefon makinesini RJ11 priz, daire/kat/bina terminal kutuları (DTK, KTK, BTK) ve reglet blokları üzerinden santrale ulaştırır.",
+      "detailedExplanation": "Modern elektronik haberleşmenin öncülü telgraf olup, sesin elektriksel sinyale dönüştürülmesi, kablolarla taşınması, dağıtılması ve tekrar sese çevrilmesi telefon tesisatlarını oluşturur. Bina içi ankastre telefon tesisatı; telefon makinesi (DTMF tonlu arama özellikli), TSE standartlı RJ11 konnektörlü telefon prizi, UTP CAT 6 telefon kablosu, daire terminal kutusu (DTK), kat terminal kutusu (KTK) ve bina terminal kutusu (BTK) arasında kuvvetli akım tesisatından bağımsız ve uzak boru/kanallarla kurulur. Terminal kutuları; merdiven sahanlıklarında, aydınlık, nemden ve kuvvet tesisatlarından uzak, çalışmaya uygun alanlara yerden 2 metre yüksekliğe monte edilir ve mutlaka topraklanır. 10 adetten fazla telefon hattı bulunan binalarda kat terminal kutusu (KTK) kullanılır. Terminal kutuları içinde abone bağlantılarını birbirinden bağımsız yöneten reglet blokları (krone, kepkep, pouyet) metal çatılara sabitlenir. Her bir krone reglette 10 adet bağlantı yuvası bulunur; dolayısıyla 100 abone için 100 / 10 = 10 adet krone reglet gerekir. Haberleşme kabloları oksitlenmeye karşı kalay kaplı bakırdan yapılır; içlerinde manyetik paraziti azaltmak için birbirine bükülmüş 10'dan 1800'e kadar per (çift) bulunur ve standart per çapları 0,4 – 0,5 – 0,6 – 0,9 mm'dir (0,7 mm standart çap değildir). Dört perlik CAT 6 renk sırası: 1. çift beyaz/mavi–mavi, 2. çift beyaz/turuncu–turuncu, 3. çift beyaz/yeşil–yeşil, 4. çift beyaz/kahve–kahve. İletkenler reglete soyulmadan krone (bağlantı) bıçağı ile çakılır; bıçak hem yalıtkanı kesip teması sağlar hem fazla ucu keser. Kablo eklerini nem ve dış etkenlerden korumak için içinde silikon bulunan Yak 1 (boncuk) konnektörü yak pensesiyle sıkılır.",
+      "bulletPoints": [
+        "Telefon tesisatı hiyerarşisi: Santral (PTT) → BTK → KTK (10+ hat varsa) → DTK → RJ11 Telefon Prizi → Telefon Makinesi.",
+        "Terminal kutuları nemden ve kuvvet hatlarından uzak yerlere, yerden 2 m yüksekliğe monte edilir ve topraklanır.",
+        "Her krone reglette 10 bağlantı yeri vardır (ör. 100 abone = 10 krone); teller soyulmadan krone bıçağı ile çakılır.",
+        "Standart telefon per çapları 0,4 – 0,5 – 0,6 – 0,9 mm'dir; bina içi tesisatta UTP CAT 6 kablo ve en az 0,5 mm iletken kullanılır.",
+        "Yak 1 (boncuk) konnektör içindeki silikon, ek yerini neme ve ezilmeye karşı yalıtır."
+      ],
+      "examTip": "Standart telefon kablo çaplarını (0,4 – 0,5 – 0,6 – 0,9 mm; 0,7 mm yanlış!), krone reglet kapasitesini (10 hat/reglet), krone bıçağının görevini ve telefon prizi ile reglet ayrımını net bilin.",
+      "commonMistakes": [
+        "Telefon kablosu iletkenlerini krone reglete bağlamadan önce yan keskiyle soymak (krone bıçağı izolasyonu kendi keserek sıkı kavrama yapar; soyulursa temas gevşer).",
+        "Telefon makinesinin bağlandığı elemana reglet demek (telefon makinesi RJ11 telefon prizine bağlanır; reglet terminal kutusu içindeki dağıtım bloğudur)."
+      ],
+      "realWorldExample": "40 daireli bir apartmanda 40 / 10 = 4 adet 10'lu krone reglet 5'li metal çatı üzerine takılıp yerden 2 m yüksekliğe monte edilen BTK'ye yerleştirilir; her daireye eksiz UTP CAT 6 kablo çekilip kablo test cihazıyla doğrulama yapılır.",
+      "textDiagram": "  [PTT / Santral] --> [BTK (Bina Terminal Kutusu, 2m yukseklik)]\n                           | (Her daireye mustakil CAT 6)\n                           v\n                      [KTK (Kat Terminal Kutusu, >10 hat varsa)]\n                           | (10'lu Krone Regletler)\n                           v\n                      [DTK (Daire Terminal Kutusu)]\n                           | (Eksiz >=0,5 mm, kuvvetten uzak)\n                           v\n                    [RJ11 Telefon Prizi] --> [DTMF Telefon]"
+    },
+    {
+      "id": "sc-2",
+      "heading": "Telefon Tesisatı Projeleri, Ölçekler ve Teknik Şartname",
+      "coreIdea": "Telefon tesisatı projeleri; 1/1000 vaziyet planı, semboller, 1/50 kat planı, telefon teknik şartnamesi ve kolon şemasından oluşur; meskenlerde en az 2, iş yerlerinde en az 3 telefon sortisi zorunludur.",
+      "detailedExplanation": "Bina içi telefon tesisatları, Bina İçi Telefon Tesisatı Teknik Şartnamesi ve Elektrik İç Tesisleri Yönetmeliği'ne göre çizilir. Bir telefon tesisatı projesinde priz sortilerinin yerleri, BTK/KTK/DTK konumları, telekomünikasyon hattının güzergâhı, kablo cins-uzunluk-adetleri ve PVC boru çapları eksiksiz gösterilmelidir. Proje beş temel bileşenden oluşur: (1) Vaziyet Planı: Mimari yapının ada, parsel, sokak ve cadde adres bilgilerini içeren 1/1000 ölçekli plandır. (2) Semboller Tablosu: Sıva üstü/sıva altı hat, PTT/BTK, KTK, DTK, telefon prizi (TP) ve telefon cihazı sembollerinin tanımlandığı tablodur. (3) Kat Planı: Bina terminal kutusundan prizlere kadar olan yerleşimi ve mesafeleri gösteren 1/50 ölçekli plandır. (4) Telefon Teknik Şartnamesi: Meskenlerde en az 2, iş yerlerinde en az 3 telefon sortisi zorunludur; kat terminalleri ile bina giriş terminali arasında her daire için 1 adet, her iş yeri için müstakil CAT 6 kablo çekilir; kullanılacak PVC boru iç çapı, içinden çekilen kabloların dış çapının en az iki katı (d_boru ≥ 2 × d_kablo) olmalıdır; terminal kutuları topraklama standartlarına uygun topraklanmalıdır. (5) Kolon Şeması: Merkezî bina terminal kutusundan (BTK) katlara ve telefon prizlerine kadar tüm telefon dağıtımını gösteren tek hat şemasıdır. Örneğin dış çapı 6,2 mm olan bir UTP CAT 6 kablosu için gereken minimum boru çapı 2 × 6,2 = 12,4 mm olup standart olarak 16 mm PVC boru seçilir.",
+      "bulletPoints": [
+        "Vaziyet planı 1/1000 ölçekli (ada/parsel/adres), kat planı 1/50 ölçeklidir (BTK'den prizlere yerleşim).",
+        "BTK'den prizlere kadar telefon hattının tek hat gösterimine kolon şeması denir.",
+        "Teknik şartname: Meskenlerde en az 2, iş yerlerinde en az 3 telefon sortisi bulunmalıdır.",
+        "Telefon tesisatında PVC boru çapı, çekilen kabloların dış çapının en az iki katı olmalıdır.",
+        "Telefon tesisatı kabloları kuvvetli akım tesisatından bağımsız ve uzak boru/kanallardan çekilir."
+      ],
+      "examTip": "Ölçekleri (vaziyet 1/1000, kat planı 1/50), kolon şeması tanımını (BTK'den prizlere tek hat şeması) ve sorti alt sınırlarını (mesken ≥2, iş yeri ≥3) sınav için mutlaka ezberleyin.",
+      "commonMistakes": [
+        "Kat planının ölçeğini 1/1000 sanmak (1/1000 vaziyet planıdır; kat planı 1/50 ölçeklidir).",
+        "Telefon hattını elektrik priz borusunun içinden geçirmek (hem yönetmeliğe aykırıdır hem 50 Hz şebeke uğultusu ve çarpılma tehlikesi oluşturur)."
+      ],
+      "realWorldExample": "5 katlı, her katta 2 daire ve zemin katta 2 dükkân bulunan bir binanın telefon projesinde 10 daire için en az 20, 2 iş yeri için en az 6 olmak üzere toplam en az 26 telefon sortisi, 16 mm PVC borularla ve 1/50 kat planı + kolon şeması hâlinde çizilir.",
+      "textDiagram": "  Telefon Projesi 5 Bileseni:\n  1. Vaziyet Plani (1/1000) --> Ada, parsel, cadde, PTT baglantisi\n  2. Semboller              --> BTK, KTK, DTK, TP, Siva Alti/Ustu\n  3. Kat Plani (1/50)       --> Oda ici priz ve kablo uzunluklari\n  4. Teknik Sartname        --> Mesken >=2, Isyeri >=3 sorti, d_boru >= 2*d_kablo\n  5. Kolon Semasi           --> BTK -> KTK -> DTK -> TP tek hat semasi"
+    },
+    {
+      "id": "sc-3",
+      "heading": "Uydu Haberleşmesi, Koaksiyel Kablo ve Çanak Anten Çeşitleri",
+      "coreIdea": "Anten tesisatı, uydudan gelen elektromanyetik dalgaları çanak antenle odaklayıp LNB üzerinden 75 Ω empedanslı koaksiyel kablolar ve F konnektörlerle uydu alıcısına (receiver) iletir.",
+      "detailedExplanation": "İlk yapay uydu Sputnik 1 (4 Ekim 1957) ile başlayan uzay haberleşmesi, Türkiye'de 11 Ağustos 1994'te fırlatılıp 11 Ekim 1994'te hizmete giren Türksat 1B haberleşme uydusuyla ulusal yayına geçmiştir. Haberleşme uyduları, yeryüzündeki verici istasyonlardan aldığı elektromanyetik sinyalleri alıcı istasyonlara geri yansıtarak TV, radyo, telefon ve veri iletimi sağlar. Uydudan gelen sinyalleri bir noktada toplayan 45–600 cm boyutlarındaki metal çanak antenler yapılarına göre üçe ayrılır: (1) Parabolik çanak anten: Paralel gelen dalgaları tam ortadaki tek odak merkezinde toplar, uyduya dik açıyla bakar. (2) Offset (karşılama) çanak anten: Sinyalleri eğimli biçimde LNB'ye yansıtır, LNB kolu gölgeleme yapmadığı için yansıtıcı yüzeyin tamamı etkin kullanılır. (3) Multifeed (çoklu besleme) çanak anten: Tek çanakta birden fazla LNB barındırarak birbirine yakın konumdaki birden çok uydunun yayınını aynı anda alır. Anten açısının rüzgârda kaymaması için L tip duvar veya zemin montaj ayakları kullanılır. LNB ile uydu alıcısı arasındaki sinyal iletimi, özel radyo frekansları için üretilmiş 75 Ω karakteristik empedanslı koaksiyel (eş eksenli) kablolarla yapılır. Koaksiyel kablo içten dışa dört bölümden oluşur: (1) Sinyali taşıyan merkez bakır iletken, (2) Yüksek yalıtkanlığa sahip dielektrik tabaka, (3) Dış paraziti kesen topraklanmış örgü iletken (blendaj), (4) En dışta koruyucu kılıf. RG ('Radio Guide') kodlu 75 Ω koaksiyel kablolar RG-6 (TV/uydu), RG-11 (uzun mesafe TV/uydu) ve RG-59 (CATV/kablo TV) çeşitleridir. Kabloların cihazlara bağlantısı BNC jak veya en yaygın olarak F konnektör ile yapılır; F konnektör takılırken bakır örgü plastik dış tabakanın üzerine geriye katlanır ve merkez bakır telin örgüye kesinlikle temas (kısa devre) etmemesine dikkat edilir.",
+      "bulletPoints": [
+        "İlk yapay uydu Sputnik 1 (1957), Türkiye'nin hizmete giren ilk haberleşme uydusu Türksat 1B (1994)'tür.",
+        "Üç çanak anten türü: parabolik (dik odaklı), offset (eğimli, tam yüzey verimli) ve multifeed (çoklu LNB).",
+        "Koaksiyel kablo 4 katmandır: merkez bakır tel → yalıtkan dielektrik → topraklanmış örgü iletken → dış koruyucu kılıf.",
+        "TV/uydu koaksiyel kablo empedansı 75 Ω olmalıdır (RG-6, RG-11 uydu/TV; RG-59 CATV).",
+        "Koaksiyel kablonun cihazlara bağlantısında en yaygın olarak F konnektör kullanılır."
+      ],
+      "examTip": "Koaksiyel kablonun 4 bölümünü (içten dışa), standart empedansını (75 Ω), çanak anten türlerini (parabolik, offset, multifeed) ve F konnektör montajını mutlaka bilin.",
+      "commonMistakes": [
+        "F konnektör bağlarken dış bakır örgü tellerinden birinin merkez bakır tele değmesine göz yummak (LNB'ye giden 12–18 V DC besleme kısa devre olur ve yayın tamamen kesilir).",
+        "50 Ω'luk telsiz/ağ koaksiyel kablosunu uydu tesisatında kullanmak (empedans uyumsuzluğu yansımaya ve sinyal kaybına yol açar; TV/uydu tesisatında 75 Ω RG-6/RG-11 şarttır)."
+      ],
+      "realWorldExample": "Bir apartman çatısındaki 90 cm offset çanak antenden ana santrale kadar düşük kayıplı 75 Ω RG-11 kablo, santralden daire içi TV prizlerine kadar 75 Ω RG-6 kablo çekilerek her uçta örgü geriye sarılarak F konnektör sabitlenir.",
+      "textDiagram": "  Koaksiyel Kablo Kesiti (75 Ohm - RG-6 / RG-11 / RG-59):\n  +--------------------------------------------------------+\n  | [Dis Koruyucu Kilif]                                   |\n  |   [Topraklanmis Orgu Iletken (Blendaj)]                |\n  |     [Yuksek Yalitkanlikli Dielektrik]                  |\n  |       =========== Merkez Bakir Iletken ===========     |\n  +--------------------------------------------------------+\n  F Konnektor Kurali: Orgu geriye sarilir, merkez tele ASLA degmez!"
+    },
+    {
+      "id": "sc-4",
+      "heading": "LNB, Receiver, DiSEqC Switch, Multiswitch ve Dağıtım Elemanları",
+      "coreIdea": "LNB çanakta odaklanan sinyali yükseltip frekansını düşürür; receiver bunu TV görüntüsüne çevirir; DiSEqC birden fazla anteni tek alıcıya, multiswitch ise birden fazla yayını çok sayıda aboneye bağımsız dağıtır.",
+      "detailedExplanation": "Uydu anten tesisatının aktif ve pasif elemanları sinyali kayıpsız işleyip dağıtmak için birlikte çalışır: (1) LNB (Low Noise Block — Düşük Gürültülü Blok): Çanak antenden yansıyan çok yüksek frekanslı uydu sinyallerini işleyip yükselterek uydu alıcısına uygun ara frekanslara indirir. 12–18 V DC besleme gerilimiyle çalışır, gürültü figürü 0,1–0,3 dB düzeyindedir. Tek çıkışlı, dual (çift çıkışlı — dikey/yatay polariteyi aynı anda verir) ve quadro (4 çıkışlı — 4 farklı bant/polariteyi santrale aynı anda iletir) çeşitleri vardır. (2) Receiver (Uydu Alıcısı): LNB'den gelen sinyalleri çözüp işleyerek televizyonda ses ve görüntüye dönüştürür. (3) DiSEqC Switch (Digital Satellite Equipment Control): Birden fazla çanak antenin (örneğin Türksat + Hotbird) tek bir uydu alıcısına bağlanıp kumandadan seçilmesini sağlayan sayısal denetim anahtarı ve protokolüdür. (4) Multiswitch (Çoklu Anahtar): Uydu ve karasal sinyalleri birbirinden bağımsız olarak çok sayıda aboneye eşit biçimde dağıtan merkezî santraldir. Giriş×çıkış sayısıyla anılır ve kaskad (art arda) eklenerek çıkış sayısı artırılır; örneğin 9×24 kaskad multiswitch ile 9×8 sonlu multiswitch birleştirilerek 24 + 8 = 32 bağımsız abone çıkışı elde edilir. (5) Yardımcı elemanlar: Modülatör (kamera, bilgisayar veya alıcı görüntüsünü TV kanal yayınına çevirir), Tap (farklı frekansları birbirinden ayırır), Splitter (bir sinyali 1/4, 1/6 gibi istenilen sayıda böler ve dağıtır), Combiner (uydu ve karasal anten sinyallerini birleştirir), Amplifier (zayıflayan sinyalleri yükseltir) ve TV Prizi (estetik, güvenli ve düşük maliyetli abone çıkışı sunar).",
+      "bulletPoints": [
+        "LNB: 12–18 V beslemeli, 0,1–0,3 dB gürültülüdür; çanaktan yansıyan sinyali yükseltip uygun frekansa indirir.",
+        "Receiver: LNB'den gelen sinyalleri işleyerek televizyonda görüntü ve sese dönüştüren alıcı cihazdır.",
+        "DiSEqC switch: Birden fazla çanak anteni tek bir uydu alıcısına bağlamayı sağlar.",
+        "Multiswitch: Quadro LNB'lerden gelen yayınları çok sayıda aboneye bağımsız dağıtır; kaskad bağlantıyla genişletilir.",
+        "Splitter sinyali böler/dağıtır, Tap frekansları ayırır, Combiner birleştirir, Modülatör sesi/videoyu TV yayınına çevirir."
+      ],
+      "examTip": "LNB, Receiver, DiSEqC switch, Multiswitch ve Splitter'ın tek cümlelik görev tanımları ölçme-değerlendirme sorularının tam yarısını oluşturur; bu beş elemanı asla birbirine karıştırmayın.",
+      "commonMistakes": [
+        "DiSEqC switch ile Multiswitch'in görevini ters söylemek (DiSEqC: çok anten → tek alıcı; Multiswitch: bir/iki anten → çok sayıda bağımsız abone).",
+        "Kaskad multiswitch çıkış sayısını yanlış toplamak (ör. 9×24 kaskad + 9×8 sonlu = 32 abone çıkışı; 9 sayısı giriş sayısını, 24 ve 8 çıkış sayısını gösterir)."
+      ],
+      "realWorldExample": "24 daireli bir sitede iki çanak antene (Türksat ve Hotbird) birer Quadro LNB (toplam 8 çıkış) ve karasal anten bağlanarak 9×24 multiswitch girişine verilir; her daire kendi TV prizinden diğer dairelerden bağımsız olarak iki uydunun tüm kanallarını izler.",
+      "textDiagram": "  2 Anten -> 1 Alici (DiSEqC)        Cok Aboneli Merkezi Sistem (Multiswitch)\n  [Anten 1 (LNB)]---+                [Quadro LNB 1 (4)]--+--> [8x16 veya 9x24\n                    +->[DiSEqC]->[TV][Quadro LNB 2 (4)]--+     Multiswitch]\n  [Anten 2 (LNB)]---+                [Karasal Anten (1)]-+       |  |  |  |\n                                                             [TV Prizleri 1..N]"
+    },
+    {
+      "id": "sc-5",
+      "heading": "Merkezî Uydu Sistemleri (SMATV / Headend) ve Anten Proje Kuralları",
+      "coreIdea": "SMATV sistemleri (Headend, UBB Headend, Multiswitch, Karma) okul, otel ve hastanelerde tek merkezden çok sayıda aboneye yayın dağıtır; anten montajında görüş hattı, YG hatlarından uzaklık ve topraklama zorunludur.",
+      "detailedExplanation": "Uydu yayını, karasal yayın ve güvenlik kamerası gibi farklı kaynaklardan gelen yayınları tek merkezden çok sayıda alıcıya dağıtan sistemlere Merkezî Uydu Anten Sistemi (SMATV — Satellite Master Antenna TV) denir. Zayıflayan hatlarda yükseltici (amplifier) kullanılarak yayın kalitesi korunur. SMATV sistemleri frekans bandı ve mimarisine göre dört grupta toplanır: (1) Headend sistemi (47–862 MHz): Seçilen kanalları merkezde işleyip tek koaksiyel veya fiber optik kabloyla tüm prizlere iletir; otel, hastane, okul, AVM ve büyük sitelerde yaygın kullanılır (analog ve dijital tipleri vardır). (2) UBB (Ultra Broadband) Headend sistemi (47–2150 MHz). (3) Multiswitch sistemi (950–2150 MHz). (4) Headend + Multiswitch karma sistemi (47–2150 MHz). Anten tesisatı projelendirilirken ve kurulurken uyulması gereken temel teknik ve güvenlik kuralları şunlardır: (a) Kaliteli görüntü için alıcı çanak anten ile uydu arasında engel bulunmamalı (açık görüş hattı) ve anten olabildiğince yüksekte, tam uydu yönünde sabitlenmelidir. (b) Alıcı anten diğer antenlerden ve yüksek gerilim (YG) enerji nakil hatlarından güvenli uzaklıkta kurulmalıdır. (c) Çatıdaki metal çanak anten direkleri ve dağıtım şaseleri yıldırım tehlikesine karşı mutlaka topraklanmalıdır. (d) Yayın frekanslarına uygun ekranlama ve düşük zayıflama özelliğine sahip 75 Ω koaksiyel kablo ve TSE/standart uyumlu elemanlar seçilmelidir.",
+      "bulletPoints": [
+        "SMATV (Merkezî Uydu Anten Sistemi) 4 tiptir: Headend (47–862 MHz), UBB Headend (47–2150 MHz), Multiswitch (950–2150 MHz) ve Headend+Multiswitch (47–2150 MHz).",
+        "Headend sistemi otel, hastane, okul ve AVM'lerde yayınları tek koaksiyel veya fiber optik kabloyla prizlere taşır.",
+        "Alıcı ve verici arasında engelsiz görüş hattı olmalı; anten yüksekte ve rüzgârda dönmeyecek sağlam ayakla sabitlenmelidir.",
+        "Antenler yüksek gerilim (YG) hatlarından uzak kurulmalı ve yıldırıma karşı mutlaka topraklanmalıdır.",
+        "Tüm anten tesisatında ekranlı, düşük kayıplı 75 Ω koaksiyel kablo kullanılmalıdır."
+      ],
+      "examTip": "SMATV'nin dört sisteminin frekans bantlarını (Headend 47–862 MHz, Multiswitch 950–2150 MHz, UBB/Karma 47–2150 MHz) ve anten kurulum kurallarını (YG'den uzaklık, topraklama, 75 Ω kablo) unutmayın.",
+      "commonMistakes": [
+        "Çatıdaki çanak anten direğini topraklamadan bırakmak (çatıdaki en yüksek metal kütle yıldırım çekme ve bina içi cihazları yakma riski taşır).",
+        "Anteni yüksek gerilim enerji nakil hattının yakınına kurmak (hem elektromanyetik parazit görüntüyü bozar hem de montaj/bakımda ölümcül çarpılma riski doğar)."
+      ],
+      "realWorldExample": "150 odalı bir otelde her odaya ayrı uydu alıcısı (receiver) koymak yerine çatıdaki çanaklardan gelen yayınlar merkezî dijital Headend ünitesinde (47–862 MHz) işlenip tek koaksiyel hat ve yükselticilerle tüm oda TV prizlerine aktarılır.",
+      "textDiagram": "  SMATV Frekans Bantlari:\n  Headend              : |--- 47 - 862 MHz ---|\n  Multiswitch          :                       |---- 950 - 2150 MHz ----|\n  UBB / Headend+MS     : |---------------- 47 - 2150 MHz ----------------|\n\n  Montaj Guvenligi: Acik Gorus Hatti + YG Hatlarindan Uzak + Topraklama + 75 Ohm"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "BTK / KTK / DTK",
+      "definition": "Bina içi telefon tesisatında santral ile aboneler arasındaki hiyerarşik dağıtım ve bakım noktaları olan Bina, Kat ve Daire Terminal Kutuları."
+    },
+    {
+      "term": "Reglet (Krone)",
+      "definition": "Telefon terminal kutuları içinde metal çatılara monte edilen, her birinde 10 abone bağlantı yuvası bulunan bağlantı bloğu."
+    },
+    {
+      "term": "Krone Bıçağı",
+      "definition": "Telefon kablosu iletkenlerini önceden soymaya gerek kalmadan reglet yuvalarına çakıp aynı anda fazla kablo ucunu kesen özel bağlantı aleti."
+    },
+    {
+      "term": "Yak 1 (Boncuk) Konnektörü",
+      "definition": "Telefon kablo eklerini su, nem ve oksitlenmeye karşı koruyan, içi silikon dolgulu ve yak pensesiyle sıkılan ek konnektörü."
+    },
+    {
+      "term": "Koaksiyel Kablo",
+      "definition": "Merkez bakır tel, dielektrik yalıtkan, topraklanmış örgü iletken ve dış kılıftan oluşan, TV/uydu tesisatında 75 Ω empedanslı eş eksenli kablo."
+    },
+    {
+      "term": "LNB (Low Noise Block)",
+      "definition": "Çanak antenden odaklanarak yansıyan yüksek frekanslı uydu sinyallerini yükseltip uydu alıcısına uygun frekansa dönüştüren 12–18 V beslemeli düşük gürültülü blok."
+    },
+    {
+      "term": "DiSEqC Switch",
+      "definition": "Birden fazla çanak antenin tek bir uydu alıcısına (receiver) bağlanıp kumanda üzerinden seçilmesini sağlayan sayısal uydu ekipman denetim anahtarı."
+    },
+    {
+      "term": "Multiswitch",
+      "definition": "Quadro LNB'lerden ve karasal antenden gelen yayınları çok sayıda aboneye birbirinden bağımsız olarak dağıtan merkezî uydu santrali."
+    },
+    {
+      "term": "Headend Sistemi (SMATV)",
+      "definition": "Uydu, karasal yayın ve kamera gibi kaynaklardan gelen sinyalleri tek merkezde işleyip koaksiyel veya fiber kabloyla çok sayıda priz noktasına ileten merkezî yayın sistemi."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "fc-1",
+      "front": "Bina içi telefon tesisatında terminal kutuları hangi yüksekliğe monte edilir ve KTK ne zaman kullanılır?",
+      "back": "Terminal kutuları nemden ve kuvvet hatlarından uzak yerlere yerden 2 metre yüksekliğe monte edilip topraklanır; 10 adetten fazla telefon hattı varsa kat terminal kutusu (KTK) kullanılır.",
+      "category": "Telefon Tesisatı"
+    },
+    {
+      "id": "fc-2",
+      "front": "Standart telefon kablosu per çapları nelerdir ve 100 abone için kaç adet krone reglet gerekir?",
+      "back": "Standart per çapları 0,4 – 0,5 – 0,6 – 0,9 mm'dir. Her krone reglette 10 bağlantı yuvası bulunduğu için 100 abone için 10 adet krone reglet gerekir.",
+      "category": "Telefon Tesisatı"
+    },
+    {
+      "id": "fc-3",
+      "front": "Telefon tesisatı projesinde vaziyet planı ve kat planının ölçekleri nedir? Mesken ve iş yerlerinde en az kaç sorti gerekir?",
+      "back": "Vaziyet planı 1/1000, kat planı 1/50 ölçeklidir. Meskenlerde en az 2, iş yerlerinde en az 3 telefon sortisi bulunmalıdır.",
+      "category": "Proje"
+    },
+    {
+      "id": "fc-4",
+      "front": "Koaksiyel kablo hangi dört bölümden oluşur ve TV/uydu tesisatındaki standart empedansı kaç ohmdur?",
+      "back": "İçten dışa: (1) merkez bakır iletken, (2) yüksek yalıtkanlı dielektrik, (3) topraklanmış örgü iletken, (4) dış koruyucu kılıf. Standart empedans 75 Ω'dur.",
+      "category": "Anten Tesisatı"
+    },
+    {
+      "id": "fc-5",
+      "front": "LNB, Receiver, DiSEqC switch ve Multiswitch elemanlarının görevlerini kısaca ayırt ediniz.",
+      "back": "LNB uydu sinyalini yükseltip ara frekansa indirir; Receiver sinyali TV görüntüsüne çevirir; DiSEqC çok anteni tek alıcıya bağlar; Multiswitch yayınları çok aboneye bağımsız dağıtır.",
+      "category": "Anten Ekipmanları"
+    },
+    {
+      "id": "fc-6",
+      "front": "9×24 kaskad multiswitch ile 9×8 sonlu multiswitch birleştirildiğinde kaç adet abone çıkışı elde edilir?",
+      "back": "Kaskad (art arda) bağlantı ile çıkış sayıları toplanır: 24 + 8 = 32 adet bağımsız abone çıkışı elde edilir.",
+      "category": "Merkezî Sistem"
+    },
+    {
+      "id": "fc-7",
+      "front": "Merkezî uydu anten sisteminin (SMATV) 4 tipi ve frekans aralıkları nelerdir?",
+      "back": "Headend (47–862 MHz), UBB Headend (47–2150 MHz), Multiswitch (950–2150 MHz) ve Headend + Multiswitch (47–2150 MHz).",
+      "category": "Merkezî Sistem"
+    }
+  ],
+  "trueFalse": [
+    {
+      "id": "tf-1",
+      "statement": "Telefon makinesinin bina içi telefon tesisatına irtibatlandırıldığı yere reglet adı verilir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Telefon makinesinin abone hattına bağlandığı yer RJ11 telefon prizidir; reglet ise terminal kutusu içinde hatların bağlandığı dağıtım bloğudur."
+    },
+    {
+      "id": "tf-2",
+      "statement": "Bina içi telefon tesisatı, parazit ve güvenlik nedeniyle kuvvetli akım tesisatından bağımsız ve uzak şekilde yapılmalıdır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Telefon kabloları kuvvetli akım tesisatından bağımsız boru ve kanallarla, nem ve kuvvet panolarından uzak biçimde çekilmelidir."
+    },
+    {
+      "id": "tf-3",
+      "statement": "Kat planı, bina terminal kutusundan prizlere kadar olan tesisatı gösteren 1/50 ölçekli projelerdir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Telefon projesinde vaziyet planı 1/1000 ölçekli, kat planı ise 1/50 ölçeklidir."
+    },
+    {
+      "id": "tf-4",
+      "statement": "Koaksiyel kablo içten dışa merkez bakır tel, yalıtkan malzeme, topraklanmış örgü iletkenler ve koruyucu dış kılıf olmak üzere dört bölümden oluşur.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Eş eksenli (koaksiyel) kablo bu dört temel katmandan oluşur ve TV/uydu sistemlerinde 75 Ω empedansla üretilir."
+    },
+    {
+      "id": "tf-5",
+      "statement": "Uydudan gelen elektromanyetik dalgaları bir noktada toplayarak televizyon yayınlarının alınmasını sağlayan elemanlara çanak anten denir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Parabolik, offset veya multifeed çanak antenler elektromanyetik dalgaları odaklayarak LNB'ye yansıtır."
+    },
+    {
+      "id": "tf-6",
+      "statement": "Krone reglet bağlantı bloğuna tel çakmadan önce kablonun yalıtkanının mutlaka bıçakla soyulması gerekir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Terminal bloklarına krone bıçağı ile yapılan bağlantılarda iletkenlerin önceden soyulmasına gerek yoktur; bıçak yalıtkanı kesip teması kendisi sağlar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "id": "fb-1",
+      "prompt": "Telefon santralleriyle aboneler arasında düzenli ve bağımsız bağlantı kurmak için ____ kullanılır.",
+      "answer": "terminal kutuları",
+      "acceptableAnswers": [
+        "terminal kutuları",
+        "terminal kutusu",
+        "bina, kat ve daire terminal kutuları"
+      ],
+      "hint": "BTK, KTK ve DTK kısaltmalarıyla anılan dağıtım kutuları"
+    },
+    {
+      "id": "fb-2",
+      "prompt": "Merkezî bina terminal kutusundan (BTK) prizlere kadar telefon hattının tek hat şemasına ____ denir.",
+      "answer": "kolon şeması",
+      "acceptableAnswers": [
+        "kolon şeması",
+        "kolon semasi"
+      ],
+      "hint": "Katların dikey dağılımını tek hat olarak gösteren proje şeması"
+    },
+    {
+      "id": "fb-3",
+      "prompt": "Bir anten veya yayın sinyalini istenilen sayıda ayırmak ve dağıtmak için kullanılan elemana ____ denir.",
+      "answer": "splitter",
+      "acceptableAnswers": [
+        "splitter",
+        "Splitter",
+        "bölücü",
+        "dağıtıcı"
+      ],
+      "hint": "1/4, 1/6 gibi çıkış sayıları bulunan bölücü eleman"
+    },
+    {
+      "id": "fb-4",
+      "prompt": "Koaksiyel kablonun LNB, multiswitch ve priz gibi cihazlara bağlanmasını sağlayan en yaygın bağlantı elemanına ____ denir.",
+      "answer": "F konnektör",
+      "acceptableAnswers": [
+        "F konnektör",
+        "konnektör",
+        "koaksiyel kablo konnektörü",
+        "f konnektör"
+      ],
+      "hint": "Dişi/erkek vidalı tip standart uydu kablo ucu"
+    },
+    {
+      "id": "fb-5",
+      "prompt": "TV ve uydu anten tesisatlarında kullanılan RG-6, RG-11 ve RG-59 koaksiyel kablolarının karakteristik empedansı ____ ohm olmalıdır.",
+      "answer": "75",
+      "acceptableAnswers": [
+        "75",
+        "75 ohm",
+        "75 Ω"
+      ],
+      "hint": "Yayın kayıplarını en aza indiren standart TV kablo empedansı"
+    }
+  ],
+  "matchingPairs": [
+    {
+      "id": "mp-1",
+      "left": "Reglet",
+      "right": "Terminal kutusu içinde 10'lu abone bağlantısının yapıldığı blok"
+    },
+    {
+      "id": "mp-2",
+      "left": "Krone bıçağı",
+      "right": "İletkeni soymadan reglete çakıp fazlalığı kesen el aleti"
+    },
+    {
+      "id": "mp-3",
+      "left": "Yak 1 (boncuk) konnektörü",
+      "right": "Silikon dolgulu yapısıyla telefon kablo ekini neme karşı korur"
+    },
+    {
+      "id": "mp-4",
+      "left": "LNB",
+      "right": "Çanaktan odaklanan uydu sinyalini yükseltip ara frekansa indirir"
+    },
+    {
+      "id": "mp-5",
+      "left": "DiSEqC switch",
+      "right": "Birden fazla çanak anteni tek uydu alıcısına bağlar"
+    },
+    {
+      "id": "mp-6",
+      "left": "Modülatör",
+      "right": "Kamera veya bilgisayar ses/videosunu TV yayınına çevirir"
+    }
+  ],
+  "quickCheck": [
+    {
+      "id": "qc-1",
+      "question": "Telefon terminal kutusu içinde yer alan ve abone hatlarının üzerine bağlandığı 10'lu elemanın adı aşağıdakilerden hangisidir?",
+      "options": [
+        "Per",
+        "Reglet",
+        "Telefon prizi",
+        "Splitter"
+      ],
+      "correctIndex": 1,
+      "explanation": "Terminal kutuları içinde metal çatılara monte edilen ve her birinde 10 abone bağlantı yuvası bulunan dağıtım bloklarına reglet (krone, kepkep, pouyet) denir."
+    },
+    {
+      "id": "qc-2",
+      "question": "İletkenlerin reglete sıkıştırılarak soyulmasını ve fazla ucunun kesilmesini sağlayan özel el aleti aşağıdakilerden hangisidir?",
+      "options": [
+        "Yak pensesi",
+        "Kablo kanalı",
+        "Krone bıçağı",
+        "RJ11 fiş"
+      ],
+      "correctIndex": 2,
+      "explanation": "Krone (bağlantı) bıçağı, ucundaki kesici ve kanca mekanizması sayesinde telefon telini soymaya gerek kalmadan reglete çakar ve uzun kalan ucu keser."
+    },
+    {
+      "id": "qc-3",
+      "question": "Aşağıda verilen telefon kablosu standart per iletken çaplarından (mm) hangisi yanlıştır?",
+      "options": [
+        "0,4 mm",
+        "0,5 mm",
+        "0,7 mm",
+        "0,9 mm"
+      ],
+      "correctIndex": 2,
+      "explanation": "Standart haberleşme (telefon) kablolarının per iletken çapları 0,4 – 0,5 – 0,6 – 0,9 mm olarak üretilir; 0,7 mm standart bir telefon iletken çapı değildir."
+    },
+    {
+      "id": "qc-4",
+      "question": "Çanak antenden yansıyan elektromanyetik sinyalleri işleyerek yükseltip uydu alıcısına uygun frekansta ileten eleman hangisidir?",
+      "options": [
+        "Receiver",
+        "LNB",
+        "DiSEqC switch",
+        "BNC jak"
+      ],
+      "correctIndex": 1,
+      "explanation": "LNB (Low Noise Block — Düşük Gürültülü Blok), 12–18 V besleme ile çalışır; çanaktan yansıyan sinyali yükseltip uydu alıcısının işleyebileceği frekansa dönüştürür."
+    },
+    {
+      "id": "qc-5",
+      "question": "LNB'den gelen sinyalleri işleyerek televizyonda ses ve görüntüye dönüştüren cihaz aşağıdakilerden hangisidir?",
+      "options": [
+        "DiSEqC switch",
+        "Tap",
+        "Receiver (Uydu alıcısı)",
+        "Combiner"
+      ],
+      "correctIndex": 2,
+      "explanation": "Receiver (uydu alıcısı), LNB'den koaksiyel kablo ile gelen ara frekans sinyallerini çözerek televizyonda görüntü ve sese dönüştürür."
+    },
+    {
+      "id": "qc-6",
+      "question": "LNB'lerden alınan sinyalleri birbirinden bağımsız olarak çok sayıda aboneye dağıtan ve 'çoklu anahtar' anlamına gelen eleman hangisidir?",
+      "options": [
+        "Multiswitch",
+        "Modülatör",
+        "Yak 1 konnektörü",
+        "DiSEqC switch"
+      ],
+      "correctIndex": 0,
+      "explanation": "Multiswitch, Quadro LNB'lerden ve karasal antenden gelen yayınları çok sayıda aboneye birbirinden bağımsız ve eşit biçimde dağıtan merkezî uydu santralidir."
+    },
+    {
+      "id": "qc-7",
+      "question": "Birden fazla çanak antenin tek bir uydu alıcısına bağlanarak kumanda ile seçilmesini sağlayan haberleşme protokolü ve anahtar elemanı hangisidir?",
+      "options": [
+        "Splitter",
+        "DiSEqC switch",
+        "Multiswitch",
+        "Tap"
+      ],
+      "correctIndex": 1,
+      "explanation": "DiSEqC (Digital Satellite Equipment Control) switch, örneğin 2 veya 4 farklı uyduya ayarlı çanak antenin tek bir uydu alıcısına bağlanıp yönetilmesini sağlar."
+    }
+  ],
+  "ordering": [
+    {
+      "id": "ord-1",
+      "prompt": "Koaksiyel kabloya F konnektör bağlantısı yapmanın doğru işlem sırasını belirleyiniz.",
+      "items": [
+        "İş güvenliği kurallarına uyup koaksiyel kablonun dış koruyucu kılıfını örgü iletkene zarar vermeden dikkatlice soymak",
+        "Topraklanmış bakır örgü iletkeni kablonun dış plastik kılıfının üzerine geriye doğru düzgünce sarmak",
+        "İç dielektrik yalıtkanı kesip merkezdeki bakır teli F konnektör boyuna göre uygun uzunlukta kısaltmak",
+        "Bakır örgünün merkez bakır tele kesinlikle değmediğini kontrol ederek F konnektörü kablo üzerine vidalayıp/sıkıp oturtmak"
+      ]
+    },
+    {
+      "id": "ord-2",
+      "prompt": "Telefon terminal kutusunun hazırlanması ve iletkenlerin reglete bağlanmasının doğru işlem sırasını belirleyiniz.",
+      "items": [
+        "Terminal kutusunu nemden ve kuvvet hatlarından uzak bir noktaya yerden 2 metre yüksekliğe monte edip topraklamak",
+        "Metal terminal çatılarını kablo yönüne göre yatay ve simetrik biçimde kutu içine vidalamak",
+        "10'lu krone regletleri metal çatılar üzerine oturtarak sabitlemek",
+        "UTP CAT 6 kablo perlerini standart renk kodlarına göre (mavi, turuncu, yeşil, kahverengi...) yuvalara yerleştirip krone bıçağı ile çakmak",
+        "Kablo uçlarını RJ11 telefon prizlerine bağlayıp kablo test cihazıyla hat sürekliliğini doğrulamak"
+      ]
+    }
+  ],
+  "caseStudies": [
+    {
+      "id": "cs-1",
+      "title": "Uydu Sinyalinin Tamamen Kesilmesi ve F Konnektör Kısa Devresi",
+      "scenario": "Bir atölyede 'İki Anten Bir TV Tesisatı' temrinini kuran öğrenci, iki çanak antendeki tek çıkışlı LNB'leri 4×1 DiSEqC switch üzerinden TV prizine ve receiver'a bağlamıştır. Devreye enerji verildiğinde ekranda 'LNB Kısa Devre / Sinyal Yok' uyarısı çıkmış ve hiçbir uydudan yayın alınamamıştır.",
+      "question": "Bu arızanın en olası nedeni nedir ve nasıl giderilmelidir?",
+      "options": [
+        "Televizyonun ekranı bozuktur; yeni LED TV alınmalıdır",
+        "F konnektörlerden birinde dış bakır örgü tellerinden en az biri merkez bakır iletkene temas ederek 12–18 V LNB beslemesini kısa devre etmiştir; tüm F konnektörler sökülüp örgü geriye sarılarak temiz yeniden montaj yapılmalıdır",
+        "DiSEqC switch yerine telefon regleti bağlanmalıdır",
+        "Koaksiyel kablo 50 Ω telsiz kablosuyla değiştirilmelidir"
+      ],
+      "correctIndex": 1,
+      "explanation": "LNB'ler 12–18 V DC besleme gerilimini koaksiyel kablo üzerinden receiver'dan alır. F konnektör takılırken dış bakır örgüden tek bir ince tel bile merkez bakır tele değerse besleme kısa devre olur ve receiver koruma uyarısı vererek sinyali keser."
+    },
+    {
+      "id": "cs-2",
+      "title": "32 Daireli Apartmanda Merkezi Uydu ve Telefon Altyapısı Tasarımı",
+      "scenario": "Yeni inşa edilen 32 daireli bir apartmanda her dairenin iki ayrı uydudan (Türksat ve Hotbird) bağımsız yayın izlemesi ve her dairede yönetmeliğe uygun sabit telefon prizleri bulunması istenmektedir. Müteahhit, maliyet düşürmek için tüm daireleri tek bir DiSEqC switch ile beslemeyi ve her daireye yalnızca 1 telefon sortisi bırakmayı önermektedir.",
+      "question": "Müteahhidin önerisindeki iki teknik hata nedir ve standartlara uygun doğru çözüm nasıl olmalıdır?",
+      "options": [
+        "Öneri uygundur; 32 daire tek DiSEqC ile sorunsuz izler",
+        "DiSEqC yalnızca tek alıcı içindir; 32 bağımsız daire için 2 çanak + 2 Quadro LNB ve kaskad bağlı 9×24 + 9×8 multiswitch (32 çıkış) kurulmalıdır. Ayrıca Telefon Teknik Şartnamesi'ne göre meskenlerde her dairede en az 2 telefon sortisi ve 10+ hat olduğu için KTK bulunmalıdır",
+        "32 dairenin çatısına 64 adet ayrı çanak anten dikilmelidir",
+        "Telefon kabloları elektrik priz borularından çekilip tek sortide toplanmalıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "DiSEqC switch çok anteni tek receiver'a bağlar, 32 aboneyi bağımsız besleyemez; bunun için Quadro LNB'ler ile 9×24 kaskad + 9×8 sonlu multiswitch (= 32 çıkış) kullanılmalıdır. Telefon Teknik Şartnamesi'ne göre meskenlerde en az 2 telefon sortisi zorunludur ve 10 adetten fazla hat olduğundan KTK kullanılmalıdır."
+    }
+  ]
+}

@@ -1,0 +1,437 @@
+{
+  "id": "12-elektrik-elektronik-ac-motor-kumanda-ve-sarim-teknikleri-u2",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "AC Motor Kumanda ve Sarım Teknikleri",
+  "subjectSlug": "ac-motor-kumanda-ve-sarim-teknikleri",
+  "unitNumber": 2,
+  "title": "Asenkron Motor Kumanda Teknikleri",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "AC Motor Kumanda ve Sarım Teknikleri 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/AC MOTOR KUMANDA VE SARIM TEKNİKLERİ_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "53-88",
+    "chapter": "2. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Butonlar, Sınır Anahtarları, Sinyal Lambaları ve Röleler",
+      "coreIdea": "Kumanda devrelerinde elle müdahale için ani temaslı ve kalıcı butonlar, mekanik konum algılama için sınır anahtarları, durum izleme için sinyal lambaları ve elektriksel izolasyonlu anahtarlama için röleler kullanılır.",
+      "detailedExplanation": "Asenkron motorların başlatılması, durdurulması ve güvenli biçimde yönetilmesi kumanda devre elemanlarıyla sağlanır. Butonlar, kumanda devresinin enerjisini elle açıp kapatan elemanlardır ve mekanik tutma karakterine göre ikiye ayrılır: Ani temaslı butonlarda baskı kaldırılınca yay etkisiyle kontaklar eski konumuna döner; kalıcı butonlarda ise (çevirmeli, anahtarlı, basmalı tipler) baskı kalksa bile kontak yeni konumunu korur. Çalışma işlevine göre dört temel buton bulunur: (1) Durdurma (Stop) butonu ani temaslı ve normalde kapalı (NC) kontaktır; basıldığında enerjiyi keser. (2) Başlatma (Start) butonu ani temaslı ve normalde açık (NO) kontaktır; basıldığında enerji geçirir. (3) İki yollu (Jog) buton hem NC (11-12) hem NO (13-14) kontağı aynı gövdede taşır; basıldığında bir devreyi keserken eş zamanlı diğerini besler. (4) Acil durdurma (Emergency Stop) butonu kalıcı tip ve normalde kapalıdır; tehlike anında tüm sistemi kilitler ve tekrar açmak için başlığı ok yönünde çevirmek gerekir. Sınır (limit) anahtarları kol, pim, makara veya manyetik algılama yoluyla hareketli makine parçalarının (garaj kapısı, taşıma bandı, takım tezgâhı) fiziksel sınırlarını aşmasını önler. Sinyal lambaları (12 V, 24 V, 36 V, 48 V, 230 V) panoda çalışma, durma veya arıza durumunu görsel olarak bildirir. Röleler ise bobin, demir nüve, palet ve NO/NC kontaklardan oluşan küçük güçlü elektromanyetik anahtarlardır; 5-48 V AC/DC bobin gerilimi ve 5-150 mA gibi düşük akımla daha yüksek gerilim/akımlı devreleri izole biçimde anahtarlar.",
+      "bulletPoints": [
+        "Ani temaslı butonlar baskı kalkınca ilk konumuna döner; kalıcı butonlar (ör. acil stop) ikinci bir müdahaleye kadar konumunu korur.",
+        "Stop (NC) normalde enerji geçirir, Start (NO) basılınca geçirir; İki yollu (Jog) buton 11-12 NC ve 13-14 NO kontaklara sahiptir.",
+        "Acil durdurma butonu kalıcı NC tiptedir; sıfırlamak için başlığı ok yönünde çevrilir.",
+        "Sınır (limit) anahtarları makara, kol, pim veya piston aracılığıyla fiziksel temasla konum değiştiren elektromekanik sensörlerdir.",
+        "Röleler 5-48 V gerilim ve 5-150 mA bobin akımıyla kumanda ve güç katları arasında elektriksel izolasyon sağlar."
+      ],
+      "examTip": "İki yollu butonun diğer adının 'Jog butonu' olduğunu, acil stop butonunun 'kalıcı NC' tipte olduğunu ve rölenin düşük gerilimle yüksek gerilim/akımı izole biçimde kontrol ettiğini kesin olarak hatırla.",
+      "commonMistakes": [
+        "Kalıcı buton ile ani temaslı buton tanımlarını birbirine karıştırmak (kalıcı buton baskı kalkınca eski hâline dönmez).",
+        "Acil durdurma butonunu kumanda hattına paralel bağlamak; tüm koruma ve durdurma elemanları kumanda hattına mutlaka seri bağlanmalıdır."
+      ],
+      "realWorldExample": "Bir otomatik garaj kapısında motor ileri yönde çalışırken kapı üst limite ulaştığında makaralı sınır anahtarına (LS1) basar; LS1'in NC kontağı açılarak kapıyı durdurur ve NO kontağı kapanarak 'kapı açık' sinyal lambasını yakar.",
+      "textDiagram": "  STOP (NC)        START (NO)       İKİ YOLLU (JOG)        RÖLE\n  11 --|-- 12      13 --/ -- 14     11 --|-- 12 (NC)      a--[Bobin]--b\n       |                |               |                     :\n     (Bas->Aç)       (Bas->Kapa)    13 --/ -- 14 (NO)     COM--+--NC (L1)\n                                    (Aynı anda değişir)        +--NO (L2)"
+    },
+    {
+      "heading": "IEC Devre Sembolleri, Harf Kodları ve Kumanda-Güç Devresi Çizim Kuralları",
+      "coreIdea": "Asenkron motor devreleri IEC normlarına göre güç ve kumanda devresi olarak iki ayrı şemada çizilir; önce güç devresi tasarlanır, ardından bunu yöneten kumanda devresi seri mantıkla oluşturulur.",
+      "detailedExplanation": "Endüstriyel elektrik projelerinin dünyanın her yerinde aynı şekilde okunabilmesi için kumanda ve güç devreleri IEC (International Electrotechnical Commission — Uluslararası Elektroteknik Komisyonu) standartlarına göre çizilir. Her motor kontrol sistemi iki temel bölümden oluşur: (1) Güç devresi, motorun şebekeden çektiği yüksek akımın geçtiği ve işin yapıldığı devredir; yukarıdan aşağıya doğru seri sırayla üç fazlı şebeke (L1-L2-L3), üç fazlı sigorta (F1), kontaktör güç kontakları (K1: 1-2, 3-4, 5-6), aşırı akım rölesi güç kontakları (F3) ve 3 fazlı asenkron motor (U1-V1-W1, PE topraklama) çizilir. (2) Kumanda devresi ise güç devresindeki kontaktör ve röle bobinlerini yöneten düşük akımlı kontrol devresidir; yukarıdan aşağıya doğru kumanda sigortası (F2), aşırı akım rölesi NC kontağı (F3: 95-96), acil durdurma butonu, durdurma butonu (S0), başlatma butonu (S1) ve kontaktör bobini (K1: A1-A2) seri bağlanır. IEC şemalarında standart harf kodları kullanılır: Kontaktör ve yardımcı kontaktörler K1, K2; zaman röleleri TR1, TR2 (veya ZR1, ZR2); sigorta ve aşırı akım röleleri F1, F2, F3; koruma röleleri OL; sinyal lambaları H1, H2; sınır anahtarları LS1, LS2; butonlar S0, S1, S2. Şemadaki her çizgi gerçek panoda tek bir kablo bağlantısını temsil eder. Tasarımda önce güç devresi çizilir, ardından kumanda devresi güç devresinin ihtiyacına göre çizilir; ancak atölyede enerji verilirken güvenlik gereği önce yalnızca kumanda devresi test edilir, hatasız çalıştığı doğrulandıktan sonra güç devresine enerji verilir.",
+      "bulletPoints": [
+        "Güç devresi motor akımını taşır: L1-L2-L3 -> 3 faz sigorta (F1) -> Kontaktör güç kontakları (K1) -> Aşırı akım rölesi (F3) -> Motor (M).",
+        "Kumanda devresi güç devresini yönetir: F2 sigorta -> F3 (95-96 NC) -> Acil Stop -> Stop (S0) -> Start (S1) -> K1 bobini (A1-A2) -> Nötr.",
+        "IEC harf kodları: K (kontaktör), TR/ZR (zaman rölesi), F (sigorta/aşırı akım), OL (koruma rölesi), H (lamba), LS (sınır anahtarı), S (buton).",
+        "Çizim sırası: Önce güç devresi, sonra kumanda devresi çizilir. Test/enerji verme sırası: Önce kumanda devresi, sonra güç devresi çalıştırılır.",
+        "Şemadaki her bağlantı çizgisi panoda yüksük ve uygun kablo kesitiyle yapılan tek bir iletken bağlantısını gösterir."
+      ],
+      "examTip": "Çizim sırası ile çalıştırma sırasını karıştırma: Proje çizerken ÖNCE GÜÇ sonra kumanda çizilir; devreye enerji verip test ederken ÖNCE KUMANDA, sorunsuzsa sonra güç devresi çalıştırılır.",
+      "commonMistakes": [
+        "Güç devresi elemanları ile kumanda devresi elemanlarını karıştırmak (örneğin acil stop butonu kumanda elemanıdır, güç devresinde yer almaz).",
+        "Kumanda devresini test etmeden doğrudan 400 V üç faz güç sigortasını kapatarak olası bir kilitleme hatasında faz-faz kısa devresine yol açmak."
+      ],
+      "realWorldExample": "Bir otomasyon panosunda F2 tek fazlı kumanda sigortası kapatılıp S1 butonuna basıldığında K1 kontaktörünün temiz biçimde çektiği ve stopta bıraktığı doğrulanır; ancak bundan sonra F1 üç fazlı güç sigortası kapatılarak motor milinin dönüşü gözlemlenir.",
+      "textDiagram": "   GÜÇ DEVRESİ (400 V 3~)           KUMANDA DEVRESİ (230 V 1~)\n   L1   L2   L3   PE                L1 ---[F2 Sigorta]\n    |    |    |   |                        |\n  [F1 3P Sigorta]                        [F3 95-96 NC] (Aşırı Akım)\n    |    |    |                            |\n  [K1 1-2, 3-4, 5-6]                     [S0 NC] (Stop Butonu)\n    |    |    |                            |\n  [F3 Aşırı Akım]                        [S1 NO] (Start Butonu)\n    |    |    |   |                        |\n   (U1  V1   W1  PE)                     [K1 A1-A2 Bobin]\n       [ M 3~ ]                            |\n                                           N"
+    },
+    {
+      "heading": "Kesik Çalışma, Sürekli Çalışma (Mühürleme) ve Çok Merkezli Kumanda",
+      "coreIdea": "Kesik çalışmada motor yalnızca start butonuna basılı tutulduğu sürece döner; sürekli çalışmada start butonuna paralel bağlanan K1 NO yardımcı kontağı (mühürleme) ile el çekilse bile çalışma sürer.",
+      "detailedExplanation": "Asenkron motorların temel kumanda devreleri üç aşamalı mantıkla kurulur: (1) Kesik (Jog / Darbeli) Çalışma Devresi: Kumanda devresinde F2 sigorta, F3 aşırı akım NC kontağı, S0 stop butonu, S1 start butonu ve K1 bobini birbirine seri bağlanır. S1 butonuna basıldığı sürece K1 enerjilenir ve motor döner; el S1'den çekildiğinde K1 enerjisi kesilir ve motor durur. Vinçlerde yük hizalama veya tezgâh ayarlarında kullanılır. (2) Sürekli Çalışma (Mühürleme) Devresi: Start butonuna basılıp bırakıldıktan sonra motorun dönmeye devam etmesi için K1 kontaktörünün normalde açık yardımcı kontağı (13-14 NO), S1 başlatma butonuna PARALEL bağlanır. Bu bağlantıya mühürleme (kilitleme / self-holding) denir. S1'e anlık basıldığında K1 çeker, 13-14 kontağını kapatır ve akım artık S1 bırakılsa dahi K1 (13-14) üzerinden bobine akmaya devam eder. Motoru durdurmak için seri bağlı S0 (NC) stop butonuna basılır veya F3 aşırı akım açar; K1 düşer ve 13-14 mühürleme kontağı açılır. (3) İki (veya Çok) Kumanda Merkezli Sürekli Çalışma Devresi: Büyük bir makineyi veya konveyörü iki farklı noktadan başlatıp durdurabilmek için durdurma butonları (S0_1, S0_2) birbirine SERİ, başlatma butonları (S1_1, S1_2) ise birbirine ve K1 mühürleme kontağına PARALEL bağlanır. Bu sayede herhangi bir merkezdeki stop butonuna basıldığında devre kesin olarak kesilir, herhangi bir merkezdeki start butonuna basıldığında motor çalışır.",
+      "bulletPoints": [
+        "Kesik çalışmada mühürleme kontağı yoktur; motor yalnızca S1 basılı tutulduğu sürece çalışır.",
+        "Sürekli çalışmada K1'in 13-14 (NO) yardımcı kontağı S1 start butonuna paralel bağlanarak mühürleme yapılır.",
+        "Çok merkezli kumandada tüm durdurma (Stop - NC) butonları birbirine SERİ bağlanır (VE mantığı).",
+        "Çok merkezli kumandada tüm başlatma (Start - NO) butonları birbirine ve mühürleme kontağına PARALEL bağlanır (VEYA mantığı).",
+        "Elektrik kesilip tekrar geldiğinde mühürleme açılmış olacağından motor kendiliğinden çalışmaz (sıfır gerilim koruması)."
+      ],
+      "examTip": "Çok merkezli kumandanın altın kuralı: STOP butonları SERİ, START butonları ve MÜHÜRLEME kontağı PARALEL bağlanır. Stop butonlarını paralel bağlarsan tek butona basmak motoru durduramaz!",
+      "commonMistakes": [
+        "İki merkezli kumandada stop butonlarını birbirine paralel bağlamak; bu durumda bir stopa basılsa bile akım diğer stop üzerinden geçmeye devam eder ve motor durmaz.",
+        "Mühürleme kontağını S0 stop butonunun üstünden (öncesinden) almak; böyle yapılırsa stop butonuna basıldığında motor durmaz."
+      ],
+      "realWorldExample": "20 metre uzunluğundaki bir paketleme konveyörünün hem giriş hem çıkış ucuna birer Start-Stop istasyonu konulur: iki Stop butonu seri bağlandığı için acil durumda hangi uçtan basılırsa basılsın bant anında durur; iki Start butonu paralel olduğundan her iki uçtan da bant başlatılabilir.",
+      "textDiagram": "  İKİ MERKEZLİ SÜREKLİ ÇALIŞMA (MÜHÜRLEMELİ) KUMANDA DEVRESİ\n  L1 --[F2]--[F3 95-96]--[S0a NC]--[S0b NC]--+--[S1a NO]--+--[K1 A1-A2]-- N\n                                             |            |\n                                             +--[S1b NO]--+\n                                             |            |\n                                             +--[K1 13-14]+ (Mühürleme)"
+    },
+    {
+      "heading": "Devir Yönü Değiştirme: Elektriksel, Butonsal ve Mekanik Kilitleme",
+      "coreIdea": "Üç fazlı asenkron motorun dönüş yönü iki fazın yer değiştirilmesiyle (K1 ve K2 kontaktörleri) ters çevrilir; faz-faz kısa devresini önlemek için elektriksel, butonsal veya mekanik kilitleme şarttır.",
+      "detailedExplanation": "Üç fazlı asenkron motorlarda döner manyetik alanın yönünü ters çevirmek için motor klemensine giden üç fazdan herhangi ikisinin (örneğin L1 ile L3'ün) yerini değiştirmek yeterlidir; üçüncü faz (L2) sabit kalır. Güç devresinde ileri dönüş için K1 kontaktörü (L1->U1, L2->V1, L3->W1), geri dönüş için K2 kontaktörü (L3->U1, L2->V1, L1->W1) kullanılır. K1 ve K2 kontaktörleri aynı anda çekerse L1 ile L3 fazları doğrudan birbirine kısa devre olur ve ciddi ark/hasar meydana gelir. Bunu kesin olarak önlemek için üç kilitleme yöntemi uygulanır: (1) Elektriksel Kilitleme: K1 bobininin önüne K2'nin normalde kapalı (21-22 NC) kontağı, K2 bobininin önüne K1'in normalde kapalı (21-22 NC) kontağı seri bağlanır. K1 enerjili iken K1(NC) açık olduğundan S2'ye basılsa bile K2 çekemez; yön değiştirmek için önce S0 stop butonuna basılarak motor durdurulur. (2) Buton (Butonsal) Kilitleme: S1 ve S2 olarak iki yollu (çift yollu / jog) butonlar kullanılır. S1'in NC kontağı K2 koluna, S2'nin NC kontağı K1 koluna seri bağlanır. Bu devrede motor ileri dönerken S0'a basmadan doğrudan S2'ye basıldığında S2'nin NC kontağı önce K1'i keser, ardından NO kontağı K2'yi devreye alır (ancak büyük ataletli yüklerde doğrudan ters yöne geçmek yüksek akım ve mekanik darbe doğurur). (3) Mekanik Kilitleme: K1 ve K2 gövdeleri arasına takılan fiziksel kilit aparatı, bir kontaktör çekiliyken diğerinin paletinin hareket etmesini mekanik olarak engeller. Sanayide en güvenli uygulama elektriksel + mekanik kilitlemenin birlikte kullanılmasıdır.",
+      "bulletPoints": [
+        "3 fazlı motorun yönü herhangi iki fazın (ör. L1 ve L3) yer değiştirilmesiyle ters çevrilir; üç fazı birden kaydırmak yönü değiştirmez.",
+        "Elektriksel kilitlemede K1 bobinine K2(NC), K2 bobinine K1(NC) seri bağlanır; yön değişimi için önce Stop (S0) gerekir.",
+        "Buton kilitlemede iki yollu butonlar kullanılır; bir yönün butonuna basıldığında diğer kontaktörün enerjisi anında kesilip yön değişir.",
+        "Mekanik kilitleme, K1 ve K2'nin aynı anda kapanmasını fiziksel olarak önler ve elektriksel kilitlemeyi yedekler.",
+        "K1 ve K2'nin aynı anda çekmesi L1-L3 fazları arasında doğrudan faz-faz kısa devresi oluşturur."
+      ],
+      "examTip": "Elektriksel kilitleme ile buton kilitleme farkını bil: Elektriksel kilitlemede yön değiştirmek için önce STOP (S0) butonuna basmak gerekir; buton kilitlemede iki yollu buton sayesinde stopa basmadan diğer yöne geçilebilir.",
+      "commonMistakes": [
+        "Güç devresinde K2 kontaktörü çıkışında üç fazın tamamını döngüsel kaydırmak (L1->V1, L2->W1, L3->U1); bu işlem faz sırasını değiştirmez ve motor aynı yönde dönmeye devam eder.",
+        "Kilitleme NC kontaklarını kendi bobinine seri bağlamak (K1 NC'yi K1'e bağlarsan kontaktör sürekli açılıp kapanır/ziller); çapraz bağlanmalıdır (K2 NC -> K1, K1 NC -> K2)."
+      ],
+      "realWorldExample": "Bir tavan vinci köprü yürütme motorunda K1 (sağ) ve K2 (sol) kontaktörleri hem çapraz elektriksel kilitleme hem de gövde arası mekanik kilit aparatıyla donatılır; ayrıca güç devresinde L2 sabit tutulup L1 ile L3 çaprazlanır.",
+      "textDiagram": "  ELEKTRİKSEL KİLİTLEMELİ İLERİ-GERİ KUMANDA DEVRESİ\n  L1-[F2]-[F3 95-96]-[S0 NC]-+---[S1 NO]---+--[K2 21-22 NC]--[K1 A1-A2]--N\n                             |   [K1 13-14]+    (Çapraz Kilit)\n                             |\n                             +---[S2 NO]---+--[K1 21-22 NC]--[K2 A1-A2]--N\n                                 [K2 13-14]+    (Çapraz Kilit)\n  GÜÇ: K1 -> (L1-U1, L2-V1, L3-W1) | K2 -> (L3-U1, L2-V1, L1-W1)"
+    },
+    {
+      "heading": "Sınır Anahtarlı Otomatik Yön Değiştirme ve Zaman Ayarlı Çalışma",
+      "coreIdea": "Sınır anahtarları (LS1, LS2) hareketli mekanizmaların uç noktalarda otomatik durmasını veya yön değiştirmesini, zaman röleleri (ZR1, ZR2) ise motorun gecikmeli başlamasını ve süreli çalışmasını sağlar.",
+      "detailedExplanation": "Endüstriyel otomasyon hatlarında motorların operatör müdahalesi olmadan belirli hareket sınırlarında veya zaman programlarında çalışması gerekir. Sınır Anahtarı ile Devir Yönü Değiştirme Devresinde, elektriksel kilitlemeli ileri-geri kumanda devresine hareket yolunun iki ucuna yerleştirilen LS1 ve LS2 sınır anahtarları eklenir. Makine/araba ileri (K1) yönde hareket edip sağ uçtaki LS1 sınır anahtarına çarptığında LS1'in NC kontağı K1 bobininin enerjisini keserek ileri hareketi durdurur; eğer çift kontaklı (NO+NC) sınır anahtarı kullanılıyorsa aynı anda LS1'in NO kontağı K2 bobinini tetikleyerek arabanın otomatik olarak geri dönmesini sağlar. Geri harekette sol uçtaki LS2'ye çarpıldığında ise K2 durur (veya tekrar K1 başlar). Böylece vargel tezgâhları, taşıyıcı arabalar ve otomatik kapılar güvenli biçimde çalışır. Zaman Ayarlı Çalışma Devresinde ise çekmede gecikmeli zaman röleleri (ZR1, ZR2) kullanılır: Örneğin S1 start butonuna basıldığında önce ZR1 enerjilenip ayarlanan t1 gecikme süresi sonunda motoru (K1) devreye alabilir (gecikmeli çalışma); K1 devreye girdiğinde eş zamanlı enerjilenen ZR2 ise ayarlanan t2 çalışma süresi sonunda K1 kolundaki NC kontağını açarak motoru otomatik olarak durdurur (süreli çalışma). Bu yapı, karıştırıcılar, kurutma fanları, sıralı bant sistemleri ve periyodik çalışan pompalarda yaygın olarak uygulanır.",
+      "bulletPoints": [
+        "Sınır anahtarlarının (LS1, LS2) NC kontakları ilgili yön kontaktörüne seri bağlanarak mekanik çarpma/aşma riskini ortadan kaldırır.",
+        "Çift kontaklı (1 NC + 1 NO) sınır anahtarları kullanıldığında uç noktada bir yön durdurulurken karşı yön otomatik başlatılabilir.",
+        "Zaman ayarlı çalışmada ZR1 gecikmeli başlatma (t1 sonra K1 çekme), ZR2 ise süreli durdurma (t2 sonra K1 kesme) görevi üstlenebilir.",
+        "Sınır anahtarı arızalarına (yapışma/kırılma) karşı mekanik son konumun biraz gerisine ikincil acil durdurma sınır anahtarı konulması önerilir.",
+        "Kablo bağlantılarında güç ve kumanda iletkenleri renk/kesit kurallarına uygun seçilmeli, kablo uçlarına yüksük ve pabuç sıkılmalıdır."
+      ],
+      "examTip": "Zaman ayarlı devrede motorun 'belirli bir süre çalışıp kendiliğinden durması' isteniyorsa zaman rölesinin NC kontağı K1 bobinine seri bağlanır; 'butona bastıktan belirli süre sonra çalışması' isteniyorsa NO kontağı seri bağlanır.",
+      "commonMistakes": [
+        "Sınır anahtarının NC kontağını yanlış kontaktör koluna bağlamak; bu durumda ileri giden araba LS1'e çarptığında geri yönü kesip ileri gitmeye devam ederek mekanizmaya çarpar.",
+        "Zaman rölesinin kendi kendini mühürleyen devrede sürekli enerjili kalıp kalmadığını kontrol etmeden bağlamak."
+      ],
+      "realWorldExample": "Bir fırın boyama tünelindeki taşıyıcı araba S1 ile ileri (K1) gönderilir; tünel sonundaki LS1 sınır anahtarına dokunduğunda K1 kesilir, ZR1 zaman rölesi 30 saniye kurutma beklemesi yapar ve süre bitiminde K2'yi çekerek arabayı başlangıçtaki LS2 konumuna geri getirir.",
+      "textDiagram": "  ZAMAN AYARLI SÜRELİ ÇALIŞMA (t1 gecikme -> t2 çalışma -> Dur)\n  L1-[F2]-[F3]-[S0]-+-[S1]--+-[ZR2 NC]--[ZR1 Bobin] (t1 sayar)\n                    | [Müh] |\n                    +-[ZR1 NO]--+-------[K1 Bobin]  (Motor çalışır)\n                                +-------[ZR2 Bobin] (t2 sonunda ZR2 NC açar)\n  \n  SINIR ANAHTARLI YÖN:  [LS2] <======= Araba =======> [LS1]\n                         (K2 kes / K1 başlat)         (K1 kes / K2 başlat)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Ani Temaslı Buton",
+      "definition": "Üzerine elle baskı uygulandığında kontakları konum değiştiren, baskı kaldırıldığında yay etkisiyle ilk konumuna dönen kumanda butonudur.",
+      "note": "Standart Start (NO) ve Stop (NC) butonları ani temaslıdır."
+    },
+    {
+      "term": "Kalıcı Buton",
+      "definition": "Baskı uygulandığında kontak konumunu kalıcı olarak değiştiren ve eski hâline dönmesi için ikinci bir müdahale (basma, çevirme, anahtar) gerektiren butondur.",
+      "note": "Acil durdurma (Emergency Stop) butonu kalıcı NC tiptedir."
+    },
+    {
+      "term": "İki Yollu (Jog) Buton",
+      "definition": "Aynı gövdede hem normalde kapalı (11-12 NC) hem normalde açık (13-14 NO) kontağa sahip olup basıldığında bir devreyi açarken diğerini kapatan butondur.",
+      "note": "Buton kilitlemeli ileri-geri devrelerinde yaygın olarak kullanılır."
+    },
+    {
+      "term": "Sınır (Limit) Anahtarı",
+      "definition": "Hareketli bir makine parçasının kol, pim, makara veya pistonuna uyguladığı fiziksel kuvvetle kontak konumunu değiştiren elektromekanik algılayıcıdır.",
+      "note": "Şemalarda genellikle LS1, LS2 harfleriyle gösterilir."
+    },
+    {
+      "term": "Röle",
+      "definition": "Düşük gerilim ve akımla (5-48 V, 5-150 mA) çalışan bobini sayesinde daha yüksek gerilim/akımlı devreleri izole biçimde anahtarlayan küçük güçlü elektromanyetik anahtardır.",
+      "note": "Bobin, demir nüve, palet ve NO/NC kontaklardan oluşur."
+    },
+    {
+      "term": "Mühürleme",
+      "definition": "Ani temaslı Start butonuna paralel bağlanan kontaktör NO yardımcı kontağı (13-14) sayesinde el butondan çekilse bile bobinin enerjili kalmasını sağlayan bağlantı tekniğidir.",
+      "note": "Sürekli çalışma devrelerinin ve sıfır gerilim korumasının temelidir."
+    },
+    {
+      "term": "Elektriksel Kilitleme",
+      "definition": "İki kontaktörün (K1 ve K2) aynı anda çekip faz-faz kısa devresi oluşturmasını engellemek için her birinin NC yardımcı kontağının diğerinin bobinine seri bağlanmasıdır.",
+      "note": "Güvenlik için mekanik kilitleme ile birlikte kullanılması önerilir."
+    },
+    {
+      "term": "Güç Devresi",
+      "definition": "Motorun şebekeden çektiği ana çalışma akımının geçtiği; sigorta, kontaktör güç kontakları, aşırı akım rölesi ve motordan oluşan devredir.",
+      "note": "Proje çiziminde önce güç devresi, sonra kumanda devresi çizilir."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "İki yollu butonun diğer adı nedir ve kontak numaraları nelerdir?",
+      "back": "Diğer adı Jog butonudur; 11-12 (NC) ve 13-14 (NO) kontaklarına sahiptir.",
+      "hint": "Hem açar hem kapar",
+      "tag": "Butonlar"
+    },
+    {
+      "front": "Acil durdurma butonu hangi tiptedir ve acil durum sonrası nasıl eski hâline getirilir?",
+      "back": "Normalde kapalı (NC) ve kalıcı tiptedir; başlığı üzerindeki ok yönünde çevrilip bırakılarak eski konumuna getirilir.",
+      "hint": "Güvenlik kilidi",
+      "tag": "Güvenlik"
+    },
+    {
+      "front": "Sürekli çalışma devresinde mühürleme nasıl yapılır?",
+      "back": "Kontaktörün normalde açık (13-14 NO) yardımcı kontağı, başlatma (Start) butonuna paralel bağlanır.",
+      "hint": "El çekilince akım alternatif yoldan akar",
+      "tag": "Kumanda Mantığı"
+    },
+    {
+      "front": "İki kumanda merkezli sürekli çalışma devresinde Stop ve Start butonları nasıl bağlanır?",
+      "back": "Durdurma (Stop - NC) butonları birbirine SERİ, başlatma (Start - NO) butonları birbirine ve mühürlemeye PARALEL bağlanır.",
+      "hint": "Stop=SERİ, Start=PARALEL",
+      "tag": "Bağlantı"
+    },
+    {
+      "front": "Üç fazlı asenkron motorun dönüş yönü nasıl değiştirilir?",
+      "back": "Motora giden üç fazdan herhangi ikisinin (örneğin L1 ve L3) yerleri değiştirilir, üçüncü faz sabit tutulur.",
+      "hint": "İki faz çaprazlanır",
+      "tag": "Devir Yönü"
+    },
+    {
+      "front": "IEC şemalarında K1, TR1, LS1, H1 ve OL harfleri hangi elemanları temsil eder?",
+      "back": "K1: Kontaktör, TR1: Zaman rölesi, LS1: Sınır anahtarı, H1: Sinyal lambası, OL: Koruma rölesi.",
+      "hint": "Uluslararası IEC harf kodları",
+      "tag": "Semboller"
+    },
+    {
+      "front": "Elektriksel kilitlemeli ileri-geri devresinde yön değiştirmek için ne yapılmalıdır?",
+      "back": "Önce durdurma (S0) butonuna basılarak çalışan kontaktör devreden çıkarılmalı, ardından diğer yönün başlatma butonuna basılmalıdır.",
+      "hint": "Çapraz NC kontak karşı yöne izin vermez",
+      "tag": "Kilitleme"
+    },
+    {
+      "front": "Kumanda ve güç devresi çizim sırası ile test (enerji verme) sırası nedir?",
+      "back": "Çizimde önce GÜÇ devresi sonra kumanda devresi çizilir; test ederken önce KUMANDA devresine, sorunsuzsa sonra güç devresine enerji verilir.",
+      "hint": "Çizim ve test sırası terstir",
+      "tag": "Atölye Kuralı"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Kalıcı buton, üzerine uygulanan baskının sona ermesiyle kontak konumları kendiliğinden ilk hâline dönen butondur.",
+      "isTrue": false,
+      "explanation": "Baskı kalkınca ilk hâline dönen buton ani temaslı butondur; kalıcı buton ikinci bir müdahaleye kadar yeni konumunu korur."
+    },
+    {
+      "statement": "Röle, küçük güçlü bir elektromanyetik anahtar olup kumanda devresi ile güç devresini elektriksel olarak izole eder.",
+      "isTrue": true,
+      "explanation": "Röleler 5-48 V ve 5-150 mA gibi düşük bobin değerleriyle daha yüksek gerilim/akımlı devreleri izole şekilde anahtarlar."
+    },
+    {
+      "statement": "Güç devresi, motorun çalışmasını yöneten (başlatma, durdurma, zamanlama, koruma) devredir.",
+      "isTrue": false,
+      "explanation": "Motorun çalışmasını yöneten devre kumanda devresidir; güç devresi ise motorun şebekeden çektiği ana akımın geçtiği ve işin yapıldığı devredir."
+    },
+    {
+      "statement": "Elektriksel kilitlemeli devir yönü değiştirme devresinde K1 ve K2 kontaktörlerinin NC kontakları birbirlerinin bobinlerine çapraz olarak seri bağlanır.",
+      "isTrue": true,
+      "explanation": "K2(NC) kontağı K1 bobinine, K1(NC) kontağı K2 bobinine seri bağlanarak iki kontaktörün aynı anda çekip faz-faz kısa devresi yapması engellenir."
+    },
+    {
+      "statement": "Üç fazlı bir motorun klemensine gelen üç fazın tamamı döngüsel olarak kaydırılırsa (L1->V1, L2->W1, L3->U1) motorun dönüş yönü tersine döner.",
+      "isTrue": false,
+      "explanation": "Döngüsel kaydırma faz sırasını korur ve yönü değiştirmez; yön değiştirmek için üç fazdan yalnızca ikisinin yeri değiştirilmelidir."
+    },
+    {
+      "statement": "İki kumanda merkezli sürekli çalışma devresinde her iki merkezdeki durdurma (Stop) butonları birbirine seri bağlanır.",
+      "isTrue": true,
+      "explanation": "Stop butonları seri bağlandığında herhangi bir merkezin stop butonuna basılması devreyi anında keser."
+    },
+    {
+      "statement": "Sınır (limit) anahtarları, hareketli makinelerin fiziksel çalışma sınırlarını aşmasını önlemek için kullanılan elektromekanik kumanda elemanlarıdır.",
+      "isTrue": true,
+      "explanation": "Sınır anahtarları kol, pim, makara veya piston üzerine gelen fiziksel kuvvetle kontak konumlarını değiştirerek makineyi durdurur veya yön değiştirir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Durdurma (Stop) butonunun kontakları normalde ____ olduğu için basılmadığında enerji geçişi gerçekleşir.",
+      "answer": "kapalı",
+      "acceptableAnswers": ["NC", "kapalı (NC)", "Kapalı"],
+      "hint": "Normally Closed",
+      "explanation": "Durdurma butonu normalde kapalı (NC) kontaktır; üzerine basıldığında devreyi açarak enerji akışını durdurur."
+    },
+    {
+      "prompt": "Kumanda ve güç devresinde enerji olduğunu görsel olarak işaret eden devre elemanına ____ denir.",
+      "answer": "sinyal lambası",
+      "acceptableAnswers": ["Sinyal lambası", "ikaz lambası", "sinyal lambasi"],
+      "hint": "Pano kapağına veya raya monte edilir",
+      "explanation": "Sinyal lambaları (12 V-230 V) panoda enerji, çalışma veya arıza durumunu operatöre görsel olarak bildirir."
+    },
+    {
+      "prompt": "Motorun şebekeden çektiği ana akımın geçtiği ve işin yapıldığı devre ____ devresidir.",
+      "answer": "güç",
+      "acceptableAnswers": ["Güç", "guc"],
+      "hint": "Sigorta, kontaktör güç kontakları, aşırı akım ve motordan oluşur",
+      "explanation": "Güç devresi alıcının bulunduğu ana akım yoludur; kumanda devresi ise güç devresini yönetir."
+    },
+    {
+      "prompt": "Sürekli çalışma devresinde el başlatma butonundan çekilse de motorun çalışmaya devam etmesi için kontaktörün NO yardımcı kontağının start butonuna paralel bağlanmasına ____ denir.",
+      "answer": "mühürleme",
+      "acceptableAnswers": ["Mühürleme", "muhurleme", "kendini kilitleme"],
+      "hint": "K1 (13-14) start butonuna paralel bağlanır",
+      "explanation": "Mühürleme bağlantısı sayesinde anlık start darbesinden sonra bobin kendi 13-14 kontağı üzerinden enerjilenmeyi sürdürür."
+    },
+    {
+      "prompt": "Kumanda ve güç devre sembolleri uluslararası ____ standartlarına (normlarına) göre çizilir.",
+      "answer": "IEC",
+      "acceptableAnswers": ["iec", "Uluslararası Elektroteknik Komisyonu"],
+      "hint": "International Electrotechnical Commission kısaltması",
+      "explanation": "Elektrik proje ve kumanda sembollerinin evrensel okunabilirliği için IEC normları esas alınır."
+    },
+    {
+      "prompt": "Buton kilitlemeli devir yönü değiştirme devresinde hem NC hem NO kontağa sahip olan ____ buton kullanılır.",
+      "answer": "iki yollu",
+      "acceptableAnswers": ["çift yollu", "jog", "Jog", "İki yollu", "Çift yollu"],
+      "hint": "11-12 NC ve 13-14 NO kontakları aynı gövdededir",
+      "explanation": "İki yollu (çift yollu / jog) buton basıldığında bir yönün enerjisini NC kontağıyla keserken diğer yönü NO kontağıyla devreye alır."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "K1, K2", "right": "Kontaktör ve yardımcı kontaktörler", "hint": "IEC harf kodu" },
+    { "left": "LS1, LS2", "right": "Sınır (limit) anahtarları", "hint": "Limit Switch" },
+    { "left": "TR1 / ZR1", "right": "Zaman röleleri", "hint": "Time Relay" },
+    { "left": "H1, H2", "right": "Sinyal lambaları", "hint": "Görsel ikaz" },
+    { "left": "S0 (NC)", "right": "Durdurma (Stop) butonu", "hint": "Kumanda hattına seri" },
+    { "left": "İki yollu (Jog) buton", "right": "Aynı anda bir devreyi açıp diğerini kapatan buton", "hint": "11-12 NC ve 13-14 NO" },
+    { "left": "Elektriksel kilitleme", "right": "K1 ve K2'nin NC kontaklarının çapraz seri bağlanması", "hint": "Faz-faz kısa devresini önler" }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi 'jog buton'un diğer adıdır?",
+      "options": ["Acil durdurma butonu", "Başlatma (Start) butonu", "İki yollu buton", "Sınır anahtarı"],
+      "correctIndex": 2,
+      "explanation": "İki yollu buton (11-12 NC ve 13-14 NO kontaklı), literatürde ve atölye uygulamalarında jog butonu olarak da adlandırılır."
+    },
+    {
+      "question": "Düşük gerilim değeri (5-48 V) ile daha yüksek gerilim veya akım değerini elektriksel olarak izole biçimde kontrol eden küçük güçlü elektromanyetik eleman hangisidir?",
+      "options": ["Başlatma butonu", "Sinyal lambası", "Röle", "Kapasitör"],
+      "correctIndex": 2,
+      "explanation": "Röleler bobin, palet ve kontak yapısıyla düşük kumanda gerilimi üzerinden daha büyük akım/gerilim taşıyan devreleri izole olarak anahtarlar."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi 3 fazlı asenkron motorun GÜÇ devresini oluşturan elemanlardan biri DEĞİLDİR?",
+      "options": ["Acil durdurma butonu", "Üç fazlı sigorta", "Kontaktör güç kontakları", "Aşırı akım rölesi güç kontakları"],
+      "correctIndex": 0,
+      "explanation": "Acil durdurma butonu kumanda devresinde seri bağlı bir kontrol elemanıdır; güç devresinde sigorta, kontaktör güç kontakları, aşırı akım rölesi güç kontakları ve motor bulunur."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi kumanda devresinin görevlerinden biri DEĞİLDİR?",
+      "options": [
+        "Acil durumlarda sistemin enerjisini kesmek",
+        "Motor stator uçlarına doğrudan üç faz güç akımını taşımak",
+        "Birden fazla motorun sıralı çalışmasını yönetmek",
+        "Koruma röleleri üzerinden kontaktör bobinini kesmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Motor stator uçlarına ana çalışma akımını taşımak güç devresinin görevidir; kumanda devresi yalnızca kontaktör ve röle bobinlerini yönetir."
+    },
+    {
+      "question": "Sürekli çalışma devresinde S1 başlatma butonuna basıldığında motor çalışıyor, ancak el S1'den çekildiğinde motor hemen duruyorsa arıza büyük olasılıkla nerededir?",
+      "options": [
+        "Üç fazlı güç sigortası atmıştır",
+        "S0 stop butonunun kontağı kopuktur",
+        "K1 kontaktörünün 13-14 mühürleme kontağı bağlantısı kopuk veya yanlıştır",
+        "Motor klemensi yıldız yerine üçgen bağlanmıştır"
+      ],
+      "correctIndex": 2,
+      "explanation": "Motor S1 basılıyken çalışıyorsa güç devresi, S0 ve K1 bobini sağlamdır; el çekilince durması mühürleme hattındaki (K1 13-14 paralel bağlantısı) kopukluk veya bağlantı hatasını gösterir."
+    },
+    {
+      "question": "İki farklı noktadan kontrol edilen bir konveyörün kumanda devresinde iki Stop (S0a, S0b) ve iki Start (S1a, S1b) butonu nasıl bağlanmalıdır?",
+      "options": [
+        "Stop butonları paralel, Start butonları seri",
+        "Stop butonları seri, Start butonları paralel",
+        "Hem Stop hem Start butonları seri",
+        "Hem Stop hem Start butonları paralel"
+      ],
+      "correctIndex": 1,
+      "explanation": "Güvenlik ve işlevsellik gereği herhangi bir noktadan durdurabilmek için Stop butonları seri, herhangi bir noktadan başlatabilmek için Start butonları paralel bağlanır."
+    },
+    {
+      "question": "Elektriksel kilitlemeli ileri-geri çalışma devresinde K1 ve K2 kontaktörleri aynı anda enerjilenirse güç devresinde ne meydana gelir?",
+      "options": [
+        "Motor iki kat hızlı döner",
+        "Motor durur ve dinamik frenleme yapar",
+        "İki faz birbirine doğrudan kısa devre olur",
+        "Motor yıldız bağlantıya geçer"
+      ],
+      "correctIndex": 2,
+      "explanation": "K2 kontaktörü iki fazın yerini değiştirerek bağlandığı için K1 ve K2'nin aynı anda kapanması L1 ile L3 fazları arasında doğrudan faz-faz kısa devresi oluşturur."
+    },
+    {
+      "question": "Bir makine arabasının sağ uç limite ulaştığında ileri hareketini durdurup otomatik geri dönmesi için sınır anahtarı (LS1) nasıl kullanılmalıdır?",
+      "options": [
+        "LS1'in NC kontağı K1 (ileri) bobinine seri, NO kontağı K2 (geri) başlatma yoluna bağlanır",
+        "LS1'in NO kontağı K1 bobinine seri, NC kontağı K2 bobinine seri bağlanır",
+        "LS1 doğrudan motorun L1 faz hattına seri bağlanır",
+        "LS1 yalnızca sinyal lambasına bağlanır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Araba sağdaki LS1'e çarptığında LS1'in NC kontağı açılarak ileri kontaktör K1'i keser, aynı anda kapanan NO kontağı ise K2 geri kontaktörünü tetikler."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Atölyede bir asenkron motor kumanda ve güç devresinin güvenli kurulum ve devreye alma adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Teknik şemayı incele, İSG tedbirlerini al ve kişisel koruyucu donanımları giy.",
+        "Uygun malzemeleri seç ve kontak/bobin sağlamlıklarını ölçü aletiyle kontrol et.",
+        "Elemanları monte et, renk ve kesit kurallarına uygun iletkenleri yüksük/pabuç kullanarak bağla.",
+        "Öğretmen gözetiminde önce yalnızca kumanda devresine enerji verip kilitleme ve mühürlemeyi test et.",
+        "Kumanda devresi doğrulandıktan sonra güç devresi sigortasını kapatıp motorun çalışmasını gözlemle."
+      ],
+      "explanation": "Önce İSG ve malzeme kontrolü, sonra standartlara uygun montaj/kablolama, ardından önce kumanda sonra güç devresine enerji verme sırası olası kısa devre ve kazaları önler."
+    },
+    {
+      "prompt": "Elektriksel kilitlemeli bir ileri-geri devresinde ileri yönde çalışan motoru güvenli biçimde geri yöne alma adımlarını sıralayınız.",
+      "items": [
+        "Durdurma (S0) butonuna basarak K1 ileri kontaktörünün bobin enerjisini kes.",
+        "K1'in düşerek mühürleme (13-14) kontağını açmasını ve K1 (21-22 NC) kilitleme kontağını tekrar kapatmasını sağla.",
+        "Motor milinin ataletle dönmesinin tamamen durmasını bekle.",
+        "S2 geri başlatma butonuna basarak K2 kontaktörünü enerjile ve mühürle."
+      ],
+      "explanation": "Elektriksel kilitlemeli devrede K1 enerjili iken K2 kolu kilitlidir; önce S0 ile K1 düşürülmeli, mekanik darbe ve aşırı akımı önlemek için motor durduktan sonra S2 ile geri yön başlatılmalıdır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Stop Butonuna Basılmasına Rağmen Durmayan Motor",
+      "scenario": "Bir öğrenci sürekli çalışma (mühürlemeli) devresini kurup enerji vermiştir. S1 başlatma butonuna bastığında K1 kontaktörü çekmiş ve motor dönmeye başlamıştır. Ancak S0 durdurma butonuna bastığında motor durmamış, yalnızca kumanda sigortası kapatıldığında motor durmuştur.",
+      "question": "Öğrencinin kumanda devresinde yaptığı en olası bağlantı hatası nedir?",
+      "options": [
+        "K1 (13-14) mühürleme kontağının üst ucu S0 stop butonunun çıkışından değil girişinden (S0'ın üstünden) alınmıştır.",
+        "S1 başlatma butonu normalde kapalı (NC) tipte seçilmiştir.",
+        "Aşırı akım rölesinin 95-96 kontağı seri bağlanmıştır.",
+        "K1 bobininin A2 ucu nötre bağlanmıştır."
+      ],
+      "correctIndex": 0,
+      "explanation": "Mühürleme kontağının girişi S0 stop butonunun üstünden (F3 ile S0 arasından) alınırsa, K1 bir kez çektiğinde akım S0'ı baypas ederek doğrudan K1(13-14) üzerinden bobine ulaşır ve S0'a basmak devreyi kesemez."
+    },
+    {
+      "title": "İleri-Geri Devresinde Yön Değişmeyen Motor",
+      "scenario": "Bir taşıyıcı bant için elektriksel kilitlemeli ileri-geri kumanda devresi kurulmuştur. S1'e basıldığında K1 çekmekte ve motor saat yönünde dönmektedir. Motor durdurulup S2'ye basıldığında K2 çekmekte, sigorta atmamakta ancak motor yine saat yönünde dönmeye devam etmektedir.",
+      "question": "Güç devresinde yapılmış olan hata aşağıdakilerden hangisidir?",
+      "options": [
+        "K2 kontaktörünün çıkışında üç fazın tamamı döngüsel kaydırılmıştır (veya iki faz yer değiştirilmeden düz bağlanmıştır).",
+        "K1 ve K2'nin kilitleme NC kontakları bağlanmamıştır.",
+        "Aşırı akım rölesi K1 ile K2 arasına bağlanmıştır.",
+        "Motorun topraklama (PE) kablosu bağlanmamıştır."
+      ],
+      "correctIndex": 0,
+      "explanation": "Sigorta atmıyor ve K2 sorunsuz çekiyorsa kısa devre yoktur; ancak yön değişmiyorsa K2 güç devresinde iki faz yer değiştirilmemiş ya da üç faz döngüsel olarak kaydırıldığı için faz sırası (L1-L2-L3) aynı kalmıştır."
+    },
+    {
+      "title": "Buton Kilitlemeli Devrede Sık Aşırı Akım Açması",
+      "scenario": "Ağır volanlı bir taşlama tezgâhında buton kilitlemeli ileri-geri devresi kullanılmaktadır. Operatör motor tam hızda ileri dönerken S0'a basmadan doğrudan geri (S2) butonuna bastığında aşırı akım rölesi sık sık devreyi açmakta ve mekanik şanzımanda vuruntu sesi duyulmaktadır.",
+      "question": "Bu sorunun nedeni ve en doğru mühendislik çözümü nedir?",
+      "options": [
+        "Tam hızda ani yön değiştirme yüksek ters akım ve mekanik darbe oluşturur; elektriksel kilitlemeye geçilip durma sonrası (veya zaman rölesi gecikmeli) yön değişimi sağlanmalıdır.",
+        "Aşırı akım rölesi devreden çıkarılmalıdır.",
+        "İki yollu butonlar yerine tek yollu NO butonlar paralel bağlanmalıdır.",
+        "Güç sigortasının akım değeri üç kat artırılmalıdır."
+      ],
+      "correctIndex": 0,
+      "explanation": "Buton kilitlemede motor durmadan ters döner alan uygulanması rotor kaymasını 2'ye yaklaştırır, kalkış akımından bile büyük darbe akımları ve ağır mekanik vuruntu doğurur. Büyük ataletli yüklerde önce durdurma ve zaman gecikmeli yön değişimi gereklidir."
+    }
+  ]
+}

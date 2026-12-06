@@ -1,0 +1,414 @@
+{
+  "id": "12-elektrik-elektronik-yg-tesislerinde-anahtarlama-ve-otomasyon-u5",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "YG Tesislerinde Anahtarlama ve Otomasyon",
+  "subjectSlug": "yg-tesislerinde-anahtarlama-ve-otomasyon",
+  "branches": [
+    "yuksek-gerilim-sistemleri",
+    "elektrik-tesisatlari-ve-dagitim"
+  ],
+  "unitNumber": 5,
+  "title": "Kuranportör ve SCADA Sistemleri",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Yg Tesislerinde Anahtarlama Ve Otomasyon 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/YG TESİSLERİNDE ANAHTARLAMA VE OTOMASYON_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "166-193",
+    "chapter": "5. Öğrenme Birimi: Kuranportör ve SCADA Sistemleri"
+  },
+  "summaryCards": [
+    {
+      "heading": "Kuranportör (PLCC) Sistemlerinin Çalışma Prensibi ve Bölümleri",
+      "coreIdea": "Yüksek gerilim enerji iletim hatları üzerinden 50 Hz güç akışının yanı sıra yüksek frekanslı (50 Hz–500 kHz) ses, veri ve koruma sinyallerinin iletilmesini sağlayan sisteme kuranportör (PLCC) denir.",
+      "detailedExplanation": "Türkiye'de 154 kV ve 380 kV enterkonnekte şalt sahaları ile yük tevzi merkezleri arasındaki kesintisiz haberleşmede kuranportör sistemleri (Power Line Carrier Communication - PLCC) önemli bir yer tutar. Ekstra haberleşme kablosu çekmeye gerek kalmadan mevcut enerji nakil hatları üzerinden modülasyon yöntemiyle veri, ses ve koruma komutları taşınır. Bir kuranportör sisteminin beş ana bölümü vardır: (1) Sinyal-Hat Tıkacı: Enerji hattına seri bağlanan, 50 Hz güç frekansında çok düşük empedans gösterip yüksek frekanslı haberleşme sinyallerine karşı yüksek empedanslı paralel rezonans oluşturan ve sinyalin trafo merkezine kaçmasını önleyen elemandır (ana bobin, ayar cihazı ve parafudrdan oluşur). (2) Kaplin Kapasitörü: Yüksek gerilimi bloke edip yüksek frekanslı taşıyıcı sinyali hat ayarlayıcıya geçirir. (3) Koruyucu Aletler (topraklama anahtarı, parafudr, sızdırma bobini). (4) Hat Ayarlayıcı: Hat ile koaksiyel kablo arasında empedans uyumu sağlar. (5) Yüksek Frekans (koaksiyel) Kablosu: Sinyali bina içi kuranportör cihazına taşır.",
+      "bulletPoints": [
+        "PLCC, enerji nakil hatları üzerine yüksek frekanslı taşıyıcı sinyal bindirerek haberleşme sağlar.",
+        "Hat tıkacı (hat tuzağı/kapanı) hatta seri bağlanır; 50 Hz'i geçirir, yüksek frekanslı sinyali engeller.",
+        "Kaplin kapasitörü 50 Hz YG'yi durdururken yüksek frekanslı iletişim sinyalini geçirir.",
+        "Hat ayarlayıcı, yüksek gerilim hattı ile koaksiyel kablo arasında empedans eşleştirmesi yapar."
+      ],
+      "examTip": "Hat tıkacının 'hatta seri' bağlandığını ve yüksek frekansı trafo merkezine sokmayıp karşı merkeze yönlendirdiğini, kaplin kapasitörünün ise tam tersine yüksek frekansı süzüp içeri aldığını net ayırt edin.",
+      "commonMistakes": [
+        "Hat tıkacının 50 Hz güç akımını da engellediğini sanmak (50 Hz'de empedansı çok düşüktür, gerilim düşümü yapmaz).",
+        "Kaplin kapasitörünün şebeke gerilimiyle aynı yalıtım seviyesinde olması gerekmediğini düşünmek."
+      ],
+      "realWorldExample": "İki 380 kV trafo merkezi arasında koruma rölelerinin mesafe koruma sinyallerini (telekoruma) gecikmesiz iletmesi için hat tıkacı ve kaplin kapasitörlü kuranportör hattı kurulur.",
+      "textDiagram": "[380 kV Hat] --- [Hat Tıkacı] ---> Trafo Merkezi (50 Hz Geçer, HF Durur)\n       |\n[Kaplin Kapasitörü] -> [Hat Ayarlayıcı] -> [Koaksiyel Kablo] -> [Kuranportör Cihazı]"
+    },
+    {
+      "heading": "Ağ (Network) Bileşenleri, Bağlantı Türleri ve Protokoller",
+      "coreIdea": "Otomasyon ve SCADA haberleşmesinde düğümler, kablolu/kablosuz/hibrit bağlantılar, TCP/IP katmanları ve güvenlik duvarı gibi ağ savunma araçları bir bütün olarak çalışır.",
+      "detailedExplanation": "Modern enerji otomasyon ağlarında cihazların veri alışverişi yapabilmesi için bağlantı ortamı, ağ düğümleri (yönlendirici, anahtar, hub), iletişim protokolleri ve ağ savunması gerekir. Kablolu bağlantılarda bakır kablo veriyi yaklaşık 100 metreye kadar, fiber optik kablolar ise 100 km ve üzeri mesafelere parazitsiz ve yüksek hızda taşır. Kablosuz bağlantılar (Wi-Fi, Bluetooth, radyo modem, GSM/VSAT) hareket esnekliği sağlar ancak parazit ve fiziksel engellere karşı daha hassastır; ikisinin birleşimine hibrit bağlantı denir. Ağ protokolleri cihazlar arası veri paketleme kurallarını belirler; TCP/IP modeli dört katmandan oluşur: Ağ Erişim Katmanı (fiziksel kablo/fiber iletimi), İnternet Katmanı (IP paketleme), Taşıma Katmanı (TCP ile kararlı görüşme) ve Uygulama Katmanı. Siber güvenlik için ise güvenlik duvarı (firewall), saldırı tespit (IDS), izinsiz girişi önleme (IPS) ve ağ erişim kontrolü (NAC) kullanılır.",
+      "bulletPoints": [
+        "Bakır ağ kablosu ~100 m, fiber optik kablo 100+ km menzile ve yüksek elektromanyetik bağışıklığa sahiptir.",
+        "TCP/IP dört katmandan oluşur: Ağ Erişim, İnternet, Taşıma ve Uygulama katmanları.",
+        "Kablolu bağlantılar hız ve güvenlik açısından kablosuza göre daha avantajlıdır.",
+        "Ağ savunma araçları: Güvenlik duvarı, IDS, IPS, NAC, proxy ve yük dengeleyiciler."
+      ],
+      "examTip": "Yüksek gerilim şalt sahalarında elektromanyetik girişim (EMI) çok yüksek olduğu için bina/cihaz arası bağlantılarda neden fiber optik kablo tercih edildiğini açıklayabilmelisiniz.",
+      "commonMistakes": [
+        "IDS (Saldırı Tespit) ile IPS (Saldırı Önleme) sistemlerinin görevlerini karıştırmak.",
+        "TCP/IP'de fiziksel kablo iletiminin Uygulama katmanında gerçekleştiğini sanmak (Ağ Erişim katmanındadır)."
+      ],
+      "realWorldExample": "Bir şalt sahasında yüksek gerilim baralarının hemen yanından geçen koruma rölesi haberleşme hattında parazit oluşmaması için bakır yerine fiber optik kablo çekilir.",
+      "textDiagram": "TCP/IP Katmanları:\n  4. Uygulama Katmanı  (SCADA / Web / Veri Uygulamaları)\n  3. Taşıma Katmanı    (TCP - Kesintisiz Akış)\n  2. İnternet Katmanı  (IP - Paket Yönlendirme)\n  1. Ağ Erişim Katmanı (Ethernet / Fiber / Fiziksel İletim)"
+    },
+    {
+      "heading": "Ağ Türleri ve Ağ Topolojileri",
+      "coreIdea": "Ağlar kapsama alanına göre PAN, LAN, WLAN, CAN, MAN, SAN ve WAN olarak; cihazların yerleşim ve bağlantı şekline göre ise yıldız, halka, bus, ağaç ve örgü topolojisi olarak sınıflandırılır.",
+      "detailedExplanation": "Bilgisayar ve otomasyon ağları kapsama alanı ve kullanım amacına göre farklı türlere ayrılır: Kişisel Alan Ağı (PAN) tek kişiye ait cihazları, Yerel Alan Ağı (LAN) bir bina veya tesisi, Kablosuz Yerel Alan Ağı (WLAN) aynı alanı kablosuz olarak, Kampüs Alan Ağı (CAN) birden fazla LAN'ı, Büyükşehir Alan Ağı (MAN) şehir genelini, Depolama Alan Ağı (SAN) blok veri depolamayı, Geniş Alan Ağı (WAN) ise ülkeler veya bölgeler arası bağlantıyı ifade eder. Ağ topolojileri ise düğümlerin fiziksel ve mantıksal bağlanma biçimidir. Yıldız (Star) topolojide tüm cihazlar merkezî bir anahtara (switch) bağlanır; bir kablo kopsa bile diğer cihazlar çalışmaya devam eder. Halka (Ring) topolojide cihazlar kapalı devre oluşturur. Bus (Doğrusal) topolojide tek bir ana hat vardır. Örgü (Mesh) topolojide ise düğümler arası çoklu yedekli yollar bulunduğu için arıza toleransı en yüksektir.",
+      "bulletPoints": [
+        "Ağ türleri küçükten büyüğe: PAN < LAN/WLAN < CAN < MAN < WAN.",
+        "Yıldız topolojide tüm uçlar merkezî bir switch/hub'a bağlanır; arıza izolasyonu kolaydır.",
+        "Halka topolojide veri tek veya çift yönlü halka üzerinden düğümden düğüme ilerler.",
+        "Örgü (Mesh) topolojisi yedekli yolları sayesinde yüksek güvenilirlik sağlar."
+      ],
+      "examTip": "Bir yıldız (star) ağ topolojisinde tek bir uç kablosunun kopmasının diğer cihazların iletişimini kesmediğini, ancak merkezî switch arızalanırsa tüm ağın duracağını bilin.",
+      "commonMistakes": [
+        "SAN (Depolama Alan Ağı) ile WAN (Geniş Alan Ağı) kısaltmalarını karıştırmak.",
+        "Bus (doğrusal) topolojide ana omurga koptuğunda sadece tek bir bilgisayarın etkileneceğini sanmak (tüm ağ durur)."
+      ],
+      "realWorldExample": "Bir trafo merkezinin kumanda odasında koruma röleleri, RTU ve SCADA bilgisayarı yönetilebilir bir endüstriyel Ethernet switch üzerinden yıldız topolojisiyle bağlanır.",
+      "textDiagram": "Yıldız Topoloji:          Halka Topoloji:\n    [PC1]   [PC2]           [D1] --- [D2]\n       \\   /                 |        |\n     [Switch]               [D4] --- [D3]\n       /   \\\n   [RTU1]  [PLC1]"
+    },
+    {
+      "heading": "SCADA Sisteminin Ana Bileşenleri ve Seviyeleri",
+      "coreIdea": "SCADA sistemi; saha sensör ve aktüatörlerinden veri toplayan RTU/PLC birimleri, iletişim/telemetri altyapısı, denetim sunucusu ve operatör arayüzü (HMI) ile 5 seviyeli bir hiyerarşide çalışır.",
+      "detailedExplanation": "SCADA (Supervisory Control and Data Acquisition - Merkezi Denetleme ve Veri Toplama) sisteminin kalbinde saha ile merkez arasındaki köprüyü kuran RTU (Uzak Terminal Birimi) ve PLC'ler yer alır. RTU'lar saha sensörlerinden ve kumanda elemanlarından gelen sinyalleri toplayıp anlık olarak merkezî SCADA sunucusuna iletir ve rölelere komut verir. PLC'ler ise hafızasındaki programa göre yerel otomasyon ve kritik mantık kontrollerini doğrudan yürütebilir. İletişim altyapısında enerji tesislerine özgü standartlaşmış IEC 61850, IEC 60870 ve DNP3 protokollerinin yanı sıra Modbus ve Profibus kullanılır; kablosuz uzaktan izleme ise telemetri (GSM, GPRS, radyo modem, VSAT) ile yapılır. SCADA program mimarisi beş seviyeden oluşur: Seviye 0 (sensörler ve aktüatörler), Seviye 1 (PLC ve RTU'lar), Seviye 2 (SCADA yazılımının çalıştığı denetleyici bilgisayarlar), Seviye 3 (çoklu tesis planlama/raporlama) ve Seviye 4 (kurumsal ana bilgisayar ve veri tabanı arşivi).",
+      "bulletPoints": [
+        "RTU verileri anlık toplayıp iletir; PLC karmaşık yerel otomasyon mantığını da işler.",
+        "Enerji SCADA protokolleri: IEC 61850, IEC 60870, DNP3, Modbus ve Profibus.",
+        "Telemetri, saha verilerinin kablolu veya kablosuz olarak uzak merkeze aktarılmasıdır.",
+        "SCADA hiyerarşisi Seviye 0 (saha sensör/aktüatör) ile Seviye 4 (yönetim ana bilgisayarı) arasındadır."
+      ],
+      "examTip": "Enerji sistemlerinde IEC tarafından standartlaştırılmış üç temel SCADA protokolünün IEC 61850, IEC 60870 ve DNP3 olduğunu ezberleyin.",
+      "commonMistakes": [
+        "Seviye 0 ile Seviye 1'i karıştırmak (Seviye 0 fiziksel sensör ve aktüatörler, Seviye 1 bunları okuyan PLC/RTU'dur).",
+        "RTU'nun tüm geçmiş yılların verisini kendi içinde uzun süreli arşivlediğini sanmak (arşivleme merkezî veri tabanı sunucusunda yapılır)."
+      ],
+      "realWorldExample": "Bir şalt sahasında Seviye 0'daki SF6 basınç kontağı Seviye 1'deki RTU'ya sinyal verir; RTU bu bilgiyi IEC 61850 protokolüyle Seviye 2'deki SCADA operatör ekranına alarm olarak düşürür.",
+      "textDiagram": "SCADA 5 Seviye Piramidi:\nSeviye 4: Ana Bilgisayar / Yönetim & Arşiv\nSeviye 3: Çoklu Tesis Planlama & Raporlama\nSeviye 2: SCADA Denetleyici PC / HMI\nSeviye 1: PLC ve RTU Birimleri\nSeviye 0: Sensörler ve Aktüatörler (Saha)"
+    },
+    {
+      "heading": "YG Enerji Sistemlerinde ve Trafo Merkezlerinde SCADA Kullanımı",
+      "coreIdea": "SCADA sistemi üretim santrallerinden dağıtım merkezlerine kadar tüm şebekenin akım, gerilim, frekans, güç kontrolünü, kesici-ayırıcı manevralarını ve arıza sonrası hızlı geri yüklemeyi sağlar.",
+      "detailedExplanation": "Yüksek gerilim enerji sistemlerinde SCADA; termik, hidrolik ve rüzgâr santrallerinden iletim şalt sahalarına ve şehir dağıtım merkezlerine kadar tüm enterkonnekte ağı tek merkezden güvenli biçimde izler ve yönetir. Operatörler SCADA ekranındaki canlı tek hat şemaları üzerinden şebekedeki akım, gerilim, frekans, aktif/reaktif güç değerlerini anlık takip eder; kesici ve ayırıcıların açık/kapalı durumlarını görerek uzaktan manevra komutu gönderebilir. Transformatör merkezlerinde bara gerilim kontrolü, yük dengeleme, sirkülasyon akımı kontrolü, aşırı yük koruması ve arıza analizi SCADA üzerinden yürütülür. Bir arıza meydana geldiğinde koruma rölelerinden gelen alarmlar ve olay kayıtları anında ekrana düşer; böylece arızalı bölge hızla izole edilip sağlam hatlara yeniden enerji verilerek kesinti süresi minimuma indirilir ve bakım-işletme maliyetleri düşürülür.",
+      "bulletPoints": [
+        "Gerilim, akım, frekans, aktif ve reaktif güç değerleri anlık izlenir ve raporlanır.",
+        "Kesici, ayırıcı ve koruma rölelerinin durumları uzaktan denetlenip kumanda edilebilir.",
+        "Trafo merkezlerinde bara yük dengeleme ve gerilim kontrolü SCADA ile optimize edilir.",
+        "Arıza sonrası hizmetin hızlı geri yüklenmesi ve bakım maliyetlerinin düşürülmesi sağlanır."
+      ],
+      "examTip": "SCADA'nın sadece 'izleme' değil aynı zamanda 'denetleme ve uzaktan kumanda' (açma-kapama) işlevi gördüğünü daima vurgulayın.",
+      "commonMistakes": [
+        "SCADA'nın koruma rölelerinin yerini alarak milisaniyelik kısa devre açması yaptığını sanmak (anlık kısa devre açmasını saha koruma rölesi yapar, SCADA izler ve uzaktan manevra yönetir).",
+        "SCADA ekranının sadece statik bir çizim olduğunu düşünmek (gerçek zamanlı canlı simülasyondur)."
+      ],
+      "realWorldExample": "Bir elektrik dağıtım şirketinin SCADA merkezinde fırtına nedeniyle açan bir 34,5 kV fiderin arıza yeri röle kayıtlarından görülür ve sağlam bölümler uzaktan ring manevrasıyla 2 dakikada tekrar enerjilenir.",
+      "textDiagram": "[Santral / Şalt Sahası] <== (IEC 61850 / DNP3 / PLCC) ==> [Bölgesel / Millî Yük Tevzi SCADA]\n   * Gerilim/Akım/Frekans                                     * Canlı Tek Hat İzleme\n   * Kesici/Ayırıcı Durumu                                    * Uzaktan Manevra & Alarm\n   * Röle Arıza Kaydı                                         * Geçmiş Veri Analizi"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Kuranportör (PLCC)",
+      "definition": "Yüksek gerilim enerji iletim hatları üzerinden yüksek frekanslı taşıyıcı sinyallerle ses, veri ve koruma sinyali ileten haberleşme sistemi."
+    },
+    {
+      "term": "Hat Tıkacı",
+      "definition": "Enerji hattına seri bağlanarak 50 Hz güç akışını geçirirken yüksek frekanslı haberleşme sinyallerinin trafo merkezine girmesini engelleyen paralel rezonans devresi."
+    },
+    {
+      "term": "Kaplin Kapasitörü",
+      "definition": "Taşıyıcı yüksek frekanslı sinyali yüksek gerilim hattından süzüp hat ayarlayıcıya aktaran yüksek gerilim kondansatörü."
+    },
+    {
+      "term": "RTU (Remote Terminal Unit)",
+      "definition": "Sahadaki sensör ve kumanda elemanlarından veri toplayıp merkezî SCADA sistemine aktaran ve kontrol komutlarını ileten mikroişlemcili uzak terminal birimi."
+    },
+    {
+      "term": "Telemetri",
+      "definition": "Saha ölçüm verilerinin ve durum bilgilerinin kablolu veya kablosuz (radyo modem, GSM, uydu) yöntemlerle uzaktan izlenmesi ve yönetilmesi."
+    },
+    {
+      "term": "IEC 61850",
+      "definition": "Trafo merkezi ve enerji otomasyonu sistemlerinde cihazlar arası haberleşmeyi standartlaştıran uluslararası SCADA protokolü."
+    },
+    {
+      "term": "Yıldız Topoloji",
+      "definition": "Ağdaki tüm cihazların merkezî bir anahtar (switch) veya hub cihazına ayrı kablolarla bağlandığı ağ yerleşim biçimi."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Kuranportör (PLCC) sisteminin beş ana bileşeni nelerdir?",
+      "back": "Sinyal-hat tıkacı, kaplin kapasitörü, koruyucu aletler, hat ayarlayıcı ve yüksek frekans (koaksiyel) kablosu.",
+      "hint": "Hattan bina içine doğru sıralanır.",
+      "tag": "Kuranportör"
+    },
+    {
+      "front": "Hat tıkacı (hat tuzağı) hangi üç ana parçadan oluşur?",
+      "back": "Standart alüminyum ana bobin, ayar cihazı (bobin-kondansatör-direnç) ve koruyucu cihaz (parafudr).",
+      "hint": "50 Hz'i geçirir, HF'yi durdurur.",
+      "tag": "Kuranportör"
+    },
+    {
+      "front": "SCADA sistemlerinde IEC tarafından standartlaştırılmış üç temel protokol hangileridir?",
+      "back": "IEC 61850, IEC 60870 ve DNP3 protokolleridir.",
+      "hint": "Enerji otomasyon standartları.",
+      "tag": "SCADA"
+    },
+    {
+      "front": "SCADA programlama mimarisinde Seviye 0 ve Seviye 1 hangi elemanları kapsar?",
+      "back": "Seviye 0 fiziksel saha sensörleri ve aktüatörlerini; Seviye 1 ise bu cihazları kontrol eden PLC ve RTU'ları kapsar.",
+      "hint": "En alt iki katman.",
+      "tag": "SCADA Mimarisi"
+    },
+    {
+      "front": "Bakır ağ kablosu ile fiber optik kablonun maksimum güvenli iletim menzilleri nasıldır?",
+      "back": "Bakır kablo yaklaşık 100 metreye kadar, fiber optik kablo ise 100 km veya daha uzun mesafelere kadar veri taşıyabilir.",
+      "hint": "Metre vs. kilometre farkı.",
+      "tag": "Ağ Sistemleri"
+    },
+    {
+      "front": "RTU ile PLC arasındaki temel işlev farkı nedir?",
+      "back": "RTU saha verilerini toplayıp anlık olarak SCADA'ya iletir; PLC ise buna ek olarak karmaşık yerel otomasyon ve kritik kontrol programlarını doğrudan yürütebilir.",
+      "hint": "Yerel program işleme gücü.",
+      "tag": "Donanım"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Kuranportör sistemleri mevcut yüksek gerilim enerji hatlarını kullandığı için merkezler arasında ayrı haberleşme kablosu çekme maliyetini ortadan kaldırır.",
+      "isTrue": true,
+      "explanation": "Veri ve ses sinyalleri modülasyonla doğrudan 154/380 kV enerji iletkenleri üzerine bindirilir."
+    },
+    {
+      "statement": "Hat tıkacı, güç frekansında (50 Hz) çok yüksek empedans gösterdiği için şebeke geriliminde büyük düşüme yol açar.",
+      "isTrue": false,
+      "explanation": "Hat tıkacının 50 Hz güç frekansındaki empedansı çok düşüktür; bu nedenle şebeke geriliminde düşme oluşturmaz."
+    },
+    {
+      "statement": "Yıldız ağ topolojisinde bir cihazın kablosunun kopması yalnızca o cihazı etkiler, diğer cihazların ağ iletişimini bozmaz.",
+      "isTrue": true,
+      "explanation": "Her cihaz merkezî switch'e ayrı hatla bağlı olduğu için tekil kablo arızası diğerlerini etkilemez."
+    },
+    {
+      "statement": "SCADA sisteminde Seviye 4, sahadaki termostat ve motorlu vanalar gibi sensör-aktüatör katmanını ifade eder.",
+      "isTrue": false,
+      "explanation": "Sensör ve aktüatörler Seviye 0'dır; Seviye 4 ise yönetim ekibinin kullandığı en üst ana bilgisayar katmanıdır."
+    },
+    {
+      "statement": "IEC 61850, DNP3 ve IEC 60870 enerji sistemleri SCADA ağlarında standartlaştırılmış iletişim protokolleridir.",
+      "isTrue": true,
+      "explanation": "Bu üç protokol IEC tarafından enerji otomasyonu için tanımlanmıştır ve TCP/IP üzerinden de çalışabilir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Yüksek gerilim enerji hatları üzerinden yüksek frekanslı taşıyıcı sinyal ile haberleşmeyi sağlayan sisteme ____ denir.",
+      "answer": "kuranportör",
+      "acceptableAnswers": [
+        "kuranportör",
+        "Kuranportör",
+        "PLCC"
+      ],
+      "hint": "İngilizce PLCC olarak bilinir.",
+      "explanation": "Kuranportör (Power Line Carrier Communication), enerji hattını haberleşme ortamı olarak kullanır."
+    },
+    {
+      "prompt": "Bir taşıyıcı sinyal ile veri sinyalinin birleştirilmesi işlemine ____ denir.",
+      "answer": "modülasyon",
+      "acceptableAnswers": [
+        "modülasyon",
+        "Modülasyon"
+      ],
+      "hint": "Sinyali yüksek frekansa bindirme işlemi.",
+      "explanation": "Kuranportörde 50 Hz güç hattı üzerine yüksek frekanslı modülasyonlu sinyal eklenir."
+    },
+    {
+      "prompt": "Aynı coğrafi alan içerisinde birden fazla LAN'ın birleşmesiyle oluşan kampüs ağı kısaca ____ olarak adlandırılır.",
+      "answer": "CAN",
+      "acceptableAnswers": [
+        "CAN",
+        "Kampüs Alan Ağı"
+      ],
+      "hint": "Campus Area Network.",
+      "explanation": "CAN, üniversite veya büyük tesis yerleşkelerindeki yerel ağları birbirine bağlar."
+    },
+    {
+      "prompt": "SCADA sistemlerinde sahadaki elektrik sinyallerini toplayıp merkeze ileten uzak terminal birimlerine ____ denir.",
+      "answer": "RTU",
+      "acceptableAnswers": [
+        "RTU",
+        "Remote Terminal Unit"
+      ],
+      "hint": "Üç harfli birim.",
+      "explanation": "RTU'lar sensör raporlarını toplar ve rölelere kontrol komutu aktarır."
+    },
+    {
+      "prompt": "SCADA sisteminin kablolu veya kablosuz olarak uzaktan izlenmesi ve yönetilmesi işlemine ____ adı verilir.",
+      "answer": "telemetri",
+      "acceptableAnswers": [
+        "telemetri",
+        "Telemetri"
+      ],
+      "hint": "GSM, radyo modem ve uydu ile yapılan uzak ölçüm.",
+      "explanation": "Telemetri sayaç ve sensör verilerinin uzak merkezlere taşınmasını sağlar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Hat Tıkacı",
+      "right": "Yüksek frekanslı haberleşme sinyalinin trafo merkezine girmesini önleyen eleman",
+      "hint": "Hatta seri bağlanır."
+    },
+    {
+      "left": "Kaplin Kapasitörü",
+      "right": "Taşıyıcı sinyali YG hattından alıp hat ayarlayıcıya aktaran kondansatör",
+      "hint": "50 Hz YG'yi bloke eder."
+    },
+    {
+      "left": "Ağ Erişim Katmanı",
+      "right": "Verilerin bakır veya fiber kabloyla fiziksel iletimini tanımlayan TCP/IP katmanı",
+      "hint": "En alt TCP/IP katmanı."
+    },
+    {
+      "left": "Yıldız Topoloji",
+      "right": "Tüm cihazların merkezî bir switch veya hub'a bağlandığı ağ yapısı",
+      "hint": "Merkezî anahtar."
+    },
+    {
+      "left": "IEC 61850 / DNP3",
+      "right": "YG enerji otomasyonunda standartlaşmış SCADA haberleşme protokolleri",
+      "hint": "IEC standartları."
+    },
+    {
+      "left": "Seviye 0 (SCADA)",
+      "right": "Fiziksel çevreyle etkileşen saha sensörleri ve aktüatörler",
+      "hint": "En alt SCADA katmanı."
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Kuranportör sisteminde 50 Hz şebeke gerilimini düşük empedansla geçirip 50 kHz–500 kHz haberleşme sinyallerini engelleyen eleman hangisidir?",
+      "options": [
+        "Kaplin kapasitörü",
+        "Sinyal-hat tıkacı",
+        "Koaksiyel kablo",
+        "RTU"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hat tıkacı taşıyıcı frekansında paralel rezonans oluşturarak yüksek empedans gösterir ve sinyalin trafo merkezine kaçmasını önler."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi kablolu ağ bağlantısının kablosuz bağlantıya göre avantajlarından biri DEĞİLDİR?",
+      "options": [
+        "Veri iletim hızının daha yüksek ve hata oranının daha düşük olması",
+        "Dışarıdan fiziksel erişim olmadan verinin ele geçirilmesinin daha zor olması",
+        "Fiber optik kablolarla 100 km üzerine kadar iletim yapılabilmesi",
+        "Cihazların yerinin hiçbir ek kablolama yapılmadan serbestçe değiştirilebilmesi"
+      ],
+      "correctIndex": 3,
+      "explanation": "Hareket ve yerleşim esnekliği kablosuz bağlantının avantajıdır; sabit kablolama esnek değildir."
+    },
+    {
+      "question": "SCADA program mimarisinde PLC ve RTU birimleri hangi seviyede yer alır?",
+      "options": [
+        "Seviye 0",
+        "Seviye 1",
+        "Seviye 2",
+        "Seviye 4"
+      ],
+      "correctIndex": 1,
+      "explanation": "Seviye 0 sensör ve aktüatörler, Seviye 1 ise bunları kontrol eden PLC ve RTU cihazlarıdır."
+    },
+    {
+      "question": "Aşağıdaki protokollerden hangisi SCADA üreticileri tarafından tanımlanıp IEC tarafından standart hâle getirilmiş enerji protokollerindendir?",
+      "options": [
+        "HTTP",
+        "Bluetooth",
+        "IEC 61850 ve DNP3",
+        "SMTP"
+      ],
+      "correctIndex": 2,
+      "explanation": "IEC 61850, IEC 60870 ve DNP3 enerji sistemleri SCADA iletişiminde kullanılan uluslararası standart protokollerdir."
+    },
+    {
+      "question": "5 bilgisayar veya cihazın merkezî bir anahtar (switch) üzerinden birbirine bağlandığı ağ topolojisi hangisidir?",
+      "options": [
+        "Halka (Ring) topolojisi",
+        "Yıldız (Star) topolojisi",
+        "Doğrusal (Bus) topolojisi",
+        "Ağaçsız seri bağlantı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tüm uçların merkezî bir switch veya hub'a bağlandığı yapı yıldız (star) topolojisidir."
+    },
+    {
+      "question": "YG trafo merkezlerinde SCADA kullanımı aşağıdakilerden hangisini SAĞLAMAZ?",
+      "options": [
+        "Bara gerilimi ve yük dengesinin anlık izlenmesi",
+        "Arıza sonrası sağlam hatlara hızlıca enerji verilmesi",
+        "Kesici ve ayırıcı durumlarının uzaktan gözlemlenmesi",
+        "Yüksek gerilim iletkenlerinin fiziksel kesitinin otomatik büyütülmesi"
+      ],
+      "correctIndex": 3,
+      "explanation": "SCADA izleme, ölçme, raporlama ve uzaktan kontrol sağlar; iletken kesitini fiziksel olarak değiştirmez."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Kuranportör (PLCC) sisteminde yüksek frekanslı haberleşme sinyalinin YG hattından bina içi cihaza kadar izlediği yolu sıraya koyunuz.",
+      "items": [
+        "Yüksek gerilim enerji nakil hattı (hat tıkacı önü)",
+        "Kaplin kapasitörü",
+        "Hat ayarlayıcı ve koruyucu aletler",
+        "Yüksek frekans koaksiyel kablosu ve kuranportör cihazı"
+      ],
+      "explanation": "Taşıyıcı sinyal hattan kaplin kapasitörüyle süzülür, hat ayarlayıcıdan empedans uyumuyla geçip koaksiyel kabloyla cihaza ulaşır."
+    },
+    {
+      "prompt": "SCADA sisteminin 5 seviyesini en alt saha katmanından en üst yönetim katmanına doğru sıraya koyunuz.",
+      "items": [
+        "Seviye 0: Saha sensörleri ve aktüatörleri",
+        "Seviye 1: PLC ve RTU kontrol cihazları",
+        "Seviye 2: SCADA yazılımının çalıştığı denetleyici bilgisayarlar",
+        "Seviye 3: Çoklu tesis planlama ve raporlama bilgisayarları",
+        "Seviye 4: Tüm tesis verilerinin toplandığı yönetim ana bilgisayarı"
+      ],
+      "explanation": "SCADA hiyerarşisi fiziksel sahadan (Seviye 0) kurumsal karar katmanına (Seviye 4) doğru yükselir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Trafo Merkezine Kaçan Kuranportör Sinyali",
+      "scenario": "154 kV iki trafo merkezi arasındaki kuranportör haberleşmesinde karşı merkeze ulaşan sinyal seviyesinin aşırı düştüğü tespit edilir. Yapılan incelemede hat tıkacının içindeki ayar cihazı kondansatörünün arızalandığı ve paralel rezonans frekansının kaydığı görülür.",
+      "question": "Bu arıza haberleşmeyi nasıl etkilemiştir?",
+      "options": [
+        "Hat tıkacı yüksek frekanslı sinyali durduramamış ve sinyal trafo merkezine kaçarak zayıflamıştır",
+        "50 Hz şebeke enerjisi tamamen kesilmiştir",
+        "Kaplin kapasitörü kısa devre olmuştur",
+        "SCADA bilgisayarının işletim sistemi silinmiştir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ayar cihazı bozulan hat tıkacı yüksek frekansta yeterli empedans gösteremez ve taşıyıcı sinyal trafo merkezine sızarak hat sonuna zayıf ulaşır."
+    },
+    {
+      "title": "Şalt Sahası İçi Haberleşme Kablosunda Parazit",
+      "scenario": "Bir 380 kV şalt sahasında saha röle panosundan kontrol binasındaki SCADA sunucusuna çekilen 140 metrelik standart bakır Ethernet kablosunda sık sık paket kaybı ve bağlantı kopması yaşanmaktadır.",
+      "question": "Bu sorunu kalıcı olarak çözmek için en uygun ağ değişikliği nedir?",
+      "options": [
+        "Aynı bakır kablonun boyunu 200 metreye çıkarmak",
+        "100 m sınırını aşan ve yüksek elektromanyetik alan içeren bu hatta fiber optik kablo ve uygun dönüştürücü kullanmak",
+        "Saha rölelerini Bluetooth ile bağlamak",
+        "Güvenlik duvarını tamamen kapatmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bakır Ethernet kablosu 100 m ile sınırlıdır ve YG şalt sahasında elektromanyetik parazitten etkilenir; fiber optik kablo hem mesafe hem parazit sorununu çözer."
+    }
+  ]
+}

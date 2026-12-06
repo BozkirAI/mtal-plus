@@ -1,0 +1,426 @@
+{
+  "id": "10-elektrik-elektronik-kumanda-teknikleri-atolyesi-u7",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Kumanda Teknikleri Atölyesi",
+  "subjectSlug": "kumanda-teknikleri-atolyesi",
+  "unitNumber": 7,
+  "title": "Temel PLC İşlemleri",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Kumanda Teknikleri Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KUMANDA TEKNİKLERİ ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "182-197",
+    "chapter": "7. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "PLC Kavramı, Klasik Kumandaya Göre Üstünlükleri ve İç Donanım Yapısı",
+      "coreIdea": "PLC (Programlanabilir Mantıksal Kontrolcü), klasik röleli kumanda işlevlerini yazılım aracılığıyla yürüten; giriş birimi, CPU, hafıza, çıkış birimi ve optokuplör izolasyonundan oluşan mikroişlemci tabanlı endüstriyel kontrol cihazıdır.",
+      "detailedExplanation": "Girişlerine uygulanan buton, anahtar ve sensör sinyallerini algılayarak içine yüklenen programa göre çıkışındaki kontaktör, röle, valf ve lambaları kontrol eden mikroişlemci tabanlı cihazlara PLC (Programmable Logic Controller — Programlanabilir Mantıksal Kontrolcü) denir. Klasik kablolu kumanda panolarına kıyasla çok büyük üstünlükler sunar: çok daha az yer kaplar, az arıza yapar ve az bakım gerektirir; çalışma senaryosu değiştiğinde kablolamayı sökmek yerine yalnızca yazılım güncellenir; düşük kontrol gerilimiyle (24 V DC) yüksek güçlü motorlar yönetilir; bilgisayarla ve SCADA sistemleriyle haberleşebilir, ek modüllerle genişletilebilir, enerji tüketimi düşük ve güvenilirliği yüksektir.\n\nPLC donanımı dört temel birimden oluşur: (1) Giriş (Input) Birimi: Sahadan gelen dijital (DI1, DI2... — Lojik 0: 0 V, Lojik 1: 12–30 V, standart 24 V DC) veya analog (AI1, AI2... — 0–10 V, 0–20 mA) sinyalleri CPU'nun anlayacağı seviyeye çevirir. (2) Merkezi İşlem Birimi (CPU): PLC'nin beynidir; girişleri okur, programı işler, tüm birimler arası koordinasyonu yönetir. (3) Hafıza (Bellek) Birimi: Program belleği ve veri belleği bölümlerinden oluşur. (4) Çıkış (Output) Birimi: CPU'nun 5 V lojik kararlarını saha elemanlarını sürecek dijital (DQ1, DQ2...) veya analog (AQ1, AQ2...) sinyallere çevirir. PLC'nin hem giriş hem de çıkış birimlerinde CPU ile saha arasında fiziksel/elektriksel yalıtım sağlamak amacıyla Optokuplörler kullanılır: girişteki optokuplör +24 V saha sinyalini ışık yoluyla CPU için +5 V'a, çıkıştaki optokuplör ise +5 V CPU sinyalini +24 V çıkışa aktararak ani gerilim piklerinin ve kısa devrelerin CPU'yu yakmasını önler.",
+      "bulletPoints": [
+        "PLC açılımı: Programmable Logic Controller (Programlanabilir Mantıksal Kontrolcü); temel birimleri Giriş, CPU, Hafıza ve Çıkış.",
+        "Klasik kumandaya göre üstünlükler: yazılımla kolay değişiklik, az yer/bakım, düşük enerji, genişletilebilirlik ve PC/SCADA haberleşmesi.",
+        "Dijital giriş (DI): 0 V = Lojik 0, 12–30 V (genelde 24 V DC) = Lojik 1; Analog giriş (AI): 0–10 V veya 0–20 mA sürekli sinyal.",
+        "Optokuplörler giriş (+24 V → +5 V) ve çıkış (+5 V → +24 V) tarafında optik yalıtım yaparak CPU'yu saha arızalarından korur.",
+        "Kullanım alanları: paketleme makineleri, asansörler, ısıtma-soğutma, robotik, boyahaneler, üretim hatları ve SCADA sistemleri."
+      ],
+      "examTip": "PLC içindeki optokuplörün görevini unutma: Hem gerilim seviyesi dönüşümü (24 V ↔ 5 V) hem de saha arızalarının CPU'ya ulaşmasını önleyen elektriksel (galvanik) yalıtım sağlar!",
+      "commonMistakes": [
+        "Giriş elemanlarıyla (buton, sensör, sınır anahtarı) çıkış elemanlarını (kontaktör, röle, selenoid valf, sinyal lambası) birbirine karıştırmak.",
+        "Analog sensörün (0–10 V) doğrudan dijital giriş (DI) klemensine bağlanabileceğini sanmak (mutlaka AI analog girişe bağlanmalıdır).",
+        "Optokuplörün yalnızca giriş biriminde bulunduğunu sanmak (hem giriş hem çıkış biriminde CPU koruması için yer alır)."
+      ],
+      "realWorldExample": "Bir fabrikanın şişeleme hattında ürün boyutu değiştiğinde klasik panoda onlarca röle ve zaman rölesinin kablosu yeniden çekilirken, PLC'li sistemde mühendis dizüstü bilgisayarla Ethernet üzerinden birkaç saniyede zaman ve sayıcı değerlerini günceller.",
+      "textDiagram": "  PLC İç Mimarisi ve Optokuplör Yalıtımı:\n  [Buton/Sensör] --(24V)--> [Giriş + Optokuplör] --(5V)--> [ CPU + Hafıza ]\n                                                                 | (5V)\n  [Kontaktör/Valf] <--(24V/AC)-- [Çıkış + Optokuplör] <----------+"
+    },
+    {
+      "heading": "PLC Tarama Çevrimi (Scan Cycle) ve PLC Seçim Ölçütleri",
+      "coreIdea": "RUN modundaki bir PLC, 0,1 ms – 20 ms aralığında tekrarlanan tarama çevrimiyle sırasıyla girişleri okur, programı yürütür, denetler ve çıkışları günceller; PLC seçimi ise sistemin I/O sayısı, hız ve genişleme ihtiyacına göre yapılır.",
+      "detailedExplanation": "PLC'nin çalışması sürekli ve periyodik olarak tekrarlanan bir döngüye dayanır; bu döngünün bir turunun tamamlanma süresine Tarama Süresi (Scan Time) denir ve PLC modeline/program uzunluğuna göre 0,1 ms ile 20 ms arasındadır (gelişmiş modellerde tek komut işletme süresi ~0,1 µs civarındadır). PLC çalışma (RUN) moduna alındığında tarama çevrimi üç temel aşamada yürür: (1) İlk açılışta çıkış hafızası sıfırlanır; ardından her çevrimin başında tüm girişlere (buton, sensör, sınır anahtarı) gelen sinyaller okunarak giriş hafızasına (görüntü tablosuna) kaydedilir — bu veriler bir sonraki tarama çevrimine kadar sabit tutulur. (2) İkinci aşamada program belleğindeki kullanıcı komutları baştan sona sırasıyla CPU tarafından yürütülür. (3) Üçüncü aşamada yürütme sonuçları işlemci tarafından denetlenir ve hata yoksa elde edilen yeni durumlar çıkış birimine (kontaktör, lamba, valf) aktarılır; döngü kesintisiz biçimde başa döner.\n\nBir otomasyon projesi için PLC seçimi tamamen sistem odaklı yapılmalıdır. Temel seçim ölçütleri şunlardır: Giriş-çıkış (I/O) sayısı (10, 14, 24 vb. dahili I/O'lu modeller) ve tipleri (dijital/analog, röle/transistör çıkış), besleme gerilimi (24 V DC veya 220 V AC), ek modüllerle genişleme imkânları, haberleşme özellikleri (Profinet/Ethernet, RS-485 vb.), dahili röle/hafıza kapasitesi ve yedekleme imkânı, işlemci tarama hızı (ani değişen hızlı süreçlerde kısa tarama süresi şarttır), kullanım kolaylığı ve maliyet.",
+      "bulletPoints": [
+        "Tarama süresi (Scan Time): PLC'nin bir çevrimi tamamlama süresi; modele göre 0,1 ms – 20 ms arasındadır.",
+        "Tarama çevrimi sırası: (1) Girişleri oku ve giriş hafızasına yaz → (2) Program komutlarını sırayla yürüt → (3) Denetle ve çıkışları güncelle.",
+        "Giriş hafızasına kaydedilen veriler mevcut tarama çevrimi boyunca değişmeden işlenir.",
+        "Hızlı darbe ve ani değişim içeren sistemlerde işlemci hızı yüksek (tarama süresi çok kısa) PLC seçilmelidir.",
+        "Başlıca PLC seçim ölçütleri: I/O sayısı ve tipi, besleme gerilimi, genişleme imkânı, haberleşme, CPU hızı, hafıza ve maliyet."
+      ],
+      "examTip": "Tarama çevriminin 3 adımını kesin sırayla ezberle: 1) GİRİŞLERİ OKU (Hafızaya al) → 2) PROGRAMI YÜRÜT → 3) ÇIKIŞLARI GÜNCELLE (ve başa dön)!",
+      "commonMistakes": [
+        "PLC'nin programın ortasındayken fiziksel giriş değiştikçe anında girişi yeniden okuduğunu sanmak (girişler tarama başında okunup giriş hafızasında sabitlenir).",
+        "Tüm PLC'lerin 10–14 I/O ile sınırlı olduğunu sanmak (ek donanım modülleriyle I/O sayısı artırılabilir).",
+        "Hızlı sayıcı veya ani değişimli makinede tarama süresini (ms) dikkate almadan yavaş PLC seçmek."
+      ],
+      "realWorldExample": "Dakikada 600 şişe geçen yüksek hızlı bir dolum makinesinde tarama süresi 20 ms olan bir PLC şişe sensör darbelerini kaçırabileceği için tarama süresi <1 ms olan hızlı işlemcili bir PLC tercih edilir.",
+      "textDiagram": "  PLC Tarama Çevrimi (0,1 ms - 20 ms):\n     +---> [ 1. Girişleri Oku -> Giriş Hafızasına Kaydet ]\n     |                           |\n     |                           v\n     |     [ 2. Program Belleğindeki Komutları Sırayla Yürüt ]\n     |                           |\n     |                           v\n     +---- [ 3. Denetle & Sonuçları Çıkış Birimine Aktar ]"
+    },
+    {
+      "heading": "Röle Çıkışlı ve Transistör Çıkışlı PLC'lerin Karşılaştırılması",
+      "coreIdea": "Röle çıkışlı PLC'ler 2 A'e kadar AC/DC yükleri doğrudan sürebilir ancak yavaş ve mekanik aşınmalıdır; transistör çıkışlı PLC'ler ise yalnızca 0,5 A DC yük sürer, çok hızlı ve uzun ömürlüdür ancak kontaktörleri ara röle üzerinden sürmelidir.",
+      "detailedExplanation": "PLC çıkış ünitesi sahadaki alıcıların karakterine göre Röleli (Relay Output) veya Transistörlü (Transistor Output) olarak üretilir (Tablo 7.2). Röle Çıkışlı PLC'ler: Çıkış katında küçük elektromekanik röle kontakları vardır; 2 A'e kadar hem AC (ör. 220 V AC kontaktör bobini) hem de DC (24 V DC) elemanları doğrudan sürebilirler ve çıkışlar arasında tam elektriksel yalıtım sağlarlar. Sinyallerin sık değişmediği genel kumanda uygulamaları için uygundur; dezavantajları anahtarlama hızlarının düşük olması ve mekanik kontakların zamanla ark/aşınma nedeniyle ömrünün sınırlı olmasıdır.\n\nTransistör Çıkışlı PLC'ler: Çıkışta mekanik kontak yerine yarı iletken transistör anahtar bulunur; maksimum 0,5 A akım kapasitesine sahiptir ve YALNIZCA DC (genellikle 24 V DC) devrelerde çalışır (kutuplara +/− kesinlikle dikkat edilmelidir). Mekanik hareketli parça bulunmadığından anahtarlama hızı çok yüksektir (PWM, hızlı darbe, step/servo sürücü kontrolü), gürültüsüz, aşınmasız ve çok uzun ömürlüdür. Ancak çıkış akımı düşük (0,5 A) ve sadece DC olduğu için, transistör çıkışlı bir PLC ile 220 V AC veya yüksek akımlı bir motor kontaktörünü kontrol etmek gerektiğinde (Görsel 7.9–7.10) PLC çıkışına doğrudan kontaktör bağlanmaz; önce PLC çıkışına 24 V DC küçük bir ARA RÖLE bağlanır, kontaktör bobinine enerji bu ara rölenin kontakları üzerinden verilir.",
+      "bulletPoints": [
+        "Röleli çıkış: 2 A'e kadar AC ve DC yükleri doğrudan sürer, iyi yalıtım sağlar; fakat yavaştır ve kontakları zamanla aşınır.",
+        "Transistörlü çıkış: 0,5 A'e kadar YALNIZCA DC yük sürer, kutba duyarlıdır; çok hızlı, sessiz, aşınmasız ve uzun ömürlüdür.",
+        "Röle çıkışlı PLC'de 220 V AC kontaktör bobini çıkışa doğrudan bağlanabilir (akım ≤ 2 A).",
+        "Transistör çıkışlı PLC'de kontaktör bobinleri mutlaka bir 24 V DC ara röle (kontakları) üzerinden sürülmelidir.",
+        "Sık anahtarlama (hızlı darbe/PWM) gereken sistemlerde röle yerine transistör çıkışlı PLC seçilmelidir."
+      ],
+      "examTip": "Röle vs Transistör tablosunun iki kritik sayısı: Röle = 2 A (AC/DC), yavaş, aşınır; Transistör = 0,5 A (yalnız DC), çok hızlı, aşınmaz, kontaktör için ARA RÖLE şart!",
+      "commonMistakes": [
+        "Transistör çıkışlı bir PLC'nin çıkışına 220 V AC kontaktör bobinini doğrudan bağlayıp PLC çıkış katını yakmak.",
+        "Saniyede onlarca kez darbe üreten (PWM/hızlı sayıcı) bir uygulamada röle çıkışlı PLC seçmek (röle kontakları hızla yapışıp bozulur).",
+        "Transistör çıkışlı PLC'de DC kutuplama (+/−) yönüne dikkat etmemek."
+      ],
+      "realWorldExample": "Siemens S7-1200 serisinde 'DC/DC/RLY' kodlu PLC 24 V DC besleme, 24 V DC giriş ve Röle çıkışı (kontaktörleri direkt sürebilir); 'DC/DC/DC' kodlu PLC ise Transistör çıkışı (hızlı DC sinyaller ve ara röle üzerinden kontaktör sürme) anlamına gelir.",
+      "textDiagram": "  Röle Çıkışlı PLC (2A AC/DC):         Transistör Çıkışlı PLC (0,5A DC):\n  [Q0.0 Röle] ---> [220V AC Kontaktör] [Q0.0 Trans.] -> [24V DC Ara Röle] -> [Kontaktör]\n  (Doğrudan bağlanabilir)              (Kontaktör mutlaka ara röle üzerinden sürülür!)"
+    },
+    {
+      "heading": "PLC Besleme, Giriş/Çıkış Elemanları ve Klemens Bağlantı Kuralları",
+      "coreIdea": "PLC bağlantıları besleme (L+/M veya L1/N/PE) ve I/O bağlantıları olarak iki aşamada yapılır; iki uçlu butonlar ortak +24 V'tan giriş adresine (I0.x), üç kablolu sensörler besleme + sinyal adresine, çıkış yükleri ise Q0.x ile ortak 3M/L arasına bağlanır.",
+      "detailedExplanation": "PLC'nin giriş ve çıkışında kullanılan temel saha elemanları (Tablo 7.3): Giriş elemanları — Butonlar (Start, Stop, Jog), kalıcı anahtarlar, paket şalterler, mekanik sınır anahtarları ve sensörler; Çıkış elemanları — Kontaktörler, röleler, sinyal lambaları, sesli uyarı cihazları, selenoid valfler (hidrolik/pnömatik) ve sürücüler/motorlardır. Besleme bağlantısında PLC AC beslemeli ise faz L1, nötr N ve toprak PE klemensine; DC beslemeli ise (ör. Temrin 2, 24 V DC) haricî 24 V DC güç kaynağının (+) ucu içeri okla gösterilen L+ klemensine, (−) ucu ise içeri okla gösterilen M klemensine bağlanır.\n\nTemrin 2'deki 24 V DC transistör çıkışlı PLC (S7-1200 tipi) kablolama örneğinde iç/dış besleme köprüleri kritik önem taşır: PLC'nin dışarı okla gösterilen dahili 24 V DC kaynağının M (−) ucu giriş ortak ucu 1M'ye ve çıkış ortak ucu 3M'ye, L+ (+) ucu ise çıkış besleme ucu 3L'ye bağlanır. İki uçlu kutupsuz giriş elemanlarının (Start S1, S2 ve Stop S0 butonları, sınır anahtarları) birer ucu ortak L+ (+24 V) hattına, diğer uçları ise programda tanımlanan dijital giriş adreslerine (ör. S0 → I0.2, S1 → I0.6, S2 → I1.3) bağlanır. Üç kablolu PNP sensörlerde kahverengi L+, mavi M, siyah sinyal ucu ilgili I0.x girişine verilir. Çıkışta ise 24 V DC sinyal lambası veya ara rölelerin bir ucu 3M (−) klemensine, diğer ucu ilgili çıkış adresine (ör. K1 → Q0.2, K2 → Q0.7) bağlanır. Enerji verildiğinde PLC üzerindeki giriş/çıkış durum LED'leri butonlara basıldıkça yanarak donanım bağlantısının doğruluğunu anında gösterir.",
+      "bulletPoints": [
+        "Giriş elemanları: Buton, anahtar, paket şalter, sınır anahtarı, sensör → PLC I0.x / I1.x adreslerine bağlanır.",
+        "Çıkış elemanları: Röle, kontaktör, sinyal lambası, sesli ikaz, selenoid valf → PLC Q0.x / Q1.x adreslerine bağlanır.",
+        "24 V DC PLC beslemesi: Güç kaynağı (+) → içeri ok L+, (−) → içeri ok M; giriş ortak 1M → M, çıkış 3L → L+ ve 3M → M.",
+        "İki uçlu kutupsuz elemanlar (buton/sınır anahtarı): bir ucu L+ (+24 V), diğer ucu ilgili dijital giriş (I0.x) klemensine bağlanır.",
+        "Analog girişler (AI) ile dijital girişler (DI) bağlantı sırasında kesinlikle birbirine karıştırılmamalıdır."
+      ],
+      "examTip": "PLC klemensindeki ok yönüne dikkat et: İçeri ok (→ L+, M) PLC'nin kendi güç girişidir; dışarı ok (L+, M →) PLC'nin sensör/buton beslemek için sunduğu dahili 24 V DC çıkışıdır!",
+      "commonMistakes": [
+        "Giriş ortak klemensi olan 1M ucunu negatif (M) hattına bağlamayı unutup butonlara basıldığında giriş LED'lerinin hiç yanmamasına yol açmak.",
+        "Çıkış güç klemensleri (3L ve 3M) beslenmeden Q0.x çıkışından gerilim gelmesini beklemek.",
+        "Buton bağlantısını yanlışlıkla analog giriş (AI) klemensine yapmak."
+      ],
+      "realWorldExample": "Bir otomasyon panosunda PLC devreye alınırken henüz program yazılmadan önce tüm saha butonları ve sensörlerine tek tek basılarak PLC gövdesindeki I0.0–I1.5 LED'lerinin doğru adreslerde yandığı (I/O testi) kontrol edilir.",
+      "textDiagram": "  24V DC Transistör Çıkışlı PLC Bağlantısı (Temrin 2):\n  [24V DC Kaynak] -> (+ -> L+ içeri, - -> M içeri)\n  Giriş Tarafı : M (dışarı) -> 1M  |  L+ (dışarı) -> [S0]->I0.2, [S1]->I0.6, [S2]->I1.3\n  Çıkış Tarafı : L+ (dışarı) -> 3L, M (dışarı) -> 3M | Q0.2 -> [K1] -> 3M, Q0.7 -> [K2] -> 3M"
+    },
+    {
+      "heading": "PLC Ek Donanımları (Sinyal Board / Modüller) ve Haberleşme Protokolleri",
+      "coreIdea": "Dahili I/O sayısı yetersiz kaldığında PLC gövdesine sinyal board veya yanlara dijital/analog/haberleşme genişleme modülleri eklenir; PC–PLC bağlantısında en yaygın olarak Ethernet kablosuyla Profinet protokolü kullanılır.",
+      "detailedExplanation": "Otomasyon projesi büyüdüğünde veya sistemde analog sıcaklık/basınç ölçümü ya da ek dijital giriş-çıkış ihtiyacı doğduğunda yeni bir PLC almak yerine mevcut PLC'ye ek donanımlar takılır. Ek donanımlar üç grupta toplanır: (1) Sinyal Board (Signal Board — SB): Doğrudan CPU ön gövdesindeki özel yuvaya takılan ve panoda ekstra ray alanı kaplamadan az sayıda dijital/analog I/O ekleyen karttır. (2) Sinyal Modülleri (Signal Module — SM): CPU'nun sağ tarafına ray üzerinde bitiştirilerek çok sayıda dijital (DI/DQ) veya analog (AI/AQ) giriş-çıkış ekleyen genişleme modülleridir. (3) Haberleşme Modülleri (CM): CPU'nun sol tarafına veya uygun yuvasına takılarak ek haberleşme arayüzleri sunar.\n\nTemrin 3'te (PLC Analog Sinyal Board Montajı) montaj güvenliği esastır: İlk ve en kritik adım, CPU ve tüm PLC ekipmanlarının elektrik enerjisinden tamamen ayrıldığından emin olmaktır! Ardından üst ve alt terminal blok kapakları sökülür, CPU üstündeki yuvanın kapağı düz tornavidayla kaldırılır, analog sinyal board montaj alanına düzgünce bastırılarak oturtulur, terminal blokları geri takılır ve birleşim sağlamlığı elle kontrol edilir. PLC ile programlama bilgisayarı (PC), operatör paneli (HMI) veya invertörler arasında haberleşme için günümüzde en yaygın kullanılan protokol Ethernet tabanlı PROFINET protokolüdür ve fiziksel bağlantıda RJ-45 uçlu Ethernet (CAT 5 / CAT 6 / CAT 6A) kablosu kullanılır; bazı PLC sistemlerinde ayrıca seri RS-232 ve RS-485 kabloları da kullanılır.",
+      "bulletPoints": [
+        "Ek donanımlar: CPU gövdesine takılan Sinyal Board (SB), yanlara eklenen Sinyal Modülleri (SM: DI/DQ/AI/AQ) ve Haberleşme Modülleri (CM).",
+        "Sinyal Board (SB), pano rayında ek yer kaplamadan CPU ön yuvasından doğrudan dijital veya analog I/O ekler.",
+        "Herhangi bir sinyal board veya genişleme modülü takılmadan/sökülmeden önce PLC'nin elektrik beslemesi MUTLAKA kesilmelidir.",
+        "PC–PLC haberleşmesinde en yaygın endüstriyel protokol Ethernet tabanlı PROFINET'tir (RJ-45 uçlu CAT 5/6/6A kablo).",
+        "Bazı PLC modellerinde seri haberleşme için RS-232 ve RS-485 arayüzleri de kullanılır."
+      ],
+      "examTip": "Profinet protokolünün fiziksel kablo ve konnektörünü unutma: PROFINET = Ethernet üzerinden çalışır → RJ-45 jaklı CAT 5 / CAT 6 / CAT 6A kablosu!",
+      "commonMistakes": [
+        "PLC enerjiliyken (elektrik kesilmeden) CPU gövdesine sinyal board veya yan genişleme modülü takmaya çalışmak (CPU ve kart yanar).",
+        "Profinet haberleşmesinin yalnızca RS-232 seri kabloyla yapıldığını sanmak (Profinet Ethernet/RJ-45 tabanlıdır).",
+        "Ek modül seçerken üretici katalog uyumluluğuna ve CPU'nun desteklediği maksimum modül sayısına bakmamak."
+      ],
+      "realWorldExample": "Bir fabrikadaki S7-1200 PLC'nin dahili analog çıkışı yoksa, invertöre 0–10 V hız referansı göndermek için CPU ön kapağının altına tek kanallı bir Analog Output Sinyal Board (SB) takılır ve programlama CAT6 Ethernet (Profinet) kablosuyla yapılır.",
+      "textDiagram": "  Modüler PLC Genişleme Mimarisi:\n  [Haberleşme Modülü (CM)] == [ CPU (+ Ön Yuva: Sinyal Board SB) ] == [SM DI/DQ] == [SM AI/AQ]\n                                          |\n                              [RJ-45 CAT5/6 Ethernet (PROFINET)] <---> [PC / HMI / İnvertör]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "PLC (Programmable Logic Controller)",
+      "definition": "Girişlerine uygulanan buton ve sensör sinyallerini algılayarak yüklü yazılıma göre çıkışındaki alıcıları kontrol eden mikroişlemci tabanlı programlanabilir mantıksal kontrolcü."
+    },
+    {
+      "term": "Optokuplör (PLC Yalıtımı)",
+      "definition": "PLC giriş ve çıkış birimlerinde saha devreleri ile CPU arasında fiziksel bağlantı olmadan ışık yoluyla sinyal aktararak elektriksel yalıtım ve koruma sağlayan eleman."
+    },
+    {
+      "term": "Tarama Süresi (Scan Time)",
+      "definition": "RUN modundaki bir PLC'nin girişleri okuma, programı yürütme ve çıkışları güncelleme çevriminin bir turunu tamamlama süresi (tipik 0,1 ms – 20 ms)."
+    },
+    {
+      "term": "Röle Çıkışlı PLC",
+      "definition": "Çıkışında 2 A'e kadar AC/DC yükleri doğrudan sürebilen elektromekanik röle kontakları bulunan, ancak anahtarlama hızı düşük ve kontak aşınmalı PLC türü."
+    },
+    {
+      "term": "Transistör Çıkışlı PLC",
+      "definition": "Çıkışında yalnızca DC (0,5 A) yükleri çok yüksek hızda, sessiz ve aşınmasız anahtarlayabilen, kontaktörleri ara röle üzerinden süren PLC türü."
+    },
+    {
+      "term": "Sinyal Board (SB)",
+      "definition": "Panoda ek ray alanı kaplamadan doğrudan PLC CPU gövdesindeki ön yuvaya takılarak ilave dijital veya analog giriş-çıkış sağlayan ek kart."
+    },
+    {
+      "term": "PROFINET",
+      "definition": "PLC ile bilgisayar, HMI ve diğer endüstriyel cihazlar arasında RJ-45 uçlu Ethernet (CAT 5/6/6A) kablosu üzerinden hızlı veri aktarımı sağlayan endüstriyel haberleşme protokolü."
+    },
+    {
+      "term": "Selenoid Valf",
+      "definition": "PLC dijital çıkışlarından aldığı elektrik sinyaliyle hidrolik veya pnömatik akışkan yollarını açıp kapatan elektromanyetik çıkış elemanı."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "PLC donanımını oluşturan dört ana birim hangileridir?",
+      "back": "1) Giriş (Input) Birimi, 2) Merkezi İşlem Birimi (CPU), 3) Hafıza (Program + Veri Belleği) Birimi, 4) Çıkış (Output) Birimi."
+    },
+    {
+      "front": "PLC'lerin giriş ve çıkış birimlerinde neden optokuplör kullanılır?",
+      "back": "Saha devreleri ile CPU arasında elektriksel (galvanik) yalıtım sağlamak, 24 V ↔ 5 V gerilim dönüşümünü yapmak ve ani gerilim/akım arızalarının CPU'ya zarar vermesini önlemek için."
+    },
+    {
+      "front": "PLC tarama çevriminin (Scan Cycle) üç aşaması sırasıyla nelerdir?",
+      "back": "1) Giriş sinyallerini okuyup giriş hafızasına kaydetme, 2) Program belleğindeki komutları sırasıyla yürütme, 3) Sonuçları denetleyip çıkış birimine aktarma."
+    },
+    {
+      "front": "Röle çıkışlı ve Transistör çıkışlı PLC arasındaki akım, gerilim türü ve hız farkı nedir?",
+      "back": "Röle çıkışlı: 2 A AC/DC, yavaş, mekanik kontak aşınması var. Transistör çıkışlı: 0,5 A yalnızca DC, çok hızlı, aşınmasız ve kutba duyarlı."
+    },
+    {
+      "front": "Transistör çıkışlı bir PLC ile 220 V AC bobinli bir motor kontaktörü nasıl bağlanmalıdır?",
+      "back": "Doğrudan bağlanamaz! PLC transistör çıkışına 24 V DC bir ara röle bağlanır; kontaktör bobinine 220 V AC enerji bu ara rölenin kontakları üzerinden verilir."
+    },
+    {
+      "front": "PROFINET haberleşmesinde hangi kablo ve konnektör türü kullanılır?",
+      "back": "Ethernet tabanlıdır; RJ-45 jaklı CAT 5, CAT 6 veya CAT 6A Ethernet kablosu kullanılır."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "PLC'ler klasik kumanda devrelerine kıyasla ihtiyaç değişikliklerinde kablolamayı sökmek yerine yalnızca yazılımda değişiklik yapılmasını sağlar.",
+      "isTrue": true,
+      "explanation": "Doğru. Kontrol mantığı program belleğinde tutulduğu için donanım/kablo değişikliğine gerek kalmadan yazılım güncellenerek sistem yeni göreve uyarlanır."
+    },
+    {
+      "statement": "PLC dijital girişlerinde (DI) Lojik 1 seviyesi genellikle 12–30 V (standart 24 V DC), Lojik 0 seviyesi ise 0 V'tur.",
+      "isTrue": true,
+      "explanation": "Doğru. Tablo 7.1'e göre dijital girişler 0 V'u Lojik 0, 12–30 V (genellikle 24 V DC) aralığını Lojik 1 olarak algılar."
+    },
+    {
+      "statement": "Transistör çıkışlı bir PLC'nin çıkış uçlarına 220 V AC kontaktör bobini doğrudan bağlanabilir.",
+      "isTrue": false,
+      "explanation": "Yanlış. Transistör çıkışları yalnızca 0,5 A'e kadar DC devrelerde çalışır; 220 V AC kontaktörler mutlaka bir 24 V DC ara röle üzerinden sürülmelidir."
+    },
+    {
+      "statement": "PLC tarama süresi (scan time) modele göre genellikle 0,1 ms ile 20 ms arasında değişir.",
+      "isTrue": true,
+      "explanation": "Doğru. Giriş okuma, program yürütme ve çıkış güncelleme çevrimi milisaniyeler içinde periyodik olarak tekrarlanır."
+    },
+    {
+      "statement": "PLC'ye analog sinyal board veya genişleme modülü takılırken elektrik beslemesinin açık olması montajı hızlandırır.",
+      "isTrue": false,
+      "explanation": "Yanlış. Temrin 3'ün ilk kuralına göre herhangi bir ek modül/kart montajından önce CPU ve tüm PLC ekipmanlarının elektrik beslemesi mutlaka kesilmelidir."
+    },
+    {
+      "statement": "PROFINET, PLC ile bilgisayar arasında Ethernet (RJ-45 CAT 5/6/6A) kablosu üzerinden haberleşmeyi sağlayan endüstriyel bir protokoldür.",
+      "isTrue": true,
+      "explanation": "Doğru. Profinet günümüzde Ethernet altyapısıyla en yaygın kullanılan PLC haberleşme protokolüdür."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Girişlerine uygulanan sinyalleri algılayıp yazılım vasıtasıyla çıkışlarını kontrol eden mikroişlemci tabanlı cihazlara ____ denir.",
+      "answer": "PLC",
+      "acceptableAnswers": [
+        "PLC",
+        "Programlanabilir Mantıksal Kontrolcü",
+        "Programmable Logic Controller"
+      ],
+      "hint": "Üç harfli endüstriyel otomasyon kısaltması."
+    },
+    {
+      "prompt": "PLC giriş ve çıkış birimleri ile CPU arasında fiziksel bağlantı olmadan ışıkla elektriksel yalıtım sağlayan devre elemanına ____ denir.",
+      "answer": "optokuplör",
+      "acceptableAnswers": [
+        "optokuplör",
+        "optokuplörler",
+        "optoizolatör"
+      ],
+      "hint": "+24 V ile +5 V katları arasındaki optik yalıtım elemanı."
+    },
+    {
+      "prompt": "PLC'nin girişleri okuma, programı yürütme ve çıkışları güncelleme işlemlerini periyodik olarak tamamlama süresine ____ süresi denir.",
+      "answer": "tarama",
+      "acceptableAnswers": [
+        "tarama",
+        "tarama çevrimi",
+        "scan"
+      ],
+      "hint": "Genellikle 0,1 ms – 20 ms aralığındadır."
+    },
+    {
+      "prompt": "Sinyallerin çok sık değiştiği DC devrelerde yüksek anahtarlama hızı ve uzun ömür için ____ çıkışlı PLC tercih edilir.",
+      "answer": "transistör",
+      "acceptableAnswers": [
+        "transistör",
+        "transistörlü"
+      ],
+      "hint": "0,5 A DC akım kapasiteli ve mekanik kontaksız çıkış türü."
+    },
+    {
+      "prompt": "Hidrolik ve pnömatik devrelerin PLC çıkışıyla kumandasında kullanılan elektromanyetik çıkış elemanına ____ denir.",
+      "answer": "selenoid valf",
+      "acceptableAnswers": [
+        "selenoid valf",
+        "solenoid valf",
+        "valf"
+      ],
+      "hint": "Tablo 7.3'teki pnömatik/hidrolik yön kontrol elemanı."
+    },
+    {
+      "prompt": "PLC ile PC arasında RJ-45 jaklı Ethernet (CAT 5/6/6A) kablosu üzerinden haberleşme sağlayan en yaygın protokol ____ protokolüdür.",
+      "answer": "Profinet",
+      "acceptableAnswers": [
+        "Profinet",
+        "PROFINET"
+      ],
+      "hint": "Ethernet tabanlı endüstriyel otomasyon protokolü."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "CPU (Merkezi İşlem Birimi)",
+      "right": "Giriş verilerini okuyup programı yürüten ve birimler arası koordinasyonu sağlayan PLC beyni"
+    },
+    {
+      "left": "Optokuplör",
+      "right": "Giriş/çıkış saha sinyalleri ile 5 V CPU arasında optik elektriksel yalıtım sağlayan eleman"
+    },
+    {
+      "left": "Röle Çıkışlı PLC",
+      "right": "2 A'e kadar AC ve DC yükleri doğrudan sürebilen, düşük hızlı mekanik kontaklı çıkış"
+    },
+    {
+      "left": "Transistör Çıkışlı PLC",
+      "right": "0,5 A'e kadar yalnızca DC yükleri yüksek hızda ve aşınmasız süren yarı iletken çıkış"
+    },
+    {
+      "left": "Sinyal Board (SB)",
+      "right": "CPU ön gövdesine doğrudan takılarak ek yer kaplamadan I/O artıran kart"
+    },
+    {
+      "left": "Analog Giriş (AI)",
+      "right": "0–10 V veya 0–20 mA gibi zamanla sürekli değişen hassas ölçüm sinyallerinin bağlandığı giriş"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi PLC'nin klasik röleli kumanda devrelerine göre üstünlüklerinden biri DEĞİLDİR?",
+      "options": [
+        "Daha az yer kaplaması ve az bakım gerektirmesi",
+        "Çalışma senaryosu değiştiğinde kablo sökmeden yazılımla güncellenebilmesi",
+        "Her senaryo değişikliğinde tüm kontaktör ve kabloların yeniden sökülüp takılmasını gerektirmesi",
+        "Bilgisayarla ve SCADA sistemleriyle haberleşebilmesi"
+      ],
+      "correctIndex": 2,
+      "explanation": "PLC'nin en büyük avantajı ihtiyaçlar değiştiğinde fiziksel kablolamayı değiştirmeden yalnızca program yazılımını güncelleyebilmektir."
+    },
+    {
+      "question": "PLC giriş birimindeki optokuplör devresinin temel işlevi aşağıdakilerden hangisidir?",
+      "options": [
+        "Üç fazlı motoru doğrudan şebekeden beslemek",
+        "+24 V DC saha giriş sinyallerini CPU için +5 V'a dönüştürürken CPU'yu elektriksel olarak yalıtıp ani gerilim piklerinden korumak",
+        "PLC programını kalıcı olarak depolamak",
+        "Ethernet kablosunu RS-232'ye dönüştürmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Optokuplör girişteki +24 V sinyali ışık yoluyla +5 V CPU seviyesine iletir; arada doğrudan elektriksel bağlantı olmadığı için saha arızaları CPU'ya ulaşamaz."
+    },
+    {
+      "question": "Aşağıdaki elemanlardan hangisi PLC'nin ÇIKIŞ (Output) birimine bağlanan bir alıcı elemandır?",
+      "options": [
+        "Sınır anahtarı",
+        "Endüktif sensör",
+        "Selenoid valf",
+        "Start butonu"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sınır anahtarı, endüktif sensör ve Start butonu PLC'ye bilgi veren GİRİŞ (Input) elemanlarıdır; selenoid valf ise PLC'den komut alarak çalışan bir ÇIKIŞ (Output) elemanıdır."
+    },
+    {
+      "question": "Saniyede çok yüksek sıklıkta açılıp kapanan bir 24 V DC sinyal/valf kontrolü için hangi PLC çıkış türü seçilmelidir?",
+      "options": [
+        "Röleli çıkış",
+        "Transistörlü çıkış",
+        "Paket şalterli çıkış",
+        "Bimetal termik çıkış"
+      ],
+      "correctIndex": 1,
+      "explanation": "Transistör çıkışlı PLC'ler mekanik kontak içermediği için çok yüksek anahtarlama hızına sahiptir, aşınmaz ve sık değişen DC devreler için idealdir."
+    },
+    {
+      "question": "Transistör çıkışlı (0,5 A DC) bir PLC ile 220 V AC bobinli ileri-geri motor kontaktörleri (K1, K2) çalıştırılacaktır. Güvenli bağlantı nasıl yapılmalıdır?",
+      "options": [
+        "220 V AC kontaktör bobinleri doğrudan Q0.0 ve Q0.1 çıkışlarına bağlanır.",
+        "Q0.0 ve Q0.1 çıkışlarına 24 V DC ara röleler bağlanır; K1 ve K2 kontaktör bobinleri bu ara rölelerin kontakları üzerinden 220 V AC ile beslenir.",
+        "Kontaktör bobinleri PLC'nin I0.0 ve I0.1 dijital girişlerine bağlanır.",
+        "Kontaktörler çıkarılıp motor doğrudan Q0.0 çıkışına bağlanır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Transistör çıkışları yalnızca 0,5 A DC sürebilir; 220 V AC bobinli kontaktörleri doğrudan bağlamak çıkışı yakar. Araya 24 V DC röle konularak kontaktör bobinleri röle kontaklarıyla sürülmelidir."
+    },
+    {
+      "question": "RUN modundaki bir PLC'de bir tarama çevriminin doğru sıralaması aşağıdakilerden hangisidir?",
+      "options": [
+        "Çıkışları güncelle → Programı yürüt → Girişleri oku",
+        "Programı yürüt → Girişleri oku → Çıkışları güncelle",
+        "Girişleri oku ve giriş hafızasına yaz → Programı sırayla yürüt → Denetle ve çıkışları güncelle",
+        "Yalnızca çıkışları sürekli sıfırla"
+      ],
+      "correctIndex": 2,
+      "explanation": "PLC tarama çevrimi her döngüde: (1) Girişleri okuyup giriş hafızasına kaydetme, (2) Program komutlarını sırasıyla yürütme, (3) Denetleyip çıkış birimine aktarma sırasıyla çalışır."
+    },
+    {
+      "question": "Bir otomasyon sisteminde PLC'nin mevcut giriş-çıkış sayısının yetersiz kaldığı görülüyor. Panoda ek ray alanı da çok kısıtlı ise az sayıda ek analog/dijital uç kazandırmak için CPU gövdesine doğrudan takılan ek donanım hangisidir?",
+      "options": [
+        "Sinyal Board (SB)",
+        "Köprü doğrultmaç",
+        "Motor koruma şalteri",
+        "Kablo kanalı"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sinyal Board (SB) doğrudan PLC CPU ön gövdesindeki montaj yuvasına takılır ve panoda ilave DIN ray genişliği harcamadan dijital/analog I/O ekler."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "24 V DC transistör çıkışlı bir PLC'nin temel besleme ve buton/lamba bağlantısı (Temrin 2) işlem sırasını düzenleyiniz:",
+      "items": [
+        "24 V DC güç kaynağının (+) ucu içeri ok L+ klemensine, (−) ucu içeri ok M klemensine bağlanır.",
+        "Dışarı ok M ucu giriş ortak ucu 1M ile çıkış ortak ucu 3M'ye; dışarı ok L+ ucu çıkış besleme ucu 3L'ye köprülenir.",
+        "Start ve Stop butonlarının girişleri L+ ucuna, çıkışları ise ilgili dijital giriş adreslerine (I0.2, I0.6, I1.3) bağlanır.",
+        "24 V DC sinyal lambası veya ara röleler ilgili çıkış adresleri (Q0.2, Q0.7) ile 3M arasına bağlanır ve öğretmen kontrolünde enerji verilir."
+      ]
+    },
+    {
+      "prompt": "PLC CPU gövdesine Analog Sinyal Board montajı (Temrin 3) adımlarını güvenlik kurallarına göre sıraya koyunuz:",
+      "items": [
+        "CPU ve tüm PLC ekipmanlarının elektrik beslemesinden tamamen ayrıldığından emin olunur.",
+        "CPU üzerindeki üst ve alt terminal blok kapakları sökülerek yuva kapağı düz tornavidayla kaldırılır.",
+        "Analog sinyal board, CPU gövdesindeki montaj alanına düzgün biçimde bastırılarak yerine oturtulur.",
+        "Üst ve alt terminal blokları geri takılır ve birleşimin sağlamlığı elle kontrol edilir."
+      ]
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Yeni Bağlanan PLC'de Butonlara Basıldığında Hiçbir Giriş LED'inin Yanmaması",
+      "scenario": "Atölyede Temrin 2'yi kuran bir öğrenci, 24 V DC güç kaynağını PLC'nin L+ ve M besleme girişlerine doğru bağlıyor ve PLC'nin güç (POWER/RUN) LED'i yanıyor. Start (S1) ve Stop (S0) butonlarının birer ucunu L+ (+24 V) hattına, diğer uçlarını I0.2 ve I0.6 girişlerine bağlıyor. Ancak butonlara bastığında PLC üzerindeki I0.2 ve I0.6 giriş durum LED'lerinin hiç yanmadığını görüyor. Avometreyle ölçtüğünde I0.6 klemensine +24 V geldiği hâlde giriş ortak klemensi olan '1M' ucunun boşta bırakıldığı fark ediliyor.",
+      "question": "Giriş LED'lerinin yanmamasının nedeni nedir ve hangi bağlantı yapılmalıdır?",
+      "options": [
+        "Butonlara 24 V yerine 220 V AC verilmelidir.",
+        "Giriş katındaki optokuplör devrelerinin tamamlanabilmesi için giriş ortak ucu (1M), PLC'nin M (0 V / negatif) ucuna bağlanmalıdır.",
+        "1M ucu +24 V (L+) hattına bağlanmalıdır.",
+        "PLC bozulmuştur; yeni CPU takılmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Butonlar L+ (+24 V) hattından I0.x girişine gerilim gönderdiğinde, giriş optokuplör LED'inden akım geçebilmesi için devrenin 1M ortak ucu üzerinden M (0 V) hattına tamamlanması şarttır. 1M boşta kalırsa devre açık kalır ve hiçbir giriş algılanmaz."
+    },
+    {
+      "title": "Transistör Çıkışlı PLC'nin Q0.0 Çıkışının İlk Denemede Arızalanması",
+      "scenario": "Bir bakım teknisyeni, arızalanan eski röle çıkışlı PLC'nin yerine depodan aldığı transistör çıkışlı (24 V DC, 0,5 A) bir PLC takıyor. Eski bağlantıları hiç değiştirmeden 220 V AC bobinli motor kontaktörlerini doğrudan yeni PLC'nin Q0.0 ve Q0.1 çıkışlarına bağlıyor. Program çalıştırılıp Q0.0 aktif olduğu anda PLC çıkış katından duman çıkıyor ve çıkış kalıcı olarak arızalanıyor.",
+      "question": "Bu arızanın sebebi nedir ve transistör çıkışlı PLC ile 220 V AC kontaktör nasıl sürülmelidir?",
+      "options": [
+        "Transistör çıkışlı PLC yalnızca 0,5 A'e kadar 24 V DC yük sürebilir; 220 V AC kontaktör bobini doğrudan bağlandığı için çıkış transistörü yanmıştır. Çıkışa 24 V DC ara röle bağlanıp kontaktör bu rölenin kontağıyla sürülmelidir.",
+        "PLC'nin tarama süresi çok kısadır; tarama süresi 20 ms'ye çıkarılmalıdır.",
+        "Ethernet (Profinet) kablosu takılı olmadığı için çıkış yanmıştır.",
+        "Kontaktör bobinine seri bir kapasitif sensör bağlanmalıdır."
+      ],
+      "correctIndex": 0,
+      "explanation": "Röle çıkışlı PLC 2 A'e kadar 220 V AC bobini doğrudan sürebilirken, transistör çıkışlı PLC yalnızca 0,5 A DC sürer. 220 V AC doğrudan bağlandığında çıkış yarı iletkeni anında yanar; mutlaka 24 V DC ara röle kullanılmalıdır."
+    }
+  ]
+}

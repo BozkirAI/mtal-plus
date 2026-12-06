@@ -1,0 +1,379 @@
+{
+  "id": "11-elektrik-elektronik-pano-atolyesi-u10",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Pano Atölyesi",
+  "subjectSlug": "pano-atolyesi",
+  "unitNumber": 10,
+  "title": "Pano Testleri",
+  "estimatedMinutes": 25,
+  "sourceBook": {
+    "title": "Pano Atölyesi 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/PANO ATÖLYESİ-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "237-244",
+    "chapter": "10. Öğrenme Birimi: Pano Testleri"
+  },
+  "summaryCards": [
+    {
+      "heading": "İzolasyon Testinin Amacı, İzolasyon Test Cihazı (Meger) ve VDE Sınır Hesabı",
+      "coreIdea": "İzolasyon testi enerjisiz panoda faz, nötr ve toprak arası yalıtkanlık direncini 500–5000 V yüksek DC test gerilimi üreten meger ile ölçer; VDE standardına göre arıza akımı `0,001 A`'i geçmemeli (`R = U / 0,001`, 220 V'ta ≥220 kΩ, 400 V'ta ≥400 kΩ).",
+      "detailedExplanation": "Montajı tamamlanan bir elektrik panosuna enerji vermeden önce gerilimli kısımlarla gerilimsiz kısımlar (gövde) arasında ve faz, nötr, toprak hatları arasında istenmeyen temas veya yalıtım zayıflığı bulunmadığını doğrulamak için **izolasyon (yalıtkanlık) testi** yapılır. Pano enerji altında değilken ölçülen bu dirence **yalıtkanlık (izolasyon) direnci** denir. Normal bir multimetre (ohmmetre) yalnızca birkaç voltluk pil gerilimi kullandığı için yüksek işletme geriliminde ortaya çıkabilecek yalıtım zayıflıklarını yakalayamaz; bu nedenle topraklama ve yalıtkanlık direnci ölçümünde **izolasyon test cihazı (meger)** kullanılır. Eski analog megerler kolla çevrilen manyetolu DC jeneratörle çalışırken, modern dijital izolasyon test cihazları pil gerilimini elektronik devreyle yükseltip **`500 V` ile `5.000 V`** arasında yüksek DC ölçme gerilimi üretir (bu yüksek gerilim nedeniyle ölçüm sırasında iş eldiveni giyilmeli ve canlı uçlara kesinlikle dokunulmamalıdır). **VDE Standardı Minimum Yalıtkanlık Direnci Hesabı**: İki iletken yalıtımı arasındaki izin verilen maksimum arıza (sızıntı) akımı **`I = 0,001 A` (1 mA)** olarak kabul edilir; Ohm Kanunu ile **`R_min = U / 0,001`** (`1.000 Ω / V`) bulunur: (1) `220 V` çalışma gerilimli devrede `R_min = 220 / 0,001 = 220.000 Ω = 220 kΩ` (`≥ 220 kΩ` uygun). (2) `400 V` üç fazlı panoda `R_min = 400 / 0,001 = 400.000 Ω = 400 kΩ` (`≥ 400 kΩ` uygun; daha düşük direnç izolasyonun kötü olduğunu gösterir).",
+      "bulletPoints": [
+        "İzolasyon testi KESİNLİKLE **enerjisiz panoda** yapılır; enerji varken meger bağlanmaz!",
+        "İzolasyon test cihazı (meger), ohmmetreden farklı olarak **`500 V – 5.000 V`** yüksek DC test gerilimiyle hassas ölçüm yapar.",
+        "VDE standardı kuralı: Sızıntı akımı `0,001 A`'i geçmemelidir → **`R_min = U / 0,001`** (her 1 Volt için en az 1 kΩ).",
+        "Örnek sınırlar: `220 V` tesisatta **`≥ 220 kΩ`**, `400 V` üç fazlı panoda **`≥ 400 kΩ`** (pratikte MΩ seviyesinde olması idealdir).",
+        "Meger ölçümü sırasında cihaz yüksek voltaj ürettiğinden yalıtkan eldiven giyilir ve test uçlarına/baralara dokunulmaz."
+      ],
+      "examTip": "İzolasyon testinin kesinlikle **enerji verilmeden önce** yapıldığını, megerin 500–5000 V yüksek test gerilimi kullandığını ve VDE hesabını (`R = U / 0,001`: 220 V → `≥ 220 kΩ`, 400 V → `≥ 400 kΩ`) mutlaka ezberle!",
+      "commonMistakes": [
+        "Panoya enerji verdikten sonra izolasyon test cihazıyla (meger) yalıtkanlık direnci ölçmeye çalışmak (hem cihazı patlatır hem hayati elektrik çarpması riski oluşturur!).",
+        "220 V panoda `22 kΩ` veya `220 Ω` değerini 'yeterli izolasyon' sanmak (en az `220 kΩ` = `220.000 Ω` olmalıdır)."
+      ],
+      "realWorldExample": "400 V'luk yeni bir dağıtım panosunda dijital meger 500 V kademesine alınıp L1–PE arası ölçüldüğünde ekranda `180 MΩ` (`180.000 kΩ >> 400 kΩ`) okunarak izolasyonun mükemmel olduğu belgelenir."
+    },
+    {
+      "heading": "İzolasyon Testi Öncesi Kontroller ve 4 Aşamalı Yalıtkanlık Ölçüm Sırası",
+      "coreIdea": "İzolasyon testinden önce gözle muayene, gevşek vida kontrolü, gövde/kapak toprak sürekliliği ve AVOmetre ile fazlar arası kısa devre testi yapılır; ardından meger ile faz–faz, faz–nötr, faz–toprak ve nötr–toprak dirençleri ölçülüp kaydedilir.",
+      "detailedExplanation": "Sağlıklı ve hasarsız bir izolasyon testi için iki aşamalı disiplinli bir hazırlık ve ölçüm protokolü uygulanır: **(A) İzolasyon Testi Öncesi Yapılacak İşlemler**: (1) Pano içi tüm bağlantılar gözle kontrol edilir; gevşek kablo klemensleri ve bara cıvataları sıkılır. (2) Panonun kesinlikle **enerjisiz** olduğu doğrulanır. (3) **AVOmetre (Multimetre)** buzzer/ohm kademesinde pano gövdesi ile kapak arasındaki topraklama sürekliliği, şalter/sigorta sağlamlıkları ve **L1–L2–L3 fazları arası kısa devre** kontrolü yapılır (büyük kısa devre varsa önce o giderilir; ayrıca panoda PLC, elektronik röle veya parafudr gibi hassas yarı iletken cihazlar varsa yüksek meger geriliminden zarar görmemeleri için test öncesi ayrılır). **(B) İzolasyon Testinin 4 Temel Ölçüm Noktası**: Problar megerin izolasyon uçlarına takılır, test gerilimi pano çalışma gerilimine (ör. `500 V` kademesi) ayarlanır ve her ölçümde `TEST` butonuna basılarak şu dört grubun dirençleri ölçülüp kayıt altına alınır: (1) **Fazlar arası (`L1–L2`, `L2–L3`, `L1–L3`)** pano giriş ve çıkış yalıtkanlık direnci, (2) **Fazlar ile Nötr (`L1–N`, `L2–N`, `L3–N`)** arası yalıtkanlık direnci, (3) **Fazlar ile Toprak Barası (`L1–PE`, `L2–PE`, `L3–PE`)** arası yalıtkanlık direnci, (4) **Nötr Barası ile Toprak Barası (`N–PE`)** arası yalıtkanlık direnci. Kaydedilen tüm değerler VDE sınır değeriyle (`≥ 400 kΩ`) karşılaştırılarak panonun izolasyon onayı verilir.",
+      "bulletPoints": [
+        "Test öncesi sırası: Gözle kontrol ve vida sıkma → enerjisizlik doğrulama → AVOmetre ile gövde/kapak toprak sürekliliği, eleman sağlamlığı ve kısa devre testi.",
+        "Megerle ölçülen 4 zorunlu grup: 1) `L1–L2–L3` fazlar arası, 2) Fazlar–Nötr, 3) Fazlar–Toprak, 4) Nötr–Toprak.",
+        "Ölçümler pano girişinde olduğu kadar eleman çıkış klemenslerinde de tekrarlanır.",
+        "Tüm ölçülen yalıtkanlık direnci değerleri yazılı olarak kaydedilip standart sınırla kıyaslanır.",
+        "Kısa devre ve kopukluk (süreklilik) testleri yüksek gerilimli megerle değil, önce **AVOmetre (buzzer/ohm)** ile yapılır."
+      ],
+      "examTip": "İzolasyon testinden önce fazlar arası kısa devre kontrolünün **AVOmetre** ile yapıldığını ve megerle ölçülen **4 çifti** (Faz–Faz, Faz–Nötr, Faz–Toprak, Nötr–Toprak) sırasıyla bil.",
+      "commonMistakes": [
+        "Sadece fazlar arasını (`L1–L2–L3`) ölçüp faz–toprak (`L–PE`) ve nötr–toprak (`N–PE`) yalıtkanlık direncini ölçmeden panoya enerji vermek (gövdeye kaçak veya nötr-toprak birleşmesi gözden kaçar).",
+        "AVOmetre kısa devre testini yaparken panodaki şalter ve sigortaların açık (OFF) konumda kalması yüzünden alt taraftaki kısa devreyi görememek."
+      ],
+      "realWorldExample": "Bir dağıtım panosunun `N–PE` arası meger testinde direncin `0,2 Ω` çıkması üzerine teknisyen nötr barasından çıkan bir kablonun kapağın keskin kenarına sürtüp sac gövdeye temas ettiğini enerji vermeden yakalayarak kaçak akım rölesinin sürekli atmasını önler.",
+      "textDiagram": "ENERJİSİZ PANO TEST AKIŞI (AVOMETRE + MEGER)\n  [1. Gözle Kontrol] --> [2. Enerjisizlik] --> [3. AVOmetre (Buzzer/Ohm)]\n   (Sıkılık, Baralar)     (Şebeke Kapalı)       (Faz-Faz Kısa Devre + Toprak Sürekliliği)\n                                                            |\n                                                            v\n                         [4. Meger (500V DC) 4'lü İzolasyon Ölçümü (>= 400 kΩ)]\n                          (a) L1-L2-L3  |  (b) L-N  |  (c) L-PE  |  (d) N-PE"
+    },
+    {
+      "heading": "Kablo Renkleri, Numaralandırma Kontrolü ve Fazlar Arası Kısa Devre Önlemleri",
+      "coreIdea": "İzolasyon testi sonrasında tüm kablo renklerinin TSE/IEC standardına (`L1` kahverengi, `L2` siyah, `L3` gri, `N` mavi, `PE` sarı-yeşil) ve numaralandırmaya uygunluğu denetlenir; kısa devreyi önleyen montaj kuralları doğrulanır.",
+      "detailedExplanation": "Pano izolasyon testi onaylandıktan sonra, enerji verme aşamasına geçmeden hemen önce **TSE/IEC standart uyumluluk ve kablo düzeni denetimi** gerçekleştirilir. Bu kontrol panonun yıllar boyunca güvenle bakım görebilmesi için zorunludur: (1) **Kablo Renk Standardı (TSE/IEC)**: Panodaki tüm faz, nötr ve toprak iletkenleri standart renklerde olmalıdır — **`L1` fazı = Kahverengi**, **`L2` fazı = Siyah**, **`L3` fazı = Gri**, **Nötr (`N`) = Mavi**, **Toprak (`PE`) = Sarı–Yeşil**. Ana besleme bakır baralarının da faz isimleriyle (`L1–L2–L3–N–PE`) etiketli veya standart renklerde boyalı/bantlı olduğu doğrulanır. (2) **Kablo Numaralandırma ve Etiketleme**: Tüm cihaz besleme uçlarının ve klemenslerin proje numaralarıyla birebir eşleştiği kontrol edilir. (3) **Fazlar Arası Kısa Devreyi Önleyen Montaj Kuralları**: Fazlar arasında kısa devre oluşması yüksek kısa devre akımlarına, şalter/sigorta patlamasına, kablo yanmasına ve pano yangınına yol açar. Kısa devreyi önlemek için: Kablo izolasyonu klemens derinliğinden fazla soyulmamalı (açıkta çıplak bakır kalmamalı), çok telli NYAF kablo uçlarında saçaklanıp yan klemense değmeyi önleyen **kablo yüksüğü/pabuç** kullanılmalı, kablo kanalları aşırı sıkıştırılmamalı ve faz baraları arası mesafe en az `50 mm` korunmalıdır.",
+      "bulletPoints": [
+        "TSE/IEC renk denetimi: `L1` kahverengi, `L2` siyah, `L3` gri, **`N` mavi**, `PE` sarı–yeşil.",
+        "Ana baraların faz isimleriyle etiketli veya standart renklere boyalı olduğu doğrulanır.",
+        "Fazlar arası kısa devrenin en sık sebepleri: Fazla soyulmuş çıplak kablo ucu, yüksüksüz saçaklanmış çok telli tel, ezilmiş kablo izolasyonu ve hatalı şema bağlantısı.",
+        "AVOmetre buzzer kademesiyle hem giriş hem eleman çıkış klemenslerinde `L1–L2`, `L2–L3`, `L1–L3` kısa devre ölçümü tekrarlanır.",
+        "Kablo etiketlerinin proje şemasıyla uyumlu olması sahadaki arıza müdahale süresini dakikalara indirir."
+      ],
+      "examTip": "TSE/IEC kablo renk standardında **nötr kablosunun mavi**, **toprağın sarı–yeşil** olduğunu ve çok telli NYAF kabloda yüksük kullanılmamasının komşu klemense saçaklanarak fazlar arası kısa devre yaratacağını unutma.",
+      "commonMistakes": [
+        "Çok telli NYAF kabloyu yüksük takmadan doğrudan sigorta klemensine sıkıştırmak (dışarı taşan tek bir bakır kıl yandaki faz klemensine değerek şiddetli kısa devre çıkarır).",
+        "Enerji vermeden önce bara üzerindeki unutulmuş vida, pul veya kesilmiş kablo kırıntılarını temizlememek."
+      ],
+      "realWorldExample": "Enerji öncesi yapılan AVOmetre kısa devre kontrolünde `L2` ile `L3` arasında buzzer ötmesi üzerine yapılan incelemede, 3 fazlı kolon sigortasının üst klemensinde yüksüksüz sıkılmış bir kablonun tek bir ince bakır telinin yan klemense temas ettiği fark edilip anında düzeltilir."
+    },
+    {
+      "heading": "Panoya Enerji Verme, Faz–Faz / Faz–Nötr Gerilim Ölçümleri ve Tam Yük Isınma Testi",
+      "coreIdea": "Tüm enerjisiz testler geçildikten sonra şebeke kapalıyken pano giriş bağlantıları yapılır, ardından enerji verilerek faz–faz (~380–400 V) ve faz–nötr (~220–230 V) gerilim dengesi ile tam yükte ısınma testi doğrulanır.",
+      "detailedExplanation": "İzolasyon, kısa devre ve renk/numara kontrollerinden başarıyla geçen pano, **enerjili çalışma testlerine** alınır. Elektrik çarpması riski bulunduğu için bu aşamada yalıtkan iş eldiveni giyilir ve yalnız çalışılmaz (atölyede öğretmen gözetiminde): (1) **Bağlantı Sırası**: Şebeke enerjisi tamamen kesikken faz sırasına dikkat edilerek pano ana giriş şalterine `L1–L2–L3` fazları, nötr barasına `N`, topraklama barasına `PE` bağlanır. (2) **Kademeli Enerjilendirme**: Önce ana şalter, ardından kaçak akım koruma rölesi (KAR — önündeki `TEST` butonuyla açma yaptığı da denenir) ve sırayla kolon sigortaları `ON` konumuna alınır; anormal ses, koku veya kıvılcım gözlenir. (3) **Gerilim Ölçümleri (AVOmetre AC Volt Kademesi)**: Pano girişinde ve tüm çıkış klemenslerinde sırasıyla **fazlar arası gerilimler (`L1–L2`, `L2–L3`, `L1–L3`)** ölçülür ve üçünün de birbirine eşit (~`380–400 VAC`) olduğu doğrulanır. Ardından **faz–nötr gerilimleri (`L1–N`, `L2–N`, `L3–N`)** ölçülür ve üçünün de birbirine eşit (~`220–230 VAC`) olduğu teyit edilir (bir faz–nötr gerilimi 0 V veya anormal ise sigorta/şalter kontağı veya nötr kopukluğu vardır!). (4) **Tesisata Bağlantı ve Tam Yük Isınma Testi**: Pano besleyeceği tesisata bağlandıktan sonra faz–faz ve faz–nötr ölçümleri tekrarlanır; son olarak pano **tam yükte** çalıştırılarak tüm şalt elemanlarının, baraların ve kabloların anormal biçimde ısınıp ısınmadığı (tercihen termal kamera ile) kontrol edilir.",
+      "bulletPoints": [
+        "Enerji bağlantısı mutlaka şebeke kapalıyken yapılır: Fazlar ana şaltere, `N` nötr barasına, `PE` topraklama barasına.",
+        "Kademeli açma: Ana şalter (TMŞ) → KAR (Test butonu denemesi) → Kolon sigortaları.",
+        "Gerilim dengesi kontrolü: Giriş ve çıkışta `L1–L2 = L2–L3 = L1–L3` (~380–400 V) ve `L1–N = L2–N = L3–N` (~220–230 V) eşit olmalıdır.",
+        "Pano tesise bağlanıp **tam yükte** çalıştırıldığında kablo, klemens, bara ve şalt elemanlarının ısınma durumu mutlaka denetlenir.",
+        "Enerjili ölçüm yaparken AVOmetre mutlaka **AC Volt (750/1000 V)** kademesinde olmalı ve yalıtkan problarla güvenlik mesafesi korunmalıdır."
+      ],
+      "examTip": "Enerji verilen panoda iki temel gerilim ölçümünü (fazlar arası ~380–400 V eşitliği ve faz–nötr ~220–230 V eşitliği) ile pano devreye alındıktan sonraki **tam yük ısınma kontrolünü** mutlaka bil!",
+      "commonMistakes": [
+        "AVOmetre probları amper (`A`) veya ohm (`Ω`) kademesinde unutulmuş hâlde enerjili 380 V panoya dokundurmak (ölçü aleti patlar ve ark yanığı oluşturur; enerji öncesi kademe mutlaka ACV kontrol edilmelidir!).",
+        "Panoyu yalnızca boşta (yüksüz) 1 dakika çalıştırıp teslim etmek (gevşek klemens ve yetersiz kablo kesiti ancak tam yükte ısınma testinde ortaya çıkar)."
+      ],
+      "realWorldExample": "Enerjili testte pano girişinde `L1–L2 = 398 V`, `L2–L3 = 399 V`, `L1–L3 = 398 V` ve `L1–N = L2–N = L3–N = 230 V` ölçülüp 2 saatlik tam yük çalışmasında termal kamerayla tüm bağlantıların `45 °C` altında kaldığı doğrulanarak pano teslim edilir."
+    },
+    {
+      "heading": "Pano Testlerinde İş Sağlığı ve Güvenliği (İSG) ve Test Kayıtlarının Değerlendirilmesi",
+      "coreIdea": "Yüksek gerilimli meger (500–5000 V) ve enerjili 400 V pano testleri ciddi elektrik çarpması ve ark riski taşır; KKD kullanımı, kilitleme-etiketleme (LOTO), uygun ölçü aleti kategoresi (CAT III/IV) ve yazılı test raporu zorunludur.",
+      "detailedExplanation": "Pano testleri, imalat sürecinin elektrik tehlikesinin en yüksek olduğu son evresidir. Hem 500–5000 V DC üreten meger hem de 400 VAC şebeke gerilimi hayati risk barındırır. Bu nedenle test alanında şu İSG kuralları tavizsiz uygulanır: (1) **Kişisel Koruyucu Donanım (KKD)**: İzoleli elektrikçi eldiveni, koruyucu iş gözlüğü, yalıtkan tabanlı iş ayakkabısı ve pano önünde **yalıtkan izolasyon halısı** bulunmalıdır. (2) **Enerjisiz Çalışma ve Kilitleme**: İzolasyon ve kısa devre testlerinden önce şebeke kesicisi `OFF` yapılıp kilitlenir, enerjisizlik kontrol edilir ve meger testinden sonra kablo/kondansatörlerde biriken yüksek gerilimli kapasitif şarjın boşaldığından emin olunur (dijital megerler otomatik deşarj yapar). (3) **Ölçü Aleti Güvenliği**: Dağıtım panolarında kullanılan AVOmetre ve meger probları koruyucu parmak siperli, yalıtımı çatlamamış ve pano ölçüm sınıfına (**CAT III / CAT IV**) uygun olmalıdır. (4) **Test Raporu ve Kabul**: Yapılan tüm testlerin sonuçları (gözle kontrol, kısa devre, faz–faz / faz–nötr / faz–toprak / nötr–toprak meger MΩ değerleri, giriş-çıkış faz–faz ve faz–nötr voltajları, KAR açma testi ve tam yük sıcaklık değerleri) tarih ve testi yapan yetkili imzasıyla **Pano Test Raporuna** işlenip arşivlenir; standart sınırların altında kalan tek bir ölçüm bile (ör. `< 400 kΩ` yalıtkanlık direnci) giderilmeden panoya kesinlikle kabul onayı verilmez.",
+      "bulletPoints": [
+        "KKD: Yalıtkan eldiven, koruyucu gözlük, yalıtkan ayakkabı ve pano önünde **izolasyon halısı** zorunludur.",
+        "Meger testi sonrasında büyük kablo ve panolarda kapasitif şarj birikebileceğinden deşarj tamamlanmadan çıplak uçlara dokunulmaz.",
+        "Panoda kullanılan ölçü aleti ve problar sağlam yalıtımlı ve **CAT III / CAT IV** güvenlik kategorisinde olmalıdır.",
+        "Test sonuçları (meger kΩ/MΩ değerleri, voltajlar, KAR testi, ısınma) yazılı rapora kaydedilip arşivlenir.",
+        "Tek bir izolasyon ölçümü bile VDE sınırının (`R = U / 0,001`) altında çıkarsa arıza bulunup giderilmeden panoya asla enerji verilmez."
+      ],
+      "examTip": "Megerin de 500–5000 V tehlikeli gerilim ürettiğini, test sırasında eldiven/gözlük ve izolasyon halısı gerektiğini ve standart altı dirençte panoya kesinlikle enerji verilmeyeceğini aklında tut.",
+      "commonMistakes": [
+        "Megerin pilli bir el aleti olduğunu görüp zararsız sanmak (500–5000 V çıkış gerilimi ciddi elektrik çarpmasına neden olabilir!).",
+        "Ölçülen yalıtkanlık dirençlerini kaydetmeden 'ölçtüm, iyidir' diyerek panoyu raporsuz teslim etmek."
+      ],
+      "realWorldExample": "Bir pano üretim firmasında kalite kontrol mühendisi her çıkan panonun 4'lü meger değerlerini, 300 mA KAR açma süresini ve faz–faz/faz–nötr gerilimlerini seri numaralı Test Raporuna kaydedip müşteriye teslim dosyasıyla birlikte sunar."
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "İzolasyon (Yalıtkanlık) Direnci",
+      "definition": "Pano enerji altında değilken faz, nötr, toprak ve gövde uçları arasında izolasyon test cihazıyla ölçülen yalıtım direncidir."
+    },
+    {
+      "term": "İzolasyon Test Cihazı (Meger)",
+      "definition": "500 V ile 5.000 V arasında yüksek DC ölçme gerilimi üreterek yalıtkanlık direncini ve topraklama direncini hassasça ölçen ölçü aletidir."
+    },
+    {
+      "term": "VDE İzolasyon Sınırı",
+      "definition": "İki iletken yalıtımı arasındaki arıza akımının `0,001 A`'i geçmemesi esasına dayanan `R = U / 0,001` (220 V'ta ≥220 kΩ, 400 V'ta ≥400 kΩ) minimum direnç kuralıdır."
+    },
+    {
+      "term": "Kısa Devre Testi (Buzzer)",
+      "definition": "Panoya enerji verilmeden önce AVOmetre ile `L1–L2–L3` fazları ve eleman çıkışları arasında istenmeyen doğrudan temas olup olmadığını belirleyen testtir."
+    },
+    {
+      "term": "Faz–Faz Gerilimi",
+      "definition": "Üç fazlı enerjili panoda `L1–L2`, `L2–L3` ve `L1–L3` uçları arasında ölçülen ve birbirine eşit (~380–400 VAC) olması gereken hat gerilimidir."
+    },
+    {
+      "term": "Faz–Nötr Gerilimi",
+      "definition": "Enerjili panoda her faz ile nötr barası (`L1–N`, `L2–N`, `L3–N`) arasında ölçülen ve birbirine eşit (~220–230 VAC) olması gereken faz gerilimidir."
+    },
+    {
+      "term": "Tam Yük Isınma Testi",
+      "definition": "Panonun devreye alınıp nominal tam yük altında çalıştırılarak baralar, kablolar ve şalt elemanlarında anormal ısınma olup olmadığının kontrol edilmesidir."
+    },
+    {
+      "term": "İzolasyon Halısı",
+      "definition": "Elektrik panolarının önüne serilerek enerjili çalışma ve test sırasında operatörü topraktan yalıtan yüksek gerilime dayanıklı kauçuk paspastır."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Panolarda yalıtkanlık (izolasyon) direnci hangi ölçü aletiyle ve pano hangi durumdayken (enerjili / enerjisiz) ölçülür?",
+      "back": "**İzolasyon test cihazı (meger)** ile ve pano kesinlikle **ENERJİSİZ** iken ölçülür."
+    },
+    {
+      "front": "Dijital izolasyon test cihazları ölçüm yaparken hangi gerilim aralığında test gerilimi üretir?",
+      "back": "**`500 V` ile `5.000 V`** arasında yüksek DC ölçme gerilimi üretir."
+    },
+    {
+      "front": "VDE standardına göre `220 V` ve `400 V` çalışma gerilimli panolarda minimum kabul edilebilir yalıtkanlık direnci kaç kΩ'dur?",
+      "back": "`R = U / 0,001`: `220 V` için **`≥ 220 kΩ`**, `400 V` için **`≥ 400 kΩ`**."
+    },
+    {
+      "front": "İzolasyon testinden önce fazlar arası kısa devre kontrolü hangi ölçü aletiyle yapılır?",
+      "back": "**AVOmetre (Multimetre)** ile kısa devre / kopukluk (buzzer) kademesinde yapılır."
+    },
+    {
+      "front": "Meger ile pano izolasyon testinde hangi 4 uç grubu arasında ölçüm yapılır?",
+      "back": "1) Fazlar arası (`L1–L2–L3`), 2) Fazlar ile Nötr (`L–N`), 3) Fazlar ile Toprak (`L–PE`), 4) Nötr ile Toprak (`N–PE`)."
+    },
+    {
+      "front": "TSE/IEC standardına göre panodaki faz, nötr ve toprak kablolarının renkleri nelerdir?",
+      "back": "`L1` kahverengi, `L2` siyah, `L3` gri, **`N` mavi**, `PE` sarı–yeşil."
+    },
+    {
+      "front": "Panoya enerji verildikten sonra çalışma testlerinde hangi ölçümler ve kontroller yapılır?",
+      "back": "Giriş ve çıkışta fazlar arası gerilimlerin (~380–400 V) eşitliği, faz–nötr gerilimlerinin (~220–230 V) eşitliği ölçülür; tesisata bağlanınca tam yükte eleman/kablo ısınması kontrol edilir."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Panoya enerji verildikten sonra faz, nötr ve toprak uçları arasında izolasyon test cihazıyla yalıtkanlık direnci ölçülür.",
+      "isTrue": false,
+      "explanation": "Yanlış. İzolasyon (yalıtkanlık) testi KESİNLİKLE panoya enerji verilmeden önce, pano enerjisiz iken yapılır."
+    },
+    {
+      "statement": "İzolasyon test cihazları (meger), normal ohmmetrelere göre çok daha büyük bir ölçme gerilimi (500–5000 V) kullanır.",
+      "isTrue": true,
+      "explanation": "Doğru. Yüksek DC ölçme gerilimi sayesinde yalıtımdaki zayıflıklar çok daha hassas biçimde tespit edilir."
+    },
+    {
+      "statement": "400 V çalışma gerilimli bir elektrik panosunda VDE standardına göre yalıtkanlık direnci en az 400 kΩ olmalıdır.",
+      "isTrue": true,
+      "explanation": "Doğru. `R = U / 0,001 = 400 / 0,001 = 400.000 Ω = 400 kΩ` ve üzeri değerler izolasyonun uygun olduğunu gösterir."
+    },
+    {
+      "statement": "İzolasyon testinde yalnızca L1–L2–L3 fazları arasını ölçmek yeterlidir; nötr–toprak arasını ölçmeye gerek yoktur.",
+      "isTrue": false,
+      "explanation": "Yanlış. Faz–faz, faz–nötr, faz–toprak ve nötr–toprak olmak üzere dört grubun tamamı ölçülüp kaydedilmelidir."
+    },
+    {
+      "statement": "Pano içi kablo renk standardına göre nötr iletkeni mavi, koruma topraklaması ise sarı–yeşil renkli olmalıdır.",
+      "isTrue": true,
+      "explanation": "Doğru. TSE/IEC standardına göre `L1` kahverengi, `L2` siyah, `L3` gri, `N` mavi ve `PE` sarı–yeşildir."
+    },
+    {
+      "statement": "Panoya enerji verilip gerilimler doğrulandıktan sonra tesisata bağlanarak tam yükte ısınma kontrolü yapılmalıdır.",
+      "isTrue": true,
+      "explanation": "Doğru. Tam yükte çalışma testi kablo kesitlerinin ve klemens bağlantılarının ısınmadan çalıştığını kanıtlar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Panolarda topraklama ve yalıtkanlık direncini 500–5000 V yüksek DC gerilimle ölçen cihaza izolasyon test cihazı veya ____ denir.",
+      "answer": "meger",
+      "acceptableAnswers": ["meger", "Meger", "megger", "Megger"],
+      "hint": "Yalıtkanlık ölçer cihazın sektörde yaygın kısa adı.",
+      "explanation": "Meger (izolasyon test cihazı), yüksek test gerilimi uygulayarak yalıtkanlık direncini kΩ/MΩ düzeyinde ölçer."
+    },
+    {
+      "prompt": "Panolarda kullanılan TSE/IEC kablo renk standardına göre nötr kablosu ____ renginde olmalıdır.",
+      "answer": "mavi",
+      "acceptableAnswers": ["mavi", "Mavi"],
+      "hint": "L1 kahverengi, L2 siyah, L3 gri, PE sarı-yeşil ise N hangi renktir?",
+      "explanation": "TSE/IEC normuna göre nötr iletkeni daima mavi renktedir."
+    },
+    {
+      "prompt": "İzolasyon testinden önce fazlar arası kısa devre ve eleman sağlamlık kontrolü ____ (multimetre) ölçü aletiyle yapılır.",
+      "answer": "AVOmetre",
+      "acceptableAnswers": ["AVOmetre", "avometre", "Avometre", "multimetre"],
+      "hint": "Amper, Volt ve Ohm ölçen çok amaçlı ölçü aleti.",
+      "explanation": "AVOmetre buzzer/ohm kademesiyle izolasyon testi öncesi kısa devre ve toprak sürekliliği denetlenir."
+    },
+    {
+      "prompt": "VDE standardına göre iki iletken izolasyonu arasındaki arıza akımı ____ amperi (1 mA) geçmemelidir.",
+      "answer": "0,001",
+      "acceptableAnswers": ["0,001", "0.001"],
+      "hint": "1 miliamperin amper cinsinden ondalık yazılışı.",
+      "explanation": "`R = U / 0,001` formülüyle 220 V için 220 kΩ, 400 V için 400 kΩ minimum yalıtkanlık sınırı elde edilir."
+    },
+    {
+      "prompt": "Panoya enerji verildikten sonra pano giriş ve çıkışında fazlar arası gerilimler (~380–400 V) ile faz–____ gerilimleri (~220–230 V) ölçülerek eşitliği kontrol edilir.",
+      "answer": "nötr",
+      "acceptableAnswers": ["nötr", "Nötr"],
+      "hint": "Mavi renkli ortak dönüş barası.",
+      "explanation": "Hem faz–faz hem faz–nötr gerilimlerinin dengeli ve nominal değerde olduğu doğrulanmalıdır."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "İzolasyon Test Cihazı (Meger)", "right": "500–5000 V DC gerilimle enerjisiz panoda yalıtkanlık direnci ölçer", "hint": "kΩ / MΩ ölçümü" },
+    { "left": "AVOmetre (Buzzer)", "right": "İzolasyon testi öncesi faz–faz kısa devre ve süreklilik kontrolü yapar", "hint": "Düşük gerilimli kontrol" },
+    { "left": "VDE 400 V Sınırı", "right": "`R = 400 / 0,001 = ≥ 400 kΩ` minimum yalıtkanlık direnci", "hint": "220 V'ta ≥ 220 kΩ" },
+    { "left": "TSE/IEC Renk Kontrolü", "right": "L1 kahverengi, L2 siyah, L3 gri, N mavi, PE sarı–yeşil doğrulaması", "hint": "Enerji öncesi kontrol" },
+    { "left": "Enerjili Gerilim Testi", "right": "Giriş/çıkış faz–faz (~380 V) ve faz–nötr (~220 V) eşitlik ölçümü", "hint": "ACV kademesi" },
+    { "left": "Tam Yük Isınma Testi", "right": "Tesisata bağlı panonun tam yükte kablo ve eleman sıcaklık kontrolü", "hint": "Termal kontrol" }
+  ],
+  "quickCheck": [
+    {
+      "question": "Elektrik panolarında yalıtkanlık (izolasyon) direnci aşağıdaki ölçü aletlerinden hangisiyle ölçülür?",
+      "options": [
+        "Ampermetre",
+        "Voltmetre",
+        "İzolasyon test cihazı (meger)",
+        "Wattmetre"
+      ],
+      "correctIndex": 2,
+      "explanation": "Yalıtkanlık direnci 500–5000 V yüksek DC test gerilimi uygulayan izolasyon test cihazı (meger) ile ölçülür."
+    },
+    {
+      "question": "220 volt çalışma gerilimli bir elektrik panosunda VDE standardına (`I_arıza ≤ 0,001 A`) göre yapılan ölçümde aşağıdaki direnç değerlerinden hangisi izolasyonun kabul edilebilir (iyi) durumda olduğunu gösterir?",
+      "options": ["220 Ω", "22 kΩ", "150 kΩ", "220 kΩ (ve üzeri)"],
+      "correctIndex": 3,
+      "explanation": "`R_min = U / 0,001 = 220 / 0,001 = 220.000 Ω = 220 kΩ`. En az `220 kΩ` ve üzeri değerler izolasyonun uygun olduğunu gösterir."
+    },
+    {
+      "question": "400 volt üç fazlı bir ana dağıtım panosunda `L1–PE` arasında yapılan meger ölçümünde `180 kΩ` okunmuştur. Bu sonucun teknik değerlendirmesi nedir?",
+      "options": [
+        "İzolasyon mükemmeldir, hemen enerji verilebilir",
+        "400 V için minimum sınır `400 kΩ` olduğundan izolasyon KÖTÜDÜR; kaçak kaynağı bulunup giderilmeden enerji verilmez",
+        "Meger bozuktur, yerine wattmetre bağlanmalıdır",
+        "Nötr kablosu mavi yerine kırmızı yapılırsa direnç artar"
+      ],
+      "correctIndex": 1,
+      "explanation": "400 V panoda minimum sınır `400 / 0,001 = 400 kΩ`'dur. `180 kΩ < 400 kΩ` izolasyon zayıflığını veya nem/kir/hasarlı izolatör kaçağını gösterir; giderilmeden enerji verilemez."
+    },
+    {
+      "question": "Pano izolasyon testine başlamadan hemen önce aşağıdakilerden hangisi kesinlikle yapılmamalıdır?",
+      "options": [
+        "Panonun enerjisiz olduğunu doğrulamak",
+        "Gevşek kablo ve bara bağlantılarını gözle kontrol edip sıkmak",
+        "Panoya 380 V şebeke enerjisini bağlayıp şalterleri kapatmak",
+        "AVOmetre ile fazlar arası kısa devre ve gövde toprak sürekliliğini ölçmek"
+      ],
+      "correctIndex": 2,
+      "explanation": "İzolasyon testi kesinlikle enerjisiz ortamda yapılır; 380 V enerjili panoya meger bağlamak cihazı tahrip eder ve ölümcül tehlike yaratır."
+    },
+    {
+      "question": "Enerji verilen 3 fazlı bir dağıtım panosunun çıkış klemenslerinde yapılan AC Volt ölçümünde `L1–L2 = 396 V`, `L2–L3 = 397 V`, `L1–L3 = 396 V`, `L1–N = 229 V`, `L2–N = 229 V` ancak `L3–N = 0 V` okunmuştur. En olası arıza nedir?",
+      "options": [
+        "`L3` fazı çıkış klemensine kadar sigorta veya şalter üzerinden gelmemektedir (ya da ölçüm noktasında `L3` kopuktur)",
+        "Nötr barası tamamen kopmuştur",
+        "Tesisin kombi sayacı bozuktur",
+        "Topraklama direnci çok düşüktür"
+      ],
+      "correctIndex": 0,
+      "explanation": "`L1–N` ve `L2–N` normal 229 V olduğuna göre nötr sağlamdır; `L3–N = 0 V` olması çıkış ölçüm noktasında `L3` fazına enerji ulaşmadığını (atık/bozuk `L3` kutbu veya gevşek bağlantı) gösterir."
+    },
+    {
+      "question": "Meger ile pano izolasyon testinde `400 V` üç fazlı panonun `L1–L2–L3`, `L–N`, `L–PE` ve `N–PE` ölçümleri yapılırken test cihazının gerilim kademesi aşağıdakilerden hangisine ayarlanmalıdır?",
+      "options": [
+        "5 V DC",
+        "24 V AC",
+        "Pano çalışma gerilimine uygun test kademesine (ör. 500 V DC)",
+        "10 A akım kademesine"
+      ],
+      "correctIndex": 2,
+      "explanation": "Dijital izolasyon test cihazı (meger) 500–5000 V aralığında çalışır ve 400 V AG panolarında pano çalışma gerilimine uygun olarak `500 V DC` kademesinde test yapılır."
+    },
+    {
+      "question": "Montajı tamamlanan bir panoda çok telli NYAF kabloların uçlarına kablo yüksüğü takılmadan klemense sıkılması test sırasında en çok hangi arızaya yol açar?",
+      "options": [
+        "Şebeke frekansının 60 Hz'e çıkmasına",
+        "Saçaklanan ince bakır tellerin yan klemense değerek fazlar arası kısa devre oluşturmasına",
+        "Megerin pil ömrünün uzamasına",
+        "Pano bazasının yükselmesine"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yüksüksüz çok telli kablo klemens vidası altında dağılıp saçaklanır; tek bir telin komşu faza veya gövdeye değmesi kısa devre ve kaçak arızası doğurur."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Montajı biten yeni bir elektrik panosunun enerjisizden enerjiliye tüm test ve kontrol sürecini doğru sıraya diziniz.",
+      "items": [
+        "Gözle kontrol yap: Kablo renklerini (TSE/IEC), numaralandırmayı, bara mesafelerini ve vida sıkılıklarını denetle",
+        "Panonun enerjisiz olduğunu doğrula; AVOmetre (buzzer/ohm) ile fazlar arası kısa devre, gövde/kapak toprak sürekliliği ve eleman sağlamlığını test et",
+        "Dijital izolasyon test cihazı (meger) ile faz–faz, faz–nötr, faz–toprak ve nötr–toprak yalıtkanlık dirençlerini ölçüp VDE sınırıyla (`≥ 400 kΩ`) kıyasla",
+        "Şebeke kapalıyken giriş faz, nötr ve toprak bağlantılarını yap; öğretmen/yetkili kontrolünde enerji verip faz–faz (~380 V) ve faz–nötr (~220 V) gerilim eşitliğini ölç",
+        "Panoyu tesisata bağlayıp tam yükte çalıştırarak kablo, bara ve şalt elemanlarının ısınma testini yap ve test raporunu kaydet"
+      ],
+      "explanation": "Güvenli pano test protokolü her zaman gözle kontrol → AVOmetre kısa devre → meger izolasyon → enerjili gerilim ölçümü → tam yük ısınma testi sırasını izler."
+    },
+    {
+      "prompt": "Dijital izolasyon test cihazı (meger) ile 400 V panoda yalıtkanlık direnci ölçüm adımlarını sıraya diziniz.",
+      "items": [
+        "İş eldivenini giy ve panonun kesinlikle enerjisiz olduğunu kontrol et",
+        "Probları izolasyon test cihazının ilgili ölçme soketlerine tak ve kademeyi pano gerilimine (ör. 500 V) ayarla",
+        "Pano giriş ve çıkışındaki L1–L2–L3 fazları arasındaki yalıtkanlık direncini TEST butonuna basarak ölç ve kaydet",
+        "Sırasıyla fazlar–nötr, fazlar–toprak barası ve nötr–toprak barası arasındaki yalıtkanlık dirençlerini ölç ve kaydet",
+        "Tüm ölçülen değerlerin VDE sınırı olan `400 kΩ` üzerinde olduğunu doğrulayarak izolasyon testini onayla"
+      ],
+      "explanation": "Meger testi İSG/enerjisizlik → prob ve gerilim kademesi ayarı → 4'lü ölçüm → VDE sınır değerlendirmesi sırasıyla uygulanır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Meger Testinde 45 kΩ Çıkan L2–Toprak Yalıtkanlık Direnci",
+      "scenario": "Yeni imal edilen 400 V'luk bir dağıtım panosuna enerji verilmeden önce yapılan AVOmetre kısa devre testinde buzzer ötmemiştir (doğrudan kısa devre yoktur). Ancak 500 V kademesinde yapılan dijital meger testinde `L1–PE = 120 MΩ`, `L3–PE = 115 MΩ` çıkarken **`L2–PE = 45 kΩ`** okunmuştur.",
+      "question": "AVOmetre kısa devre göstermemesine rağmen megerin `45 kΩ` göstermesi ne anlama gelir ve ne yapılmalıdır?",
+      "options": [
+        "`45 kΩ`, 400 V panonun VDE sınırı olan `400 kΩ`'un çok altındadır; yüksek gerilimde `L2` fazından gövdeye yalıtım zayıflığı/kaçak vardır (çatlak mesnet izolatörü, nem/metal talaşı veya zedelenmiş kablo). Arıza bulunup giderilmeden panoya KESİNLİKLE enerji verilmemelidir",
+        "AVOmetre kısa devre göstermediği için `45 kΩ` önemsizdir; panoya hemen 380 V verilmelidir",
+        "Megerin 500 V kademesi yerine 5000 V kademesine basılıp kaçak yakılmalıdır",
+        "Topraklama barası sökülürse direnç sonsuz olur ve sorun çözülür"
+      ],
+      "correctIndex": 0,
+      "explanation": "AVOmetre düşük gerilimde yalnızca tam kısa devreleri yakalar; meger ise 500 V DC altında çatlak izolatör, nem veya ezilmiş izolasyon gibi gizli kaçakları ortaya çıkarır. `45 kΩ < 400 kΩ` kabul edilemez; `L2` hattı ve mesnet izolatörleri tek tek kontrol edilmelidir."
+    },
+    {
+      "title": "Enerjili Pano Testinde Yanlış AVOmetre Kademesi Tehlikesi",
+      "scenario": "3. Uygulamada panoya enerji veren bir öğrenci, bir önceki uygulamada AVOmetre ile kısa devre kontrolü yaptığı için ölçü aletini hâlâ **buzzer/ohm (Ω)** kademesinde unutmuş ve probları 380 V enerjili `L1` ve `L2` faz klemenslerine dokundurmak üzereyken öğretmen müdahale ederek durdurmuştur.",
+      "question": "Öğrenci probları bu hâlde 380 V fazlara dokundursaydı ne olurdu ve enerjili ölçüm öncesi zorunlu kontrol nedir?",
+      "options": [
+        "Ohm/buzzer kademesindeki düşük dirençli devreye 380 VAC uygulanır, ölçü aletinin iç sigortası/elektroniği patlar ve şiddetli ark yanığı oluşurdu; enerjili her ölçümden önce probların `V–COM` yuvasında ve kademenin **`AC Volt (≥ 600 V)`** konumunda olduğu mutlaka doğrulanmalıdır",
+        "AVOmetre otomatik olarak yalıtkanlık direncini 400 kΩ ölçerdi",
+        "Yalnızca 220 V faz–nötr ölçülürken sorun çıkmazdı",
+        "AVOmetre `10 A` kademesine alınırsa faz–faz gerilimi güvenle ölçülebilir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ohm/buzzer veya Amper kademesinde enerjili fazlara dokunmak doğrudan ölçü aleti üzerinden kısa devre ve ark patlamasına yol açar. Enerjili gerilim ölçümü öncesinde `V–COM` prob yuvası ve `ACV (750/1000 V)` kademesi her seferinde gözle doğrulanmalıdır."
+    }
+  ]
+}

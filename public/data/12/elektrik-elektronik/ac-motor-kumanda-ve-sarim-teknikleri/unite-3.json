@@ -1,0 +1,401 @@
+{
+  "id": "12-elektrik-elektronik-ac-motor-kumanda-ve-sarim-teknikleri-u3",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "AC Motor Kumanda ve Sarım Teknikleri",
+  "subjectSlug": "ac-motor-kumanda-ve-sarim-teknikleri",
+  "unitNumber": 3,
+  "title": "Asenkron Motorlara Yol Verme Teknikleri",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "AC Motor Kumanda ve Sarım Teknikleri 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/AC MOTOR KUMANDA VE SARIM TEKNİKLERİ_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "89-124",
+    "chapter": "3. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Asenkron Motorların Kalkınması, Kalkış Akımı ve İç Tesisler Gerilim Düşümü Sınırı",
+      "coreIdea": "Üç fazlı asenkron motorlar ilk kalkış anında zıt EMK sıfıra yakın olduğundan nominal akımın 4–6 katı kalkış akımı çeker; güç devrelerinde gerilim düşümü %3'ü aşmamalıdır ve 4 kW üzeri motorlara özel yol verme yöntemleri uygulanır.",
+      "detailedExplanation": "Üç fazlı asenkron motorlar (genellikle 3 kW'tan büyük motorlar üç fazlı çalıştırılır) ilk enerjilendikleri anda rotor henüz durgun hâlde olduğu için stator döner manyetik alan çizgilerinin tamamı rotor çubuklarını maksimum hızla keser. Bu anda rotor devresindeki zıt elektromotor kuvvet (zıt EMK) en küçük (sıfıra yakın) değerinde olduğundan motor şebekeden nominal çalışma akımının 4 ile 6 katı arasında kısa süreli 'kalkış akımı (kalkınma akımı)' çeker. Rotor nominal devrine yaklaştıkça akım düşerek normal değerine iner. Bu yüksek kalkış akımları hat iletkenlerinin ısınmasına ve şebekede gerilim düşümüne yol açar. Asenkron motorun gücü ve döndürme momenti uygulanan gerilimin KARESİYLE (M ∝ U²) orantılı olduğundan gerilim düşümü motor momentini ciddi oranda zayıflatır. Elektrik İç Tesisleri Yönetmeliği'ne göre güç devrelerinde dağıtım kutusu ile son alıcı arasındaki gerilim düşümü %3'ü geçmemelidir (400 V üç fazlı şebekede maksimum düşüm `400 × 0,03 = 12 V`, yani en düşük gerilim `388 V` olmalıdır). Gücü 4 kW'tan küçük motorların kalkış akımları ihmal edilebilir düzeyde olduğundan şebekeye doğrudan (direkt) yol verilir (aynı şebekede büyük güçlü motorlar varsa gerilim düşümüyle devre dışı kalmamaları için önce büyük motorlar devreye alınır). 4 kW'tan büyük motorlarda ise kalkış akımını ve şebeke çökmesini önlemek için düşük gerilim, düşük frekans veya rotor direnciyle yol verme yöntemleri uygulanır.",
+      "bulletPoints": [
+        "İlk kalkışta rotor durgun ve zıt EMK minimum olduğundan asenkron motor nominal akımın 4–6 katı kalkış akımı çeker.",
+        "Motorun gücü ve döndürme momenti uygulanan gerilimin karesiyle (U²) doğru orantılıdır.",
+        "İç Tesisler Yönetmeliği güç devresi gerilim düşümü sınırı ≤ %3 (400 V şebekede maks. 12 V düşüm -> min. 388 V).",
+        "4 kW'tan küçük asenkron motorlara direkt yol verilir; 4 kW üzeri motorlarda akım sınırlayıcı yol verme yöntemleri kullanılır.",
+        "Kısa devre rotorlu motorlarda düşük gerilim/frekans, rotoru sargılı (bilezikli) motorlarda ise rotor devresine omik direnç bağlanır."
+      ],
+      "examTip": "Üç kritik sayıyı adın gibi bil: Kalkış akımı = nominal akımın '4–6 katı'; Direkt yol verme sınırı = '< 4 kW'; Güç devresi gerilim düşümü sınırı = '≤ %3' (400 V'ta maks. 12 V -> 388 V)!",
+      "commonMistakes": [
+        "Motor momentinin uygulanan gerilimle doğrusal orantılı olduğunu sanmak (gerilimin KARESİYLE orantılıdır; gerilim %10 düşerse moment yaklaşık %19 düşer).",
+        "Aynı şebekeden beslenen küçük ve büyük motorlarda önce küçüklerin, en son büyük motorun devreye alınacağını düşünmek (önce büyük motor devreye alınır ki diğerleri gerilim düşümünden etkilenmesin)."
+      ],
+      "realWorldExample": "Nominal akımı 22 A olan 11 kW'lık bir kompresör motoru direkt başlatılırsa kalkışta ~110–130 A çeker; bu darbe 400 V barayı 380 V'un altına düşürerek panodaki diğer kontaktörlerin bırakmasına neden olur, bu yüzden yıldız-üçgen veya soft starter şarttır.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      ASENKRON MOTOR KALKIŞ AKIMI VE YOL VERME SINIRLARI      |\n+--------------------------------------------------------------+\n|  I_kalkış = (4..6) × I_n   |  M_kalkış ∝ U²                  |\n|  Güç Devresi ΔU <= %3      |  400 V -> ΔU <= 12 V (>= 388 V) |\n+--------------------------------------------------------------+\n|  P < 4 kW  ──> Direkt Yol Verme (1 Kontaktör + Aşırı Akım)   |\n|  P >= 4 kW ──> Yıldız-Üçgen | Oto Trafo | Soft Starter | VFD |\n|                (Rotoru Sargılı -> Kademeli Rotor Direnci)    |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Yıldız-Üçgen (Y-Δ), Oto Trafosu ve Rotoru Sargılı (Dirençli) Yol Verme",
+      "coreIdea": "Yıldız-üçgen bağlantıda faz sargı gerilimi 1/√3'e, hat kalkış akımı ise üçgenin 1/3'üne düşer; üçgen çalışma gerilimi şebekeye uymuyorsa oto trafosu, bilezikli motorlarda ise kademeli rotor direnci kullanılır.",
+      "detailedExplanation": "Klasik elektromekanik yol verme yöntemlerinin başında Yıldız-Üçgen (Y–Δ), Oto Trafosu ve Rotor Direnciyle yol verme gelir: (1) Yıldız-Üçgen (Y–Δ) Yol Verme: Yıldız bağlantıda motor çıkış uçları (U2–V2–W2) kısa devre edilir ve giriş uçlarına (U1, V1, W1) üç faz uygulanır; böylece her sargı 400 / √3 = 230,94 V gerilim görür. Üçgen bağlantıda ise U2–V1, V2–W1 ve W2–U1 birleştirilerek her sargıya tam 400 V faz-faz gerilimi uygulanır. Yıldız kalkışta kalkınma akımı üçgen kalkışa göre tam 1/3'üne düşer (gerilim %58'e indiği için akım üçgene kıyasla 1/3 oranına geriler; moment de 1/3'e düşer). Motor hızlandıktan sonra zaman rölesi (ZR) ile yıldız kontaktörü (K2) açılıp elektriksel kilitlemeli olarak üçgen kontaktörü (K3) kapatılır; geçiş süresi çok uzun tutulursa hız düşüp üçgene geçişte şiddetli akım piki oluşur. Önemli kural: Motorun üçgen çalışma gerilimi şebeke gerilimine eşit değilse (ör. 230 V Δ / 400 V Y etiketli motorda 400 V şebekede) Y–Δ yol verme KESİNLİKLE UYGULANMAZ! (2) Oto Trafosuyla Yol Verme: Üçgen gerilimi şebekeye uymayan büyük motorlarda kullanılır. K0 yardımcı kontaktörü mühürlenir, önce K1 ve K2 ile TR zaman rölesi devreye girerek oto trafosu üzerinden motora düşük gerilim (ör. şebekenin yarısı) verir; motor hızlanınca TR ile K3 kapanıp motora tam şebeke gerilimi uygulanır ve K1-K2-TR devreden çıkarılır. (3) Rotoru Sargılı (Bilezikli) Motorlarda Dirençle Yol Verme: Rotor sargıları bilezikler üzerinden haricî kademeli omik dirençlere bağlanır. Startla M kontaktörü ve ZR1 çektiğinde motor TÜM dirençlerle kalkınır (yüksek kalkış momenti + sınırlı akım); ZR1 süresi dolunca A kontaktörü dirençlerin yarısını kısa devre eder ve ZR2'yi başlatır; ZR2 dolunca B kontaktörü tüm dirençleri kısa devre ederek rotor sargısını kapatır ve A ile ZR1-ZR2'yi devreden çıkarır.",
+      "bulletPoints": [
+        "Yıldız bağlantıda U2–V2–W2 kısa devre; Üçgen bağlantıda U2–V1, V2–W1, W2–U1 birleştirilir.",
+        "Yıldız bağlantıda faz sargı gerilimi 400 / √3 = 230,94 V olur; yıldız hat kalkış akımı üçgenin 1/3'üne düşer.",
+        "Üçgen çalışma gerilimi şebeke gerilimine eşit değilse (ör. 230/400 V motor 400 V şebekede) Y–Δ yol verme yapılmaz; oto trafosu tercih edilir.",
+        "Oto trafosuyla yol vermede önce K1+K2+TR düşük gerilim verir; motor hızlanınca K3 tam gerilimi bağlar ve K1-K2-TR çıkar.",
+        "Rotoru sargılı motorda başlangıçta tüm rotor dirençleri devrededir; ZR1->A ve ZR2->B kademeleriyle dirençler çıkarılıp rotor kısa devre edilir."
+      ],
+      "examTip": "Üçgen klemens eşleştirmesini hatasız ezberle: `U2–V1`, `V2–W1`, `W2–U1`! Ayrıca yıldız hat akımının üçgen hat akımının '1/3'ü' olduğunu ve Y–Δ için motorun 400/690 V (400 V Δ) etiketli olması gerektiğini unutma!",
+      "commonMistakes": [
+        "Etiketinde '230 V Δ / 400 V Y' yazan bir motora 400 V şebekede Yıldız-Üçgen yol verme devresi kurmak (üçgene geçtiği anda 230 V'luk sargılara 400 V biner ve motor yanar!).",
+        "Üçgen bağlantıda aynı fazın uçlarını (U1–U2, V1–V2, W1–W2) birleştirmek (doğrusu U2–V1, V2–W1, W2–U1'dir)."
+      ],
+      "realWorldExample": "400 V Δ / 690 V Y etiketli 15 kW'lık bir fan motoru yüksüz kalkışta 6 saniye yıldızda (K1+K2) 1/3 kalkış akımıyla hızlanır, ardından ZR zaman rölesi K2'yi açıp K3 üçgen kontaktörünü kapatarak tam güçle çalışmaya geçer.",
+      "textDiagram": "+--------------------------------------------------------------+\n|       YILDIZ (Y)  vs.  ÜÇGEN (Δ) KLEMENS BAĞLANTILARI        |\n+--------------------------------------------------------------+\n|   YILDIZ (Kalkış: I_Y = I_Δ/3)     ÜÇGEN (Normal: U_s = 400V)|\n|   W2 ─── U2 ─── V2  (Köprü)        W2    U2    V2            |\n|                                     │     │     │ (Dikey)    |\n|   U1     V1     W1                 U1    V1    W1            |\n|    │      │      │                  │     │     │            |\n|   L1     L2     L3                 L1    L2    L3            |\n|   U_sargı = 400/√3 = 230,94 V      (U2-V1, V2-W1, W2-U1)     |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Soft Starter (Yumuşak Yol Verici) ile Vuruntusuz Kalkış ve Duruş",
+      "coreIdea": "Soft starter, şebeke gerilimini kalkışta %30'dan %100'e, duruşta %100'den %30'a kademeli değiştirerek hem kalkış akımını sınırlar hem de yürüyen merdiven, asansör ve pompalarda mekanik vuruntuyu önler.",
+      "detailedExplanation": "Yıldız-üçgen ve oto trafosu yöntemlerinde kademe geçişi sırasında kısa süreli akım ve moment sıçramaları (vuruntu) yaşanabilir. Mekanik sarsıntının istenmediği asansör, yürüyen merdiven, konveyör bandı ve su darbesi (koç darbesi) riski taşıyan pompa sistemlerinde yarı iletken kontrollü 'Soft Starter (Yumuşak Yol Verici)' kullanılır. Soft starter şebeke (L1, L2, L3) ile motor (T1, T2, T3) arasına bağlanır ve tristör faz açısı kontrolüyle motor gerilimini kademesiz ayarlar. Çalışma prensibi şöyledir: S1 start butonuna basıldığında soft starterin `1 (IN)` girişi enerjilenir ve Q1/dahili kontak üzerinden mühürlenir. İlk kalkış anında soft starter şebeke geriliminin yaklaşık %30'unu motora uygular; mikroişlemciye girilmiş motor etiket akım bilgisine göre gerilimi %30'dan %100'e doğru düzgün bir rampayla yükseltir. Motor nominal devrine ve %100 şebeke gerilimine ulaştığında ısı kaybını önlemek için soft starter içindeki dahili 'baypas (bypass) kontaktörü' devreye girerek akımı doğrudan şebekeden geçirir. S0 stop butonuna basıldığında ise enerji aniden kesilmez; yumuşak duruş özelliğiyle motor gerilimi %100'den %30'a doğru kademeli düşürülerek sistem sarsıntısız durdurulur. Not: Soft starter yalnızca gerilimi (dolayısıyla kalkış/duruş akımını ve momentini) kontrol eder; şebeke frekansını değiştirmediği için sürekli hız/devir ayarı yapmaz!",
+      "bulletPoints": [
+        "Soft starter kalkışta gerilimi %30'dan %100'e, duruşta %100'den %30'a kademeli değiştirir.",
+        "Elektriksel ve mekanik vuruntuyu önlediği için yürüyen merdiven, asansör, konveyör ve pompalarda idealdir.",
+        "Motor nominal hıza ulaştığında içindeki dahili baypas (bypass) kontaktörü üzerinden düşük kayıpla çalışmayı sürdürür.",
+        "Motor etiket akım verisi soft starter mikroişlemcisine girilerek aşırı akım koruması ve kalkış rampası ayarlanır.",
+        "Soft starter frekansı değiştirmez; bu nedenle sürekli devir ayarı gerektiren yerlerde AC sürücü (VFD) gerekir."
+      ],
+      "examTip": "Soft Starter ile AC Sürücü (İnverter/VFD) arasındaki farkı net ayır: Soft starter = yalnız GERİLİM rampası (%30–%100) ile yumuşak kalkış/duruş + dahili baypas; AC Sürücü = hem GERİLİM hem FREKANS (V/f) kontrolüyle geniş aralıklı devir ayarı!",
+      "commonMistakes": [
+        "Soft starter kullanarak üç fazlı bir asenkron motorun sürekli çalışma devrini 1500 d/dk'dan 500 d/dk'ya indirip sabit tutabileceğini sanmak (sürekli devir ayarı frekans değiştirici / VFD ile yapılır).",
+        "Motor tam hıza ulaştıktan sonra soft starterin tristörlerinin hep yüksek ısıda akım taşıdığını düşünmek (modern soft starterlerde dahili baypas kontaktörü devreye girer)."
+      ],
+      "realWorldExample": "Bir AVM yürüyen merdiveninde soft starter, yolcuların sarsılıp düşmemesi için kalkışta gerilimi 4 saniyede %30'dan %100'e çıkarır ve durdurulurken yine kademeli rampa ile yumuşak duruş sağlar.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      SOFT STARTER GERİLİM RAMPASI VE BAYPAS ÇALIŞMASI        |\n+--------------------------------------------------------------+\n|  Gerilim (%)                                                 |\n|   100% ─ ─ ─ ─ ─ ─ ───────────────────────┐ (Baypas Devrede) |\n|                   /                       \\                  |\n|    30% ─ ─ ─ ─ ─ /                         \\                 |\n|          Kalkış /    Normal Çalışma         \\ Yumuşak Duruş  |\n|        ────────┴─────────────────────────────┴────────> t    |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "AC Motor Sürücüleri (Frekans Değiştirici / VFD) İç Yapısı, DC Bara ve Parametreler",
+      "coreIdea": "AC motor sürücüleri (VFD/inverter) Doğrultucu, DC Bara (filtre) ve Evirici (IGBT/PWM) olmak üzere üç ana kattan oluşur; V/f oranını koruyarak 0,5–2000 Hz aralığında moment kaybı olmadan devir ayarı yapar.",
+      "detailedExplanation": "Asenkron motorun rotor devir sayısı `n_r = (60 · f / P) · (1 - s)` bağıntısıyla belirlenir (f: frekans [Hz], P: çift kutup sayısı, s: kayma; senkron hız `n_s = 60 · f / P`). Kutup sayısı ancak motor imalatında değiştirilebildiğinden işletmede geniş aralıklı, kademesiz ve yüksek verimli devir ayarı frekans değiştirici (AC motor sürücü / inverter / VFD) ile yapılır. Frekans değiştirilirken stator gerilimi de orantılı değiştirilirse (V/f = sabit) motorun akısı ve devrilme momenti sabit kalır, moment kaybı yaşanmaz. Statik ara devreli bir AC motor sürücüsü ÜÇ ANA GÜÇ BÖLÜMÜNDEN oluşur: (1) Doğrultucu (Converter, AC->DC): 1 fazlı (200–240 V, L1–L2/N) veya 3 fazlı (380–400 V, L1–L2–L3) şebeke gerilimini doğru gerilime çevirir. (2) Ara Filtreleme Devresi (DC Bara): Bobin ve kondansatörlerle DC gerilimi süzer; 400 V üç fazlı şebekede DC bara kondansatörleri yaklaşık `400 × √2 ≈ 564 V DC` gerilime şarj olur (enerji kesilse bile bir süre tehlikeli yüksek DC gerilim tutar!). (3) Evirici (Inverter, DC->AC): Tristör, BJT, MOSFET veya IGBT anahtarlama elemanlarıyla PAM/PWM sinyalleri üreterek 0,5–2000 Hz aralığında ayarlanabilir frekanslı ve gerilimli 3 fazlı çıkış (U, V, W) üretir. Kontrol devresi, ön panel (Başlatma, Durdurma, Mod `M`, Onay `OK`, Yön tuşları), dijital/analog giriş-çıkışlar (DI1–DI4, AI1–AI2 10 kΩ potansiyometre, röle/transistör/RS-485), soğutucu ve fan diğer bileşenlerdir. Parametreler kodlarla ayarlanır (ör. Siemens V20'de `P1082 = 50 Hz` maksimum frekans, `P1000 = 2` analog girişten potansiyometreyle hız ayarı). Sürücü çıkış akımı motor anma akımına eşit veya büyük seçilmeli; nem, yağ, toz ve oksitlenmeye karşı pano korunmalıdır.",
+      "bulletPoints": [
+        "Devir formülü: `n_r = (60 · f / P) · (1 - s)` (frekansla doğru, çift kutup sayısı P ile ters orantılıdır).",
+        "AC sürücünün 3 ana güç bölümü: (1) Doğrultucu (AC-DC), (2) Ara Devre / DC Bara (~564 V DC @ 400 V 3~), (3) Evirici (DC-AC, IGBT/PWM).",
+        "V/f oranı sabit tutularak frekans (0,5–2000 Hz) değiştirildiğinde motor devrilme momenti düşmeden devir ayarlanır.",
+        "Sürücü girişi 1 fazlı (200–240 V) veya 3 fazlı (380–400 V) olsa da çıkışı daima 3 fazlıdır (U, V, W); motor bağlantısına (Y/Δ) dikkat edilir.",
+        "Sürücü parametre örnekleri: `P1082` (maks. frekans = 50 Hz), `P1000 = 2` (10 kΩ potansiyometre analog giriş kaynağı)."
+      ],
+      "examTip": "AC sürücünün 3 ana bölümü ('Doğrultucu -> DC Bara -> Evirici'), 400 V üç fazda DC bara gerilimi ('400 × √2 ≈ 564 V DC') ve devir formülü ('frekansla DOĞRU, kutup sayısıyla TERS orantılı') sınavların mutlak favorileridir!",
+      "commonMistakes": [
+        "Devir sayısının frekansla ters, kutup sayısıyla doğru orantılı olduğunu söylemek (tam tersidir: `n = 60·f / P`, frekansla doğru, kutupla ters orantılı!).",
+        "1 fazlı 230 V girişli AC sürücü çıkışının 400 V üç faz verdiğini sanmak (çıkışı 3×230 V faz-faz verir; 230/400 V etiketli 3 fazlı motor bu sürücüye ÜÇGEN bağlanmalıdır!)."
+      ],
+      "realWorldExample": "Bir tekstil büküm makinesinde 1 fazlı 230 V beslemeli V20 AC sürücüye `P1000 = 2` programlanarak AI1 girişine bağlanan 10 kΩ potansiyometreyle 3 fazlı (üçgen bağlı) asenkron motorun devri 150 d/dk'dan 1500 d/dk'ya kademesiz ayarlanır.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      AC MOTOR SÜRÜCÜ (VFD / İNVERTER) İÇ BLOK ŞEMASI         |\n+--------------------------------------------------------------+\n|  [L1,L2,L3] ─> [1. DOĞRULTUCU] ─> [2. DC BARA (L, C)] ─>     |\n|   (400V AC)      (AC -> DC)        (~564 V DC Filtre)        |\n|                                                              |\n|             ─> [3. EVİRİCİ (IGBT, PWM/PAM)] ─> [U,V,W -> M3~]|\n|                           ^                  (0,5–2000 Hz)   |\n|                [Kontrol & Parametre (P1000, P1082, AI1 10k)] |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Çift Devirli Asenkron (Dahlender) Motorlar ve Kutup Değiştirerek Yol Verme",
+      "coreIdea": "Dahlender motorlar aynı stator faz sargısını normal kutup (yüksek devir) ve ters kutup (düşük devir) biçiminde bağlayarak 1:2 oranında (ör. 1500/3000 veya 750/1500 d/dk) kademeli iki farklı devir üretir.",
+      "detailedExplanation": "Asenkron motorlarda frekans sabit (50 Hz) iken kademeli devir değiştirmenin yolu kutup sayısını (2p) değiştirmektir. Aynı faza ait bobin grupları birbirinin TERS işaretli kutuplarını (N–S–N–S) oluşturacak biçimde bağlanırsa 'Normal Kutup Bağlantısı' (az kutup -> YÜKSEK devir, ör. 4 kutup = 1500 d/dk), birbirinin AYNI işaretli kutuplarını (N–N, aralarında indüklenen S–S ile kutup sayısı iki katına çıkar) oluşturacak biçimde bağlanırsa 'Ters Kutup Bağlantısı' (çok kutup -> DÜŞÜK devir, ör. 8 kutup = 750 d/dk) elde edilir. Tek bir stator sargısının orta uçları dışarı çıkarılarak hem normal hem ters kutup çalışacak şekilde özel sarılmasına 'Dahlender Sargı' ve bu motorlara 'Çift Devirli (Dahlender) Asenkron Motor' denir (genellikle 2/4 kutuplu 3000/1500 d/dk veya 4/8 kutuplu 1500/750 d/dk; hatta iki ayrı Dahlender sargısıyla 4/8 ve 6/12 kutup = 4 farklı devir elde edilebilir). Yük karakteristiğine göre üç temel Dahlender bağlantı şekli uygulanır: (1) Sabit Moment İçin Seri Üçgen (Düşük Devir) – Paralel/Çift Yıldız (Yüksek Devir) (Δ / YY): Devir 2 katına çıkınca güç ve akım da artarak moment sabit kalır (vinç, konveyör, takım tezgâhı). (2) Sabit Güç İçin Paralel Yıldız (Düşük Devir) – Seri Üçgen (Yüksek Devir): Devir düştükçe moment artar, güç her iki devirde sabittir. (3) Farklı Güç ve Farklı Moment İçin Seri Yıldız (Y, düşük devir/moment) – Paralel Yıldız (YY, yüksek devir/moment): Fan ve santrifüj pompalar için idealdir. Kumanda devresinde (MEB 3.2 Uygulaması) 3 kontaktör (DD: Düşük Devir, YD: Yüksek Devir, K: Yıldız köprüleme kontaktörü) ve iki ayrı aşırı akım rölesi (F3 düşük devir, F4 yüksek devir için!) elektriksel kilitlemeyle kullanılır; düşük devirde U4–V4–W4 beslenirken, yüksek devirde U4–V4–W4 (K kontaktörüyle) kısa devre edilip U2–V2–W2 beslenir.",
+      "bulletPoints": [
+        "Normal kutup bağlantısı = az kutup, YÜKSEK devir; Ters kutup bağlantısı = 2 kat kutup, DÜŞÜK devir (1:2 devir oranı).",
+        "Dahlender motorlar tek sargıyla 2/4 kutup (3000/1500 d/dk) veya 4/8 kutup (1500/750 d/dk) çift devir üretir.",
+        "Sabit moment için Δ (düşük) / YY (yüksek); farklı güç-moment (fan/pompa) için Seri Y (düşük) / Paralel YY (yüksek) bağlanır.",
+        "Dahlender kumanda devresinde DD, YD ve K (yıldız köprü) olmak üzere 3 kontaktör ve düşük/yüksek devir akımları farklı olduğu için 2 aşırı akım rölesi (F3, F4) kullanılır.",
+        "Yüksek ve düşük devir kontaktörleri kısa devreyi önlemek için mutlaka elektriksel/butonsal kilitlemeli olmalıdır."
+      ],
+      "examTip": "Dahlender mantığının anahtar cümlesi: 'Aynı faz sargısından normal kutup (yüksek devir) ve ters kutup (düşük devir) olacak şekilde iki farklı bağlantı yapılması = Dahlender sargı'dır. Kutup sayısı 2 katına çıkınca devir YARIYA düşer!",
+      "commonMistakes": [
+        "Dahlender motorda 4/8 kutuplu bağlantıda 8 kutubun yüksek devir, 4 kutubun düşük devir verdiğini sanmak (devir kutup sayısıyla TERS orantılıdır: 4 kutup = 1500 d/dk yüksek, 8 kutup = 750 d/dk düşük!).",
+        "Dahlender motor kumandasında iki devir için tek aşırı akım rölesinin her zaman yeterli olacağını düşünmek (düşük ve yüksek devir nominal akımları farklı olduğundan her devir için ayrı F3 ve F4 termik rölesi gerekir)."
+      ],
+      "realWorldExample": "Bir matkap tezgâhındaki 4/8 kutuplu Δ/YY Dahlender motor, büyük çaplı delik açarken seri üçgen (8 kutup, ~720 d/dk) bağlantıda, küçük çaplı hızlı delmede ise çift yıldız (4 kutup, ~1440 d/dk) bağlantıda sabit momentle çalışır.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      DAHLENDER (ÇİFT DEVİRLİ) MOTOR BAĞLANTI ÖZETİ (Δ / YY)  |\n+--------------------------------------------------------------+\n|  DÜŞÜK DEVİR (Ters Kutup, 4/8 Kutup -> 750 d/dk):            |\n|   • DD Kontaktörü Çeker -> L1,L2,L3 -> U4, V4, W4 (Seri Δ)   |\n|   • U2, V2, W2 uçları BOŞTA kalır.                           |\n+--------------------------------------------------------------+\n|  YÜKSEK DEVİR (Normal Kutup, 2/4 Kutup -> 1500 d/dk):        |\n|   • K Kontaktörü -> U4–V4–W4 KISA DEVRE (Yıldız Merkezi)     |\n|   • YD Kontaktörü -> L1,L2,L3 -> U2, V2, W2 (Paralel YY)     |\n+--------------------------------------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Kalkış (Kalkınma) Akımı",
+      "definition": "Asenkron motorların ilk enerjilendiği anda rotor durgun ve zıt EMK minimum iken şebekeden çektiği, nominal akımın 4–6 katı büyüklüğündeki kısa süreli akım."
+    },
+    {
+      "term": "Yıldız-Üçgen (Y–Δ) Yol Verme",
+      "definition": "Kalkışta motoru yıldız bağlayarak faz gerilimini 1/√3'e ve hat akımını üçgenin 1/3'üne düşüren, motor hızlanınca zaman rölesiyle üçgene geçen yol verme yöntemi."
+    },
+    {
+      "term": "Oto Trafosuyla Yol Verme",
+      "definition": "Üçgen gerilimi şebekeye uymayan büyük motorlarda oto transformatörü üzerinden kademeli düşük gerilim uygulayarak kalkış akımını sınırlayan yöntem."
+    },
+    {
+      "term": "Soft Starter (Yumuşak Yol Verici)",
+      "definition": "Şebeke gerilimini kalkışta %30'dan %100'e, duruşta %100'den %30'a kademeli ayarlayarak elektriksel ve mekanik vuruntusuz kalkış/duruş sağlayan yarı iletken cihaz."
+    },
+    {
+      "term": "AC Motor Sürücüsü (VFD / İnverter)",
+      "definition": "Doğrultucu, DC bara ve evirici katlarından oluşan; çıkış gerilim ve frekansını (0,5–2000 Hz) birlikte değiştirerek moment kayıpsız devir ayarı yapan cihaz."
+    },
+    {
+      "term": "DC Bara Devresi",
+      "definition": "AC motor sürücüsünde doğrultucudan çıkan DC gerilimi bobin ve kondansatörlerle filtreleyen ara kat (400 V 3~ şebekede yaklaşık 564 V DC)."
+    },
+    {
+      "term": "Dahlender Sargı (Çift Devirli Motor)",
+      "definition": "Aynı stator faz sargısından normal kutup (yüksek devir) ve ters kutup (düşük devir) bağlantıları elde ederek 1:2 oranında iki farklı devir üreten özel motor sargısı."
+    },
+    {
+      "term": "Kayma (s)",
+      "definition": "Asenkron motorda stator döner alanının senkron hızı ile rotorun gerçek devir sayısı arasındaki bağıl hız farkı (`n_r = (60·f/P)·(1-s)`)."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Üç fazlı asenkron motorlar ilk kalkışta nominal akımın kaç katı akım çeker ve hangi güç sınırına kadar direkt yol verilir?",
+      "back": "Nominal akımın 4–6 katı kalkış akımı çeker. 4 kW'tan küçük motorlara direkt yol verilir; 4 kW ve üzeri motorlarda akım sınırlayıcı yol verme yöntemleri kullanılır."
+    },
+    {
+      "front": "İç Tesisler Yönetmeliği'ne göre güç devrelerinde izin verilen en yüksek gerilim düşümü nedir ve 400 V şebekede kaç volta karşılık gelir?",
+      "back": "Maksimum %3'tür. 400 V şebekede `400 × 0,03 = 12 V` düşüm, yani son alıcıda en düşük `388 V` olmalıdır."
+    },
+    {
+      "front": "Yıldız bağlantıda faz sargı gerilimi ve hat kalkış akımı üçgen bağlantıya göre nasıl değişir?",
+      "back": "Yıldız bağlantıda sargı gerilimi `400 / √3 = 230,94 V` olur; yıldız hat kalkış akımı üçgen bağlantıda çekilen kalkış akımının tam `1/3`'üne düşer."
+    },
+    {
+      "front": "Üçgen bağlantıda motor klemens uçları nasıl köprülenir?",
+      "back": "U2–V1, V2–W1 ve W2–U1 uçları birleştirilerek giriş uçlarına L1, L2, L3 fazları bağlanır."
+    },
+    {
+      "front": "Soft starter kalkışta ve duruşta motor gerilimini hangi aralıkta değiştirir ve tam hızda ne devreye girer?",
+      "back": "Kalkışta %30'dan %100'e yükseltir, duruşta %100'den %30'a düşürür; tam hıza ulaştığında içindeki dahili baypas kontaktörü devreye girer."
+    },
+    {
+      "front": "AC motor sürücüsünün (inverter) üç ana bölümü nelerdir ve 400 V üç fazlı şebekede DC bara gerilimi kaç volttur?",
+      "back": "1) Doğrultucu (AC-DC), 2) Ara Devre / DC Bara (filtre), 3) Evirici (DC-AC). 400 V şebekede DC bara gerilimi ideal olarak `400 × √2 ≈ 564 V DC` olur."
+    },
+    {
+      "front": "Asenkron motor devir sayısı formülü nedir? Dahlender motorda normal ve ters kutup bağlantısı ne sağlar?",
+      "back": "`n_r = (60 · f / P) · (1 - s)` (frekansla doğru, çift kutup P ile ters orantılı). Dahlender'da normal kutup yüksek devir, ters kutup 2 kat kutupla düşük devir verir."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Asenkron motorlar ilk çalışma anında rotor durgun olduğu için şebekeden normal çalışma akımının 4 ile 6 katı arasında kalkış akımı çeker.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Kalkışta zıt EMK en küçük değerinde olduğundan stator ve rotor akımı nominalin 4–6 katına çıkar."
+    },
+    {
+      "statement": "Kalkınma akımları iletkenlerin iç dirençlerinden dolayı ısınmaya ve şebekede gerilim düşümlerine neden olur.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Yüksek akım I²·R ısınması ve I·Z gerilim düşümü yaratarak motor momentini (M ∝ U²) düşürür."
+    },
+    {
+      "statement": "Asenkron motorun devir sayısı, besleme geriliminin frekansı ile ters orantılı, kutup sayısı ile doğru orantılıdır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; tam tersidir. `n = 60·f / P` formülüne göre devir sayısı frekansla DOĞRU, kutup sayısıyla TERS orantılıdır."
+    },
+    {
+      "statement": "Üçgen çalışma gerilim değeri şebeke gerilim değerine eşit olmasa bile her 3 fazlı asenkron motora Yıldız-Üçgen yol verme uygulanabilir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Üçgen çalışma gerilimi şebekeye eşit değilse (ör. 230 V Δ motor 400 V şebekede) Y–Δ yol verme yapılmaz, oto trafosu veya VFD tercih edilir."
+    },
+    {
+      "statement": "400 V üç fazlı şebekeden beslenen bir AC motor sürücüsünün DC bara kondansatörleri yaklaşık 564 V DC gerilime şarj olur.",
+      "isTrue": true,
+      "explanation": "Doğrudur. DC bara kondansatörü şebeke etkin geriliminin √2 katı (400 × 1,41 ≈ 564 V) değerinde şarj olur."
+    },
+    {
+      "statement": "Aynı faz sargısından normal kutup ve ters kutup olacak şekilde iki farklı kutup sayısı elde edilmesine Dahlender sargı denir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Dahlender sargılı motorlar tek sargıyla 1:2 oranında çift devir (ör. 750/1500 veya 1500/3000 d/dk) üretir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Asenkron motorların ilk enerjilendikleri anda şebekeden çektikleri ve nominal akımın 4–6 katına ulaşan kısa süreli akıma ____ akımı denir.",
+      "answer": "kalkış",
+      "acceptableAnswers": ["kalkış", "Kalkış", "kalkınma", "Kalkınma", "demeraj"],
+      "explanation": "İlk kalkışta rotor durgun ve zıt EMK sıfır olduğundan yüksek kalkış (kalkınma) akımı çekilir."
+    },
+    {
+      "prompt": "İç Tesisler Yönetmeliği'ne göre güç devrelerinde dağıtım kutusu ile son alıcı arasındaki gerilim düşümü en fazla ____ oranında olabilir.",
+      "answer": "%3",
+      "acceptableAnswers": ["%3", "3", "yüzde 3", "% 3"],
+      "explanation": "400 V güç devresinde %3 gerilim düşümü en fazla 12 V (min. 388 V) demektir."
+    },
+    {
+      "prompt": "Yıldız bağlantıda çekilen hat kalkış akımı, aynı motorun üçgen bağlantıda çekeceği kalkış akımının ____ kadarıdır.",
+      "answer": "1/3'ü",
+      "acceptableAnswers": ["1/3'ü", "1/3", "üçte biri", "üçte bir"],
+      "explanation": "Yıldız bağlantıda sargı gerilimi 1/√3'e, sargı akımı 1/√3'e ve hat akımı üçgenin tam 1/3'üne düşer."
+    },
+    {
+      "prompt": "Aynı faz sargısından normal kutup ve ters kutup olacak şekilde iki farklı kutup ve devir elde edilmesine ____ sargı denir.",
+      "answer": "Dahlender",
+      "acceptableAnswers": ["Dahlender", "dahlender", "Dahlander"],
+      "explanation": "Dahlender motorlar 2/4 veya 4/8 kutup değişimiyle çift devirli çalışır."
+    },
+    {
+      "prompt": "Kalkışta motor gerilimini %30'dan %100'e, duruşta %100'den %30'a kademeli değiştirerek vuruntusuz kalkış ve duruş sağlayan cihaza ____ (yumuşak yol verici) denir.",
+      "answer": "soft starter",
+      "acceptableAnswers": ["soft starter", "Soft starter", "Soft Starter", "yumuşak yol verici"],
+      "explanation": "Soft starter tam hıza ulaşınca dahili baypas kontaktörüne geçer."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Direkt Yol Verme",
+      "right": "Gücü 4 kW'tan küçük asenkron motorlarda doğrudan şebekeye bağlama"
+    },
+    {
+      "left": "Yıldız-Üçgen (Y–Δ)",
+      "right": "Kalkış hat akımını üçgenin 1/3'üne düşürür (U2-V1, V2-W1, W2-U1)"
+    },
+    {
+      "left": "Soft Starter",
+      "right": "%30–%100 gerilim rampası ve dahili baypas ile vuruntusuz kalkış/duruş"
+    },
+    {
+      "left": "AC Motor Sürücü (VFD)",
+      "right": "Doğrultucu + DC Bara (~564 V) + Evirici ile 0,5–2000 Hz devir ayarı"
+    },
+    {
+      "left": "Rotoru Sargılı Dirençli Yol Verme",
+      "right": "Bilezikli rotora kademeli omik direnç bağlayıp sonra kısa devre etme"
+    },
+    {
+      "left": "Dahlender Motor (Δ / YY)",
+      "right": "Normal ve ters kutup bağlantısıyla 1:2 oranında çift devir üretme"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi üç fazlı asenkron motorlara yol verme yöntemlerinden biri DEĞİLDİR?",
+      "options": [
+        "Yıldız-Üçgen (Y–Δ) yol verme",
+        "Oto trafosuyla yol verme",
+        "Soft starter ve frekans değiştirici ile yol verme",
+        "Serbest yol verme"
+      ],
+      "correctIndex": 3,
+      "explanation": "Üç fazlı asenkron motor yol verme yöntemleri direkt, Y–Δ, oto trafosu, rotor direnci, soft starter ve frekans değiştirici (VFD) yöntemleridir; 'serbest yol verme' diye bir teknik yoktur."
+    },
+    {
+      "question": "Üçgen (Δ) bağlantıda üç fazlı asenkron motorun klemens uçlarının doğru birleştirme şekli aşağıdakilerden hangisidir?",
+      "options": [
+        "U2–V1, V2–W1 ve W2–U1 birleştirilir",
+        "U1–V1, V2–W1 ve W2–U2 birleştirilir",
+        "U2–V2–W2 kendi arasında kısa devre edilir",
+        "U1–U2, V1–V2 ve W1–W2 birleştirilir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Üçgen bağlantıda her sargının çıkışı bir sonraki fazın girişine bağlanır: U2–V1, V2–W1, W2–U1."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi bir AC motor sürücüsünün (frekans değiştirici) temel güç ve kontrol bölümlerinden biri DEĞİLDİR?",
+      "options": [
+        "Doğrultucu (AC–DC)",
+        "Ara devre / DC bara (L–C filtre)",
+        "Evirici / İnverter (DC–AC)",
+        "Mekanik merkezkaç anahtarı"
+      ],
+      "correctIndex": 3,
+      "explanation": "AC motor sürücüleri doğrultucu, DC bara, evirici, kontrol devresi (CPU/panel) ve giriş-çıkış klemenslerinden oluşur; merkezkaç anahtarı 1 fazlı motorların içindeki mekanik elemandır."
+    },
+    {
+      "question": "50 Hz şebekede çalışan 4 kutuplu (çift kutup sayısı P = 2) bir üç fazlı asenkron motorun kayması s = %4 (0,04) ise senkron hızı ve rotor devir sayısı kaç d/dk olur?",
+      "options": [
+        "n_s = 3000 d/dk, n_r = 2880 d/dk",
+        "n_s = 1500 d/dk, n_r = 1440 d/dk",
+        "n_s = 1000 d/dk, n_r = 960 d/dk",
+        "n_s = 750 d/dk, n_r = 720 d/dk"
+      ],
+      "correctIndex": 1,
+      "explanation": "n_s = 60 · f / P = 60 · 50 / 2 = 1500 d/dk; n_r = n_s · (1 - s) = 1500 · (1 - 0,04) = 1440 d/dk."
+    },
+    {
+      "question": "AC motor sürücüyle (VFD) devir ayarı yapılırken frekansla birlikte stator geriliminin de orantılı olarak değiştirilmesinin (V/f = sabit) temel sebebi nedir?",
+      "options": [
+        "DC bara gerilimini sıfıra indirmek",
+        "Motorun manyetik akısını ve devrilme momentini sabit tutarak moment kaybı olmadan devir ayarı yapmak",
+        "Motorun kutup sayısını 2'den 8'e çıkarmak",
+        "Doğrultucuyu devreden çıkarmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "V/f oranı sabit tutulduğunda stator manyetik akısı sabit kalır ve motor farklı devirlerde moment kaybı yaşamaz."
+    },
+    {
+      "question": "4/8 kutuplu bir Dahlender motorda sargıların normal kutup ve ters kutup bağlantıları 50 Hz şebekede sırasıyla yaklaşık hangi senkron devirleri üretir?",
+      "options": [
+        "Normal kutup (4 kutup): 1500 d/dk — Ters kutup (8 kutup): 750 d/dk",
+        "Normal kutup (4 kutup): 750 d/dk — Ters kutup (8 kutup): 1500 d/dk",
+        "Normal kutup: 3000 d/dk — Ters kutup: 3000 d/dk",
+        "Normal kutup: 500 d/dk — Ters kutup: 250 d/dk"
+      ],
+      "correctIndex": 0,
+      "explanation": "Normal kutup az kutupludur (4 kutup -> P=2 -> 1500 d/dk yüksek devir); ters kutup kutup sayısını 2 katına çıkarır (8 kutup -> P=4 -> 750 d/dk düşük devir)."
+    },
+    {
+      "question": "Rotoru sargılı (bilezikli) asenkron motora iki kademeli dirençle yol verme devresinde (MEB Görsel 3.7) B kontaktörü devreye girdiğinde ne gerçekleşir?",
+      "options": [
+        "Tüm dirençler yeniden rotor devresine seri bağlanır",
+        "Tüm yol verme dirençleri devreden çıkarılarak rotor sargıları kısa devre edilir; ayrıca A kontaktörü ile ZR1 ve ZR2 zaman röleleri devreden çıkarılır",
+        "Motorun dönüş yönü tersine döner",
+        "Stator sargılarına DC gerilim uygulanır"
+      ],
+      "correctIndex": 1,
+      "explanation": "ZR2 süresi dolunca B kontaktörü tüm dirençleri kısa devre eder ve kendi kapalı kontağıyla A, ZR1 ve ZR2'yi devreden çıkararak bobin enerji kaybını önler."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Tek kademeli oto trafosuyla üç fazlı asenkron motora yol verme devresinin (MEB Görsel 3.4) çalışma adımlarını doğru sıraya diziniz.",
+      "items": [
+        "S1 Start butonuna basılarak K0 yardımcı kontaktörünün enerjilenip mühürlenmesi",
+        "K1 ve K2 kontaktörleri ile TR zaman rölesinin devreye girerek oto trafosu üzerinden motora düşük (yarım) gerilim uygulaması",
+        "Motorun sınırlandırılmış kalkınma akımıyla hızlanarak nominal devrine yaklaşması",
+        "TR zaman rölesi süresi dolduğunda K3 kontaktörünün devreye girip motora doğrudan tam şebeke gerilimi uygulaması",
+        "K3'ün devreye girmesiyle K1, K2 kontaktörleri ile TR zaman rölesinin devreden çıkarılarak oto trafosunun boşa alınması"
+      ],
+      "explanation": "Start -> K0 mühür -> K1+K2+TR (düşük gerilim) -> Motor hızlanır -> K3 (tam gerilim) & K1-K2-TR çıkışı."
+    },
+    {
+      "prompt": "AC motor sürücüde (VFD) 3 fazlı 50 Hz şebeke enerjisinin ayarlanabilir frekanslı motor beslemesine dönüşüm sırasını diziniz.",
+      "items": [
+        "50 Hz sabit frekanslı AC şebeke geriliminin L1–L2–L3 (veya 1~ L1–L2/N) girişlerinden doğrultucuya ulaşması",
+        "Doğrultucu (converter) katında AC gerilimin doğru gerilime (DC) çevrilmesi",
+        "Ara devre (DC bara) bobin ve kondansatörlerinde gerilimin süzülerek ~564 V DC (400 V 3~) seviyesinde depolanması",
+        "Kontrol ünitesinin seçilen parametreye (ör. P1000=2 potansiyometre) göre IGBT'ler için PWM/PAM sinyalleri üretmesi",
+        "Evirici (inverter) katının U–V–W çıkışlarından V/f oranına uygun değişken frekanslı 3 fazlı AC gerilimle motoru sürmesi"
+      ],
+      "explanation": "Şebeke -> Doğrultucu -> DC Bara Filtre -> Kontrol/PWM -> Evirici -> 3~ Motor."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Etiket Gerilimi Uyumsuz Motora Yıldız-Üçgen Yol Verme Hatası",
+      "scenario": "Bir atölyede 400 V üç fazlı şebekeye bağlanacak 7,5 kW'lık bir asenkron motorun klemens etiketinde `230 V Δ / 400 V Y` yazmaktadır. Teknisyen, motorun gücü 4 kW üzerinde olduğu için panoya standart Yıldız-Üçgen (Y–Δ) yol verme devresi kurmuş ve zaman rölesini 5 saniyeye ayarlamıştır. Starta basıldığında motor 5 saniye yıldızda düzgün hızlanmış, ancak 5. saniyede üçgene geçtiği anda motor aşırı gürültü çıkararak yüksek akım çekmiş ve termik röle açmıştır.",
+      "question": "Bu arızanın kesin mühendislik nedeni nedir ve bu motor için doğru çözüm hangisidir?",
+      "options": [
+        "Zaman rölesi süresi 5 saniye yerine 1 saniye yapılmalıdır.",
+        "Motorun sargıları en fazla 230 V'a dayanıklıdır (400 V şebekede yalnız YILDIZ çalışabilir, üçgen çalışma gerilimi şebekeye eşit değildir); bu motora 400 V şebekede Y–Δ yol verme uygulanamaz, oto trafosu / soft starter / VFD kullanılmalı veya 400 V Δ / 690 V Y etiketli motor seçilmelidir.",
+        "Motor klemensindeki PE topraklama kablosu sökülmelidir.",
+        "Üç fazdan biri iptal edilip motor iki fazda çalıştırılmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "MEB 3.2 kuralı: Üçgen çalışma gerilimi şebeke gerilimine eşit değilse (230 V ≠ 400 V) Yıldız-Üçgen yol verme yapılmaz! 400 V şebekede Y–Δ için motor etiketi 400 V Δ / 690 V Y olmalıdır."
+    },
+    {
+      "title": "AC Motor Sürücüde Potansiyometre ile Hız Değişmemesi",
+      "scenario": "MEB 3.6 Uygulaması'nda bir öğrenci 1 fazlı V20 AC motor sürücüsüne 3 fazlı asenkron motoru ve AI1 analog girişine 10 kΩ potansiyometreyi bağlamıştır. Sürücü ön panelinden Start verildiğinde motor çalışmakta, ancak 10 kΩ potansiyometreyi çevirdiğinde motor devri hiç değişmeyip sabit 50 Hz'de kalmaktadır.",
+      "question": "Potansiyometrenin devir ayarına etki etmemesinin en olası parametre nedeni nedir ve nasıl düzeltilir?",
+      "options": [
+        "Potansiyometre 10 kΩ yerine 1 Ω yapılmalıdır.",
+        "Frekans ayar kaynağı parametresi (`P1000`) varsayılan panel/sabit frekansta kalmıştır; M tuşuyla parametre menüsüne girilip `P1000 = 2` (analog giriş kaynağı) seçilip OK ile onaylanmalı ve AI1/10 V/0 V bağlantısı doğrulanmalıdır.",
+        "DC bara kondansatörleri sökülmelidir.",
+        "Motorun klemens köprüleri tamamen çıkarılmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "MEB 3.3'te açıklandığı gibi sürücüde haricî 10 kΩ potansiyometreyle hız ayarı yapabilmek için `P1000 = 2` (analog giriş) parametresi tanımlanmalıdır."
+    }
+  ]
+}

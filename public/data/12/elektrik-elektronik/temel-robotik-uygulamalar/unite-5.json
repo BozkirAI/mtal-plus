@@ -1,0 +1,395 @@
+{
+  "id": "12-elektrik-elektronik-temel-robotik-uygulamalar-u5",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Temel Robotik Uygulamalar",
+  "subjectSlug": "temel-robotik-uygulamalar",
+  "unitNumber": 5,
+  "title": "Çizgi İzleyen Robot Projesi",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Temel Robotik Uygulamalar 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TEMEL ROBOTİK UYGULAMALAR_11-12 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "146-165",
+    "chapter": "5. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Çizgi İzleyen Robotun Çalışma Prensibi ve Dört Ana Aşaması",
+      "coreIdea": "Çizgi izleyen robot; IR sensörlerle siyah-beyaz ışık yansıma farkını algılayan, mikrodenetleyiciyle yön kararı veren ve L298 sürücü üzerinden iki DC motoru diferansiyel sürüşle kontrol eden otonom mobil robottur.",
+      "detailedExplanation": "Çizgi izleyen robot, zemin üzerine çizilmiş zıt renkli bir hattı (beyaz zeminde siyah çizgi veya siyah zeminde beyaz çizgi) insan müdahalesi olmadan otonom biçimde takip eden mobil robottur. Endüstride fabrika içi malzeme taşıyan AGV (otomatik yönlendirmeli araç) sistemlerinin temelini oluşturur. Çalışma mimarisi soldan sağa dört temel bloktan oluşur: (1) Algılama (IR Sensörler): Kızılötesi LED (verici) zemine ışık gönderir, fotodiyot/fototransistör (alıcı) geri yansıyan ışığı ölçer. Açık renkli beyaz zemin kızılötesi ışığı yüksek oranda YANSITIRKEN, siyah çizgi ışığı büyük oranda SOĞURUR; sensör bu farkı elektriksel sinyale çevirir. (2) Karar Verme (Mikrodenetleyici): Sensör verilerini işleyerek çizginin robotun ortasında, sağında veya solunda olduğunu saptar ve düz git / sağa dön / sola dön kararını üretir. (3) Güçlendirme (Motor Sürücü — L298): Mikrodenetleyici pinleri (20–40 mA) DC motorları doğrudan süremeyeceği için L298 çift H-köprüsü kontrol sinyallerini akım/gerilim olarak güçlendirir, yön ve PWM hız ayarı yapar. (4) Hareket (Diferansiyel Sürüşlü DC Motorlar): İki tahrikli tekerlek ve bir serbest dönen (bilye/sarhoş) denge tekerleği kullanılır. İki motor eşit hızda dönünce robot düz gider; sağ motor hızlı-sol motor yavaş (veya ters) dönünce robot SOLA döner; sol motor hızlı-sağ motor yavaş dönünce robot SAĞA döner.",
+      "bulletPoints": [
+        "Çalışma zinciri: IR Sensör (Algılama) -> Mikrodenetleyici (Karar) -> L298 Sürücü (Güçlendirme) -> 2 DC Motor (Hareket).",
+        "Optik ilke: Beyaz zemin kızılötesi ışığı yansıtır; siyah çizgi kızılötesi ışığı soğurur.",
+        "Diferansiyel sürüş: Sağ motor hızlı + sol yavaş = sola dönüş; sol hızlı + sağ yavaş = sağa dönüş; eşit = düz gidiş.",
+        "Tekerlek düzeni: 2 bağımsız tahrikli tekerlek (65 mm) + 1 serbest dönen denge tekerleği.",
+        "Şasi ölçütleri: Kompakt/hafif (3 mm pleksi/akrilik, alüminyum veya 3B PLA), simetrik motor ekseni ve titreşim dayanımı."
+      ],
+      "examTip": "Diferansiyel sürüş kuralını gözünde canlandır: Sağa dönmek için SOL tekerlek daha hızlı (dış çember), SAĞ tekerlek daha yavaş veya geri (iç çember) döner; sola dönmek için tam tersi geçerlidir!",
+      "commonMistakes": [
+        "Siyah çizginin ışığı yansıttığını, beyaz zeminin soğurduğunu söylemek (tam tersi: beyaz yansıtır, siyah soğurur).",
+        "Sağa dönmek için sağ motoru hızlandırıp sol motoru yavaşlatmak (bu hareket robotu sola döndürür)."
+      ],
+      "realWorldExample": "Bir otomotiv montaj fabrikasındaki AGV malzeme taşıyıcıları, zemin şeritlerini optik/manyetik sensörlerle izleyip diferansiyel sürüşlü iki tekerlekle parça sepetlerini depo ile montaj hattı arasında otonom taşır.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      ÇİZGİ İZLEYEN ROBOT BLOK DİYAGRAMI VE SÜRÜŞ KURALI      |\n+--------------------------------------------------------------+\n|  [TCRT5000 IR] ──> [ATmega328P] ──> [L298 Sürücü] ──> [2 DC] |\n|   (Algılama)        (Karar)          (Güç Katı)      (Çıktı) |\n+--------------------------------------------------------------+\n|  Düz Git   : Sol = Sağ        | Sola Dön : Sağ Hızlı, Sol Yav|\n|  Sağa Dön  : Sol Hızlı, Sağ Y | Denge    : 1 Serbest Tekerlek|\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Kontrol Yöntemleri: Açık-Kapalı (On-Off) Kontrol ve PID Kontrol",
+      "coreIdea": "Açık-Kapalı (On-Off) kontrol basit ve düşük hızlı uygulamalar için uygunken; Oransal (P), İntegral (I) ve Türev (D) bileşenlerinden oluşan PID kontrol yüksek hızlarda titreşimsiz ve hassas çizgi takibi sağlar.",
+      "detailedExplanation": "Çizgi izleyen robotun parkuru ne kadar hızlı, dengeli ve sapmadan tamamlayacağını belirleyen temel unsur kontrol algoritmasıdır. İki ana yöntem kullanılır: (1) Açık-Kapalı (On-Off) Kontrol: En temel yaklaşımdır; sensörler yalnızca 'çizgi var (0)' veya 'çizgi yok (1)' ikili durumuna göre değerlendirilir ve motorlar ya tam hızda çalışır ya da durur/ters döner. Yazılımı kolay ve işlemci yükü azdır ancak ara hız değerleri kullanılmadığından robot çizgi üzerinde sürekli zikzak/titreşim yapar ve yüksek hızda keskin virajlardan dışarı savrulur. (2) PID (Proportional-Integral-Derivative) Kontrol: Yüksek hızlı ve akıcı takip için endüstriyel standarttır. Sensör dizisinden hesaplanan çizgi sapma hatasına (e) göre üç bileşenin toplamıyla motor PWM farkı sürekli ve kademeli ayarlanır: Oransal (P) terim, anlık sapma miktarıyla orantılı hızlı düzeltme üretir ancak tek başına salınıma yol açar; İntegral (I) terim, zaman içinde biriken kalıcı sapma hatasını (ör. iki motor arasındaki küçük hız farkından doğan tek tarafa çekmeyi) sıfırlar; Türev (D) terim ise sapmanın değişim hızını dikkate alarak ani virajlarda öngörülü sönümleme sağlar ve titreşimi yumuşatır. PID çıkışı doğrudan sol ve sağ motorun PWM değerlerini biri artıp diğeri azalacak biçimde günceller.",
+      "bulletPoints": [
+        "Açık-Kapalı (On-Off) kontrol: Motorlar ya tam çalışır ya durur; kolay ama yüksek hızda titreşimli ve savrulmaya yatkın.",
+        "P (Oransal): Anlık çizgi sapma miktarına göre hızlı tepki verir, tek başına salınım (zikzak) yapabilir.",
+        "I (İntegral): Uzun süreli tek yönlü sapmaları/kalıcı hatayı zamanla biriktirip gidererek dengeyi düzeltir.",
+        "D (Türev): Sapma hızına tepki verir, ani yön değişimlerini yumuşatarak titreşim ve aşımı (overshoot) azaltır.",
+        "PID kontrol çıktısı PWM ile uygulanır: Bir motorun PWM'i artırılırken diğerinin PWM'i azaltılır."
+      ],
+      "examTip": "PID harflerinin görevlerini tek cümlede kodla: P = Anlık sapmaya hızlı tepki, I = Biriken/kalıcı hatayı düzeltme, D = Sapma hızını izleyip titreşimi yumuşatma!",
+      "commonMistakes": [
+        "On-Off kontrolün yüksek hızlı yarışma robotlarında PID'den daha kararlı olduğunu düşünmek (yüksek hızda On-Off aşırı zikzak yapıp pistten çıkar).",
+        "D (Türev) kontrolünün kalıcı hatayı topladığını sanmak (hatayı zamanla toplayan I — İntegral, değişim hızına bakan D — Türevdir)."
+      ],
+      "realWorldExample": "MEB Robot Yarışması hızlı çizgi izleyen kategorisinde 8 sensörlü bir robot, yalnız P katsayısıyla pistte sağa-sola titreyerek giderken uygun D (türev) katsayısı eklendiğinde 2 m/s hızda dahi ray üzerinde gibi akıcı viraj alır.",
+      "textDiagram": "+--------------------------------------------------------------+\n|             AÇIK-KAPALI (ON-OFF)  vs.  PID KONTROL           |\n+--------------------------------------------------------------+\n|  ON-OFF : Hata -> Tam İleri / Dur  => Zikzak, Düşük Hız      |\n|  PID    : u = Kp·e + Ki·∫e·dt + Kd·(de/dt)                   |\n|            │         │            │                          |\n|            v         v            v                          |\n|        Anlık tepki  Kalıcı hata  Titreşim sönümleme          |\n|        Sol_PWM = Baz + u   |   Sag_PWM = Baz - u             |\n+--------------------------------------------------------------+",
+      "codeExample": "// Basit PID cikisi ile PWM motor hiz farki hesaplama mantigi\nfloat Kp = 25.0, Ki = 0.05, Kd = 12.0;\nfloat hata, oncekiHata = 0, toplamHata = 0;\nint bazHiz = 150;\n\nvoid pidGuncelle(float anlikHata) {\n  toplamHata += anlikHata;\n  float turev = anlikHata - oncekiHata;\n  float duzeltme = Kp * anlikHata + Ki * toplamHata + Kd * turev;\n  int solPWM = constrain(bazHiz + duzeltme, 0, 255);\n  int sagPWM = constrain(bazHiz - duzeltme, 0, 255);\n  oncekiHata = anlikHata;\n}"
+    },
+    {
+      "heading": "PWM ile Motor Dengeleme, Viraj Hız Kontrolü ve Çizgi Kaybı Kurtarma",
+      "coreIdea": "PWM (Darbe Genişlik Modülasyonu) çizgi izleyen robotta (1) düz gidişte motor eşitsizliğini dengeleme, (2) hafif ve keskin virajlarda iç/dış tekerlek hızlarını ayarlama ve (3) çizgi kaybolduğunda son yöne dönüp arama için kullanılır.",
+      "detailedExplanation": "Fiziksel olarak özdeş iki DC redüktörlü motor bile sürtünme ve üretim toleransı nedeniyle aynı gerilimde bire bir aynı devirde dönmeyebilir. PWM (0–255 arası görev oranı kontrolü) çizgi izleyen robotta üç temel soruna hassas çözüm sunar: (1) Düz Hareket İçin Motor Dengeleme: İdeal dengede Sol=150, Sağ=150 iken; sol motor mekanik olarak yavaş kalıyorsa sol PWM artırılır (ör. Sol=170, Sağ=150), sağ motor hızlı kaçıyorsa sağ PWM düşürülür (ör. Sol=150, Sağ=130). (2) Virajlarda Hız Kontrolü: Virajın İÇ tarafında kalan motorun PWM değeri düşürülerek yavaşlatılır, DIŞ tarafındaki motorun PWM değeri artırılarak hızlandırılır. MEB tablolarına göre hafif virajda iç motor 120, dış motor 170 (ör. sola viraj: Sol=120, Sağ=170); keskin virajda iç motor 70 (veya çok keskin dönüşte 0 / ters 80), dış motor 200 uygulanır. (3) Çizgi Kaçışını Önleme (Hafıza / Arama): Keskin dönüş veya kesik çizgide tüm sensörler beyaz zemini görürse robot durmak yerine çizginin en son algılandığı tarafı hatırlar; son çizgi soldaysa iç motor Sol=80, dış motor Sağ=160 ile sola arama, son çizgi sağdaysa Sol=160, Sağ=80 ile sağa arama yaparak tekrar çizgiye oturur.",
+      "bulletPoints": [
+        "Düz gidişte motor dengeleme: Yavaş dönen motorun PWM değeri artırılır, hızlı dönen motorun PWM değeri azaltılır.",
+        "Hafif virajda (Tablo 5.2): İç motor PWM = 120, dış motor PWM = 170 (sola viraj -> Sol:120, Sağ:170).",
+        "Keskin virajda (Tablo 5.3–5.4): İç motor PWM = 70 (veya 0 / ters 80), dış motor PWM = 200.",
+        "Çizgi kaybında robot, çizginin en son algılandığı yöne doğru (iç 80, dış 160) dönerek çizgiyi geri yakalar.",
+        "PWM kullanımı ani dur-kalk akım piklerini azaltarak hem dönüş akıcılığını hem batarya verimliliğini artırır."
+      ],
+      "examTip": "Viraj kuralı evrenseldir: Daima virajın İÇ tarafındaki motor YAVAŞ (düşük PWM), DIŞ tarafındaki motor HIZLI (yüksek PWM)! Sola virajda iç = Sol, dış = Sağdır.",
+      "commonMistakes": [
+        "Sola virajda sol motorun PWM değerini artırıp sağ motorunkini azaltmak (robot sağa dönüp çizgiden tamamen çıkar).",
+        "İki yeni özdeş sarı TT motorun PWM dengelemesi olmadan her zaman kusursuz düz gideceğini varsaymak."
+      ],
+      "realWorldExample": "Parkurda düz şeritte hafifçe sağa çeken bir çizgi izleyen robotta sağ motorun sürtünmesi daha azdır; yazılımda sağ motor baz PWM'i 150'den 135'e çekilerek robotun ok gibi düz gitmesi sağlanır.",
+      "textDiagram": "+--------------------------------------------------------------+\n|       ÇİZGİ İZLEYEN ROBOTTA PWM HIZ TABLOSU ÖZETİ            |\n+--------------------------------------------------------------+\n|  Hareket Durumu       | Sol Motor PWM | Sağ Motor PWM        |\n|  ─────────────────────┼───────────────┼────────────────────  |\n|  İdeal Düz Gidiş      |      150      |      150             |\n|  Hafif Sola Viraj     |      120      |      170             |\n|  Keskin Sola Viraj    |  70 (0/ters) |      200             |\n|  Hafif Sağa Viraj     |      170      |      120             |\n|  Çizgi Kaybı (Solda)  |       80      |      160  (Sola Ara) |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Bileşen Seçim Sırası, TCRT5000 Bağlantıları ve Referans Eşik Kalibrasyonu",
+      "coreIdea": "Donanım seçiminde Motor -> Motor Sürücü -> Sensör -> Batarya -> Kontrolcü sırası izlenir; TCRT5000 sensörlerinden okunan analog değerler ortam ışığına göre ayarlanan referans (ref) eşiğiyle siyah (0) ve beyaz (1) olarak sınıflandırılır.",
+      "detailedExplanation": "MEB 5.2 bölümünde çizgi izleyen robotun donanım uyumluluğu ve enerji verimliliği için bileşen seçim sırası net biçimde tanımlanmıştır: Önce robotun hız/tork ihtiyacına göre DC motorlar seçilir -> seçilen motorların gerilim ve akımına uygun motor sürücü (L298) belirlenir -> ardından sensörler (TCRT5000), batarya (2×18650 Li-ion, toplam gerilim < 6,5 V ise çalıştırılmaz!) ve kontrolcü (ATmega328P kart) seçilir. Şasi ve 4 adet ara parça 3 mm kalınlığında pleksi (akrilik) levhadan lazer kesim veya CNC router ile kesilir; tekerlek çapı 65 mm'dir. Elektronik bağlantıda (Tablo 5.6) TCRT5000 sensör modülünün VCC ve EN (Enable) uçları 5 V'a, GND ucu toprağa; S2 (sol sensör) A3, S3 (orta sensör) A1, S4 (sağ sensör) A5 analog girişlerine bağlanır. Motor sürücü bağlantısında ise sağ motor ileri=D10, geri=D9, Enable A=D11 (PWM); sol motor ileri=D5, geri=D3, Enable B=D6 (PWM) pinleri kullanılır. Yazılımda her sensörden 0–1023 arası analog değer okunur ve ortam ışığına göre seri monitörden kalibre edilen `ref` eşik değeriyle (ör. `ref = 400`) karşılaştırılır: Okunan değer `ref`'ten küçükse `0` (siyah çizgi), büyük veya eşitse `1` (beyaz zemin) olarak kodlanır. Böylece ortam ışığı (güneş, floresan, gölge) değiştiğinde sensör sökülmeden yalnız `ref` eşik değeri güncellenerek doğru algılama korunur.",
+      "bulletPoints": [
+        "Doğru bileşen seçim sırası: Motor -> Motor Sürücü -> Sensör -> Batarya -> Kontrolcü.",
+        "TCRT5000 pin bağlantısı (Tablo 5.6): Sol (S2) -> A3, Orta (S3) -> A1, Sağ (S4) -> A5, VCC & EN -> 5 V, GND -> GND.",
+        "L298 pinleri: Sağ (ileri:10, geri:9, EN:11 PWM) | Sol (ileri:5, geri:3, EN:6 PWM).",
+        "Eşik kalibrasyonu: `deger < ref` -> 0 (siyah çizgi), `deger >= ref` -> 1 (beyaz zemin); `ref` seri monitörle ortam ışığına göre ayarlanır.",
+        "Batarya güvenliği: İki adet 18650 Li-ion pilin toplam gerilimi 6,5 V'un altındaysa robot çalıştırılmaz, şarj edilir."
+      ],
+      "examTip": "Bileşen seçim sırasını ('Motor -> Sürücü -> Sensör -> Batarya -> Kontrolcü') ve 3 sensör mantık tablosunu (1-0-1 = İleri, 1-1-0 = Sağa, 0-1-1 = Sola) ezbere bil!",
+      "commonMistakes": [
+        "TCRT5000 modülündeki EN (Enable) pinini boş bırakıp sensörlerin neden hiç veri üretmediğini aramak (EN pini 5 V'a bağlanarak sensörler aktif edilmelidir).",
+        "Farklı aydınlatmaya sahip başka bir salona geçildiğinde `ref = 400` değerini hiç test etmeden yarışı başlatmak (ortam ışığı yansımayı değiştirdiğinden seri monitörle yeniden kalibrasyon şarttır)."
+      ],
+      "realWorldExample": "Atölyede pencere kenarında güneş ışığı altında siyah çizgide 520, beyaz zeminde 880 okuyan TCRT5000 sensörleri için teknisyen `ref` eşik değerini 400'den ortalama değer olan 700'e çıkararak hatalı algılamayı anında giderir.",
+      "textDiagram": "+--------------------------------------------------------------+\n|       3 SENSÖRLÜ ÇİZGİ ALGILAMA DOĞRULUK TABLOSU             |\n+--------------------------------------------------------------+\n|  Sol(A3) | Orta(A1) | Sağ(A5) | Anlamı        | Robot Tepkisi|\n|  ────────┼──────────┼─────────┼───────────────┼───────────── |\n|     1    |    0     |    1    | Çizgi Ortada  | DÜZ İLERİ    |\n|     1    |    1     |    0    | Çizgi Sağda   | SAĞA DÖN     |\n|     0    |    1     |    1    | Çizgi Solda   | SOLA DÖN     |\n|  (Not: 0 = Siyah Çizgi [< ref]  |  1 = Beyaz Zemin [>= ref]) |\n+--------------------------------------------------------------+",
+      "codeExample": "// MEB 5.5 PWM Kontrollu Cizgi Izleyen Robot Mantigi\nconst int solPin = A3, ortaPin = A1, sagPin = A5;\nconst int sagEN = 11, solEN = 6, sagI = 10, sagG = 9, solI = 5, solG = 3;\nint ref = 400, hiz = 90;\n\nvoid loop() {\n  int s = (analogRead(solPin) < ref) ? 0 : 1;\n  int o = (analogRead(ortaPin) < ref) ? 0 : 1;\n  int g = (analogRead(sagPin) < ref) ? 0 : 1;\n  if (s == 1 && o == 0 && g == 1) { // Ileri\n    digitalWrite(sagI, HIGH); digitalWrite(sagG, LOW);\n    digitalWrite(solI, HIGH); digitalWrite(solG, LOW);\n  } else if (s == 1 && o == 1 && g == 0) { // Saga don\n    digitalWrite(sagI, LOW);  digitalWrite(sagG, HIGH);\n    digitalWrite(solI, HIGH); digitalWrite(solG, LOW);\n  } else if (s == 0 && o == 1 && g == 1) { // Sola don\n    digitalWrite(sagI, HIGH); digitalWrite(sagG, LOW);\n    digitalWrite(solI, LOW);  digitalWrite(solG, HIGH);\n  }\n  analogWrite(sagEN, hiz); analogWrite(solEN, hiz);\n}"
+    },
+    {
+      "heading": "Çizgi İzleyen Robotun Test Edilmesi, Hata Ayıklama ve Performans İyileştirme",
+      "coreIdea": "Başarılı çizgi takibi için sensör yüksekliği, eşik (ref) kalibrasyonu, PWM hızı, delay gecikme süresi ve farklı ışık/zemin koşullarında sistematik parkur testleri birlikte optimize edilmelidir.",
+      "detailedExplanation": "Montajı ve yazılım yüklemesi tamamlanan çizgi izleyen robotun kararlı çalışabilmesi için MEB 5.4 ve 5.5 işlem basamaklarında tanımlanan test ve ince ayar süreci uygulanır. İlk adımda haricî multimetre ile 2S 18650 pil gerilimi ölçülür; toplam gerilim 6,5 V'un altındaysa robot çalıştırılmaz (düşük voltaj motor torkunu düşürür, MCU'yu resetler ve pillere zarar verir). İkinci adımda robot bilgisayara bağlıyken seri monitör (9600 bps) açılır; sensörler tek tek siyah bant ve beyaz zemin üzerine tutularak okunan ham analog değerler kaydedilir ve siyah-beyaz ortalaması `ref` eşiği olarak yazılıma girilir. Üçüncü adımda TCRT5000 sensörlerinin zeminden yüksekliği (2–15 mm çalışma aralığında, genellikle 4–8 mm) ve tekerlek eksenine paralelliği kontrol edilir; sensör zeminden çok yüksekse ortam ışığı paraziti artar, çok yakınsa sürtünme ve dar görüş alanı oluşur. Dördüncü adımda PWM hız değerleri (`analogWrite(sag_enable, 90)`) ve döngü içi gecikme süresi (`delay(a)`) test edilerek iyileştirilir: Gecikme süresi `a` çok büyük seçilirse (ör. 300 ms) robot virajı geç algılayıp çizgiden çıkar; çok küçük ve On-Off ise titreme artar. Son olarak robot parlak güneş ışığı, yapay floresan ve farklı mat/parlak zeminlerde test edilerek gerekirse sensör etrafına ışık kesici koruyucu (siperlik) eklenir ve tüm bulgular raporlanır.",
+      "bulletPoints": [
+        "Test öncesi pil gerilimi mutlaka ölçülür; 2S Li-ion için < 6,5 V ise robot çalıştırılmaz ve piller şarj edilir.",
+        "Seri monitörde siyah ve beyaz yüzeylerin analog değerleri okunup ortalaması `ref` eşiği olarak belirlenir.",
+        "Sensör-zemin mesafesi 2–15 mm aralığında sabit ve tekerlek eksenine paralel olmalıdır.",
+        "`delay(a)` gecikme süresi fazla büyütülürse sensör okuma sıklığı düşer ve robot keskin virajlarda çizgiyi kaçırır.",
+        "Farklı zemin (parlak/mat) ve ortam ışığı (güneş/floresan) koşullarında test yapılarak yazılım-donanım iyileştirmesi yapılır."
+      ],
+      "examTip": "Parkurda robot çizgiyi geç tepki verip virajda kaçırıyorsa kontrol edilecek 3 ana parametre: (1) `delay(a)` süresinin küçültülmesi, (2) PWM hızının virajda düşürülmesi, (3) `ref` eşik değerinin seri monitörle yeniden kalibre edilmesi!",
+      "commonMistakes": [
+        "Hareket fonksiyonları içine çok uzun `delay()` koyup mikrodenetleyicinin bu süre boyunca sensörleri okumaya devam ettiğini sanmak (`delay()` sırasında işlemci bekler, sensör okuyamaz!).",
+        "Parlak güneş ışığı altında siyah bandın yansıma yapabileceğini hesaba katmadan sabit `ref` ile test yapmak."
+      ],
+      "realWorldExample": "Atölye testinde `a = 250` ms gecikmeyle virajlardan dışarı taşan robotun gecikmesi `a = 15` ms'ye indirilip viraj PWM'i ayarlandığında 90° dönüşleri dahi kesintisiz tamamladığı gözlenir.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      ÇİZGİ İZLEYEN ROBOT TEST VE İNCE AYAR KONTROLÜ          |\n+--------------------------------------------------------------+\n|  1. Batarya >= 6,5 V?     (Hayır -> Şarj Et!)                |\n|  2. Seri Monitör Kalibr.  (ref = (Siyah_Ort + Beyaz_Ort)/2)  |\n|  3. Sensör Yüksekliği     (2–15 mm, zemine paralel)          |\n|  4. PWM & delay(a) Ayarı  (Akıcı tepki, virajda taşma yok)   |\n|  5. Farklı Işık/Zemin     (Parlama testi & siperlik kontrol) |\n+--------------------------------------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Çizgi İzleyen Robot",
+      "definition": "Zıt renkli zemin üzerindeki çizgiyi kızılötesi (IR) sensörlerle algılayıp mikrodenetleyici ve diferansiyel sürüşle otonom olarak takip eden mobil robot."
+    },
+    {
+      "term": "Diferansiyel Sürüş",
+      "definition": "Sağ ve sol iki tahrik tekerleğinin birbirinden bağımsız hız ve yönlerde döndürülmesiyle doğrusal hareket ve sağa/sola dönüş sağlayan sürüş yöntemi."
+    },
+    {
+      "term": "TCRT5000 Sensör",
+      "definition": "Kızılötesi verici LED ve alıcı fototransistörden oluşan, yüzeyden yansıyan ışık farkıyla 2–15 mm mesafeden siyah-beyaz çizgi algılayan optik sensör."
+    },
+    {
+      "term": "Açık-Kapalı (On-Off) Kontrol",
+      "definition": "Sensör durumuna göre motorların ara hız olmadan yalnızca tam açık veya kapalı/ters sürüldüğü basit ama yüksek hızda titreşimli kontrol yöntemi."
+    },
+    {
+      "term": "PID Kontrol",
+      "definition": "Oransal (P), İntegral (I) ve Türev (D) terimlerini birleştirerek çizgi sapmasını yumuşak, titreşimsiz ve yüksek doğrulukla düzelten kapalı çevrim kontrol yöntemi."
+    },
+    {
+      "term": "Referans (Eşik) Değeri (ref)",
+      "definition": "Analog IR sensör okumalarını yazılımda siyah çizgi (0) ve beyaz zemin (1) olarak ayıran, ortam ışığına göre kalibre edilen sınır değeri."
+    },
+    {
+      "term": "Serbest Dönen Tekerlek",
+      "definition": "İki tahrik tekerleğinin yanında robotun ağırlığını dengeleyen ve her yöne engelsiz dönebilen (bilye/sarhoş) destek tekerleği."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Çizgi izleyen robotta beyaz zemin ve siyah çizgi kızılötesi (IR) ışığa nasıl tepki verir?",
+      "back": "Beyaz (açık) zemin kızılötesi ışığı yüksek oranda YANSITIR; siyah çizgi ise kızılötesi ışığı büyük oranda SOĞURUR."
+    },
+    {
+      "front": "Diferansiyel sürüşlü çizgi izleyen robotun sola ve sağa dönmesi için sağ/sol motor hızları nasıl olmalıdır?",
+      "back": "Sola dönmek için sağ motor hızlı, sol motor yavaş (veya geri); sağa dönmek için sol motor hızlı, sağ motor yavaş (veya geri) döndürülür."
+    },
+    {
+      "front": "PID kontrolündeki P, I ve D bileşenlerinin her birinin görevi nedir?",
+      "back": "P (Oransal): Anlık sapmaya hızlı tepki verir. I (İntegral): Uzun süreli tek yönlü kalıcı sapmayı düzeltir. D (Türev): Sapma hızını dikkate alarak ani dönüşleri yumuşatır ve titreşimi azaltır."
+    },
+    {
+      "front": "Çizgi izleyen robot tasarımında önerilen bileşen seçim sırası nedir?",
+      "back": "Motor -> Motor Sürücü -> Sensörler -> Batarya -> Kontrolcü (mikrodenetleyici)."
+    },
+    {
+      "front": "MEB çizgi izleyen robot kodunda `sol_veri=1, orta_veri=0, sag_veri=1` ve `sol_veri=1, orta_veri=1, sag_veri=0` durumları ne anlama gelir? (0=siyah)",
+      "back": "1-0-1: Orta sensör siyah çizgiyi görüyor -> Robot düz İLERİ gider. 1-1-0: Sağ sensör çizgiyi görüyor -> Robot SAĞA döner."
+    },
+    {
+      "front": "Hafif virajda ve çizgi kaybında PWM nasıl uygulanır?",
+      "back": "Virajda iç motorun PWM'i düşürülür (ör. 120), dış motorun PWM'i artırılır (ör. 170). Çizgi kaybında son çizginin görüldüğü yöne doğru (iç 80, dış 160) arama dönüşü yapılır."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Çizgi izleyen robotta kullanılan IR sensörlerde siyah çizgi kızılötesi ışığı yüksek oranda yansıtırken beyaz zemin ışığı soğurur.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; tam tersidir. Beyaz zemin ışığı yansıtır, siyah çizgi ışığı soğurur."
+    },
+    {
+      "statement": "Diferansiyel sürüşte sağ motor hızlı ve sol motor yavaş döndürüldüğünde robot sola doğru döner.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Dış taraftaki sağ tekerlek daha fazla yol aldığından robot sola döner."
+    },
+    {
+      "statement": "PID kontrolündeki Türev (D) bileşeni, çizgiden sapma hızını dikkate alarak ani yön değişimlerini yumuşatır ve titreşimi azaltır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Türev terimi sönümleme etkisiyle robotun salınımını azaltır."
+    },
+    {
+      "statement": "Açık-Kapalı (On-Off) kontrol yönteminde motor hızları 0 ile 255 arasında çok hassas ara değerlerle kademeli olarak ayarlanır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. On-Off kontrolde ara hız kullanılmaz; motorlar ya tam hızda çalışır ya da durur/ters döner."
+    },
+    {
+      "statement": "Çizgi izleyen robotta bileşen seçimine önce motor, ardından motora uygun motor sürücü belirlenerek başlanmalıdır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. MEB 5.2'ye göre sıralama Motor -> Motor Sürücü -> Sensör -> Batarya -> Kontrolcü şeklindedir."
+    },
+    {
+      "statement": "İki adet seri 18650 lityum iyon pille çalışan çizgi izleyen robotta toplam gerilim 6,5 V'un altına düşmüşse piller şarj edilmeden test yapılmamalıdır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. 6,5 V altı hem aşırı deşarj hasarına hem de kararsız sensör/motor performansına yol açar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Sağ ve sol iki tahrik tekerleğinin hız farkıyla yön değiştirmesini sağlayan sürüş yöntemine ____ sürüş denir.",
+      "answer": "diferansiyel",
+      "acceptableAnswers": ["diferansiyel", "Diferansiyel"],
+      "explanation": "Diferansiyel sürüşte iki tekerlek aynı hızda düz gidişi, farklı hızlarda ise sağa/sola dönüşü sağlar."
+    },
+    {
+      "prompt": "Çizgi izleyen robotta siyah-beyaz ayrımını yapmak için kullanılan kızılötesi verici LED ve alıcı fototransistörlü sensör modülü ____ sensörüdür.",
+      "answer": "TCRT5000",
+      "acceptableAnswers": ["TCRT5000", "IR", "kızılötesi"],
+      "explanation": "MEB projesinde 3 kanallı TCRT5000 kızılötesi yansıma sensörü kullanılır."
+    },
+    {
+      "prompt": "PID kontrol yönteminde robotun uzun süre aynı yönde sapmasından kaynaklanan kalıcı hatayı zamanla düzelten bileşen ____ (I) kontroldür.",
+      "answer": "İntegral",
+      "acceptableAnswers": ["İntegral", "integral", "I"],
+      "explanation": "P anlık sapmaya, I biriken kalıcı hataya, D ise sapma hızına tepki verir."
+    },
+    {
+      "prompt": "Virajlı bir parkurda robotun savrulmadan dönebilmesi için virajın ____ tarafındaki motorun PWM değeri düşürülür, dış tarafındaki motorun PWM değeri artırılır.",
+      "answer": "iç",
+      "acceptableAnswers": ["iç", "İç"],
+      "explanation": "İç tekerlek daha kısa yay çizeceği için yavaşlatılır, dış tekerlek hızlandırılır."
+    },
+    {
+      "prompt": "Analog sensör değerlerini yazılımda siyah çizgi (0) ve beyaz zemin (1) olarak ayıran, ortam ışığına göre ayarlanan sınır değerine ____ (eşik) değeri denir.",
+      "answer": "referans",
+      "acceptableAnswers": ["referans", "Referans", "ref", "eşik"],
+      "explanation": "Seri monitörle belirlenen `ref` eşik değeri farklı ışık koşullarında doğru siyah-beyaz ayrımı sağlar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Beyaz Zemin / Siyah Çizgi",
+      "right": "IR ışığı yüksek yansıtır / IR ışığı büyük oranda soğurur"
+    },
+    {
+      "left": "Oransal (P) Kontrol",
+      "right": "Anlık çizgi sapmasına orantılı hızlı düzeltme üretir"
+    },
+    {
+      "left": "İntegral (I) Kontrol",
+      "right": "Uzun süreli tek yönlü kalıcı sapma hatasını giderir"
+    },
+    {
+      "left": "Türev (D) Kontrol",
+      "right": "Sapma hızını izleyerek ani dönüşleri yumuşatır, titreşimi azaltır"
+    },
+    {
+      "left": "Sol: 120, Sağ: 170 PWM",
+      "right": "Hafif sola viraj dönüşü hız ayarı"
+    },
+    {
+      "left": "TCRT5000 S2 / S3 / S4",
+      "right": "Kontrolcüde sırasıyla A3 (sol), A1 (orta), A5 (sağ) girişleri"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Çizgi izleyen robotta beyaz zemin üzerine çekilmiş siyah çizgiyi takip ederken TCRT5000 sensörlerinin çalışma prensibi nedir?",
+      "options": [
+        "Siyah çizgi ışığı yansıtır, beyaz zemin ışığı soğurur",
+        "Beyaz zemin kızılötesi ışığı yansıtır, siyah çizgi büyük oranda soğurur",
+        "Sensörler yalnızca ultrasonik ses dalgası yankısıyla renk ölçer",
+        "Sensörler zeminin manyetik alanını ölçerek çizgiyi bulur"
+      ],
+      "correctIndex": 1,
+      "explanation": "TCRT5000 vericisinin yaydığı IR ışık beyaz yüzeyden güçlü yansır, siyah çizgi tarafından soğurulur; alıcı fototransistör bu farkı gerilime çevirir."
+    },
+    {
+      "question": "Düz bir çizgide ilerlerken sağa doğru hafifçe sapan (sol motoru sağ motorundan mekanik olarak daha hızlı dönen) bir robotta PWM ile düz hareket dengelemesi nasıl yapılır?",
+      "options": [
+        "Sol motorun PWM değeri düşürülür veya sağ motorun PWM değeri artırılır",
+        "Sol motorun PWM değeri 255'e çıkarılır, sağ motor durdurulur",
+        "Her iki motorun kablosu yer değiştirilir",
+        "Serbest dönen tekerlek sökülür"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tablo 5.1'e göre hızlı çalışan motorun PWM'i azaltılarak (veya yavaş kalanın PWM'i artırılarak) düz gidiş dengelenir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi çizgi izleyen robotta PID kontrolün Açık-Kapalı (On-Off) kontrole göre temel üstünlüğüdür?",
+      "options": [
+        "Hiç sensör kullanmadan çizgiyi takip edebilmesi",
+        "Motor hızlarını sapma miktarına ve hızına göre kademeli PWM ile ayarlayarak yüksek hızlarda titreşimsiz ve akıcı takip sağlaması",
+        "Yalnızca 1 bitlik dijital çıkış kullanması",
+        "L298 motor sürücüye ihtiyaç duymaması"
+      ],
+      "correctIndex": 1,
+      "explanation": "PID kontrol P, I ve D terimleriyle PWM çıkışını sürekli ayarlayarak On-Off kontroldeki zikzak ve savrulmayı ortadan kaldırır."
+    },
+    {
+      "question": "MEB çizgi izleyen robot yazılımında (`0 = siyah`, `1 = beyaz`) `sol_veri == 0 && orta_veri == 1 && sag_veri == 1` koşulu gerçekleştiğinde robot nasıl hareket etmelidir?",
+      "options": [
+        "Düz ileri gitmelidir",
+        "Sağa dönmelidir (sol ileri, sağ geri)",
+        "Sola dönmelidir (sağ ileri, sol geri/yavaş)",
+        "Tamamen durmalıdır"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sol sensör siyah çizgiyi (`0`) algıladığına göre çizgi robotun solunda kalmıştır; robotun çizgiyi ortalaması için sola dönmesi (sağ ileri, sol yavaş/geri) gerekir."
+    },
+    {
+      "question": "MEB 5.2'ye göre çizgi izleyen robot projesinde donanım uyumunu maksimize eden doğru bileşen seçim sırası hangisidir?",
+      "options": [
+        "Kontrolcü -> Batarya -> Sensör -> Motor Sürücü -> Motor",
+        "Motor -> Motor Sürücü -> Sensörler -> Batarya -> Kontrolcü",
+        "Sensörler -> Kontrolcü -> Şasi -> Motor -> Batarya",
+        "Batarya -> Şasi -> Kontrolcü -> Motor -> Motor Sürücü"
+      ],
+      "correctIndex": 1,
+      "explanation": "MEB 5.2'de önce motor, sonra motora uygun motor sürücü, ardından sensörler, batarya ve kontrolcü seçilmesi önerilir."
+    },
+    {
+      "question": "Tablo 5.4'e göre keskin bir sağa virajda çizgi anlık olarak kaybolduğunda (son görülen çizgi sağda), robotun çizgiyi geri yakalaması için hangi PWM davranışı uygundur?",
+      "options": [
+        "Sol motor: 160, Sağ motor: 80 (sağa doğru arama)",
+        "Sol motor: 80, Sağ motor: 160 (sola doğru arama)",
+        "Sol motor: 0, Sağ motor: 0 (olduğu yerde durma)",
+        "Sol motor: 255, Sağ motor: 255 (tam hız düz devam)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Son çizgi sağdaysa robot dış tekerleği (sol: 160) hızlı, iç tekerleği (sağ: 80) yavaş sürerek sağa doğru arama yapar."
+    },
+    {
+      "question": "Siyah çizgi üzerinde `analogRead()` değeri 180, beyaz zemin üzerinde 760 okuyan bir TCRT5000 sensörü için en uygun `ref` (eşik) değeri aşağıdakilerden hangisidir?",
+      "options": [
+        "100",
+        "470",
+        "850",
+        "1020"
+      ],
+      "correctIndex": 1,
+      "explanation": "En kararlı eşik değeri siyah ve beyaz okumaların ortalamasıdır: (180 + 760) / 2 = 470."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Çizgi izleyen robotun temel çalışma döngüsünü algılamadan fiziksel harekete doğru sıraya diziniz.",
+      "items": [
+        "TCRT5000 kızılötesi verici LED'in zemine ışık göndermesi ve yansımanın alıcı fototransistörle okunması",
+        "Mikrodenetleyicinin A3, A1, A5 analog girişlerinden okunan değerleri `ref` eşiğiyle karşılaştırıp 0/1'e çevirmesi",
+        "Kontrol algoritmasının (On-Off veya PID) çizginin konumuna göre yön ve PWM hız değerlerini hesaplaması",
+        "L298 motor sürücünün mikrodenetleyiciden gelen lojik ve PWM sinyallerini güçlendirerek motor uçlarına uygulaması",
+        "İki tahrikli DC motorun diferansiyel sürüşle robotu çizgi üzerinde ileri, sağa veya sola yönlendirmesi"
+      ],
+      "explanation": "Algılama (IR) -> Sayısallaştırma/Karar (MCU) -> Güçlendirme (L298) -> Fiziksel Hareket (Diferansiyel Sürüş)."
+    },
+    {
+      "prompt": "Montajı tamamlanan çizgi izleyen robotun parkurda devreye alınma ve kalibrasyon adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Haricî multimetreyle 2S 18650 pil geriliminin 6,5 V'un üzerinde olduğunu doğrulamak",
+        "Sensör ve motor yazılımını mikrodenetleyiciye yükleyip seri monitörü (9600 bps) açmak",
+        "Sensörleri siyah bant ve beyaz zemin üzerinde gezdirerek analog değerlerin ortalamasından `ref` eşiğini ayarlamak",
+        "Robotu beyaz zeminli siyah çizgi parkuruna koyup düz gidiş ve sağ-sol dönüş tepkilerini gözlemlemek",
+        "PWM hız değerlerini ve `delay(a)` gecikme süresini farklı ışık/zemin koşullarında optimize etmek"
+      ],
+      "explanation": "Güvenli pil kontrolü -> Yazılım yükleme -> Seri monitör ref kalibrasyonu -> Parkur testi -> PWM/gecikme optimizasyonu."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Farklı Aydınlatmalı Yarışma Salonunda Çizgiyi Görememe Arızası",
+      "scenario": "Atölyede floresan ışık altında `ref = 400` ile kusursuz çalışan çizgi izleyen robot, yarışma günü güneş ışığı alan spor salonuna götürüldüğünde düz yolda bile çizgiyi hiç algılamadan rastgele sağa-sola dönmeye başlamıştır. Seri monitör bağlandığında siyah çizgide 580, beyaz zeminde 910 okunduğu görülmüştür.",
+      "question": "Bu sorunun nedeni nedir ve sahada en hızlı ve kalıcı çözüm nasıl uygulanır?",
+      "options": [
+        "Güçlü güneş ışığı kızılötesi yansımayı artırdığı için siyah çizgi okuması (580) bile `ref = 400` üstünde kalarak sürekli 'beyaz (1)' algılanmaktadır; yazılımdaki `ref` değeri ortam ortalamasına (~745) yükseltilmeli ve sensör çevresine ışık kesici siperlik eklenmelidir.",
+        "L298 motor sürücü yanmıştır, değiştirilmelidir.",
+        "65 mm tekerlekler 10 mm tekerleklerle değiştirilmelidir.",
+        "TCRT5000'in VCC ve GND uçları ters bağlanmalıdır."
+      ],
+      "correctIndex": 0,
+      "explanation": "Ortam güneş ışığı IR alıcıya ek yansıma kattığından siyah çizgi 580 (>400) okunmuştur. `ref` eşiği (580 + 910) / 2 ≈ 745 yapıldığında ve mekanik ışık siperliği eklendiğinde sorun tamamen çözülür."
+    },
+    {
+      "title": "Keskin Virajda Robotun Çizgiden Dışarı Savrulması",
+      "scenario": "5.5 Uygulaması'ndaki PWM kodunu test eden bir öğrenci, robotun düz şeritte çok hızlı gittiğini ancak keskin virajlara geldiğinde çizgiyi geç fark edip pistin dışına çıktığını görmüştür. Kod incelendiğinde `int a = 250;` (hareket gecikmesi 250 ms) ve tüm hareketlerde PWM'in `220` olduğu tespit edilmiştir.",
+      "question": "Robotun keskin virajlarda pistten çıkmasını önlemek için yazılımda hangi iki değişiklik yapılmalıdır?",
+      "options": [
+        "`a` gecikme süresi 1000 ms'ye çıkarılmalı ve PWM 255 yapılmalıdır.",
+        "`delay(a)` gecikme süresi küçültülerek (ör. 10–30 ms) sensör okuma tepkisi hızlandırılmalı, virajlarda iç motor PWM'i düşürülüp dış motor PWM'i kontrollü tutulmalı (veya PID kontrol uygulanmalı) ve çizgi kaybı arama kodu eklenmelidir.",
+        "Orta sensör kabloları sökülerek yalnızca tek sensörle gidilmelidir.",
+        "Batarya gerilimi 5 V'un altına düşürülerek motorlar yavaşlatılmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "250 ms'lik `delay()` boyunca robot kör biçimde 220 PWM hızla ilerlediği için virajı kaçırır. Gecikme kısaltılmalı ve viraj içi/dışı PWM farkı (veya PID) uygulanmalıdır."
+    }
+  ]
+}

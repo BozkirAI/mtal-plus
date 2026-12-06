@@ -1,0 +1,346 @@
+{
+  "id": "11-elektrik-elektronik-haberlesme-u3",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Haberleşme",
+  "subjectSlug": "haberlesme",
+  "branches": [
+    "haberlesme-sistemleri"
+  ],
+  "unitNumber": 3,
+  "title": "Sayısal Haberleşme",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Haberleşme 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/HABERLEŞME-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "98-144",
+    "chapter": "3. Öğrenme Birimi: Sayısal Haberleşme"
+  },
+  "summaryCards": [
+    {
+      "heading": "Sayısal Haberleşmenin Avantajları ve Nyquist Örnekleme",
+      "coreIdea": "Sayısal haberleşme gürültüye yüksek bağışıklık, hata düzeltme ve şifreleme sağlar; analog sinyali kayıpsız sayısallaştırmak için örnekleme frekansı f_s ≥ 2 · f_max (Nyquist) olmalıdır.",
+      "detailedExplanation": "Sayısal (dijital) haberleşmede bilgi 0 ve 1 bitlerinden oluşan ayrık seviyelerle iletilir. Analog sinyali sayısallaştırmak için Analog-Dijital Çevirici (ADC) üç adım uygular: 1) Örnekleme (Sampling): Sürekli sinyalin belirli zaman aralıklarıyla örneklerinin alınması (PAM). Nyquist-Shannon örnekleme teoremine göre örtüşme (aliasing) hatası olmaması için örnekleme frekansı f_s, sinyalin en yüksek frekansının en az 2 katı olmalıdır (f_s ≥ 2 · f_max). 2) Kuantalama (Quantization): Örnek genliklerinin en yakın ayrık basamağa yuvarlanması. 3) Kodlama (Encoding): Her kuantalanmış seviyenin ikili (binary) bit dizisine dönüştürülmesi.",
+      "bulletPoints": [
+        "Sayısal haberleşme gürültüyü birikmeden rejenerasyon (yeniden üretme) ile temizleyebilir, şifrelenebilir ve sıkıştırılabilir.",
+        "Nyquist kriteri: f_s ≥ 2 · f_max (ör. 4 kHz telefon sesi için f_s = 8 kHz örnekleme kullanılır).",
+        "Örnekleme frekansı 2·f_max'tan düşük seçilirse 'Aliasing (Frekansta Örtüşme)' bozulması meydana gelir.",
+        "Alıcıda sayısal veriyi tekrar analoğa çevirmek için DAC (ör. R-2R merdiven tip) ve alçak geçiren filtre kullanılır."
+      ],
+      "examTip": "Nyquist örnekleme teoremi: f_s ≥ 2 · f_max. Örnek: 3,4 kHz'lik ses sinyali için minimum örnekleme frekansı 6,8 kHz (standart telefonlarda 8 kHz) seçilir!",
+      "commonMistakes": [
+        "Nyquist frekansını f_s = f_max sanmak (2 katı olmalıdır).",
+        "Kuantalama hatasının örnekleme hızıyla tamamen yok edilebileceğini düşünmek (kuantalama hatası bit sayısı artırılarak azaltılır)."
+      ],
+      "realWorldExample": "Standart dijital telefon sisteminde (PCM) 4 kHz bant sınırlı ses 8 kHz hızında örneklenir, 8 bit ile kodlanır ve 8000 × 8 = 64 kbps veri hızı elde edilir.",
+      "textDiagram": "[Analog Sinyal] ─► [Örnekleme (f_s ≥ 2f_max)] ─► [Kuantalama] ─► [Kodlama (0/1)] ─► [DAC (R-2R) + Filtre]"
+    },
+    {
+      "heading": "Darbe Modülasyonları: PCM, DM, PAM, PWM, PPM",
+      "coreIdea": "PCM sinyali ikili kodlarken Delta Modülasyonu (DM) ardışık farkları 1 bit ile iletir; PAM, PWM ve PPM ise darbelerin genlik, genişlik ve konumunu değiştirir.",
+      "detailedExplanation": "Analog bilginin darbe trenleriyle taşınmasında farklı yöntemler vardır: PAM (Darbe Genlik Modülasyonu) darbelerin yüksekliğini değiştirir; PWM (Darbe Genişlik Modülasyonu) darbelerin doluluk (duty cycle) süresini değiştirir (555 entegresi veya karşılaştırıcı ile kolayca üretilir); PPM (Darbe Pozisyon Modülasyonu) darbelerin zaman konumunu kaydırır. Tam sayısal olan PCM (Darbe Kod Modülasyonu) ise her örneği n-bit ikili sayıya çevirir (2ⁿ seviye). Delta Modülasyonu (DM) ise yalnızca bir önceki örneğe göre sinyalin arttığını (1) veya azaldığını (0) tek bit olarak göndererek devre karmaşıklığını azaltır; ancak sinyal çok hızlı değişirse 'eğim aşırı yüklenmesi (slope overload)' oluşabilir.",
+      "bulletPoints": [
+        "PCM veri hızı: Bit hızı (bps) = f_s · n (n: örnek başına bit sayısı).",
+        "Delta Modülasyonu (DM) her örnek için yalnızca 1 bit (artış/azalış farkı) gönderir.",
+        "PWM'de darbe frekansı sabittir, yalnızca darbenin 'ON' kalma süresi (genişliği) bilgiye göre değişir.",
+        "R-2R merdiven tipi DAC yalnızca iki direnç değeri (R ve 2R) kullanarak sayısal bitleri hassas analog voltaja çevirir."
+      ],
+      "examTip": "Delta Modülasyonunda (DM) giriş sinyali adım boyutundan daha hızlı yükselirse 'eğim aşırı yüklenmesi (slope overload)' bozulması oluşur.",
+      "commonMistakes": [
+        "PWM'de darbe genişliğiyle birlikte frekansın da değiştiğini sanmak (PWM'de frekans sabit, duty cycle değişkendir).",
+        "PCM ile PAM'ı karıştırmak (PAM hâlâ analog genliklidir, PCM ise 0-1 bitlerine kodlanmıştır)."
+      ],
+      "realWorldExample": "Bir ses sinyali 10 kHz ile örneklenip 8 bit PCM ile kodlanırsa kanal bit hızı 10.000 × 8 = 80 kbps olur.",
+      "textDiagram": "Darbe Türleri: PAM (Genlik) | PWM (Genişlik/Duty) | PPM (Konum) | PCM (n-bit İkili) | DM (1-bit Fark)"
+    },
+    {
+      "heading": "Sayısal Modülasyon Teknikleri: ASK, FSK, PSK ve QAM",
+      "coreIdea": "Sayısal veriyi (0 ve 1) radyo/kablo kanalından taşımak için taşıyıcının genliği (ASK), frekansı (FSK), fazı (PSK) veya hem genlik hem fazı (QAM) anahtarlanır.",
+      "detailedExplanation": "0 ve 1 dijital verileri uzun mesafe RF veya analog kanallardan göndermek için taşıyıcı üzerine bindirilir (Sayısal-Analog Modülasyon). ASK (Genlik Kaydırmalı Anahtarlama): '1' için taşıyıcı var, '0' için yok veya düşük genlikli gönderilir; basit ama gürültüye duyarlıdır. FSK (Frekans Kaydırmalı Anahtarlama): '1' ve '0' bitleri için iki farklı frekans (f1, f2) gönderilir; gürültüye dirençlidir. PSK (Faz Kaydırmalı Anahtarlama): '1' ve '0' için taşıyıcı fazı 180° döndürülür (BPSK) veya 4 farklı fazda 2'şer bit gönderilir (QPSK). QAM (Karesel Genlik Modülasyonu) ise hem genliği hem fazı birlikte değiştirerek (ör. 16-QAM, 64-QAM) aynı bant genişliğinde çok daha yüksek veri hızı (Mbps/Gbps) elde eder.",
+      "bulletPoints": [
+        "ASK: Genlik değişir; FSK: Frekans değişir; PSK: Faz değişir; QAM: Hem genlik hem faz değişir.",
+        "QPSK aynı anda 2 bit (4 faz durumu), 16-QAM ise tek sembolde 4 bit (16 durum) taşır.",
+        "Modern Wi-Fi, 4G/5G ve DVB-S2/C yayınlarında yüksek hız için QAM ve PSK modülasyonları kullanılır.",
+        "Alıcıda demodülasyon sonrası eşik karşılaştırıcı (comparator) ile 0 ve 1 bitleri yeniden oluşturulur."
+      ],
+      "examTip": "Aynı sembolde hem genlik hem de fazı değiştirerek yüksek veri hızı sağlayan sayısal modülasyon tekniği QAM'dır.",
+      "commonMistakes": [
+        "PCM (analogdan sayısala kodlama) ile ASK/FSK/PSK (sayısal verinin taşıyıcıya bindirilmesi) kavramlarını karıştırmak.",
+        "16-QAM'de sembol başına 16 bit taşındığını sanmak (2⁴ = 16 durum olduğu için sembol başına 4 bit taşınır)."
+      ],
+      "realWorldExample": "Eski modem ve çağrı cihazlarında FSK kullanılırken, modern 4G/Wi-Fi modemlerde yüksek hız için 64-QAM ve 256-QAM kullanılır.",
+      "textDiagram": "0/1 Bit Akışı ─┬─► ASK (Genlik Değişir)\n               ├─► FSK (f1 / f2 Değişir)\n               ├─► PSK (0° / 180° Faz Değişir)\n               └─► QAM (Genlik + Faz Birlikte Değişir)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Nyquist Örnekleme Kriteri",
+      "definition": "Analog bir sinyalin bilgi kaybı olmadan geri elde edilebilmesi için örnekleme frekansının sinyaldeki en yüksek frekansın en az iki katı (f_s ≥ 2·f_max) olması şartı."
+    },
+    {
+      "term": "PCM (Darbe Kod Modülasyonu)",
+      "definition": "Analog sinyali örnekleme, kuantalama ve ikili (binary) kodlama aşamalarından geçirerek tam sayısal veriye dönüştüren yöntem."
+    },
+    {
+      "term": "Delta Modülasyonu (DM)",
+      "definition": "Ardışık örnekler arasındaki değişimi (artış/azalış) her adımda yalnızca 1 bit ile kodlayan basit sayısal modülasyon."
+    },
+    {
+      "term": "R-2R Merdiven Tipi DAC",
+      "definition": "Yalnızca R ve 2R değerinde iki direnç kullanarak dijital bitleri analog gerilime dönüştüren hassas çevirici devresi."
+    },
+    {
+      "term": "ASK / FSK / PSK / QAM",
+      "definition": "Sayısal 0/1 bitlerine göre taşıyıcının sırasıyla genliğini (ASK), frekansını (FSK), fazını (PSK) veya hem genlik hem fazını (QAM) değiştiren modülasyonlar."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Analog sinyali sayısallaştırmanın (ADC / PCM) üç temel adımı sırasıyla nelerdir?",
+      "back": "1) Örnekleme (Sampling), 2) Kuantalama (Quantization), 3) Kodlama (Encoding)."
+    },
+    {
+      "front": "Nyquist teoremine göre 10 kHz bant genişliğindeki bir sinyalin minimum örnekleme frekansı kaç kHz olmalıdır?",
+      "back": "f_s ≥ 2 · 10 kHz = 20 kHz."
+    },
+    {
+      "front": "8 kHz ile örneklenen ve her örneği 8 bit ile kodlanan bir PCM ses kanalının veri hızı (bps) kaçtır?",
+      "back": "8.000 × 8 = 64.000 bps (64 kbps)."
+    },
+    {
+      "front": "ASK, FSK ve PSK modülasyonlarında taşıyıcının hangi özellikleri anahtarlanır?",
+      "back": "ASK'da genlik, FSK'da frekans, PSK'da faz açısı."
+    },
+    {
+      "front": "R-2R merdiven tipi DAC devresinin temel avantajı nedir?",
+      "back": "Çok farklı direnç değerleri yerine yalnızca R ve 2R olmak üzere iki direnç değeri kullanarak yüksek doğrulukta dijital-analog dönüşüm sağlaması."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Nyquist kriterine göre örnekleme frekansı sinyalin maksimum frekansından küçük seçilebilir.",
+      "isTrue": false,
+      "explanation": "Örnekleme frekansı en yüksek sinyal frekansının en az iki katı (f_s ≥ 2·f_max) olmalıdır; aksi hâlde aliasing (örtüşme) olur."
+    },
+    {
+      "statement": "Sayısal haberleşmede tekrarlayıcılar (regenerative repeater) gürültüyü süzüp 0 ve 1 bitlerini tertemiz yeniden üretebilir.",
+      "isTrue": true,
+      "explanation": "Analogda gürültü de yükselirken, sayısalda eşikleme ile gürültü tamamen temizlenir."
+    },
+    {
+      "statement": "Delta Modülasyonunda (DM) her örnekleme adımında 8 bitlik kod gönderilir.",
+      "isTrue": false,
+      "explanation": "Delta Modülasyonu yalnızca artış veya azalış yönünü bildiren 1 bit gönderir."
+    },
+    {
+      "statement": "QAM modülasyonu hem taşıyıcı genliğini hem de fazını aynı anda değiştirerek yüksek veri hızı sağlar.",
+      "isTrue": true,
+      "explanation": "16-QAM, 64-QAM gibi yöntemler sembol başına çoklu bit taşır."
+    },
+    {
+      "statement": "PWM (Darbe Genişlik Modülasyonu) sinyalinde frekans sabit kalır, darbenin açık kalma süresi (duty cycle) bilgiye göre değişir.",
+      "isTrue": true,
+      "explanation": "Bilgi darbe genişliğinin (süresinin) değişimiyle taşınır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Nyquist teoremine göre örtüşme hatası olmaması için örnekleme frekansı f_s ≥ ____ · f_max olmalıdır.",
+      "answer": "2",
+      "acceptableAnswers": [
+        "2",
+        "iki"
+      ],
+      "hint": "En yüksek frekansın ... katı.",
+      "explanation": "En az 2 kat hızda örnekleme sinyali eksiksiz yakalar."
+    },
+    {
+      "prompt": "Analog sinyali örnekleme, kuantalama ve ikili kodlama adımlarıyla sayısallaştıran yönteme ____ (Darbe Kod Modülasyonu) denir.",
+      "answer": "PCM",
+      "acceptableAnswers": [
+        "PCM",
+        "pcm"
+      ],
+      "hint": "Pulse Code Modulation kısaltması.",
+      "explanation": "PCM dijital ses ve telekomünikasyonun temelidir."
+    },
+    {
+      "prompt": "Sayısal 0 ve 1 bitlerine göre taşıyıcının frekansının f1 ve f2 arasında değiştirildiği modülasyona ____ denir.",
+      "answer": "FSK",
+      "acceptableAnswers": [
+        "FSK",
+        "fsk"
+      ],
+      "hint": "Frequency Shift Keying.",
+      "explanation": "FSK gürültüye karşı ASK'dan daha dayanıklıdır."
+    },
+    {
+      "prompt": "Taşıyıcının hem genliğini hem de fazını birlikte değiştiren sayısal modülasyon türü ____'dır.",
+      "answer": "QAM",
+      "acceptableAnswers": [
+        "QAM",
+        "qam"
+      ],
+      "hint": "Quadrature Amplitude Modulation.",
+      "explanation": "QAM yüksek hızlı modem ve Wi-Fi sistemlerinde kullanılır."
+    },
+    {
+      "prompt": "Yalnızca iki direnç değeri (R ve 2R) ile dijital veriyi analoğa çeviren devre ____ merdiven tipi DAC'tır.",
+      "answer": "R-2R",
+      "acceptableAnswers": [
+        "R-2R",
+        "r-2r"
+      ],
+      "hint": "Merdiven direnç ağı.",
+      "explanation": "R-2R DAC üretimi kolay ve hassas bir dijital-analog çeviricidir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "PCM",
+      "right": "Örnekleme + Kuantalama + İkili Kodlama",
+      "hint": "Darbe Kod Modülasyonu"
+    },
+    {
+      "left": "Delta Modülasyonu (DM)",
+      "right": "Her adımda 1 bit (artış/azalış) iletir",
+      "hint": "Fark kodlaması"
+    },
+    {
+      "left": "ASK",
+      "right": "0 ve 1'e göre taşıyıcı genliğini değiştirir",
+      "hint": "Genlik kaydırmalı"
+    },
+    {
+      "left": "FSK",
+      "right": "0 ve 1'e göre taşıyıcı frekansını değiştirir",
+      "hint": "Frekans kaydırmalı"
+    },
+    {
+      "left": "PSK",
+      "right": "0 ve 1'e göre taşıyıcı fazını değiştirir",
+      "hint": "Faz kaydırmalı"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Maksimum frekansı f_max = 5 kHz olan bir analog sinyalin Nyquist teoremine göre kayıpsız örneklenebilmesi için minimum örnekleme frekansı ne olmalıdır?",
+      "options": [
+        "2,5 kHz",
+        "5 kHz",
+        "10 kHz",
+        "25 kHz"
+      ],
+      "correctIndex": 2,
+      "explanation": "f_s ≥ 2 · f_max = 2 · 5 = 10 kHz."
+    },
+    {
+      "question": "12 kHz hızında örneklenen ve 8 bitlik seviyelerle kodlanan bir PCM sisteminin bit iletim hızı kaç kbps'dir?",
+      "options": [
+        "20 kbps",
+        "48 kbps",
+        "96 kbps",
+        "192 kbps"
+      ],
+      "correctIndex": 2,
+      "explanation": "Bit hızı = 12.000 örnek/sn × 8 bit/örnek = 96.000 bps = 96 kbps."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi sayısal veriyi (0 ve 1) taşırken taşıyıcı sinyalin faz açısını değiştirir?",
+      "options": [
+        "ASK",
+        "FSK",
+        "PSK",
+        "PAM"
+      ],
+      "correctIndex": 2,
+      "explanation": "PSK (Phase Shift Keying) faz kaydırmalı anahtarlamadır."
+    },
+    {
+      "question": "555 zamanlayıcı entegresi kullanılarak girişteki analog gerilime göre darbe süresinin (duty cycle) değiştirildiği modülasyon hangisidir?",
+      "options": [
+        "PWM (Darbe Genişlik Modülasyonu)",
+        "PCM",
+        "PSK",
+        "AM"
+      ],
+      "correctIndex": 0,
+      "explanation": "PWM sabit frekansta darbe genişliğini değiştirir."
+    },
+    {
+      "question": "Örnekleme frekansı Nyquist sınırının (2·f_max) altında tutulursa hangi bozulma meydana gelir?",
+      "options": [
+        "Aşırı modülasyon",
+        "Aliasing (frekansta örtüşme)",
+        "Zayıflama",
+        "Yansıma"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yetersiz örnekleme hızı yüksek frekansların düşük frekans gibi görünmesine (aliasing) yol açar."
+    },
+    {
+      "question": "16-QAM sayısal modülasyon tekniğinde her bir sembolde kaç bit veri taşınır?",
+      "options": [
+        "1 bit",
+        "2 bit",
+        "4 bit",
+        "16 bit"
+      ],
+      "correctIndex": 2,
+      "explanation": "2⁴ = 16 farklı genlik-faz durumu olduğu için sembol başına 4 bit taşınır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Analog bir ses sinyalinin PCM ile sayısallaştırılıp alıcıda tekrar analoğa dönüştürülmesini sıraya diziniz.",
+      "items": [
+        "Ses sinyalinin Nyquist hızında (f_s ≥ 2·f_max) örneklenmesi",
+        "Örnek genliklerinin ayrık basamaklara kuantalanması ve n-bit ikili koda çevrilmesi",
+        "Sayısal bit akışının kanal üzerinden iletilmesi",
+        "Alıcıda R-2R DAC ve alçak geçiren filtre ile orijinal sesin geri elde edilmesi"
+      ],
+      "explanation": "Örnekleme -> Kuantalama/Kodlama -> İletim -> DAC + Filtre."
+    },
+    {
+      "prompt": "Modülasyon türlerini aynı sembolde taşıdıkları bit sayısına göre azdan çoğa sıralayınız.",
+      "items": [
+        "BPSK (2 faz durumu -> sembol başına 1 bit)",
+        "QPSK (4 faz durumu -> sembol başına 2 bit)",
+        "16-QAM (16 durum -> sembol başına 4 bit)",
+        "64-QAM (64 durum -> sembol başına 6 bit)"
+      ],
+      "explanation": "1 bit -> 2 bit -> 4 bit -> 6 bit."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Düşük Örnekleme Hızından Doğan Ses Bozulması",
+      "scenario": "Bir öğrenci 6 kHz frekanslı bir sinyali ADC devresiyle sayısallaştırırken örnekleme saatini 8 kHz olarak ayarlıyor. DAC çıkışında ise 6 kHz yerine 2 kHz'lik sahte bir sinyal duyuluyor.",
+      "question": "Bu hatanın sebebi nedir ve nasıl düzeltilmelidir?",
+      "options": [
+        "8 kHz örnekleme Nyquist sınırı olan 2·6 = 12 kHz'in altında kaldığı için aliasing (örtüşme) oluşmuştur; f_s ≥ 12 kHz (ör. 15–20 kHz) seçilmelidir",
+        "R-2R dirençleri ters bağlanmıştır",
+        "QAM kullanılmalıdır",
+        "DAC filtresi çıkarılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "f_s < 2·f_max olduğunda |f_s - f_max| = |8 - 6| = 2 kHz sahte frekans (aliasing) oluşur."
+    },
+    {
+      "title": "Gürültülü Ortamda ASK Yerine FSK Seçimi",
+      "scenario": "Sanayi tesisinde iki cihaz arasında 433 MHz kablosuz veri iletimi için ASK modülasyonlu ucuz modül kullanıldığında yakındaki kaynak makinesi çalışırken veri paketleri bozuluyor.",
+      "question": "Mühendisin önermesi gereken daha dayanıklı modülasyon değişikliği nedir?",
+      "options": [
+        "Bilgiyi genlik yerine frekans/faz değişiminde taşıyan FSK veya PSK modülasyonlu alıcı-vericiye geçmek",
+        "Örnekleme hızını düşürmek",
+        "PWM kullanmak",
+        "R-2R DAC eklemek"
+      ],
+      "correctIndex": 0,
+      "explanation": "Darbe gürültüleri sinyal genliğini bozar; FSK/PSK genlik gürültüsüne karşı ASK'dan çok daha dayanıklıdır."
+    }
+  ]
+}

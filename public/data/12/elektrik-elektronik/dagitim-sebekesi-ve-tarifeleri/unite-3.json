@@ -1,0 +1,403 @@
+{
+  "id": "12-elektrik-elektronik-dagitim-sebekesi-ve-tarifeleri-u3",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Dağıtım Şebekesi ve Tarifeleri",
+  "subjectSlug": "dagitim-sebekesi-ve-tarifeleri",
+  "unitNumber": 3,
+  "title": "Endeks Okuma",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Dağıtım Şebekesi ve Tarifeleri 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/DAĞITIM ŞEBEKESİ VE TARİFELERİ_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "158-209",
+    "chapter": "3. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Elektrik İş ve Enerji Hesapları ile Sayaç Çeşitleri",
+      "coreIdea": "Elektrik sayaçları bir devrede zaman içinde tüketilen veya üretilen aktif ve reaktif enerjiyi (kWh / kVARh) ölçer; ölçüm prensibine, faz sayısına ve bağlantı tipine göre farklı sınıflara ayrılır.",
+      "detailedExplanation": "Fizikte iş W = F · x, elektriksel enerji ise gücün zamanla çarpımı olan W = P · t (P = W / t) bağıntısıyla tanımlanır. Bir fazlı AC devrelerde tüketilen aktif enerji W = U · I · cosφ · t, üç fazlı dengeli AC devrelerde ise W = √3 · U · I · cosφ · t formülüyle hesaplanır (SI birimi Joule = W·s olmakla birlikte faturalandırmada kWh kullanılır; 1 kWh = 3,6 MJ). Tüketilen veya üretilen bu enerjiyi ölçen cihazlara elektrik sayacı denir. Sayaçlar çeşitli ölçütlere göre sınıflandırılır: (1) Akım türüne göre DC ve AC; (2) Faz sayısına göre tek fazlı (monofaze, 2 telli) ve üç fazlı (trifaze: dengesiz/nötrlü sistemler için 4 telli 3 elemanlı veya nötrsüz sistemler için 3 telli Aron bağlantılı); (3) Bağlantı yöntemine göre doğrudan (direkt) bağlı sayaçlar (genellikle 100–120 A'e kadar) ve X5 primer (akım trafosu 5 A sekonderli veya hem akım hem gerilim trafolu) sayaçlar; (4) Ölçüm teknolojisine göre mekanik (indüksiyon) ve elektronik (dijital/akıllı) sayaçlar; (5) Ölçtüğü büyüklüğe göre aktif, reaktif ve her ikisini birden ölçen kombi sayaçlar; (6) Tarife yapısına göre tek zamanlı, çok zamanlı (üç zamanlı), tek terimli ve çift terimli (maksimum demand ölçen) sayaçlar; (7) Kullanım amacına göre faturalandırmaya esas ana sayaç ve tesis içi maliyet takibi sağlayan süzme sayaç. Mekanik indüksiyon sayacında kalın telli akım bobini devreye SERİ, ince telli çok sarımlı gerilim bobini devreye PARALEL bağlanır; iki bobinin manyetik alanlarının alüminyum diskte oluşturduğu fuko akımları diski döndürür, daimî fren mıknatısı ise dönüş hızını güçle orantılı kılar.",
+      "bulletPoints": [
+        "Aktif enerji: Tek fazda W = U · I · cosφ · t; üç fazda W = √3 · U · I · cosφ · t (birim: kWh).",
+        "Mekanik (indüksiyon) sayaçta kalın akım bobini devreye SERİ, ince gerilim bobini PARALEL bağlanır.",
+        "100–120 A üzerindeki tesislerde X5 akım trafolu (ve OG'de gerilim trafolu) sayaçlar kullanılır; okunan fark çarpanla çarpılır.",
+        "Kombi sayaç, aynı gövdede hem aktif (kWh) hem de endüktif/kapasitif reaktif (kVARh) enerjiyi ölçer.",
+        "Süzme sayaç resmi faturalandırma için değil, tesis içindeki alt bölümlerin/kiracıların tüketimini izlemek için kullanılır."
+      ],
+      "examTip": "Mekanik sayaçta 'akım bobini = kalın tel, az sarım, SERİ; gerilim bobini = ince tel, çok sarım, PARALEL' kuralını ve X5 sayacın akım trafosuyla kullanıldığını kesinlikle unutma!",
+      "commonMistakes": [
+        "Akım trafolu (X5) sayaçta ekranda okunan son-ilk endeks farkını trafo çevirme oranıyla (çarpanla) çarpmadan doğrudan tüketim sanmak.",
+        "Mekanik sayaçta gerilim bobininin kalın telden yapılıp devreye seri bağlandığını söylemek (tam tersidir: akım bobini kalın ve seri, gerilim bobini ince ve paraleldir)."
+      ],
+      "realWorldExample": "400 V üç fazlı bir atölyede hat akımı 20 A ve cosφ = 0,85 iken 5 saat çalışan makinenin tükettiği aktif enerji W = √3 · 400 · 20 · 0,85 · 5 ≈ 58.890 Wh = 58,89 kWh olur.",
+      "textDiagram": "+--------------------------------------------------------------+\n|      MEKANİK SAYAÇ BOBİN BAĞLANTISI & SAYAÇ SINIFLARI        |\n+--------------------------------------------------------------+\n|  L1 ──[Kalın Akım Bobini (SERİ)]────────┬───> Yük            |\n|                                         │                    |\n|                            [İnce Gerilim Bobini] (PARALEL)   |\n|                            [Alüminyum Disk + Fren Mıknatısı] |\n|  N  ────────────────────────────────────┴───> Yük            |\n+--------------------------------------------------------------+\n|  DİREKT (≤100-120A)  |  X5 TRAFOLU (>100A: Çarpan = K_I·K_U) |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Elektronik Sayaçlar, Enerji Analizörü Farkı ve Yasal Onaylar (MID / EPDK / TEDAŞ)",
+      "coreIdea": "Elektronik sayaçlar mikrodenetleyici, LCD ekran, optik port ve müdahale sensörleriyle yüksek doğrulukta faturalandırma yapar; enerji analizöründen en temel farkı mühürlü, silinmez hafızalı ve haricî besleme gerektirmeyen resmî ölçüm cihazı olmasıdır.",
+      "detailedExplanation": "Günümüzde mekanik sayaçların yerini alan elektronik (statik) elektrik sayaçları; akım ve gerilim sensörlerinden (şönt, akım trafosu, gerilim bölücü) aldığı analog sinyalleri mikrodenetleyici (MCU) içinde örnekleyerek aktif/reaktif enerjiyi, maksimum demandı ve tarife dilimlerini hassas biçimde hesaplar. Elektronik sayaçlar LCD ekrana, kızılötesi optik okuma portuna, elektrik kesintisinde saati/hafızayı koruyan dahili pile/süperkapasitöre ve gövde ya da klemens kapağı açıldığında tarih-saat kaydeden güvenlik (tamper) algılayıcılarına sahiptir. Türkiye'de faturalandırmaya esas elektrik sayaçlarının Avrupa Ölçü Aletleri Direktifi MID (MI-003), Sanayi ve Teknoloji Bakanlığı tip onayı, EPDK ve TEDAŞ şartnamelerine uygun olması, mühürlü takılması ve periyodik olarak 10 yılda bir damga/muayeneye tabi tutulması gerekir. Elektrik sayaçları sıkça 'Enerji Analizörleri' ile karşılaştırılır ancak görevleri farklıdır: (1) Elektrik sayacı faturalandırmaya esas resmî cihazdır, mühürlenir, hafızasındaki kümülatif tüketim değerleri kullanıcı tarafından silinemez ve çalışmak için haricî yardımcı beslemeye ihtiyaç duymaz (ölçtüğü şebekeden beslenir). (2) Enerji analizörü ise şebeke kalitesini izlemek için kullanılan pano cihazıdır; faz akım/gerilimleri, güç faktörü, harmonikler (THD), çalışma saatleri, alarm/röle çıkışları gibi onlarca parametreyi ölçer, enerji/demand sayaçları kullanıcı tarafından resetlenebilir, mühürsüzdür ve çoğunlukla ayrı yardımcı besleme klemensine sahiptir.",
+      "bulletPoints": [
+        "Faturalandırmaya esas sayaçlar MID (MI-003) direktifine, EPDK ve TEDAŞ şartnamelerine uygun ve mühürlü olmalıdır.",
+        "Elektronik sayaçlar dahili mikrodenetleyici, gerçek zaman saati (RTC), LCD, optik port ve kapak açma (tamper) kaydına sahiptir.",
+        "Sayaç vs Enerji Analizörü: Sayaç mühürlüdür, kümülatif hafızası silinemez ve yardımcı besleme istemez.",
+        "Enerji analizörü harmonik (THD), faz açısı, min/maks değer ve koruma rölesi gibi gelişmiş şebeke analizi sunar ancak resmî faturalandırmada kullanılmaz.",
+        "Elektronik sayaçlarda gövde kapağı veya klemens kapağı açıldığında kaçak/müdahale denetimi için tarih-saat loglanır."
+      ],
+      "examTip": "Sayaç ile Enerji Analizörü farkı sorulduğunda 3 altın kuralı hatırla: Sayaç (1) resmî mühürlüdür, (2) kümülatif enerji hafızası sıfırlanamaz, (3) ayrı yardımcı besleme gerektirmez; analizörde ise veriler resetlenebilir ve harmonik (THD) ölçülür!",
+      "commonMistakes": [
+        "Panodaki enerji analizöründen okunan kWh değerinin elektrik dağıtım şirketince resmî fatura kesmek için kullanılabileceğini sanmak.",
+        "Elektronik sayaçların elektrik kesilince hafızasındaki toplam endeks ve saat bilgilerini sildiğini düşünmek (kalıcı bellek ve pil/kapasitör yedeklemesi vardır)."
+      ],
+      "realWorldExample": "Bir fabrika elektrik şefi, faturalandırma için TEDAŞ mühürlü X5 elektronik kombi sayacı kullanırken, aynı panoya taktığı enerji analizörü sayesinde tesisindeki 5. ve 7. akım harmoniklerini (THD) izleyip filtre tasarlar.",
+      "textDiagram": "+--------------------------------------------------------------+\n|         ELEKTRONİK SAYAÇ  vs.  ENERJİ ANALİZÖRÜ              |\n+--------------------------------------------------------------+\n|  Özellik          | Elektronik Sayaç   | Enerji Analizörü    |\n|  ─────────────────┼────────────────────┼───────────────────  |\n|  Resmî Fatura     | Evet (MID/TEDAŞ)   | Hayır (İzleme amaç.)|\n|  Mühür / Tamper   | Var (Kapak kaydı)  | Yok                 |\n|  Hafıza Sıfırlama | Silinemez          | Resetlenebilir      |\n|  Yardımcı Besleme | Gerektirmez        | Genellikle gerekir  |\n|  Harmonik (THD)   | Standartta yok     | Ölçer ve izler      |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Endeks Hesabı, Zaman Dilimli Tarifeler (T1-T2-T3), Kademeli Tarife ve Yeşil Tarife",
+      "coreIdea": "Tüketilen enerji son endeksten ilk endeks çıkarılarak (W_E = W_E(SON) - W_E(İLK)) bulunur; üç zamanlı tarifede tüketim gündüz (T1), puant (T2) ve gece (T3) dilimlerine göre farklı birim fiyatlarla ücretlendirilir.",
+      "detailedExplanation": "Bir fatura dönemindeki elektrik tüketimi, sayacın dönem sonundaki okuma değerinden bir önceki dönemin okuma değerinin çıkarılmasıyla hesaplanır: W_E = W_E(SON) - W_E(İLK). Eğer sayaç akım trafolu (X5) veya akım+gerilim trafoluysa bu fark ayrıca sayaç çarpanı (K = K_I · K_U) ile çarpılarak gerçek kWh tüketimi bulunur. Türkiye elektrik tarifelerinde tüketiciler tek zamanlı (T) veya çok (üç) zamanlı tarife seçebilirler. Tek zamanlı tarifede günün 24 saati aynı birim enerji fiyatı uygulanır; meskenlerde ayrıca kademeli tarife uygulanır (günlük 8 kWh, aylık ortalama 240 kWh'e kadar düşük kademe, aşan kısım yüksek kademe). Çok zamanlı (üç zamanlı) tarifede ise gün üç ayrı zaman dilimine bölünür: T1 Gündüz dönemi (06.00 – 17.00, normal fiyat), T2 Puant dönemi (17.00 – 22.00, sistem yükünün zirve yaptığı en pahalı saatler), T3 Gece dönemi (22.00 – 06.00, yükün düşük olduğu en ucuz saatler); T4 ise sayaçlarda yedek tarife dilimidir. Bu yapı sayesinde çamaşır/bulaşık makinesi veya elektrikli araç şarjı gibi yükleri gece (T3) saatlerine kaydıran tüketiciler faturasını düşürürken şebekenin puant yükünü de hafifletir. Ayrıca 01.06.2021 tarihinde yürürlüğe giren Yeşil Tarife (YETA) ile tüketiciler gönüllü olarak tükettikleri elektriğin tamamının yenilenebilir enerji kaynaklarından sağlandığını belgeleyen tarifeyi seçebilirler.",
+      "bulletPoints": [
+        "Dönem tüketimi: W_E = W_E(SON) - W_E(İLK)  (trafolu sayaçta × çarpan faktörü).",
+        "T1 Gündüz: 06.00–17.00 (orta fiyat) | T2 Puant: 17.00–22.00 (en pahalı) | T3 Gece: 22.00–06.00 (en ucuz).",
+        "T1 + T2 + T3 toplamı, sayacın kümülatif aktif tüketimine (T = 1.8.0) eşittir (T4 yedektir).",
+        "Mesken kademeli tarifede düşük kademe sınırı günlük 8 kWh (30 günlük ayda 240 kWh) olarak tanımlanır.",
+        "Yeşil Tarife (YETA, 01.06.2021), tüketimin %100 yenilenebilir kaynaklardan karşılanmasını destekleyen gönüllü tarifedir."
+      ],
+      "examTip": "Üç zamanlı tarife saatlerini adın gibi bil: T1 Gündüz = 06.00–17.00, T2 Puant = 17.00–22.00 (EN PAHALI), T3 Gece = 22.00–06.00 (EN UCUZ)! Ayrıca T = T1 + T2 + T3 eşitliğini doğrulama kontrollerinde kullan.",
+      "commonMistakes": [
+        "Puant saatlerini (T2) öğlen 12.00–17.00 sanmak (puant 17.00–22.00 arasındadır).",
+        "Üç zamanlı tarifede gece saatlerinin (22.00–06.00) T1 koduyla gösterildiğini düşünmek (T1 gündüz, T2 puant, T3 gecedir)."
+      ],
+      "realWorldExample": "Çamaşır, kurutma ve bulaşık makinelerini saat 22.00 sonrasında (T3 Gece diliminde) çalıştıran üç zamanlı tarifedeki bir hane, T2 Puant (17.00–22.00) saatlerine göre neredeyse yarı yarıya daha düşük birim fiyat öder.",
+      "textDiagram": "+--------------------------------------------------------------+\n|          ÜÇ ZAMANLI ELEKTRİK TARİFESİ SAAT DİLİMLERİ         |\n+--------------------------------------------------------------+\n|  00:00    06:00              17:00      22:00         24:00  |\n|  |========|==================|==========|=============|      |\n|   T3 GECE     T1 GÜNDÜZ       T2 PUANT     T3 GECE           |\n|  (En Ucuz)   (Orta Fiyat)    (En Pahalı)  (En Ucuz)          |\n|                                                              |\n|  Toplam Aktif (1.8.0) = T1 (1.8.1) + T2 (1.8.2) + T3 (1.8.3) |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Elektronik Sayaçlarda OBIS Kodları ve Endeks Okuma Yöntemleri",
+      "coreIdea": "Elektronik sayaçların ekranında ve haberleşmesinde uluslararası OBIS (Object Identification System) kodları standart dil olarak kullanılır; sayaçlar gözle, el terminaliyle, optik portla veya uzaktan okunabilir.",
+      "detailedExplanation": "Elektronik sayaçların LCD ekranında her 5 saniyede bir sırayla dönen veya okuma butonuna basılarak gezilen büyüklüklerin her biri standart OBIS (Nesne Tanımlama Sistemi) kodlarıyla gösterilir. Teknik personelin sahada mutlaka bilmesi gereken temel OBIS kodları şunlardır: 0.0.0 sayaç seri numarası, 0.9.1 saat, 0.9.2 tarih, 1.8.0 şebekeden çekilen toplam (kümülatif) aktif enerji (T), 1.8.1 Gündüz aktif (T1), 1.8.2 Puant aktif (T2), 1.8.3 Gece aktif (T3), 1.8.4 yedek tarife (T4); çift yönlü (GES vb. üretici) sayaçlarda şebekeye verilen aktif enerji 2.8.0 (ve 2.8.1/2/3/4) ile gösterilir. Reaktif enerjide 5.8.0 endüktif reaktif tüketimi (Ri), 8.8.0 kapasitif reaktif tüketimi (Rc) verir. Çift terimli aboneliklerde önem taşıyan maksimum çekilen güç (demand) 1.6.0 koduyla izlenir. Güvenlik ve kaçak denetiminde ise 96.70 gövde kapağı açılma tarih/saatini, 96.71 klemens kapağı açılma tarih/saat ve sayısını kaydeder. Sayaç okuma yöntemleri üçe ayrılır: (1) Manuel (gözle) okuma: Görevlinin ekrandaki kodları gözle okuyup el terminaline veya forma girmesi (yazım hatasına açıktır). (2) Optik port (IEC/EN 62056-21) ile okuma: Sayacın ön yüzündeki mıknatıslı optik port üzerine kızılötesi optik prob konularak USB veya Bluetooth üzerinden el terminaline/bilgisayara hatasız veri aktarılması; optik bağlantı sayesinde personel ile sayaç arasında tam elektriksel izolasyon sağlanır. (3) Uzaktan otomatik okuma (OSOS): Haberleşme modülleriyle sahaya gitmeden merkezden okuma.",
+      "bulletPoints": [
+        "Temel aktif OBIS kodları: 1.8.0 = Toplam (T), 1.8.1 = T1 Gündüz, 1.8.2 = T2 Puant, 1.8.3 = T3 Gece.",
+        "Reaktif ve güç OBIS kodları: 5.8.0 = Endüktif reaktif (Ri), 8.8.0 = Kapasitif reaktif (Rc), 1.6.0 = Maksimum demand.",
+        "Kimlik, zaman ve güvenlik kodları: 0.0.0 = Seri no, 0.9.1 = Saat, 0.9.2 = Tarih, 96.70 = Gövde kapağı, 96.71 = Klemens kapağı.",
+        "Optik port (EN 62056-21) kızılötesi ışıkla haberleşir, elektriksel izolasyon sağlar ve manuel okuma hatalarını ortadan kaldırır.",
+        "Çift yönlü sayaçlarda 1.8.x şebekeden çekilen (import), 2.8.x ise şebekeye verilen (export) aktif enerjiyi gösterir."
+      ],
+      "examTip": "OBIS kodlarını gruplayarak ezberle: '1.8.0/1/2/3' aktif tüketim, '5.8.0' endüktif, '8.8.0' kapasitif, '1.6.0' maks demand, '0.9.1/0.9.2' saat/tarih, '96.70/96.71' kapak açma kaydı!",
+      "commonMistakes": [
+        "5.8.0 ile 8.8.0 kodlarını ters çevirmek (5.8.0 endüktif, 8.8.0 kapasitiftir).",
+        "0.9.1'i tarih, 0.9.2'yi saat sanmak (0.9.1 = Saat, 0.9.2 = Tarih)."
+      ],
+      "realWorldExample": "Dağıtım şirketi denetim ekibi, şüpheli bir işletmenin sayacını optik probla okuduğunda 96.71 kodunda son ay içinde klemens kapağının 3 kez açıldığını ve tarih-saat kayıtlarını tespit ederek usulsüz müdahale tutanağı düzenler.",
+      "textDiagram": "+--------------------------------------------------------------+\n|            EN ÖNEMLİ ELEKTRONİK SAYAÇ OBIS KODLARI           |\n+--------------------------------------------------------------+\n|  0.0.0 : Seri No        |  1.8.0 : Toplam Aktif (T)          |\n|  0.9.1 : Saat           |  1.8.1 : Gündüz Aktif (T1)         |\n|  0.9.2 : Tarih          |  1.8.2 : Puant Aktif  (T2)         |\n|  1.6.0 : Maks. Demand   |  1.8.3 : Gece Aktif   (T3)         |\n|  5.8.0 : Endüktif (Ri)  |  96.70 : Gövde Kapak Açma Kaydı    |\n|  8.8.0 : Kapasitif (Rc) |  96.71 : Klemens Kapak Açma Kaydı  |\n+--------------------------------------------------------------+"
+    },
+    {
+      "heading": "Otomatik Sayaç Okuma Sistemi (OSOS) ve Haberleşme Yöntemleri",
+      "coreIdea": "OSOS, elektronik sayaç verilerini sahaya personel göndermeden merkezî sunuculara otomatik aktaran 3 katmanlı bir altyapıdır; saha koşullarına göre GSM/GPRS, PLC, M-BUS, RF, LoRa, RS485, NB-IoT veya PSTN haberleşme yöntemlerini kullanır.",
+      "detailedExplanation": "Otomatik Sayaç Okuma Sistemi (OSOS), abonelerin elektrik sayaçlarındaki aktif/reaktif tüketim, yük profili, kesinti ve kapak açma (tamper) verilerinin insan müdahalesi olmadan uzaktan okunması, saklanması ve faturalandırma/SCADA sistemlerine aktarılmasıdır. Bir OSOS mimarisi üç temel bölümden oluşur: (1) Sayaç ve Okuyucu Katmanı (elektronik sayaçlar + optik/RS485 arayüzlü veri toplayıcı/modemler), (2) Haberleşme Ağı Katmanı (veriyi merkeze taşıyan kablolu veya kablosuz kanal), (3) Ana Merkez Katmanı (veri tabanı, OSOS sunucuları, analiz ve faturalandırma yazılımları). Saha yapısına ve maliyete göre OSOS'ta sekiz temel haberleşme yöntemi kullanılır: (1) GSM/GPRS: M2M SIM kartlı modemlerle hücresel şebeke üzerinden her noktadan okuma; (2) PLC (Power Line Communication): Ayrı veri kablosu çekmeden mevcut AG elektrik enerji hatları üzerinden veri iletimi (RS485 bağlantısıyla 32 sayaca kadar gruplanabilir); (3) M-BUS: Özellikle apartman, site ve AVM'lerde tek hattan 250 sayaca kadar kablolu okuma; (4) RF (Radyo Frekansı): Lisanssız ISM bandında kablosuz okuma; (5) LoRa / LoRaWAN: Çok düşük güç tüketimiyle açık alanda 5 km ve üzerine kadar uzun menzilli kablosuz haberleşme; (6) RS232 / RS485: Seri haberleşme kablolaması (RS232 tek sayaç kısa mesafe; RS485 tek data hattında 32 sayaca kadar uzun mesafe); (7) NB-IoT (Dar Bant Nesnelerin İnterneti): Düşük güçlü, bodrum/kapalı alanlarda yüksek çekim kapasiteli hücresel IoT teknolojisi; (8) PSTN: Klasik sabit telefon hattı üzerinden okuma. OSOS sayesinde okuma maliyeti ve insan hatası düşer, kaçak elektrik ve anlık enerji kesintileri hızla tespit edilir.",
+      "bulletPoints": [
+        "OSOS 3 ana bölümden oluşur: (1) Sayaç + okuyucu/modem, (2) Haberleşme ağı, (3) Ana merkez (sunucu ve yazılım).",
+        "RS485 tek veri hattına 32 sayaç, M-BUS kablolu ağına ise apartman/sitelerde 250 sayaca kadar bağlantı yapılabilir.",
+        "PLC haberleşmesi ek kablo çekmeden doğrudan mevcut AG elektrik enerji kabloları üzerinden veri taşır.",
+        "LoRa düşük güç tüketimiyle 5 km'ye kadar kablosuz menzil; NB-IoT ise kapalı alanlarda güçlü hücresel IoT kapsama sağlar.",
+        "GSM/GPRS modemlerde ses yerine veri iletişimi için M2M (Machine-to-Machine) SIM kartlar kullanılır."
+      ],
+      "examTip": "Sayısal sınırları ve özellikleri eşleştir: RS485 = maks. 32 sayaç, M-BUS = maks. 250 sayaç (site/AVM), PLC = mevcut enerji kablosu üzerinden, LoRa = düşük güç / ~5 km menzil, GSM/GPRS = M2M SIM kart!",
+      "commonMistakes": [
+        "PLC haberleşmesini programlanabilir mantıksal denetleyici (Programmable Logic Controller) ile karıştırmak (OSOS'ta PLC = Power Line Communication, yani enerji hattı üzerinden haberleşmedir!).",
+        "RS485 hattına 250 sayaç bağlanabileceğini sanmak (250 sayaç M-BUS'tır; RS485 standartta 32 sayaca kadar bağlanır)."
+      ],
+      "realWorldExample": "300 dairelik bir sitede tüm daire sayaçları iki adet M-BUS dönüştürücüye bağlanarak tek bir veri toplayıcıda birleştirilir ve ana merkezdeki OSOS sunucusuna her gece GSM/GPRS veya NB-IoT hattıyla otomatik aktarılır.",
+      "textDiagram": "+--------------------------------------------------------------+\n|         OTOMATİK SAYAÇ OKUMA SİSTEMİ (OSOS) MİMARİSİ         |\n+--------------------------------------------------------------+\n|  [1. SAYAÇ KATMANI]    [2. HABERLEŞME]      [3. ANA MERKEZ]  |\n|  Elektronik Sayaçlar   • GSM/GPRS (M2M)     OSOS Sunucusu    |\n|   ├─ RS485 (≤32)  ──>  • PLC (AG Hattı) ──> Veri Tabanı      |\n|   ├─ M-BUS (≤250)      • LoRa (~5 km)       Fatura & Kaçak   |\n|   └─ Optik Port        • NB-IoT / RF / PSTN Analiz Yazılımı  |\n+--------------------------------------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Endeks",
+      "definition": "Elektrik sayacının belirli bir anda üzerinde gösterdiği kümülatif aktif (kWh) veya reaktif (kVARh) enerji okuma değeri."
+    },
+    {
+      "term": "OBIS Kodu",
+      "definition": "Elektronik sayaçlarda ölçülen aktif/reaktif enerji, demand, saat, tarih ve kapak açma gibi tüm verileri uluslararası standartta tanımlayan sayısal kod sistemi."
+    },
+    {
+      "term": "Kombi Sayaç",
+      "definition": "Hem aktif enerjiyi (kWh) hem de endüktif ve kapasitif reaktif enerjiyi (kVARh) aynı gövdede ölçebilen çok fonksiyonlu elektrik sayacı."
+    },
+    {
+      "term": "Süzme Sayaç",
+      "definition": "Resmî faturalandırma amacıyla değil, bir ana aboneliğin altındaki farklı bölümlerin veya kiracıların enerji paylaşımını izlemek için takılan yardımcı sayaç."
+    },
+    {
+      "term": "Puant Dönemi (T2)",
+      "definition": "Üç zamanlı tarifede elektrik talebinin en yüksek ve birim enerji fiyatının en pahalı olduğu 17.00 – 22.00 saat aralığı."
+    },
+    {
+      "term": "Optik Port",
+      "definition": "Elektronik sayaçların ön yüzünde bulunan, kızılötesi ışık kullanarak elektriksel izolasyonlu ve hatasız veri okuması sağlayan EN 62056-21 arayüzü."
+    },
+    {
+      "term": "OSOS (Otomatik Sayaç Okuma Sistemi)",
+      "definition": "Sayaç tüketim ve güvenlik verilerinin sahaya personel gitmeden haberleşme ağları üzerinden merkezî sunuculara otomatik aktarılmasını sağlayan sistem."
+    },
+    {
+      "term": "PLC (Power Line Communication)",
+      "definition": "OSOS'ta ek haberleşme kablosu çekmeden mevcut alçak gerilim elektrik enerji hatları üzerinden sayaç verilerini ileten haberleşme teknolojisi."
+    },
+    {
+      "term": "Yeşil Tarife (YETA)",
+      "definition": "Tüketicilerin gönüllü olarak tükettikleri elektriğin tamamen yenilenebilir enerji kaynaklarından karşılandığını belgeleyen tarife uygulaması."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Üç fazlı dengeli bir AC devrede tüketilen aktif enerji formülü nedir?",
+      "back": "W = √3 · U · I · cosφ · t (U: faz-faz gerilimi, I: hat akımı, cosφ: güç faktörü, t: süre)."
+    },
+    {
+      "front": "Mekanik (indüksiyon) sayaçta akım ve gerilim bobinlerinin tel kalınlığı ve devre bağlantısı nasıldır?",
+      "back": "Akım bobini kalın telli/az sarımlıdır ve devreye SERİ bağlanır; gerilim bobini ince telli/çok sarımlıdır ve devreye PARALEL bağlanır."
+    },
+    {
+      "front": "Elektrik sayacı ile enerji analizörü arasındaki üç temel fark nedir?",
+      "back": "Sayaç resmî mühürlüdür, kümülatif tüketim hafızası sıfırlanamaz ve ayrı yardımcı besleme istemez; enerji analizörü mühürsüzdür, sayaçları resetlenebilir ve harmonik (THD) dahil şebeke kalitesini ölçer."
+    },
+    {
+      "front": "Üç zamanlı tarifede T1, T2 ve T3 saat aralıkları ve fiyat sıralaması nasıldır?",
+      "back": "T1 Gündüz: 06.00–17.00 (orta), T2 Puant: 17.00–22.00 (en pahalı), T3 Gece: 22.00–06.00 (en ucuz)."
+    },
+    {
+      "front": "1.8.0, 5.8.0, 8.8.0, 1.6.0 ve 96.71 OBIS kodları neleri gösterir?",
+      "back": "1.8.0: Toplam aktif enerji; 5.8.0: Endüktif reaktif; 8.8.0: Kapasitif reaktif; 1.6.0: Maksimum demand; 96.71: Klemens kapağı açılma kaydı."
+    },
+    {
+      "front": "OSOS'un 3 ana bölümü nelerdir?",
+      "back": "1) Sayaç ve okuyucu/modem katmanı, 2) Haberleşme ağı katmanı, 3) Ana merkez (sunucu, veri tabanı ve analiz yazılımı)."
+    },
+    {
+      "front": "OSOS haberleşmesinde RS485 ve M-BUS hatlarına en fazla kaçar sayaç bağlanabilir?",
+      "back": "RS485 veri hattına 32 sayaca kadar, M-BUS hattına ise apartman ve sitelerde 250 sayaca kadar bağlantı yapılabilir."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Mekanik elektrik sayacında ince telli gerilim bobini yüke seri, kalın telli akım bobini ise yüke paralel bağlanır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; tam tersidir. Kalın telli akım bobini devreye SERİ, ince telli gerilim bobini devreye PARALEL bağlanır."
+    },
+    {
+      "statement": "Elektrik sayaçları mühürlü, silinmez hafızalı ve haricî yardımcı besleme gerektirmeyen faturalandırmaya esas ölçüm cihazlarıdır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Bu üç temel özellik, resmî elektrik sayacını pano tipi enerji analizöründen ayırır."
+    },
+    {
+      "statement": "Üç zamanlı elektrik tarifesinde T2 (Puant) dilimi 17.00 – 22.00 saatlerini kapsar ve birim fiyatı en yüksek zaman dilimidir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Akşam saatlerinde (17.00–22.00) şebeke talebi zirve yaptığı için T2 Puant en pahalı dilimdir."
+    },
+    {
+      "statement": "Elektronik sayaçlarda 5.8.0 OBIS kodu kapasitif reaktif tüketimi, 8.8.0 OBIS kodu ise endüktif reaktif tüketimi gösterir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; ters verilmiştir. 5.8.0 endüktif reaktif (Ri), 8.8.0 ise kapasitif reaktif (Rc) enerjiyi gösterir."
+    },
+    {
+      "statement": "Optik port ile yapılan sayaç okumada kızılötesi ışık kullanıldığı için okuma cihazı ile sayaç arasında tam elektriksel izolasyon sağlanır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. EN 62056-21 optik portu fiziksel iletken teması olmadan kızılötesi ışıkla veri aktarır."
+    },
+    {
+      "statement": "OSOS'ta kullanılan PLC (Power Line Communication) haberleşmesi, mevcut alçak gerilim enerji kabloları üzerinden veri iletimi yapar.",
+      "isTrue": true,
+      "explanation": "Doğrudur. PLC yöntemi ekstra veri kablosu çekilmeden şebekenin kendi enerji iletkenlerini iletişim ortamı olarak kullanır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Bir fatura dönemindeki enerji tüketimi, son okuma değerinden ilk okuma değeri çıkarılarak W_E = W_E(SON) - ____ formülüyle hesaplanır.",
+      "answer": "W_E(İLK)",
+      "acceptableAnswers": ["W_E(İLK)", "ilk endeks", "W_E(ilk)", "W_E(ILK)"],
+      "explanation": "Dönem tüketimi son okunan endeks ile bir önceki dönem okunan ilk endeks arasındaki farktır (trafolu sayaçta çarpanla çarpılır)."
+    },
+    {
+      "prompt": "Üç zamanlı tarifede 22.00 – 06.00 saatleri arasındaki en ucuz zaman dilimi ____ (Gece) olarak adlandırılır.",
+      "answer": "T3",
+      "acceptableAnswers": ["T3", "t3", "Tarife 3"],
+      "explanation": "T1 Gündüz (06.00–17.00), T2 Puant (17.00–22.00) ve T3 Gece (22.00–06.00) en ucuz tarife dilimidir."
+    },
+    {
+      "prompt": "Elektronik sayaçlarda şebekeden çekilen toplam (kümülatif) aktif enerjiyi gösteren standart OBIS kodu ____ değeridir.",
+      "answer": "1.8.0",
+      "acceptableAnswers": ["1.8.0"],
+      "explanation": "OBIS standardında 1.8.0 toplam aktif tüketimi (T = T1 + T2 + T3) gösterir."
+    },
+    {
+      "prompt": "Elektronik sayacın klemens kapağının yetkisiz açılma tarih ve saat bilgisi ____ OBIS kodu altında kaydedilir.",
+      "answer": "96.71",
+      "acceptableAnswers": ["96.71"],
+      "explanation": "96.70 gövde kapağı, 96.71 ise klemens kapağı açılma (tamper) kayıtlarını tutar."
+    },
+    {
+      "prompt": "Apartman, site ve AVM'lerde tek kablolu veri hattı üzerinden 250 sayaca kadar okuma yapılabilen OSOS haberleşme yöntemi ____ protokolüdür.",
+      "answer": "M-BUS",
+      "acceptableAnswers": ["M-BUS", "M-Bus", "MBUS", "m-bus"],
+      "explanation": "M-BUS toplu konut ve iş merkezlerinde 250 sayaca kadar kablolu otomatik okuma imkânı sunar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "OBIS 1.8.0",
+      "right": "Şebekeden çekilen toplam aktif enerji (T)"
+    },
+    {
+      "left": "OBIS 5.8.0",
+      "right": "Endüktif reaktif enerji tüketimi (Ri)"
+    },
+    {
+      "left": "OBIS 8.8.0",
+      "right": "Kapasitif reaktif enerji tüketimi (Rc)"
+    },
+    {
+      "left": "OBIS 1.6.0",
+      "right": "Şebekeden çekilen maksimum güç (Demand)"
+    },
+    {
+      "left": "OBIS 96.70 / 96.71",
+      "right": "Gövde ve klemens kapağı açılma kayıtları"
+    },
+    {
+      "left": "RS485 / M-BUS",
+      "right": "Sırasıyla en fazla 32 ve 250 sayaç bağlanabilen kablolu OSOS hatları"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Dönem başı 1.8.0 endeksi 14.250 kWh, dönem sonu 1.8.0 endeksi 14.370 kWh okunan bir tesisin sayacı 200/5 A oranlı akım trafosu (X5 sayaç) ile bağlıdır. Bu dönemdeki gerçek aktif tüketim kaç kWh'tir?",
+      "options": [
+        "120 kWh",
+        "600 kWh",
+        "4.800 kWh",
+        "24.000 kWh"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sayaç endeks farkı = 14.370 - 14.250 = 120 kWh; akım trafosu çarpanı K_I = 200 / 5 = 40'tır. Gerçek tüketim = 120 × 40 = 4.800 kWh olur."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi elektrik sayacı ile enerji analizörünü birbirinden ayıran temel özelliklerden biridir?",
+      "options": [
+        "Enerji analizörünün resmî elektrik faturası kesmede tek yetkili cihaz olması",
+        "Elektrik sayacının mühürlü olması, hafızasının silinememesi ve yardımcı besleme istememesi",
+        "Elektrik sayacının harmonik (THD) analizi yapması, analizörün yapamaması",
+        "Enerji analizörünün yalnızca tek fazlı ev tesisatlarında kullanılabilmesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Faturalandırmaya esas elektrik sayacı mühürlüdür, kümülatif verisi sıfırlanamaz ve haricî besleme gerektirmez; analizör ise şebeke kalitesi/harmonik izler ve sıfırlanabilir."
+    },
+    {
+      "question": "Üç zamanlı elektrik tarifesinde T1, T2 ve T3 zaman dilimleri hangi saat aralıklarını ifade eder?",
+      "options": [
+        "T1: 00.00–08.00 | T2: 08.00–16.00 | T3: 16.00–24.00",
+        "T1: 06.00–17.00 | T2: 17.00–22.00 | T3: 22.00–06.00",
+        "T1: 07.00–19.00 | T2: 19.00–23.00 | T3: 23.00–07.00",
+        "T1: 08.00–17.00 | T2: 17.00–24.00 | T3: 00.00–08.00"
+      ],
+      "correctIndex": 1,
+      "explanation": "Türkiye üç zamanlı elektrik tarifesinde T1 Gündüz 06.00–17.00, T2 Puant 17.00–22.00 ve T3 Gece 22.00–06.00 saatlerini kapsar."
+    },
+    {
+      "question": "Üç fazlı bir elektronik kombi sayacın ekranında sırasıyla 1.8.1 = 300, 1.8.2 = 150, 1.8.3 = 250 kWh okunmuştur. 1.8.0 (T) kümülatif aktif endeksi kaç olmalıdır?",
+      "options": [
+        "450 kWh",
+        "550 kWh",
+        "700 kWh",
+        "850 kWh"
+      ],
+      "correctIndex": 2,
+      "explanation": "Toplam aktif enerji (1.8.0), tüm aktif zaman dilimlerinin toplamına eşittir: 300 + 150 + 250 = 700 kWh."
+    },
+    {
+      "question": "Elektronik sayaçta saat ve tarih bilgilerini gösteren OBIS kodları hangileridir?",
+      "options": [
+        "0.9.1 (Saat) ve 0.9.2 (Tarih)",
+        "0.0.0 (Saat) ve 1.6.0 (Tarih)",
+        "5.8.0 (Saat) ve 8.8.0 (Tarih)",
+        "96.70 (Saat) ve 96.71 (Tarih)"
+      ],
+      "correctIndex": 0,
+      "explanation": "OBIS standardında 0.9.1 sayacın dahili saatini, 0.9.2 ise tarihini gösterir (0.0.0 seri numarasıdır)."
+    },
+    {
+      "question": "Düşük güç tüketimiyle açık alanda yaklaşık 5 km mesafeye kadar kablosuz sayaç verisi iletebilen OSOS haberleşme teknolojisi hangisidir?",
+      "options": [
+        "PSTN",
+        "RS232",
+        "LoRa",
+        "M-BUS"
+      ],
+      "correctIndex": 2,
+      "explanation": "LoRa (Long Range), çok düşük güç tüketimiyle uzun menzilde (~5 km'ye kadar) kablosuz OSOS haberleşmesi sağlar."
+    },
+    {
+      "question": "Elektronik sayacın optik portu (EN 62056-21) ile okuma yapılmasının gözle manuel okumaya göre en önemli iki avantajı nedir?",
+      "options": [
+        "Sayacı sıfırlayabilme ve mühür kırmaya olanak tanıma",
+        "Yazım/okuma hatalarını önleme ve kızılötesi iletişimle elektriksel izolasyon sağlama",
+        "Akım trafosu çarpanına gerek bırakmama",
+        "Sadece mekanik indüksiyon sayaçlarında çalışabilme"
+      ],
+      "correctIndex": 1,
+      "explanation": "Optik port kızılötesi ışıkla çalıştığından tam elektriksel yalıtım sunar ve tüm OBIS/yük profili verilerini insan hatası olmadan doğrudan terminale aktarır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir elektronik sayaçtan optik port ve el terminali kullanılarak güvenli ve hatasız endeks okuma adımlarını sıralayınız.",
+      "items": [
+        "Sayacın seri numarasını (0.0.0) ve fiziksel mühürlerinin sağlamlığını gözle kontrol etmek",
+        "Mıknatıslı kızılötesi optik okuma probunu sayacın ön yüzündeki optik porta tam hizalayarak yerleştirmek",
+        "El terminalinden EN 62056-21 okuma komutunu başlatarak aktif, reaktif, demand ve kapak açma verilerini çekmek",
+        "Okunan T1 + T2 + T3 toplamının 1.8.0 değerine eşitliğini ve saat/tarih (0.9.1 / 0.9.2) doğruluğunu kontrol etmek",
+        "Veriyi kaydedip probu çıkararak pano kapağını güvenli biçimde kapatmak"
+      ]
+    },
+    {
+      "prompt": "OSOS (Otomatik Sayaç Okuma Sistemi) üzerinde bir abonenin tüketim verisinin faturaya dönüşme akışını sıralayınız.",
+      "items": [
+        "Elektronik sayacın aktif, reaktif ve zaman dilimli tüketimleri dahili belleğinde ölçüp kaydetmesi",
+        "RS485, M-BUS veya optik arayüz üzerinden modem/veri toplayıcının sayaç verilerini çekmesi",
+        "Verilerin GSM/GPRS, PLC, LoRa veya NB-IoT haberleşme ağı üzerinden şifreli olarak iletilmesi",
+        "Ana merkezdeki OSOS sunucularının verileri doğrulayıp veri tabanına işlemesi",
+        "Faturalandırma ve arıza/kaçak analiz yazılımlarının tüketim raporunu ve faturayı üretmesi"
+      ]
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Üç Zamanlı Tarifede Yanlış Saat Ayarı ve Yüksek Fatura Şikâyeti",
+      "scenario": "Üç zamanlı elektrik tarifesine geçen bir fırın işletmesi, elektrikli hamur makinelerini her gece 23.00–05.00 arasında çalıştırmasına rağmen ay sonunda T2 (Puant) tüketiminin çok yüksek geldiğini fark etmiştir. Teknik servis optik probla sayacı okuduğunda 0.9.1 saat bilgisinin gerçek zamandan 6 saat geride kaldığını görmüştür.",
+      "question": "Sayacın 6 saat geri kalmasının faturaya etkisi ve yasal çözüm yolu aşağıdakilerden hangisidir?",
+      "options": [
+        "Gerçekte en ucuz T3 Gece (23.00–05.00) dilimindeki tüketim, sayaç saatine göre 17.00–23.00 (ağırlıklı en pahalı T2 Puant) dilimine kaydedilmiştir; dağıtım şirketine saat/kalibrasyon başvurusu yapılıp yetkili ekipçe mühür altında saat düzeltilmeli veya sayaç değiştirilmelidir.",
+        "İşletme elektrikçisi sayacın gövde kapağını açıp pili değiştirerek saati elle ayarlamalıdır.",
+        "Saat farkı üç zamanlı tarifede maliyeti etkilemez çünkü T2 ve T3 fiyatları aynıdır.",
+        "Fatura T1 + T2 + T3 toplamından düşülerek otomatik iade edilir, başvuruya gerek yoktur."
+      ],
+      "correctIndex": 0,
+      "explanation": "6 saat geri kalan dahili saat, gece 23.00–05.00 tüketimini 17.00–23.00 yani büyük oranda en pahalı T2 Puant dilimine yazmıştır. Abone mührü kesinlikle açmamalı, dağıtım şirketine resmî sayaç kontrol başvurusu yapmalıdır."
+    },
+    {
+      "title": "X5 Akım Trafolu Sayaçta Çarpan Hesabı ve Kapak Müdahalesi Tespiti",
+      "scenario": "Bir mermer atölyesinin 300/5 A akım trafolu üç fazlı kombi sayacında dönem başında 1.8.0 = 4.100 kWh, dönem sonunda 1.8.0 = 4.250 kWh okunmuştur. Ayrıca optik okuma kaydında dağıtım şirketinin iş emri olmadığı hâlde 96.71 klemens kapağı açılma sayacının 1'den 2'ye çıktığı görülmüştür.",
+      "question": "Atölyenin bu dönemdeki gerçek aktif tüketimi kaç kWh'tir ve 96.71 kaydının artması neyi gösterir?",
+      "options": [
+        "Gerçek tüketim 150 kWh'tir; 96.71 yalnızca elektrik kesintisi sayısını gösterir.",
+        "Gerçek tüketim 9.000 kWh'tir (150 × 60); 96.71 kaydının iş emri olmadan artması klemens kapağına yetkisiz müdahale/kaçak şüphesi doğurduğundan mühür ve akım trafosu uçları yerinde denetlenmelidir.",
+        "Gerçek tüketim 45.000 kWh'tir; 96.71 her ay sonunda otomatik 1 artar.",
+        "Gerçek tüketim 750 kWh'tir; 96.71 sayacın kalibrasyonunun bittiğini gösterir."
+      ],
+      "correctIndex": 1,
+      "explanation": "Akım trafosu çarpanı K_I = 300 / 5 = 60'tır; (4.250 - 4.100) × 60 = 9.000 kWh bulunur. 96.71 klemens kapağı açılma kaydıdır ve yetkili iş emri dışında artması kaçak/usulsüz müdahale denetimini gerektirir."
+    }
+  ]
+}

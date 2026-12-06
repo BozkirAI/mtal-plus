@@ -1,0 +1,350 @@
+{
+  "id": "11-elektrik-elektronik-haberlesme-u4",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Haberleşme",
+  "subjectSlug": "haberlesme",
+  "branches": [
+    "haberlesme-sistemleri"
+  ],
+  "unitNumber": 4,
+  "title": "Haberleşme Yöntemleri",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Haberleşme 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/HABERLEŞME-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "145-214",
+    "chapter": "4. Öğrenme Birimi: Haberleşme Yöntemleri"
+  },
+  "summaryCards": [
+    {
+      "heading": "Elektrik Hatlarından Haberleşme (PLC / Power Line Communication)",
+      "coreIdea": "PLC (Power Line Communication), mevcut 230 V / 50 Hz elektrik şebekesi kabloları üzerine yüksek frekanslı veri sinyali bindirerek ek kablo çekmeden haberleşme sağlar.",
+      "detailedExplanation": "Elektrik Hatlarından Haberleşme (PLC - Power Line Communication), yeni veri kablosu döşemenin zor olduğu binalarda veya akıllı şebeke (smart grid / otomatik sayaç okuma) sistemlerinde mevcut enerji hatlarını iletim ortamı olarak kullanır. 50 Hz şebeke enerjisi iletimine zarar vermeden, kuplaj (ayırıcı) devreleri yardımıyla kiloherz veya megaherz bandındaki (dar bant 3–500 kHz, geniş bant HomePlug 2–86 MHz) modüleli veri sinyali elektrik hattına enjekte edilir. Ev içi geniş bant PLC adaptörleri (Powerline) prize takılarak duvar içi elektrik tesisatı üzerinden 1 Gbps'ye varan hızlarda internet dağıtımı yapabilir. Ancak elektrik hatlarındaki motor parazitleri, aşırı gerilim korumalı prizler (filtreli prizler veriyi keser) ve farklı fazlar arası geçiş sınırlamaları önemli tasarım kriterleridir.",
+      "bulletPoints": [
+        "Dar bant PLC: Uzaktan sayaç okuma (OSOS), sokak aydınlatma kontrolü; Geniş bant PLC (BPL): Ev içi internet/IPTV dağıtımı.",
+        "PLC adaptörleri aşırı gerilim korumalı veya EMI filtreli uzatma prizlerine değil, doğrudan duvar prizine takılmalıdır.",
+        "Üç fazlı binalarda aynı faz üzerindeki prizler arası PLC performansı en yüksektir; fazlar arası geçişte faz kuplörü gerekebilir.",
+        "Kuplaj transformatörü ve yüksek geçiren kondansatör, 50 Hz yüksek gerilimi veri devresinden izole eder."
+      ],
+      "examTip": "Ev içi PLC (Powerline) internet adaptörleri filtreli uzatma prizine takılırsa prizin içindeki EMI filtresi yüksek frekanslı veri sinyalini süzeceği için bağlantı kesilir veya çok yavaşlar!",
+      "commonMistakes": [
+        "PLC adaptörünü EMI filtreli/UPS prizine takıp sinyal gitmemesine şaşırmak.",
+        "Enerji hattındaki 230 V 50 Hz ile veri sinyalinin aynı frekansta olduğunu sanmak."
+      ],
+      "realWorldExample": "Wi-Fi sinyalinin kalın beton duvarlardan geçmediği iki katlı bir evde, modemin yanındaki prize ve üst kattaki prize takılan bir çift PLC adaptörü elektrik tesisatı üzerinden Ethernet bağlantısı kurar.",
+      "textDiagram": "[Modem] ─► [PLC Adaptör (Yüksek Frekans Enjeksiyonu)] ══(230V/50Hz Bina Tesisatı)══► [PLC Adaptör] ─► [PC/TV]"
+    },
+    {
+      "heading": "Bakır Haberleşme Kabloları: UTP/STP, Cat5e/6 ve RJ-45 (T568A/B)",
+      "coreIdea": "Ağ ve haberleşme tesisatlarında elektromanyetik paraziti azaltmak için bükümlü çift (Twisted Pair: UTP/STP) kablolar T568A veya T568B renk dizilimiyle RJ-45 jaklara çakılır.",
+      "detailedExplanation": "Kablolu yerel alan ağlarında (LAN) en yaygın iletim ortamı 8 damarlı (4 bükümlü çift) bakır kablolardır. Her çiftin kendi etrafında farklı adımlarla burulması (Twisted Pair), dış elektromanyetik gürültüyü ve çiftler arası çapraz konuşmayı (crosstalk) iptal eder. UTP (ekransız) kablolar ofis/evlerde, STP/FTP (folyo/örgü ekranlı) kablolar ise gürültülü sanayi ortamlarında kullanılır. Cat5e (1 Gbps / 100 MHz) ve Cat6 (1–10 Gbps / 250 MHz, ortasında plastik ayırıcı + bulunur) standartları yaygındır. RJ-45 konnektör çakımında T568B standardı (1: Turuncu-Beyaz, 2: Turuncu, 3: Yeşil-Beyaz, 4: Mavi, 5: Mavi-Beyaz, 6: Yeşil, 7: Kahve-Beyaz, 8: Kahve) en çok kullanılan düz (Straight-Through) kablo dizilimidir.",
+      "bulletPoints": [
+        "Bükümlü çift (Twisted Pair) yapısı parazit ve çapraz konuşmayı (NEXT/FEXT) azaltır.",
+        "Düz kablo (Straight): Her iki uç da T568B (veya ikisi de T568A); Çapraz kablo (Cross): Bir uç T568A, diğer uç T568B.",
+        "100BASE-TX (100 Mbps) 1-2 (TX) ve 3-6 (RX) pinlerini kullanırken, Gigabit Ethernet (1000BASE-T) tüm 4 çifti (8 pini) birden kullanır.",
+        "RJ-45 çakarken kablo çiftlerinin burulması en fazla 13 mm kadar açılmalıdır."
+      ],
+      "examTip": "T568B dizilimi: Turuncu-Beyaz, Turuncu, Yeşil-Beyaz, Mavi, Mavi-Beyaz, Yeşil, Kahverengi-Beyaz, Kahverengi (1-2 ve 3-6 çiftleri veri taşır).",
+      "commonMistakes": [
+        "4, 5, 7, 8 numaralı pinleri çakmayıp Gigabit (1000 Mbps) ağın 100 Mbps'e düşmesine yol açmak.",
+        "Kablo dış kılıfını RJ-45'in sıkma tırnağının dışında bırakıp sadece ince telleri sıkıştırmak (kolayca kopar)."
+      ],
+      "realWorldExample": "Kablo test cihazında 1'den 8'e tüm LED'ler sırayla yanıyorsa düz (T568B-T568B) kablo hatasız çakılmıştır.",
+      "textDiagram": "T568B (1->8): [1:TB] [2:T] [3:YB] [4:M] [5:MB] [6:Y] [7:KB] [8:K]  (Max Tek Parça = 100 m)"
+    },
+    {
+      "heading": "Fiber Optik ve Kablosuz Haberleşme Sistemleri",
+      "coreIdea": "Fiber optik kablolar ışığın tam iç yansımasıyla çok uzun mesafelere Gbps/Tbps hızında gürültüsüz veri taşır; kablosuz sistemler ise Wi-Fi, Bluetooth, Zigbee ve hücresel (4G/5G) ağları kullanır.",
+      "detailedExplanation": "Fiber optik haberleşmede veri elektriksel darbe yerine ışık (lazer veya LED) darbelerine dönüştürülerek cam/plastik çekirdek (core) ve daha düşük kırılma indisli kaplama (cladding) içinde tam iç yansıma (total internal reflection) prensibiyle iletilir. İki temel tipi vardır: Çok Modlu (Multi-Mode, 50/62,5 µm çekirdek, kısa mesafe/bina içi, turuncu/turkuaz kılıf) ve Tek Modlu (Single-Mode, 9 µm çekirdek, lazer kaynak, kilometrelerce uzak mesafe, sarı kılıf). Elektromanyetik parazitten hiç etkilenmez ve çok düşük zayıflamaya sahiptir. Kablosuz haberleşmede ise Wi-Fi (IEEE 802.11, 2,4/5/6 GHz), Bluetooth (kısa mesafe PAN), LoRa/Zigbee (düşük güç IoT) ve hücresel şebekeler (LTE/4G, 5G) kullanılır.",
+      "bulletPoints": [
+        "Fiber optik katmanları (içten dışa): Çekirdek (Core) -> Kaplama (Cladding) -> Birincil Kılıf (Coating) -> Güçlendirme (Aramid/Kevlar) -> Dış Kılıf.",
+        "Single-Mode (Tek Modlu, 9 µm): Uzun mesafe (km'lerce), lazer ışık; Multi-Mode (Çok Modlu, 50/62,5 µm): Kısa mesafe (bina içi), LED/VCSEL.",
+        "Fiber ekleme yöntemleri: Füzyon ekleme (ark ile eritme, en düşük kayıp) ve mekanik ekleme; yaygın konnektörler: SC, LC, ST, FC.",
+        "Fiber optik kablo asla bakır gibi keskin bükülmemelidir ve aktif lazer kaynağına çıplak gözle bakılmamalıdır."
+      ],
+      "examTip": "Tek Modlu (Single-Mode) fiber 9 µm çekirdekli olup kilometrelerce uzun mesafe için; Çok Modlu (Multi-Mode) fiber ise 50/62,5 µm çekirdekli olup bina içi kısa mesafeler için kullanılır.",
+      "commonMistakes": [
+        "Fiber optik kablonun ucuna doğrudan bakarak lazer ışığının göz retinasına zarar vermesine yol açmak.",
+        "Single-Mode ve Multi-Mode fiberleri veya SC/LC konnektörleri karıştırıp yüksek ek kaybı oluşturmak."
+      ],
+      "realWorldExample": "İki fabrika binası arasındaki 400 metrelik ağ bağlantısı için Cat6 (100 m sınırı) yetmediğinden Single-Mode fiber optik kablo çekilip iki uca medya dönüştürücü (media converter) veya SFP modüllü switch bağlanır.",
+      "textDiagram": "Fiber Yapı: [Core (Cam)] ─► [Cladding (Yansıtıcı)] ─► [Coating] ─► [Kevlar] ─► [Dış Kılıf]\nSingle-Mode (9µm, Sarı, Uzun Mesafe)  |  Multi-Mode (50/62,5µm, Turuncu/Aqua, Kısa Mesafe)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "PLC (Power Line Communication)",
+      "definition": "Mevcut elektrik şebekesi kabloları üzerine yüksek frekanslı sinyaller bindirerek veri iletişimi sağlayan teknoloji."
+    },
+    {
+      "term": "UTP / STP Kablo",
+      "definition": "UTP: Ekransız bükümlü çift bakır ağ kablosu; STP: Elektromanyetik parazite karşı metal folyo/örgü ekranlı bükümlü çift kablo."
+    },
+    {
+      "term": "T568B",
+      "definition": "RJ-45 Ethernet konnektörü çakımında en yaygın kullanılan 8 pinli renk sıralama standardı."
+    },
+    {
+      "term": "Tam İç Yansıma",
+      "definition": "Fiber optik kabloda ışığın yüksek kırılma indisli çekirdekten düşük kırılma indisli kaplama sınırına çarpıp dışarı çıkmadan ilerlemesi prensibi."
+    },
+    {
+      "term": "Single-Mode / Multi-Mode Fiber",
+      "definition": "Single-Mode (9 µm): Tek ışık moduyla çok uzun mesafelere; Multi-Mode (50/62,5 µm): Çoklu ışık moduyla bina içi kısa mesafelere iletim yapan fiber türleri."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "T568B standardına göre RJ-45 konnektörün 1'den 8'e kadar kablo renk sırası nedir?",
+      "back": "1: Turuncu-Beyaz, 2: Turuncu, 3: Yeşil-Beyaz, 4: Mavi, 5: Mavi-Beyaz, 6: Yeşil, 7: Kahverengi-Beyaz, 8: Kahverengi."
+    },
+    {
+      "front": "Fiber optik kablonun elektrik (bakır) kablolara göre başlıca üstünlükleri nelerdir?",
+      "back": "Elektromanyetik parazitten (EMI) hiç etkilenmez, çok yüksek bant genişliği sunar, çok düşük zayıflamayla kilometrelerce iletim yapar ve hafiftir."
+    },
+    {
+      "front": "Single-Mode ile Multi-Mode fiber optik kablolar arasındaki fark nedir?",
+      "back": "Single-Mode 9 µm ince çekirdeklidir ve lazerle çok uzun mesafelere gider; Multi-Mode 50/62,5 µm kalın çekirdeklidir ve kısa mesafede kullanılır."
+    },
+    {
+      "front": "Ev içi PLC (Powerline) adaptörleri neden aşırı gerilim korumalı veya EMI filtreli çoklu prizlere takılmamalıdır?",
+      "back": "Priz içindeki EMI filtresi PLC'nin kullandığı yüksek frekanslı veri sinyallerini de süzerek bağlantıyı keser veya yavaşlatır."
+    },
+    {
+      "front": "Fiber optik eklemede en düşük sinyal kaybı hangi yöntemle elde edilir?",
+      "back": "Füzyon ekleme (Fusion Splice — iki cam ucun elektrik arkıyla eritilerek birleştirilmesi)."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Fiber optik kablolar yüksek gerilim hatlarının yanından geçerken yoğun elektromanyetik parazitten etkilenir.",
+      "isTrue": false,
+      "explanation": "Fiber optik cam/plastik üzerinden ışık taşıdığı için elektromanyetik girişimden (EMI) kesinlikle etkilenmez."
+    },
+    {
+      "statement": "UTP kablolardaki tellerin çiftler hâlinde bükülü (twisted) olmasının amacı paraziti ve çapraz konuşmayı azaltmaktır.",
+      "isTrue": true,
+      "explanation": "Bükümlü çift yapısı manyetik alan gürültülerini birbirini iptal edecek şekilde dengeler."
+    },
+    {
+      "statement": "Single-Mode fiber optik kablo Multi-Mode fibere göre çok daha kalın çekirdeğe sahiptir.",
+      "isTrue": false,
+      "explanation": "Single-Mode 9 µm ince çekirdeğe, Multi-Mode ise 50 veya 62,5 µm daha kalın çekirdeğe sahiptir."
+    },
+    {
+      "statement": "PLC (Elektrik Hatlarından Haberleşme) sistemleri yalnızca mevcut elektrik kabloları üzerinden veri iletebilir.",
+      "isTrue": true,
+      "explanation": "PLC ek veri kablosu çekmeden enerji hatlarını kullanır."
+    },
+    {
+      "statement": "Ethernet kablolarında 1000 Mbps (Gigabit) hız alabilmek için 8 pinin tamamının sağlam bağlı olması gerekir.",
+      "isTrue": true,
+      "explanation": "100 Mbps sadece 1-2 ve 3-6 pinlerini kullanırken, 1000BASE-T tüm 4 çifti (8 pini) kullanır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Mevcut elektrik şebekesi kabloları üzerinden veri haberleşmesi sağlayan teknolojiye ____ (Power Line Communication) denir.",
+      "answer": "PLC",
+      "acceptableAnswers": [
+        "PLC",
+        "plc"
+      ],
+      "hint": "Enerji hattı haberleşmesi.",
+      "explanation": "PLC adaptörleri prizler arası veri taşır."
+    },
+    {
+      "prompt": "Fiber optik kabloda ışığın çekirdek dışına çıkmadan ilerlemesini sağlayan fiziksel olaya ____ iç yansıma denir.",
+      "answer": "tam",
+      "acceptableAnswers": [
+        "tam",
+        "Tam"
+      ],
+      "hint": "Core-Cladding sınırındaki yansıma.",
+      "explanation": "Çekirdeğin kırılma indisi kaplamadan büyük olduğu için tam iç yansıma gerçekleşir."
+    },
+    {
+      "prompt": "İki fiber optik ucun elektrik arkıyla eritilerek minimum kayıpla birleştirilmesine ____ ekleme denir.",
+      "answer": "füzyon",
+      "acceptableAnswers": [
+        "füzyon",
+        "Füzyon",
+        "fusion"
+      ],
+      "hint": "Fusion splice.",
+      "explanation": "Füzyon ekleme ~0,02–0,05 dB gibi çok düşük ek kaybı verir."
+    },
+    {
+      "prompt": "Kilometrelerce uzun mesafeli fiber optik bağlantılarda 9 µm çekirdekli ____ (Tek Modlu) fiber kullanılır.",
+      "answer": "Single-Mode",
+      "acceptableAnswers": [
+        "Single-Mode",
+        "single-mode",
+        "single mode",
+        "tek modlu"
+      ],
+      "hint": "Sarı renkli uzun mesafe fiberi.",
+      "explanation": "Single-Mode fiber mod dağılımı olmadan uzun mesafe gider."
+    },
+    {
+      "prompt": "RJ-45 Ethernet kablo çakımında en yaygın kullanılan düz kablo renk standardı ____ standardıdır.",
+      "answer": "T568B",
+      "acceptableAnswers": [
+        "T568B",
+        "t568b",
+        "568B"
+      ],
+      "hint": "Turuncu-Beyaz ile başlayan dizilim.",
+      "explanation": "T568B standart ağ kablolama dizilimidir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "PLC (Powerline)",
+      "right": "230 V elektrik tesisatı üzerinden veri taşır",
+      "hint": "Ek kablo gerektirmez"
+    },
+    {
+      "left": "Single-Mode Fiber",
+      "right": "9 µm çekirdekle kilometrelerce uzun mesafe gider",
+      "hint": "Lazer ışık kaynağı"
+    },
+    {
+      "left": "Multi-Mode Fiber",
+      "right": "50/62,5 µm çekirdekle bina içi kısa mesafe taşır",
+      "hint": "LED/VCSEL kaynak"
+    },
+    {
+      "left": "T568B (RJ-45)",
+      "right": "Ethernet kablo ucu renk sıralama standardı",
+      "hint": "1: TB, 2: T, 3: YB..."
+    },
+    {
+      "left": "Füzyon Ekleme",
+      "right": "Fiber cam uçları elektrik arkıyla kaynatır",
+      "hint": "En düşük ek kaybı"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "İki bina arasındaki 600 metrelik mesafeye yüksek hızlı ve elektromanyetik gürültüden etkilenmeyen bir veri hattı çekilecektir. En uygun iletim ortamı hangisidir?",
+      "options": [
+        "Cat5e UTP bakır kablo",
+        "Single-Mode Fiber Optik kablo",
+        "2+1 CCTV kablosu",
+        "Zil teli"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bakır Ethernet kablosu 100 m ile sınırlıdır; 600 m dış ortam ve gürültü bağışıklığı için Single-Mode fiber idealdir."
+    },
+    {
+      "question": "Ev içi PLC (Powerline) internet adaptörü kullanan bir kişi adaptörü aşırı gerilim korumalı çoklu prize taktığında bağlantı kesiliyor. Bunun sebebi nedir?",
+      "options": [
+        "Çoklu priz 50 Hz'i durdurmuştur",
+        "Aşırı gerilim/EMI filtreli priz PLC'nin yüksek frekanslı veri sinyalini bastırmaktadır",
+        "T568B yanlıştır",
+        "Fiber kırılmıştır"
+      ],
+      "correctIndex": 1,
+      "explanation": "PLC adaptörleri daima doğrudan duvar prizine takılmalıdır."
+    },
+    {
+      "question": "UTP ağ kablosu içindeki bakır tellerin çiftler hâlinde bükülü (Twisted Pair) olmasının temel amacı nedir?",
+      "options": [
+        "Kablonun daha kolay bükülmesi",
+        "Dış elektromanyetik paraziti ve çiftler arası çapraz konuşmayı (crosstalk) azaltmak",
+        "Kablonun boyunu uzatmak",
+        "Rengini güzelleştirmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bükümlü yapı iki telin aynı gürültüyü eşit alıp diferansiyel alıcıda birbirini sıfırlamasını sağlar."
+    },
+    {
+      "question": "T568B standardına göre çakılan bir RJ-45 konnektöründe 1, 2 ve 3 numaralı pinlerin renkleri sırasıyla nedir?",
+      "options": [
+        "Yeşil-Beyaz, Yeşil, Turuncu-Beyaz",
+        "Turuncu-Beyaz, Turuncu, Yeşil-Beyaz",
+        "Mavi-Beyaz, Mavi, Turuncu",
+        "Kahverengi, Kahverengi-Beyaz, Mavi"
+      ],
+      "correctIndex": 1,
+      "explanation": "T568B sırası: 1-TB, 2-T, 3-YB, 4-M, 5-MB, 6-Y, 7-KB, 8-K."
+    },
+    {
+      "question": "Fiber optik kablolarla çalışırken uyulması gereken en kritik iş güvenliği kuralı hangisidir?",
+      "options": [
+        "Kabloyu 90° keskin katlamak",
+        "Aktif fiber ucuna kesinlikle çıplak gözle bakmamak ve kesilen cam kırıklarını özel atık kutusuna atmak",
+        "Uçları parmakla silmek",
+        "Kabloyu lehimlemek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Görünmeyen kızılötesi lazer göz retinasına kalıcı hasar verebilir; cam kıymıkları da deriye batabilir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi yüksek frekanslı fiber optik veya ağlarda yaygın kullanılan bir fiber konnektör türüdür?",
+      "options": [
+        "BNC",
+        "SC veya LC",
+        "SCART",
+        "F konnektör"
+      ],
+      "correctIndex": 1,
+      "explanation": "SC (kare itmeli) ve LC (küçük tırnaklı) modern fiber optik konnektörlerdir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "T568B standardına göre RJ-45 konnektör çakma adımlarını sıraya diziniz.",
+      "items": [
+        "Cat6 kablo dış kılıfını yaklaşık 2–3 cm sıyırıp çiftleri en fazla 13 mm açmak",
+        "Telleri soldan sağa T568B sırasına (TB, T, YB, M, MB, Y, KB, K) dizip düzeltmek",
+        "Uçları eşit kesip dış kılıf sıkma tırnağının içine girecek şekilde RJ-45 konnektöre itmek",
+        "RJ-45 sıkma pensesiyle sıkıp kablo test cihazıyla 1–8 pinlerini doğrulamak"
+      ],
+      "explanation": "Soyma -> T568B sıralama -> Eşit kesim ve yerleştirme -> Sıkma ve test."
+    },
+    {
+      "prompt": "Fiber optik kabloda füzyon ekleme adımlarını sıraya koyunuz.",
+      "items": [
+        "Ekleme koruyucu makaronu (splice protector) bir tarafa geçirmek",
+        "Fiber dış kılıfını ve birincil kaplamayı (coating) soyucuyla sıyırıp alkolle temizlemek",
+        "Fiber kesici (cleaver) ile cam ucu tam 90° dik kesmek",
+        "Füzyon ek cihazında (fusion splicer) uçları hizalayıp arkla kaynatmak ve koruyucu makaronu fırınlamak"
+      ],
+      "explanation": "Koruyucu geçirme -> Soyma ve temizlik -> 90° kesim -> Füzyon ve fırınlama."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "100 Mbps'te Takılı Kalan Gigabit Ağ Kablosu",
+      "scenario": "Bir teknisyen iki Gigabit switch arasına Cat6 kablo çekip RJ-45 çakıyor. Bağlantı kurulduğunda port ışıklarının 1000 Mbps yerine 100 Mbps'te kaldığı görülüyor. Kablo test cihazında 1, 2, 3, 6 pinlerinin yandığı ancak 7. pinin yanmadığı tespit ediliyor.",
+      "question": "Hızın 100 Mbps'e düşmesinin nedeni nedir?",
+      "options": [
+        "100 Mbps yalnızca 1-2-3-6 pinlerini kullanırken Gigabit Ethernet tüm 8 pini gerektirir; 7. pindeki kopukluk/temassızlık yüzünden bağlantı 100 Mbps'e düşmüştür",
+        "Cat6 kablo sadece 10 m gider",
+        "PLC adaptörü eksiktir",
+        "Fiber modülü bozuktur"
+      ],
+      "correctIndex": 0,
+      "explanation": "7 veya 8 nolu pinlerden biri kopuksa sistem otomatik olarak 4 telli 100 Mbps moduna düşer."
+    },
+    {
+      "title": "Sanayi Atölyesinde Paket Kaybı Yaşayan UTP Kablo",
+      "scenario": "Büyük frekans konvertörlü (VFD) motorların bulunduğu fabrika sahasında duvar içi çekilen ekransız UTP Cat5e kablo üzerinden veri paketleri sık sık kopuyor.",
+      "question": "Bu ortamda kablolama nasıl iyileştirilmelidir?",
+      "options": [
+        "Motorların yanındaki hatta ekranlı STP/FTP kablo kullanıp ekranını topraklamak veya tamamen EMI'den etkilenmeyen Fiber Optik kablo çekmek",
+        "T568B yerine T568A kullanmak",
+        "Kabloyu motorların üzerine sarmak",
+        "PLC adaptörü eklemek"
+      ],
+      "correctIndex": 0,
+      "explanation": "Yüksek EMI ortamlarında ekranlı STP kablo veya fiber optik kablo kullanılmalıdır."
+    }
+  ]
+}

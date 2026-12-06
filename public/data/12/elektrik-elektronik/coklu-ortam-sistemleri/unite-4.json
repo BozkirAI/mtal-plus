@@ -1,0 +1,382 @@
+{
+  "id": "12-elektrik-elektronik-coklu-ortam-sistemleri-u4",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Çoklu Ortam Sistemleri",
+  "subjectSlug": "coklu-ortam-sistemleri",
+  "branches": [
+    "goruntu-ve-ses-sistemleri",
+    "haberlesme-sistemleri"
+  ],
+  "unitNumber": 4,
+  "title": "Kameralar ve Güvenlik Cihazları",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Çoklu Ortam Sistemleri 12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/ÇOKLU ORTAM SİSTEMLERİ 12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "122-181",
+    "chapter": "4. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Kameraların Yapısı, Görüntü Sensörleri (CCD/CMOS) ve Zoom Mekanizması",
+      "coreIdea": "Kameralar; objektif mercek grubundan gelen ışığı CCD veya CMOS görüntü sensörüyle elektrik sinyaline çeviren, vizör/LCD ile izleyen ve kayıt ortamına işleyen optik-elektronik cihazlardır.",
+      "detailedExplanation": "Kamera, ortamdaki nesnelerden yansıyan ışığı objektif mercekler aracılığıyla görüntü sensörü üzerine odaklayarak sayısal veya analog video/fotoğraf sinyali üreten cihazdır. Görüntü algılamada iki temel yarı iletken sensör kullanılır: CCD (Charge Coupled Device) yüksek ışık duyarlılığı ve düşük gürültü sunarken, CMOS (Complementary Metal Oxide Semiconductor) daha düşük güç tüketimi, yüksek okuma hızı ve düşük maliyeti sayesinde modern video ve güvenlik kameralarında yaygınlaşmıştır. Kameranın mekanik yapısında iris (diyafram), odaklama/zoom halkaları ve bu mercekleri hareket ettiren hassas step/DC motorlar bulunur. Optik Zoom, merceklerin fiziksel olarak hareket ettirilmesiyle görüntüyü kalite kaybı olmadan büyütür; Dijital Zoom ise görüntünün merkezini yazılımsal olarak kırpıp büyüttüğü için çözünürlük kaybına yol açar. Kullanıcı çekim kadrajını göz hizasındaki Vizör veya dönebilen LCD ekran üzerinden takip eder; taşınabilir kameralarda ise Li-Ion bataryalar ve batarya kızakları enerji sağlar.",
+      "bulletPoints": [
+        "Görüntü sensörleri ışığı elektrik sinyaline çevirir: CCD (yüksek duyarlılık) ve CMOS (düşük güç, hızlı okuma).",
+        "Optik Zoom mercek hareketiyle kalite kaybı olmadan yakınlaştırır; Dijital Zoom görüntüyü kırparak büyütür (kalite düşer).",
+        "Diyafram (İris) açıklığı sensöre düşen ışık miktarını ve alan derinliğini kontrol eder.",
+        "Modern video kameralarda AVCHD, MP4 (H.264/H.265) gibi sıkıştırılmış kayıt formatları SD/SDXC kartlara yazılır.",
+        "Li-Ion bataryalar hafıza etkisi göstermediği için kameralarda standart enerji kaynağıdır."
+      ],
+      "examTip": "Optik Zoom ile Dijital Zoom farkını mutlaka bil: Optik Zoom merceklerle gerçek büyütme yapar (netlik bozulmaz), Dijital Zoom pikselleri büyütür (kalite bozulur).",
+      "commonMistakes": [
+        "Dijital zoom değerinin (ör. 100x dijital zoom) optik zoom kadar kaliteli görüntü verdiğini sanmak.",
+        "Yüksek bit hızlı HD video kaydı için düşük hızlı (Class 4) SD kart takıp kayıt kesintisi yaşamak."
+      ],
+      "realWorldExample": "Bir stüdyo çekiminde sahneye yaklaşmak için 20x Optik Zoom kullanılırken görüntü keskinliği korunur; buna karşın dijital zoom açıldığında detaylar pikselleşmeye başlar.",
+      "textDiagram": "  [Isik] -> [Objektif / Zoom / Iris] -> [CCD / CMOS Sensor]\n                                                 |\n                                                 v\n  [SD Kart (MP4)] <-- [Video Islemci] --> [LCD Ekran / Vizor]"
+    },
+    {
+      "heading": "CCTV Güvenlik Kameraları: Analog (AHD) ve IP Kamera Sistemleri",
+      "coreIdea": "Güvenlik kameraları; koaksiyel kablolu analog/AHD kameralar (DVR kayıt cihazlı) ve ağ kablosuyla çalışan dijital IP kameralar (NVR kayıt cihazlı) olarak ikiye ayrılır.",
+      "detailedExplanation": "Kapalı Devre Televizyon (CCTV) güvenlik sistemleri tesislerin izlenmesi ve kayıt altına alınması için kullanılır. İki temel mimari vardır: 1) Analog / AHD (Analog High Definition) Sistemler: Kameralar BNC konnektörlü RG59/RG6 koaksiyel kablo (veya 2+1 CCTV kablosu ile 12 V DC besleme) üzerinden DVR (Digital Video Recorder) cihazına bağlanır. DVR, analog video sinyalini sayısallaştırıp sıkıştırarak sabit diske (HDD) kaydeder. 2) IP (Ağ) Kamera Sistemleri: Her IP kamera kendi içinde görüntü işleme ve ağ arayüzüne sahiptir; Cat5e/Cat6 Ethernet kablosu (RJ45) üzerinden Switch'e ve NVR (Network Video Recorder) cihazına bağlanır. PoE (Power over Ethernet) destekli switch veya NVR kullanıldığında tek bir Cat6 kablosu üzerinden hem veri hem 48 V DC enerji taşınarak ekstra adaptör kablosu çekme zahmeti ortadan kalkar. Gece görüşü için kameralarda IR (Kızılötesi) LED'ler ve gündüz/gece filtresi (IR-Cut) yer alır.",
+      "bulletPoints": [
+        "Analog/AHD kameralar koaksiyel (BNC) kablo ile DVR kayıt cihazına bağlanır ve genellikle 12 V DC ile beslenir.",
+        "IP kameralar Cat5e/Cat6 (RJ45) ağ kablosu ile NVR kayıt cihazına bağlanır.",
+        "PoE (Power over Ethernet) teknolojisi tek ağ kablosuyla hem veri hem elektrik enerjisi taşır.",
+        "IR LED'ler ve IR-Cut filtresi kameranın zifiri karanlıkta siyah-beyaz net gece görüşü yapmasını sağlar.",
+        "Dış mekân kameraları (Bullet, Dome, PTZ) yağmur ve toza karşı en az IP66 koruma sınıfında seçilir."
+      ],
+      "examTip": "Kablo ve kayıt cihazı eşleştirmesini kesin bil: Analog/AHD = Koaksiyel (BNC) + DVR; IP Kamera = Ethernet (RJ45 / PoE) + NVR.",
+      "commonMistakes": [
+        "IP kamerayı koaksiyel kabloyla doğrudan DVR cihazına bağlamaya çalışmak.",
+        "PoE olmayan standart bir switch'ten IP kameraya enerji gitmesini beklemek."
+      ],
+      "realWorldExample": "Bir okul bahçesi projesinde dış cepheye IP66 korumalı 4 MP IP Bullet kameralar takılır; Cat6 kabloları merkezdeki PoE NVR cihazına bağlanarak tek kablodan hem güç hem görüntü aktarımı sağlanır.",
+      "textDiagram": "+--------------------+--------------------+--------------------+\n| OZELLIK            | ANALOG / AHD       | IP KAMERA          |\n+--------------------+--------------------+--------------------+\n| Kablo & Konnektor  | Koaksiyel (BNC)    | Cat6 (RJ45)        |\n| Kayit Cihazi       | DVR                | NVR                |\n| Besleme            | Ayri 12V DC        | PoE (Tek kablo)    |\n+--------------------+--------------------+--------------------+"
+    },
+    {
+      "heading": "Güvenlik Cihazlarının Kurulumu, Monitör ve Kayıt Ayarları",
+      "coreIdea": "Güvenlik sisteminde kamera açısı kör nokta bırakmayacak şekilde ayarlanır; DVR/NVR üzerinde tarih-saat, hareket algılama, H.264/H.265 kayıt ve monitör çözünürlüğü yapılandırılır.",
+      "detailedExplanation": "Güvenlik kameralarının kurulumunda öncelikle izlenecek alanın ışık yönü dikkate alınır: kamera doğrudan güneşe veya güçlü sokak lambasına bakacak şekilde yerleştirilmemelidir (aksi hâlde ters ışık nedeniyle yüzler karanlık çıkar; gerekirse WDR/BLC özelliği açılır). İç mekân tavanlarında estetik ve müdahaleye karşı korumalı Dome kameralar, dış mekânlarda ise uzun mesafe IR aydınlatmalı Bullet veya uzaktan sağa-sola/yukarı-aşağı döndürülebilen PTZ (Pan-Tilt-Zoom) kameralar tercih edilir. DVR/NVR kurulumunda; 7/24 kesintisiz çalışmaya uygun 'Surveillance' (Güvenlik) sınıfı HDD disk takılıp formatlanır, sistem tarih-saati (delil niteliği için kritik) ayarlanır, disk tasarrufu için sürekli kayıt yerine Hareket Algılama (Motion Detection) veya programlı kayıt tanımlanır ve H.265 sıkıştırma seçilerek kayıt süresi uzatılır. Monitör bağlantısı HDMI veya VGA üzerinden yapılır; ekran bölme (4'lü, 8'li, 16'lı) ve çözünürlük ayarları monitörün desteklediği değere göre düzenlenir.",
+      "bulletPoints": [
+        "Kamera yerleşiminde doğrudan ters ışıktan (güneş/projektör) kaçınılmalı, gerekiyorsa WDR açılmalıdır.",
+        "PTZ kameralar operatör veya otomatik tur programıyla yatay (Pan), dikey (Tilt) ve yakınlaştırma (Zoom) yapar.",
+        "DVR/NVR cihazlarında hukuki delil geçerliliği için tarih ve saat ayarının doğru olması şarttır.",
+        "H.265 video sıkıştırma ve hareket algılamalı kayıt, sabit disk kapasitesini çok daha verimli kullanır.",
+        "Güvenlik sistemlerinde 7/24 yazmaya dayanıklı güvenlik (Surveillance) tipi HDD kullanılır."
+      ],
+      "examTip": "Kayıt cihazında sabit disk alanından tasarruf etmek için sürekli kayıt yerine 'Hareket Algılama (Motion Detection)' ve verimli 'H.265' sıkıştırmanın seçildiğini unutma.",
+      "commonMistakes": [
+        "DVR/NVR cihazına masaüstü bilgisayar (Desktop) tipi standart HDD takıp 7/24 yazma yükü altında diski kısa sürede bozmak.",
+        "Kamerayı doğrudan pencere camının arkasına koyup gece IR LED'lerin camdan yansımasıyla görüntüyü tamamen beyazlatmak."
+      ],
+      "realWorldExample": "Bir depo girişine takılan kamerada gece cam kapı yansıması olmaması için kamera dışarıya alınır, NVR menüsünden tarih-saat senkronize edilir ve mesai dışı saatler için hareket algılamalı kayıt aktif edilir.",
+      "textDiagram": "  [Kamera (WDR/IR)] -> [DVR/NVR (H.265 + Surveillance HDD)]\n                             |\n               +-------------+-------------+\n               v                           v\n       [HDMI Monitor (4/8/16)]     [Ag / Mobil Izleme]"
+    },
+    {
+      "heading": "Kamera ve Güvenlik Sistemlerinde Arıza Tespiti ve Giderme",
+      "coreIdea": "Güvenlik kamerası arızaları çoğunlukla güç kaynağı (12 V adaptör/PoE), BNC/RJ45 konnektör temassızlığı, IR gece görüşü veya DVR/NVR sabit disk hatalarından kaynaklanır.",
+      "detailedExplanation": "Güvenlik sistemlerinde saha arızalarının büyük bölümü kablo sonlandırma ve güç beslemesi kaynaklıdır. Görüntü Yok (Video Loss): Önce kameranın 12 V DC adaptör veya PoE switch çıkışı ölçülür (gece IR LED'ler açıldığında akım çekişi arttığı için zayıf adaptörde kamera gece kapanıp gündüz açılabilir). Ardından BNC veya RJ45 konnektörlerde gevşeklik, oksitlenme ve kablo kopukluğu kontrol edilir. Görüntüde Parazit / Dalgalanma (Ground Loop): Analog sistemlerde kamera metal gövdesi topraklı yüzeye temas ettiğinde toprak döngüsü oluşup ekranda yatay kayan çizgiler çıkar; plastik yalıtım takozu veya video balun/izolatör ile giderilir. Gece Görüntü Karanlık / Puslu: Kameranın IR LED'leri yanmıyorsa adaptör akımı yetersiz veya IR kartı arızalıdır; görüntü puslu beyazsa kamera camı önündeki siyah kauçuk sünger halka (IR yansıma önleyici) yerinden kaymıştır. Kayıt Yapmıyor: DVR/NVR cihazının HDD'yi görmemesi durumunda diskin SATA güç/veri kabloları, adaptör akımı (12 V 2-5 A yetersizse disk dönmez) ve disk sağlığı (SMART) kontrol edilir.",
+      "bulletPoints": [
+        "Gündüz çalışıp gece IR LED'ler yanınca kapanan kamerada ilk şüpheli zayıf 12 V adaptördür.",
+        "Video Loss hatasında sırasıyla besleme gerilimi, BNC/RJ45 konnektör ve kayıt cihazı portu test edilir.",
+        "Analog görüntüde kayan yatay çizgiler genellikle toprak döngüsü (ground loop) veya zayıf güç kaynağından doğar.",
+        "DVR/NVR'da kayıt yok/bip sesi uyarısı genellikle arızalı sabit disk veya yetersiz cihaz adaptörünü gösterir.",
+        "Gece görüntüde beyaz hare oluşması IR LED ışığının kamera ön camından lense yansıdığını gösterir."
+      ],
+      "examTip": "Kameranın gündüz sorunsuz gösterip gece karanlıkta görüntüsünün gitmesinin en klasik sebebi: Gece IR LED'ler devreye girince artan akımı yetersiz 12 V adaptörün veya ince kablo gerilim düşümünün karşılayamamasıdır!",
+      "commonMistakes": [
+        "100 metre uzaklıktaki kameraya ince kesitli kabloyla 12 V DC gönderip gerilim düşümü yüzünden kameranın açılmamasına şaşırmak.",
+        "DVR sabit diski dönmediğinde doğrudan anakartı bozuk sanmak (çoğu zaman DVR'ın 12 V adaptörü zayıfladığı için diski başlatamaz)."
+      ],
+      "realWorldExample": "Gece olunca görüntüsü kesilen bahçe kamerasının yanına gidilip voltaj ölçüldüğünde gündüz 11,8 V iken IR LED'ler açılınca 8,2 V'a düştüğü görülür; kalın kesitli kablo veya yerel 12 V 2 A adaptörle arıza giderilir.",
+      "textDiagram": "+----------------------------------------------------------+\n|         GUVENLIK KAMERASI ARIZA TANI REHBERI             |\n+------------------------+---------------------------------+\n| Video Loss (Goruntu Yok)| 12V/PoE besleme & BNC/RJ45     |\n| Gece Kapaniyor         | Yetersiz adaptor / gerilim dus. |\n| Kayan Yatay Cizgiler   | Ground Loop (metal govde temasi)|\n| Kayit Yapmiyor / Bip   | HDD baglantisi / DVR adaptoru   |\n+------------------------+---------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "CCD / CMOS Sensör",
+      "definition": "Kamera objektifinden gelen ışığı elektrik sinyaline dönüştüren yarı iletken görüntü algılayıcı yonga."
+    },
+    {
+      "term": "Optik Zoom",
+      "definition": "Objektif içindeki merceklerin mekanik olarak hareket ettirilmesiyle görüntüyü çözünürlük kaybı olmadan yakınlaştırma."
+    },
+    {
+      "term": "DVR (Digital Video Recorder)",
+      "definition": "Analog ve AHD güvenlik kameralarından koaksiyel kabloyla gelen görüntüleri sayısallaştırıp sabit diske kaydeden cihaz."
+    },
+    {
+      "term": "NVR (Network Video Recorder)",
+      "definition": "IP güvenlik kameralarından ağ (Ethernet) üzerinden gelen dijital görüntü akışını kaydeden cihaz."
+    },
+    {
+      "term": "PoE (Power over Ethernet)",
+      "definition": "Tek bir Cat5e/Cat6 ağ kablosu üzerinden hem veri iletişimini hem de IP kameranın çalışma enerjisini (48 V DC) taşıyan teknoloji."
+    },
+    {
+      "term": "PTZ Kamera",
+      "definition": "Yatay (Pan), dikey (Tilt) yönde hareket edebilen ve optik yakınlaştırma (Zoom) yapabilen motorlu güvenlik kamerası."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Optik Zoom ve Dijital Zoom arasındaki temel kalite farkı nedir?",
+      "back": "Optik Zoom mercekleri hareket ettirerek netlik kaybı olmadan yakınlaştırır; Dijital Zoom görüntüyü yazılımsal kırpıp büyüttüğü için çözünürlüğü düşürür.",
+      "hint": "Mercek vs Yazılım",
+      "tag": "Kamera"
+    },
+    {
+      "front": "Analog/AHD kameralar ve IP kameralar hangi kayıt cihazlarına ve kablolarla bağlanır?",
+      "back": "Analog/AHD -> Koaksiyel (BNC) kablo ile DVR'a; IP Kamera -> Cat5e/Cat6 (RJ45) ağ kablosu ile NVR'a bağlanır.",
+      "hint": "DVR vs NVR",
+      "tag": "CCTV"
+    },
+    {
+      "front": "PoE (Power over Ethernet) teknolojisinin güvenlik kamerası montajındaki avantajı nedir?",
+      "back": "Tek bir Ethernet kablosuyla hem veri hem de elektrik gücü taşınarak ayrıca güç adaptörü ve kablosu çekme maliyetini ortadan kaldırır.",
+      "hint": "Tek kablo",
+      "tag": "Ağ"
+    },
+    {
+      "front": "Bir güvenlik kamerası gündüz net görüntü verirken gece karanlık olduğunda kapanıyorsa ilk ne kontrol edilmelidir?",
+      "back": "Gece IR LED'ler devreye girdiğinde akım arttığından, 12 V DC güç adaptörünün kapasitesi ve hat üzerindeki gerilim düşümü kontrol edilir.",
+      "hint": "IR LED akımı",
+      "tag": "Arıza"
+    },
+    {
+      "front": "DVR/NVR cihazlarında sabit disk ömrü ve kapasite tasarrufu için hangi sıkıştırma ve kayıt modu tercih edilir?",
+      "back": "H.265 sıkıştırma ve sürekli kayıt yerine Hareket Algılama (Motion Detection) modu.",
+      "hint": "Disk tasarrufu",
+      "tag": "Kayıt"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Dijital zoom, objektif merceklerini fiziksel olarak hareket ettirerek görüntü kalitesini bozmadan yakınlaştırma yapar.",
+      "isTrue": false,
+      "explanation": "Mercekleri hareket ettiren Optik Zoom'dur; Dijital Zoom görüntüyü kırparak büyüttüğü için pikselleşme yapar."
+    },
+    {
+      "statement": "IP güvenlik kameraları ağ üzerinden NVR (Network Video Recorder) cihazına bağlanır.",
+      "isTrue": true,
+      "explanation": "IP kameralar dijital ağ akışı üretir ve NVR veya ağ sunucularına kaydedilir."
+    },
+    {
+      "statement": "PoE destekli bir IP kamera sisteminde her kamera için mutlaka ayrı bir 12 V priz adaptörü çekilmesi gerekir.",
+      "isTrue": false,
+      "explanation": "PoE (Power over Ethernet) tek bir Cat6 kablosu üzerinden hem enerji hem veri taşır."
+    },
+    {
+      "statement": "Analog/AHD kameranın metal gövdesinin topraklı bir çelik direğe doğrudan temas etmesi görüntüde parazite (ground loop) yol açabilir.",
+      "isTrue": true,
+      "explanation": "Farklı toprak potansiyelleri koaksiyel şase üzerinden akım geçirerek ekranda kayan çizgiler oluşturur; yalıtım takozu kullanılmalıdır."
+    },
+    {
+      "statement": "Güvenlik kayıt cihazlarında (DVR/NVR) tarih ve saatin doğru ayarlanması kayıtların delil niteliği taşıması açısından önemlidir.",
+      "isTrue": true,
+      "explanation": "Olay anının zaman damgasıyla doğrulanabilmesi için sistem saati güncel olmalıdır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Kameralarda ışığı elektrik sinyaline çeviren yarı iletken görüntü sensörleri ____ ve ____ teknolojilerinden oluşur.",
+      "answer": "CCD",
+      "acceptableAnswers": [
+        "ccd",
+        "CMOS",
+        "cmos"
+      ],
+      "hint": "Üç ve dört harfli iki temel sensör tipidir.",
+      "explanation": "CCD ve CMOS dijital kameraların temel görüntü algılayıcılarıdır."
+    },
+    {
+      "prompt": "Analog/AHD güvenlik kameralarından koaksiyel kabloyla gelen görüntüleri kaydeden cihaza ____ denir.",
+      "answer": "DVR",
+      "acceptableAnswers": [
+        "dvr"
+      ],
+      "hint": "Digital Video Recorder",
+      "explanation": "DVR cihazları BNC girişlerinden aldığı analog sinyalleri sayısallaştırıp kaydeder."
+    },
+    {
+      "prompt": "Tek bir Cat6 Ethernet kablosu üzerinden hem veri hem de IP kameranın besleme enerjisini taşıyan teknolojiye ____ denir.",
+      "answer": "PoE",
+      "acceptableAnswers": [
+        "poe",
+        "Power over Ethernet"
+      ],
+      "hint": "Power over Ethernet kısaltmasıdır.",
+      "explanation": "PoE kurulum işçiliğini ve kablo karmaşasını azaltır."
+    },
+    {
+      "prompt": "Yatay (Pan), dikey (Tilt) dönebilen ve optik yakınlaştırma (Zoom) yapabilen motorlu güvenlik kameralarına ____ kamera denir.",
+      "answer": "PTZ",
+      "acceptableAnswers": [
+        "ptz"
+      ],
+      "hint": "Üç hareketin baş harfleridir.",
+      "explanation": "PTZ kameralar geniş alanların aktif takibinde kullanılır."
+    },
+    {
+      "prompt": "Karanlıkta kameraların görüş sağlayabilmesi için objektif çevresinde ____ (kızılötesi) LED'ler bulunur.",
+      "answer": "IR",
+      "acceptableAnswers": [
+        "ir",
+        "kızılötesi"
+      ],
+      "hint": "Infrared kısaltmasıdır.",
+      "explanation": "IR LED'ler insan gözünün görmediği kızılötesi ışıkla gece görüşü sağlar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Optik Zoom",
+      "right": "Mercek hareketiyle kayıpsız yakınlaştırma",
+      "hint": "Yüksek netlik"
+    },
+    {
+      "left": "DVR + BNC",
+      "right": "Analog / AHD kamera kayıt sistemi",
+      "hint": "Koaksiyel kablo"
+    },
+    {
+      "left": "NVR + RJ45",
+      "right": "IP kamera kayıt sistemi",
+      "hint": "Cat6 / PoE"
+    },
+    {
+      "left": "IR LED",
+      "right": "Gece karanlıkta kızılötesi aydınlatma",
+      "hint": "Gece görüşü"
+    },
+    {
+      "left": "PTZ Kamera",
+      "right": "Uzaktan sağa-sola/yukarı-aşağı dönebilen kamera",
+      "hint": "Pan-Tilt-Zoom"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi IP kamera sistemlerinin klasik analog kamera sistemlerine göre temel avantajlarından biridir?",
+      "options": [
+        "PoE ile tek Cat6 kablosu üzerinden hem veri hem enerji taşıyabilmesi",
+        "Yalnızca siyah-beyaz görüntü vermesi",
+        "Sadece BNC konnektörle çalışması",
+        "Sabit diske ihtiyaç duymadan sonsuz kayıt tutması"
+      ],
+      "correctIndex": 0,
+      "explanation": "IP kameralar PoE desteğiyle tek Ethernet kablosundan beslenir ve yüksek çözünürlüklü dijital ağ aktarımı sunar."
+    },
+    {
+      "question": "Bir CCTV sisteminde kameralar BNC konnektörlerle RG59 koaksiyel kabloya bağlanmışsa merkezde hangi kayıt cihazı kullanılmaktadır?",
+      "options": [
+        "DVR (Digital Video Recorder)",
+        "NVR (Network Video Recorder)",
+        "PoE Switch",
+        "Modem"
+      ],
+      "correctIndex": 0,
+      "explanation": "BNC koaksiyel kablolu analog/AHD kameralar DVR cihazına bağlanır."
+    },
+    {
+      "question": "Dış mekâna monte edilen bir kameranın gündüz normal görüntü verirken akşam hava kararıp IR LED'leri devreye girdiğinde görüntüsünün tamamen kesilmesi durumunda ilk ne kontrol edilmelidir?",
+      "options": [
+        "12 V DC güç adaptörünün akım kapasitesi ve uzun kablodaki gerilim düşümü",
+        "Monitörün HDMI kablosu",
+        "SD kart formatı",
+        "DVR'ın fan sesi"
+      ],
+      "correctIndex": 0,
+      "explanation": "IR LED'ler açıldığında kamera akımı artar; zayıf adaptör veya ince kabloda gerilim düşümü kamerayı kapatır."
+    },
+    {
+      "question": "Kameranın pencere camı arkasına yerleştirilip dışarıya bakması durumunda gece görüşü (IR LED) açıkken camda oluşan beyaz parlamanın sebebi nedir?",
+      "options": [
+        "IR LED ışınlarının pencere camından doğrudan objektife geri yansıması",
+        "Sabit diskin dolması",
+        "CMOS sensörün yanması",
+        "PoE voltajının 48 V olması"
+      ],
+      "correctIndex": 0,
+      "explanation": "IR ışınlar camdan yansıyarak kamerayı kör eder; kamera dışarı monte edilmeli veya IR LED'ler kapatılmalıdır."
+    },
+    {
+      "question": "Analog bir güvenlik kamerası çelik konstrüksiyon direğe doğrudan vidalandığında monitörde aşağı-yukarı kayan yatay parazit çizgileri oluşmuştur. Bu sorunun adı ve çözümü nedir?",
+      "options": [
+        "Toprak döngüsü (Ground Loop); kamera gövdesi ile metal direk arasına yalıtkan plastik takoz konmalıdır",
+        "Dijital zoom hatasıdır; zoom kapatılmalıdır",
+        "H.265 sıkıştırma hatasıdır",
+        "Optik lens kirlenmiştir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Metal gövdenin farklı toprak potansiyeline değmesi ground loop paraziti yapar; yalıtkan montaj kutusuyla çözülür."
+    },
+    {
+      "question": "Güvenlik kameralarında sabit disk alanından tasarruf etmek için sürekli kayıt yerine en yaygın kullanılan kayıt yöntemi hangisidir?",
+      "options": [
+        "Hareket Algılama (Motion Detection) kayıt modu",
+        "Sadece ses kaydı",
+        "Monitörü kapatarak kayıt",
+        "Dijital zoom kaydı"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hareket algılama yalnızca görüntüde hareket olduğunda kayıt yaparak disk alanını verimli kullanır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir IP kamera ve NVR güvenlik sisteminin kurulum adımlarını sıraya diziniz.",
+      "items": [
+        "Kameraları kör nokta kalmayacak ve ters ışığa bakmayacak şekilde monte et.",
+        "Cat6 kabloları RJ45 konnektörlerle sonlandırıp PoE Switch/NVR portlarına bağla.",
+        "NVR içine Surveillance sınıfı HDD takıp formatla, tarih-saati ayarla.",
+        "Monitör üzerinden kamera görüntülerini, gece görüşünü ve hareket algılama kaydını test et."
+      ],
+      "explanation": "Montaj -> Kablolama/PoE -> Disk ve tarih ayarları -> Görüntü ve kayıt testi sırası izlenir."
+    },
+    {
+      "prompt": "Ekranda 'Video Loss' (Görüntü Yok) hatası veren bir analog kamerada arıza arama sırasını diziniz.",
+      "items": [
+        "Kameranın 12 V DC besleme adaptörünü ve kamera ucundaki gerilimi multimetreyle ölç.",
+        "Kamera ve DVR tarafındaki BNC konnektörlerin sıkılığını ve kablo sürekliliğini kontrol et.",
+        "Kamerayı DVR'da sağlam çalıştığı bilinen başka bir kanala takarak portu test et.",
+        "Arızalı bileşeni (adaptör, BNC veya kamera) değiştirip görüntüyü doğrula."
+      ],
+      "explanation": "Güç -> Kablo/BNC -> DVR port testi -> Değişim sırası izlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Metal Direkte Oluşan Görüntü Paraziti",
+      "scenario": "Bir fabrika bahçesindeki demir elektrik direğine doğrudan metal vidalarla monte edilen AHD kamera görüntüsünde ekranda sürekli yukarı doğru kayan kalın siyah-beyaz dalgalar görülmüştür. Kamera direkten sökülüp elde tutulduğunda görüntü tamamen netleşmektedir.",
+      "question": "Bu sorunun nedeni ve çözümü nedir?",
+      "options": [
+        "Toprak döngüsü (Ground Loop) oluşmaktadır; kamera ile demir direk arasına plastik buat/yalıtım takozu konularak elektriksel temas kesilmelidir",
+        "Kamera lensi bozuktur",
+        "DVR sabit diski arızalıdır",
+        "Cat6 kablosu kullanılmamıştır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kameranın şasesi ile direk toprağı arasında potansiyel farkı akım akıtır; araya plastik yalıtkan montaj kutusu konulması sorunu anında çözer."
+    },
+    {
+      "title": "Gece Yarısı Durup Sabah Çalışan Kamera",
+      "scenario": "50 metre mesafeye 2+1 CCTV kablosuyla bağlanan bir analog kamera gündüz sorunsuz çalışmakta, ancak akşam hava kararınca siyah-beyaz moda geçerken birkaç saniye içinde 'Video Loss' hatası verip kaybolmaktadır.",
+      "question": "Bu arızanın temel nedeni nedir?",
+      "options": [
+        "Gece IR LED'ler devreye girince artan akım ince güç kablosunda aşırı gerilim düşümüne yol açmış ve kameranın voltajı çalışma sınırının altına düşmüştür",
+        "Kamera gece uykuya geçmektedir",
+        "DVR akşamları kaydı kapatmaktadır",
+        "BNC konnektör soğukta büzüşmüştür"
+      ],
+      "correctIndex": 0,
+      "explanation": "50 metrede ince 0,22 mm² kablodan 12 V DC taşınırsa IR LED'ler açıldığında gerilim 9 V altına düşer ve kamera kapanır; kameraya yakın yerel adaptör veya kalın kesit kablo kullanılmalıdır."
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "id": "12-elektrik-elektronik-elektrik-elektronik-projeler-u3",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Elektrik-Elektronik Projeler",
+  "subjectSlug": "elektrik-elektronik-projeler",
+  "branches": [
+    "elektrik-tesisatlari-ve-dagitim",
+    "endustriyel-bakim-onarim",
+    "otomasyon-sistemleri"
+  ],
+  "unitNumber": 3,
+  "title": "Projeyi Uygulama",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Elektrik-Elektronik Projeler 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/ELEKTRİK-ELEKTRONİK PROJELER_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "177-226",
+    "chapter": "3. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Devre Simülasyonu ve Baskı Devre (PCB) Tasarımı",
+      "coreIdea": "Fiziksel üretime geçmeden önce devre bilgisayar ortamında simüle edilerek doğrulanır; ardından akım taşıma kapasitesi ve boşluk kurallarına göre PCB şeması çizilir.",
+      "detailedExplanation": "Projeyi uygulama aşamasının ilk adımı, tasarlanan elektronik devrenin simülasyon yazılımlarında (Proteus ISIS, Tinkercad, Multisim vb.) sanal olarak test edilmesidir. Simülasyon sayesinde gerilim, akım, osiloskop dalga şekilleri ve mikrodenetleyici kodunun davranışı malzeme yakmadan görülür. Doğrulanan şema PCB tasarım modülüne (Proteus ARES, KiCad, Eagle vb.) aktarılır. PCB çiziminde dikkat edilecek temel kurallar şunlardır: Yüksek akım taşıyan güç yolları ince sinyal yollarından daha kalın çizilir (ör. 1 A için ~0,8-1 mm); bakır yollar arası keskin 90° dik dönüşler yerine 45° açılı dönüşler tercih edilir; 230 V AC gibi yüksek gerilim hatları ile düşük gerilim kontrol hatları arasında yeterli yalıtım mesafesi (clearance) bırakılır ve mümkünse toprak düzlemi (Ground Plane) oluşturulur.",
+      "bulletPoints": [
+        "Simülasyon, gerçek malzeme harcamadan devre ve yazılım hatalarını yakalar.",
+        "PCB yol kalınlığı taşıyacağı akıma göre seçilir; güç hatları kalın, sinyal hatları daha ince çizilir.",
+        "Bakır yollarda 90° keskin köşeler yerine 45° açılı dönüşler uygulanır.",
+        "Yüksek gerilim (AC) ve düşük gerilim (DC) yolları arasında yeterli güvenlik boşluğu bırakılır.",
+        "Entegreler için doğrudan lehimleme yerine entegre soketi kullanmak bakım/değişimi kolaylaştırır."
+      ],
+      "examTip": "Simülasyonun donanım üretimi ÖNCESİ yapılmasının maliyet/zaman tasarrufu sağladığını ve PCB'de güç yollarının akıma göre kalın çizilip 45° köşe kullanıldığını unutma.",
+      "commonMistakes": [
+        "Simülasyon veya breadboard testi yapmadan doğrudan PCB basıp tasarım hatasını sonradan fark etmek.",
+        "2 A akım geçecek güç hattını 0,25 mm ince sinyal yolu gibi çizip yolun yanmasına neden olmak."
+      ],
+      "realWorldExample": "Gelişmiş güç kaynağı projesinde 3 A akım taşıyacak doğrultucu ve çıkış hatları PCB'de 2,5 mm kalınlığında çizilirken, LED gösterge hatları 0,6 mm olarak tasarlanır.",
+      "textDiagram": "  [Devre Semasi] -> [Simulasyon Testi] -> [PCB Yerlesim & Yol Cizimi]\n                                                   |\n                    (Guc yollari kalin, 45° kose, Yeterli bosluk)"
+    },
+    {
+      "heading": "Baskı Devre (PCB) Plaket Üretimi, Delme ve Lehimleme",
+      "coreIdea": "PCB paterni ütü/pozlandırma veya CNC kazıma ile bakır plakete aktarılır; asitle eritme ve delme sonrası elemanlar kısadan uzuna doğru parlak-konik lehimle monte edilir.",
+      "detailedExplanation": "Atölyede PCB üretimi şu aşamalarla yapılır: 1) Patern Aktarma: Hazırlanan ayna görüntülü çıktı kuşe/transfer kâğıdına basılıp temizlenmiş bakır plakete ütüyle aktarılır (veya pozitif/negatif UV pozlandırma yapılır; alternatif olarak CNC kazıma kullanılır). 2) Eritme: Aktarılan plaket asit çözeltisine (demir-3-klorür veya hidroklorik asit + perhidrol karışımı — mutlaka havalandırmalı ortamda, eldiven ve gözlükle!) konarak korumasız bakır alanlar eritilir. 3) Temizleme ve Delme: Toner/mürekkep temizlendikten sonra eleman bacak çapına uygun ince matkap uçlarıyla (0,8–1,2 mm) delikler delinir. 4) Yerleştirme ve Lehimleme: Devre elemanları önce en alçak profilli elemanlardan (tel köprüler, dirençler, diyotlar) başlayarak yüksek elemanlara (kondansatör, transistör, klemens, soğutucu) doğru yerleştirilir. Havya 320–350 °C civarında tutularak aynı anda hem bakır ped hem eleman bacağı ısıtılır, lehim uygulanır ve parlak, konik (krater veya topak olmayan) lehim noktası elde edilir.",
+      "bulletPoints": [
+        "Asit eritme işleminde koruyucu eldiven, gözlük ve maske ile iyi havalandırma zorunludur.",
+        "Eleman yerleştirme alçak boylu elemanlardan (direnç, diyot) yüksek elemanlara (kondansatör, trafo) doğru yapılır.",
+        "Kutupsuz elemanlarda yön serbesttir; diyot, elektrolitik kondansatör, LED ve entegrelerde polariteye dikkat edilir.",
+        "İyi bir lehim noktası parlak, pürüzsüz ve konik görünümde olmalıdır (mat ve topaklı olan 'soğuk lehim'dir).",
+        "Lehimleme sonrası fazla bacak uçları yan keskiyle kesilir ve fluks artıkları IPA ile temizlenir."
+      ],
+      "examTip": "Soğuk lehim (mat, pürüzlü ve zayıf temaslı lehim) ile ideal lehimin (parlak, konik) farkını ve elemanların 'alçaktan yükseğe' doğru dizildiğini unutma!",
+      "commonMistakes": [
+        "Önce büyük kondansatör ve soğutucuları lehimleyip sonra araya küçük dirençleri yerleştirmeye çalışmak.",
+        "Elektrolitik kondansatörün veya diyotun (+/-) yönünü ters takıp enerji verince patlatmak."
+      ],
+      "realWorldExample": "Kart dizilirken önce tüm dirençler ve 1N4007 diyotlar katot çizgisine dikkat edilerek lehimlenir; ardından 8 pinli entegre soketi, son olarak ise büyük filtre kondansatörü ve klemensler lehimlenir.",
+      "textDiagram": "  [Baski Aktarma] -> [Asitle Eritme (KKD!)] -> [Delme (0,8-1mm)]\n                                                      |\n  [Temizlik & Kontrol] <-- [Lehimleme] <-- [Alcaktan Yuksege Diz]"
+    },
+    {
+      "heading": "Proje Kutusu Montajı, İzolasyon, Soğutma ve Yazılım Yükleme",
+      "coreIdea": "Elektronik kart ve elektromekanik donanımlar proje kutusuna izoleli yükselticilerle monte edilir, ısı üreten elemanlar soğutulur ve mikrodenetleyici programı ana/alt program yapısıyla yüklenir.",
+      "detailedExplanation": "PCB tamamlandıktan sonra proje kutusu (muhafaza) montajına geçilir. Kart doğrudan metal veya yanıcı kutu tabanına değdirilmez; plastik/pirinç aralayıcı yükselticiler (spacer) kullanılarak alt lehim uçlarının şaseye kısa devre yapması önlenir (Proje Kutusu İzolasyonu). Kutu dışına çıkan şebeke girişi, sigorta yuvası, açma-kapama anahtarı, potansiyometre, LCD ekran ve klemensler düzgün kesilmiş yuvalara sabitlenir; hareketli/yüksek akım kabloları kablo bağı ve makaronla düzenlenir. Güç regülatörü, köprü diyot veya MOSFET gibi ısınan yarı iletkenlere uygun alüminyum soğutucu bağlanır ve kutuda alt-üst hava giriş/çıkış menfezleri (veya DC fan) ile Proje Kutusu Soğutması sağlanır. Mikrodenetleyici içeren projelerde ise akış şemasına uygun ana program ve alt programlar (fonksiyonlar) derlenip USB/programlayıcı (ISP/ICSP) üzerinden yüklenir ve gerçek donanım üzerinde adım adım hata ayıklama (debugging) yapılır.",
+      "bulletPoints": [
+        "PCB kutu tabanına yalıtkan aralayıcı yükselticiler (spacer) ile sabitlenerek kısa devre önlenir.",
+        "230 V AC şebeke girişinde mutlaka sigorta, anahtar ve varsa koruma topraklaması (PE) bulunmalıdır.",
+        "Isınan yarı iletkenler alüminyum soğutucuya (gerekirse mika/silikon ped yalıtımla) bağlanır ve kutu havalandırılır.",
+        "Yazılım, okunabilirlik ve bakım kolaylığı için Ana Program + Alt Programlar (fonksiyonlar) şeklinde yazılır.",
+        "Program yüklendikten sonra sensör ve çıkış pinleri donanım üzerinde test edilerek hatalar giderilir."
+      ],
+      "examTip": "Aynı soğutucuya birden fazla farklı gerilimli transistör/regülatör bağlanacaksa metal sırtları kısa devre etmemesi için araya 'mika/silikon yalıtım pedi ve plastik burç' konulduğunu unutma!",
+      "commonMistakes": [
+        "PCB altındaki keskin lehim uçlarını yalıtımsız doğrudan metal kutu tabanına vidalamak.",
+        "Kapalı plastik kutu içinde ısınan güç regülatörü için havalandırma deliği açmamak."
+      ],
+      "realWorldExample": "Gelişmiş güç kaynağı kutusunda arka panele sigortalı AC soket ve 12 V soğutma fanı, ön panele ise 2×16 LCD ekran, akım/gerilim potansiyometreleri ve kırmızı/siyah banana klemensler monte edilir.",
+      "textDiagram": "+----------------------------------------------------------+\n|           PROJE KUTUSU MONTAJ VE GUVENLIK                |\n+----------------------------------------------------------+\n| [230V AC] -> [Sigorta + Anahtar] -> [Trafo / PSU]        |\n| [PCB] --(Yalitkan Spacer)--> [Kutu Tabani (PE Toprakli)] |\n| [Regulator] --(Termal Ped)--> [Sogutucu + Fan Menfezi]   |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Projenin Çalıştırılması, Testler, Afiş ve Maket Hazırlığı",
+      "coreIdea": "Projeye ilk enerji vermeden önce kısa devre kontrolü yapılır; ardından yüksüz ve yüklü testlerle performans ölçülür, sonuçlar raporlanır ve sunum için afiş/maket hazırlanır.",
+      "detailedExplanation": "Montajı tamamlanan proje kutusu kapatılmadan önce sistemli testlerden geçirilir: 1) Enerjisiz Kısa Devre Testi: Multimetre buzzer kademesiyle güç girişlerinde ve besleme raylarında (VCC-GND) kısa devre olmadığı doğrulanır. 2) Yazılım ve Donanım Testi: Entegreler takılmadan önce besleme voltajlarının (ör. +5 V, +12 V) doğru olduğu ölçülür, ardından entegreler takılır. 3) Yüksüz Çalıştırma Testi: Çıkışa yük bağlanmadan cihazın boşta çalışması, ekran okumaları, buton tepkileri ve boşta çektiği akım kontrol edilir. 4) Yüklü Çalıştırma Testi: Projeye gerçek çalışma yükü (ör. güç kaynağına direnç/motor yükü) bağlanarak gerilim kararlılığı, ısınma ve koruma devrelerinin tepkisi ölçülür ve Test Raporuna kaydedilir. Son olarak projenin sergilenmesi için görsel düzeni güçlü bir Proje Afişi (başlık, amaç, yöntem, görseller, bulgular) ve gerekiyorsa çalışma mantığını gösteren Proje Maketi hazırlanır.",
+      "bulletPoints": [
+        "Enerji vermeden önce VCC-GND ve şebeke girişinde mutlaka kısa devre kontrolü yapılmalıdır.",
+        "Entegreler soketlere takılmadan önce kart üzerindeki besleme voltajları (5 V / 3,3 V) doğrulanır.",
+        "Yüksüz testte temel fonksiyonlar ve boşta akım; yüklü testte ise gerçek yük altındaki kararlılık ve ısınma ölçülür.",
+        "Tüm ölçüm ve test sonuçları sayısal verilerle raporlanır.",
+        "Proje afişi uzaktan okunabilir başlık, yüksek çözünürlüklü görseller ve özlü maddeler içermelidir."
+      ],
+      "examTip": "İlk enerjilendirme altın sırasını ezberle: 1) Kısa devre kontrolü (enerjisiz) -> 2) Entegreler yokken besleme voltajı ölçümü -> 3) Yüksüz test -> 4) Yüklü test.",
+      "commonMistakes": [
+        "Yeni lehimlenen karta kısa devre testi yapmadan ve besleme voltajını ölçmeden pahalı mikrodenetleyiciyi takıp enerji vermek.",
+        "Yalnızca yüksüz testte çalışıyor görüp yüklü testte voltaj çökmesini veya ısınmayı fark etmemek."
+      ],
+      "realWorldExample": "Ayarlı güç kaynağı projesi yüksüz testte 0-30 V ayarını sorunsuz verir; ardından 2 A yük bağlanarak 15 dakika yüklü test yapılır, çıkış voltajındaki düşüş ve soğutucu sıcaklığı ölçülüp tabloya işlenir.",
+      "textDiagram": "  [1. Kisa Devre Testi] -> [2. Entegresiz Voltaj Olcumu]\n                                      |\n  [4. Yuklu Test & Rapor] <--- [3. Yuksuz Test]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Devre Simülasyonu",
+      "definition": "Elektronik devrenin ve mikrodenetleyici kodunun fiziksel üretim öncesi bilgisayar ortamında sanal olarak test edilmesi."
+    },
+    {
+      "term": "Soğuk Lehim",
+      "definition": "Yetersiz ısıtma veya hareket nedeniyle mat, pürüzlü oluşan ve elektriksel temassızlığa yol açan hatalı lehim bağlantısı."
+    },
+    {
+      "term": "Spacer (Yükseltici)",
+      "definition": "PCB kartını proje kutusu tabanından belirli yükseklikte izoleli tutarak kısa devreyi önleyen montaj ayağı."
+    },
+    {
+      "term": "Yüksüz / Yüklü Test",
+      "definition": "Projenin önce çıkışa yük bağlanmadan boşta, ardından gerçek çalışma yükü altında akım, gerilim ve sıcaklık açısından test edilmesi."
+    },
+    {
+      "term": "Proje Afişi",
+      "definition": "Projenin amacını, yöntemini, devre/sistem görsellerini ve temel bulgularını sergi ve yarışmalarda özetleyen büyük boy sunum panosu."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "PCB çiziminde yüksek akım taşıyan güç yolları ile köşe dönüşleri nasıl tasarlanmalıdır?",
+      "back": "Güç yolları akıma göre kalın çizilmeli ve keskin 90° yerine 45° açılı köşe dönüşleri kullanılmalıdır.",
+      "hint": "Kalınlık ve 45° açı",
+      "tag": "PCB"
+    },
+    {
+      "front": "Baskı devre kartına elektronik elemanlar yerleştirilirken hangi boy sırası izlenir?",
+      "back": "Alçak profilli elemanlardan (tel köprü, direnç, diyot) yüksek elemanlara (kondansatör, trafo, klemens) doğru.",
+      "hint": "Alçaktan yükseğe",
+      "tag": "Lehimleme"
+    },
+    {
+      "front": "Soğuk lehim görünüm olarak nasıldır ve ne tür bir soruna yol açar?",
+      "back": "Mat, pürüzlü ve topaklı görünür; devrede temassızlık, gürültü ve aralıklı çalışma arızalarına neden olur.",
+      "hint": "Parlak konik olmalı",
+      "tag": "Lehimleme"
+    },
+    {
+      "front": "Yeni toplanan bir karta enerji verirken mikrodenetleyici/entegreleri yakmamak için izlenecek ilk iki adım nedir?",
+      "back": "1) Enerjisiz kısa devre testi yapmak, 2) Entegreler soketinde yokken enerji verip 5 V/3,3 V besleme pinlerini ölçmek.",
+      "hint": "Önce soket boşken ölç",
+      "tag": "Test"
+    },
+    {
+      "front": "Projenin hem boşta hem de gerçek çalışma şartlarında kararlılığını doğrulamak için hangi iki test uygulanır?",
+      "back": "Önce Yüksüz Çalıştırma Testi, ardından Yüklü Çalıştırma Testi.",
+      "hint": "Boşta ve Yükte",
+      "tag": "Test"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Devre simülasyonu, fiziksel malzeme harcamadan tasarım ve yazılım hatalarını önceden tespit etmeyi sağlar.",
+      "isTrue": true,
+      "explanation": "Simülasyon yazılımı sayesinde kısa devre, yanlış direnç veya kod hataları üretime geçmeden görülür."
+    },
+    {
+      "statement": "PCB'ye eleman yerleştirilirken önce en büyük yüksekliğe sahip kondansatör ve trafolar lehimlenmelidir.",
+      "isTrue": false,
+      "explanation": "Büyük elemanlar küçüklerin montajını zorlaştıracağı için alçak boylu elemanlardan yükseğe doğru lehimleme yapılır."
+    },
+    {
+      "statement": "İyi bir lehim bağlantısı parlak, pürüzsüz ve konik bir yapıya sahip olmalıdır.",
+      "isTrue": true,
+      "explanation": "Mat ve topaklı bağlantılar soğuk lehimi gösterir ve yenilenmelidir."
+    },
+    {
+      "statement": "Entegre ve mikrodenetleyiciler, PCB üzerindeki besleme gerilimleri ölçülmeden önce mutlaka soketlere takılmalıdır.",
+      "isTrue": false,
+      "explanation": "Besleme devresinde ters voltaj veya regülatör hatası varsa entegreyi yakar; önce boş sokette voltaj ölçülmelidir."
+    },
+    {
+      "statement": "Proje kutusu içine monte edilen PCB kartı yalıtkan aralayıcı yükselticilerle (spacer) tabandan ayrı tutulmalıdır.",
+      "isTrue": true,
+      "explanation": "Spacer kullanımı alt lehim noktalarının metal/nemli kutu tabanına değip kısa devre yapmasını engeller."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "PCB üretiminde asitle eritme işlemi yapılırken eldiven, gözlük ve maske gibi koruyucu donanımların yanında ortamın iyi ____ olması gerekir.",
+      "answer": "havalandırılmış",
+      "acceptableAnswers": [
+        "havalandırmalı",
+        "havalandırılan"
+      ],
+      "hint": "Asit buharı solunmamalıdır.",
+      "explanation": "Asitle eritme sırasında çıkan gazların tahliyesi için havalandırma şarttır."
+    },
+    {
+      "prompt": "Yetersiz ısıtma nedeniyle mat ve pürüzlü oluşan, temassızlığa yol açan hatalı lehim bağlantısına ____ lehim denir.",
+      "answer": "soğuk",
+      "acceptableAnswers": [
+        "Soğuk"
+      ],
+      "hint": "İdeal lehim parlak ve koniktir.",
+      "explanation": "Soğuk lehim noktaları yeniden ısıtılıp taze lehimle düzeltilmelidir."
+    },
+    {
+      "prompt": "PCB kartını proje kutusu tabanından yalıtarak yükselten montaj elemanlarına ____ (aralayıcı) denir.",
+      "answer": "spacer",
+      "acceptableAnswers": [
+        "Spacer",
+        "yükseltici",
+        "aralayıcı"
+      ],
+      "hint": "Plastik veya pirinç altıgen ayaklardır.",
+      "explanation": "Spacer kartın alt lehimlerinin gövdeye temasını önler."
+    },
+    {
+      "prompt": "Projenin gerçek çalışma yükü bağlanarak gerilim kararlılığı ve ısınmasının ölçüldüğü aşamaya ____ test denir.",
+      "answer": "yüklü",
+      "acceptableAnswers": [
+        "Yüklü",
+        "yüklü çalıştırma"
+      ],
+      "hint": "Yüksüz testten sonra yapılır.",
+      "explanation": "Yüklü test devrenin tam kapasite altında sorunsuz çalıştığını kanıtlar."
+    },
+    {
+      "prompt": "PCB bakır yolları çizilirken 90° keskin dönüşler yerine genellikle ____ derecelik açılı dönüşler tercih edilir.",
+      "answer": "45",
+      "acceptableAnswers": [
+        "45°"
+      ],
+      "hint": "Dik açının yarısıdır.",
+      "explanation": "45° köşeler hem asit eritmede aşınmayı azaltır hem sinyal bütünlüğünü korur."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Devre Simülasyonu",
+      "right": "Üretim öncesi sanal devre/kod testi",
+      "hint": "Proteus / Tinkercad"
+    },
+    {
+      "left": "Alçaktan Yükseğe Dizilim",
+      "right": "Önce direnç/diyot, sonra kondansatör/klemens",
+      "hint": "PCB montaj sırası"
+    },
+    {
+      "left": "Soğuk Lehim",
+      "right": "Mat, pürüzlü ve temassız hatalı lehim",
+      "hint": "Isı yetersizliği"
+    },
+    {
+      "left": "Spacer (Yükseltici)",
+      "right": "PCB ile kutu tabanı arası izolasyon",
+      "hint": "Kısa devre önleme"
+    },
+    {
+      "left": "Yüklü Test",
+      "right": "Gerçek çalışma yükü altında akım/ısı ölçümü",
+      "hint": "Son doğrulama"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Yeni lehimlenmiş bir mikrodenetleyici kartına ilk kez enerji verilirken mikrodenetleyiciyi korumanın en doğru yolu hangisidir?",
+      "options": [
+        "Kısa devre testi yaptıktan sonra mikrodenetleyici sokette yokken enerji verip besleme pinlerinde +5 V/+3,3 V olduğunu ölçmek",
+        "Doğrudan 230 V şebekeyi pine bağlamak",
+        "Mikrodenetleyiciyi lehimleyip hiç ölçüm yapmadan enerji vermek",
+        "Tüm sigortaları tel ile köprülemek"
+      ],
+      "correctIndex": 0,
+      "explanation": "Soket boşken besleme gerilimi doğrulanırsa regülatör veya kısa devre hatası pahalı entegreyi yakmadan fark edilir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi PCB üzerine devre elemanları yerleştirilirken uyulması gereken doğru montaj sırasıdır?",
+      "options": [
+        "Önce büyük trafolar, sonra dirençler",
+        "Önce tel köprüler, dirençler ve diyotlar gibi alçak elemanlar; sonra kondansatör, soğutucu ve klemensler",
+        "Önce plastik kutu kapatılır, sonra elemanlar takılır",
+        "Sıranın hiçbir önemi yoktur"
+      ],
+      "correctIndex": 1,
+      "explanation": "Alçak profilli elemanların önce lehimlenmesi çalışma alanını açık tutar."
+    },
+    {
+      "question": "Bir öğrenci lehimi tamamladıktan sonra bakır ped üzerinde mat, gri ve pürüzlü bir küre oluştuğunu görmüştür. Bu durum neyi ifade eder?",
+      "options": [
+        "Soğuk lehim oluştuğunu (hem ped hem bacak yeterince ısıtılmamış veya lehim donarken kıpırdatılmıştır)",
+        "Lehimin mükemmel yapıldığını",
+        "Bakır yolun altın kaplama olduğunu",
+        "Devrenin yüksek frekanslı çalıştığını"
+      ],
+      "correctIndex": 0,
+      "explanation": "İdeal lehim parlak ve konik olur; mat ve pürüzlü lehim soğuk lehimdir ve tazelenmelidir."
+    },
+    {
+      "question": "Aynı alüminyum soğutucuya gövdeleri farklı voltajda olan iki adet güç transistörü vidalanacaksa kısa devreyi önlemek için ne kullanılmalıdır?",
+      "options": [
+        "Mika/silikon yalıtım pedi ve plastik vida burcu",
+        "İletken bakır pul",
+        "Lehim pastası",
+        "Alüminyum folyo"
+      ],
+      "correctIndex": 0,
+      "explanation": "Termal yalıtım pedi ısıyı iletirken elektriksel teması keser."
+    },
+    {
+      "question": "Projenin yüksüz testini geçtikten sonra mutlaka 'Yüklü Test' yapılmasının sebebi nedir?",
+      "options": [
+        "Gerçek yük akımı altında gerilim düşümü, ısınma ve koruma devrelerinin doğru çalışıp çalışmadığını görmek",
+        "Afiş boyutunu büyütmek",
+        "Sadece LED'lerin rengini değiştirmek",
+        "Kodları silmek"
+      ],
+      "correctIndex": 0,
+      "explanation": "Boşta sorunsuz görünen bir güç katı yük altında voltaj çökmesi veya aşırı ısınma gösterebilir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Baskı devre (PCB) üretim ve eleman montaj adımlarını sıraya diziniz.",
+      "items": [
+        "Devreyi simüle edip PCB şemasını çiz ve paterni bakır plakete aktar.",
+        "Plaketi güvenli şekilde asitle erit, temizle ve eleman deliklerini del.",
+        "Elemanları alçaktan yükseğe doğru yerleştirip parlak-konik lehimle.",
+        "Fazla bacakları kes, fluksu temizle ve kısa devre kontrolü yap."
+      ],
+      "explanation": "Tasarım/aktarım -> Eritme/delme -> Dizme/lehim -> Temizlik ve kontrol sırası izlenir."
+    },
+    {
+      "prompt": "Montajı tamamlanan bir mikrodenetleyicili projeyi ilk kez devreye alma adımlarını sıralayınız.",
+      "items": [
+        "Multimetre buzzer kademesinde besleme girişlerinde kısa devre olmadığını doğrula.",
+        "Mikrodenetleyici sokette yokken enerji verip regülatör çıkış voltajını (+5 V) ölç.",
+        "Enerjiyi kesip mikrodenetleyiciyi tak, programı yükle ve yüksüz test yap.",
+        "Gerçek yükü bağlayarak yüklü çalışma ve sıcaklık testlerini tamamlayıp raporla."
+      ],
+      "explanation": "Kısa devre -> Boş soket voltajı -> Yüksüz test -> Yüklü test sırası izlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Aralıklı Kesilen ve Titreyen Güç Kaynağı Çıkışı",
+      "scenario": "Bir öğrenci ürettiği ayarlı güç kaynağı projesini masaya hafifçe vurduğunda çıkış voltajının gidip geldiğini fark etmiştir. Kartın lehim yüzeyi incelendiğinde potansiyometre ve klemens bacaklarındaki lehimin mat, çatlak ve topaklı olduğu görülmüştür.",
+      "question": "Bu arızanın adı nedir ve nasıl giderilir?",
+      "options": [
+        "Soğuk lehim arızasıdır; ilgili bacaklar havya ile tekrar ısıtılıp taze pasta/lehimle parlak ve konik şekilde lehimlenmelidir",
+        "Potansiyometre tamamen bozuktur",
+        "Simülasyon yazılımı hatalıdır",
+        "Proje afişi küçüktür"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sarsıntıda gidip gelen temas, soğuk lehim veya çatlak lehim halkasının en belirgin işaretidir."
+    },
+    {
+      "title": "Soğutucu Üzerinde Kısa Devre Yapan İki Regülatör",
+      "scenario": "Proje kutusunda aynı alüminyum soğutucuya yan yana iki farklı voltaj regülatörü (LM7812 ve LM317) doğrudan metal sırtlarıyla vidalanmıştır. Enerji verildiğinde güç kaynağı sigortası atmıştır.",
+      "question": "Sigortanın atma sebebi nedir?",
+      "options": [
+        "LM7812'nin metal sırtı GND, LM317'nin metal sırtı ise V_out olduğundan ortak soğutucu üzerinden çıkış doğrudan şaseye kısa devre olmuştur",
+        "Alüminyum soğutucu çok büyüktür",
+        "PCB kalın çizilmiştir",
+        "Kutu kapağı açıktır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Farklı potansiyeldeki metal sırtlı yarı iletkenler aynı soğutucuya bağlanırken mutlaka mika/silikon yalıtım pedi ve plastik burç kullanılmalıdır."
+    }
+  ]
+}

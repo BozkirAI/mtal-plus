@@ -1,0 +1,545 @@
+{
+  "id": "11-muhasebe-finansman-bilgisayarli-muhasebe-u2",
+  "grade": 11,
+  "field": "muhasebe-finansman",
+  "fieldName": "Muhasebe ve Finansman",
+  "subject": "Bilgisayarlı Muhasebe",
+  "subjectSlug": "bilgisayarli-muhasebe",
+  "unitNumber": 2,
+  "title": "Muhasebe Paket Programında İşletme Defteri",
+  "estimatedMinutes": 50,
+  "sourceBook": {
+    "title": "Bilgisayarlı Muhasebe 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/BİLGİSAYARLI MUHASEBE 11 (Muhasebe ve Finansman).pdf",
+    "pages": "36-73",
+    "chapter": "2. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "İşletme Defteri Modülü ve Mal/Hizmet Kartları",
+      "coreIdea": "2. sınıf tacirlerin Defter-Beyan Sistemi'ne uyumlu gelir-gider kayıtları Mali Müşavir Paketindeki İşletme Defteri modülünde tutulur; düzenli stok ve KDV takibi için önce Mal/Hizmet Birim Kodları ve Kartları tanımlanır.",
+      "detailedExplanation": "Vergi Usul Kanunu'na göre 2. sınıf tacirler işletme hesabı esasına göre kayıtlarını elektronik ortamda Defter-Beyan Sistemi (DBS) üzerinden tutar. Mali Müşavir Paketinde dönem açılırken '2. Sınıf / İşletme Defteri' seçilen firmalarda İşletme Defteri modülü aktifleşir. Gelir ve gider kayıtları yapılmadan önce 'İşletme Defteri > Mal Hizmet İşlemleri > Mal Hizmet Birim Kodları' yolundan ADET, KUTU, KOLİ, TON, METRE, LİTRE, KİLOWAT, METREKÜP gibi birimler 'Yeni' butonuyla tanımlanır.\n\nArdından 'İşletme Defteri > Mal Hizmet İşlemleri > Mal Hizmet Kartı Girişi' ekranında her mal veya gider/gelir türü için kart açılır. Mal Hizmet Kodu (ör. MA%18, MS%8, EL.GİD., K.GİD.), Mal Hizmet Adı, Birim, Alış ve Satış KDV Oranları ile 'Mal Hizmet Tipi' belirlenir. Kart ticari mal alım-satımına aitse 'Emtia Stoğu', elektrik-su-kira-yakıt-komisyon gibi kalemlere aitse 'Diğer Stok' seçilir. Eğer 'Sadece hesap planında kullanılacaktır' kutusu işaretlenirse bu kartla yapılan işlemler defter dökümü, KDV toplamları ve beyannamelere yansımaz. Kayıtlı kartlar 'Mal Hizmet Kartı Listesi' ekranından seçilip 'Detay' butonuyla güncellenir, 'Mal Hizmet Kartı Aktarım' ekranından ise başka 2. sınıf firmaların dönemlerine kopyalanabilir.",
+      "bulletPoints": [
+        "Birim tanımlama yolu: İşletme Defteri > Mal Hizmet İşlemleri > Mal Hizmet Birim Kodları.",
+        "Ticari mallar için Mal Hizmet Tipi 'Emtia Stoğu', gider/gelir çeşitleri için 'Diğer Stok' seçilir.",
+        "Kayıtlı kartta değişiklik yapmak için: Mal Hizmet Kartı Listesi -> kartı seç -> Detay butonu.",
+        "Mal Hizmet Kartı Detaylı Liste ile alış/satış miktar-tutar raporu Excel'e alınır.",
+        "Mal Hizmet Kartı Aktarım menüsüyle açılan kartlar diğer 2. sınıf firmalara toplu aktarılabilir."
+      ],
+      "examTip": "Sınavda iki soru çok sık çıkar: 1) Gelir-Gider kayıtlarından önce hangi menüde tanımlama yapılır? (Mal Hizmet İşlemleri) 2) Kayıtlı Mal Hizmet Kartında değişiklik hangi menü ve hangi butonla yapılır? (Mal Hizmet Kartları Listesi > Detay).",
+      "commonMistakes": [
+        "Elektrik veya kira gideri kartı açarken Mal Hizmet Tipini yanlışlıkla 'Emtia Stoğu' seçmek (doğrusu 'Diğer Stok').",
+        "Kayıtlı kartı değiştirmek için 'Mal Hizmet Kartı Girişi' ekranından aynı kodu tekrar açmaya çalışmak."
+      ],
+      "realWorldExample": "Bir kırtasiye işletmesi şu kartları tanımlar: MA%18 (Mal Alış %18, Adet, Alış KDV %18, Emtia Stoğu), MS%18 (Mal Satış %18, Adet, Satış KDV %18, Emtia Stoğu), EL.GİD. (Elektrik Gideri, KW, Alış KDV %18, Diğer Stok), K.GİD. (Kira Gideri, Adet, KDV %0, Diğer Stok) ve KOM.GEL. (Komisyon Geliri, Adet, Satış KDV %18, Diğer Stok).",
+      "textDiagram": "İşletme Defteri -> Mal Hizmet İşlemleri\n  |-- Mal Hizmet Birim Kodları   (ADET, KG, LT, KW, m3...)\n  |-- Mal Hizmet Kartı Girişi    (Emtia Stoğu | Diğer Stok)\n  |-- Mal Hizmet Kartı Listesi   [Filtre | Yeni | Detay | Sil]\n  |-- Mal Hizmet Kartı Detaylı Liste (Excel Rapor)\n  +-- Mal Hizmet Kartı Aktarım   (Diğer 2. Sınıf Firmalara Kopyala)"
+    },
+    {
+      "heading": "Gelir-Gider Şablonu Oluşturma ve Hızlı Fiş Kısayolları",
+      "coreIdea": "Hızlı fiş girişi yapabilmek için önce Gelir-Gider Şablonu oluşturulmalıdır; şablondaki 'Hesaplamaya Buradan Başlasın' ayarı KDV dâhil veya KDV hariç hesaplamayı belirler.",
+      "detailedExplanation": "İşletme Defteri modülünde fişler ayrı ayrı Gider/Gelir ekranlarından girilebileceği gibi, seri veri girişi için 'İşletme Defteri > Gelir Gider İşlemleri > Gelir Gider Şablonu' menüsünden şablon oluşturularak 'Gelir Gider Girişi' (Hızlı Fiş) ekranında da tek yerden kaydedilebilir. Şablon oluşturulmadan hızlı fiş girişi yapılamaz. Şablon ekranında 'Göster' butonuyla görünmesi istenen sütunlar seçilir ve 'Güncelle' ile kaydedilir.\n\nŞablon tasarımında kritik bir kural vardır: Eğer evrak tutarları KDV DÂHİL girilecekse Toplam Tutar yanındaki 'Hesaplamaya Buradan Başlasın' kutusu işaretlenir; KDV HARİÇ girilip KDV'nin üstüne eklenmesi isteniyorsa bu kutudaki işaret kaldırılır. Hızlı fiş ekranında 'Ekranı Kaydet' (ALT+K) ekrandaki veriyi geçici kaydeder ama fiş oluşturmaz; fişi kesinleştirip sisteme kaydetmek için 'Fiş Kes' (ALT+X) kullanılır. Klavye kısayolları seri girişte büyük hız sağlar: ALT+E (yeni satır ekler), ALT+S (son satırı siler), ALT+D (fiş siler), ALT+Y (yeni fiş açar), ALT+L (fiş listeler), ALT+1 (yeni satır ekleyip son satırı kopyalar), ALT+2 (üst hücreyi kopyalar), ALT+F (yeni satır ekleyip son faturayı kopyalar), ALT+3 (Mal/Hizmet kartlarını getirir) ve SHIFT+TAB (önceki hücreye geçer).",
+      "bulletPoints": [
+        "Hızlı fiş ön koşulu: İşletme Defteri > Gelir Gider İşlemleri > Gelir Gider Şablonu tanımlanması.",
+        "KDV dâhil girişte 'Hesaplamaya Buradan Başlasın' işaretlenir; KDV hariç girişte işaret kaldırılır.",
+        "Ekranı Kaydet (ALT+K) sadece ekranı saklar; sisteme fiş olarak kaydeden buton Fiş Kes (ALT+X)'tir.",
+        "Sıralı fatura girişinde 'Evrak Tarihi Arttır' ve 'Evrak No Arttır' seçenekleri seri kayıt sağlar.",
+        "Temel kısayollar: ALT+E (satır ekle), ALT+S (son satırı sil), ALT+D (fiş sil), ALT+K (ekranı kaydet), ALT+3 (Mal/Hizmet kodu)."
+      ],
+      "examTip": "Hızlı fiş kısayollarını baş harflerinden kodla: ALT+E = Ekle (satır), ALT+D = Delete (fiş sil), ALT+K = Kaydet (ekranı), ALT+L = Listele, ALT+Y = Yeni fiş, ALT+S = Satır sil, ALT+X = Fiş Kes!",
+      "commonMistakes": [
+        "'Ekranı Kaydet (ALT+K)' butonuna basıp fişin deftere işlendiğini sanmak ('Fiş Kes' yapılmadan fiş oluşmaz).",
+        "ALT+D (fiş sil) ile ALT+S (son satırı sil) kısayollarını karıştırmak."
+      ],
+      "realWorldExample": "Perakende satış fişlerini (KDV dâhil %18) seri girmek isteyen kullanıcı, Gelir Şablonunda Toplam Tutar yanındaki 'Hesaplamaya Buradan Başlasın' kutusunu işaretler. 4.000,00 TL KDV dâhil satış fişini girdiğinde sistem matrahı 4.000 / 1,18 = 3.389,83 TL ve KDV'yi 610,17 TL olarak otomatik ayırır; ALT+E ile yeni satıra geçip ALT+X ile fişi keser.",
+      "textDiagram": "+--------------------------------------------------------------+\n|         GELİR GİDER HIZLI FİŞ KISAYOL HARİTASI              |\n+-------------------+------------------------------------------+\n| ALT+E             | Yeni satır ekle                          |\n| ALT+S             | Son satırı sil                           |\n| ALT+1 / ALT+2     | Satır kopyala / Üst hücreyi kopyala      |\n| ALT+3             | Mal / Hizmet Kartları listesini aç       |\n| ALT+K             | Ekranı kaydet (Fiş oluşturmaz!)          |\n| ALT+X             | FİŞ KES (Sisteme fiş olarak kaydet)      |\n| ALT+D / ALT+Y     | Fiş sil / Yeni fiş aç                    |\n| ALT+L             | Fişleri listele                          |\n+-------------------+------------------------------------------+"
+    },
+    {
+      "heading": "Gider Kayıtları ve Dönem Başı Mal Mevcudu Girişi",
+      "coreIdea": "Mal/hizmet alışları, işletme giderleri ve Dönem Başı Mal Mevcudu 'Gider İşlemleri > Gider Girişi' (veya Hızlı Fiş) ekranından kaydedilir; zorunlu alanlar Evrak Tarihi, Evrak Numarası ve Tutar'dır.",
+      "detailedExplanation": "İşletme Defteri modülünde ticari mal alışları ve elektrik, su, kira, temizlik, yakıt, işçilik gibi giderler 'İşletme Defteri > Gider İşlemleri > Gider Girişi' yolundan kaydedilir. Ekranda veri girilmesi zorunlu üç alan vardır: Evrak Tarihi, Evrak Numarası (yalnızca rakam kabul eder) ve Tutar. Fiş türü seçimi 'Kategori' alanından yapılır; kayıt eğer ticari mal alımına değil de elektrik, su, telefon gibi bir işletme giderine aitse 'Belge Türü' alanında 'Alış' yerine 'Diğer Alış' seçilmelidir.\n\nGeçen yıldan devreden veya dönem başında depoda bulunan ticari mallar olan 'Dönem Başı Mal Mevcudu', İşletme Defterinin gider (sol) tarafına yazılır. Bunun için Gider Girişi ekranında Belge Türü (DB) = 'Tevsiki Zaruri Olmayan Gider', Belge Türü = 'Devir', Kayıt Alt Türü = 'Dönem Başı Emtia' ve KDV Oranı = '0' seçilerek kaydedilir. Üstteki 'Açıklama' alanı fiş listesinde, alttaki 'Mal ve Hizmet' açıklaması ise resmi raporlarda görünür. Daha önce girilen fişler 'Gider Listesi' ekranından filtrelenebilir; 'Fişi İptal Et' ile pasifleştirilen (pembe görünen) bir fiş gerekirse 'Fişi Aktif Hâle Getir' ile tekrar sisteme alınabilir.",
+      "bulletPoints": [
+        "Gider girişi iki yerden yapılabilir: Gider İşlemleri > Gider Girişi veya Gelir Gider İşlemleri > Gelir Gider Girişi.",
+        "Zorunlu giriş alanları: Evrak Tarihi, Evrak Numarası ve Tutar (Evrak No yalnızca rakam alır).",
+        "Fiş türü 'Kategori' alanından seçilir; mal dışı giderlerde 'Diğer Alış' işaretlenir.",
+        "Dönem Başı Mal Mevcudu: Gider Girişi -> Belge Türü: Devir -> Kayıt Alt Türü: Dönem Başı Emtia -> KDV: %0.",
+        "Gider Listesinde iptal edilen fişler pembe renkte pasif görünür; 'Fişi Aktif Hâle Getir' ile geri alınabilir."
+      ],
+      "examTip": "'Gider Girişi'nde fiş türü seçiminin hangi alanda yapıldığı (Kategori Alanı) ve Dönem Başı Emtia kaydında KDV oranının %0 + Belge Türünün 'Devir' seçildiği çok önemli sınav bilgileridir.",
+      "commonMistakes": [
+        "Elektrik veya telefon giderini kaydederken 'Alış' seçip emtia stoğunu hatalı artırmak ('Diğer Alış' seçilmeli).",
+        "Dönem Başı Mal Mevcudunu Gelir Girişi ekranından kaydetmeye çalışmak (Dönem Başı = Gider, Dönem Sonu = Gelir)."
+      ],
+      "realWorldExample": "2. sınıf tacir ABCD Ticaret, 07.08.2021 tarihinde A-2505 No.lu fatura ile %18 KDV hariç 4.000,00 TL mal almıştır. Gider Girişi ekranında Mal/Hizmet Kodu = MA%18, Belge Türü = Alış, Tutar = 4.000,00 TL, KDV = %18 girildiğinde sistem İndirilecek KDV'yi 720,00 TL ve Toplam Tutarı 4.720,00 TL olarak hesaplayıp gider fişini kaydeder.",
+      "textDiagram": "İşletme Defteri -> Gider İşlemleri -> Gider Girişi\n+-------------------------------------------------------------+\n| Mal Alışı        : Belge Türü = Alış        | M/H = MA%18   |\n| İşletme Gideri   : Belge Türü = Diğer Alış  | M/H = EL.GİD. |\n| Dönem Başı Emtia : Belge Türü = Devir       | KDV = %0      |\n|                    Kayıt Alt Türü = Dönem Başı Emtia        |\n+-------------------------------------------------------------+\n| Zorunlu Alanlar  : [Evrak Tarihi] [Evrak No] [Tutar]        |\n+-------------------------------------------------------------+"
+    },
+    {
+      "heading": "Muhtasar Kart Girişi ve Stopajlı Gider Fişleri",
+      "coreIdea": "Ücret, kira ve serbest meslek ödemeleri gibi gelir vergisi kesintisine (stopaj) tabi giderler, Muhtasar ve Prim Hizmet Beyannamesine yansıması için önce Beyannameler menüsünde Muhtasar Kartı olarak tanımlanır ve oradan fiş kesilir.",
+      "detailedExplanation": "İşletme Defteri modülünde kira, işçi ücreti ve mali müşavir serbest meslek makbuzu gibi stopaj ve SGK kesintisi içeren ödemeler doğrudan normal gider girişinden yapılırsa Muhtasar ve Prim Hizmet Beyannamesine otomatik aktarılmaz. Bu nedenle önce 'İşletme Defteri > Beyannameler > Muhtasar ve Prim Hizmet > Muhtasar Kartı Girişi' yolundan kart açılmalıdır.\n\nMuhtasar Kartı Girişinde 'Kod' liste kutusundan ödemenin yasal gelir vergisi tevkifat türü seçilir: Asgari ücret / diğer ücretler için 011 veya 012, serbest meslek ödemeleri için 022, kira ödemeleri için 041 kodu kullanılır. Açıklama, iş yeri, Mal/Hizmet kodu (ör. K.GİD.), belge türü ile ödeme yapılan kişinin Vergi/TC No, Ad-Soyad ve Adres bilgileri kaydedilir. Ardından 'Muhtasar Kartı Listesi' açılır, 'Stopaj Oranlarını Getir' ile güncel oranlar çekilir, ilgili kodun kutucuğu işaretlenip 'Fiş Kes' butonuna tıklanır. Açılan Gider Girişi penceresinde Fiş Tarihi, Açıklama ve Evrak No girilip kaydedildiğinde hem gider fişi hem de beyanname verisi eş zamanlı oluşturulur.",
+      "bulletPoints": [
+        "Muhtasar kart yolu: İşletme Defteri > Beyannameler > Muhtasar ve Prim Hizmet > Muhtasar Kartı Girişi.",
+        "Temel ödeme tür kodları: 011 / 012 (Ücret), 022 (Serbest Meslek), 041 (Kira).",
+        "Gider fişi oluşturmak için Muhtasar Kart Listesinde ilgili satır işaretlenir ve 'Fiş Kes' butonuna basılır.",
+        "Güncel tevkifat oranları 'Stopaj Oranlarını Getir' butonuyla sistemden çekilir.",
+        "Ödeme yapılan kişinin vergi numarası, adı-soyadı ve iş yeri adres kodu kartta eksiksiz yer almalıdır."
+      ],
+      "examTip": "Muhtasar ödeme tür kodlarını (011/012 Ücret, 022 Serbest Meslek, 041 Kira) ve 'Muhtasar Kart Listesi' ekranında fiş kesen butonun adını ('Fiş Kes') mutlaka ezberle.",
+      "commonMistakes": [
+        "Kira veya serbest meslek makbuzunu sadece normal Gider Girişinden işleyip Muhtasar Beyannamede neden çıkmadığını aramak.",
+        "Serbest meslek (022) ve kira (041) ödeme tür kodlarını birbiriyle karıştırmak."
+      ],
+      "realWorldExample": "İşletme 01.05.2021 tarihinde mali müşavirine A-12122 No.lu serbest meslek makbuzu ile brüt 500,00 TL (%20 stopaj, %18 KDV) ödeme yapmıştır. Önce Muhtasar Kartı Girişinden 022 kodu tanımlanır; Muhtasar Kart Listesinden 022 seçilip 'Fiş Kes' tıklanır. Stopaj: 500 × %20 = 100,00 TL, KDV: 500 × %18 = 90,00 TL, Net Ödenen: 500 − 100 + 90 = 490,00 TL olarak gider ve beyannameye yansır.",
+      "textDiagram": "İşletme Defteri -> Beyannameler -> Muhtasar ve Prim Hizmet\n   |\n   +--> [1. Muhtasar Kartı Girişi]  (Kod: 011/012 Ücret | 022 SMM | 041 Kira)\n   |\n   +--> [2. Muhtasar Kartı Listesi] -> [Stopaj Oranlarını Getir] -> [Fiş Kes]\n   |\n   +--> [3. Otomatik Gider Fişi]    + [Muhtasar Kayıt Listesi -> Beyanname]"
+    },
+    {
+      "heading": "Sabit Kıymet (Demirbaş) Girişi ve Amortisman Hesaplama",
+      "coreIdea": "VUK 194. madde gereği sabit kıymet alış bedelleri doğrudan gider yazılmaz, yalnızca İndirilecek KDV'si kaydedilir; sabit kıymetin bedeli VUK 315 uyarınca faydalı ömrü boyunca amortisman ayrılarak giderleştirilir.",
+      "detailedExplanation": "İşletmede 1 yıldan uzun süre kullanılmak üzere alınan bilgisayar, tezgâh, dikiş makinesi, masa, klima gibi demirbaşlar 'İşletme Defteri > Sabit Kıymet İşlemleri > Sabit Kıymet Girişi' menüsünde tanımlanır. VUK Madde 194'e göre demirbaşın alış bedeli gider sütununa yazılmaz; ancak faturadaki İndirilecek KDV'nin kayda alınması için karttaki 'Alış Fişi Oluştur' kutucuğu işaretlenir. Kartta Kod, Ad, Açıklama, Alış Tarihi, Alış Bedeli, Miktar ve amortisman hesaplaması için zorunlu olan Amortisman Yılı ile Yöntemi (Normal veya Azalan Bakiyeler) girilip 'Kaydet'e basılır. 'DBS Gönder' butonu yeni demirbaşı Defter-Beyan Sistemine aktarır.\n\nDönem sonunda 'İşletme Defteri > Sabit Kıymet İşlemleri > Amortisman Hesaplama' yolundan dönem (aylık, 3 aylık, yıllık) ve ilgili demirbaşlar seçilip 'Seçili Kayıtlar İçin Amortisman Hesapla' tıklanır. Sistem önce bir sanal amortisman fişi üretir; kontrol edilip 'Fişi Muhasebeye Kaydet' butonuna basıldığında amortisman tutarı gider kayıtlarına işlenir. Eğer amortisman fişleri silinmişse 'Dönem / Cari Sıfırlama' ekranından 'Seçili Kayıtlar için Amortisman Sıfırla' ile önceki dönem amortisman izleri topluca temizlenebilir.",
+      "bulletPoints": [
+        "Demirbaş giriş yolu: İşletme Defteri > Sabit Kıymet İşlemleri > Sabit Kıymet Girişi.",
+        "VUK 194 kuralı: Demirbaş alış bedeli gider yazılmaz, sadece KDV'si indirilir ('Alış Fişi Oluştur' kutusu).",
+        "VUK 315 kuralı: Faydalı ömre göre Normal veya Azalan Bakiyeler yöntemiyle amortisman ayrılır.",
+        "Amortisman hesaplama: Önce sanal fiş oluşur -> kontrol edilir -> 'Fişi Muhasebeye Kaydet' ile giderleşir.",
+        "Amortisman iptalinde 'Dönem / Cari Sıfırlama' menüsüyle cari amortisman bakiyeleri sıfırlanır."
+      ],
+      "examTip": "Demirbaşların kaydedildiği menünün 'Sabit Kıymet İşlemleri' olduğunu ve VUK 194 gereği alış bedelinin doğrudan gider değil, sadece KDV'sinin indirilecek KDV olarak kaydedildiğini unutma.",
+      "commonMistakes": [
+        "Demirbaş faturasını normal 'Gider Girişi' ekranından mal alışı gibi kaydederek gider toplamını şişirmek.",
+        "Amortisman Hesaplama ekranında sanal fişi oluşturup 'Fişi Muhasebeye Kaydet' butonuna basmadan çıkmak."
+      ],
+      "realWorldExample": "İşletme 01.05.2021 tarihinde %18 KDV hariç 6.000,00 TL'ye dikiş makinesi satın almıştır (faydalı ömür 5 yıl, Normal Amortisman oranı %20). Alışta 6.000 × %18 = 1.080,00 TL yalnızca İndirilecek KDV olarak işlenir. Yıl sonunda yıllık amortisman = 6.000 × %20 = 1.200,00 TL hesaplanır (3 aylık geçici vergi döneminde ise 1.200 / 4 = 300,00 TL) ve gider fişi olarak kaydedilir.",
+      "textDiagram": "[Demirbaş Alışı: 6.000 TL + %18 KDV]\n        |\n        +--> Sabit Kıymet Girişi -> (x) Alış Fişi Oluştur -> Sadece 1.080 TL KDV işlenir\n        |\n        +--> Dönem Sonu: Amortisman Hesaplama (Normal %20 = 1.200 TL/yıl)\n                  |\n                  +--> Sanal Amortisman Fişi -> [Fişi Muhasebeye Kaydet] -> Gider Kaydı"
+    },
+    {
+      "heading": "Gelir Kayıtları, Dönem Sonu Mal Mevcudu ve Envanter/Devir",
+      "coreIdea": "Satışlar ve diğer gelirler 'Gelir İşlemleri > Gelir Girişi' ekranına işlenir; dönem sonunda sayım sonucu bulunan Dönem Sonu Mal Mevcudu ise gelir tarafına 'Envanter' belge türüyle veya Envanter/Devir modülünden kaydedilir.",
+      "detailedExplanation": "İşletmenin mal ve hizmet satışları ile komisyon, kira gibi diğer gelirleri 'İşletme Defteri > Gelir İşlemleri > Gelir Girişi' yolundan kaydedilir. Zorunlu alanlar yine Evrak Tarihi, Evrak Numarası (bir önceki gelir kaydına göre otomatik +1 artar) ve Tutar'dır. Eğer gelir emtia satışına değil de komisyon gibi yan gelirlere aitse Belge Türünde 'Satış' yerine 'Diğer Satış' seçilir. Kayıtlı gelir fişleri 'Gelir Listesi' ekranından sorgulanır, 'Detay' ile düzeltilir veya iptal/aktif edilir.\n\nDönem sonunda işletmedeki satılmamış mallar sayılarak envanter çıkarılır. Stok takibi YAPMAYAN işletmelerde Dönem Sonu Mal Mevcudu, 'Gelir İşlemleri > Gelir Girişi' ekranında Belge Türü (DB) = 'Tevsiki Zaruri Olmayan Gelir', Belge Türü = 'Envanter', Satış Türü = 'Diğer' ve Kayıt Alt Türü = 'Dönem Sonu Emtia' seçilerek KDV'siz kaydedilir. Stok takibi YAPAN firmalar ise 'İşletme Defteri > Envanter/Devir İşlemleri > Envanter İşlemleri' ekranından tarih aralığı ve hesaplama yöntemini seçip 'Sistemden Al' ve 'Fiş Kes' ile dönem sonu envanter fişini oluşturur; yeni yıla geçerken 'Devir İşlemleri'nden 'Devir İşlemi Yap' ile otomatik dönem başı devrini gerçekleştirir.",
+      "bulletPoints": [
+        "Gelir girişi yolu: İşletme Defteri > Gelir İşlemleri > Gelir Girişi (Evrak No otomatik +1 artar).",
+        "Ticari mal satışı dışındaki gelirlerde Belge Türü 'Diğer Satış' seçilir.",
+        "Stok takibi yoksa Dönem Sonu Mal Mevcudu: Gelir Girişi -> Belge Türü: Envanter -> Kayıt Alt Türü: Dönem Sonu Emtia.",
+        "Stok takibi varsa: Envanter/Devir İşlemleri > Envanter İşlemleri -> Sistemden Al -> Fiş Kes.",
+        "Bir sonraki yıla aktarım: Envanter/Devir İşlemleri > Devir İşlemleri -> Devir İşlemi Yap."
+      ],
+      "examTip": "Stok takibi yapmayan firmada Dönem Başı = Gider Fişi (Devir), Dönem Sonu = Gelir Fişi (Envanter) kuralını ve Envanter ekranında verileri çeken butonun 'Sistemden Al' olduğunu unutma.",
+      "commonMistakes": [
+        "Dönem Sonu Mal Mevcuduna %18 KDV hesaplamak (envanter kaydında KDV %0'dır).",
+        "Dönem Sonu Mal Mevcudunu yanlışlıkla Gider Fişine kaydetmek (kârı iki kat yanlış hesaplatır)."
+      ],
+      "realWorldExample": "ABCD Ticaret 08.08.2021 tarihinde %18 KDV hariç 4.500,00 TL mal satışı yapmıştır (M-21014 No.lu fatura). Gelir Girişinde M/Hizmet Kodu = MS%18 girilir; Hesaplanan KDV 810,00 TL, Toplam 5.310,00 TL kaydedilir. Dönem sonunda depoda kalan 16.000,00 TL mal ise Gelir Girişinden Belge Türü = Envanter, Kayıt Alt Türü = Dönem Sonu Emtia (KDV %0) olarak işlenir.",
+      "textDiagram": "+------------------------------------------------------------------+\n|          İŞLETME DEFTERİNDE STOK / ENVANTER KAYIT MANTIĞI        |\n+------------------------------------------------------------------+\n| GİDER (SOL) TARAFI              | GELİR (SAĞ) TARAFI             |\n| - Dönem Başı Mal Mevcudu (Devir)| - Dönem İçi Satışlar           |\n| - Dönem İçi Mal Alışları        | - Diğer Gelirler               |\n| - Genel Giderler & Amortisman   | - Dönem Sonu Mal Mevcudu (Env.)|\n+------------------------------------------------------------------+"
+    },
+    {
+      "heading": "İşletme Defteri Raporları ve İşletme Defteri Hesap Özeti",
+      "coreIdea": "Dönem içi kayıtlar Raporlar menüsünden denetlenir; kâr veya zararın tespit edildiği 'İşletme Defteri Hesap Özeti' alınmadan ve 'Kaydet' ile saklanmadan Geçici Vergi ile Gelir Vergisi beyannameleri otomatik doldurulamaz.",
+      "detailedExplanation": "İşletme Defteri modülündeki tüm kayıtların kontrolü ve çıktısı 'İşletme Defteri > Raporlar' altından alınır. Genel Raporlar bölümünde dört temel rapor bulunur: 1) İşletme Defteri Dökümü (tarih aralığına göre Excel/PDF defter dökümü), 2) Gelir / Gider Listesi ('Gelir/Gider' butonu yan yana, 'Rapor' butonu alt alta listeler), 3) KDV Toplamları (oranlara göre İndirilecek ve Hesaplanan KDV özeti), 4) Fiş Dökümü (fiş bazında toplu döküm). Ayrıca 'Sabit Kıymet Raporları' altından Sabit Kıymet Listesi ve Amortisman Listesi alınır.\n\nİşletmenin belirli bir tarih aralığındaki kâr veya zararını görmek için 'İşletme Defteri > İşletme Defteri Hesap Özeti > Hesap Özeti' ekranına girilir. Sağ üstten tarih aralığı seçilip 'Sistemden Al' butonuna tıklandığında dönem başı mal, alışlar, giderler, satışlar, diğer gelirler ve dönem sonu mal mevcudu gruplanarak kâr/zarar hesaplanır. Çok önemli bir program kuralı: Hesap Özeti ekranında mutlaka 'Kaydet' butonuna basılmalıdır; aksi takdirde Geçici Vergi ve Yıllık Gelir Vergisi beyannamelerinde rakamlar sistemden otomatik gelmez.",
+      "bulletPoints": [
+        "Genel Raporlar: İşletme Defteri Dökümü, Gelir/Gider Listesi, KDV Toplamları ve Fiş Dökümü.",
+        "Sabit Kıymet Raporları: Sabit Kıymet Listesi ve Amortisman Listesi.",
+        "Kâr/zarar tespiti: İşletme Defteri > İşletme Defteri Hesap Özeti > Hesap Özeti -> Sistemden Al.",
+        "Hesap Özeti ekranında 'Kaydet' yapılmazsa Geçici Vergi ve Gelir Vergisi beyannameleri boş gelir.",
+        "Gelir/Gider Listesinde 'Gelir/Gider' butonu yan yana, 'Rapor' butonu alt alta döküm verir."
+      ],
+      "examTip": "İşletme Defterinde kâr/zararı gösteren raporun adının 'İşletme Defteri Hesap Özeti', verileri otomatik çeken butonun 'Sistemden Al' ve beyanname öncesi zorunlu adımın 'Kaydet' olduğunu unutma!",
+      "commonMistakes": [
+        "Hesap Özetini ekranda 'Sistemden Al' ile görüp 'Kaydet' butonuna basmadan doğrudan Geçici Vergi Beyannamesine geçmek.",
+        "İşletme Defteri Hesap Özeti ile Bilanço/Gelir Tablosunu karıştırmak (2. sınıf tacir Bilanço değil Hesap Özeti düzenler)."
+      ],
+      "realWorldExample": "Bir işletmenin 3 aylık verileri şöyledir: Dönem Başı Mal = 21.000 TL, Mal Alışları = 9.700 TL, Giderler + Amortisman = 4.650 TL (Gider Toplamı = 35.350 TL); Satışlar (KDV hariç) = 9.161 TL, Dönem Sonu Mal = 16.000 TL (Gelir Toplamı = 25.161 TL). Hesap Özeti 'Sistemden Al' ile 35.350 − 25.161 = 10.189 TL Dönem Zararı tespit eder ve 'Kaydet' ile beyannameye hazır hâle getirir.",
+      "textDiagram": "+---------------------------+---------------------------+\n|  GİDER TOPLAMI            |  GELİR TOPLAMI            |\n|  Dönem Başı Mal Mevcudu   |  Dönem İçi Satışlar       |\n|  + Dönem İçi Mal Alışları |  + Diğer Gelirler         |\n|  + Genel Giderler & Amort.|  + Dönem Sonu Mal Mevcudu |\n+---------------------------+---------------------------+\n        |                                  |\n        +-------> Gelir > Gider ise KÂR  <-+\n        +-------> Gider > Gelir ise ZARAR<-+\n                         |\n                 [Kaydet] -> Beyannamelere Aktar"
+    },
+    {
+      "heading": "İşletme Defteri Beyannameleri ve Yasal Verilme Süreleri",
+      "coreIdea": "İşletme Defteri modülünde Muhtasar ve Prim Hizmet, KDV, Geçici Vergi ve Yıllık Gelir Vergisi beyannameleri 'Sistemden Al' ile hazırlanır ve GİB'e gönderilir; Kurumlar Vergisi Beyannamesi bu menüde yer almaz.",
+      "detailedExplanation": "2. sınıf tacirler şahıs işletmesi (gerçek kişi) oldukları için Kurumlar Vergisine değil Gelir Vergisine tabidir; dolayısıyla İşletme Defteri modülü Beyannameler menüsünde dört beyanname bulunur: Muhtasar ve Prim Hizmet, KDV, Geçici Vergi ve Gelir Vergisi Beyannamesi. Kurumlar Vergisi Beyannamesi burada yer almaz.\n\nHer beyannamede dönem (aylık veya 3 aylık) seçilip 'Sistemden Al' butonuna basıldığında sistem fişlerdeki ve kaydedilmiş Hesap Özetindeki tutarları ilgili sekmelere (Matrah, İndirim ve Sonuç Hesapları, İndirilecek KDV Dağılımı, Kazanç Bildirim Detayı vb.) otomatik getirir. Geçici Vergi Beyannamesinde Kanunen Kabul Edilmeyen Gider (KKEG) için ayrı bir kutu yoktur; Matrah ve Vergi Bildirimi sekmesinde kâra manuel eklenir. Muhtasar Kayıt Listesinde belge seri/sıra ve tarihlerini beyannameye bağlamak için 'Ödeme Bildirim' kullanılır. Beyannameler 'Rapor' ile Excel/XML/ZIP formatında indirilir ve 'Hazırla / GİB'e Gönder' ile Gelir İdaresi Başkanlığına iletilir.\n\nYasal verilme süreleri: KDV Beyannamesi izleyen ayın 26. günü, Muhtasar ve Prim Hizmet Beyannamesi izleyen ayın 26. günü, Geçici Vergi Beyannamesi 3 aylık dönemi izleyen 2. ayın 17. günü, Yıllık Gelir Vergisi Beyannamesi izleyen yılın Mart ayının son günü (Kurumlar Vergisi ise izleyen yılın Nisan ayının son günü) verilir.",
+      "bulletPoints": [
+        "İşletme Defteri Beyannameleri: Muhtasar ve Prim Hizmet, KDV, Geçici Vergi, Gelir Vergisi (Kurumlar Vergisi YOKTUR!).",
+        "KDV ve Muhtasar-Prim Hizmet Beyannamesi: İzleyen ayın 26. günü verilir.",
+        "Geçici Vergi Beyannamesi: 3 aylık dönemi izleyen 2. ayın 17. günü verilir.",
+        "Yıllık Gelir Vergisi Beyannamesi: İzleyen yılın Mart ayının son günü verilir (ödenen geçici vergiler mahsup edilir).",
+        "Geçici ve Gelir Vergisi için önce İşletme Defteri Hesap Özetinin 'Sistemden Al + Kaydet' yapılmış olması şarttır."
+      ],
+      "examTip": "Sınavda 'İşletme Defteri beyannameler menüsünde hangisi yer ALMAZ?' sorusunun klasik cevabı 'Kurumlar Vergisi Beyannamesi'dir. Ayrıca 26 (KDV/Muhtasar), 17 (Geçici), Mart sonu (Gelir), Nisan sonu (Kurumlar) tarihlerini ezberle!",
+      "commonMistakes": [
+        "İşletme Defteri modülünde Kurumlar Vergisi Beyannamesi düzenlenebileceğini düşünmek.",
+        "Geçici Vergi Beyannamesinin verilme gününü ayın 26'sı sanmak (izleyen 2. ayın 17. günüdür)."
+      ],
+      "realWorldExample": "Bir 2. sınıf tacirin Ocak-Şubat-Mart (1. dönem) işletme kârı 40.000,00 TL, Kanunen Kabul Edilmeyen Gideri (KKEG) 2.000,00 TL ise Geçici Vergi matrahı 40.000 + 2.000 = 42.000,00 TL olur. %15 gelir geçici vergi oranıyla 42.000 × %15 = 6.300,00 TL geçici vergi hesaplanır ve 1. dönemi izleyen 2. ay olan Mayıs ayının 17. günü akşamına kadar beyan edilir.",
+      "textDiagram": "+--------------------------------+-----------------------------------+\n| Beyanname Türü                 | Yasal Verilme Süresi              |\n+--------------------------------+-----------------------------------+\n| KDV Beyannamesi                | İzleyen ayın 26. günü             |\n| Muhtasar ve Prim Hizmet Bey.   | İzleyen ayın 26. günü             |\n| Geçici Vergi Beyannamesi       | 3 aylık dönemi izleyen 2. ayın 17.|\n| Yıllık Gelir Vergisi Bey.      | İzleyen yılın Mart ayının son günü|\n| (Kurumlar Vergisi - 1. Sınıf)  | (İzleyen yılın Nisan ayının sonu) |\n+--------------------------------+-----------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Defter-Beyan Sistemi (DBS)",
+      "definition": "2. sınıf tacirlerin ve serbest meslek erbaplarının işletme ve serbest meslek defterlerini GİB üzerinden elektronik ortamda tuttukları sistem.",
+      "note": "Paket programdaki 'DBS Gönder' butonuyla veri aktarımı yapılır."
+    },
+    {
+      "term": "Emtia Stoğu",
+      "definition": "Mal Hizmet Kartı tanımlanırken ticari mal alım ve satımlarına ilişkin kartlar için seçilen Mal Hizmet Tipi.",
+      "note": "Elektrik, su, kira gibi giderlerde bunun yerine 'Diğer Stok' seçilir."
+    },
+    {
+      "term": "Gelir Gider Şablonu",
+      "definition": "İşletme Defteri modülünde Hızlı Fiş ekranından seri kayıt yapılabilmesi için sütun ve KDV hesaplama yönünün belirlendiği ön tanım.",
+      "note": "Şablon oluşturulmadan hızlı fiş girişi yapılamaz."
+    },
+    {
+      "term": "Muhtasar ve Prim Hizmet Beyannamesi",
+      "definition": "Gelir vergisi stopajı (ücret, kira, serbest meslek) kesintileri ile SGK prim ve hizmet bilgilerinin birleştirilerek bildirildiği beyanname.",
+      "note": "İzleyen ayın 26. günü verilir."
+    },
+    {
+      "term": "Sabit Kıymet (Demirbaş)",
+      "definition": "İşletme faaliyetlerinde bir yıldan uzun süre kullanılmak üzere alınan, VUK 194 gereği bedeli doğrudan gider yazılmayıp amortismana tabi tutulan varlık.",
+      "note": "Alışta yalnızca İndirilecek KDV'si gider/KDV kaydına alınır."
+    },
+    {
+      "term": "Amortisman",
+      "definition": "VUK 315. madde uyarınca sabit kıymetlerin faydalı ömürleri boyunca aşınma ve yıpranma paylarının belirli oranlarla giderleştirilmesidir.",
+      "note": "Normal veya azalan bakiyeler yöntemiyle hesaplanır."
+    },
+    {
+      "term": "Dönem / Cari Sıfırlama",
+      "definition": "Amortisman fişleri silinen sabit kıymetlerin hesaplanmış dönem cari amortisman izlerini toplu olarak temizleyen işlem.",
+      "note": "Sabit Kıymet İşlemleri menüsünde yer alır."
+    },
+    {
+      "term": "Envanter",
+      "definition": "Dönem sonunda işletmenin elinde bulunan mal, demirbaş vb. değerlerin sayılarak, ölçülerek ve değerlenerek tespit edilmesi işlemidir.",
+      "note": "Dönem Sonu Mal Mevcudu İşletme Defterinin gelir tarafına işlenir."
+    },
+    {
+      "term": "İşletme Defteri Hesap Özeti",
+      "definition": "Belirli bir tarih aralığındaki dönem başı mal, alışlar, giderler, satışlar, gelirler ve dönem sonu mal mevcudunu karşılaştırarak kâr veya zararı gösteren özet tablo.",
+      "note": "Kaydedilmeden Geçici ve Gelir Vergisi beyannameleri otomatik dolmaz."
+    },
+    {
+      "term": "Geçici Vergi",
+      "definition": "Gelir ve kurumlar vergisi mükelleflerinin cari yıldaki üçer aylık kazançları üzerinden peşin hesaplayıp ödedikleri ve yıllık vergiden mahsup ettikleri vergi.",
+      "note": "Üç aylık dönemi izleyen 2. ayın 17. günü beyan edilir."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "İşletme Defteri modülünde Gelir-Gider kayıtlarından önce hangi menüde tanımlama yapılmalıdır?",
+      "back": "Mal Hizmet İşlemleri (Birim Kodları ve Mal Hizmet Kartı Girişi).",
+      "hint": "Stok ve KDV sınıflandırması için temel hazırlık.",
+      "tag": "Hazırlık"
+    },
+    {
+      "front": "Kayıtlı bir Mal Hizmet Kartı üzerinde değişiklik hangi menü ve hangi butonla yapılır?",
+      "back": "Mal Hizmet Kartları Listesi menüsünde ilgili kart seçilerek 'Detay' butonu tıklanır.",
+      "hint": "Yeni kayıt ekranından değil, liste ekranından.",
+      "tag": "Kart Yönetimi"
+    },
+    {
+      "front": "Gelir-Gider Hızlı Fiş ekranında ALT+E, ALT+D, ALT+K ve ALT+X kısayolları ne işe yarar?",
+      "back": "ALT+E: Yeni satır ekler | ALT+D: Fiş siler | ALT+K: Ekranı kaydeder (fiş oluşturmaz) | ALT+X: Fiş keser.",
+      "hint": "Ekle, Delete, Kaydet, Kes.",
+      "tag": "Kısayol"
+    },
+    {
+      "front": "Gider Girişi ekranında doldurulması zorunlu üç alan hangileridir?",
+      "back": "Evrak Tarihi, Evrak Numarası ve Tutar.",
+      "hint": "Evrak No alanına sadece rakam girilebilir.",
+      "tag": "Gider Kaydı"
+    },
+    {
+      "front": "Muhtasar Kartı Girişinde ücret, serbest meslek ve kira ödemelerinin kodları nelerdir?",
+      "back": "Ücret: 011 / 012 | Serbest Meslek: 022 | Kira: 041.",
+      "hint": "Üç temel stopaj kodu.",
+      "tag": "Muhtasar"
+    },
+    {
+      "front": "VUK 194. maddeye göre işletme defterinde demirbaş alışında ne kaydedilir, ne kaydedilmez?",
+      "back": "Demirbaşın alış bedeli gider olarak kaydedilmez; yalnızca İndirilecek KDV tutarı kaydedilir (bedeli amortismanla giderleşir).",
+      "hint": "Alış Fişi Oluştur kutucuğu KDV kaydını yapar.",
+      "tag": "Sabit Kıymet"
+    },
+    {
+      "front": "Stok takibi yapmayan bir firmada Dönem Başı ve Dönem Sonu Mal Mevcudu hangi fişlerden kaydedilir?",
+      "back": "Dönem Başı Mal Mevcudu -> Gider Fişi (Belge Türü: Devir) | Dönem Sonu Mal Mevcudu -> Gelir Fişi (Belge Türü: Envanter).",
+      "hint": "Baş = Gider/Devir, Son = Gelir/Envanter.",
+      "tag": "Envanter"
+    },
+    {
+      "front": "İşletme Defteri Hesap Özetinde sistemdeki kayıtları otomatik getiren buton nedir?",
+      "back": "Sistemden Al (ve beyannamelere yansıması için mutlaka Kaydet yapılmalıdır).",
+      "hint": "Tüm beyanname ekranlarında da aynı buton vardır.",
+      "tag": "Hesap Özeti"
+    },
+    {
+      "front": "İşletme Defteri Beyannameler menüsünde hangi beyanname YER ALMAZ?",
+      "back": "Kurumlar Vergisi Beyannamesi (2. sınıf tacirler gerçek kişi olduğundan Gelir Vergisine tabidir).",
+      "hint": "Şirketler değil şahıs tacirleri işletme defteri tutar.",
+      "tag": "Beyannameler"
+    },
+    {
+      "front": "KDV, Muhtasar, Geçici Vergi ve Yıllık Gelir Vergisi beyannamelerinin verilme tarihleri nelerdir?",
+      "back": "KDV & Muhtasar: İzleyen ayın 26'sı | Geçici Vergi: İzleyen 2. ayın 17'si | Gelir Vergisi: İzleyen yılın Mart sonu.",
+      "hint": "26 - 26 - 17 - Mart sonu.",
+      "tag": "Vergi Takvimi"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "İşletme Defteri modülünde Gelir-Gider Şablonu oluşturmadan hızlı fiş girişi yapılabilir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Gelir-Gider Şablonu oluşturulmadan 'Gelir Gider Girişi' (Hızlı Fiş) ekranından kayıt yapılamaz."
+    },
+    {
+      "statement": "Mal Hizmet Kartında 'Sadece hesap planında kullanılacaktır' seçeneği işaretlenirse yapılan işlemler KDV Toplamları ve Beyannamelere yansımaz.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Bu kutucuk işaretli olduğunda ilgili kart defter dökümü, gelir/gider listesi ve beyannamelere aktarılmaz."
+    },
+    {
+      "statement": "Gelir-Gider Hızlı Fiş ekranında 'Ekranı Kaydet (ALT+K)' butonu verileri doğrudan fiş olarak sisteme kaydeder.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. 'Ekranı Kaydet' yalnızca ekrandaki veriyi saklar ama fiş oluşturmaz. Sisteme fiş olarak kaydetmek için 'Fiş Kes (ALT+X)' butonuna basılmalıdır."
+    },
+    {
+      "statement": "Vergi Usul Kanunu 194. maddesine göre sabit kıymet (demirbaş) alış bedeli doğrudan gider kaydedilmez, ancak İndirilecek KDV'si kaydedilir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Sabit kıymetin alış bedeli faydalı ömrü boyunca amortisman yoluyla yıllara yayılarak giderleştirilir."
+    },
+    {
+      "statement": "İşletme Defteri modülünde kira ve serbest meslek ödemeleri Muhtasar Kartı tanımlanarak 'Fiş Kes' ile giderleştirildiğinde Muhtasar Beyannameye yansır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Ücret (011/012), serbest meslek (022) ve kira (041) stopajlı giderleri Beyannameler > Muhtasar Kartı üzerinden tanımlanır."
+    },
+    {
+      "statement": "İşletme Defteri Hesap Özeti ekranında 'Kaydet' butonuna basılmasa bile Geçici Vergi Beyannamesinde rakamlar sistemden otomatik gelir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Geçici Vergi ve Gelir Vergisi beyannamelerinin otomatik dolması için önce Hesap Özetinde 'Sistemden Al' yapılıp mutlaka 'Kaydet' butonuna tıklanmalıdır."
+    },
+    {
+      "statement": "Geçici Vergi Beyannamesi, 3 aylık dönemi izleyen 2. ayın 17. günü verilir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Örneğin 1. dönem (Ocak-Şubat-Mart) geçici vergisi Mayıs ayının 17. gününe kadar beyan edilir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Gelir-Gider Hızlı Fiş ekranında yeni bir satır eklemek için ____ kısayol tuşu kullanılır.",
+      "answer": "ALT+E",
+      "acceptableAnswers": ["ALT+E", "Alt+E", "alt+e"],
+      "hint": "'Ekle' kelimesinin baş harfi.",
+      "explanation": "ALT+E yeni satır ekler, ALT+S son satırı siler, ALT+D fişi siler, ALT+X fişi keser."
+    },
+    {
+      "prompt": "İşletme Defteri modülünde sabit kıymetler için alış bedeli gider yazılmaz; VUK 315 uyarınca faydalı ömürleri boyunca ____ ayrılarak giderleştirilir.",
+      "answer": "amortisman",
+      "acceptableAnswers": ["amortisman", "Amortisman"],
+      "hint": "Normal veya azalan bakiyeler yöntemiyle hesaplanır.",
+      "explanation": "Sabit kıymetlerin yıpranma payı her dönem amortisman hesaplama ekranından gider fişine dönüştürülür."
+    },
+    {
+      "prompt": "Muhtasar Kartı Girişinde kira ödemesi için ____, serbest meslek ödemesi için 022 ödeme tür kodu seçilir.",
+      "answer": "041",
+      "acceptableAnswers": ["041", "41"],
+      "hint": "Ücret 011/012, SMM 022, Kira ...?",
+      "explanation": "Muhtasar ve Prim Hizmet Beyannamesinde kira ödemeleri 041, serbest meslek ödemeleri 022, ücretler 011/012 koduyla bildirilir."
+    },
+    {
+      "prompt": "Stok takibi yapmayan bir işletmede Dönem Sonu Mal Mevcudu, Gelir Girişi ekranında Belge Türü ____ seçilerek kaydedilir.",
+      "answer": "Envanter",
+      "acceptableAnswers": ["Envanter", "envanter"],
+      "hint": "Dönem başı 'Devir', dönem sonu ...?",
+      "explanation": "Dönem Başı Mal Mevcudu Gider Fişinde 'Devir', Dönem Sonu Mal Mevcudu Gelir Fişinde 'Envanter' belge türüyle kaydedilir."
+    },
+    {
+      "prompt": "İşletme Defteri Hesap Özeti ve Beyanname ekranlarında sistemde kayıtlı verileri otomatik çekmek için ____ butonuna tıklanır.",
+      "answer": "Sistemden Al",
+      "acceptableAnswers": ["Sistemden Al", "sistemden al"],
+      "hint": "Envanter, Hesap Özeti, KDV, Muhtasar ve Geçici Vergide ortak buton.",
+      "explanation": "'Sistemden Al' butonu dönem içi fişlerdeki verileri ilgili tablo ve beyannamelere otomatik aktarır."
+    },
+    {
+      "prompt": "İşletme Defteri fiş ekranında daha önce tanımlanmış Mal/Hizmet Kartlarını fişin içine çağırmak için ____ kısayolu kullanılır.",
+      "answer": "ALT+3",
+      "acceptableAnswers": ["ALT+3", "Alt+3", "alt+3"],
+      "hint": "ALT ile bir rakam.",
+      "explanation": "ALT+3 kısayolu kayıtlı Mal/Hizmet kartları penceresini fiş ekranında açar."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "ALT+D",
+      "right": "Gelir-Gider Hızlı Fiş ekranında fiş siler",
+      "hint": "Delete"
+    },
+    {
+      "left": "ALT+K",
+      "right": "Ekrandaki veriyi kaydeder (Fiş oluşturmaz)",
+      "hint": "Kaydet"
+    },
+    {
+      "left": "ALT+X",
+      "right": "Ekrandaki veriyi fiş olarak keser ve sisteme kaydeder",
+      "hint": "Fiş Kes"
+    },
+    {
+      "left": "022 Muhtasar Kodu",
+      "right": "Serbest meslek ödemeleri (ör. mali müşavir ücreti)",
+      "hint": "Serbest meslek makbuzu"
+    },
+    {
+      "left": "041 Muhtasar Kodu",
+      "right": "İş yeri kira ödemesi stopajı",
+      "hint": "Kira gideri"
+    },
+    {
+      "left": "Dönem / Cari Sıfırlama",
+      "right": "Silinen amortisman fişlerine ait dönem amortismanlarını toplu sıfırlar",
+      "hint": "Sabit Kıymet İşlemleri altında"
+    },
+    {
+      "left": "İşletme Defteri Hesap Özeti",
+      "right": "Belirli tarih aralığında kâr veya zararı gruplayarak tespit eder",
+      "hint": "Geçici ve Gelir Vergisinin temeli"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "İşletme Defteri modülü 'Gelir Gider İşlemleri' menüsünde kayıt yapılmadan önce hangi menüde tanımlama yapılmalıdır?",
+      "options": [
+        "Mal Hizmet İşlemleri",
+        "Amortisman İşlemleri",
+        "Sabit Kıymet İşlemleri",
+        "Cari İşlemleri"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gelir ve gider fişlerinde stok ve KDV sınıflandırması yapabilmek için öncelikle 'Mal Hizmet İşlemleri'nde birim kodları ve mal/hizmet kartları tanımlanır."
+    },
+    {
+      "question": "'Mal Hizmet Kartları Listesi' menüsünde kayıtlı bir kart üzerinde değişiklik yapmak için hangi buton tıklanmalıdır?",
+      "options": [
+        "Filtre",
+        "Detay",
+        "Yeni",
+        "Sil"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kayıtlı bir Mal Hizmet Kartını güncellemek için Mal Hizmet Kartları Listesinden ilgili kart seçilir ve 'Detay' butonuna tıklanır."
+    },
+    {
+      "question": "İşletme Defteri modülünde 'Gelir Gider İşlemleri' hızlı fiş ekranında yeni bir satır eklemek ve fiş silmek için kullanılan kısayol tuşları sırasıyla hangileridir?",
+      "options": [
+        "ALT+S ve ALT+K",
+        "ALT+Y ve ALT+L",
+        "ALT+E ve ALT+D",
+        "ALT+1 ve ALT+2"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hızlı fiş ekranında ALT+E yeni bir satır ekler, ALT+D ise fişi siler."
+    },
+    {
+      "question": "İşletme Defteri modülü Beyannameler menüsünde aşağıdakilerden hangisi YER ALMAZ?",
+      "options": [
+        "Katma Değer Vergisi Beyannamesi",
+        "Muhtasar ve Prim Hizmet Beyannamesi",
+        "Kurumlar Vergisi Beyannamesi",
+        "Geçici Vergi Beyannamesi"
+      ],
+      "correctIndex": 2,
+      "explanation": "İşletme defteri tutan 2. sınıf tacirler gerçek kişi oldukları için Gelir Vergisi mükellefidirler; bu nedenle Kurumlar Vergisi Beyannamesi bu modülde bulunmaz."
+    },
+    {
+      "question": "İşletme Defteri modülü 'Gider Girişi' ekranında fiş türü seçimi hangi alanda yapılır?",
+      "options": [
+        "Sütun Seçme Alanı",
+        "Kategori Alanı",
+        "Mal Hizmet Kodu Alanı",
+        "Evrak No Alanı"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gider Girişi ve Gelir Girişi ekranlarında fiş türü seçimi 'Kategori' liste kutusundan yapılır."
+    },
+    {
+      "question": "2. sınıf tacir bir işletme 01.02.2021 tarihinde %18 KDV hariç 8.500,00 TL'ye masaüstü bilgisayar (demirbaş) satın almıştır. Normal amortisman oranı %20 ise alış anında ve 2021 yıl sonunda İşletme Defteri modülüne kaydedilecek tutarlar sırasıyla nedir?",
+      "options": [
+        "Alışta 8.500,00 TL gider — Yıl sonunda 1.530,00 TL amortisman",
+        "Alışta 1.530,00 TL İndirilecek KDV — Yıl sonunda 1.700,00 TL amortisman gideri",
+        "Alışta 10.030,00 TL gider — Yıl sonunda amortisman ayrılmaz",
+        "Alışta 0 TL — Yıl sonunda 8.500,00 TL amortisman gideri"
+      ],
+      "correctIndex": 1,
+      "explanation": "VUK 194 gereği alış bedeli (8.500 TL) gider yazılmaz, yalnızca KDV'si (8.500 × %18 = 1.530,00 TL) İndirilecek KDV olarak kaydedilir. Yıl sonunda normal amortisman = 8.500 × %20 = 1.700,00 TL giderleştirilir."
+    },
+    {
+      "question": "İşletme Defteri modülünde 'Muhtasar Kart Listesi' ekranında seçilen kodlar için gider fişi oluşturmayı sağlayan buton hangisidir?",
+      "options": [
+        "Detay Al",
+        "Kart Girişi",
+        "Fiş Kes",
+        "Listele"
+      ],
+      "correctIndex": 2,
+      "explanation": "Muhtasar Kart Listesinde ilgili ödeme kodunun (011/012, 022, 041) kutusu işaretlenip 'Fiş Kes' butonuna tıklandığında hem gider fişi kesilir hem de beyanname kaydı oluşur."
+    },
+    {
+      "question": "Geçici Vergi Beyannamesinin ve Yıllık Gelir Vergisi Beyannamesinin yasal verilme süreleri sırasıyla hangisidir?",
+      "options": [
+        "İzleyen ayın 26'sı — İzleyen yılın Nisan sonu",
+        "3 aylık dönemi izleyen 2. ayın 17'si — İzleyen yılın Mart sonu",
+        "3 aylık dönemi izleyen ayın 26'sı — İzleyen yılın Şubat sonu",
+        "3 aylık dönemi izleyen 2. ayın 26'sı — İzleyen yılın Mart sonu"
+      ],
+      "correctIndex": 1,
+      "explanation": "Geçici Vergi Beyannamesi 3 aylık dönemi izleyen 2. ayın 17. günü, Yıllık Gelir Vergisi Beyannamesi ise izleyen yılın Mart ayının son günü verilir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "İşletme Defteri modülünde bir demirbaşın sisteme kaydedilip yıl sonunda amortismanının giderleştirilmesi adımlarını sıraya diziniz.",
+      "items": [
+        "İşletme Defteri > Sabit Kıymet İşlemleri > Sabit Kıymet Girişi ekranında demirbaş bilgilerini, alış bedelini, KDV oranını, amortisman yılını ve yöntemini gir.",
+        "Alış KDV'sinin işlenmesi için 'Alış Fişi Oluştur' kutusunu işaretleyip Kaydet butonuna bas.",
+        "Dönem sonunda Sabit Kıymet İşlemleri > Amortisman Hesaplama ekranında dönem ve sabit kıymeti seçip 'Seçili Kayıtlar İçin Amortisman Hesapla' butonuna tıkla.",
+        "Sistemin oluşturduğu sanal amortisman fişini kontrol ettikten sonra 'Fişi Muhasebeye Kaydet' butonuna basarak gider kaydını tamamla."
+      ],
+      "explanation": "Önce sabit kıymet kartı ve KDV alış fişi açılır; dönem sonunda sanal amortisman fişi hesaplanıp muhasebeye kaydedilir."
+    },
+    {
+      "prompt": "İşletme Defteri modülünde 1. dönem Geçici Vergi Beyannamesinin otomatik verilerle hazırlanma sırasını diziniz.",
+      "items": [
+        "Dönem içi tüm gelir, gider, muhtasar ve dönem sonu envanter/amortisman kayıtlarını tamamla.",
+        "İşletme Defteri > İşletme Defteri Hesap Özeti > Hesap Özeti ekranında tarih aralığını seçip 'Sistemden Al' ve mutlaka 'Kaydet' butonuna tıkla.",
+        "İşletme Defteri > Beyannameler > Geçici Vergi ekranında ilgili dönem ve kazanç türünü seçip 'Sistemden Al' butonuna bas.",
+        "Varsa Kanunen Kabul Edilmeyen Gideri Matrah ve Vergi Bildirimine manuel ekle, Rapor al ve 'Hazırla / GİB'e Gönder' işlemini yap."
+      ],
+      "explanation": "Hesap Özeti kaydedilmeden Geçici Vergi Beyannamesi sistemden otomatik veri çekemez."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Boş Gelen Geçici Vergi Beyannamesi Vakası",
+      "scenario": "2. sınıf tacir bir işletmenin muhasebe sorumlusu, Ocak-Şubat-Mart dönemine ait tüm alış, satış, gider, amortisman ve dönem sonu mal mevcudu fişlerini sisteme eksiksiz kaydetmiştir. Ardından doğrudan 'Beyannameler > Geçici Vergi' ekranına girip 'Sistemden Al' butonuna bastığında gelir ve gider tutarlarının sıfır geldiğini görmüştür.",
+      "question": "Rakamların Geçici Vergi Beyannamesine otomatik aktarılmamasının temel sebebi nedir?",
+      "options": [
+        "Mal Hizmet Birim Kodlarının Excel'e aktarılmamış olması",
+        "Öncesinde İşletme Defteri Hesap Özeti ekranında ilgili dönem için 'Sistemden Al' yapılıp 'Kaydet' butonuna tıklanmamış olması",
+        "Sabit Kıymet Dönem/Cari Sıfırlama yapılmamış olması",
+        "KDV Beyannamesinin 3 aylık yerine aylık seçilmiş olması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Paket program kuralı gereği Geçici Vergi ve Gelir Vergisi beyannamelerinin gelir-gider rakamlarını otomatik çekebilmesi için önce 'İşletme Defteri Hesap Özeti' alınıp 'Kaydet' butonuyla saklanmış olması şarttır."
+    },
+    {
+      "title": "KDV Dâhil Fişlerde Şablon Hatası",
+      "scenario": "Bir öğrenci, hızlı fiş ekranından %18 KDV dâhil 5.900,00 TL'lik perakende satış fişlerini girmektedir. Ancak Gelir Şablonunu oluştururken Toplam Tutar yanındaki 'Hesaplamaya Buradan Başlasın' kutusunu işaretlemeyi unutmuştur ve 5.900,00 TL'yi Tutar sütununa yazmıştır.",
+      "question": "Bu hata sonucunda sistem KDV'yi ve genel toplamı nasıl hesaplar?",
+      "options": [
+        "Matrahı 5.000,00 TL, KDV'yi 900,00 TL ve Toplamı 5.900,00 TL olarak doğru hesaplar",
+        "5.900,00 TL'yi KDV hariç kabul ederek 1.062,00 TL KDV ekler ve toplamı 6.962,00 TL'ye çıkarır",
+        "KDV oranını sıfır kabul eder ve hiç KDV hesaplamaz",
+        "Fişi otomatik olarak iptal edip pembe renge çevirir"
+      ],
+      "correctIndex": 1,
+      "explanation": "'Hesaplamaya Buradan Başlasın' işaretlenmezse program girilen tutarı KDV hariç kabul eder ve 5.900 × %18 = 1.062,00 TL KDV ekleyerek 6.962,00 TL'lik hatalı kayıt oluşturur."
+    }
+  ]
+}

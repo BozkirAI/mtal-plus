@@ -1,0 +1,348 @@
+{
+  "id": "10-elektrik-elektronik-kumanda-ve-kontrol-atolyesi-u12",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Kumanda ve Kontrol Atölyesi",
+  "subjectSlug": "kumanda-ve-kontrol-atolyesi",
+  "branches": [
+    "endustriyel-bakim-onarim",
+    "otomasyon-sistemleri"
+  ],
+  "unitNumber": 12,
+  "title": "Trafo Üniteleri",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Kumanda Ve Kontrol Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KUMANDA VE KONTROL ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "341-362",
+    "chapter": "12. Öğrenme Birimi: Trafo Üniteleri"
+  },
+  "summaryCards": [
+    {
+      "heading": "Orta Gerilim Kesicileri ve Manevraları",
+      "coreIdea": "Kesiciler (SF6 gazlı veya vakumlu), normal yük akımlarını ve yüksek kısa devre arıza akımlarını güvenli şekilde açıp kapatan orta gerilim anahtarlama elemanlarıdır.",
+      "detailedExplanation": "Orta gerilim (OG, örneğin 34,5 kV) dağıtım hücrelerinde kullanılan kesiciler, hem normal işletme akımlarını hem de kısa devre anındaki çok büyük arıza akımlarını koruma rölelerinden gelen açma sinyaliyle milisaniyeler içinde kesebilir. Günümüzde yağlı kesicilerin yerini SF6 (kükürt hekzaflorür) gazlı ve vakumlu kesiciler almıştır. Kesici manevra yaparken kontaklar arasında oluşan yüksek enerjili elektrik arkı SF6 gazı veya vakum ortamında hızla söndürülür. Kesiciler kurma yayı (motorlu veya manuel kollu) ile mekanik olarak kurulur ve açma/kapama bobinleriyle tetiklenir. Manevra öncesinde koruyucu kıyafet, izole eldiven ve izole halı kullanımı zorunludur.",
+      "bulletPoints": [
+        "Kesiciler yük altında ve kısa devre anında devreyi açıp kapatabilir (ayırıcılardan en büyük farkıdır).",
+        "SF6 gazlı kesicilerde gaz basıncı manometre ile izlenir; basınç düşerse kilitleme devreye girer.",
+        "Vakumlu kesicilerde kontaklar yüksek vakumlu tüp içinde açıldığı için bakım ihtiyacı çok azdır.",
+        "Kesici üzerinde mekanik 'AÇIK/KAPALI' ve 'YAY KURULU/BOŞ' göstergeleri bulunur."
+      ],
+      "examTip": "Yük altında ve kısa devre akımını kesebilen eleman KESİCİ, yalnızca yüksüz (akımsız) devreyi açabilen eleman ise AYIRICI'dır!",
+      "commonMistakes": [
+        "Kesiciyi açmadan doğrudan ayırıcıyı açmaya çalışmak (büyük ark ve patlama tehlikesi doğurur).",
+        "SF6 gaz basıncı düşükken kesiciye manevra yaptırmaya çalışmak."
+      ],
+      "realWorldExample": "Trafo hücresinde kısa devre olduğunda sekonder koruma rölesi kesicinin açma bobinine sinyal gönderir ve vakumlu kesici 50 ms içinde arıza akımını söndürür.",
+      "textDiagram": "[OG Şebeke] ──► [Ayırıcı (Yüksüz)] ──► [Kesici (Yüklü/Kısa Devre)] ──► [YG Sigortası] ──► [Trafo]"
+    },
+    {
+      "heading": "Ayırıcılar ve Kesici-Ayırıcı Manevra Sırası",
+      "coreIdea": "Ayırıcılar akım geçmeyen devrede gözle görülür fiziksel izolasyon aralığı sağlar; yük altında asla açılmaz ve kesiciyle mekanik/elektriksel kilitlemeli çalışır.",
+      "detailedExplanation": "Ayırıcılar (seksiyonerler), bakım veya güvenlik amacıyla devreyi yüksüz hâldeyken açıp gözle görülür bir hava yalıtım aralığı oluşturur. Yük ayırıcıları küçük akımları açabilse de klasik bıçaklı ayırıcılar kesinlikle akım varken açılıp kapatılmaz. Bu nedenle trafo hücrelerinde enerji kesme ve verme manevraları katı bir sıraya bağlıdır ve mekanik kilitlerle hata önlenir. Enerji KESME (Açma) sırası: Önce KESİCİ açılır (akım sıfırlanır), sonra AYIRICI açılır (görünür izolasyon sağlanır) ve gerekirse TOPRAKLAMA AYIRICISI kapatılır. Enerji VERME (Kapama) sırası ise tam tersidir: Önce topraklama ayırıcısı açılır, sonra AYIRICI kapatılır, en son KESİCİ kapatılır.",
+      "bulletPoints": [
+        "Devreyi AÇMA sırası: 1) Kesiciyi aç -> 2) Ayırıcıyı aç -> 3) Topraklama ayırıcısını kapat.",
+        "Devreyi KAPAMA sırası: 1) Topraklama ayırıcısını aç -> 2) Ayırıcıyı kapat -> 3) Kesiciyi kapat.",
+        "Bıçaklı ayırıcı kontakları bakım sırasında gümüş/bakır temizliği ve kontak basıncı açısından kontrol edilir.",
+        "Topraklama ayırıcısı hat ayırıcısı açık olmadan kesinlikle kapatılamaz (mekanik kilit)."
+      ],
+      "examTip": "Manevra sırası kuralı: Akımı her zaman KESİCİ keser ve verir! Yani 'Açarken önce kesici, kaparken en son kesici!'",
+      "commonMistakes": [
+        "Enerji verirken önce kesiciyi kapatıp sonra yük altında ayırıcıyı kapatmaya çalışmak.",
+        "Bakım öncesi topraklama ayırıcısını kapatıp hattaki kapasitif yükü boşaltmadan çalışmaya başlamak."
+      ],
+      "realWorldExample": "Bir trafo merkezinde bakım yapılacağı zaman operatör önce AG ana şalteri ve OG kesiciyi açar, ardından OG ayırıcıyı açıp bıçakların açıldığını gözle görür ve topraklama ayırıcısını kapatır.",
+      "textDiagram": "AÇMA: Kesici AÇ ─► Ayırıcı AÇ ─► Toprak KAPAT  |  KAPAMA: Toprak AÇ ─► Ayırıcı KAPAT ─► Kesici KAPAT"
+    },
+    {
+      "heading": "YG Sigortaları, Parafudrlar ve Dağıtım Trafolarının Bakımı",
+      "coreIdea": "Trafo üniteleri yüksek gerilim sigortaları ve parafudrlarla korunur; yağlı trafolarda Buchholz rölesi, silikajel nem alıcı ve yağ seviyesi düzenli kontrol edilir.",
+      "detailedExplanation": "Dağıtım trafolarının primerini aşırı yük ve kısa devrelere karşı korumak için yüksek kesme kapasiteli Yüksek Gerilim (YG) sigortaları kullanılır; bir fazın YG sigortası attığında üzerindeki vurucu pim mekanizması diğer fazları veya yük ayırıcısını da açtırarak iki faza kalmayı önler. Trafo girişinde yıldırım ve açma-kapama aşırı gerilimlerini sınırlamak için OG parafudrları toprak hattına paralel bağlanır. Yağlı tip dağıtım trafolarının bakımında genleşme deposundaki yağ seviyesi, yağın dielektrik delinme gerilimi ve rengi kontrol edilir. Genleşme deposunun nefeslik kısmındaki silikajel (nem tutucu) kristalleri kuru iken mavi/turuncu, nemlendiğinde pembe/beyaz olur ve kurutulmalı veya değiştirilmelidir. Buchholz rölesi ise trafo içindeki ark/ısınmadan doğan gaz birikimini algılayarak alarm ve açma verir.",
+      "bulletPoints": [
+        "YG sigortası değişiminde mutlaka izole ıstanka, eldiven ve koruyucu siperlik kullanılır.",
+        "Silikajel nem aldığında rengi değişir (ör. maviden pembeye); nemli silikajel trafo yağının yalıtkanlığını bozar.",
+        "Buchholz rölesi yağlı trafolarda iç arıza (gaz oluşumu ve ani yağ akışı) koruma rölesidir.",
+        "Kuru tip trafolarda sargı temizliği kuru basınçlı hava/vakum ile yapılır ve PTC sıcaklık sensörleri kontrol edilir."
+      ],
+      "examTip": "Yağlı trafolarda iç arıza gazlarını algılayan röle Buchholz rölesi; hava girişindeki nemi tutan renk değiştiren madde ise silikajeldir.",
+      "commonMistakes": [
+        "Silikajelin rengi pembeleştiği hâlde değiştirmeyip trafo yağına nem karışmasına izin vermek.",
+        "Trafo buşing (porselen izolatör) yüzeylerindeki toz ve kir tabakasını temizlemeden çalıştırmak (yüzeysel atlama yapar)."
+      ],
+      "realWorldExample": "Trafo bakımında porselen buşingler temizlenip silikajel yenilenir, yağ numunesinin delinme gerilimi test edilir ve termostat/Buchholz rölesi kontakları kontrol edilir.",
+      "textDiagram": "[OG Parafudr] ─► [YG Sigortası] ─► [Dağıtım Trafosu (Buşing + Yağ + Silikajel + Buchholz Rölesi)] ─► [AG Çıkış]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Kesici",
+      "definition": "Yük akımlarını ve kısa devre arıza akımlarını SF6 gazı veya vakum ortamında güvenli şekilde açıp kapatabilen OG anahtarlama elemanı."
+    },
+    {
+      "term": "Ayırıcı",
+      "definition": "Akım geçmeyen devreyi açıp kapatarak bakım için gözle görülür fiziksel izolasyon aralığı sağlayan şalter."
+    },
+    {
+      "term": "Buchholz Rölesi",
+      "definition": "Yağlı güç ve dağıtım trafolarında tank ile genleşme deposu arasına bağlanan, iç arızalardaki gaz ve yağ akışını algılayan koruma rölesi."
+    },
+    {
+      "term": "Silikajel",
+      "definition": "Trafo genleşme deposunun hava alma borusunda bulunan, dış havanın nemini tutarak trafo yağını koruyan renk değiştiren madde."
+    },
+    {
+      "term": "İzole Istanka",
+      "definition": "Orta ve yüksek gerilim tesislerinde YG sigortası sökme-takma veya ayırıcı manevrası için kullanılan yüksek yalıtımlı uzun saplı alet."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Kesici ile ayırıcı arasındaki en temel fark nedir?",
+      "back": "Kesici yük altında ve kısa devre akımlarını kesebilir; ayırıcı ise yalnızca yüksüz (akımsız) devreyi açıp kapatabilir."
+    },
+    {
+      "front": "Trafo hücresinde enerji KESME (açma) manevra sırası nasıldır?",
+      "back": "1) Kesici açılır -> 2) Ayırıcı açılır -> 3) Topraklama ayırıcısı kapatılır."
+    },
+    {
+      "front": "Trafo hücresinde enerji VERME (kapama) manevra sırası nasıldır?",
+      "back": "1) Topraklama ayırıcısı açılır -> 2) Ayırıcı kapatılır -> 3) Kesici kapatılır."
+    },
+    {
+      "front": "Yağlı trafolarda Buchholz rölesi ve silikajelin görevleri nelerdir?",
+      "back": "Buchholz rölesi trafo içi arızadan doğan gaz/yağ akışını algılayıp açma verir; silikajel ise solunum havasındaki nemi tutar."
+    },
+    {
+      "front": "Günümüz orta gerilim kesicilerinde ark söndürme ortamı olarak en yaygın neler kullanılır?",
+      "back": "SF6 (kükürt hekzaflorür) gazı veya yüksek vakum."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Yüklü bir devrede önce ayırıcı açılmalı, ardından kesici açılmalıdır.",
+      "isTrue": false,
+      "explanation": "Yüklü devrede ayırıcı açılırsa büyük ark ve patlama oluşur; daima önce kesici açılır, sonra ayırıcı açılır."
+    },
+    {
+      "statement": "Kesiciler kısa devre anındaki yüksek arıza akımlarını koruma rölesi sinyaliyle kesebilir.",
+      "isTrue": true,
+      "explanation": "Kesiciler ark söndürme hücreleri sayesinde kısa devre akımlarını kesmek için tasarlanmıştır."
+    },
+    {
+      "statement": "Yağlı trafonun nefesliğinde bulunan silikajel kristalleri nem aldığında rengi değişir ve kurutulmalı ya da değiştirilmelidir.",
+      "isTrue": true,
+      "explanation": "Doygun hâle gelen silikajel artık nem tutamaz ve trafo yağının delinme gerilimini düşürür."
+    },
+    {
+      "statement": "Enerji verme manevrasında önce kesici kapatılır, ardından ayırıcı kapatılır.",
+      "isTrue": false,
+      "explanation": "Enerji verirken önce ayırıcı kapatılır, en son akımı yükleyecek olan kesici kapatılır."
+    },
+    {
+      "statement": "Buchholz rölesi yalnızca kuru tip trafolarda kullanılan bir sargı sıcaklık sensörüdür.",
+      "isTrue": false,
+      "explanation": "Buchholz rölesi yalnızca genleşme depolu yağlı trafolarda iç gaz/yağ akışını algılamak için kullanılır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Yük ve kısa devre akımlarını açıp kapatabilen orta gerilim anahtarlama elemanına ____ denir.",
+      "answer": "kesici",
+      "acceptableAnswers": [
+        "kesici",
+        "Kesici"
+      ],
+      "hint": "SF6 gazlı veya vakumlu eleman.",
+      "explanation": "Kesiciler ark söndürme özelliğine sahiptir."
+    },
+    {
+      "prompt": "Yalnızca akım geçmeyen yüksüz devreyi açarak gözle görülür yalıtım aralığı sağlayan elemana ____ denir.",
+      "answer": "ayırıcı",
+      "acceptableAnswers": [
+        "ayırıcı",
+        "Ayırıcı",
+        "seksiyoner"
+      ],
+      "hint": "Yük altında açılmayan bıçaklı şalter.",
+      "explanation": "Ayırıcılar güvenlik amaçlı görünür açıklık sağlar."
+    },
+    {
+      "prompt": "Yağlı trafolarda iç arıza sonucu oluşan gaz birikimini algılayarak alarm veya açma veren röleye ____ rölesi denir.",
+      "answer": "Buchholz",
+      "acceptableAnswers": [
+        "Buchholz",
+        "buchholz"
+      ],
+      "hint": "Tank ile genleşme deposu arasındaki koruma rölesi.",
+      "explanation": "Buchholz rölesi yağlı trafoların temel iç arıza korumasıdır."
+    },
+    {
+      "prompt": "Trafo genleşme deposuna giren havadaki nemi tutan maddeye ____ denir.",
+      "answer": "silikajel",
+      "acceptableAnswers": [
+        "silikajel",
+        "Silikajel"
+      ],
+      "hint": "Nemlenince rengi değişen kristaller.",
+      "explanation": "Silikajel trafo yağının nemlenip yalıtkanlığını kaybetmesini önler."
+    },
+    {
+      "prompt": "Devreye enerji verirken önce topraklama ayırıcısı açılır, sonra ayırıcı kapatılır ve en son ____ kapatılır.",
+      "answer": "kesici",
+      "acceptableAnswers": [
+        "kesici",
+        "Kesici"
+      ],
+      "hint": "Akımı yükleyen son eleman.",
+      "explanation": "Akımı her zaman kesici verir ve keser."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "SF6 / Vakumlu Kesici",
+      "right": "Yük ve kısa devre akımını ark söndürerek keser",
+      "hint": "İlk açılan, son kapanan"
+    },
+    {
+      "left": "Ayırıcı",
+      "right": "Yüksüz devrede görünür izolasyon aralığı sağlar",
+      "hint": "Kesici açılmadan açılmaz"
+    },
+    {
+      "left": "Buchholz Rölesi",
+      "right": "Yağlı trafoda gaz ve yağ akışı arızasını algılar",
+      "hint": "Trafo iç arıza koruması"
+    },
+    {
+      "left": "Silikajel",
+      "right": "Trafo solunum havasındaki nemi emer",
+      "hint": "Renk değiştiren nem tutucu"
+    },
+    {
+      "left": "YG Sigortası",
+      "right": "Trafoyu primer kısa devre ve aşırı yükten korur",
+      "hint": "Istanka ile değiştirilir"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir trafo hücresinde bakım yapmak için enerji tamamen kesilecektir. Doğru manevra sırası hangisidir?",
+      "options": [
+        "Ayırıcıyı aç -> Kesiciyi aç -> Topraklama ayırıcısını kapat",
+        "Kesiciyi aç -> Ayırıcıyı aç -> Topraklama ayırıcısını kapat",
+        "Topraklama ayırıcısını kapat -> Kesiciyi aç -> Ayırıcıyı aç",
+        "Önce YG sigortasını elle çek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Önce kesici açılarak akım kesilir, sonra ayırıcı açılarak izolasyon sağlanır ve ardından topraklama ayırıcısı kapatılır."
+    },
+    {
+      "question": "Bakımı tamamlanan bir trafo hücresine tekrar enerji verilecektir. Doğru kapama sırası hangisidir?",
+      "options": [
+        "Kesiciyi kapat -> Ayırıcıyı kapat -> Topraklama ayırıcısını aç",
+        "Topraklama ayırıcısını aç -> Ayırıcıyı kapat -> Kesiciyi kapat",
+        "Ayırıcıyı kapat -> Topraklama ayırıcısını aç -> Kesiciyi kapat",
+        "Doğrudan kesiciyi kapat"
+      ],
+      "correctIndex": 1,
+      "explanation": "Topraklama açılır, ayırıcı yüksüzken kapatılır ve son olarak kesici kapatılarak enerji verilir."
+    },
+    {
+      "question": "Yağlı bir dağıtım trafosunun bakımında silikajel kristallerinin renginin tamamen değiştiği (nemlendiği) görülürse ne yapılmalıdır?",
+      "options": [
+        "Kristaller yıkanmalıdır",
+        "Silikajel yenisiyle değiştirilmeli veya kurutularak aktif hâle getirilmelidir",
+        "Genleşme deposu kapatılmalıdır",
+        "Buchholz rölesi sökülmelidir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Doymuş silikajel havadaki nemi tutamaz ve trafo yağına su karışmasına yol açar."
+    },
+    {
+      "question": "Kesicilerde ark söndürme amacıyla aşağıdaki ortamlardan hangisi yaygın olarak kullanılır?",
+      "options": [
+        "Saf su",
+        "SF6 gazı veya vakum",
+        "Yanıcı gaz",
+        "Kum"
+      ],
+      "correctIndex": 1,
+      "explanation": "Modern OG kesiciler SF6 gazlı veya vakumlu olarak üretilir."
+    },
+    {
+      "question": "Yağlı trafoda Buchholz rölesinin devreye girip kesiciye açma vermesinin sebebi nedir?",
+      "options": [
+        "Pano sinyal lambasının sönmesi",
+        "Trafo tankı içinde sargı/yalıtım arızası nedeniyle gaz birikmesi veya ani yağ akışı oluşması",
+        "Dış hava sıcaklığının düşmesi",
+        "YG parafudrun sağlam olması"
+      ],
+      "correctIndex": 1,
+      "explanation": "İç arıza arkı yağı ayrıştırarak gaz oluşturur ve Buchholz şamandırasını/klapesini tetikler."
+    },
+    {
+      "question": "Orta gerilim (OG) hücresinde YG sigortası değiştirilirken hangi kişisel koruyucu donanım ve alet kullanılır?",
+      "options": [
+        "Normal bez eldiven ve pense",
+        "İzole eldiven, izole halı/bot, yüz siperliği ve izole ıstanka",
+        "Sadece tornavida",
+        "Kablo yüksük pensesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "OG manevra ve sigorta değişiminde tam izolasyon sağlayan KKD ve izole ıstanka şarttır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Trafo hücresini bakım için enerjisiz ve güvenli hâle getirme adımlarını sıraya diziniz.",
+      "items": [
+        "Alçak gerilim (AG) ana yük şalterini açmak",
+        "Orta gerilim (OG) kesicisini açmak",
+        "OG ayırıcısını açıp kontakların açık olduğunu gözle doğrulamak",
+        "Topraklama ayırıcısını kapatıp gerilim yokluğu kontrolü yapmak"
+      ],
+      "explanation": "Önce AG yük atılır, sonra OG kesici, OG ayırıcı ve topraklama ayırıcısı manevrası yapılır."
+    },
+    {
+      "prompt": "Bakım sonrası trafo hücresine yeniden enerji verme adımlarını sıraya koyunuz.",
+      "items": [
+        "Tüm bakım ekiplerinin güvenli alana çekildiğini ve toprakların söküldüğünü doğrulamak",
+        "Topraklama ayırıcısını açmak",
+        "OG ayırıcısını kapatmak",
+        "OG kesicisini ve ardından AG ana şalteri kapatmak"
+      ],
+      "explanation": "Topraklama açılır, ayırıcı kapatılır ve kesici ile enerji verilir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Kilitlenen Ayırıcı Manevrası",
+      "scenario": "Bir teknisyen trafo hücresinde bakım için OG kesiciyi açmadan doğrudan ayırıcıyı açmaya çalışıyor ancak mekanik kilit kolunun hareket etmediğini görüyor.",
+      "question": "Mekanik kilidin ayırıcıyı tutmasının sebebi ve doğru işlem nedir?",
+      "options": [
+        "Kilit paslanmıştır, çekiçle vurulmalıdır",
+        "Kesici hâlâ kapalı (yüklü) olduğu için mekanik kilit yük altında ayırıcının açılmasını önlemektedir; önce kesici açılmalıdır",
+        "Topraklama ayırıcısı açıktır",
+        "Silikajel nemlenmiştir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mekanik kilitleme (interlock) kesici açık olmadan ayırıcının açılmasını engelleyerek ölümcül ark kazalarını önler."
+    },
+    {
+      "title": "Pembeleşmiş Silikajel ve Buchholz Alarmı",
+      "scenario": "250 kVA yağlı dağıtım trafosunun periyodik kontrolünde nefeslikteki silikajelin tamamen açık pembe renge döndüğü ve yağ seviyesinin düştüğü gözleniyor.",
+      "question": "Bu durumda bakım ekibinin yapması gereken işlem nedir?",
+      "options": [
+        "Trafoyu bu şekilde çalıştırmaya devam etmek",
+        "Silikajeli yenilemek, yağ kaçağı olup olmadığını kontrol edip yağ seviyesini ve delinme gerilimini test ettirmek",
+        "Buchholz rölesini kısa devre etmek",
+        "YG sigortalarını sökmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nemli silikajel yağ yalıtkanlığını bozar; yağ testi ve kaçak kontrolü yapılmalıdır."
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "id": "12-elektrik-elektronik-hidrolik-ve-pnomatik-sistemler-u2",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Hidrolik ve Pnömatik Sistemler",
+  "subjectSlug": "hidrolik-ve-pnomatik-sistemler",
+  "unitNumber": 2,
+  "title": "Elektropnömatik Sistemler",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Hidrolik ve Pnömatik Sistemler 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/HİDROLİK VE PNÖMATİK SİSTEMLER_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "83-128",
+    "chapter": "2. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Elektropnömatik Sistemin Yapısı, Avantajları ve 24 V DC Güç Kaynağı",
+      "coreIdea": "Elektropnömatik sistemde iş (güç) devresi basınçlı havayla, kumanda devresi ise 24 V DC elektrik enerjisiyle çalışır; bu birleşim uzun mesafeden hızlı, PLC uyumlu ve verimli otomasyon sağlar.",
+      "detailedExplanation": "Saf pnömatik sistemlerde hem sinyal iletimi hem de mekanik iş basınçlı hava ile yapıldığı için uzun hatlarda sinyal gecikmesi, basınç kaybı ve yüksek hava tüketimi oluşur. Pnömatik iş elemanlarının elektrik enerjisi ile kumanda edildiği sistemlere 'elektropnömatik sistem' denir. Bu yapıda güç devresinde basınçlı hava (kompresör, tank, şartlandırıcı, akış kontrol valfi, silindir ve motorlar), kumanda devresinde ise güvenli düşük gerilim olan 24 V DC elektrik enerjisi kullanılır. Elektropnömatiğin temel avantajları şunlardır: Elle kumandalı pnömatik valfler yerine ergonomik buton ve anahtarlar kullanılır; röle, sensör ve PLC sistemleriyle tam uyum sağlar; elektrik sinyali ışık hızına yakın iletildiği için çok uzun mesafelerden gecikmesiz ve yüksek anahtarlama hızıyla kumanda edilir; kablosuz iletişimle kontrol edilebilir ve kumanda için hava harcanmadığından basınçlı hava tüketimi azalır. Sistem beş ana gruptan oluşur: Enerji beslemesi (hava hazırlayıcı + güç kaynağı), kumanda sinyali elemanları (buton, anahtar, sınır anahtarı, sensörler), sinyal işleme elemanları (röle, zaman rölesi, PLC, selenoid valfler), ölçme-ikaz elemanları ve iş elemanları. Kumanda gerilimini sağlayan güç kaynağı, şebekedeki 220 V AC gerilimi 24 V DC'ye çevirir ve dört katmandan oluşur: Transformatör (220 V AC -> 24 V AC düşürme), doğrultma devresi (AC -> DC), filtre devresi (dalgalanmayı düzeltme) ve regüle devresi (değişken yükte 24 V DC'yi sabit tutma).",
+      "bulletPoints": [
+        "Elektropnömatik = Elektrik kumanda devresi (24 V DC) + Pnömatik güç devresi (basınçlı hava).",
+        "Uzun mesafeden gecikmesiz kumanda, yüksek hız, PLC/otomasyon uyumu ve düşük hava tüketimi sağlar.",
+        "Güç kaynağı 4 bölümden oluşur: Transformatör -> Doğrultma -> Filtre -> Regüle (220 V AC -> 24 V DC).",
+        "Selenoid valfler ve kumanda elemanlarının standart çalışma gerilimi 24 V DC'dir.",
+        "Selenoid valfler hava kaybını önlemek için silindire yakın, elektrik kumanda panosu ise uzağa monte edilebilir."
+      ],
+      "examTip": "Elektropnömatik sistemde standart kumanda ve selenoid bobin geriliminin '24 V DC' olduğunu ve güç kaynağının 4 aşamasını (Transformatör -> Doğrultma -> Filtre -> Regüle) mutlaka ezberle.",
+      "commonMistakes": [
+        "Elektropnömatik sistemde silindirlerin elektrik motoruyla çalıştığını sanmak (iş elemanı yine basınçlı havayla çalışan pnömatik silindirdir).",
+        "Elektrik kumanda panosunun basınç kaybı nedeniyle silindire sıfır mesafede olması gerektiğini düşünmek (selenoid valf silindire yakın olmalı, pano uzakta olabilir)."
+      ],
+      "realWorldExample": "Bir içecek dolum hattında PLC panosu temiz kontrol odasında 25 m uzakta yer alırken, 24 V DC sinyaller ince NYAF kablolarla dolum makinesinin hemen yanındaki selenoid valf adasına iletilerek saniyede 5 şişe dolum hızı yakalanır.",
+      "textDiagram": "+----------------------------------------------------------+\n|           220 V AC -> 24 V DC GÜÇ KAYNAĞI BLOK           |\n+----------------------------------------------------------+\n| [220V AC] -> [Trafo] -> [Doğrultma] -> [Filtre] -> [Reg] |\n|              (24V AC)     (DC)        (Düzeltme) (24V DC)|\n+----------------------------------------------------------+\n|  ELEKTROPNÖMATİK YAPI:                                   |\n|  [Kumanda (24V DC): Buton/Sensör -> Röle/PLC]            |\n|                        │ (Elektrik Sinyali)              |\n|                        v                                 |\n|  [Güç (7 bar Hava): Şartlandırıcı -> Selenoid -> Silindir|\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Kumanda Sinyal Elemanları: Butonlar, Sınır Anahtarları ve Sensörler",
+      "coreIdea": "Elektropnömatik kumanda sinyalleri butonlar, anahtarlar, mekanik sınır anahtarları, temassız sensörler (endüktif, kapasitif, optik) ve basınç şalterleri (P/E çevirici) ile üretilir.",
+      "detailedExplanation": "Elektrik kumanda devresinde otomasyonu başlatan, durduran veya konum-malzeme bilgisini algılayan elemanlara kumanda sinyali elemanları denir. Butonlar elle basılıp bırakıldığında yay etkisiyle eski konumuna dönen elemanlardır ve dört çeşittir: Başlatma (Start — NO kontağı kapatır), Durdurma (Stop — NC kontağı açar), İki Yollu (Jog — aynı anda bir NC kontağı açıp bir NO kontağı kapatır) ve Kalıcı Tip (Tutmalı — bırakıldığında konumunu korur, tekrar basılınca veya çevrilince döner). Sınır anahtarları ise piston kolu veya hareketli makine parçasının mekanik temasıyla kontak değiştirerek konum geri bildirimi verir. Temassız algılama yapan sensörler üç ana tiptedir: (1) Endüktif sensör: İçindeki bobinin oluşturduğu manyetik alanın değişimiyle YALNIZCA metal cisimleri algılar. (2) Kapasitif sensör: Yaklaşan cismin kapasitif değişikliğiyle hem metal hem de metal olmayan (plastik, tahta, kâğıt, kumaş, sıvı) tüm cisimleri algılar. (3) Optik sensör: Işık yoğunluğu, dalga boyu veya ışık yansımasındaki değişimi algılayarak çıkış verir. Ayrıca pnömatik hat basıncındaki değişimi elektrik sinyaline dönüştüren elemanlara Pnömatik/Elektrik (P/E) çevirici denir; hava tankındaki basınç ayarlı alt değerin altına düştüğünde kompresörü çalıştırıp üst değere ulaşınca durduran basınç şalteri de bir P/E çeviricidir.",
+      "bulletPoints": [
+        "Dört buton türü: Start (NO), Stop (NC), İki Yollu / Jog (1 NC + 1 NO), Kalıcı Tip (Tutmalı).",
+        "Endüktif sensör yalnız metal cisimleri; kapasitif sensör metal ve metal olmayan (plastik, ahşap, kâğıt) tüm cisimleri algılar.",
+        "Optik sensör ışık yoğunluğu, dalga boyu ve yansıma değişimini algılayarak çıkışına elektrik sinyali üretir.",
+        "Sınır anahtarı piston kolunun veya mekanik parçanın fiziksel temasıyla konum değiştirir.",
+        "Basınç şalteri bir P/E çeviricidir; devre basıncı düşünce kompresörü çalıştırır, üst sınıra ulaşınca durdurur."
+      ],
+      "examTip": "Sensör ayrımları garanti sorudur: Yalnız metal = Endüktif; Metal + plastik/tahta/kâğıt = Kapasitif; Işık = Optik; Hava basıncı -> elektrik sinyali (kompresör kontrolü) = Basınç şalteri (P/E çevirici)!",
+      "commonMistakes": [
+        "Endüktif sensörün plastik şişeleri veya ahşap kutuları algılayabileceğini düşünmek (yalnız metalleri algılar; plastik için kapasitif veya optik gerekir).",
+        "Sınır anahtarını temassız çalışan bir sensör sanmak (sınır anahtarı mekanik temasla çalışır)."
+      ],
+      "realWorldExample": "Bir konveyör bandında plastik ve metal kapakları ayırmak için önce endüktif sensör (sadece metal kapakları görüp 1.0 itici silindirini tetikler), ardından kapasitif veya optik sensör (tüm kapakları saymak için) yerleştirilir.",
+      "textDiagram": "+----------------------------------------------------------+\n|           ELEKTROPNÖMATİK ALGILAYICI KARŞILAŞTIRMASI     |\n+----------------------------------------------------------+\n|  Eleman            | Algıladığı Büyüklük / Cisim         |\n|  ------------------+------------------------------------ |\n|  Endüktif Sensör   | Yalnızca METAL cisimler (Manyetik)  |\n|  Kapasitif Sensör  | Metal + Metal dışı (Plastik/Kâğıt)  |\n|  Optik Sensör      | Işık yoğunluğu / yansıma değişimi   |\n|  Sınır Anahtarı    | Piston/parçanın mekanik teması      |\n|  Basınç Şalteri    | Hava basıncı -> Elektrik (P/E)      |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Sinyal İşleme ve Çıkış Elemanları: Röle, Zaman Rölesi, PLC ve Selenoid Valfler",
+      "coreIdea": "Röleler (K), zaman röleleri ve PLC'ler kumanda mantığını işler; tek bobinli (yay dönüşlü) veya çift bobinli (impuls) selenoid valfler (Y) ise elektrik sinyalini pnömatik harekete dönüştürür.",
+      "detailedExplanation": "Kumanda sinyallerini işleyerek selenoid valfleri süren üç temel kontrol elemanı röle, zaman rölesi ve PLC'dir. Röle, küçük güçlü elektromanyetik anahtardır ve bobin, demir nüve ve kontaklardan oluşur; şemalarda 'K' harfiyle (K1, K2...) gösterilir. Bobin enerjilendiğinde mıknatıslanan nüve kontakları çeker, enerji kesilince yay kontakları geri döndürür; butonların ve hassas sensörlerin aşırı akımdan korunmasını, çoklu kontak ve mühürleme yapılmasını sağlar. Zaman rölesi kontaklarını ayarlanan gecikmeyle değiştirir ve düz (çekmede gecikmeli) ile ters (düşmede gecikmeli) olmak üzere iki tiptir. PLC (Programlanabilir Lojik Kontrolör) ise giriş uçlarından aldığı dijital (buton, sınır anahtarı) veya analog (0–5 V, 0–10 V, 0–20 mA, 4–20 mA) sinyalleri hafızasındaki yazılıma göre CPU'da işleyip transistörlü, röleli veya analog çıkış birimlerine aktaran endüstriyel kontrol bilgisayarıdır (güç ünitesi 24 V DC veya 220 V AC). Elektrik sinyalini basınçlı hava yönlendirmesine çeviren arayüz elemanı 'selenoid valf'tir (şemalarda Y, Y1, Y2). Bobine 24 V DC uygulandığında elektromıknatıs etkisiyle hareketli demir nüve açma-kapama ağzını (orifis) açar. Selenoid yön kontrol valfleri ikiye ayrılır: (1) Tek bobinli selenoid valf: Bobin enerjili kaldığı sürece konum değiştirir, enerji kesilince yaylı geri dönüşle ilk konumuna döner. (2) Çift bobinli (impuls) selenoid valf: İki bobini (Y1 ve Y2) vardır; bir bobine anlık sinyal verildiğinde konum değiştirir ve enerji kesilse bile bu konumda (hafızalı) kalır; ancak diğer bobine sinyal geldiğinde eski konumuna döner.",
+      "bulletPoints": [
+        "Röle (K) bobin, demir nüve ve kontaklardan oluşur; buton olmadan sadece doğrudan bobin sürmeye 'doğrudan kontrol', röleli sürmeye 'dolaylı kontrol' denir.",
+        "PLC beş temel birimden oluşur: Güç Ünitesi (24 V DC / 220 V AC), CPU, Hafıza, Giriş Birimi (dijital/analog) ve Çıkış Birimi (transistör/röle/analog).",
+        "PLC analog giriş standartları: 0–5 V, 0–10 V gerilim veya 0–20 mA, 4–20 mA akım sinyalleridir.",
+        "Tek bobinli selenoid valf (yay geri dönüşlü), bobin enerjisi kesilince eski konumuna döner.",
+        "Çift bobinli (impuls) selenoid valf, tek bir anlık uyarı (impuls) ile konum değiştirir ve enerji kesilse de bulunduğu konumda kalır."
+      ],
+      "examTip": "İmpuls valf tuzak sorusuna dikkat: İmpuls valf tek bobinli yay dönüşlü DEĞİL, 'çift bobinli' ve enerji kesilince konumunu koruyan selenoid valftir! Ayrıca kumanda şemasında röle bobini 'K', buton 'S', selenoid bobin 'Y' harfiyle gösterilir.",
+      "commonMistakes": [
+        "İmpuls valfi tek bobinli ve yay geri dönüşlü sanmak (impuls valfin iki bobini vardır ve yayı yoktur).",
+        "PLC'nin çalışması sırasında sadece girişleri bir kez okuyup durduğunu sanmak (PLC RUN modunda giriş okuma -> CPU işleme -> çıkış yazma taramasını sürekli tekrarlar)."
+      ],
+      "realWorldExample": "Elektrik kesintisi durumunda bir iş parçasını sıkıştıran çift etkili mengeneyi bırakmaması istenen tezgâhta tek bobinli valf yerine çift bobinli 5/2 impuls selenoid valf seçilir; böylece bobin enerjisi kesilse de valf konumunu korur.",
+      "textDiagram": "+----------------------------------------------------------+\n|      TEK BOBİNLİ vs ÇİFT BOBİNLİ (İMPULS) SELENOİD       |\n+----------------------------------------------------------+\n|  Tek Bobinli (Yay Dönüşlü)      Çift Bobinli (İmpuls)    |\n|  [Y1]===[ 5/2 Valf ]===/\\/\\     [Y1]===[ 5/2 Valf ]===[Y2]\n|  Enerji kesilince:              Enerji kesilince:        |\n|  -> Yayla başa döner            -> Son konumda KALIR     |\n|                                                          |\n|  PLC TARAMA DÖNGÜSÜ (RUN):                               |\n|  [Giriş Oku (Sensör/Buton)] -> [CPU + Hafıza İşle]       |\n|              ^                         │                 |\n|              └──── [Çıkış Yaz (Y1/Y2)] <┘                |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Elektropnömatik Devre Çizimi, Mantık Devreleri ve Yol-Adım Diyagramı",
+      "coreIdea": "Elektrik kumanda devresi yukarıdan aşağıya (+24 V -> 0 V), pnömatik güç devresi ise aşağıdan yukarıya çizilir; VE mantığı seri butonlarla, VEYA mantığı paralel butonlarla kurulur.",
+      "detailedExplanation": "Elektropnömatik devre şeması birbirini tamamlayan iki ayrı şemadan oluşur: Elektrik kumanda devresi ve pnömatik güç devresi. Çizim yönleri birbirinin tersidir: Elektrik kumanda devresi üstteki +24 V besleme hattından alttaki 0 V hattına doğru YUKARIDAN AŞAĞIYA çizilir (sırayla buton/sensör/kontaklar üstte, röle K veya selenoid Y bobinleri altta); pnömatik güç devresi ise pnömatik standart gereği AŞAĞIDAN YUKARIYA (kaynak -> şartlandırıcı -> selenoid valf -> silindir) çizilir. İki şema arasındaki mantıksal bağ, selenoid bobin etiketleri (Y1, Y2) ve sınır anahtarı/sensör etiketleriyle (A0, A1, B0, B1) kurulur. Saf pnömatikte ayrı VE/VEYA valfleri gerekirken elektropnömatikte mantık devreleri kablolama ile son derece ekonomik biçimde kurulur: 'VE' (AND) mantığı için iki start butonu (S1 ve S2) birbirine SERİ bağlanır (ikisine birden basılmadan bobine akım gitmez); 'VEYA' (OR) mantığı için iki start butonu (S1 ve S2) birbirine PARALEL bağlanır (herhangi birine basıldığında devre çalışır). Röle olmadan butonun doğrudan selenoid bobinini sürmesine 'doğrudan kontrol', arada K rölesi kullanılmasına 'röle ile (dolaylı) kontrol' denir. Çok silindirli sıralı otomasyonlarda hareket sırası yol-adım diyagramıyla planlanır: Örneğin A silindiri ileri (A+), ardından B silindiri ileri (B+), sonra B geri (B-) ve en son A geri (A-) hareket ediyorsa çalışma sıralaması 'A+ B+ B- A-' olarak yazılır.",
+      "bulletPoints": [
+        "Elektrik kumanda devresi yukarıdan aşağıya (+24 V -> 0 V), pnömatik güç devresi ise aşağıdan yukarıya çizilir.",
+        "Elektrik kumandasında 'VE' mantığı = Start butonları SERİ bağlı; 'VEYA' mantığı = Start butonları PARALEL bağlı.",
+        "Röle kullanılmadan sadece butonla selenoid bobininin sürülmesine doğrudan kontrol denir.",
+        "Yol-adım diyagramında A ileri, B ileri, B geri, A geri sırası 'A+ B+ B- A-' şeklinde kodlanır.",
+        "Kurulum öncesi simülasyon programında hem elektrik kumanda hem pnömatik güç devresi aynı sayfada çizilip 'Start' ile test edilir."
+      ],
+      "examTip": "VE ve VEYA bağlantılarını asla karıştırma: VE = SERİ (ikisi de kapanmalı), VEYA = PARALEL (biri kapansa yeter). Ayrıca elektrik devresinde enerji geçişi yukarıdan aşağıyadır!",
+      "commonMistakes": [
+        "Elektrik kumanda devresinde VE mantığı için start butonlarını paralel bağlamak (paralel bağlantı VEYA mantığıdır).",
+        "Elektropnömatik şemada elektrik kumanda devresini de pnömatik gibi aşağıdan yukarıya çizmek."
+      ],
+      "realWorldExample": "Bir konveyör üzerindeki paketi önce yatay A silindiri itip hizalıyor (A+), sonra dikey B silindiri mühür vurup (B+) yukarı kalkıyor (B-) ve son olarak A silindiri geri çekiliyorsa (A-), PLC veya röleli devre A+ B+ B- A- sırasına göre B1/B0/A1 sınır anahtarlarıyla tasarlanır.",
+      "textDiagram": "ELEKTRİK KUMANDA DEVRESİ (YUKARIDAN AŞAĞIYA: +24V -> 0V)\n\n     'VE' MANTIĞI (SERİ)            'VEYA' MANTIĞI (PARALEL)\n   +24V ─────┬─────                 +24V ─────┬───────┬─────\n            [S1]                             [S1]    [S2]\n             │                                │       │\n            [S2]                              └───┬───┘\n             │                                    │\n            (K1)  ──> K1 kontağı -> (Y1)         (K1) ──> (Y1)\n             │                                    │\n     0V ─────┴─────                   0V ─────────┴─────────"
+    },
+    {
+      "heading": "Elektropnömatik Montaj Teknikleri, Sınır Anahtarlı-PLC'li Kontrol ve Bakım",
+      "coreIdea": "Elektropnömatik montajda önce pnömatik güç devresi, sonra 1,5 mm² NYAF kablolarla elektrik kumanda devresi kurulur; enerji vermeden önce AVOmetre ile 24 V DC besleme ve bobin sağlamlığı test edilir.",
+      "detailedExplanation": "Elektropnömatik sistemin sahada veya deney setinde güvenli kurulumu belirli bir montaj disiplinini gerektirir. Selenoid valfler silindirlerden uzağa yerleştirilirse boru boyu uzar ve hava basınç kaybı artar; bu yüzden selenoid valfler iş makinesine en yakın noktaya monte edilirken, elektrik kumanda elemanları (röleler, zaman röleleri, PLC, sigortalar, güç kaynağı) uzaktaki bir kontrol panosunun içindeki DIN rayları üzerine yerleştirilir ve pano çıkışından selenoid bobinlerine kumanda kablosu çekilir. Hazırlık aşamasında tüm elektrik elemanlarının sağlamlığı ve güç kaynağı çıkışının tam 24 V DC olduğu AVOmetre ile ölçülür; selenoid valf bobin uçlarında açık devre veya kısa devre olup olmadığı kontrol edilir. Montaj sıralamasında önce proje şemasına göre pnömatik güç devresi (eleman sabitleme, rakor montajı, plastik boru kesme ve bağlama) tamamlanır, ardından 1,5 mm² NYAF esnek kumanda kablolarıyla elektrik kumanda devresi (butonlar, sınır anahtarları, sensörler, röle/PLC ve selenoid bobinleri) bağlanır. PLC ile kontrolde (örneğin 24 V DC/DC transistör çıkışlı PLC) butonlar ve sensörler PLC girişlerine (I0.0, I0.1...), selenoid bobinleri ise PLC çıkışlarına (Q0.0, Q0.1...) bağlanarak röle karmaşası ortadan kaldırılır ve A+ A- B+ B- gibi çok silindirli otomasyonlar yalnızca yazılım değişikliğiyle esnek biçimde güncellenebilir.",
+      "bulletPoints": [
+        "Hava basınç kaybını azaltmak için selenoid valfler silindirlere yakın, kumanda panosu ise uzağa DIN rayına monte edilir.",
+        "Kurulum öncesi güç kaynağının 24 V DC çıkışı, buton/sensörler ve selenoid bobinleri AVOmetre ile test edilir.",
+        "Standart montaj sırası: Önce pnömatik güç devresi borulaması -> sonra 1,5 mm² NYAF kablolarla elektrik kumanda bağlantısı -> en son hava ve elektrik verilmesi.",
+        "PLC kullanımında karmaşık röle ve zaman rölesi kablolaması yerine yazılım (merdiven diyagramı vb.) ile sıralı kontrol yapılır.",
+        "Sınır anahtarı ve sensörlü tam otomatik çevrimlerde durdurma ve acil emniyet için mutlaka NC stop butonu kullanılır."
+      ],
+      "examTip": "Montaj sırasında 'önce pnömatik güç devresi, sonra elektrik kumanda devresi kurulur; en son basınçlı hava ve elektrik enerjisi verilir' sırasını ve selenoid valfin silindire yakın yerleştirilme gerekçesini (basınç kaybını önleme) unutma.",
+      "commonMistakes": [
+        "24 V DC güç kaynağı enerjiliyken ve hatta 7 bar hava varken kablo veya hortum söküp takmak.",
+        "PLC çıkışlarına 24 V DC yerine doğrudan 220 V AC selenoid bobini korumasız bağlamak."
+      ],
+      "realWorldExample": "Konveyör üzerinde dikey ve yatay çalışan iki silindirli bir sınıflandırma makinesinde kapasitif sensörler, 24 V DC düz zaman röleleri ve 3/2 selenoid valfler 1,5 mm² NYAF kablolarla pano rayına toplanır; kurulum öncesi AVOmetre ile her bobinin direnci doğrulanarak kısa devre riski sıfırlanır.",
+      "textDiagram": "+----------------------------------------------------------+\n|        ELEKTROPNÖMATİK MONTAJ VE PLC BAĞLANTISI          |\n+----------------------------------------------------------+\n|  [KONTROL PANOSU (DIN Ray)]        [MAKİNE ÜZERİ]        |\n|  +------------------------+        +------------------+  |\n|  | [24V DC Güç Kaynağı]   |        | [Selenoid Y1/Y2] |  |\n|  | [PLC] <-- Giriş: S1,S2 | =====> | (Silindire yakın)|  |\n|  |       <-- Sensör A1,B1 |  NYAF  |       │ (Kısa    |  |\n|  |       --> Çıkış: Q0,Q1 | 1,5mm² |       v  boru)   |  |\n|  +------------------------+        | [Silindir 1.0/2.0]  |\n|                                    +------------------+  |\n+----------------------------------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Elektropnömatik Sistem",
+      "definition": "Pnömatik iş elemanlarının (silindir, motor) basınçlı hava ile çalışırken kumanda ve kontrol işlemlerinin 24 V DC elektrik devresiyle yürütüldüğü otomasyon sistemi."
+    },
+    {
+      "term": "Selenoid Valf",
+      "definition": "Bobinine elektrik gerilimi uygulandığında elektromıknatıs etkisiyle hareketli demir nüvesini çekerek akışkan geçiş ağzını (orifisi) açıp kapatan elektromanyetik valf."
+    },
+    {
+      "term": "İmpuls Valf",
+      "definition": "Çift bobinli olup bobinlerinden birine anlık elektrik sinyali verildiğinde konum değiştiren ve enerji kesildiğinde de son konumunu koruyan hafızalı selenoid valf."
+    },
+    {
+      "term": "Endüktif Sensör",
+      "definition": "Yapısındaki bobinin oluşturduğu manyetik alanın değişimiyle yalnızca metal cisimleri temassız olarak algılayan elektronik algılayıcı."
+    },
+    {
+      "term": "Kapasitif Sensör",
+      "definition": "Algılama yüzeyine yaklaşan cismin oluşturduğu kapasite değişimiyle hem metal hem de plastik, tahta, kâğıt gibi metal dışı cisimleri algılayan sensör."
+    },
+    {
+      "term": "Basınç Şalteri (P/E Çevirici)",
+      "definition": "Pnömatik devredeki hava basıncı değişimini algılayarak elektrik sinyaline çeviren ve basınç alt/üst limitlerine göre kompresörü çalıştırıp durduran eleman."
+    },
+    {
+      "term": "PLC (Programlanabilir Lojik Kontrolör)",
+      "definition": "Giriş uçlarına gelen dijital ve analog sinyalleri hafızasındaki yazılıma göre CPU'da işleyip çıkış elemanlarını (röle, selenoid) süren endüstriyel kontrol cihazı."
+    },
+    {
+      "term": "İki Yollu (Jog) Buton",
+      "definition": "Basıldığında normalde kapalı (NC) kontağını açarak bir devreyi keserken aynı anda normalde açık (NO) kontağını kapatarak başka bir devreyi çalıştıran yaylı buton."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Elektropnömatik sistemde standart selenoid valf ve kumanda devresi çalışma gerilimi nedir?",
+      "back": "24 V DC (güç kaynağı 220 V AC şebeke gerilimini transformatör, doğrultma, filtre ve regüle aşamalarıyla 24 V DC'ye çevirir).",
+      "hint": "Güvenli düşük doğru gerilim.",
+      "tag": "Besleme"
+    },
+    {
+      "front": "Tek bobinli ve çift bobinli (impuls) selenoid valfler arasındaki temel fark nedir?",
+      "back": "Tek bobinli valf bobin enerjisi kesilince yayla ilk konumuna döner; çift bobinli (impuls) valf enerji kesilse de bulunduğu konumda kalır, diğer bobin enerjilenince döner.",
+      "hint": "İmpuls valf hafızalıdır.",
+      "tag": "Selenoid Valfler"
+    },
+    {
+      "front": "Endüktif, kapasitif ve optik sensörler sırasıyla neleri algılar?",
+      "back": "Endüktif: Sadece metalleri | Kapasitif: Metal ve metal dışı (plastik, tahta, kâğıt) tüm cisimleri | Optik: Işık yoğunluğu ve yansıma değişimini.",
+      "hint": "Manyetik alan, kapasite ve ışık.",
+      "tag": "Sensörler"
+    },
+    {
+      "front": "Elektrik kumanda devresinde 'VE' ve 'VEYA' mantığı butonlarla nasıl kurulur?",
+      "back": "'VE' mantığı için start butonları seri bağlanır; 'VEYA' mantığı için start butonları paralel bağlanır.",
+      "hint": "Seri = ikisi de basılı olmalı; Paralel = biri yeterli.",
+      "tag": "Mantık Devreleri"
+    },
+    {
+      "front": "Elektrik kumanda devresinde röle bobini, buton ve selenoid bobin hangi harflerle gösterilir?",
+      "back": "Röle bobini: K | Buton/anahtar: S | Selenoid valf bobini: Y.",
+      "hint": "K1, S1, Y1.",
+      "tag": "Semboller"
+    },
+    {
+      "front": "PLC'nin beş ana birimi ve analog giriş sinyal aralıkları nelerdir?",
+      "back": "Güç Ünitesi, CPU, Hafıza, Giriş Birimi ve Çıkış Birimi. Analog girişler: 0–5 V, 0–10 V, 0–20 mA veya 4–20 mA.",
+      "hint": "Endüstriyel standart 4–20 mA ve 0–10 V.",
+      "tag": "PLC"
+    },
+    {
+      "front": "Selenoid valfler neden elektrik panosunun içine değil silindire yakın yere monte edilir?",
+      "back": "Selenoid valf silindirden uzak olursa pnömatik boru uzunluğu artar ve hava basınç kaybı ile tepki gecikmesi büyür.",
+      "hint": "Elektrik kablosu uzayabilir ama hava borusu kısa tutulur.",
+      "tag": "Montaj"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Elektropnömatik sistemlerde kumanda devresi elektrik enerjisiyle, güç devresi ise basınçlı havayla çalışır.",
+      "isTrue": true,
+      "explanation": "Elektropnömatiğin temel tanımı budur: 24 V DC elektrik kumanda + 7–8 bar pnömatik güç devresi."
+    },
+    {
+      "statement": "Elektropnömatik devrelerde 'VE' mantığı oluşturmak için start butonları birbirine paralel bağlanır.",
+      "isTrue": false,
+      "explanation": "'VE' (AND) mantığı için start butonları birbirine SERİ bağlanır; paralel bağlantı 'VEYA' (OR) mantığını oluşturur."
+    },
+    {
+      "statement": "Elektropnömatik şemalarda elektrik kumanda devresindeki enerji geçişi yukarıdan aşağıya doğrudur.",
+      "isTrue": true,
+      "explanation": "Elektrik kumanda şemasında üstte +24 V, altta 0 V hattı bulunur ve akım yukarıdan aşağıya çizilir (pnömatik güç devresi ise aşağıdan yukarıyadır)."
+    },
+    {
+      "statement": "İmpuls valf, tek bobinli ve yay geri dönüşlü selenoid valftir.",
+      "isTrue": false,
+      "explanation": "İmpuls valf çift bobinli selenoid valftir; bir bobine gelen anlık sinyalle konum değiştirir ve enerji kesildiğinde konumunu korur."
+    },
+    {
+      "statement": "PLC, hafızasındaki programı CPU aracılığıyla işleyerek giriş verilerine göre elektropnömatik devreyi çalıştırır.",
+      "isTrue": true,
+      "explanation": "PLC RUN modunda giriş uçlarındaki buton/sensör verilerini okur, hafızadaki programa göre işler ve çıkışlarından selenoid valfleri sürer."
+    },
+    {
+      "statement": "Endüktif sensör, konveyör üzerindeki plastik ve karton kutuları güvenle algılamak için kullanılır.",
+      "isTrue": false,
+      "explanation": "Endüktif sensör yalnızca metal cisimleri algılar; plastik ve karton gibi metal dışı cisimler için kapasitif veya optik sensör kullanılır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Elektropnömatik devrede arada röle kullanılmadan sadece buton ile selenoid bobininin sürülmesine ____ kontrol denir.",
+      "answer": "doğrudan",
+      "acceptableAnswers": ["doğrudan", "direkt", "Doğrudan", "Direkt"],
+      "hint": "Röleli kontrole ise dolaylı (endirekt) kontrol denir.",
+      "explanation": "Butonun doğrudan selenoid bobinine akım vermesi doğrudan (direkt) kontroldür."
+    },
+    {
+      "prompt": "Yapısındaki bobinin oluşturduğu manyetik alan sayesinde sadece metal cisimleri algılayan sensörlere ____ sensör denir.",
+      "answer": "endüktif",
+      "acceptableAnswers": ["endüktif", "Endüktif"],
+      "hint": "Metal dışı cisimleri ise kapasitif sensör algılar.",
+      "explanation": "Endüktif sensörler manyetik alan değişimi ilkesiyle yalnız metal nesneleri algılar."
+    },
+    {
+      "prompt": "Işık yoğunluğu, dalga boyu veya ışık yansımasındaki değişimleri algılayarak çıkışına elektrik sinyali veren algılayıcıya ____ sensör denir.",
+      "answer": "optik",
+      "acceptableAnswers": ["optik", "Optik", "fotoelektrik"],
+      "hint": "Işıkla çalışan sensör türü.",
+      "explanation": "Optik sensörler ışık demetindeki kesilme veya yansımayı algılayarak elektrik sinyali üretir."
+    },
+    {
+      "prompt": "Elektropnömatik simülasyon programında aynı çalışma alanında elektrik ____ devresi ve pnömatik güç devresi birlikte çizilir.",
+      "answer": "kumanda",
+      "acceptableAnswers": ["kumanda", "Kumanda", "kontrol"],
+      "hint": "24 V DC buton, röle ve bobinlerin yer aldığı devre.",
+      "explanation": "Simülasyon yazılımında elektrik kumanda devresi ile pnömatik güç devresi eş zamanlı çizilip çalıştırılır."
+    },
+    {
+      "prompt": "Simülasyon programında çizilen elektropnömatik devrenin sanal çalıştırılmasını başlatmak için araç çubuğundaki ____ seçeneği tıklanır.",
+      "answer": "Start",
+      "acceptableAnswers": ["Start", "start", "Başla", "başla", "F9"],
+      "hint": "Kısayol tuşu F9 olan başlatma komutu.",
+      "explanation": "Devre çizimi ve etiketleme bittikten sonra Start (Başla / F9) komutuyla simülasyon başlatılır."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "Güç Kaynağı", "right": "220 V AC şebeke gerilimini 24 V DC'ye dönüştürür", "hint": "Trafo+Doğrultma+Filtre+Regüle" },
+    { "left": "Basınç Şalteri", "right": "Devre basıncı düşünce kompresörü çalıştıran P/E çevirici", "hint": "Tank basıncı denetimi" },
+    { "left": "K Sembolü", "right": "Elektrik kumanda devresinde röle bobini ve kontakları", "hint": "K1, K2" },
+    { "left": "Y Sembolü", "right": "Elektropnömatik selenoid valf bobini", "hint": "Y1, Y2" },
+    { "left": "Kapasitif Sensör", "right": "Metal, plastik, kâğıt ve tahta cisimleri temassız algılar", "hint": "Kapasite değişimi" },
+    { "left": "İmpuls Valf", "right": "Çift bobinli olup enerji kesilince konumunu korur", "hint": "Hafızalı 5/2 valf" }
+  ],
+  "quickCheck": [
+    {
+      "question": "Pnömatik devre basıncı ayarlanan değerin altına düştüğünde bunu algılayıp kompresörü çalıştıran pnömatik/elektrik (P/E) çevirici hangisidir?",
+      "options": ["Anahtar", "Basınç şalteri", "Paket şalter", "Sigorta"],
+      "correctIndex": 1,
+      "explanation": "Basınç şalteri bir P/E çeviricidir; tank basıncı alt sınıra inince kompresörü devreye alır, üst sınıra ulaşınca durdurur."
+    },
+    {
+      "question": "Elektropnömatik elektrik kumanda devresi şemasında röle bobinini gösteren standart harf hangisidir?",
+      "options": ["A", "K", "S", "Z"],
+      "correctIndex": 1,
+      "explanation": "Elektrik kumanda şemalarında röle bobinleri K (K1, K2), butonlar S (S1, S2), selenoid bobinler Y (Y1, Y2) harfleriyle gösterilir."
+    },
+    {
+      "question": "Standart elektropnömatik kumanda devrelerinde selenoid valflerin ve rölelerin yaygın çalışma gerilimi aşağıdakilerden hangisidir?",
+      "options": ["24 V DC", "48 V AC", "110 V AC", "380 V AC"],
+      "correctIndex": 0,
+      "explanation": "İş güvenliği ve PLC/sensör uyumluluğu açısından standart elektropnömatik kumanda ve selenoid gerilimi 24 V DC'dir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi pnömatik güç devresinde değil, elektrik kumanda devresinde yer alan bir elemandır?",
+      "options": ["Çek valf", "Sensör", "Pnömatik silindir", "Hava şartlandırıcı"],
+      "correctIndex": 1,
+      "explanation": "Çek valf, silindir ve hava şartlandırıcı pnömatik güç devresi elemanıdır; sensörler elektrik kumanda devresinde 24 V DC sinyal üretir."
+    },
+    {
+      "question": "Bir elektropnömatik devrede sırasıyla A silindiri ileri, B silindiri ileri, B silindiri geri ve A silindiri geri hareket yapıyorsa yol-adım gösterimi hangisidir?",
+      "options": ["A+ B+ A- B-", "A- B- A+ B+", "A+ B+ B- A-", "A+ A- B+ B-"],
+      "correctIndex": 2,
+      "explanation": "A ileri (A+), B ileri (B+), B geri (B-), A geri (A-) sıralaması A+ B+ B- A- olarak yazılır."
+    },
+    {
+      "question": "Tek etkili silindirin kapasitif sensörle kontrol edildiği bir devrede kapasitif sensör yerine endüktif sensör takılırsa devre hangi durumda çalışır?",
+      "options": [
+        "Yalnızca plastik cisim yaklaştırıldığında",
+        "Yalnızca metal bir cisim yaklaştırıldığında",
+        "Sensöre el feneri tutulduğunda",
+        "Hava basıncı 2 bar'ın altına düştüğünde"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kapasitif sensör her cismi algılarken, endüktif sensör yalnızca metal cisimleri algılayıp çıkış verir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi PLC analog giriş birimlerinde kullanılan standart sinyal aralıklarından biridir?",
+      "options": ["0–220 V AC", "4–20 mA veya 0–10 V", "50–60 Hz", "10–40 bar"],
+      "correctIndex": 1,
+      "explanation": "PLC analog giriş birimlerinde standart olarak 0–5 V ve 0–10 V gerilim ya da 0–20 mA ve 4–20 mA akım sinyalleri kullanılır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir PLC'nin enerji verildikten sonra RUN modundaki çalışma döngüsünü doğru sıraya diziniz.",
+      "items": [
+        "PLC'ye enerji verildiğinde işletim sistemi başlar ve dâhili donanım kontrolleri yapılır.",
+        "Hata yoksa ve RUN konumundaysa giriş uçlarına bağlı buton, sınır anahtarı ve sensör sinyalleri okunup belleğe yazılır.",
+        "Merkezî işlem birimi (CPU) bellek verilerini hafızadaki kullanıcı programına göre işler ve sonuçları belleğe yazar.",
+        "Çıkış birimi bellekteki yeni sonuçlara göre röle, kontaktör veya selenoid valf bobinlerini enerjilendirir."
+      ],
+      "explanation": "PLC tarama döngüsü daima Giriş Okuma -> Program İşleme (CPU) -> Çıkış Güncelleme sırasıyla sürekli döner."
+    },
+    {
+      "prompt": "Bir elektropnömatik devrenin hazırlık, kurulum ve çalıştırma adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Devreyi simülasyon programında çiz (elektrik yukarıdan aşağı, pnömatik aşağıdan yukarı) ve sanal çalıştır.",
+        "AVOmetre ile 24 V DC güç kaynağı çıkışını, butonları, röleleri ve selenoid bobinlerini sağlamlık testinden geçir.",
+        "Önce pnömatik güç devresini (valfler, silindir, rakorlar ve plastik borular) deney setine monte et.",
+        "1,5 mm² NYAF kablolarla elektrik kumanda devresi bağlantılarını tamamla.",
+        "Kontrol sonrası devreye basınçlı hava ve 24 V DC gerilim vererek buton/sensörlerle çalışmayı gözlemle."
+      ],
+      "explanation": "Önce simülasyon ve AVOmetre testi, sonra pnömatik montaj, ardından elektrik bağlantısı ve son olarak enerjilendirme yapılır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Plastik Ambalaj Hattında Sensör Seçimi Hatası",
+      "scenario": "Bir gıda paketleme hattında konveyör üzerindeki plastik yoğurt kaplarını algılayıp tek etkili itici pnömatik silindiri çalıştıran bir elektropnömatik istasyon kurulmuştur. Teknisyen istasyona 24 V DC endüktif sensör monte etmiş, sistem enerjilendirildiğinde plastik kaplar geçmesine rağmen K rölesi ve Y selenoidi hiç çalışmamış, ancak sensörün önüne metal tornavida tutulduğunda silindir ileri çıkmıştır.",
+      "question": "Bu arızanın nedeni ve doğru çözüm yolu nedir?",
+      "options": [
+        "Selenoid valf 220 V AC ile beslenmelidir.",
+        "Endüktif sensör yalnızca metal cisimleri algılar; plastik kapların algılanması için endüktif sensör yerine kapasitif veya optik sensör kullanılmalıdır.",
+        "Güç kaynağındaki regüle devresi arızalıdır.",
+        "Silindir tek etkili olduğu için sensörle çalışamaz."
+      ],
+      "correctIndex": 1,
+      "explanation": "Metal tornavida algılanıp plastik kap algılanmadığı için sensör ve röle sağlamdır; sorun yanlış sensör tipidir. Plastik gibi metal dışı cisimler için kapasitif veya optik sensör seçilmelidir."
+    },
+    {
+      "title": "Elektrik Kesintisinde İş Parçasını Bırakmayan Mengene Devresi",
+      "scenario": "Bir CNC işleme merkezinde ağır metal parçayı sıkıştıran çift etkili pnömatik silindir, tek bobinli yay geri dönüşlü 5/2 selenoid valfle sürülmektedir. Anlık bir 24 V DC kumanda sigortası atmasında bobin enerjisi kesilmiş, valf yayla geri dönerek mengeneyi açmış ve parça yerinden fırlamıştır.",
+      "question": "Kumanda enerjisi kesildiğinde silindirin mevcut sıkıştırma konumunu koruyabilmesi için 5/2 yön kontrol valfi hangi tipte değiştirilmelidir?",
+      "options": [
+        "Tek bobinli yay geri dönüşlü 3/2 valf ile",
+        "Çift bobinli (impuls) 5/2 selenoid valf ile",
+        "Normalde açık butonlu mekanik valf ile",
+        "Tek yönlü akış kontrol valfi ile"
+      ],
+      "correctIndex": 1,
+      "explanation": "Çift bobinli (impuls) 5/2 selenoid valfte geri dönüş yayı yoktur; Y1 bobinine anlık sinyalle parça sıkıştırıldıktan sonra elektrik kesilse bile valf ve silindir konumunu korur, yalnız Y2 enerjilenince açılır."
+    }
+  ]
+}

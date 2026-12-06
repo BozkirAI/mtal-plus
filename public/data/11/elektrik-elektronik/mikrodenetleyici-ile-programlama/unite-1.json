@@ -1,0 +1,397 @@
+{
+  "id": "11-elektrik-elektronik-mikrodenetleyici-ile-programlama-u1",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Mikrodenetleyici İle Programlama",
+  "subjectSlug": "mikrodenetleyici-ile-programlama",
+  "unitNumber": 1,
+  "title": "Mikrodenetleyici ve Programlama",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Mikrodenetleyici İle Programlama 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/MİKRODENETLEYİCİ İLE PROGRAMLAMA-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "14-135",
+    "chapter": "1. Öğrenme Birimi: Mikrodenetleyici ve Programlama"
+  },
+  "summaryCards": [
+    {
+      "heading": "Mikroişlemci–Mikrodenetleyici Farkı, Arduino UNO (ATmega328P) Donanımı ve Bellek Yapısı",
+      "coreIdea": "Mikrodenetleyici; CPU, kalıcı/geçici bellek (Flash, SRAM, EEPROM) ve G/Ç birimlerini tek bir entegrede birleştirir; Arduino UNO (ATmega328P) 5 V mantık gerilimi, 16 MHz saat, 32 kB Flash, 2 kB SRAM ve 1 kB EEPROM ile çalışır.",
+      "detailedExplanation": "Mikroişlemci (CPU), komutları işleyen merkezi mantıksal birimdir ve çalışabilmek için harici kalıcı bellek, geçici RAM ve giriş/çıkış (G/Ç) devrelerine (çok entegreli sistem) ihtiyaç duyar. Mikrodenetleyici (MCU) ise denetim uygulamaları için bu temel bileşenlerin kırpılarak tek bir yarı iletken entegre içinde birleştirilmiş ekonomik ve kompakt hâlidir (çamaşır makinesi, otomotiv, otomasyon vb.). Ders kitabında temel alınan Arduino UNO kartı, Microchip/Atmel üretimi ATmega328P işlemcisini kullanır. Temel donanım özellikleri: 7–12 V haricî besleme (DC soket veya Vin — dahili regülatör 5 V'a düşürür), 5 V çalışma gerilimi, 3,3 V (50 mA) yardımcı çıkış, 16 MHz kristal osilatör, pin başına önerilen 20 mA (mutlak sınır 40 mA) akım, 14 dijital pin (0–13) ve 6 analog giriş pini (A0–A5; dijital 14–19 olarak da kullanılabilir — toplam 20 dijital pin). Özel pinler: 0 (RX) ve 1 (TX) UART seri haberleşme, 2 ve 3 haricî kesme (INT0/INT1), 3–5–6–9–10–11 (tilda '~' işaretli) 8-bit PWM çıkışı, 13 dahili LED (LED_BUILTIN), AREF analog referans pini ve ICSP SPI başlığı. ATmega328P üç bellek taşır: (1) Flash (32 kB, kalıcı, 0,5 kB'ı bootloader'a ayrılı, program kodunu tutar), (2) SRAM (2 kB, geçici, güç kesilince silinir, çalışma zamanı değişkenlerini tutar — dolarsa kart garip davranır; PROGMEM ve F() makrosu sabit metinleri Flash'a taşıyarak SRAM kurtarır) ve (3) EEPROM (1 kB, kalıcı veri deposu). USB-UART dönüşümünü orijinal kartlarda ATmega16U2, bazı klon kartlarda CH340 (harici sürücü gerektirir) çipi yapar.",
+      "bulletPoints": [
+        "Mikroişlemci harici bellek ve G/Ç ister; mikrodenetleyici CPU + bellek + G/Ç birimlerini tek çipte barındırır.",
+        "Arduino UNO (ATmega328P): 16 MHz, 5 V çalışma (7–12 V Vin/adaptör), 20 mA/pin (maks. 40 mA), 32 kB Flash, 2 kB SRAM, 1 kB EEPROM.",
+        "Özel pinler: RX/TX = 0,1 | Kesme = 2,3 | PWM (~) = 3,5,6,9,10,11 | Dahili LED = 13 | Analog (10-bit ADC) = A0–A5 (14–19).",
+        "Flash ve EEPROM kalıcıdır; SRAM geçicidir (güç gidince silinir). SRAM taşmasını önlemek için en küçük veri tipi (byte), PROGMEM ve F() makrosu kullanılır.",
+        "Arduino IDE (C/C++ tabanlı, *.ino dosyası) Derle düğmesi söz dizimi hatalarını bulur ancak mantıksal hataları bulmaz."
+      ],
+      "examTip": "ATmega328P bellek boyutlarını (32 kB Flash, 2 kB SRAM, 1 kB EEPROM), PWM pinlerini (3, 5, 6, 9, 10, 11) ve toplam dijital kullanılabilir pin sayısını (14 + 6 = 20; Nano'da A6–A7 hariç) kesin bil.",
+      "commonMistakes": [
+        "Arduino pinlerinden doğrudan 40 mA üzeri çeken DC motor veya röle bobini sürmek (araya transistör, MOSFET veya röle/motor sürücü devresi konmalıdır).",
+        "Program yüklerken 0 (RX) ve 1 (TX) pinlerine harici modül takılı bırakmak (UART meşgul olduğu için yükleme hatası verir)."
+      ],
+      "realWorldExample": "Uzun menü metinlerini seri ekrana yazdıran bir Arduino UNO projesinde 2 kB SRAM dolup cihaz kilitlendiğinde, Serial.print(\"Metin\") yerine Serial.print(F(\"Metin\")) yazılarak metinler 32 kB Flash belleğe taşınır ve sistem kararlı çalışır.",
+      "textDiagram": "  ATmega328P (ARDUINO UNO) DONANIM VE BELLEK MİMARİSİ\n  +---------------------------------------------------------------+\n  |  16 MHz CPU  |  3 Timer (2x8-bit, 1x16-bit) | 10-bit ADC      |\n  +---------------------------------------------------------------+\n  |  FLASH: 32 kB (Kalıcı, Program + 0,5 kB Bootloader)           |\n  |  SRAM :  2 kB (Geçici, Değişkenler -> PROGMEM / F() ile koru) |\n  |  EEPROM: 1 kB (Kalıcı, 100.000 yazma ömrü)                    |\n  +---------------------------------------------------------------+\n  |  D0(RX), D1(TX) | D2-D3 (INT0/1) | ~3,~5,~6,~9,~10,~11 (PWM)  |\n  |  D13 (LED_BUILTIN) | A0-A5 (10-bit ADC / D14-D19 Dijital)     |\n  +---------------------------------------------------------------+"
+    },
+    {
+      "heading": "Program Yapısı (setup/loop), Değişkenler, Veri Tipleri ve Kapsam",
+      "coreIdea": "Her Arduino taslağı başlangıçta bir kez çalışan setup() ve sonsuz tekrar eden loop() fonksiyonlarından oluşur; doğru veri tipi (byte, int, unsigned long, float) ve kapsam (global/local) seçimi kısıtlı SRAM'i verimli kullanmayı sağlar.",
+      "detailedExplanation": "Algoritma bir problemin sonlu adım dizisi, akış diyagramı bunun standart sembollerle görselleştirilmesi, program ise C/C++ tabanlı Arduino diline dökülmüş hâlidir. Her Arduino taslağında iki zorunlu fonksiyon bulunmalıdır: (1) void setup(): Kart açıldığında veya resetlendiğinde yalnızca bir kez çalışır; pinMode(), Serial.begin() ve başlangıç ayarları burada yapılır. (2) void loop(): Enerji kesilene kadar sürekli döner ve ana denetim algoritmasını yürütür. Tek satır yorum için '//', çok satırlı yorum için '/* ... */' kullanılır. Değişken adlandırma kuralları: rakamla başlayamaz, Türkçe karakter ve boşluk içeremez, '_' hariç özel karakter kullanılamaz, komut adları (int, loop vb.) olamaz ve büyük/küçük harfe duyarlıdır ('LED' ile 'led' farklıdır). Başlıca veri tipleri ve SRAM boyutları: byte / unsigned char (1 byte, 0..255), bool/boolean (1 byte, 0=false, sıfır dışı her sayı=true), char (1 byte, –128..127), int / short (2 byte, –32.768..32.767), unsigned int / word (2 byte, 0..65.535), long (4 byte), unsigned long (4 byte, 0..4.294.967.295 — millis() ve pulseIn() için zorunlu), float / double (4 byte, ondalıklı). Niteleyiciler: const (değeri değiştirilemez, pin numaraları için ideal), static (yalnız tanımlandığı fonksiyonda değerini korur) ve volatile (RAM'de tutulur, kesme/ISR içinde değişen değişkenler için zorunludur). Fonksiyon dışında en üstte tanımlanan global değişkenler tüm program boyunca, blok içinde tanımlanan local değişkenler yalnızca o blokta yaşar.",
+      "bulletPoints": [
+        "setup() açılışta 1 kez, loop() güç kesilene kadar sürekli çalışır; ikisinden biri eksikse derleyici hata verir.",
+        "1 byte: byte (0–255), bool, char; 2 byte: int (–32.768..32.767), unsigned int; 4 byte: long, unsigned long, float.",
+        "Değişken adları rakamla başlayamaz, boşluk/Türkçe karakter içeremez ve büyük-küçük harfe duyarlıdır.",
+        "const değiştirilemez sabit, volatile ise kesme (interrupt) fonksiyonu içinde güncellenen RAM değişkenini tanımlar.",
+        "analogRead() sonucu 0–1023 arası olduğu için byte (maks. 255) içine sığmaz; en az int tipinde saklanmalıdır."
+      ],
+      "examTip": "Neden analogRead() için byte değil int (2 byte), millis() için ise unsigned long (4 byte) seçildiğini ve global vs. local değişken kapsamını iyi ayırt et.",
+      "commonMistakes": [
+        "analogRead(A0) sonucunu (0–1023) byte veri tipine atayıp taşma (overflow) yüzünden yanlış değer okumak.",
+        "millis() zaman değerini int değişkeninde saklayıp 32 saniye sonra negatif taşmaya yol açmak (unsigned long kullanılmalıdır)."
+      ],
+      "realWorldExample": "Bir röle kontrol programında pin numarası değişmeyeceği için `const byte role = 13;` tanımı yapılarak hem 1 byte SRAM tasarrufu sağlanır hem de kod içinde pin numarasının yanlışlıkla değiştirilmesi önlenir.",
+      "codeExample": "// Veri Tipleri, Niteleyiciler ve Kapsam Örneği\nconst byte LED = 13;          // Global sabit (1 byte, değiştirilemez)\nvolatile bool kesmeBayrak = 0;// Kesme (ISR) içinde değişecek değişken\nunsigned long oncekiZaman = 0;// millis() için 4 byte işaretsiz tam sayı\n\nvoid setup() {\n  pinMode(LED, OUTPUT);       // Kart açılışında 1 kez çalışır\n}\n\nvoid loop() {\n  int adcDeger = analogRead(A0); // Local değişken (0-1023 için int)\n  if (millis() - oncekiZaman >= 500) {\n    oncekiZaman = millis();\n    digitalWrite(LED, !digitalRead(LED));\n  }\n}"
+    },
+    {
+      "heading": "Dijital Giriş-Çıkış, Pull-Up/Pull-Down, Zamanlama ve Gelişmiş G/Ç",
+      "coreIdea": "Dijital işlemler pinMode(), digitalWrite() ve digitalRead() ile yürütülür; butonlarda dahili INPUT_PULLUP (~20 kΩ) veya harici 10 kΩ pull-down direnci kullanılır, delay() sistemi bloklarken millis() eş zamanlı çalışmayı sağlar.",
+      "detailedExplanation": "Arduino'da dijital işlemler 0 V (LOW / lojik 0) ve 5 V (HIGH / lojik 1) seviyelerinde gerçekleşir (girişte 3 V üzeri lojik 1 kabul edilir; 0 V altı veya 5 V üstü pini bozar). Üç temel komut vardır: (1) pinMode(pin, mod): Pin modunu INPUT (yüksek empedans ~100 MΩ), OUTPUT (düşük empedans, maks. 40 mA) veya INPUT_PULLUP (dahili ~20 kΩ pull-up direnci aktif — harici direnç gerekmez, buton GND'ye bağlanır; basılmadığında HIGH=1, basıldığında LOW=0 okunur; 13. pinde dahili LED direnci gerilimi 1,7 V'a düşürdüğünden INPUT_PULLUP önerilmez) olarak ayarlar. Harici pull-down (10 kΩ GND'ye) bağlantısında ise basılmadığında 0, basıldığında 1 okunur. (2) digitalWrite(pin, HIGH/LOW): Çıkış pinine 5 V veya 0 V verir (OUTPUT yapılmadan HIGH verilirse yalnızca dahili pull-up açılır ve LED çok sönük yanar). Yüksek gerilim (220 V AC) kontrolü için röle modülü (NO-COM) ve elektriksel yalıtım için optokuplör kullanılır. (3) digitalRead(pin): Pin durumunu 0 veya 1 olarak okur. Zamanlama fonksiyonları: delay(ms) ve delayMicroseconds(us) işlemciyi tamamen bekletir (bu sürede buton/sensör okunamaz); buna karşılık millis() (50 günde bir sıfırlanır) ve micros() (70 dakikada bir sıfırlanır) başlangıçtan beri geçen süreyi unsigned long döndürerek bloklamasız zamanlama sağlar. Gelişmiş G/Ç fonksiyonları: tone(pin, frekans, sure) pasif buzzerda en az 31 Hz kare dalga (%50 duty) üretir (Timer2 nedeniyle 3 ve 11. pin PWM'ini engeller), noTone(pin) durdurur; pulseIn(pin, HIGH/LOW, timeout) ve pulseInLong() bir darbenin mikrosaniye cinsinden genişliğini ölçerek ultrasonik mesafe ölçümü veya >60 ms kontrolüyle buton arkı (debounce) önleme sağlar.",
+      "bulletPoints": [
+        "INPUT_PULLUP dahili ~20 kΩ pull-up direncini açar: buton basılı değilken 1, GND'ye basılınca 0 (aktif-düşük) okunur.",
+        "Harici 10 kΩ pull-down direnciyle buton basılı değilken 0, 5 V'a basılınca 1 okunur.",
+        "delay(ms) işlemciyi kilitler; millis() (50 günde taşar) ve micros() (70 dakikada taşar) çoklu görevlerde bloklamasız zamanlama sunar.",
+        "Optokuplör yüksek gerilim (220 V) devresini Arduino girişinden optik olarak yalıtarak kartı korur.",
+        "tone(pin, f) min. 31 Hz kare dalga üretir (3 ve 11 PWM'i devre dışı kalır); pulseIn() darbe süresini µs cinsinden ölçer."
+      ],
+      "examTip": "INPUT_PULLUP kullanıldığında butona basılınca `digitalRead()` sonucunun 0 (LOW) döndüğünü ve 13. pinde dahili LED nedeniyle INPUT_PULLUP'ın uygun olmadığını unutma.",
+      "commonMistakes": [
+        "pinMode(13, OUTPUT) yazmayı unutup digitalWrite(13, HIGH) çağırmak (LED yalnızca dahili pull-up üzerinden çok sönük yanar).",
+        "INPUT_PULLUP bağlı bir butonda `if (digitalRead(buton) == HIGH)` yazarak ters mantıkla LED'in basılı değilken yanmasına yol açmak."
+      ],
+      "realWorldExample": "220 V şebeke varlığını Arduino ile güvenle izlemek için 10 kΩ direnç ve 1N4007 diyot üzerinden sürülen bir optokuplörün çıkışı A0 (14) pinine INPUT_PULLUP ile bağlanır; şebeke geldiğinde optokuplör iletime geçer, A0 pini 0 olur ve Arduino zarar görmeden durumu algılar.",
+      "codeExample": "// Dahili Pull-Up ile Buton + pulseIn ile Debounce (60 ms) Örneği\nconst byte buton = 2;\nconst byte LED = 13;\nbool durum = false;\n\nvoid setup() {\n  pinMode(buton, INPUT_PULLUP); // Basılı değilken 1, GND'ye basılınca 0\n  pinMode(LED, OUTPUT);\n}\n\nvoid loop() {\n  unsigned long sureMs = pulseIn(buton, LOW) / 1000;\n  if (sureMs > 60) {            // 60 ms altındaki kontak arkını ele\n    durum = !durum;\n    digitalWrite(LED, durum);\n  }\n}"
+    },
+    {
+      "heading": "Seri Port (UART) Haberleşmesi, Analog Giriş (10-bit ADC) ve PWM Çıkışı (8-bit)",
+      "coreIdea": "Seri port (UART) PC ile 9600 bps gibi eşleşen baud hızında veri alışverişi yapar; 10-bit analogRead() 0–5 V'u 0–1023'e (4,9 mV/adım), 8-bit PWM analogWrite() ise 0–255 arası görev çevrimiyle ortalama gerilime dönüştürür.",
+      "detailedExplanation": "Arduino kartında bilgisayar ve diğer cihazlarla seri iletişim UART (0-RX, 1-TX) üzerinden yapılır. Serial.begin(9600) ile saniyedeki bit hızı (baudrate) belirlenir ve Seri Port Ekranı ile aynı hız seçilmelidir. Serial.print(deger, format) veriyi BIN, OCT, DEC veya HEX biçiminde yazar; Serial.println() satır sonu ekler; Serial.available() gelen byte sayısını, Serial.read() ise gelen karakteri okur. Analog giriş işlemleri (1.9.1) A0–A5 pinlerindeki 10-bitlik ADC (Analog-Dijital Dönüştürücü) ile yapılır: 0–5 V arası gerilim 2¹⁰ = 1024 seviyeye (0–1023 tam sayı) bölünür; her adım çözünürlüğü 5 / 1024 ≈ 0,0049 V (4,9 mV)'tur. Bir analog okuma ~100 µs sürer (saniyede ~10.000 okuma) ve analog pinler için pinMode() gerekmez. Voltmetre hesabında `float gerilim = (5.0 / 1024.0) * analogRead(A3);` kullanılır; 5 V üzeri (ör. 30 V) gerilimler doğrudan bağlanamaz, gerilim bölücü dirençle 5 V altına indirilmelidir. analogReference(EXTERNAL) ile AREF pininden 5 V altı özel referans verilebilir. Analog çıkış işlemleri (1.9.2) ise gerçek DAC yerine PWM (Darbe Genişliği Modülasyonu — Pulse Width Modulation) ile 3, 5, 6, 9, 10, 11 pinlerinden (~490 Hz; 5 ve 6. pinlerde 980 Hz) üretilir. 8-bit çözünürlükte (0–255, adım başına 5/256 ≈ 0,0195 V): `analogWrite(pin, 51)` → %20 duty ≈ 1,0 V, `analogWrite(pin, 127)` → %50 duty ≈ 2,5 V, `analogWrite(pin, 191)` → %75 duty ≈ 3,75 V ortalama gerilim verir. 10-bit girişi 8-bit PWM çıkışına aktarmak için değer 4'e bölünür (`analogRead(A0) / 4`) veya `map(deger, 0, 1023, 0, 255)` kullanılır.",
+      "bulletPoints": [
+        "Serial.begin(9600) hızı Seri Port Ekranı baud hızıyla birebir aynı olmalıdır; Serial.print(78, HEX) -> '4E' yazdırır.",
+        "10-bit ADC (analogRead): 0–5 V -> 0–1023 tam sayı; adım çözünürlüğü 5/1024 ≈ 4,9 mV, okuma süresi ~100 µs.",
+        "8-bit PWM (analogWrite): 0–255 arası görev çevrimi (duty cycle); pinler 3, 5, 6, 9, 10, 11 (490 Hz; pin 5-6: 980 Hz).",
+        "Örnek PWM değerleri: 51 ≈ %20 (1 V), 127 ≈ %50 (2,5 V), 191 ≈ %75 (3,75 V), 255 = %100 (5 V).",
+        "10-bit ADC değerini (0–1023) 8-bit PWM'e (0–255) uyarlamak için 4'e bölme veya map(val, 0, 1023, 0, 255) kullanılır."
+      ],
+      "examTip": "ADC 10 bit (0–1023, 4,9 mV/adım), PWM 8 bit (0–255, 19,5 mV/adım) ayrımını ve PWM değerinden ortalama gerilim hesabını (ör. 127 -> 2,5 V; 382 taşarsa 382 mod 256 = 126 -> ~2,46 V) kesin bil!",
+      "commonMistakes": [
+        "analogWrite() fonksiyonuna 0–1023 arası 10-bitlik ADC değerini doğrudan yazmak (8-bit taşma yüzünden 256'ya göre mod alınır ve motor/LED düzensiz davranır).",
+        "Seri Port Ekranı baud hızını 115200 bırakıp kodda Serial.begin(9600) yazarak ekranda anlamsız karakterler görmek."
+      ],
+      "realWorldExample": "Bir potansiyometreyle LED parlaklığı kontrol edilirken A0'dan okunan 0–1023 değeri `map(analogRead(A0), 0, 1023, 0, 255)` veya `/ 4` ile ölçeklenip 9. PWM pinine gönderilerek 0–5 V arası kesintisiz parlaklık ayarı yapılır.",
+      "codeExample": "// 10-bit Analog Giriş (Potansiyometre) -> 8-bit PWM Çıkış & Voltmetre\nconst byte ledPin = 9; // PWM (~) pini\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int adc = analogRead(A3);                 // 0 - 1023 (10-bit)\n  float volt = (5.0 / 1024.0) * adc;        // Adım = 4,9 mV\n  byte pwm = map(adc, 0, 1023, 0, 255);     // 0 - 255 (8-bit)\n  analogWrite(ledPin, pwm);\n  Serial.print(volt); Serial.println(\" V\");\n  delay(100);\n}"
+    },
+    {
+      "heading": "Kesme İşlemleri (Haricî ve Zamanlayıcı Kesmeleri) ve EEPROM Bellek Yönetimi",
+      "coreIdea": "Kesme (Interrupt), ana loop() beklemedeyken dahi acil dış olayları (INT0/INT1) veya periyodik zamanlayıcı olaylarını (Timer0/1/2) anında yakalar; EEPROM ise 1 kB kalıcı bellekte (100.000 yazma ömrü) güç kesilse de veriyi saklar.",
+      "detailedExplanation": "Ana döngüde uzun delay() veya yoğun hesaplamalar çalışırken kısa süreli bir buton veya sensör darbesi kaçırılabilir. Kesme (Interrupt) mekanizması, belirlenen koşul oluştuğu anda ana programı durdurup kesme hizmet yordamını (ISR) çalıştırır ve bitince ana programa kaldığı yerden döner. Arduino UNO'da 2 adet haricî kesme (pin 2 = INT0, pin 3 = INT1) ve 3 adet zamanlayıcı kesmesi (Timer0: 8-bit, delay/millis; Timer1: 16-bit, Servo; Timer2: 8-bit, tone) bulunur. Haricî kesme setup() içinde `attachInterrupt(digitalPinToInterrupt(pin), ISR_fonksiyonu, mod)` ile tanımlanır ve `detachInterrupt(...)` ile sonlandırılır. Dört tetikleme modu vardır: LOW (0 V iken), CHANGE (her kenar değişiminde), RISING (0→5 V yükselen kenar) ve FALLING (5→0 V düşen kenar — INPUT_PULLUP butonlar için ideal). Kesme içinde paylaşılan değişkenler mutlaka `volatile` tanımlanmalıdır. Zamanlayıcı karşılaştırma modunda (CTC/Compare Match) TCCR1A=0, TCCR1B (CS12..CS10 prescaler: 1, 8, 64, 256, 1024), TIMSK1 (OCIE1A=1) ve OCR1A kaydedicileri `cli()` ile kesmeler kapatılarak ayarlanır, `sei()` ile açılır; örneğin 16 MHz ve 256 prescaler ile 1 Hz kesme için OCR1A = [16.000.000 / (256 × 1)] – 1 = 62.499 hesaplanır ve `ISR(TIMER1_COMPA_vect)` çalışır. Kalıcı veri depolama için `#include <EEPROM.h>` kullanılır (UNO'da 1 kB = 0..1023 adres, ~100.000 yazma ömrü). Temel fonksiyonlar: `EEPROM.write(adres, byte)` (1 byte yazar), `EEPROM.read(adres)` (1 byte okur), `EEPROM.update(adres, byte)` (yalnızca mevcut değerden farklıysa yazarak ömrü korur), `EEPROM.put(adres, veri)` / `EEPROM.get(adres, nesne)` (float veya struct gibi çok byte'lı veri tiplerini yazar/okur) ve `EEPROM.length()` (bellek boyutu).",
+      "bulletPoints": [
+        "Arduino UNO haricî kesme pinleri: Pin 2 (INT0) ve Pin 3 (INT1); 4 tetikleme modu: LOW, CHANGE, RISING, FALLING.",
+        "Timer birimleri: Timer0 (8-bit, delay/millis), Timer1 (16-bit, Servo), Timer2 (8-bit, tone); kesme ayarında önce cli(), sonra sei() çağrılır.",
+        "16 MHz saatte 256 prescaler ile 1 Hz zamanlayıcı karşılaştırma değeri: OCR1A = [16.000.000 / (256 × 1)] – 1 = 62.499.",
+        "UNO EEPROM'u 1 kB (0–1023 adres) kalıcı bellektir ve yaklaşık 100.000 yazma ömrüne sahiptir; bu yüzden loop() içinde kontrolsüz yazım yapılmaz.",
+        "EEPROM.update() yalnızca veri değiştiğinde yazarak ömür tasarrufu sağlar; EEPROM.put() ve EEPROM.get() float/struct gibi çok byte'lı verileri işler."
+      ],
+      "examTip": "Haricî kesme pinleri (2 ve 3), dört kesme modu (LOW, CHANGE, RISING, FALLING), volatile zorunluluğu ve EEPROM.write() ile EEPROM.update() arasındaki ömür farkı sık sorulur.",
+      "commonMistakes": [
+        "EEPROM.write() komutunu kontrolsüz biçimde loop() döngüsüne koyup birkaç saniyede 100.000 yazma ömrünü tüketmek.",
+        "EEPROM.write() ile 1 byte'tan büyük float veya 500 gibi bir int sayıyı tek adrese yazmaya çalışmak (bunun için EEPROM.put()/get() kullanılmalıdır)."
+      ],
+      "realWorldExample": "Bir sayaç cihazında elektrik kesildiğinde son üretim adedini kaybetmemek için üretim arttığında değer `EEPROM.put(0, sayac)` veya `EEPROM.update()` ile kalıcı belleğe kaydedilir; cihaz tekrar açıldığında setup() içinde okunarak kaldığı yerden devam eder.",
+      "codeExample": "// Harici Kesme (INT0 - Pin 2) + EEPROM.update() Kalıcı Kayıt\n#include <EEPROM.h>\nconst byte kesmePini = 2;\nvolatile byte olaySayisi = 0;\n\nvoid setup() {\n  pinMode(kesmePini, INPUT_PULLUP);\n  olaySayisi = EEPROM.read(0); // Son kayıtlı değeri geri yükle\n  attachInterrupt(digitalPinToInterrupt(kesmePini), butonISR, FALLING);\n}\n\nvoid loop() {\n  EEPROM.update(0, olaySayisi); // Yalnızca değer değiştiyse yazar (ömür korur)\n  delay(500);\n}\n\nvoid butonISR() {\n  olaySayisi++; // Ana program delay() içinde olsa bile anında artar\n}"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Mikrodenetleyici (MCU)",
+      "definition": "Mikroişlemci (CPU), kalıcı/geçici bellek (Flash, SRAM, EEPROM) ve giriş/çıkış birimlerini denetim uygulamaları için tek bir entegre devrede birleştiren yongadır.",
+      "note": "Arduino UNO üzerinde ATmega328P kullanılır."
+    },
+    {
+      "term": "Flash / SRAM / EEPROM",
+      "definition": "ATmega328P'nin üç belleği: Flash (32 kB, kalıcı program alanı), SRAM (2 kB, geçici çalışma değişkenleri) ve EEPROM (1 kB, kalıcı kullanıcı verisi)."
+    },
+    {
+      "term": "INPUT_PULLUP",
+      "definition": "Arduino dijital giriş pininin içindeki yaklaşık 20 kΩ'luk dahili yukarı çekme direncini etkinleştiren ve harici pull-up direnci olmadan aktif-0 buton okumayı sağlayan pin modudur."
+    },
+    {
+      "term": "PWM (Darbe Genişliği Modülasyonu)",
+      "definition": "0–5 V dijital sinyalin 5 V'ta kalma oranını (duty cycle) 8-bitlik 0–255 aralığında değiştirerek kısmi analog çıkış gerilimi üreten tekniktir.",
+      "note": "UNO'da 3, 5, 6, 9, 10 ve 11 numaralı pinlerde desteklenir."
+    },
+    {
+      "term": "ADC (Analog-Dijital Dönüştürücü)",
+      "definition": "A0–A5 analog pinlerine uygulanan 0–5 V sürekli gerilimi 10-bit çözünürlükle 0–1023 arası tam sayıya (adım başına ~4,9 mV) çeviren donanım birimidir."
+    },
+    {
+      "term": "Haricî Kesme (External Interrupt)",
+      "definition": "Pin 2 (INT0) veya Pin 3 (INT1) üzerinde belirlenen kenar/seviye koşulu oluştuğunda ana loop() akışını anında keserek özel kesme fonksiyonunu (ISR) çalıştıran mekanizmadır."
+    },
+    {
+      "term": "volatile",
+      "definition": "Değeri kesme hizmet yordamı (ISR) içinde değişebilen değişkenlerin derleyici optimizasyonundan etkilenmeden doğrudan RAM'den okunmasını sağlayan niteleyicidir."
+    },
+    {
+      "term": "EEPROM.update()",
+      "definition": "Hedef EEPROM adresindeki mevcut byte'ı önce okuyup yalnızca yeni değer farklıysa yazma işlemi yaparak 100.000 yazma ömrünü koruyan fonksiyondur."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Arduino UNO'daki ATmega328P mikrodenetleyicisinin Flash, SRAM ve EEPROM bellek kapasiteleri nedir?",
+      "back": "Flash: 32 kB (0,5 kB bootloader, kalıcı), SRAM: 2 kB (geçici), EEPROM: 1 kB (kalıcı, ~100.000 yazma ömrü).",
+      "hint": "32 - 2 - 1 kB kuralı.",
+      "tag": "Donanım"
+    },
+    {
+      "front": "Arduino UNO'da PWM çıkışı (~) destekleyen 6 pin ve haricî kesme (INT) destekleyen 2 pin hangileridir?",
+      "back": "PWM pinleri: 3, 5, 6, 9, 10, 11. Haricî kesme pinleri: 2 (INT0) ve 3 (INT1).",
+      "hint": "3. pin hem PWM hem de INT1 kesmesi destekler.",
+      "tag": "Pinler"
+    },
+    {
+      "front": "10-bit ADC (analogRead) ve 8-bit PWM (analogWrite) aralıkları ve 5 V için adım başı gerilim değerleri nedir?",
+      "back": "ADC: 0–1023 (5/1024 ≈ 4,9 mV/adım). PWM: 0–255 (5/256 ≈ 19,5 mV/adım; 51→1 V, 127→2,5 V, 191→3,75 V).",
+      "hint": "10 bit = 1024 seviye, 8 bit = 256 seviye.",
+      "tag": "Analog/PWM"
+    },
+    {
+      "front": "pinMode(2, INPUT_PULLUP) ile GND arasına bağlı bir butona basıldığında digitalRead(2) hangi değeri döndürür?",
+      "back": "0 (LOW). Basılı değilken dahili ~20 kΩ pull-up direnci nedeniyle 1 (HIGH) döndürür.",
+      "hint": "Aktif-0 (active-low) mantığı.",
+      "tag": "Dijital Giriş"
+    },
+    {
+      "front": "delay() fonksiyonu ile millis() fonksiyonu arasındaki en önemli çalışma farkı nedir?",
+      "back": "delay() işlemciyi duraklatarak diğer işlemlerin (sensör/buton okuma) yapılmasını engeller; millis() geçen süreyi döndürerek bloklamasız eş zamanlı çalışma sağlar.",
+      "hint": "millis() yaklaşık 50 günde bir sıfırlanır.",
+      "tag": "Zamanlama"
+    },
+    {
+      "front": "attachInterrupt() fonksiyonunun dört tetikleme modu nelerdir?",
+      "back": "LOW (0 V), CHANGE (her değişim), RISING (0→5 V yükselen kenar), FALLING (5→0 V düşen kenar).",
+      "hint": "INPUT_PULLUP buton için genellikle FALLING seçilir.",
+      "tag": "Kesmeler"
+    },
+    {
+      "front": "EEPROM.write(), EEPROM.update() ve EEPROM.put() fonksiyonlarının farkları nelerdir?",
+      "back": "write() her seferinde 1 byte yazar; update() yalnızca veri farklıysa 1 byte yazıp ömür korur; put() ise float/struct gibi her veri tipini çoklu byte olarak yazar.",
+      "hint": "EEPROM yazma ömrü ~100.000 çevrimdir.",
+      "tag": "EEPROM"
+    },
+    {
+      "front": "Arduino UNO'da çok fazla metin/dizi yüzünden 2 kB SRAM dolarsa hangi iki yöntemle bellek kurtarılır?",
+      "back": "PROGMEM anahtar sözcüğü ve Serial.print(F(\"...\")) makrosuyla sabit metin/diziler Flash belleğe taşınır; ayrıca en küçük veri tipleri (byte) seçilir.",
+      "hint": "Flash bellek 32 kB ile SRAM'den 16 kat büyüktür.",
+      "tag": "Bellek Optimizasyonu"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Arduino UNO kartındaki A0–A5 analog giriş pinleri gerektiğinde 14–19 numaralı dijital G/Ç pinleri olarak da kullanılabilir.",
+      "isTrue": true,
+      "explanation": "UNO'da 14 dijital pin + 6 analog pin toplam 20 adet dijital G/Ç pini olarak kullanılabilir (Nano'da A6 ve A7 yalnızca analogdur)."
+    },
+    {
+      "statement": "Arduino IDE'deki Derle (Doğrula) düğmesi programdaki hem söz dizimi hem de mantıksal hataları otomatik olarak bulup düzeltir.",
+      "isTrue": false,
+      "explanation": "Derle düğmesi yalnızca söz dizimi (syntax) hatalarını bulur; algoritma veya mantıksal hataları tespit edemez."
+    },
+    {
+      "statement": "ATmega328P içindeki SRAM bellek kalıcıdır; kartın enerjisi kesildiğinde değişkenlerin son değerleri silinmez.",
+      "isTrue": false,
+      "explanation": "SRAM geçici bellektir ve enerji kesildiğinde tüm içerik silinir; kalıcı bellekler Flash ve EEPROM'dur."
+    },
+    {
+      "statement": "tone() fonksiyonu Arduino UNO'da 3 ve 11 numaralı pinlerdeki PWM çıkışının çalışmasını engeller.",
+      "isTrue": true,
+      "explanation": "tone() fonksiyonu Timer2'yi kullandığı için Mega dışındaki UNO/Nano kartlarda 3 ve 11 no.lu pinlerin PWM çıkışını devre dışı bırakır."
+    },
+    {
+      "statement": "Arduino'da 0 (RX) ve 1 (TX) pinlerine haricî bir modül bağlıyken USB üzerinden yeni program yüklenmeye çalışılırsa yükleme hatası oluşabilir.",
+      "isTrue": true,
+      "explanation": "USB üzerinden program yükleme işlemi 0 (RX) ve 1 (TX) UART hattını kullandığından bu pinlere bağlı donanımlar yüklemeyi engeller."
+    },
+    {
+      "statement": "EEPROM.update(adres, deger) fonksiyonu adresteki değer zaten yazılacak değere eşitse yazma işlemi yapmayarak EEPROM ömrünü korur.",
+      "isTrue": true,
+      "explanation": "EEPROM'un ~100.000 yazma sınırı vardır; EEPROM.update() önce okuyup yalnızca değişiklik varsa yazarak gereksiz aşınmayı önler."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Arduino UNO kartında kullanılan ATmega328P mikrodenetleyicisinde ____ kB Flash, 2 kB SRAM ve 1 kB EEPROM bellek bulunur.",
+      "answer": "32",
+      "acceptableAnswers": ["32", "32 kB"],
+      "hint": "0,5 kB'ı bootloader tarafından kullanılır.",
+      "explanation": "ATmega328P 32 kB program (Flash) belleğine sahiptir."
+    },
+    {
+      "prompt": "Arduino programında kart açıldığında veya resetlendiğinde yalnızca bir kez çalışan fonksiyon ____ fonksiyonudur.",
+      "answer": "setup()",
+      "acceptableAnswers": ["setup()", "setup", "void setup()"],
+      "hint": "loop() fonksiyonundan önce gelir ve pin ayarları yapılır.",
+      "explanation": "setup() donanımsal başlangıç ayarlarının yapıldığı ve bir kez çalışan fonksiyondur."
+    },
+    {
+      "prompt": "Arduino'da 0–5 V analog gerilimi 10-bit (0–1023) tam sayıya çevirerek okuyan fonksiyon ____ fonksiyonudur.",
+      "answer": "analogRead()",
+      "acceptableAnswers": ["analogRead()", "analogRead"],
+      "hint": "A0–A5 pinlerinden okuma yapar.",
+      "explanation": "analogRead(pin) 10-bit ADC ile 0–1023 arası değer döndürür."
+    },
+    {
+      "prompt": "Arduino UNO'da 2 ve 3 numaralı pinlerde haricî kesme tanımlamak için ____ fonksiyonu kullanılır.",
+      "answer": "attachInterrupt()",
+      "acceptableAnswers": ["attachInterrupt()", "attachInterrupt"],
+      "hint": "detachInterrupt() fonksiyonunun tersidir.",
+      "explanation": "attachInterrupt(digitalPinToInterrupt(pin), isr, mod) ile dış kesme bağlanır."
+    },
+    {
+      "prompt": "Kesme fonksiyonu (ISR) içerisinde değeri değişen değişkenler, RAM'den güncel okunabilmesi için ____ niteleyicisiyle tanımlanmalıdır.",
+      "answer": "volatile",
+      "acceptableAnswers": ["volatile", "Volatile"],
+      "hint": "const ve static dışındaki üçüncü değişken niteleyicisi.",
+      "explanation": "volatile niteleyicisi, değişkenin kesme ile anlık değiştiğini derleyiciye bildirir."
+    },
+    {
+      "prompt": "Serial.print() ile yazdırılan sabit metinleri SRAM yerine Flash bellekte tutarak RAM tasarrufu sağlayan makro ____ makrosudur.",
+      "answer": "F()",
+      "acceptableAnswers": ["F()", "F", "PROGMEM"],
+      "hint": "Tek büyük harfli bir makrodur: Serial.print(?(...)).",
+      "explanation": "F() makrosu metin sabitlerini SRAM yerine Flash bellekte saklar."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "pinMode(2, INPUT_PULLUP)", "right": "Dahili ~20 kΩ pull-up direncini etkinleştirir", "hint": "Buton basılınca 0 okunur" },
+    { "left": "analogWrite(9, 127)", "right": "%50 görev çevrimli (~2,5 V) 8-bit PWM üretir", "hint": "127 / 255 ≈ %50" },
+    { "left": "millis()", "right": "Başlangıçtan beri geçen süreyi ms cinsinden döndürür", "hint": "Bloklamasız zamanlama" },
+    { "left": "pulseIn(pin, HIGH)", "right": "Sinyal darbesinin HIGH kalma süresini µs ölçer", "hint": "Ultrasonik / debounce" },
+    { "left": "EEPROM.put(0, veri)", "right": "float veya struct gibi çok byte'lı veriyi kalıcı yazar", "hint": "EEPROM.get() ile okunur" },
+    { "left": "cli() / sei()", "right": "Zamanlayıcı ayarında kesmeleri kapatır / açar", "hint": "Timer1 CTC kurulumu" }
+  ],
+  "quickCheck": [
+    {
+      "question": "Arduino UNO kartında analogWrite() ile 8-bit PWM sinyali üretilebilen pin grubu aşağıdakilerden hangisidir?",
+      "options": [
+        "0, 1, 2, 4, 7, 8",
+        "3, 5, 6, 9, 10, 11",
+        "A0, A1, A2, A3, A4, A5",
+        "2, 3, 12, 13"
+      ],
+      "correctIndex": 1,
+      "explanation": "Arduino UNO kartında üzerinde '~' (tilda) işareti bulunan 3, 5, 6, 9, 10 ve 11 numaralı 6 dijital pin PWM çıkışı verir."
+    },
+    {
+      "question": "Arduino UNO'da A0 pinine 2,5 V DC gerilim uygulandığında analogRead(A0) yaklaşık hangi tam sayıyı döndürür?",
+      "options": ["127", "255", "512", "1023"],
+      "correctIndex": 2,
+      "explanation": "10-bit ADC 0–5 V aralığını 0–1023'e eşler. 2,5 V tam orta nokta olduğundan (2,5 / 5) × 1024 = 512 (511–512) okunur."
+    },
+    {
+      "question": "analogWrite(9, 191) komutu çalıştırıldığında 9 numaralı pindeki PWM sinyalinin görev çevrimi (duty cycle) ve ortalama gerilimi yaklaşık kaçtır?",
+      "options": ["%20 — 1,0 V", "%50 — 2,5 V", "%75 — 3,75 V", "%100 — 5,0 V"],
+      "correctIndex": 2,
+      "explanation": "191 / 255 ≈ 0,75 (%75 duty cycle) ve ortalama gerilim 5 V × 0,75 = 3,75 V'tur."
+    },
+    {
+      "question": "Aşağıdaki değişken isimlerinden hangisi Arduino (C/C++) adlandırma kurallarına UYGUNDUR?",
+      "options": ["2ledPin", "buton durum", "sicaklik_Degeri", "int"],
+      "correctIndex": 2,
+      "explanation": "Değişken adı rakamla başlayamaz (2ledPin), boşluk içeremez (buton durum) ve anahtar kelime olamaz (int). 'sicaklik_Degeri' geçerlidir."
+    },
+    {
+      "question": "16 MHz saatli Arduino UNO'da Timer1 karşılaştırma modunda 256 ölçek (prescaler) ile tam 1 Hz (1 saniyede bir) kesme oluşturmak için OCR1A kaydedicisine kaç yazılmalıdır?",
+      "options": ["255", "15.624", "62.499", "65.535"],
+      "correctIndex": 2,
+      "explanation": "OCR1A = [16.000.000 / (256 × 1)] – 1 = 62.500 – 1 = 62.499."
+    },
+    {
+      "question": "Bir öğrenci pinMode(13, OUTPUT) satırını yazmayı unutup loop() içinde digitalWrite(13, HIGH) komutunu çalıştırmıştır. 13. pine bağlı harici LED'in davranışı nasıl olur?",
+      "options": [
+        "LED aşırı akımdan hemen yanar",
+        "Dahili pull-up direnci aktifleştiği için LED çok sönük yanar",
+        "Arduino reset döngüsüne girer",
+        "Kod derleme hatası verir"
+      ],
+      "correctIndex": 1,
+      "explanation": "OUTPUT ayarlanmadan digitalWrite(pin, HIGH) çağrıldığında pindeki ~20 kΩ dahili pull-up direnci devreye girer ve akımı kısıtladığından LED sönük görünür."
+    },
+    {
+      "question": "Bir sensörün 0–1023 aralığındaki analog değerini saklamak için `byte` yerine `int` veri tipi seçilmesinin nedeni nedir?",
+      "options": [
+        "byte veri tipi negatif sayıları tutar",
+        "byte veri tipi en fazla 255 değerini saklayabilir; 1023 değeri taşmaya yol açar",
+        "int veri tipi sadece 1 byte yer kaplar",
+        "analogRead() yalnızca float döndürür"
+      ],
+      "correctIndex": 1,
+      "explanation": "byte (1 byte) yalnızca 0–255 aralığını saklar; 0–1023 arası 10-bit ADC değerini tutmak için 2 byte'lık int (–32.768..32.767) gerekir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Arduino IDE ile bir taslağı Arduino UNO kartına yükleme adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Arduino kartını USB kablosuyla bilgisayara bağla (CH340 ise sürücüyü doğrula)",
+        "Araçlar -> Kart menüsünden 'Arduino Uno' seçeneğini seç",
+        "Araçlar -> Port menüsünden kartın bağlı olduğu COM portunu seç",
+        "Doğrula/Derle düğmesiyle kodun söz dizimi hatalarını kontrol et",
+        "Yükle düğmesine basarak programı karta aktar (0-RX ve 1-TX boşken)"
+      ],
+      "explanation": "Doğru kart ve COM portu seçilmeden yapılan yükleme denemeleri iletişim hatasıyla başarısız olur."
+    },
+    {
+      "prompt": "ATmega328P Timer1 karşılaştırma kesmesini setup() içinde güvenli yapılandırma sırasını diziniz.",
+      "items": [
+        "cli() fonksiyonuyla tüm kesmeleri geçici olarak devre dışı bırak",
+        "TCCR1A = 0 ve TCCR1B = 0 ile kaydedicileri sıfırla",
+        "TCCR1B kaydedicisinde CS12..CS10 bitleriyle prescaler (ör. 256) ölçeğini ayarla",
+        "TIMSK1 kaydedicisinde OCIE1A bitini 1 yap ve OCR1A karşılaştırma değerini (62499) yükle",
+        "sei() fonksiyonuyla kesmeleri yeniden etkinleştir"
+      ],
+      "explanation": "Kesmeler kapatılmadan yapılan yarım kaydedici ayarları istenmeyen anlık kesmelere yol açabilir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "delay() Nedeniyle Acil Durdurma Butonunun Kaçırılması",
+      "scenario": "Bir trafik lambası projesinde kırmızı, sarı ve yeşil LED'ler arasında 5.000 ms'lik `delay(5000)` komutları kullanılmıştır. Yaya geçiş butonu loop() içinde `if (digitalRead(2) == LOW)` ile kontrol edilmektedir; ancak yayalar butona bastığında sistem çoğu zaman tepki vermemekte veya 5 saniye geç tepki vermektedir.",
+      "question": "Bu sorunu kesin olarak çözmek için en doğru mikrodenetleyici programlama yaklaşımı nedir?",
+      "options": [
+        "Butonu A0 analog pinine bağlayıp analogRead() ile okumak",
+        "delay(5000) süresini delay(10000) yaparak butona basma şansını artırmak",
+        "Butonu 2 numaralı pine bağlayıp `attachInterrupt(digitalPinToInterrupt(2), yayaISR, FALLING)` kesmesi tanımlamak veya delay() yerine millis() ile bloklamasız zamanlama kurmak",
+        "Butonun pull-up direncini söküp doğrudan 12 V bağlamak"
+      ],
+      "correctIndex": 2,
+      "explanation": "delay() işlemciyi bekleme satırında kilitler. Haricî kesme (INT0) basma anını anında yakalar; millis() tabanlı zamanlama ise loop() akışını hiç durdurmadan tüm girişleri sürekli tarar."
+    },
+    {
+      "title": "Klon Arduino Kartta Yükleme Hatası ve 30 V Ölçüm Güvenliği",
+      "scenario": "Bir öğrenci atölyede CH340 çipli bir Arduino UNO kartına program yüklerken bilgisayar COM portunu görmemektedir. Ayrıca öğrenci bu kartın A0 pinine doğrudan 24 V DC akü gerilimini bağlayarak voltmetre yapmak istemektedir.",
+      "question": "Hem sürücü hem de 24 V ölçüm güvenliği açısından yapılması gereken doğru işlemler nelerdir?",
+      "options": [
+        "CH340 sürücüsü kurulmalı; 24 V ise doğrudan A0'a değil, gerilimi 5 V altına düşüren (ör. 1/6 oranlı) dirençli gerilim bölücü üzerinden uygulanıp yazılımda katsayıyla çarpılmalıdır",
+        "Aygıt yöneticisinden USB portu silinmeli ve 24 V doğrudan A0 ile AREF pinlerine bağlanmalıdır",
+        "Kodun başına EEPROM.h eklenmeli ve 24 V dijital 13. pine bağlanmalıdır",
+        "Yalnızca baud hızı 115200 yapılırsa 24 V doğrudan okunabilir"
+      ],
+      "correctIndex": 0,
+      "explanation": "CH340 USB-UART çipi için CH340 sürücüsü kurulmalıdır. Arduino giriş pinleri 5 V üzeri gerilimde kalıcı hasar görür; 24–30 V ölçümleri mutlaka dirençli gerilim bölücü ile 0–5 V aralığına indirilmelidir."
+    }
+  ]
+}

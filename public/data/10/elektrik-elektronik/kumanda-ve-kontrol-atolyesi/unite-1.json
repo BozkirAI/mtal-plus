@@ -1,0 +1,391 @@
+{
+  "id": "10-elektrik-elektronik-kumanda-ve-kontrol-atolyesi-u1",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Kumanda ve Kontrol Atölyesi",
+  "subjectSlug": "kumanda-ve-kontrol-atolyesi",
+  "branches": [
+    "endustriyel-bakim-onarim",
+    "otomasyon-sistemleri"
+  ],
+  "unitNumber": 1,
+  "title": "Asenkron Motor Kumanda Teknikleri",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Kumanda Ve Kontrol Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KUMANDA VE KONTROL ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "17-92",
+    "chapter": "1. Öğrenme Birimi: Asenkron Motor Kumanda Teknikleri"
+  },
+  "summaryCards": [
+    {
+      "heading": "Üç Fazlı Asenkron Motorların Yapısı ve Klemens Bağlantıları",
+      "coreIdea": "Üç fazlı sincap kafesli asenkron motorlar, stator döner manyetik alanının rotor çubuklarında akım indüklemesiyle döner; klemens kutusunda yıldız (Y) veya üçgen (Δ) bağlanır.",
+      "detailedExplanation": "Endüstride en yaygın kullanılan üç fazlı sincap kafesli asenkron motorlar; stator (duran kısım), rotor (dönen kısım), kapaklar, soğutma pervanesi ve klemens kutusundan oluşur. Stator oyuklarına 120° faz farkıyla yerleştirilen üç faz sargısının altı ucu (U1-U2, V1-V2, W1-W2) motor klemens kutusuna çıkarılır. Yıldız (Y) bağlantıda U2-V2-W2 uçları köprülenerek ortak yıldız noktası oluşturulur ve U1-V1-W1 uçlarına üç faz uygulanır; bu durumda her sargıya hat geriliminin 1/√3'ü (400 V şebekede 230 V) düşer. Üçgen (Δ) bağlantıda ise U1-W2, V1-U2, W1-V2 uçları dikey köprülerle birleştirilir ve her sargıya doğrudan 400 V hat gerilimi uygulanır.",
+      "bulletPoints": [
+        "Senkron hız n_s = (120 · f) / p (veya 60·f / çift kutup) formülüyle hesaplanır; 50 Hz 4 kutuplu motorda n_s = 1500 d/dk'dır.",
+        "Motor etiketi 230/400 V Δ/Y ise 400 V şebekede yalnızca Yıldız (Y) bağlanabilir.",
+        "Motor etiketi 400/690 V Δ/Y ise 400 V şebekede normal çalışmada Üçgen (Δ), kalkışta Yıldız-Üçgen bağlanabilir.",
+        "Üç fazlı motorda dönüş yönünü değiştirmek için herhangi iki faz ucunun (ör. L1 ile L3) yeri değiştirilir."
+      ],
+      "examTip": "Etiketinde '230 V Δ / 400 V Y' yazan bir motor Türkiye'deki 400 V faz-faz şebekede üçgen bağlanırsa sargılar 230 V yerine 400 V göreceği için kısa sürede yanar!",
+      "commonMistakes": [
+        "Yıldız ve üçgen köprü plakalarının klemens üzerindeki yönünü (yatay Y, dikey Δ) karıştırmak.",
+        "Motor dönüş yönünü değiştirmek için üç fazın üçünü birden kaydırıp yönün değişmemesine şaşırmak."
+      ],
+      "realWorldExample": "400/690 V etiketli 15 kW bir pompa motoru, 400 V sanayi şebekesinde tam yükte çalışabilmesi için klemensinde dikey köprülerle Üçgen (Δ) bağlanır.",
+      "textDiagram": "Yıldız (Y): [U2-V2-W2] köprülü, L1->U1, L2->V1, L3->W1 (U_sargı = U_hat/√3)\nÜçgen (Δ): [U1-W2], [V1-U2], [W1-V2] dikey köprülü (U_sargı = U_hat)"
+    },
+    {
+      "heading": "Temel Kumanda Devre Elemanları",
+      "coreIdea": "Kumanda devreleri; sigorta, acil stop, aşırı akım rölesi (termik), butonlar, kontaktörler, zaman röleleri ve sinyal lambalarıyla motoru güvenli yönetir.",
+      "detailedExplanation": "Motor kumanda sistemlerinde enerji ve koruma ekipmanları iki ayrı devre olarak tasarlanır: yüksek akım taşıyan Güç Devresi ve düşük akım taşıyan Kumanda Devresi. Kontaktör, bobini (A1-A2) enerjilendiğinde güç kontaklarını (1-2, 3-4, 5-6) ve yardımcı kontaklarını (NO: 13-14, NC: 21-22) aynı anda konum değiştiren elektromanyetik anahtardır. Aşırı akım rölesi (termik röle), motor akımı ayarlanan sınırın üzerine uzun süre çıktığında bimetal elemanı sayesinde 95-96 numaralı kapalı (NC) kontağını açarak kontaktör bobininin enerjisini keser ve 97-98 açık kontağıyla arıza lambasını yakar. Başlatma (Start) butonları normalde açık (NO: 3-4), durdurma (Stop) ve Acil Stop butonları ise normalde kapalı (NC: 1-2) kontaklıdır.",
+      "bulletPoints": [
+        "Kontaktör uçları: A1-A2 bobin, 1-3-5 giriş, 2-4-6 çıkış, 13-14 yardımcı NO, 21-22 yardımcı NC.",
+        "Termik röle uçları: 95-96 NC (kumanda serisine bağlanır), 97-98 NO (arıza sinyal lambasına bağlanır).",
+        "Motor koruma şalteri (MKŞ) hem kısa devre (manyetik) hem aşırı yük (termik) korumasını tek gövdede yapar.",
+        "Kumanda devresi kesiti genellikle 0,75–1,5 mm², güç devresi ise motor akımına göre 2,5 mm² ve üzeri seçilir."
+      ],
+      "examTip": "Kumanda şemalarında TSE/IEC standardına göre normalde kapalı (NC) kontak uçları 1-2 (veya 21-22, 95-96), normalde açık (NO) kontak uçları 3-4 (veya 13-14, 97-98) ile numaralandırılır.",
+      "commonMistakes": [
+        "Termik rölenin 95-96 NC kontağı yerine 97-98 NO kontağını kontaktör bobinine seri bağlamak (motor hiç çalışmaz).",
+        "Mantar başlı Acil Stop butonunu bastıktan sonra çevirip kurmadan kumandanın çalışmamasını arıza sanmak."
+      ],
+      "realWorldExample": "Konveyör bandı motoru sıkıştığında çekilen akım artar; 10 A'e ayarlı termik röle birkaç saniye sonra 95-96 kontağını açarak kontaktörü düşürür ve 97-98 üzerinden kırmızı arıza lambasını yakar.",
+      "textDiagram": "L1 ──► [K.Sigorta] ──► [Termik 95-96 NC] ──► [Stop 1-2 NC] ──► [Start 3-4 NO] ──► [K Bobin A1-A2] ──► N"
+    },
+    {
+      "heading": "Mühürleme Devresi ve Sürekli Çalıştırma",
+      "coreIdea": "Mühürleme devresi, başlat butonundan el çekildikten sonra kontaktörün kendi yardımcı açık kontağı (13-14) üzerinden enerjili kalmasını sağlar.",
+      "detailedExplanation": "Başlat (Start) butonu yaylı bir buton olduğundan parmak çekildiğinde tekrar açık konuma döner. Motorun sürekli çalışabilmesi için Start butonunun (3-4) iki ucuna, çalıştırılmak istenen kontaktörün kendi yardımcı açık kontağı (13-14 NO) paralel bağlanır; bu bağlantıya mühürleme (kendini tutma) denir. Start'a basıldığında akım A1-A2 bobinini enerjiler, aynı anda 13-14 kontağı kapanır ve parmak Start'tan çekilse bile akım 13-14 üzerinden bobini beslemeye devam eder. Stop butonuna basıldığında, termik röle 95-96 kontağını açtığında veya elektrik kesildiğinde mühürleme bozulur; elektrik geri gelse bile Start'a tekrar basılmadan motor kendiliğinden çalışmaz (düşük gerilim koruması).",
+      "bulletPoints": [
+        "Mühürleme kontağı (13-14) daima Start butonuna (3-4) paralel bağlanır.",
+        "Stop butonu ve termik 95-96 kontağı ise mühürleme grubunun önünde seri yer alır.",
+        "Kesik (darbeli / jog) çalıştırma isteniyorsa mühürleme kontağı bağlanmaz.",
+        "Elektrik kesilip geldiğinde motorun kendiliğinden çalışmasını engellemesi önemli bir iş güvenliği özelliğidir."
+      ],
+      "examTip": "Mühürleme kontağı yanlışlıkla Stop butonuna paralel bağlanırsa Stop butonuna basıldığında motor durmaz!",
+      "commonMistakes": [
+        "Mühürleme kontağını Start yerine Stop + Start grubuna paralel bağlayıp Stop'u işlevsiz bırakmak.",
+        "Mühürleme için NO (13-14) yerine NC (21-22) kontak kullanmak (enerji gelir gelmez kontaktör kendiliğinden çeker)."
+      ],
+      "realWorldExample": "Bir torna tezgâhında elektrik kesildiğinde mühürleme düştüğü için operatör tezgâhın başındayken elektrik aniden gelirse ayna kendiliğinden dönmeye başlamaz.",
+      "textDiagram": "──► [Termik 95-96] ──► [Stop 1-2] ──┬──► [Start 3-4] ────┬──► [K1 (A1-A2)] ──► N\n                                    └──► [K1 NO (13-14)] ─┘"
+    },
+    {
+      "heading": "İleri-Geri Çalıştırma, Elektriksel ve Butonsal Kilitleme",
+      "coreIdea": "İleri-geri devrede iki fazın yerini değiştiren iki kontaktörün aynı anda çekip faz-faz kısa devresi yapmasını önlemek için elektriksel ve butonsal kilitleme uygulanır.",
+      "detailedExplanation": "Asenkron motorun hem ileri hem geri yönde çalıştırılması için güç devresinde iki kontaktör (K1 İleri, K2 Geri) kullanılır; K2 kontaktörü L1 ve L3 fazlarının yerini değiştirerek motora ters faz sırası uygular. K1 ve K2 aynı anda çekerse güç devresinde doğrudan L1-L3 fazları kısa devre olur. Bunu kesin olarak engellemek için İleri kontaktörü bobininin önüne Geri kontaktörünün kapalı kontağı (K2 21-22 NC), Geri kontaktörü bobininin önüne de İleri kontaktörünün kapalı kontağı (K1 21-22 NC) seri bağlanır; buna elektriksel kilitleme denir. Çift kontaklı butonların NC kontaklarının karşı kola seri bağlanmasına ise butonsal kilitleme denir; bu sayede durdurmaya basmadan doğrudan yön değiştirilebilir.",
+      "bulletPoints": [
+        "Elektriksel kilitleme: K1 bobinine seri K2 (NC), K2 bobinine seri K1 (NC) bağlanır.",
+        "Sadece elektriksel kilitlemeli devrede yön değiştirmek için önce Stop butonuna basılmalıdır.",
+        "Butonsal kilitlemede çift kontaklı (1 NO + 1 NC) İleri/Geri butonları kullanılır; basılan yön önce diğer yönün devresini açar.",
+        "Yüksek ataletli yüklerde ani ters yöne geçiş mekanik zorlanma yaratacağından araya zaman gecikmesi veya durdurma konur."
+      ],
+      "examTip": "İleri-geri güç devresinde kontaktörlerden birinde L1-L2-L3, diğerinde iki faz yer değiştirilerek L3-L2-L1 bağlanır; elektriksel kilitleme olmadan kesinlikle çalıştırılmaz.",
+      "commonMistakes": [
+        "Elektriksel kilitlemede karşı kontaktörün NC kontağı yerine NO kontağını bağlamak (hiçbir kontaktör çekmez).",
+        "Güç devresinde hem K1 hem K2 çıkışında ikişer fazı birden tersleyip ikisinin de aynı yöne dönmesine neden olmak."
+      ],
+      "realWorldExample": "Atölye vinçlerinin yukarı-aşağı ve sağ-sol hareket kumandalarında elektriksel ve mekanik kilitlemeli çift kontaktör grubu standarttır.",
+      "textDiagram": "──► [Stop] ─┬─► [İleri Start // K1 13-14] ──► [K2 NC 21-22] ──► [K1 Bobin]\n            └─► [Geri Start  // K2 13-14] ──► [K1 NC 21-22] ──► [K2 Bobin]"
+    },
+    {
+      "heading": "Çok Yerden Çalıştırma-Durdurma ve Sıralı Çalıştırma",
+      "coreIdea": "Çok yerden çalıştırmada Start butonları paralel, Stop butonları seri bağlanır; sıralı çalıştırmada ise ikinci motorun devresi birinci kontaktörün açık kontağından veya zaman rölesinden geçer.",
+      "detailedExplanation": "Büyük makinelerde veya uzun konveyör hatlarında operatörün farklı noktalardan motoru başlatıp durdurabilmesi gerekir. Herhangi bir yerden başlatma için Start butonları birbirine paralel, herhangi bir yerden durdurma için ise Stop butonları birbirine seri bağlanır. Sıralı (şartlı) çalıştırmada ise örneğin önce yağlama pompası veya konveyör-2 çalışmadan kırıcı/konveyör-1'in çalışmaması istenir; bunun için ikinci motorun kumanda devresi birinci kontaktörün (K1) yardımcı NO kontağından geçirilir. Zaman rölesi (düz veya ters zaman rölesi) eklendiğinde ise ikinci veya üçüncü motorlar ayarlanan süre (t) gecikmesiyle otomatik devreye girer.",
+      "bulletPoints": [
+        "Çok yerden kumanda kuralı: Start butonları PARALEL (VEYA mantığı), Stop butonları SERİ (VE mantığı).",
+        "Şartlı çalıştırmada K1 çekmeden K2 çalışamaz; K1 durduğunda K2 de otomatik durur.",
+        "Düz zaman rölesi (TON) bobini enerjilendikten t süre sonra kontak değiştirir.",
+        "Ters zaman rölesi (TOF) bobin enerjisi kesildikten t süre sonra kontaklarını eski hâline döndürür."
+      ],
+      "examTip": "Çok yerden kumandada Stop butonlarından biri paralel bağlanırsa o butona basmak devreyi durdurmaz; tüm Stop butonları seri olmalıdır.",
+      "commonMistakes": [
+        "İki yerden durdurma için Stop butonlarını paralel bağlamak.",
+        "Düz zaman rölesi ile ters zaman rölesinin kontak zamanlama diyagramlarını karıştırmak."
+      ],
+      "realWorldExample": "Bir taş kırma tesisinde önce boşaltma bandı (M1) çalışır; 5 saniye sonra zaman rölesi besleme bandını (M2) devreye alır ki kırılan malzeme birikip tıkanmasın.",
+      "textDiagram": "Çok Yerden: ──► [Stop1 NC] ──► [Stop2 NC] ──► [Start1 // Start2 // K1 13-14] ──► [K1]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Kontaktör",
+      "definition": "Bobini enerjilendiğinde yüksek akımlı ana güç kontaklarını ve yardımcı kumanda kontaklarını aynı anda açıp kapatan elektromanyetik şalter."
+    },
+    {
+      "term": "Aşırı Akım Rölesi (Termik)",
+      "definition": "Motorun nominal akımının üzerinde uzun süre akım çekmesi hâlinde bimetal ısınmasıyla 95-96 kontağını açarak devreyi koruyan röle."
+    },
+    {
+      "term": "Mühürleme",
+      "definition": "Start butonundan el çekildikten sonra kontaktörün kendi yardımcı açık kontağı (13-14) üzerinden enerjili kalmasını sağlayan bağlantı."
+    },
+    {
+      "term": "Elektriksel Kilitleme",
+      "definition": "İki kontaktörün aynı anda enerjilenip kısa devre oluşturmasını önlemek için her kontaktör bobinine diğerinin kapalı (NC) kontağının seri bağlanması."
+    },
+    {
+      "term": "Senkron Hız",
+      "definition": "Stator döner manyetik alanının şebeke frekansı (f) ve kutup sayısına (p) bağlı dönüş hızı: n_s = 120·f / p."
+    },
+    {
+      "term": "Zaman Rölesi",
+      "definition": "Bobini enerjilendikten veya enerjisi kesildikten belirli bir süre sonra kontaklarının konumunu değiştiren kumanda elemanı."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Termik rölenin 95-96 ve 97-98 numaralı kontaklarının görevleri nelerdir?",
+      "back": "95-96 normalde kapalıdır (NC) ve kontaktör bobinine seri bağlanarak aşırı yükte motoru durdurur; 97-98 normalde açıktır (NO) ve arıza lambasını yakar."
+    },
+    {
+      "front": "Mühürleme devresinde kontaktörün 13-14 yardımcı kontağı nereye bağlanır?",
+      "back": "Start (başlat) butonunun 3-4 uçlarına paralel bağlanır."
+    },
+    {
+      "front": "Üç fazlı asenkron motorun dönüş yönü güç devresinde nasıl değiştirilir?",
+      "back": "Motora giden üç fazdan herhangi ikisinin (örneğin L1 ile L3) yeri değiştirilir."
+    },
+    {
+      "front": "Çok yerden kumanda devresinde Start ve Stop butonları nasıl bağlanır?",
+      "back": "Start butonları birbirine paralel, Stop butonları birbirine seri bağlanır."
+    },
+    {
+      "front": "Etiketinde 230/400 V Δ/Y yazan motor 400 V şebekede nasıl bağlanmalıdır?",
+      "back": "Yalnızca Yıldız (Y) bağlanmalıdır (üçgen bağlanırsa sargılar 400 V görüp yanar)."
+    },
+    {
+      "front": "İleri-geri devrede elektriksel kilitleme nasıl yapılır?",
+      "back": "İleri kontaktörünün bobin yoluna Geri kontaktörünün NC (21-22) kontağı, Geri kontaktörünün bobin yoluna da İleri kontaktörünün NC (21-22) kontağı seri bağlanır."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Mühürleme kontağı olan 13-14 açık kontağı Stop butonuna paralel bağlanmalıdır.",
+      "isTrue": false,
+      "explanation": "Mühürleme kontağı Start butonuna paralel bağlanır; Stop butonuna paralel bağlanırsa Stop butonuna basıldığında motor durmaz."
+    },
+    {
+      "statement": "Üç fazlı bir asenkron motorun dönüş yönünü değiştirmek için tüm fazları (L1->L2, L2->L3, L3->L1) kaydırmak yönü değiştirir.",
+      "isTrue": false,
+      "explanation": "Üç fazı aynı yönde kaydırmak faz sırasını değiştirmez; yön değiştirmek için yalnızca iki fazın yeri değiştirilmelidir."
+    },
+    {
+      "statement": "Termik aşırı akım rölesi kısa devre akımlarına karşı değil, uzun süreli aşırı yük akımlarına karşı koruma sağlar.",
+      "isTrue": true,
+      "explanation": "Kısa devre korumasını sigorta veya motor koruma şalterinin manyetik açtırıcısı yapar; termik röle aşırı yük ve faz kaybında korur."
+    },
+    {
+      "statement": "İleri-geri devrede K1 ve K2 kontaktörleri elektriksel kilitleme olmadan aynı anda çekerse faz-faz kısa devresi oluşur.",
+      "isTrue": true,
+      "explanation": "K2 iki fazı terslediği için iki kontaktör aynı anda kapanırsa fazlar doğrudan birbirine temas eder."
+    },
+    {
+      "statement": "50 Hz frekanslı 4 kutuplu bir asenkron motorun senkron hızı 1500 d/dk'dır.",
+      "isTrue": true,
+      "explanation": "n_s = (120 · 50) / 4 = 1500 d/dk."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Start butonundan el çekildikten sonra kontaktörün çekili kalması için Start butonuna paralel bağlanan yardımcı kontağa ____ kontağı denir.",
+      "answer": "mühürleme",
+      "acceptableAnswers": [
+        "mühürleme",
+        "Mühürleme"
+      ],
+      "hint": "Kontaktörün kendi 13-14 NO kontağıyla kendini tutması.",
+      "explanation": "Mühürleme kontağı sürekli çalışmayı ve elektrik kesintisinde otomatik durmayı sağlar."
+    },
+    {
+      "prompt": "Aşırı akım rölesinin kumanda devresine seri bağlanan normalde kapalı kontak uçları ____ numaralı uçlardır.",
+      "answer": "95-96",
+      "acceptableAnswers": [
+        "95-96",
+        "95 - 96"
+      ],
+      "hint": "Termik rölenin NC kontağı.",
+      "explanation": "95-96 NC kontak aşırı akımda açılarak kontaktör bobininin enerjisini keser."
+    },
+    {
+      "prompt": "Çok yerden kumanda devresinde durdurma (Stop) butonları birbirine ____ bağlanır.",
+      "answer": "seri",
+      "acceptableAnswers": [
+        "seri",
+        "Seri"
+      ],
+      "hint": "Herhangi birine basınca devreyi açması için.",
+      "explanation": "Stop butonları seri bağlandığında herhangi birine basmak devreyi keser."
+    },
+    {
+      "prompt": "İleri ve geri kontaktörlerinin aynı anda çekmesini önlemek için birbirlerinin önüne kapalı (NC) kontaklarının seri bağlanmasına ____ kilitleme denir.",
+      "answer": "elektriksel",
+      "acceptableAnswers": [
+        "elektriksel",
+        "Elektriksel"
+      ],
+      "hint": "Kontaklarla yapılan kilitleme.",
+      "explanation": "Elektriksel kilitleme kısa devreyi önleyen temel güvenlik bağlantısıdır."
+    },
+    {
+      "prompt": "50 Hz şebekede çalışan 2 kutuplu bir üç fazlı asenkron motorun senkron devir sayısı ____ d/dk'dır.",
+      "answer": "3000",
+      "acceptableAnswers": [
+        "3000",
+        "3.000"
+      ],
+      "hint": "n_s = 120·f / p.",
+      "explanation": "n_s = (120 · 50) / 2 = 3000 d/dk."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "A1 - A2",
+      "right": "Kontaktör bobin besleme uçları",
+      "hint": "Elektromıknatıs bobini"
+    },
+    {
+      "left": "13 - 14",
+      "right": "Kontaktör yardımcı açık (NO) / mühürleme kontağı",
+      "hint": "Start'a paralel bağlanır"
+    },
+    {
+      "left": "95 - 96",
+      "right": "Termik röle normalde kapalı (NC) koruma kontağı",
+      "hint": "Aşırı akımda devreyi açar"
+    },
+    {
+      "left": "97 - 98",
+      "right": "Termik röle arıza sinyal kontağı (NO)",
+      "hint": "Termik atınca lambayı yakar"
+    },
+    {
+      "left": "1 - 2 (Buton)",
+      "right": "Normalde kapalı (NC) Stop butonu uçları",
+      "hint": "Basılınca devreyi açar"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir kumanda devresinde Start butonuna basılı tutulduğu sürece motor çalışıyor, el çekilince motor hemen duruyorsa arıza nerededir?",
+      "options": [
+        "Stop butonu arızalıdır",
+        "Mühürleme kontağı (13-14) bağlanmamış veya temassızdır",
+        "Termik röle atmıştır",
+        "Güç sigortası atmıştır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Start'a basılıyken çalışıp bırakınca durması mühürleme devresinin (13-14 paralel kolunun) görev yapmadığını gösterir."
+    },
+    {
+      "question": "İleri-geri çalıştırma devresinde elektriksel kilitleme yapılmadan iki kontaktör aynı anda enerjilenirse güç devresinde ne olur?",
+      "options": [
+        "Motor iki kat hızlı döner",
+        "Faz-faz kısa devresi oluşur ve sigortalar atar",
+        "Motor yıldız çalışmaya geçer",
+        "Hiçbir şey olmaz"
+      ],
+      "correctIndex": 1,
+      "explanation": "Geri kontaktörü iki fazın yerini değiştirdiği için aynı anda çekmeleri fazları doğrudan kısa devre yapar."
+    },
+    {
+      "question": "Etiketinde 400 V / 690 V (Δ / Y) yazan bir motor 400 V şebekede sürekli tam güçte çalıştırılacaksa klemens bağlantısı nasıl olmalıdır?",
+      "options": [
+        "Yıldız (Y)",
+        "Üçgen (Δ)",
+        "Tek fazlı",
+        "Seri"
+      ],
+      "correctIndex": 1,
+      "explanation": "Küçük gerilim değeri (400 V) üçgen bağlantının faz-faz sargı gerilimini ifade eder; 400 V şebekede üçgen bağlanır."
+    },
+    {
+      "question": "3 farklı noktadan başlatılıp 3 farklı noktadan durdurulacak bir motor kumanda devresinde buton bağlantıları nasıl olmalıdır?",
+      "options": [
+        "Start'lar seri, Stop'lar paralel",
+        "Start'lar paralel, Stop'lar seri",
+        "Hepsi paralel",
+        "Hepsi seri"
+      ],
+      "correctIndex": 1,
+      "explanation": "Start butonları paralel (herhangi biri başlatır), Stop butonları seri (herhangi biri durdurur) bağlanır."
+    },
+    {
+      "question": "50 Hz şebekede çalışan 6 kutuplu bir asenkron motorun senkron hızı kaç d/dk'dır?",
+      "options": [
+        "750 d/dk",
+        "1000 d/dk",
+        "1500 d/dk",
+        "3000 d/dk"
+      ],
+      "correctIndex": 1,
+      "explanation": "n_s = (120 · 50) / 6 = 1000 d/dk."
+    },
+    {
+      "question": "Termik aşırı akım rölesi attıktan sonra motorun tekrar çalıştırılabilmesi için ne yapılmalıdır?",
+      "options": [
+        "Motor soğuduktan sonra termik rölenin Reset butonuna basılmalıdır",
+        "97-98 uçları kısa devre edilmelidir",
+        "Güç kabloları terslenmelidir",
+        "Kontaktör değiştirilmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bimetal soğuduğunda termik röle manuel (veya seçiliyse otomatik) reset ile tekrar kurulur; elbette aşırı akım nedeni de giderilmelidir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir fazlı/üç fazlı kumanda panosunda mühürlemeli Start-Stop devresi kurulum adımlarını sıraya diziniz.",
+      "items": [
+        "Kumanda sigortası ve termik röle 95-96 NC kontağını seri bağlamak",
+        "Stop butonunu (1-2 NC) seri olarak termik çıkışına bağlamak",
+        "Start butonunu (3-4 NO) ve paralelinde K1 kontaktörü 13-14 NO mühürleme kontağını bağlamak",
+        "Çıkışı K1 bobini A1 ucuna, A2 ucunu nötre bağlayıp güç devresini test etmek"
+      ],
+      "explanation": "Kumanda şemasında soldan sağa/yukarıdan aşağı sigorta, termik, stop, start+mühürleme ve bobin sırası izlenir."
+    },
+    {
+      "prompt": "İleri-geri devrede butonsal ve elektriksel kilitlemeyle yön değiştirme akışını sıraya koyunuz.",
+      "items": [
+        "İleri (K1) çalışırken Geri butonuna basılması",
+        "Çift kontaklı Geri butonunun NC kontağının K1 bobin devresini açması",
+        "K1 kontaktörünün bırakıp K1 (21-22) NC kilitleme kontağını kapatması",
+        "Geri kontaktörü (K2) bobininin enerjilenip motoru ters yönde döndürmesi"
+      ],
+      "explanation": "Butonsal kilitleme önce aktif kontaktörü düşürür, onun NC kontağı kapanınca karşı kontaktör güvenle çeker."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Start'tan El Çekince Duran Motor",
+      "scenario": "Öğrenci atölyede sürekli çalıştırma devresini kurup enerji veriyor. Start butonuna basılı tuttuğunda motor normal dönüyor, ancak parmağını Start butonundan çektiği anda kontaktör bırakıp motor duruyor.",
+      "question": "Devredeki hata aşağıdakilerden hangisidir?",
+      "options": [
+        "Termik röle 95-96 kontağı açıktır",
+        "Kontaktörün 13-14 numaralı yardımcı açık kontağı Start butonuna paralel bağlanmamıştır (veya ucu gevşektir)",
+        "Stop butonu yerine Start butonu takılmıştır",
+        "Güç devresinde iki faz ters bağlanmıştır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Butona basılıyken çalışıp bırakınca durması mühürleme kolunun eksik veya temassız olmasından kaynaklanır."
+    },
+    {
+      "title": "Sınavda Yanan 230/400 V Motor",
+      "scenario": "Etiketinde '230 V Δ / 400 V Y' yazılı üç fazlı motor, 400 V üç fazlı şebekeye klemensinden dikey köprülerle Üçgen (Δ) bağlanarak çalıştırılıyor ve birkaç dakika içinde sargıları aşırı ısınıp duman çıkarıyor.",
+      "question": "Bu arızanın temel sebebi nedir?",
+      "options": [
+        "Yıldız bağlanması gereken motor 400 V şebekede üçgen bağlandığı için her sargıya 230 V yerine 400 V uygulanmıştır",
+        "Klemens vidaları çok sıkılmıştır",
+        "Motor soğutma pervanesi ters dönmüştür",
+        "Kumanda sigortası 6 A seçilmiştir"
+      ],
+      "correctIndex": 0,
+      "explanation": "400 V şebekede 230/400 V etiketli motor mutlaka Yıldız (Y) bağlanmalıdır ki sargı başına 230 V düşsün."
+    }
+  ]
+}

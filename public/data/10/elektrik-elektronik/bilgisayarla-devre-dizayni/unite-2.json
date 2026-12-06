@@ -1,0 +1,444 @@
+{
+  "id": "10-elektrik-elektronik-bilgisayarla-devre-dizayni-u2",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Bilgisayarla Devre Dizaynı",
+  "subjectSlug": "bilgisayarla-devre-dizayni",
+  "unitNumber": 2,
+  "title": "Bilgisayarla Baskı Devre Çizimi",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Bilgisayarla Devre Dizaynı 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/BİLGİSAYARLA DEVRE DİZAYNI-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "183-258",
+    "chapter": "2. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Baskı Devre (PCB Layout) Yazılımı Arayüzü, Menüleri ve Araç Çubukları",
+      "coreIdea": "PCB Layout yazılımı tek veya çok katmanlı baskı devre tasarımını, kılıf yerleşimini, DRC kural denetimini, 3D görüntülemeyi ve üretim dosyalarının oluşturulmasını sağlayan uzman tasarım ortamıdır.",
+      "detailedExplanation": "PCB (Printed Circuit Board) Layout yazılımı, simülasyon ortamında çizilen şemaların ya da manuel tasarımların tek veya çok katmanlı baskı devre kartlarına dönüştürüldüğü programdır. Karmaşık devrelerin kompakt yerleşimini, akım değerine göre yol (trace) kalınlıklarının ayarlanmasını ve tasarım kurallarının otomatik denetimini sağlar. Siyah arka planlı tasarım alanı çevresinde Mesaj Bilgi Kutusu (hata yoksa 'No DRC Errors', netlist yoksa 'No Netlist'), koordinat alanı (x, y), ön görünüş penceresi ve malzeme kutusu (P: kütüphane, C: oluştur, L: kütüphane yöneticisi) yer alır.\n\nBaşlıca menüler ve kritik komutlar:\n- File Menüsü: Proje açma/kaydetme, Board Information (kart/eleman özeti), Import Project Clip / Export Project Clip (önceden yapılmış bir çalışmanın bir kısmını veya tamamını ekleme/kaydetme).\n- Output Menüsü: Print Layout (yazdırma), Mark Output Area, Export Graphics (BMP/PDF/DXF), Pre-Production Check, Generate Gerber/Excellon Files (CADCAM), Generate Pick and Place (*.PKP) ve 3D M-CAD çıktıları.\n- Edit Menüsü: Align Objects, Replicate, Tidy Layout (kullanılmayan elemanları listeden siler), Mitre All Tracks on Layout (90° köşeleri 45° eğimli yapar), Converts Vias.\n- View Menüsü: Redraw Display (ekranı yeniler), Toggle Board Flip (ayna görüntüsü), Toggle Metric/Imperial (mm veya thou; 1 inç = 2,54 cm = 1000 th), Toggle False Origin (0,0 orijin atama), Toggle Polar Co-ordinates, Toggle X-Cursor (imleç görünümü), Center At Cursor, Zoom To Area / Zoom Out.\n- Tools & Technology Menüleri: Trace Angle Lock (45°/90°), Auto-Placer, Auto-Router, Power Plane Generator (bakır dolgu), Connectivity Report, Design Rule Manager (yol-pad boşluk kuralları ve katman sayısı), Set Grid Snaps (ızgara mesafesi), Set Layer Stackup ve Set Board Properties.",
+      "bulletPoints": [
+        "Mesaj bilgi kutusu tasarım hatasızsa 'No DRC Errors', netlist aktarılmamışsa 'No Netlist' uyarısı gösterir.",
+        "Toggle Metric / Imperial ölçüm birimini mm ile thou (th) arasında değiştirir: 1 inç = 2,54 cm = 1000 th.",
+        "Import Project Clip önceki bir tasarımın bir kısmını/tamamını ekler; Output menüsü baskı ve Gerber/grafik çıktılarını yönetir.",
+        "Technology -> Set Grid Snaps ızgara ayarlarını, Design Rule Manager ise pad-yol mesafeleri ile katman sayısını belirler.",
+        "Track Mode yol çizer, Via Mode katlar arası geçiş deliği koyar, Ratsnest Mode net bağlantılarını listeler, Dimension Mode mesafe ölçer."
+      ],
+      "examTip": "Sınav eşleştirmelerini ezberle: Redraw Display (ekran yenile), Zoom To Area (alanı büyüt), Track Mode (yol oluştur), Ratsnest Mode (net listele), Dimension Mode (mesafe ölç), Make Package (yeni PCB kılıfı)!",
+      "commonMistakes": [
+        "Toggle X-Cursor komutunu koordinat atama sanmak (Toggle X-Cursor imlecin görünüm şeklini değiştirir; 0,0 orijin atayan Toggle False Origin'dir).",
+        "Izgara ayarlarını Set Layer Stackup menüsünde aramak (ızgara ayarları Technology -> Set Grid Snaps menüsündedir)."
+      ],
+      "realWorldExample": "Bir öğrenci PCB tasarımında tüm 90° köşeli yolları tek seferde 45°'ye çevirmek için Edit -> Mitre All Tracks on Layout komutunu kullanır ve tasarım bitiminde alt bilgi kutusunda 'No DRC Errors' mesajını doğrular.",
+      "textDiagram": "  PCB LAYOUT TEMEL MENÜ VE ARAÇ ÇUBUĞU HARİTASI\n  +------------+--------------------------------------------------------+\n  | Menü/Mod   | Kritik Komutlar                                        |\n  +------------+--------------------------------------------------------+\n  | Output     | Print Layout, Export Graphics, Generate Gerber/Excellon|\n  | View       | Toggle Board Flip, Metric/Imperial, False Origin, Zoom |\n  | Library    | Pick Parts (P), Make Package, Decompose Tagged Objects |\n  | Tools      | Auto-Placer, Auto-Router, Power Plane Generator        |\n  | Technology | Design Rule Manager, Set Grid Snaps, Set Layer Stackup |\n  +------------+--------------------------------------------------------+"
+    },
+    {
+      "heading": "PCB Kütüphanesi, Pad-Via Türleri ve Yeni PCB Kılıfı (Package) Oluşturma",
+      "coreIdea": "PCB kütüphanesinde bulunmayan kılıflar Library Manager üzerinden yönetilir ve mevcut bir kılıfı Decompose Tagged Objects ile düzenleyerek ya da Top Silk + Through-Hole/SMT Pad + Make Package adımlarıyla sıfırdan oluşturulur.",
+      "detailedExplanation": "PCB Layout ortamında Package Mode -> P tuşuyla açılan Pick Packages penceresinde eleman kılıfları İngilizce anahtar kelimelerle (Keywords), kategori ve tipe göre aranır. Library Manager (L tuşu) üzerinden kaynak (Source) ve hedef (Destination) kütüphaneler arasında kopyalama, taşıma, ad değiştirme, silme ve karşılaştırma (Difference) işlemleri yapılır. Pad Placement araç çubuğu delik içi montaj için Round Through-Hole, Square Through-Hole, DIL Pad, Edge Connector ve yüzey montajı için Circular/Rectangular/Polygonal SMT pad tiplerini sunar.\n\nYeni bir PCB kılıfı oluşturmanın iki yolu vardır:\n1) Mevcut Kılıfı Değiştirerek (ör. DIL12'den DIL10 üretme): DIL12 kılıfı alana alınır ve Library -> Decompose Tagged Objects ile bileşenlerine ayrılır. Fazla 6 ve 7 numaralı pinler silinir, gövde çizgileri kısaltılır, üst sıra pin numaraları Edit Properties üzerinden 6-7-8-9-10 olarak güncellenir, metin DIL10 yapılır ve blok seçilip Make Package ile kaydedilir.\n2) Sıfırdan Yeni Kılıf Oluşturma (ör. 14 pinli 741 op-amp için DIL14-741): Çizim katmanı Top Silk (üst baskı çizgisi) seçilir. 2D Graphics Line Mode ve Arc Mode ile entegre gövdesi (20×8 mm ve yön çentiği yayı) çizilir. 1 numaralı pin kolay ayırt edilmesi için Square Through-Hole Pad (ör. S-60-25), diğer 13 pin ise Circle Through-Hole Pad (C-60-30) olarak koordinat hassasiyetiyle yerleştirilip Move to ile hizalanır ve 1'den 14'e numaralandırılır. 2D Graphics Text Mode ile uA741 yazısı eklenir; tümü bloklanıp sağ tık -> Make Package penceresinde ad (DIL14-741), kategori (Integrated Circuit), tip (Through Hole) ve kütüphane (USERPKG) girilerek kaydedilir.",
+      "bulletPoints": [
+        "Kılıf gövde dış hatları Top Silk katmanında çizilir; 1 numaralı pin genellikle kare pad (Square Through-Hole), diğerleri daire pad konur.",
+        "Mevcut PCB kılıfını parçalamak için 'Decompose Tagged Objects', yeni kılıfı kütüphaneye kaydetmek için 'Make Package' kullanılır.",
+        "Pad türleri Through-Hole (delik içi: Round, Square, DIL) ve SMT (yüzey montajı: Circular, Rectangular, Polygonal) olarak ayrılır.",
+        "Library Manager (L) kütüphaneler arası kopyalama, taşıma, silme ve iki kılıfı karşılaştırma (Difference) imkânı verir.",
+        "Yeni oluşturulan kullanıcı kılıfları genellikle USERPKG kütüphanesine kaydedilir."
+      ],
+      "examTip": "1 numaralı entegre pini neden kare pad (Square Pad) ile çizilir? Montaj ve lehimleme sırasında entegrenin yönünü ve 1. bacağını hata yapmadan hemen ayırt edebilmek için!",
+      "commonMistakes": [
+        "Yeni kılıfın dış çerçeve çizgilerini Top Silk yerine Bottom Copper (bakır) katmanında çizip tüm pinleri birbirine kısa devre etmek.",
+        "Mevcut DIL12 kılıfından pin sildikten sonra kalan üst sıra pin numaralarını sırasıyla (6..10) güncellemeden Make Package yapmak."
+      ],
+      "realWorldExample": "16 pinli 4051 entegresini kütüphaneye 'DIL16-4051' adıyla ekleyen öğrenci Top Silk katmanında 19×6 mm dikdörtgen ve yön çentiği çizer, 1. pini kare pad diğer 15 pini dairesel pad olarak hizalar ve USERPKG'ye kaydeder.",
+      "textDiagram": "  YENİ PCB KILIFI (DIL14-741) TASARIM KATMANLARI\n    (14) (13) (12) (11) (10) (9)  (8)   <-- Circle Through-Hole Pads\n   +-----------------------------------+  <-- Top Silk (Gövde Çizgisi)\n   )            uA741                  |  <-- Yön Çentiği (Arc Mode)\n   +-----------------------------------+  \n    [1]  (2)  (3)  (4)  (5)  (6)  (7)   <-- [1] Square Pad, diğerleri Circle"
+    },
+    {
+      "heading": "PCB Tasarım Kriterleri, Netlist, Otomatik Çizim (Auto-Placer/Router) ve SMD",
+      "coreIdea": "Şemadan PCB Layout'a aktarım öncesi tüm elemanların PCB kılıfları tanımlanmalıdır; Board Edge ile kart sınırı çizilir, Design Rule Manager ile katman/yol kalınlığı ayarlanır ve Auto-Placer + Auto-Router ile otomatik yerleşim ve yol çizimi yapılır.",
+      "detailedExplanation": "Başarılı ve güvenilir bir PCB üretimi için tasarım öncesi katman sayısı, yol (track) kalınlığı ve boşlukları, via/delik çapı, termal yerleşim ve yüksek frekans kuralları belirlenmelidir. Temel mühendislik kriterleri: Giriş-çıkış soketleri kart kenarına yerleştirilmeli; ısı üreten elemanlar aynı bölgede toplanmamalı ve soğutucu boşluğu bırakılmalı; pin bağlantılarında ısıl/mekanik stresi azaltan termal rölyef pad ve via-yol geçişinde teardrop kullanılmalı; via-via pad oranı genellikle 1,8:1 seçilmeli; yüksek frekanslı yollar kısa tutulmalı, T bağlantısı yapılmamalı ve 90° yerine 45° dönüş (chamfer) uygulanmalı; ERC ve DRC sürekli denetlenmelidir.\n\nPCB çizimi üç yöntemle yapılabilir: (1) Serbest (manuel) çizim, (2) Netlist/Ratsnest destekli çizim ve (3) Simülasyondan Otomatik Aktarım. Otomatik çizimde izlenen adımlar şunlardır:\n1) Şema Schematic Capture'da çizilir ve PCB kılıfı eksik elemanlar (ör. potansiyometre için PRE-SQ1 gibi) Edit Properties -> PCB Package üzerinden tanımlanır (kılıfsız elemanlar PCB Layout'ta görünmez!).\n2) PCB Layout sekmesine geçilir; 2D Graphics Box Mode ile Board Edge katmanında kartın dış sınırı (dikdörtgen) çizilir.\n3) Tools -> Auto-Placer ile elemanlar kart içine otomatik yerleştirilir (gerekirse elle optimize edilir ve döndürülür).\n4) Technology -> Design Rule Manager -> Net Classes sekmesinden yol kalınlığı (ör. T40, güç yolları T100) ve tek katmanlı kart için Pair 1 = Bottom Copper seçilir.\n5) Tools -> Auto-Router -> Begin Routing ile yollar otomatik çizdirilir (tek katman hedeflenirken kırmızı üst katman yolu oluşursa elle Bottom Copper'a düzeltilir). Boş alanlar istenirse Tools -> Power Plane Generator ile bakır dolgu (toprak/şase alanı) ile kaplanır.\n\nSMD (Yüzey Montajı) tasarımlarında elemanlar doğrudan yüzeye lehimlenir, çok daha küçük kartlar (ör. 20×35 mm) elde edilir ve atlama teli (jumper) yerine 0R (0 Ω) SMD direnç kullanılır. Çift yüzlü PCB'de hem Top Copper hem Bottom Copper kullanılır ve katmanlar arası geçiş Via ile sağlanır.",
+      "bulletPoints": [
+        "Simülasyondan PCB Layout'a geçmeden önce tüm elemanların PCB Package (kılıf) tanımları eksiksiz olmalıdır.",
+        "Kart dış sınırları mutlaka 'Board Edge' katmanında 2D Graphics Box Mode ile çizilir.",
+        "Tek katmanlı delikli kartta Design Rule Manager -> Net Classes -> Pair 1 katmanı 'Bottom Copper' seçilir.",
+        "Auto-Placer elemanları yerleştirir, Auto-Router yolları çizer, Power Plane Generator ise boş alanları bakırla kaplar.",
+        "SMD PCB tasarımında jumper (atlama teli) kullanılmaz; zorunlu geçişlerde 0R (sıfır ohm) direnç kullanılır."
+      ],
+      "examTip": "İki altın kural: (1) Board Edge çizilmeden Auto-Placer çalışmaz! (2) SMD PCB'de jumper yerine 0R direnç kullanılır!",
+      "commonMistakes": [
+        "Simülasyon şemasındaki potansiyometre veya butonun PCB kılıfını tanımlamadan PCB Layout'a geçip elemanın listede görünmediğini fark etmemek.",
+        "Design Rule Manager'da katman ayarını yapmadan Auto-Router çalıştırıp tek yüzlü plaket için yanlışlıkla çift yüzlü (kırmızı+mavi) yollar ürettirmek."
+      ],
+      "realWorldExample": "XL4015 5 A güç kaynağı PCB uygulamasında 35×50 mm tek taraflı Bottom Copper kartta yüksek akım taşıyan güç yolları T100, diğer sinyal yolları T40 kalınlığında çizilip boş alanlar Power Plane Generator ile bakır kaplanır.",
+      "textDiagram": "  OTOMATİK PCB TASARIM AKIŞI (SCHEMATIC -> PCB LAYOUT)\n  [Şema + PCB Kılıf Kontrol] -> [PCB Layout] -> [Board Edge Sınırı Çiz]\n                                                        |\n  [Power Plane / 3D İncele] <-- [Auto-Router] <-- [Design Rule Manager (Bottom Copper)] <-- [Auto-Placer]"
+    },
+    {
+      "heading": "3D Modelleme, Yazdırma (Print Layout) ve Grafik Çıktı Ayarları",
+      "coreIdea": "3D Visualizer tasarlanan kartı her açıdan üç boyutlu denetler; Output -> Print Layout ve Export Graphics menüleri ile katman bazlı (Bottom Copper, Top Silk, Drill Plot) ölçekli ve ayna görüntülü (Reflection) çıktılar alınır.",
+      "detailedExplanation": "PCB çizimi tamamlandığında fiziksel üretime geçmeden önce tasarımın montaj ve mekanik uyumluluğunu görmek için 3D Visualizer modülü kullanılır. 3D Visualizer ekranında Navigate (fare ile döndürme), Zoom In/Out, Flip the Board (alt bakır katmanı görme), Top/Front/Left/Back/Right View (6 yönlü görünüm), Height Bounds (sanal kutu sınırları) ve Show Components (elemanları gizleyip çıplak kartı inceleme) araçları bulunur.\n\nBaskı devreyi kâğıda veya PDF/BMP dosyasına aktarmak için Output -> Print Layout veya Output -> Export Graphics kullanılır. Print Layout penceresinde yazdırılacak katmanlar amaca göre seçilir:\n- Bottom Copper: Yalnızca alt bakır yollar (tek yüzlü delikli kartlarda asıl bakır deseni).\n- Top Copper: Yalnızca üst bakır yollar (çift yüzlü veya üst yüz SMD kartlarda).\n- Top Silk / Bottom Silk: Eleman yerleşim sembolleri ve isim yazıları (Board Edge ile birlikte basılır).\n- Top Resist / Bottom Resist: Lehim maskesi (pad bölgeleri).\n- Board Edge: Plaketin dış kesim sınırı.\n- Scale (ölçek): Gerçek boyutlu PCB baskısı için %100 (1:1) bırakılır; Rotation (yatay/dikey) ve Reflection (Normal / Mirror ayna görüntüsü) ayarlanır.\n\nExport Graphics penceresindeki dört modun görevleri: Artwork (bütün çizim), Solder Resist (lehim yüzeyindeki padler), SMT Mask (plaket boyutu/maskesi) ve Drill Plot (sadece delik padleri). Çıktı kurallarına göre: Asetat/ütüleme için Bottom Copper çizilmişse Mirror gerekmez; serigrafi ve Pozitif 20 fotoğrafik yönteminde ise çıktıdan önce Mirror (ayna görüntüsü) yapılmalıdır. Sadece pad deliklerini basmak için Drill Plot modunda Drill ve Board Edge işaretlenir.",
+      "bulletPoints": [
+        "3D Visualizer'da Flip the Board alt katmanı, Height Bounds sanal kutuyu, Show Components eleman görünürlüğünü kontrol eder.",
+        "Output -> Print Layout'ta tek yüzlü bakır baskı için Bottom Copper + Board Edge; eleman yerleşimi için Top Silk + Board Edge seçilir.",
+        "Export Graphics modları: Artwork (tüm çizim), Solder Resist (lehim padleri), SMT Mask (plaket boyutu), Drill Plot (tüm pad delikleri).",
+        "Serigrafi ve Pozitif 20 yöntemlerinde baskı öncesi Reflection ayarından Mirror (ayna görüntüsü) seçilir.",
+        "Doğrudan yazdırmadan önce Export Graphics -> Adobe PDF ile ön kontrol yapmak baskı hatalarını önler."
+      ],
+      "examTip": "Ders kitabının değerlendirme sorusundaki Export Graphics modlarını karıştırma: Artwork = Tüm çizim | Solder Resist = Lehim yüzeyindeki padler | Drill Plot = Padlerin tamamı | SMT Mask = Plaket boyutu!",
+      "commonMistakes": [
+        "Print Layout penceresinde Scale (ölçek) değerini %100'den farklı bırakıp entegre bacak aralıklarının (2,54 mm) baskıda tutmamasına yol açmak.",
+        "Bottom Copper baskı alırken Top Silk katmanını da açık bırakıp yazıların bakır yollara karışıp kısa devre yapmasına sebep olmak."
+      ],
+      "realWorldExample": "Bir öğrenci ütüleme yöntemiyle tek yüzlü kart basmak için Print Layout'ta sadece Bottom Copper ve Board Edge kutularını işaretler, ölçeği %100 kontrol eder ve önce PDF'ye dışa aktararak yolları inceler.",
+      "textDiagram": "  PRINT LAYOUT KATMAN SEÇİM REHBERİ\n  +-------------------------+-------------------------------------------+\n  | Amaç                    | İşaretlenecek Katmanlar / Mod             |\n  +-------------------------+-------------------------------------------+\n  | Alt Bakır Yollar (Tek)  | Bottom Copper + Board Edge (Scale %100)   |\n  | Eleman Yerleşim Baskısı | Top Silk + Board Edge                     |\n  | Sadece Pad Delikleri    | Mode: Drill Plot -> Drill + Board Edge    |\n  | Çift Yüzlü Üst Bakır    | Top Copper + Board Edge                   |\n  +-------------------------+-------------------------------------------+"
+    },
+    {
+      "heading": "Gerber (CADCAM) Dosyaları ve CNC ile Baskı Devre Kartı Üretimi",
+      "coreIdea": "Profesyonel fabrika ve CNC PCB üretiminde tüm yol, pad ve delik koordinatları vektörel Gerber/Excellon dosyalarına veya CAM yazılımında G-kodlarına dönüştürülerek sırasıyla yol kazıma, delik delme ve dış hat kesimi yapılır.",
+      "detailedExplanation": "Tasarlanan baskı devre kartının asit banyosu kullanılmadan CNC freze tezgâhında işlenmesi veya profesyonel PCB fabrikalarına gönderilmesi için standart üretim dosyaları oluşturulur. Output -> Generate Gerber / Excellon Files komutuyla üretilen Gerber (CADCAM) dosyaları, karttaki her bir çizginin, padin ve hareket modunun X-Y koordinatlarını vektörel olarak içeren metin tabanlı üretim dosyalarıdır. Bu dosyalar Gerber Viewer modülünde kontrol edilebilir. CAM yazılımları bu Gerber dosyalarından (veya Export Graphics -> Bitmap çıktısı üzerinden Bitmap to Vector dönüşümüyle) CNC makinesinin okuyacağı G-kodlarını (G-code) üretir.\n\nKitabın 2.5.3 bölümündeki CAM / CNC PCB üretim iş akışı üç ayrı takım yolu (Toolpath) aşamasından oluşur:\n1) Bakır Yolların Kazınması: PCB tasarımı CAM programına aktarılır, vektöre çevrilir (Create Vectors), Toolpath -> New 2D Toolpath -> Profile seçilir. Profiling Tool kısmından uygun ince kazıma çakısı, ilerleme hızı, dalma derinliği ve güvenli kalkış yüksekliği ayarlanır. Malzeme kalınlığı ve yüzey sıfırlaması tanımlanır. Calculate Now ile hata kontrolü ve Simulation All Toolpaths ile sanal kesim simülasyonu yapıldıktan sonra Save Toolpath As ile kazıma G-kodları kaydedilir.\n2) Deliklerin (VIA / Pad) Delinmesi: 2D görünümde yalnızca iç delikler seçilir, delme takımı ve derinlik parametreleri belirlenir, Calculate Now ve Save Toolpath As ile delme G-kodları üretilir.\n3) Kart Dış Hatlarının Kesilmesi: Kartın dış çerçeve (ana hat) vektörü seçilir, daha kalın kesme ucuyla örneğin 3 mm derinlik 3 kademede (katmanda) kesilecek şekilde ayarlanıp dış kesim G-kodu üretilir ve CNC'de bakır plaket işlenir.",
+      "bulletPoints": [
+        "Gerber (CADCAM) dosyası PCB'deki her yol, kalınlık ve hareketin X-Y koordinatlarını vektörel olarak içerir.",
+        "CNC tezgâhı PCB'yi işlemek için CAM yazılımları tarafından üretilen G-kodlarını (G-code) çalıştırır.",
+        "CNC üretim aşamaları üç ayrı G-kod dosyasıyla yürütülür: (1) Bakır yol kazıma, (2) Pad/via delme, (3) Kart dış hat kesimi.",
+        "G-kodları CNC'ye gönderilmeden önce 'Calculate Now' ile hata kontrolü ve 'Simulation All Toolpaths' ile sanal simülasyon yapılır.",
+        "Kart dış kesiminde freze ucunu kırmamak için toplam kesim derinliği (ör. 3 mm) tek seferde değil kademeli (ör. 3 katmanda) işlenir."
+      ],
+      "examTip": "CNC üretim zincirini sırasıyla bil: PCB Tasarımı -> Gerber / BMP Çıktı -> CAM (Vektör + Takım/Malzeme Ayarı + Simülasyon) -> G-Kodları (Kazıma, Delme, Kesme) -> CNC Tezgâhı!",
+      "commonMistakes": [
+        "Gerber dosyasının doğrudan CNC motorlarını süren G-kodu olduğunu sanmak (Gerber koordinat tanımıdır; CAM yazılımıyla G-koduna dönüştürülür).",
+        "CAM yazılımında Simulation All Toolpaths kontrolünü yapmadan G-kodunu doğrudan CNC makinesine yüklemek (uç kırılması veya hatalı kazıma riski)."
+      ],
+      "realWorldExample": "Uygulama Sınavı 2.1'deki 741 karşılaştırıcı devresi Schematic Capture'da test edilip PCB Layout'ta çizildikten sonra Gerber/CAM üzerinden yol kazıma, delik delme ve dış çerçeve kesme G-kodları oluşturularak CNC'de asitsiz olarak üretilir.",
+      "textDiagram": "  CNC İLE PCB ÜRETİM ZİNCİRİ\n  [PCB Layout] -> [Gerber / Export BMP] -> [CAM: Vektör & Takım Ayarı]\n                                                    |\n  [CNC Tezgâhı] <-- [1.Kazıma / 2.Delme / 3.Kesme G-Kod] <-- [Simülasyon & Calculate]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "PCB Layout",
+      "definition": "Elektronik devrelerin tek veya çok katmanlı baskı devre kartlarının tasarlandığı, kılıf yerleşimi ve yol çiziminin yapıldığı yazılım modülü.",
+      "note": "Schematic Capture'dan netlist ile otomatik veri alabilir."
+    },
+    {
+      "term": "DRC (Design Rule Check)",
+      "definition": "Baskı devre tasarımında yol-yol, yol-pad ve pad-pad mesafeleri gibi üretim kurallarının yazılım tarafından otomatik denetlenmesi.",
+      "note": "Hatasız çizimde bilgi kutusunda 'No DRC Errors' yazar."
+    },
+    {
+      "term": "Ratsnest ve Netlist",
+      "definition": "Netlist eleman pinleri arasındaki elektriksel bağlantı listesi; Ratsnest ise henüz bakır yola dönüştürülmemiş kılavuz bağlantı çizgileridir.",
+      "note": "Auto-Router bu bağlantıları gerçek bakır yollara (track) çevirir."
+    },
+    {
+      "term": "Via",
+      "definition": "Çift veya çok katmanlı baskı devre kartlarında üst (Top Copper) ve alt (Bottom Copper) bakır yollar arasında elektriksel geçiş sağlayan metalize delik.",
+      "note": "Via-via pad oranı genellikle 1,8:1 tercih edilir."
+    },
+    {
+      "term": "Board Edge",
+      "definition": "Baskı devre plaketinin fiziksel dış boyutlarını ve kesim sınırlarını tanımlayan özel çizim katmanı.",
+      "note": "Auto-Placer'ın çalışabilmesi için öncelikle çizilmelidir."
+    },
+    {
+      "term": "Top Silk",
+      "definition": "Baskı devre kartının üst yüzeyinde elemanların dış gövde sembollerinin, yön işaretlerinin ve isim-değer yazılarının yer aldığı katman.",
+      "note": "Yeni PCB kılıfı gövdeleri bu katmanda çizilir."
+    },
+    {
+      "term": "Power Plane Generator",
+      "definition": "Baskı devre kartındaki boş alanları seçilen katmanda (genellikle GND veya besleme) bakır dolgu ile kaplayan araç.",
+      "note": "Asit tüketimini azaltır ve elektromanyetik ekranlama sağlar."
+    },
+    {
+      "term": "Gerber (CADCAM) Dosyası",
+      "definition": "Baskı devre kartındaki tüm bakır yol, pad, katman ve deliklerin X-Y vektörel koordinatlarını içeren standart üretim dosyası.",
+      "note": "CNC üretimi için CAM yazılımlarında G-koduna dönüştürülür."
+    },
+    {
+      "term": "0R Direnç (SMD Atlama)",
+      "definition": "Yüzey montajlı (SMD) tek taraflı PCB tasarımlarında bakır yolların üzerinden atlamak için kablo jumper yerine kullanılan sıfır ohm değerindeki SMD direnç.",
+      "note": "Otomatik dizgi makineleriyle uyumludur."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "PCB Layout yazılımında Toggle Metric / Imperial komutu hangi iki birim arasında geçiş yapar ve dönüşüm oranı nedir?",
+      "back": "Milimetre (mm) ile thou (th) arasında geçiş yapar: 1 inç (in) = 2,54 cm = 1000 th.",
+      "hint": "1 inç = 1000 th.",
+      "tag": "Ölçü Birimi"
+    },
+    {
+      "front": "Edit -> Mitre All Tracks on Layout ve Tools -> Power Plane Generator komutlarının görevleri nelerdir?",
+      "back": "Mitre All Tracks on Layout tüm 90° yol dönüşlerini eğimli (45°) hâle getirir; Power Plane Generator ise karttaki boş alanları bakır (POWER/GND) ile kaplar.",
+      "hint": "Köşe pah kırma ve bakır dolgu.",
+      "tag": "Menüler"
+    },
+    {
+      "front": "Sıfırdan yeni bir entegre kılıfı (ör. DIL14-741) oluştururken gövde hangi katmanda çizilir ve 1. pin nasıl ayırt edilir?",
+      "back": "Gövde çizgileri Top Silk katmanında çizilir; 1 numaralı pin kolay ayırt edilmesi için Square Through-Hole Pad (kare pad), diğer pinler Circle Through-Hole Pad (daire pad) olarak yerleştirilir.",
+      "hint": "Top Silk + Kare 1. pin.",
+      "tag": "Kılıf Oluşturma"
+    },
+    {
+      "front": "Tek yüzlü (tek katmanlı) otomatik PCB çizimi yapmak için Design Rule Manager'da hangi ayar yapılmalıdır?",
+      "back": "Technology -> Design Rule Manager -> Net Classes sekmesinde Pair 1 (katman) bölümünden 'Bottom Copper' ve uygun yol kalınlığı (ör. T40) seçilir.",
+      "hint": "Alt bakır katmanı: Bottom Copper.",
+      "tag": "Otomatik Çizim"
+    },
+    {
+      "front": "Export Graphics penceresindeki Artwork, Solder Resist, SMT Mask ve Drill Plot modlarının işlevleri nelerdir?",
+      "back": "Artwork: Çizimin tamamını | Solder Resist: Lehim yüzeyindeki padleri | SMT Mask: Plaket boyutunu | Drill Plot: Pad deliklerinin tamamını seçer.",
+      "hint": "Kitabın değerlendirme sorusu!",
+      "tag": "Çıktı Modları"
+    },
+    {
+      "front": "3D Visualizer araç çubuğundaki Flip the Board, Height Bounds ve Show Components komutları ne işe yarar?",
+      "back": "Flip the Board alt katmanı gösterir, Height Bounds devreyi sanal bir kutu içine yerleştirir, Show Components ise elemanları gizleyip gösterir.",
+      "hint": "3 boyutlu inceleme araçları.",
+      "tag": "3D Modelleme"
+    },
+    {
+      "front": "CNC ile baskı devre üretimi için CAM yazılımında hangi üç ayrı G-kod grubu oluşturulur?",
+      "back": "1) Bakır yolların kazınması (Profile), 2) Pad/via deliklerinin delinmesi, 3) Kart dış sınırının kademeli (ör. 3 mm'yi 3 katmanda) kesilmesi.",
+      "hint": "Kazıma, delme ve dış kesim.",
+      "tag": "CNC & Gerber"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Simülasyon yazılımında PCB kılıfı (PCB Package) tanımlanmamış elemanlar PCB Layout ortamına geçildiğinde kütüphanede otomatik olarak çizili gelir.",
+      "isTrue": false,
+      "explanation": "PCB kılıfı tanımlanmamış elemanlar PCB Layout'ta görünmez; öncelikle Schematic Capture'da Edit Properties -> PCB Package üzerinden kılıf atanmalıdır."
+    },
+    {
+      "statement": "PCB Layout tasarım alanında ızgara (grid) aralıklarını değiştirmek için Technology menüsündeki Set Grid Snaps seçeneği kullanılır.",
+      "isTrue": true,
+      "explanation": "Set Grid Snaps menüsü her kısayol tuşuna (ör. F2 için 5 th) özel ızgara adımı atanmasını sağlar."
+    },
+    {
+      "statement": "Yüzey montajlı (SMD) tek taraflı baskı devre tasarımlarında yollar kesiştiğinde atlama teli (jumper) yerine 0R (0 Ω) direnç kullanılır.",
+      "isTrue": true,
+      "explanation": "SMD kartlarda tel jumper yerine otomatik dizgiye uygun 0R SMD direnç ile yol üzerinden geçiş sağlanır."
+    },
+    {
+      "statement": "Baskı devre tasarımında yüksek frekanslı sinyal yolları mümkün olduğunca uzun çizilmeli ve T şeklinde dallandırılmalıdır.",
+      "isTrue": false,
+      "explanation": "Yüksek frekanslı yollar kısa tutulmalı, T şeklinde yol çıkarılmamalı (gürültü oluşturur) ve 90° yerine 45° (chamfer) dönüş yapılmalıdır."
+    },
+    {
+      "statement": "Önceden yapılmış bir baskı devre çalışmasının bir bölümünü veya tamamını mevcut çalışma alanına eklemek için File -> Import Project Clip komutu kullanılır.",
+      "isTrue": true,
+      "explanation": "Export Project Clip çalışmanın bir bölümünü/tamamını kaydeder; Import Project Clip ise bunu başka bir projeye ekler."
+    },
+    {
+      "statement": "Gerber dosyaları PCB üzerindeki tüm yol ve padlerin X-Y koordinatlarını vektörel olarak barındırır ve CNC işleme için G-koduna dönüştürülür.",
+      "isTrue": true,
+      "explanation": "Generate Gerber/Excellon Files komutuyla üretilen vektörel koordinatlar CAM yazılımlarıyla CNC G-koduna çevrilir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "PCB Layout yazılımında baskı devre şemasının çıktısını almak, grafik olarak dışa aktarmak ve Gerber dosyalarını üretmek için ____ menüsü kullanılır.",
+      "answer": "Output",
+      "acceptableAnswers": ["Output", "output"],
+      "hint": "İngilizce 'çıktı' anlamına gelen üst menü.",
+      "explanation": "Print Layout, Export Graphics ve Generate Gerber/Excellon Files komutlarının tamamı Output menüsü altındadır."
+    },
+    {
+      "prompt": "Otomatik eleman yerleşimi (Auto-Placer) çalıştırılmadan önce baskı devre plaketinin dış sınır dikdörtgeni ____ katmanında çizilmelidir.",
+      "answer": "Board Edge",
+      "acceptableAnswers": ["Board Edge", "board edge"],
+      "hint": "Kart kenarı anlamına gelen sarı renkli sınır katmanı.",
+      "explanation": "2D Graphics Box Mode ile Board Edge katmanında çizilen çerçeve kart boyutunu belirler."
+    },
+    {
+      "prompt": "Çift veya çok katmanlı PCB tasarımlarında üst ve alt bakır katmanlar arasında elektriksel geçiş sağlayan deliklere ____ denir.",
+      "answer": "via",
+      "acceptableAnswers": ["via", "Via", "VİA"],
+      "hint": "Via Mode aracıyla yerleştirilen katman geçiş deliği.",
+      "explanation": "Vialar çok katlı kartlarda katmanlar arası sinyal ve güç aktarımı yapar."
+    },
+    {
+      "prompt": "PCB Layout tasarım alanında fare imlecinin görünüm şeklini değiştiren View menüsü komutuna ____ denir.",
+      "answer": "Toggle X-Cursor",
+      "acceptableAnswers": ["Toggle X-Cursor", "toggle x-cursor", "X-Cursor"],
+      "hint": "İmleci çapraz/artı şeklinde değiştiren Toggle komutu.",
+      "explanation": "Toggle X-Cursor fare imlecinin şeklini, Toggle False Origin ise (0,0) referans noktasını ayarlar."
+    },
+    {
+      "prompt": "Tasarlanan baskı devreyi profesyonel üretim veya CNC işleme için vektörel X-Y koordinatları hâlinde saklayan standart dosya türüne ____ dosyası denir.",
+      "answer": "Gerber",
+      "acceptableAnswers": ["Gerber", "gerber", "CADCAM"],
+      "hint": "Output -> Generate ____ / Excellon Files.",
+      "explanation": "Gerber dosyaları PCB çiziminin tüm katman ve koordinat bilgilerini içerir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Redraw Display",
+      "right": "Çizim alanını ve ekran görünümünü yeniler",
+      "hint": "View araç çubuğu"
+    },
+    {
+      "left": "Center At Cursor",
+      "right": "Belirlenen noktayı merkez yapar ve ekranı ortalar",
+      "hint": "Görünüm ortalama"
+    },
+    {
+      "left": "Track Mode",
+      "right": "Tasarım alanında bakır iletken yol (trace) oluşturur",
+      "hint": "Placing & Routing araç çubuğu"
+    },
+    {
+      "left": "Ratsnest Mode",
+      "right": "PCB şemasının net bağlantı çizgilerini ekranda listeler",
+      "hint": "Netlist kılavuz hatları"
+    },
+    {
+      "left": "Dimension Mode",
+      "right": "Tasarım alanında iki nokta arasındaki mesafeyi ölçüp gösterir",
+      "hint": "2D Graphics araç çubuğu"
+    },
+    {
+      "left": "Make Package",
+      "right": "Yeni oluşturulan PCB kılıfını kütüphaneye kaydeder",
+      "hint": "Library menüsü"
+    },
+    {
+      "left": "Power Plane Generator",
+      "right": "Karttaki boş alanları seçilen katmanda bakırla kaplar",
+      "hint": "Tools menüsü bakır dolgu"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Önceden yapılmış bir PCB çalışmasının bir bölümünü veya tamamını mevcut çalışma alanına eklemek için File menüsündeki hangi komut kullanılır?",
+      "options": [
+        "Open Sample Project",
+        "Import Legacy Project",
+        "Import Project Clip",
+        "Export Project Clip"
+      ],
+      "correctIndex": 2,
+      "explanation": "Import Project Clip önceden kaydedilmiş bir çalışma parçasını veya tamamını projeye ekler; Export Project Clip ise dışa kaydeder."
+    },
+    {
+      "question": "PCB Layout yazılımında ızgara (grid) aralıklarının ayarlandığı ve kısayol tuşlarına mesafe atandığı Technology menüsü alt seçeneği hangisidir?",
+      "options": [
+        "Set Layer Stackup",
+        "Set Grid Snaps",
+        "Set Layer Pairs",
+        "Configure Teardropping"
+      ],
+      "correctIndex": 1,
+      "explanation": "Izgara ayarları ve her fonksiyona göre ızgara mesafe atamaları Technology -> Set Grid Snaps menüsünden yapılır."
+    },
+    {
+      "question": "Export Graphics penceresinde bulunan ve Mode alanında yer alan 'SMT Mask' ve 'Drill Plot' seçeneklerinin görevleri sırasıyla nedir?",
+      "options": [
+        "Tüm çizimi seçmek – Sadece yazıları seçmek",
+        "Plaketin boyutunu seçmek – Padlerin tamamını (delikleri) seçmek",
+        "Yalnızca üst bakırı seçmek – Yalnızca alt bakırı seçmek",
+        "3D model üretmek – Netlist silmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Export Graphics modlarında Artwork tüm çizimi, Solder Resist lehim yüzeyindeki padleri, SMT Mask plaket boyutunu ve Drill Plot tüm pad deliklerini seçer."
+    },
+    {
+      "question": "View menüsündeki 'Toggle X-Cursor' komutunun görevi aşağıdakilerden hangisidir?",
+      "options": [
+        "Belirlenen noktaya (0,0) koordinat değerini atar",
+        "Tasarım alanında fare imlecinin görünüm şeklini değiştirir",
+        "Baskı devrenin ayna görüntüsünü alır",
+        "Çalışma alanındaki tüm elemanları otomatik hizalar"
+      ],
+      "correctIndex": 1,
+      "explanation": "Toggle X-Cursor tasarım alanında fare imlecinin şeklini değiştirir; (0,0) orijin atayan Toggle False Origin, ayna görüntüsü alan Toggle Board Flip'tir."
+    },
+    {
+      "question": "Schematic Capture'da çizilen bir devrenin PCB Layout ortamında otomatik yerleştirilip tek katmanlı çizdirilmesi için doğru araç ve katman seçimi hangisidir?",
+      "options": [
+        "Top Silk sınırı -> Decompose -> Top Copper",
+        "Board Edge sınırı -> Auto-Placer -> Design Rule Manager (Bottom Copper) -> Auto-Router",
+        "Power Plane Generator -> Clear Netlist -> Auto-Placer",
+        "Print Layout -> Auto-Router -> Board Edge"
+      ],
+      "correctIndex": 1,
+      "explanation": "Önce Board Edge ile plaket sınırı çizilir, Auto-Placer elemanları yerleştirir, Design Rule Manager'da Pair 1 = Bottom Copper seçilir ve Auto-Router tek katmanlı yolları çizer."
+    },
+    {
+      "question": "PCB tasarım kriterleriyle ilgili aşağıdakilerden hangisi YANLIŞTIR?",
+      "options": [
+        "Yol dönüşleri 90° yerine 45° açıyla (chamfer) yapılmalıdır",
+        "Pin bağlantılarında sıcaklığı ve mekanik stresi azaltmak için termal rölyef pad kullanılmalıdır",
+        "Yüksek frekanslı devrelerde gürültüyü azaltmak için yollar mutlaka T şeklinde dallandırılmalıdır",
+        "Isı üreten elemanlar aynı bölgede toplanmamalı ve soğutucu için boşluk bırakılmalıdır"
+      ],
+      "correctIndex": 2,
+      "explanation": "Yüksek frekanslı devrelerde T şeklinde yol çıkarılmamalıdır; aksi takdirde yansıma ve gürültü oluşur. Yollar kısa ve 45° açılı olmalıdır."
+    },
+    {
+      "question": "Print Layout penceresinde yalnızca kartın üst yüzeyindeki eleman sembollerini ve kart dış çerçevesini yazdırmak için hangi iki katman işaretlenmelidir?",
+      "options": [
+        "Bottom Copper ve Bottom Resist",
+        "Top Silk ve Board Edge",
+        "Top Paste ve Bottom Paste",
+        "Top Copper ve Bottom Copper"
+      ],
+      "correctIndex": 1,
+      "explanation": "Üst eleman sembol ve yazıları Top Silk katmanında, kartın dış kesim çizgisi ise Board Edge katmanında bulunur."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Schematic Capture'da çizilmiş bir devrenin PCB Layout ortamında tek katmanlı otomatik baskı devresinin oluşturulma aşamalarını doğru sıraya diziniz.",
+      "items": [
+        "Schematic Capture'da tüm elemanların PCB Package (kılıf) tanımlarının eksiksiz olduğunu doğrula ve PCB Layout sekmesine geç.",
+        "2D Graphics Box Mode kullanarak Board Edge katmanında plaket dış sınır dikdörtgenini çiz.",
+        "Tools -> Auto-Placer ile elemanları plaket içine yerleştir ve gerekirse manuel düzenle.",
+        "Technology -> Design Rule Manager -> Net Classes sekmesinden yol kalınlığını (ör. T40) ve tek katman için Pair 1 = Bottom Copper seç.",
+        "Tools -> Auto-Router -> Begin Routing ile yolları çizdir, DRC hatası olmadığını kontrol et ve 3D Visualizer'da incele."
+      ],
+      "explanation": "Kılıf doğrulama -> Board Edge -> Auto-Placer -> Design Rule Manager (Bottom Copper) -> Auto-Router ve 3D/DRC kontrolü sırası izlenir."
+    },
+    {
+      "prompt": "Bilgisayarla tasarlanan bir PCB kartının CAM yazılımı kullanılarak CNC tezgâhında üretilme adımlarını doğru sıraya diziniz.",
+      "items": [
+        "PCB Layout'ta çizimi tamamla ve Output menüsünden Gerber dosyası veya Export Graphics -> Bitmap çıktısı al.",
+        "CAM yazılımında dosyayı aç, Bitmap to Vector ile vektörel yolları oluştur ve Profile takım yolunda kazıma ucunu ile plaket kalınlığını tanımla.",
+        "Calculate Now ve Simulation All Toolpaths ile kazıma simülasyonunu kontrol edip yol kazıma G-kodlarını kaydet.",
+        "Yalnızca pad/via iç delikleri için delme G-kodlarını ve kartın dış ana hattı için kademeli kesim G-kodlarını üret.",
+        "Bakır plaketi CNC tezgâhına sabitleyip sırasıyla yol kazıma, delik delme ve dış çerçeve kesimi G-kodlarını çalıştır."
+      ],
+      "explanation": "Tasarım çıktısı -> CAM vektör & kazıma ayarı -> simülasyon & kazıma G-kodu -> delme ve dış kesim G-kodları -> CNC işleme sırası izlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "PCB Layout'ta Eksik Kılıf ve İstenmeyen Çift Katman Sorunu",
+      "scenario": "Bir öğrenci Schematic Capture'da çizdiği LM317 güç kaynağı devresinden PCB Layout'a geçtiğinde iki sorun yaşıyor: (1) Şemadaki potansiyometre PCB Layout malzeme listesinde hiç görünmüyor, (2) Auto-Router çalıştırıldığında tek yüzlü bakır plaket kullanacak olmasına rağmen yolların bir kısmı kırmızı (Top Copper), bir kısmı mavi (Bottom Copper) çiziliyor.",
+      "question": "Öğrenci bu iki sorunu çözmek için hangi iki adımı uygulamalıdır?",
+      "options": [
+        "Potansiyometreyi devreden tamamen silmeli; kırmızı yolları da yazıcıdan mavi renkle bastırmalıdır",
+        "Schematic Capture'a dönüp potansiyometreye Edit Properties -> PCB Package üzerinden uyumlu bir kılıf (ör. PRE-SQ1) atamalı; PCB Layout'ta ise Design Rule Manager -> Net Classes'tan Pair 1'i yalnızca Bottom Copper seçip kalan kırmızı yolları elle tek katmana düzeltmelidir",
+        "Auto-Placer yerine Clear Netlist komutunu çalıştırmalıdır",
+        "Board Edge katmanını silip tüm yolları Top Silk katmanına kopyalamalıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "PCB kılıfı tanımlanmayan eleman PCB Layout'a aktarılmaz; şemada uyumlu kılıf (bacak sırasına dikkat edilerek) atanmalıdır. Tek yüzlü plaket için Pair 1 = Bottom Copper seçilir ve otomatik yönlendiricinin üst katmana attığı kırmızı yollar elle alt katmana alınır."
+    },
+    {
+      "title": "Pozitif 20 ve Ütüleme Çıktısında Ayna Görüntüsü (Mirror) Karışıklığı",
+      "scenario": "Atölyede iki grup öğrenci aynı tek yüzlü Bottom Copper baskı devre tasarımının çıktısını alıyor. 1. grup lazer yazıcıyla asetat/ütüleme yöntemiyle doğrudan bakıra aktaracak, 2. grup ise Pozitif 20 fotografik/serigrafi yöntemiyle pozlama yapacaktır. Her iki grup da Print Layout penceresinde Reflection (Mirror) ayarını nasıl seçeceği konusunda tereddüt etmektedir.",
+      "question": "Ders kitabındaki baskı kurallarına göre iki grubun Print Layout ayarları nasıl olmalıdır?",
+      "options": [
+        "Bottom Copper ile çizilmiş şemada 1. grupta (lazer asetat) Mirror yapmaya gerek yoktur; 2. grupta (serigrafi ve Pozitif 20) ise çıktı alınmadan önce Mirror (ayna görüntüsü) seçilmeli ve her iki grupta Scale %100 tutulmalıdır",
+        "Her iki grupta da Top Silk ve Bottom Copper aynı anda işaretlenip Scale %50 yapılmalıdır",
+        "1. grup mutlaka Drill Plot modunda, 2. grup ise SMT Mask modunda baskı almalıdır",
+        "Bottom Copper çiziminde Mirror ayarı hiçbir yöntemde fark yaratmaz"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kitabın 2.5.1 kurallarına göre Bottom Copper ile çizilen şemada lazer yazıcıyla asetat çıktısında Mirror gerekmez; serigrafi ve Pozitif 20 yöntemlerinde ise baskı öncesi Mirror işlemi uygulanır ve gerçek boyut için Scale %100 bırakılır."
+    }
+  ]
+}

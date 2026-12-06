@@ -1,0 +1,372 @@
+{
+  "id": "11-elektrik-elektronik-kontrol-panolari-u4",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Kontrol Panoları",
+  "subjectSlug": "kontrol-panolari",
+  "unitNumber": 4,
+  "title": "AC Motor Sürücüleri ve PLC Bağlantıları",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Kontrol Panoları 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KONTROL PANOLARI-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "174-203",
+    "chapter": "4. Öğrenme Birimi: AC Motor Sürücüleri ve PLC Bağlantıları"
+  },
+  "summaryCards": [
+    {
+      "heading": "AC Motor Sürücüsünün Çalışma Prensibi, İç Yapısı ve Kontrol Algoritmaları",
+      "coreIdea": "AC motor sürücüsü (invertör), `ns = (60 × f) / p` bağıntısına göre şebeke frekansını ve gerilimini değiştirerek üç fazlı asenkron motorun hızını yumuşak ve verimli kontrol eder; doğrultucu, DC bara filtresi ve IGBT invertör katlarından oluşur.",
+      "detailedExplanation": "Üç fazlı sincap kafesli asenkron motorların senkron devir sayısı `ns = (60 × f) / p` (veya kutup sayısı `2p` ile `ns = (120 × f) / Kutup`) formülüne bağlıdır. Motor kutup çifti sayısı (`p`) sarım yapısıyla sabit olduğundan, motor devrini kayıpsız ve geniş aralıkta değiştirmenin en verimli yolu besleme frekansını (`f`) ve manyetik akıyı korumak için gerilimi (`U`) birlikte değiştirmektir. Bu işi yapan güç elektroniği cihazına AC Motor Sürücüsü (İnvertör / Frekans Konvertörü / VFD) denir. Sürücü içinde mekanik kontaktör bulunmaz; dört ana bloktan oluşur: (1) Doğrultma Katı (Diyot Köprüsü): 1 fazlı (220 V) veya 3 fazlı (380 V) sabit frekanslı AC şebeke gerilimini DC'ye çevirir. (2) DC Bara (Filtre) Katı: Şok bobini ve büyük elektrolitik kondansatörlerle doğrultulmuş DC gerilimi düzleştirip enerji depolar. (3) İnvertör (Evirici) Katı: Mikroişlemcinin PWM darbeleriyle anahtarladığı yüksek hızlı IGBT transistörleri, DC baradan istenen frekans ve genlikte 3 fazlı değişken AC üretir. (4) Kontrol / Mikroişlemci Katı: Parametreleri, koruma fonksiyonlarını ve kontrol algoritmalarını yönetir. Yaygın kontrol algoritmaları şunlardır: **V/F (Skaler) Kontrol** (gerilim/frekans oranını sabit tutar; fan, pompa, konveyör gibi sabit/standart yüklerde kullanılır), **Vektör Kontrol ve Alan Yönlendirmeli Kontrol (FOC)** (akım vektörünü akı ve tork bileşenlerine ayırır; vinç, asansör, ekstrüder gibi düşük hızda yüksek kalkış momenti isteyen değişken yüklerde kullanılır) ve güneş enerjili sulama sürücülerinde **MPPT** (Maksimum Güç Noktası İzleme).",
+      "bulletPoints": [
+        "Devir formülü: `ns = (60 × f) / p` (p = kutup çifti; 50 Hz, 2 kutuplu / p=1 motorda `ns = 3000 dev/dk`; 4 kutuplu / p=2 motorda `ns = 1500 dev/dk`).",
+        "İç yapı katları: Doğrultucu (diyotlar) → DC Bara Filtre (bobin + kondansatör) → IGBT İnvertör + Mikroişlemci (içinde mekanik kontaktör yoktur).",
+        "V/F (Skaler) kontrol sabit/standart yükler (fan, pompa), Vektör ve FOC kontrol ise değişken ve yüksek torklu yükler içindir.",
+        "Sürücü kullanımı kalkış akımını sınırlar, yumuşak kalkış/duruş sağlar, yön değiştirir ve pompa/fanlarda ciddi enerji tasarrufu sunar.",
+        "Örnek devir hesabı: 4 kutuplu (`p = 2`) bir motor 25 Hz'de çalıştırıldığında senkron hızı `ns = (60 × 25) / 2 = 750 dev/dk` olur."
+      ],
+      "examTip": "Sürücünün 3 ana güç katını (Doğrultucu → DC Bara → IGBT İnvertör), içinde kontaktör bulunmadığını, V/F vs. Vektör/FOC kullanım farkını ve `ns = (60 × f) / p` hesabını mutlaka bil.",
+      "commonMistakes": [
+        "Sürücünün yalnızca frekansı değiştirdiğini sanmak (manyetik doyumu ve tork kaybını önlemek için frekansla birlikte gerilimi de orantılı olarak değiştirir — V/F oranı).",
+        "Sürücü ile motor arasına çalışan yük altında açıp kapanan mekanik kontaktör veya yıldız-üçgen şalter bağlamak (IGBT katına zarar verebilir)."
+      ],
+      "realWorldExample": "Bir fabrikanın havalandırma fanı 50 Hz'de tam hız çalışmak yerine AC sürücü ile 35 Hz'de çalıştırıldığında hava debisi %70'e inerken fanın çektiği elektrik gücü hızın küpüyle orantılı olarak yaklaşık %34'e düşerek büyük enerji tasarrufu sağlar.",
+      "textDiagram": "AC MOTOR SÜRÜCÜSÜ (İNVERTÖR) İÇ BLOK ŞEMASI\n  AC Şebeke      +-------------+    +---------------+    +----------------+    Değişken\n (1~ 220V /  --> | DOĞRULTUCU  |--->| DC BARA FİLTRE|--->| IGBT İNVERTÖR  |---> 3~ AC\n  3~ 380V)       | (Diyotlar)  |    | (Bobin+Kond.) |    | (PWM Çıkış)    |    (U, V, W)\n                 +-------------+    +---------------+    +-------+--------+       |\n                                                                 ^               [3~ M]\n                                                        +--------+--------+\n                                                        | MİKROİŞLEMCİ    |\n                                                        | (V/F, FOC, I/O) |\n                                                        +-----------------+"
+    },
+    {
+      "heading": "Sürücü Güç Bağlantısı, Tek Faz Beslemede Üçgen (Δ) Kuralı ve Kontrol Terminalleri",
+      "coreIdea": "1 fazlı (220 V) beslemeli sürücü çıkışında fazlar arası 220 V üç faz üretir; bu nedenle 220/380 V etiketli üç fazlı motor mutlaka ÜÇGEN (Δ) bağlanmalıdır; DI uçları start/yön/sabit hız, AI1 ise 0–10 V hız referansı alır.",
+      "detailedExplanation": "AC sürücüler besleme gerilimine göre iki sınıfta üretilir: (1) 1 Fazlı Girişli Sürücüler (1~ 220 V giriş → 3~ 220 V çıkış, genellikle küçük güçler ~0,37–2,2 kW) ve (2) 3 Fazlı Girişli Sürücüler (3~ 380 V giriş → 3~ 380 V çıkış). Tek fazlı şebekeden beslenen bir sürücüde çok kritik bir motor bağlantı kuralı vardır: Standart 220/380 V (Δ/Y) etiketli üç fazlı bir asenkron motor normalde 380 V şebekede Yıldız (Y) bağlı gelir; ancak 1 fazlı 220 V sürücünün çıkışı fazlar arası **3 × 220 V** olduğundan motor klemens köprüleri mutlaka **ÜÇGEN (Δ)** bağlantıya çevrilmelidir (Yıldız bırakılırsa motor düşük gerilimde kalır, torku 1/3'e düşer ve aşırı akım çekerek ısınır). Sürücünün **PE topraklama** bağlantısı hem elektrik çarpılmasını önlemek hem de yüksek frekanslı PWM anahtarlama gürültülerini (EMC) toprağa aktarmak için zorunludur. Sürücünün kontrol terminal bloğunda şu uçlar bulunur: **DI1–DI4** (Dijital Girişler: harici buton, anahtar, sensör veya PLC dijital çıkışlarıyla Start/Stop, ileri-geri yön, hata sıfırlama ve sabit hız seçimi), **AI1** (Analog Giriş: harici potansiyometre, 0–10 V veya 4–20 mA ile sürekli hız ayarı — analog giriş yalnızca hızı değiştirir, motor yönünü terslemez!), **DO1–DO2** (Dijital/Röle Çıkışlar: sürücü çalışıyor, arıza/hata veya hedef hıza ulaştı bilgisi) ve **P+ / N–** (RS485 Modbus/USS seri haberleşme terminalleri).",
+      "bulletPoints": [
+        "KRİTİK KURAL: 1 fazlı (220 V) beslemeli sürücü çıkışında 3~ 220 V verir; bu yüzden 220/380 V 3 fazlı motor klemensi mutlaka ÜÇGEN (Δ) bağlanır!",
+        "3 fazlı (380 V) sürücü çıkışında 3~ 380 V üretir; 220/380 V motor Yıldız (Y), 380/660 V motor Üçgen (Δ) bağlanır.",
+        "PE topraklaması sürücü ve motor gövdesinde zorunludur; PWM kaynaklı elektromanyetik parazitleri bastırır.",
+        "Terminaller: DI1–DI4 dijital komut/yön/sabit hız, AI1 analog hız ayarı (0–10 V potansiyometre; yön değiştirmez!), DO1–DO2 durum/arıza çıkışı, P+/N– RS485.",
+        "Motor fazları (U, V, W) sürücü çıkışına, şebeke ise kesinlikle giriş (L1/L2/L3 veya L/N) klemensine bağlanır (ters bağlamak IGBT'yi anında yakar!)."
+      ],
+      "examTip": "1 fazlı (220 V) sürücüye bağlanan 3 fazlı yıldız motorun neden ÜÇGEN (Δ) bağlantıya çevrilmesi gerektiğini ve AI1 analog potansiyometrenin yalnızca hızı ayarlayıp yön değiştirmediğini kesin bil!",
+      "commonMistakes": [
+        "1 fazlı 220 V sürücüye bağlı 220/380 V üç fazlı motoru fabrikadan geldiği gibi Yıldız (Y) bağlantıda bırakmak (motor tork üretemez ve ısınır).",
+        "Şebeke kablolarını yanlışlıkla sürücünün motor çıkış terminallerine (U, V, W) bağlamak (sürücünün IGBT evirici katını anında tahrip eder)."
+      ],
+      "realWorldExample": "Okul atölyesinde yalnızca tek fazlı 220 V priz bulunduğunda 0,75 kW, 220/380 V üç fazlı bir asenkron motorun klemens köprüleri dikey Üçgen (Δ) konumuna alınıp 1 fazlı sürücünün U-V-W çıkışına bağlanarak tam torkla hız ve yön kontrolü yapılır.",
+      "textDiagram": "1 FAZLI SÜRÜCÜDE 3 FAZLI MOTOR ÜÇGEN (Δ) BAĞLANTI KURALI\n  1~ 220V (L, N, PE)                 3~ 220V Çıkış         Motor Klemensi (ÜÇGEN Δ)\n  ==================> [ AC SÜRÜCÜ ] ===============>       W2  U2  V2\n  (Giriş Klemensi)    (1~ -> 3~)     (U, V, W, PE)         |   |   |  (Dikey Köprü)\n                                                           U1  V1  W1"
+    },
+    {
+      "heading": "Temel Sürücü Parametreleri: Fabrika Ayarı, Motor Etiketi ve Hız/Komut Kaynakları",
+      "coreIdea": "Sürücü devreye alınırken önce fabrika ayarına sıfırlanır (`P0010=30`, `P0970=1`), ardından motor etiket bilgileri (`P0304–P0311`), komut kaynağı (`P0700`), hız kaynağı (`P1000`) ve rampalar (`P1120/P1121`) girilir.",
+      "detailedExplanation": "Bir AC motor sürücüsü (ders kitabında işlenen Siemens Sinamics V20 parametre mimarisi) panoya bağlandıktan sonra güvenli ve doğru çalışabilmesi için sistematik olarak parametreleri ayarlanır: (1) Erişim ve Fabrika Ayarı: `P0003 = 3` (uzman/tüm parametrelere erişim düzeyi) seçilir; eski hatalı ayarlardan temizlemek için `P0010 = 30` (fabrika ayarı modu) ve `P0970 = 1` (sıfırlamayı başlat) yapılır. (2) Motor Etiket Parametreleri (`P0010 = 1` hızlı devreye alma): Motorun aşırı akım ve termik korumasının doğru çalışması için etiket değerleri birebir girilir — örnek kitap motoru: `P0304 = 220 V` (nominal gerilim), `P0305 = 3,2 A` (nominal akım), `P0307 = 0,75 kW` (nominal güç), `P0308 = 0,82` (cosφ güç katsayısı), `P0310 = 50 Hz` (frekans), `P0311 = 2850 dev/dk` (nominal devir). (3) Komut Kaynağı (`P0700`): Motoru kimin başlatıp durduracağını seçer — `1` = sürücü ön paneli (tuş takımı), `2` = harici terminaller (DI butonlar / PLC çıkışı), `5` = RS485 haberleşme (Modbus/USS). (4) Hız Referans Kaynağı (`P1000`): Frekansın nereden belirleneceğini seçer — `1` = tuş takımı (MOP), `2` = analog giriş AI1 (0–10 V potansiyometre veya PLC analog çıkışı), `3` = sabit frekanslar (`P1001..P1004` ör. 10 Hz, 15 Hz, 25 Hz, 50 Hz). (5) Dijital Giriş İşlevleri (`P0701..P0704`): Her DI ucuna işlev atanır — `1` = ON/OFF1 (start/stop), `2` = ters/ileri çalışma, `9` = hata onayı (reset), `10/11` = JOG (kesik çalışma), `12` = ters yön, `15/16/17` = sabit hız seçim bitleri; `P0727` ile 2 veya 3 kablolu start-stop modu seçilir. (6) Yön ve Rampa Süreleri: `P1032 = 0` ters yöne dönüşe izin verir (`1` yasaklar); `P1120` hızlanma (kalkış) rampasını (ör. 2 s), `P1121` ise yavaşlama (duruş) rampasını (ör. 3 s) belirler.",
+      "bulletPoints": [
+        "Fabrika ayarı: `P0003 = 3` (erişim), `P0010 = 30` ve `P0970 = 1` ile sürücü temiz başlangıca sıfırlanır.",
+        "Motor etiketi (`P0304..P0311`): Gerilim (220 V), akım (3,2 A), güç (0,75 kW), cosφ (0,82), frekans (50 Hz), devir (2850 rpm).",
+        "`P0700` Komut kaynağı: `1` = Tuş takımı, `2` = Harici terminaller (DI / PLC), `5` = RS485 haberleşme (Modbus/USS).",
+        "`P1000` Hız kaynağı: `1` = Tuş takımı, `2` = Analog AI1 (0–10 V), `3` = Sabit frekanslar (`P1001..P1004`: 10/15/25/50 Hz).",
+        "Rampa & yön: `P1120` hızlanma süresi (ör. 2 s), `P1121` yavaşlama süresi (ör. 3 s), `P1032 = 0` ters yön izni, `P0701..P0704` DI fonksiyonları."
+      ],
+      "examTip": "`P0700` (komut kaynağı: 1=panel, 2=terminal, 5=RS485), `P1000` (hız kaynağı: 1=panel, 2=analog, 3=sabit hızlar) ve `P1120`/`P1121` (hızlanma/yavaşlama rampaları) parametre numaralarını ve değerlerini kesin öğren.",
+      "commonMistakes": [
+        "Harici buton/PLC bağlantısını yapıp `P0700 = 1` (panel modu) bıraktığı için motorun harici start butonuna tepki vermemesi (`P0700 = 2` yapılmalıdır).",
+        "Çok ağır ataletli bir yükte yavaşlama rampasını (`P1121`) 0,1 saniye gibi aşırı kısa ayarlayıp DC bara aşırı gerilim (Overvoltage) hatasına düşürmek."
+      ],
+      "realWorldExample": "Bir konveyör bandı kurulumunda `P0700 = 2` (harici terminal) ve `P1000 = 2` (AI1 potansiyometre) ayarlanıp `P1120 = 2 s`, `P1121 = 3 s` girildiğinde operatör panodaki anahtarla bandı yumuşak başlatır ve potansiyometreyle hızı 10–50 Hz arasında akıcı biçimde ayarlar.",
+      "codeExample": "// AC Sürücü Temel Devreye Alma Parametre Tablosu (Örnek: 0,75 kW 220V Δ)\n// ----------------------------------------------------------------------\n// P0003 = 3      -> Uzman parametre erişim seviyesi\n// P0010 = 30     -> Fabrika ayarı modu (P0970 = 1 ile sıfırla)\n// P0304 = 220    -> Motor nominal gerilimi (V, Üçgen bağlantı)\n// P0305 = 3.2    -> Motor nominal akımı (A)\n// P0307 = 0.75   -> Motor nominal gücü (kW) | P0308 = 0.82 (cos phi)\n// P0310 = 50     -> Nominal frekans (Hz)    | P0311 = 2850 (dev/dk)\n// P0700 = 2      -> Komut kaynağı: Harici terminaller (DI / PLC)\n// P1000 = 3      -> Hız kaynağı: Sabit frekanslar (2 = Analog AI1)\n// P1001..P1004   -> Sabit hızlar: 10 Hz, 15 Hz, 25 Hz, 50 Hz\n// P1032 = 0      -> Ters yön izni açık\n// P1120 = 2.0 s  -> Hızlanma rampası | P1121 = 3.0 s -> Yavaşlama rampası"
+    },
+    {
+      "heading": "PLC ile AC Motor Sürücüsünün Dijital (Sabit Hızlar) ve Analog (0–10 V) Kontrolü",
+      "coreIdea": "PLC, sürücüyü dijital çıkışlarıyla (`%Q0.0..%Q0.3` → `DI1..DI4`) başlatıp yön ve kademeli sabit hız seçebildiği gibi, analog çıkışıyla (`%QW80` → `AI1`) basınç/sensör geri beslemesine göre kademesiz hız kontrolü de yapar.",
+      "detailedExplanation": "Otomasyon panolarında AC motor sürücüsü çoğunlukla PLC tarafından yönetilir. İki yaygın donanımsal entegrasyon yöntemi uygulanır: (1) PLC Dijital Çıkışları ile Sürücü Kontrolü (`P0700 = 2`, `P1000 = 3`): PLC'nin dijital çıkışları sürücünün dijital girişlerine bağlanır: örneğin `%Q0.0 → DI1` (ON/OFF1 başlat/durdur, `P0701 = 1`), `%Q0.1 → DI2` (ters yön, `P0702 = 12`), `%Q0.2 → DI3` (sabit hız 1 — ör. 15 Hz, `P0703 = 15`), `%Q0.3 → DI4` (sabit hız 2 — ör. 35 Hz, `P0704 = 16`). İki sabit hız girişi ikili kombinasyonla (veya toplama moduyla) düşük, orta ve yüksek kademeli hızlar üretir; ayrıca sürücünün arıza röle çıkışı (`DO1`) PLC'nin bir dijital girişine geri bağlanarak sürücü arızalandığında PLC'nin tüm hattı güvenle durdurması sağlanır. (2) PLC Analog Çıkışı ile Kademesiz Hız ve Kaskat Pompa Kontrolü (`P0700 = 2`, `P1000 = 2`): Ders kitabındaki çoklu hidrofor uygulamasında boru hattındaki 0–10 bar / 0–10 VDC basınç transmiteri PLC'nin analog girişine (`%IW64`) bağlanır. PLC, ölçülen basıncı hedef set basıncıyla karşılaştırarak sürücünün `AI1` analog girişine `%QW80` (0–10 VDC) hız referansı gönderir. Su tüketimi azken 1. pompa sürücüyle düşük frekansta (ör. 25 Hz) çalışır; tüketim artıp basınç düşerse PLC `%QW80` gerilimini 10 V'a (50 Hz) çıkarır ve yetmezse kaskat olarak 2. ve 3. destek pompalarını kontaktörle devreye alır. Böylece hat basıncı sabit kalır ve büyük enerji tasarrufu sağlanır.",
+      "bulletPoints": [
+        "Dijital PLC–Sürücü kontrolü (`P0700=2`, `P1000=3`): PLC çıkışları sürücünün DI1–DI4 uçlarına bağlanarak Start, Yön ve Sabit Hızlar yönetilir.",
+        "Analog PLC–Sürücü kontrolü (`P0700=2`, `P1000=2`): PLC `%QW80` (0–10 VDC) analog çıkışı sürücünün `AI1` girişine bağlanarak kademesiz hız verilir.",
+        "Sürücü arıza çıkışı (`DO1`), PLC dijital girişine geri bağlanarak invertör arızasında sistemin emniyetli durması sağlanır.",
+        "Kaskat hidrofor senaryosu: Basınç transmiteri (`%IW64`) → PLC → 1. pompa sürücü (`%QW80` → `AI1`) + ihtiyaç hâlinde 2. ve 3. destek pompaları.",
+        "Analog hız kablosu (`%QW80 → AI1`) mutlaka ekranlı (blendajlı) olmalı ve sürücü motor güç kablolarından ayrı kanaldan geçirilmelidir."
+      ],
+      "examTip": "PLC ile sürücü arasındaki iki temel bağlantı mimarisini — Dijital (`%Q` → `DI1..DI4`, `P1000=3`) ve Analog (`%QW80` → `AI1`, `P1000=2`) — ve kaskat basınç kontrol akışını (`%IW64` → PLC → `%QW80`) net biçimde ayır.",
+      "commonMistakes": [
+        "PLC analog çıkışından (`%QW80`) 0–10 V gönderip sürücüde `P1000` hız kaynağını `1` (tuş takımı) veya `3` (sabit hız) bırakmak (`P1000 = 2` olmalıdır).",
+        "Sürücüye yalnızca `AI1` analog gerilim verip `DI1` dijital Start (ON/OFF1) komutunu aktif etmeden motorun dönmesini beklemek."
+      ],
+      "realWorldExample": "Bir otel hidrofor sisteminde 0–10 bar basınç transmiteri `%IW64`'ten okunur; hedef 6 bar'dır. Gece düşük tüketimde PLC `%QW80`'den 5 V göndererek sürücülü 1. pompayı 25 Hz'de çalıştırır; sabah tüketim artınca 10 V (50 Hz) çıkarır ve basınç hâlâ 5,5 bar altındaysa 2. pompayı devreye alır.",
+      "textDiagram": "PLC + AC SÜRÜCÜ KASKAT BASINÇ KONTROL MİMARİSİ\n[0-10 bar Transmiter] --(0-10V)--> [%IW64] +-------+ [%Q0.0] --(DI1 Start)--> +----------+\n                                           |  PLC  | [%QW80] --(0-10V AI1)--> | SÜRÜCÜ   |--> [Pompa 1]\n[Sürücü Arıza DO1]    -----------> [%I0.4] |  CPU  |                          +----------+\n                                           |       | [%Q0.1] --(Kontaktör)--> [Pompa 2]\n                                           +-------+ [%Q0.2] --(Kontaktör)--> [Pompa 3]"
+    },
+    {
+      "heading": "Sürücü Arıza Teşhisi, Güvenli Bakım ve DC Bara Deşarj Kuralı",
+      "coreIdea": "AC sürücüler aşırı akım, aşırı/düşük gerilim, aşırı sıcaklık ve motor aşırı yükü gibi arızaları hata kodlarıyla korur; enerji kesildikten sonra DC bara kondansatörleri yüksek voltaj tuttuğu için hemen dokunulmaz.",
+      "detailedExplanation": "AC motor sürücüleri yalnızca hız ayarlamakla kalmaz, aynı zamanda motoru ve kendisini elektronik olarak korur. Pano bakım ve arıza teşhisinde en sık karşılaşılan koruma mekanizmaları şunlardır: (1) Aşırı Akım (Overcurrent): Motor sargı kısa devresi, faz-toprak kaçağı, mekanik sıkışma veya çok kısa hızlanma rampası (`P1120`) nedeniyle oluşur. (2) DC Bara Aşırı Gerilimi (Overvoltage): Yüksek ataletli bir yük çok hızlı yavaşlatıldığında (`P1121` çok kısa) motor generatör gibi davranarak DC baraya enerji geri basar; çözüm yavaşlama rampasını uzatmak veya frenleme direnci takmaktır. (3) Aşırı Sıcaklık (Overtemperature): Pano havalandırma fanının tıkanması, sürücünün üst/alt soğutma boşluklarının dar bırakılması veya yüksek ortam sıcaklığından kaynaklanır. (4) Motor Aşırı Yükü (`I²t` elektronik termik): `P0305` motor nominal akımı doğru girildiğinde sürücü, harici termik röleye ek olarak motoru uzun süreli aşırı yükten korur. Arıza giderildikten sonra sürücü ön panelden veya `P070x = 9` atanmış dijital girişten hata onayı (Fault Acknowledge / Reset) verilerek yeniden başlatılır. **Hayati İş Güvenliği Kuralı**: AC sürücülerin içindeki büyük DC bara kondansatörleri, şebeke şalteri kapatıldıktan sonra dahi dakikalarca (tipik olarak ~5 dakika) 310 VDC (1~ 220 V) veya 540 VDC (3~ 380 V) düzeyinde ölümcül gerilim depolamaya devam eder; bu nedenle enerji kesildikten sonra klemens kapağı açılmadan önce üreticinin belirttiği deşarj süresi beklenmeli ve gerilim yokluğu ölçü aletiyle doğrulanmalıdır.",
+      "bulletPoints": [
+        "Aşırı akım hatası: Mekanik sıkışma, kablo/sargı kısa devresi veya çok kısa hızlanma rampası (`P1120`) kaynaklıdır.",
+        "DC bara aşırı gerilim (Overvoltage) hatası: Ağır yükün çok kısa yavaşlama rampasıyla (`P1121`) durdurulmasıyla motorun generatör etkisi oluşturmasından doğar.",
+        "Sürücünün doğru elektronik termik koruma yapması için `P0304..P0311` motor etiket değerleri eksiksiz girilmelidir.",
+        "Pano montajında sürücünün üstünde ve altında yeterli hava sirkülasyonu (soğutma boşluğu) bırakılmalıdır.",
+        "HAYATİ İSG KURALI: Şebeke kesildikten sonra DC bara kondansatörlerinin (~310–540 VDC) tamamen deşarj olması için ~5 dakika beklenip ölçüm yapılmadan müdahale edilmez!"
+      ],
+      "examTip": "Yavaşlama rampası (`P1121`) çok kısa ayarlandığında neden DC bara aşırı gerilim (Overvoltage) hatası oluştuğunu (generatör etkisi) ve enerji kesildikten sonra neden hemen dokunulmaması gerektiğini (DC bara kondansatör deşarjı) kesin bil.",
+      "commonMistakes": [
+        "Şalteri indirdikten hemen 2 saniye sonra sürücü klemenslerine dokunmak (DC bara kondansatörlerinde hâlâ yüzlerce volt DC gerilim vardır).",
+        "Hata veren sürücüde arıza sebebini araştırmadan sürekli Reset (hata onayı) tuşuna basarak IGBT katını zorlamak."
+      ],
+      "realWorldExample": "Ağır bir volanlı fan durdurulurken sürücü sürekli 'Overvoltage (DC Bara Yüksek Gerilim)' hatasına düşmektedir; teknisyen `P1121` yavaşlama rampasını 2 saniyeden 12 saniyeye çıkarınca motorun geri beslediği rejeneratif enerji azalır ve hata tamamen kaybolur."
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "AC Motor Sürücüsü (İnvertör / VFD)",
+      "definition": "Sabit frekanslı şebeke gerilimini önce DC'ye sonra değişken frekans ve gerilimli 3 fazlı AC'ye dönüştürerek asenkron motor hızını kontrol eden güç elektroniği cihazıdır."
+    },
+    {
+      "term": "DC Bara (Filtre Katı)",
+      "definition": "Doğrultucu ile IGBT invertör arasında yer alan, şok bobini ve yüksek kapasiteli kondansatörlerle DC gerilimi filtreleyip enerji depolayan ara kattır."
+    },
+    {
+      "term": "V/F (Skaler) Kontrol",
+      "definition": "Motor akısını sabit tutmak için çıkış gerilimi ile frekansın oranını sabit sürdüren, fan ve pompa gibi standart yüklerde kullanılan sürücü algoritmasıdır."
+    },
+    {
+      "term": "Vektör / FOC Kontrol",
+      "definition": "Motor akımını manyetik akı ve moment bileşenlerine ayırarak düşük hızlarda dahi yüksek tork ve hassas hız kontrolü sağlayan gelişmiş sürücü algoritmasıdır."
+    },
+    {
+      "term": "Hızlanma / Yavaşlama Rampası (P1120 / P1121)",
+      "definition": "Motorun 0 Hz'den maksimum frekansa çıkması (`P1120`) veya maksimum frekanstan 0 Hz'e inmesi (`P1121`) için saniye cinsinden ayarlanan yumuşak geçiş süreleridir."
+    },
+    {
+      "term": "Komut Kaynağı (P0700)",
+      "definition": "Sürücünün başlatma, durdurma ve yön komutlarını nereden (1: ön panel, 2: harici DI terminalleri, 5: RS485 haberleşme) alacağını belirleyen parametredir."
+    },
+    {
+      "term": "Hız Referans Kaynağı (P1000)",
+      "definition": "Sürücünün çıkış frekansını nereden (1: tuş takımı, 2: AI1 analog giriş, 3: sabit frekanslar) alacağını belirleyen parametredir."
+    },
+    {
+      "term": "JOG (Kesik Çalışma)",
+      "definition": "Bakım veya makine hizalama sırasında butona basılı tutulduğu sürece motorun önceden ayarlanmış düşük bir frekansta dönmesini sağlayan sürücü işlevidir."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Üç fazlı asenkron motorun senkron devir sayısı formülü nedir? 4 kutuplu (p=2) motor 40 Hz'de kaç dev/dk senkron hıza sahiptir?",
+      "back": "`ns = (60 × f) / p`. p = 2 ve f = 40 Hz için `ns = (60 × 40) / 2 = 1200 dev/dk`."
+    },
+    {
+      "front": "AC motor sürücüsünün üç temel güç elektroniği katı sırasıyla nelerdir?",
+      "back": "1) Doğrultucu (diyot köprüsü) → 2) DC Bara Filtre (bobin + kondansatör) → 3) IGBT İnvertör (değişken frekans/gerilim 3~ AC çıkış)."
+    },
+    {
+      "front": "1 fazlı (220 V) beslemeli bir AC sürücüye 220/380 V etiketli 3 fazlı asenkron motor bağlanırken motor klemensi nasıl bağlanmalıdır?",
+      "back": "Mutlaka ÜÇGEN (Δ) bağlantıya çevrilmelidir; çünkü 1 fazlı sürücünün çıkışı fazlar arası 3 × 220 V'tur."
+    },
+    {
+      "front": "Sürücüde `P0700` ve `P1000` parametreleri neyi belirler?",
+      "back": "`P0700` komut kaynağını (1: panel, 2: harici terminaller, 5: RS485); `P1000` hız referans kaynağını (1: panel, 2: analog AI1, 3: sabit frekanslar) belirler."
+    },
+    {
+      "front": "Sürücüde `P1120` ve `P1121` parametreleri ne işe yarar?",
+      "back": "`P1120` motorun hızlanma (kalkış) rampa süresini, `P1121` ise yavaşlama (duruş) rampa süresini saniye cinsinden ayarlar."
+    },
+    {
+      "front": "Sürücünün AI1 (0–10 V) analog girişine bağlanan potansiyometre motorun dönüş yönünü değiştirebilir mi?",
+      "back": "Hayır; AI1 standart 0–10 V analog girişi yalnızca motorun hızını (frekansını) ayarlar, yön değişimi dijital girişler (DI) veya haberleşme/tuş takımıyla yapılır."
+    },
+    {
+      "front": "Şebeke şalteri kapatıldıktan hemen sonra AC sürücü klemenslerine neden dokunulmamalıdır?",
+      "back": "İçindeki büyük DC bara kondansatörleri şebeke kesilse bile dakikalarca (~5 dk) 310–540 VDC düzeyinde tehlikeli gerilim tutar; deşarj beklenip ölçü aletiyle kontrol edilmelidir."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "AC motor sürücüsünün iç yapısında motoru başlatıp durdurmak için yüksek güçlü elektromekanik kontaktörler bulunur.",
+      "isTrue": false,
+      "explanation": "Yanlış. AC sürücülerde mekanik kontaktör bulunmaz; enerji anahtarlaması doğrultucu diyotlar ve IGBT yarı iletken transistörlerle elektronik olarak yapılır."
+    },
+    {
+      "statement": "1 fazlı (220 V) beslemeli bir AC sürücüye 220/380 V etiketli üç fazlı asenkron motor bağlanırken klemens köprüleri Üçgen (Δ) yapılmalıdır.",
+      "isTrue": true,
+      "explanation": "Doğru. 1 fazlı sürücü çıkışta 3 × 220 V üretir; 220/380 V motorun tam gerilim ve torkla çalışması için Üçgen (Δ) bağlanması şarttır."
+    },
+    {
+      "statement": "Sürücüyü PLC dijital çıkışlarıyla başlatıp PLC analog çıkışı (`%QW80` → `AI1`) ile hızını ayarlamak için `P0700 = 2` ve `P1000 = 2` ayarlanmalıdır.",
+      "isTrue": true,
+      "explanation": "Doğru. `P0700 = 2` komut kaynağını harici terminallere (DI), `P1000 = 2` ise hız kaynağını analog girişe (AI1) yönlendirir."
+    },
+    {
+      "statement": "Ağır bir yükte yavaşlama rampası (`P1121`) çok kısa ayarlanırsa motor generatör etkisi yapıp DC bara aşırı gerilim (Overvoltage) hatasına yol açabilir.",
+      "isTrue": true,
+      "explanation": "Doğru. Yüksek ataletli yük hızla frenlenmeye çalışıldığında mekanik enerji elektriğe dönüp DC bara gerilimini yükseltir; rampa uzatılmalı veya frenleme direnci eklenmelidir."
+    },
+    {
+      "statement": "AI1 girişine bağlı 0–10 V potansiyometre çevrildiğinde hem motorun hızı hem de ileri-geri dönüş yönü doğrudan terslenir.",
+      "isTrue": false,
+      "explanation": "Yanlış. 0–10 V tek kutuplu analog giriş yalnızca hız büyüklüğünü (frekansı) belirler; yön kontrolü dijital girişler (DI) veya panel/haberleşme komutuyla yapılır."
+    },
+    {
+      "statement": "Sürücüye fabrika ayarı yapmak için Sinamics V20 yapısında `P0010 = 30` ve ardından `P0970 = 1` parametreleri kullanılır.",
+      "isTrue": true,
+      "explanation": "Doğru. `P0003 = 3` erişim açıldıktan sonra `P0010 = 30` ve `P0970 = 1` ile tüm parametreler fabrika varsayılanına sıfırlanır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Üç fazlı asenkron motorun senkron devir sayısı `ns = (60 × f) / p` formülüyle hesaplanır; burada `f` besleme ____ (Hz), `p` ise kutup çifti sayısıdır.",
+      "answer": "frekansı",
+      "acceptableAnswers": ["frekansı", "frekansını", "frekans", "Frekansı"],
+      "hint": "Hertz (Hz) birimiyle ölçülen büyüklük.",
+      "explanation": "AC sürücüler besleme frekansını (`f`) değiştirerek asenkron motorun devir sayısını verimli biçimde ayarlar."
+    },
+    {
+      "prompt": "1 fazlı (220 V) girişli bir AC motor sürücüsünün çıkışına bağlanacak 220/380 V üç fazlı asenkron motorun sargıları mutlaka ____ (Δ) bağlanmalıdır.",
+      "answer": "üçgen",
+      "acceptableAnswers": ["üçgen", "Üçgen", "ÜÇGEN", "delta", "Δ"],
+      "hint": "Yıldız bağlantının alternatifi olan 220 V hat bağlantısı.",
+      "explanation": "1 fazlı sürücünün 3 fazlı çıkışı fazlar arası 220 V olduğundan 220/380 V motor tam tork için Üçgen (Δ) bağlanır."
+    },
+    {
+      "prompt": "Sürücü iç yapısında doğrultulmuş DC gerilimi yeniden değişken frekanslı 3 fazlı AC gerilime çeviren yarı iletken anahtarlama katında ____ transistörleri kullanılır.",
+      "answer": "IGBT",
+      "acceptableAnswers": ["IGBT", "igbt", "invertör"],
+      "hint": "Yüksek gerilim ve hızlı PWM anahtarlaması yapan güç transistörü kısaltması.",
+      "explanation": "IGBT (Insulated Gate Bipolar Transistor) köprüsü, DC baradan PWM tekniğiyle istenen frekansta 3 fazlı AC üretir."
+    },
+    {
+      "prompt": "Sinamics V20 tipi sürücüde motorun harici terminallerden (DI butonları veya PLC çıkışından) başlatılması için `P0700` komut kaynağı parametresi ____ olarak ayarlanır.",
+      "answer": "2",
+      "acceptableAnswers": ["2", "iki"],
+      "hint": "1 = panel, 2 = harici terminal, 5 = RS485.",
+      "explanation": "`P0700 = 2` seçildiğinde sürücü Start/Stop ve yön komutlarını harici dijital girişlerden (DI1–DI4) alır."
+    },
+    {
+      "prompt": "Sürücüde motorun 0 Hz'den ayarlanan frekansa çıkma süresini belirleyen `P1120` parametresine ____ rampası denir.",
+      "answer": "hızlanma",
+      "acceptableAnswers": ["hızlanma", "Hızlanma", "kalkış", "Kalkış"],
+      "hint": "P1121 yavaşlama rampasıysa P1120 nedir?",
+      "explanation": "`P1120` hızlanma (kalkış) rampa süresini, `P1121` ise yavaşlama (duruş) rampa süresini saniye cinsinden ayarlar."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "V/F (Skaler) Kontrol", "right": "Fan ve pompa gibi sabit/standart yükler için temel kontrol", "hint": "Gerilim/frekans sabit" },
+    { "left": "Vektör / FOC Kontrol", "right": "Değişken ve düşük hızda yüksek tork isteyen ağır yükler", "hint": "Akı ve tork ayrı" },
+    { "left": "P0700 = 2", "right": "Komut kaynağını harici DI terminallerine (PLC/buton) ayarlar", "hint": "1=panel, 5=RS485" },
+    { "left": "P1000 = 2", "right": "Hız referans kaynağını AI1 (0–10 V analog giriş) yapar", "hint": "3=sabit frekanslar" },
+    { "left": "P1120 / P1121", "right": "Motorun hızlanma (kalkış) ve yavaşlama (duruş) rampa süreleri", "hint": "Ör. 2 s / 3 s" },
+    { "left": "PE Topraklama", "right": "Güvenlik sağlar ve yüksek frekanslı PWM gürültülerini bastırır", "hint": "EMC + İSG" }
+  ],
+  "quickCheck": [
+    {
+      "question": "Etiketinde 2 kutuplu (kutup çifti `p = 1`) ve 50 Hz yazan üç fazlı bir asenkron motor, AC sürücü ile 30 Hz frekansta çalıştırıldığında senkron devir sayısı kaç dev/dk olur?",
+      "options": ["900 dev/dk", "1500 dev/dk", "1800 dev/dk", "3000 dev/dk"],
+      "correctIndex": 2,
+      "explanation": "`ns = (60 × f) / p = (60 × 30) / 1 = 1800 dev/dk`."
+    },
+    {
+      "question": "Atölyede tek fazlı 220 V şebekeden beslenen bir AC motor sürücüsüne 220/380 V (Δ/Y) etiketli 0,75 kW üç fazlı asenkron motor bağlanacaktır. Motorun nominal torkta çalışması için klemens bağlantısı nasıl olmalıdır?",
+      "options": [
+        "Yıldız (Y) bağlantı",
+        "Üçgen (Δ) bağlantı",
+        "Sadece U1 ve V1 uçları bağlanıp W1 boş bırakılmalı",
+        "Motor sargıları şebeke nötrüne seri bağlanmalı"
+      ],
+      "correctIndex": 1,
+      "explanation": "1 fazlı 220 V sürücü çıkışında fazlar arası 220 V üç faz gerilim üretir; 220/380 V motorun her faz sargısının 220 V görmesi için Üçgen (Δ) bağlanması zorunludur."
+    },
+    {
+      "question": "Bir konveyör motoru PLC dijital çıkışlarıyla başlatılacak (`DI1`) ve hızı PLC'nin `0–10 V` analog çıkışı (`%QW80` → `AI1`) üzerinden kademesiz ayarlanacaktır. Sürücüde `P0700` ve `P1000` parametreleri sırasıyla hangi değerlere ayarlanmalıdır?",
+      "options": [
+        "P0700 = 1, P1000 = 1",
+        "P0700 = 2, P1000 = 2",
+        "P0700 = 2, P1000 = 3",
+        "P0700 = 5, P1000 = 1"
+      ],
+      "correctIndex": 1,
+      "explanation": "Harici dijital terminallerden komut için `P0700 = 2`, analog `AI1` girişinden hız referansı için `P1000 = 2` seçilir."
+    },
+    {
+      "question": "Sürücünün `P1000 = 2` (AI1, 0–10 V → 0–50 Hz doğrusal) olarak ayarlandığı bir hidrofor panosunda PLC `%QW80` analog çıkışından sürücüye 6 VDC göndermektedir. Sürücünün çıkış frekansı kaç Hz olur?",
+      "options": ["15 Hz", "25 Hz", "30 Hz", "40 Hz"],
+      "correctIndex": 2,
+      "explanation": "Doğrusal orantı: `f = (6 V / 10 V) × 50 Hz = 0,6 × 50 = 30 Hz`."
+    },
+    {
+      "question": "Yüksek ataletli bir santrifüj makinesini kontrol eden AC sürücü, Stop butonuna basıldığı anda sık sık 'DC Bara Aşırı Gerilim (Overvoltage)' hatası verip durmaktadır. İlk olarak hangi parametre düzenlenmelidir?",
+      "options": [
+        "P1121 yavaşlama rampa süresi uzatılmalıdır",
+        "P0304 motor gerilimi yarıya indirilmelidir",
+        "P1032 ters yön izni kapatılmalıdır",
+        "P0700 komut kaynağı 5 yapılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ağır yük çok kısa sürede yavaşlatılmaya çalışıldığında motor generatör gibi davranıp DC baraya enerji basar; `P1121` yavaşlama rampasını uzatmak (veya frenleme direnci eklemek) bu hatayı çözer."
+    },
+    {
+      "question": "PLC dijital çıkışlarıyla sürücüde 4 farklı sabit hız (10 Hz, 15 Hz, 25 Hz, 50 Hz) seçmek isteyen bir teknisyen `P1000` hız kaynağını hangi değere ayarlamalıdır?",
+      "options": ["P1000 = 1", "P1000 = 2", "P1000 = 3", "P1000 = 30"],
+      "correctIndex": 2,
+      "explanation": "`P1000 = 3` sabit frekans modunu (`P1001..P1004` ve `DI` seçimleri) etkinleştirir."
+    },
+    {
+      "question": "Bir AC motor sürücüsünün klemens bağlantısında değişiklik yapmak isteyen teknisyen, ana şalteri kapattıktan sonra neden yaklaşık 5 dakika bekleyip ölçü aletiyle kontrol yapmalıdır?",
+      "options": [
+        "Motor milinin tamamen soğuması için",
+        "Sürücü içindeki DC bara kondansatörlerinin tehlikeli yüksek DC gerilimi deşarj etmesi için",
+        "PLC IP adresinin sıfırlanması için",
+        "Yıldız-üçgen kontaktörünün bırakması için"
+      ],
+      "correctIndex": 1,
+      "explanation": "DC bara kondansatörleri şebeke kesildikten sonra da 310–540 VDC düzeyinde ölümcül enerji tutar; deşarj süresi beklenip voltaj yokluğu ölçülmeden dokunulmamalıdır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Yeni bir AC motor sürücüsünü tek fazlı 220 V şebekede 3 fazlı motorla harici terminal ve analog hız kontrolüne hazırlama adımlarını sıraya diziniz.",
+      "items": [
+        "3 fazlı (220/380 V) motor klemens köprülerini Üçgen (Δ) bağlantıya çevir ve PE topraklamasını yap",
+        "Şebeke girişini (L, N) giriş klemensine, motor uçlarını (U, V, W) çıkış klemensine ve DI1/AI1 kontrol uçlarını bağla",
+        "Enerji verip `P0003 = 3`, `P0010 = 30`, `P0970 = 1` ile fabrika ayarına sıfırla",
+        "Motor etiket verilerini (`P0304..P0311`), hızlanma/yavaşlama rampalarını (`P1120`, `P1121`) ve ters yön iznini (`P1032`) gir",
+        "`P0700 = 2` (harici terminal) ve `P1000 = 2` (analog AI1) ayarlayıp düşük hızda dönüş yönünü ve akımı test et"
+      ],
+      "explanation": "Önce enerjisiz doğru motor/güç/toprak bağlantısı, ardından fabrika sıfırlama, motor etiketi tanıtma ve en son komut/hız kaynağı seçilip test yapılır."
+    },
+    {
+      "prompt": "AC motor sürücüsünün iç yapısında sabit frekanslı şebeke elektriğinin değişken frekanslı motor beslemesine dönüşüm sırasını diziniz.",
+      "items": [
+        "Sabit frekanslı (50 Hz) 1~ veya 3~ AC şebeke gerilimi sürücü giriş terminallerine ulaşır",
+        "Doğrultucu diyot köprüsü alternatif gerilimi darbeli doğru gerilime (DC) çevirir",
+        "DC bara filtre katındaki bobin ve kondansatörler gerilimi düzleştirerek kararlı DC bara oluşturur",
+        "Mikroişlemci seçilen algoritmaya (V/F veya FOC) göre yüksek hızlı PWM kapı sinyalleri üretir",
+        "IGBT invertör katı bu PWM sinyalleriyle anahtarlama yaparak U–V–W çıkışında değişken frekanslı 3 fazlı AC üretir"
+      ],
+      "explanation": "Güç akışı her zaman AC Şebeke → Doğrultucu → DC Bara Filtre → Mikroişlemci PWM → IGBT İnvertör → Motor sırasıyla gerçekleşir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "PLC'den Analog Gerilim Gelmesine Rağmen Motorun Hiç Dönmemesi",
+      "scenario": "Hidrofor panosunda PLC'nin `%QW80` analog çıkışı sürücünün `AI1` ucuna, `%Q0.0` dijital çıkışı ise `DI1` ucuna bağlanmıştır. Teknisyen sürücüde `P0700 = 2` ve `P1000 = 2` ayarlarını yapmış, PLC'den `AI1`'e 7,5 VDC geldiğini multimetre ile doğrulamıştır; ancak sürücü ekranında '0,0 Hz' görünmekte ve motor hiç dönmemektedir. Kontrol edildiğinde PLC'nin `%Q0.0` çıkışının lojik 0 (kapalı) olduğu görülmüştür.",
+      "question": "AI1 ucunda 7,5 VDC bulunmasına rağmen motor neden dönmemektedir ve sorun nasıl çözülür?",
+      "options": [
+        "AI1 yalnızca hız (frekans) referansı verir, motoru başlatmaz; `P0700 = 2` modunda sürücünün çalışması için PLC'nin `%Q0.0` üzerinden `DI1` (ON/OFF1) dijital Start komutunu da aktif etmesi gerekir",
+        "7,5 VDC gerilim sürücüyü yakmıştır; 0–100 VAC uygulanmalıdır",
+        "Motor üçgen yerine yıldız bağlanırsa DI1 komutu olmadan da döner",
+        "P1120 hızlanma rampası 0 saniye yapılırsa Start komutuna gerek kalmaz"
+      ],
+      "correctIndex": 0,
+      "explanation": "AC sürücülerde komut kaynağı (`P0700`: Start/Stop) ve hız kaynağı (`P1000`: Frekans) birbirinden bağımsızdır. Hız referansı 7,5 V olsa bile `DI1` (ON/OFF1) başlatma sinyali gelmeden sürücü IGBT çıkışını aktif etmez."
+    },
+    {
+      "title": "Tek Fazlı Sürücüye Bağlı 3 Fazlı Motorun Yükte Boğulup Aşırı Isınması",
+      "scenario": "Bir atölyede tek fazlı 220 V girişli AC sürücüye yeni alınan 0,75 kW, 220/380 V (Δ/Y) üç fazlı asenkron motor kutusundan çıktığı şekliyle bağlanmıştır. Motor boşta 50 Hz'de dönmekte, ancak konveyöre yük bindiğinde devri hızla düşmekte, sürücü aşırı akım uyarısı vermekte ve motor gövdesi kısa sürede aşırı ısınmaktadır.",
+      "question": "Bu arızanın temel elektriksel sebebi nedir ve nasıl düzeltilmelidir?",
+      "options": [
+        "Motor fabrikadan 380 V için Yıldız (Y) bağlı gelmiştir; 1 fazlı sürücünün 3 × 220 V çıkışında Yıldız bağlı motor nominal geriliminin 1/√3'ünü görür ve torku 1/3'e düşer. Klemens köprüleri Üçgen (Δ) bağlantıya çevrilmelidir",
+        "Motor 50 Hz yerine 150 Hz'de çalıştırılırsa Yıldız bağlantıda tork üç katına çıkar",
+        "1 fazlı sürücünün çıkışına yalnızca 2 kablo bağlanıp W fazı boş bırakılmalıdır",
+        "P1032 ters yön parametresi 1 yapılırsa ısınma tamamen biter"
+      ],
+      "correctIndex": 0,
+      "explanation": "220/380 V etiketli motorlar kutudan genellikle Yıldız (Y) köprülü çıkar. 1 fazlı 220 V sürücü çıkışında fazlar arası 220 V ürettiğinden, Yıldız kalan motor sargısı başına yalnızca 127 V düşer ve moment `(1/√3)² = 1/3`'e iner. Klemens Üçgen (Δ) yapıldığında her sargı tam 220 V alır."
+    }
+  ]
+}

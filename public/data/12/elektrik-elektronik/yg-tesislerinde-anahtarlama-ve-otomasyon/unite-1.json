@@ -1,0 +1,417 @@
+{
+  "id": "12-elektrik-elektronik-yg-tesislerinde-anahtarlama-ve-otomasyon-u1",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "YG Tesislerinde Anahtarlama ve Otomasyon",
+  "subjectSlug": "yg-tesislerinde-anahtarlama-ve-otomasyon",
+  "branches": [
+    "yuksek-gerilim-sistemleri",
+    "elektrik-tesisatlari-ve-dagitim"
+  ],
+  "unitNumber": 1,
+  "title": "Metal Muhafazalı Modüler Hücreler",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Yg Tesislerinde Anahtarlama Ve Otomasyon 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/YG TESİSLERİNDE ANAHTARLAMA VE OTOMASYON_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "18-65",
+    "chapter": "1. Öğrenme Birimi: Metal Muhafazalı Modüler Hücreler"
+  },
+  "summaryCards": [
+    {
+      "heading": "Metal Muhafazalı Modüler Hücrelerin (MMMH) Yapısı ve Sınıflandırılması",
+      "coreIdea": "Orta gerilim (1 kV–52 kV, uygulamada genellikle 36 kV'a kadar) sistemlerinde anahtarlama, ölçme ve koruma donanımlarını kompakt metal bir gövde içinde toplayan yapılara MMMH denir.",
+      "detailedExplanation": "Metal muhafazalı modüler hücreler (MMMH); trafo merkezleri, güneş ve rüzgâr santralleri, sanayi tesisleri, hastaneler ve havalimanları gibi orta gerilim (OG) kullanan tesislerde TS EN IEC 62271-200 ve TEDAŞ şartnamelerine uygun şekilde tesis edilir. Yalıtım özelliklerine göre hava yalıtımlı ve SF6 gaz yalıtımlı olarak ikiye ayrılırlar. Hava yalıtımlı hücreler Metal Enclosed (bölmeler arası sadece bara bölümü dışında ayırıcı levha yok) ve Metal Clad (bölmeler arası iç ark güvenliği sağlayan metal levhalarla ayrılmış, kızaklı tip kesicili) olarak üretilirken; kompakt tip RMU hücrelerde tüm aktif elemanlar ve baralar SF6 gazı dolu sızdırmaz metal kazan içinde yer alır. İşletme sürekliliği kaybına (LSC) göre LSC1 sınıfında bakım için ana bara dahil tüm hücre enerjisi kesilirken, TEDAŞ şartnamelerinde istenen LSC2 (LSC2A/LSC2B) sınıfında ana bara enerjili kalsa bile diğer bölmelere güvenli erişim mümkündür. Bölmelendirme sınıfı ise topraklanmış metal levhalı PM ve yalıtkan bölmeli PI olarak ayrılır.",
+      "bulletPoints": [
+        "MMMH ana bölümleri: anahtarlama/kablo bağlantı, mekanizma, ana bara bağlantı ve alçak gerilim bölümleri.",
+        "Yalıtıma göre hava yalıtımlı (Metal Enclosed / Metal Clad) ve SF6 gaz yalıtımlı (RMU dahil) tipler vardır.",
+        "Bölmelendirme sınıfları PM (topraklanmış metal levha) ve PI (yalıtkan ayırıcı) olarak tanımlanır.",
+        "LSC2 sınıfı hücrelerde ana bara enerjili iken kablo veya kesici bölmesine güvenli bakım erişimi sağlanabilir."
+      ],
+      "examTip": "TEDAŞ şartnamelerinde istenen işletme sürekliliği sınıfının LSC2, standardın ise TS EN IEC 62271-200 olduğunu mutlaka aklınızda tutun.",
+      "commonMistakes": [
+        "Metal Enclosed ile Metal Clad hücreleri karıştırmak (Metal Clad'da bölmeler arası metal ayırıcı levhalar ve kızaklı kesici bulunur).",
+        "LSC1 sınıfında ana baranın enerjili kalabileceğini sanmak (LSC1'de tüm hücre ve ana bara enerjisi kesilmelidir)."
+      ],
+      "realWorldExample": "Bir hastane trafo merkezinde besleme kesintisini en aza indirmek için LSC2B sınıfı metal bölmelendirilmiş OG hücreleri tercih edilir.",
+      "textDiagram": "+---------------------------------------+\n|        ANA BARA BAĞLANTI BÖLÜMÜ       |\n+-------------------+-------------------+\n| ALÇAK GERİLİM (AG)|  MEKANİZMA &      |\n| RÖLE / ANALİZÖR   |  MİMİK DİYAGRAM   |\n+-------------------+-------------------+\n|    ANAHTARLAMA VE KABLO BAĞLANTI      |\n|  (Kesici / Yük Ayırıcı / Topraklama)  |\n+---------------------------------------+"
+    },
+    {
+      "heading": "MMMH Donanımı: Kesiciler, Ayırıcılar ve Topraklama Ayırıcısı",
+      "coreIdea": "Yüklü devreleri açıp kapatan kesiciler ile yüksüz izolasyon ve güvenli deşarj sağlayan ayırıcılar, mekanik ve elektriksel kilitlemelerle güvenli manevra düzeni oluşturur.",
+      "detailedExplanation": "Orta gerilim MMMH'lerde yük altında meydana gelen güçlü arkı söndürmek amacıyla günümüzde yüksek verimleri nedeniyle SF6 gazlı ve vakumlu kesiciler tercih edilir. SF6 gazlı kesicilerde yüksek dielektrik dayanımlı kükürt hekzaflorür gazı arkı söndürüp kontakları soğutur; vakumlu kesicilerde ise kontaklar havasız (vakumlu) hazne içinde bulunduğu için iyonlaşma ve ark oluşumu önlenir. Kesicilerin açma-kapama yapabilmesi için yay mekanizmasının kumanda kolu veya kurma motoruyla kurulması gerekir. Ayırıcılar (seksiyonerler) yüksüz devreleri fiziksel olarak ayırır; ancak SF6 gazlı yük ayırıcıları belirli yük akımlarını kesici olmadan da açıp kapatabilir. Topraklama ayırıcısı ise enerjisi kesilmiş YG hatlarındaki artık yükü güvenle toprağa aktarır. Sistemde enerjili çalışma kazalarını önlemek amacıyla kesici, yük ayırıcısı ve topraklama ayırıcısı arasında mekanik veya anahtarlı kilitleme tertibatı bulunur.",
+      "bulletPoints": [
+        "Kesiciler yüklü devreleri, standart ayırıcılar ise yüksüz devreleri açıp kapatır.",
+        "Vakumlu kesicilerde ark ortamı olmadığı için kontak ömrü uzundur ve boyutları küçüktür.",
+        "Kesici yay mekanizması kurulmadan kapama (I) veya açma (0) manevrası yapılamaz.",
+        "Topraklama ayırıcısı yalnızca hat enerjisiz ve yük ayırıcısı açıkken kapatılabilir."
+      ],
+      "examTip": "Sınavlarda 'Kesici ile ayırıcı arasındaki temel fark nedir?' sorusuna 'Kesici yük altında, ayırıcı yüksüz durumda açma-kapama yapar' netliğiyle yanıt verin.",
+      "commonMistakes": [
+        "Yük ayırıcısı kapalı değilken ve topraklama ayırıcısı açık değilken kesiciyi kapatmaya çalışmak.",
+        "Topraklama ayırıcısının enerji altındaki kısa devrelerde koruma yaptığını düşünmek (bakım öncesi güvenli deşarj elemanıdır)."
+      ],
+      "realWorldExample": "Bir fabrika dağıtım merkezinde bakım öncesinde önce kesici (0) ile açılır, ardından yük ayırıcısı açılır ve son olarak topraklama ayırıcısı kapatılır.",
+      "textDiagram": "Devreye Alma: [Yük Ayırıcı KAPAT] -> [Topraklama AÇ] -> [Yay Kur] -> [Kesici KAPAT (I)]\nDevreden Çıkarma: [Kesici AÇ (0)] -> [Yük Ayırıcı AÇ] -> [Topraklama KAPAT]"
+    },
+    {
+      "heading": "Koruma, Ölçme ve Gaz Basıncı İzleme Elemanları",
+      "coreIdea": "Mikroişlemcili koruma röleleri, akım/gerilim ölçü transformatörleri, kapasitif gerilim göstergeleri ve iki kontaklı SF6 gaz basınç göstergeleri hücrenin sürekli denetimini sağlar.",
+      "detailedExplanation": "MMMH donanımında güvenilir koruma ve izleme için akım ölçü transformatörlerinden beslenen koruma röleleri görev yapar. Fazlarda aşırı akım oluştuğunda röle ekranında 'PHASE FAULT', faz-toprak arızasında ise 'EARTH FAULT' uyarısı görünür ve röle kesicinin açma bobinini enerjilendirerek devreyi açar. TEDAŞ-MLZ/2006-002.D şartnamesine göre faz akım ayarı 100–1000 A, toprak akım ayarı 50–500 A ve algılama süresi 50–500 ms aralığında kademeli ayarlanabilir; yeni nesil röleler USB ve RS485 üzerinden SCADA ile haberleşir. SF6 gazlı hücrelerde ise yükseklikten etkilenmeyen hermetik ve sıcaklık kompanzeli, en az iki kontaklı gaz basıncı göstergesi kullanılır. Basınç anma değeri ile minimum çalışma değeri arasına düştüğünde 1. kontak AG bölümünde sarı ikaz lambasını yakar; minimum çalışma basıncının altına indiğinde 2. kontak kırmızı lambayı yakar ve tehlikeli arkı önlemek için kesici ile ayırıcıyı mevcut konumda elektriksel olarak kilitler.",
+      "bulletPoints": [
+        "Kapasitif gerilim göstergesi üç fazda OG varlığını L1, L2, L3 LED'leriyle bildirir.",
+        "SF6 gaz göstergesi 1. kontak sarı ikaz (düşük basınç), 2. kontak kırmızı ikaz ve kilitleme yapar.",
+        "Koruma rölesi akım trafosu sekonderinden beslenir; arıza türüne göre PHASE FAULT veya EARTH FAULT yazar.",
+        "AG bölümünde yardımcı röleler, klemens dizileri, uzaktan kumanda soketi ve enerji analizörü yer alır."
+      ],
+      "examTip": "SF6 gaz basıncı minimum seviyenin altına düştüğünde 2. kontağın kesiciyi açtırmadığını, aksine manevrayı önlemek için mevcut konumda kilitlediğini unutmayın.",
+      "commonMistakes": [
+        "SF6 basıncı kritik seviyeye düştüğünde kesiciyi hemen manuel açmaya çalışmak (elektriksel kilitleme güvenlik gereği devrededir).",
+        "Koruma rölesi ayar değerlerini gereğinden yüksek seçerek kısa devre korumayı geciktirmek."
+      ],
+      "realWorldExample": "Bir OG hücresinde sarı SF6 ikaz lambası yandığında SCADA merkezine uyarı düşer ve sızıntı bakım ekibi kesici basıncı kritik eşiğe inmeden müdahale eder.",
+      "textDiagram": "SF6 Basınç Göstergesi:\n  Normal Basınç   --> Yeşil Bölge (Manevra Serbest)\n  1. Kontak Eşiği --> Sarı Lamba + SCADA İkazı\n  2. Kontak Eşiği --> Kırmızı Lamba + Kesici/Ayırıcı Kilitleme"
+    },
+    {
+      "heading": "Fonksiyonel Birimler (Modüler Hücre Çeşitleri)",
+      "coreIdea": "Giriş-çıkış, kesicili çıkış, transformatör koruma, ölçü, kuplaj ve yükseltici hücreler bir araya gelerek eksiksiz bir OG dağıtım merkezi oluşturur.",
+      "detailedExplanation": "Modüler hücreler üstlendikleri göreve göre fonksiyonel birimlere ayrılır ve tek hat şemasında yan yana dizilir. Giriş-çıkış (hat) hücresi şebekeden gelen veya başka merkeze giden OG hattını kontrol eder; içinde üç konumlu yük ayırıcısı (kapalı-açık-topraklı) ve kapasitif gerilim göstergesi bulunur. Kesicili giriş/çıkış hücresi büyük güçlü hatlarda koruma rölesi ve akım trafosuyla birlikte aşırı akım ve kısa devre koruması yapar. Sigortalı yük ayırıcılı transformatör koruma hücresi dağıtım trafolarını aşırı akım ve kısa devrelere karşı OG sigortaları ile korur; sigortalardan biri attığında vurucu pim mekanizması yük ayırıcısını üç fazlı olarak açtırır. Ölçü hücresi akım ve gerilim transformatörleriyle enerji analizörü ve sayaç için ölçüm verisi üretir. Bara kuplaj ve yükseltici hücreler ise birden fazla barayı birleştirmek veya barayı diğer hücrelerin aynı bara seviyesine taşımak için kullanılır.",
+      "bulletPoints": [
+        "Giriş-çıkış hücresinde yük ayırıcısı ve topraklama ayırıcısı bulunur.",
+        "Sigortalı transformatör koruma hücresinde YG sigortası attığında vurucu pim üç fazı birden açtırır.",
+        "Ölçü hücresi gerilim ve akım trafoları ile sayaç/analizör beslemesini sağlar.",
+        "Bara kuplaj hücresi iki ayrı fider barasını senkron biçimde birbirine bağlar veya ayırır."
+      ],
+      "examTip": "Sigortalı yük ayırıcılı hücrede bir faz sigortası attığında trafonun iki faza kalmaması için mekanik açtırma piminin yük ayırıcısını üç fazlı açtırdığını vurgulayın.",
+      "commonMistakes": [
+        "Ölçü hücresi ile kesicili koruma hücresinin görevlerini birbirine karıştırmak.",
+        "Giriş-çıkış hücresindeki 3 konumlu ayırıcının aynı anda hem hat hem toprak konumunda olabileceğini düşünmek."
+      ],
+      "realWorldExample": "Bir AVM trafo merkezinde sırasıyla Giriş Hücresi + Ölçü Hücresi + Sigortalı Trafo Koruma Hücresi yan yana birleştirilerek tek hat dağıtımı kurulur.",
+      "textDiagram": "[Giriş Hücresi] === Ana Bara === [Ölçü Hücresi] === Ana Bara === [Trafo Koruma Hücresi]\n     |                                   |                                   |\n  Şebeke                             Analizör/Sayaç                    OG/AG Trafo"
+    },
+    {
+      "heading": "MMMH Montajı, Bağlantıları, Manevra ve Bakım Kuralları",
+      "coreIdea": "Prefabrik dağıtım merkezlerinde hücrelerin teraziye alınıp eklenmesi, ana bara ve OG kablo başlıklarının torkunda sıkılması ve periyodik bakımların enerjisiz ortamda yapılması şarttır.",
+      "detailedExplanation": "Metal muhafazalı modüler hücreler genellikle monoblok beton veya sac prefabrik dağıtım merkezlerine kurulur; kablo galerisinin derinliği ve bükülme yarıçapları OG kablo tipine uygun bırakılmalıdır. Hücreler zemindeki çelik U profiller üzerine vinç veya transpaletle yerleştirilip su terazisiyle hizalanır ve yan duvar cıvatalarıyla birbirine eklenir. Ana bara bağlantılarında bakır baralar izolatör mesnetlerine monte edilir ve cıvatalar üretici tork değerine göre sıkılıp işaretlenir. OG giriş-çıkış kabloları uygun harici/dahili kablo başlığı yapılarak pabuçlarla hücre klemenslerine bağlanır; ekran topraklamaları mutlaka yapılır. AG bölümünde ise hücreler arası sinyal, kilitleme ve besleme kabloları ray klemenslere bağlanır. Periyodik bakımlarda kesici ve ayırıcı mekanizmaları temizlenir, yağlanır, kontak geçiş dirençleri ve SF6 gaz basınçları kontrol edilir; bakım öncesi mutlaka enerji kesilip topraklama ayırıcısı kapatılır.",
+      "bulletPoints": [
+        "Hücre montajında zemin terazisi, U profil sabitleme ve duvar/arka boşluk mesafelerine uyulur.",
+        "Ana bara ve OG kablo başlığı bağlantıları tork anahtarıyla sıkılarak işaretlenir.",
+        "OG kablo ekranları topraklama barasına bağlanarak kaçak akım ve gerilim riskleri önlenir.",
+        "Bakımda izole eldiven, baret, vizör, izole paspas ve ıstaka/gerilim dedektörü zorunludur."
+      ],
+      "examTip": "Kablo bağlantısı yapılan bir hücrede OG kablo ekranının (blendajının) akım trafosundan geçirilip geçirilmemesine göre topraklama yönüne dikkat edilmesi gerekir.",
+      "commonMistakes": [
+        "Bara cıvatalarını göz kararı sıkmak (gevşek bağlantı ısınma ve ark oluşturur, aşırı sıkma yiv bozar).",
+        "Topraklama ayırıcısını kapatmadan ve gerilim dedektörüyle kontrol etmeden hücre kapağını açmak."
+      ],
+      "realWorldExample": "Yeni kurulan bir güneş enerjisi santrali dağıtım binasında tüm bara cıvataları tork anahtarıyla sıkıldıktan sonra termal kamera takibi için beyaz kalemle işaretlenir.",
+      "textDiagram": "Montaj Sırası:\n1. Prefabrik Zemin & Kablo Kanalı Kontrolü\n2. Hücrelerin Teraziye Alınması ve Yan Eklenmesi\n3. Ana Bara Montajı & Torklu Sıkma\n4. OG Kablo Başlığı & AG Klemens Bağlantısı\n5. Topraklama & İzolasyon Testi"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "MMMH (Metal Muhafazalı Modüler Hücre)",
+      "definition": "Orta gerilim (1–52 kV) sistemlerinde anahtarlama, ölçme ve koruma elemanlarını metal bir muhafaza içinde toplayan modüler düzenek.",
+      "note": "TS EN IEC 62271-200 standardına göre üretilir."
+    },
+    {
+      "term": "SF6 (Kükürt Hekzaflorür)",
+      "definition": "Yüksek dielektrik dayanımına ve ark söndürme özelliğine sahip, gaz yalıtımlı hücrelerde ve kesicilerde kullanılan yalıtkan gaz."
+    },
+    {
+      "term": "Metal Clad",
+      "definition": "Ana bölümleri birbirinden topraklanmış metal ayırıcı levhalarla ayrılmış ve kızaklı tip kesici kullanılan hava yalıtımlı hücre tipi."
+    },
+    {
+      "term": "LSC2 Sınıfı",
+      "definition": "Ana bara enerjili kalsa bile diğer hücre bölmelerine bakım için güvenli erişime izin veren işletme sürekliliği sınıfı."
+    },
+    {
+      "term": "Mimik Diyagram",
+      "definition": "Hücrenin ön panelinde kesici, ayırıcı ve topraklama ayırıcısının konumunu ve enerji akışını gösteren şematik gösterge."
+    },
+    {
+      "term": "Kapasitif Gerilim Göstergesi",
+      "definition": "OG baralarında veya kablo başlıklarında gerilim bulunup bulunmadığını LED ışıklarla gösteren güvenlik elemanı."
+    },
+    {
+      "term": "RMU (Ring Main Unit)",
+      "definition": "Tüm anahtarlama elemanları ve baraları SF6 gazı dolu sızdırmaz metal bir kazan içinde yer alan kompakt tip hücre grubu."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Uygulamada orta gerilim (OG) hangi gerilim aralığını kapsar?",
+      "back": "1 kV ile 52 kV arasındaki alternatif akım gerilimleri uygulamada orta gerilim (OG) olarak adlandırılır; TEDAŞ şartnamelerinde genellikle 36 kV'a kadar MMMH kullanılır.",
+      "hint": "Yönetmelikte 1000 V üstü YG sayılır.",
+      "tag": "Temel Kavram"
+    },
+    {
+      "front": "Kesici ile ayırıcı arasındaki en önemli çalışma farkı nedir?",
+      "back": "Kesici yüklü devreleri (akım geçerken) açıp kapatabilirken, standart ayırıcı sadece yüksüz devreleri fiziksel olarak ayırmak için kullanılır.",
+      "hint": "Ark söndürme yeteneği.",
+      "tag": "Donanım"
+    },
+    {
+      "front": "SF6 gaz basıncı minimum çalışma basıncının altına indiğinde 2. kontak ne yapar?",
+      "back": "AG bölümündeki kırmızı ikaz lambasını yakar, SCADA'ya kontak bilgisi gönderir ve kesici/ayırıcıyı mevcut konumunda elektriksel olarak kilitler.",
+      "hint": "Tehlikeli arkı önlemek için manevrayı engeller.",
+      "tag": "Güvenlik"
+    },
+    {
+      "front": "TEDAŞ şartnamelerinde istenen işletme sürekliliği sınıfı hangisidir?",
+      "back": "LSC2 (LSC2A / LSC2B) sınıfı; bu sınıfta ana bara enerjili iken diğer bölmelere güvenli erişim sağlanabilir.",
+      "hint": "Loss of Service Continuity.",
+      "tag": "Standart"
+    },
+    {
+      "front": "Koruma rölesi ekranında 'EARTH FAULT' mesajı ne anlama gelir?",
+      "back": "Faz ile toprak arasında anormal akım değişimi (toprak arızası) algılandığını ve rölenin kesici açma bobinine komut gönderdiğini belirtir.",
+      "hint": "Phase fault ile karıştırma.",
+      "tag": "Koruma"
+    },
+    {
+      "front": "Sigortalı yük ayırıcılı trafo koruma hücresinde sigorta atınca neden tüm fazlar açılır?",
+      "back": "Sigorta başlığındaki vurucu pim mekanik açtırma düzenini tetikleyerek yük ayırıcısının üç fazını birden açtırır ve trafonun eksik fazda kalmasını önler.",
+      "hint": "Vurucu pim mekanizması.",
+      "tag": "Fonksiyonel Birim"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Metal Enclosed (metal muhafazalı) hücrelerde tüm bölümler arasında iç arkı önleyen metal ayırıcı levhalar ve kızaklı kesici bulunur.",
+      "isTrue": false,
+      "explanation": "Bu özellik Metal Clad (metal bölmelendirilmiş) hücrelere aittir; Metal Enclosed hücrelerde bara bölümü dışında bölmeler arası ayırıcı levha yoktur."
+    },
+    {
+      "statement": "Vakumlu kesicilerde kontaklar havası boşaltılmış hazne içinde açılıp kapandığı için ark oluşumu önlenir ve az bakım gerektirir.",
+      "isTrue": true,
+      "explanation": "Vakum ortamında iyonlaşacak hava bulunmadığından dielektrik dayanım çok yüksektir."
+    },
+    {
+      "statement": "Topraklama ayırıcısı, hat üzerinde enerji varken kısa devreleri söndürmek amacıyla kapatılır.",
+      "isTrue": false,
+      "explanation": "Topraklama ayırıcısı yalnızca enerjisi kesilmiş hatlardaki artık enerjiyi güvenli biçimde toprağa aktarmak için kapatılır; enerji varken kapatılması büyük iş kazasına yol açar."
+    },
+    {
+      "statement": "MMMH'de kullanılan SF6 gaz basıncı göstergesi yükseklikten etkilenmemek için hermetik ve sıcaklık kompanzeli olmalıdır.",
+      "isTrue": true,
+      "explanation": "Atmosfer basıncı ve ortam sıcaklığı değişimlerinin ölçümü bozmaması için hermetik, mutlak basınçlı ve sıcaklık kompanzeli tipler kullanılır."
+    },
+    {
+      "statement": "MMMH'lerde ana bara bağlantıları yapılırken cıvatalar üreticinin belirttiği tork değerinde sıkılmalıdır.",
+      "isTrue": true,
+      "explanation": "Doğru tork değeri kontak direncini düşük tutarak ısınma ve gevşeme kaynaklı ark riskini önler."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "AC metal muhafazalı anahtarlama ve kontrol düzenleri için ülkemizde ve uluslararası alanda ____ standardı uygulanır.",
+      "answer": "TS EN IEC 62271-200",
+      "acceptableAnswers": [
+        "TS EN IEC 62271-200",
+        "IEC 62271-200",
+        "TS EN - IEC 62271-200"
+      ],
+      "hint": "62271 serisi OG hücre standardı.",
+      "explanation": "TEDAŞ şartnamelerine göre 1 kV–52 kV arası MMMH'lerde TS EN IEC 62271-200 standardı esas alınır."
+    },
+    {
+      "prompt": "Tüm anahtarlama elemanları ve baraları SF6 gazı dolu sızdırmaz metal kazan içinde yer alan kompakt hücrelere ____ denir.",
+      "answer": "RMU",
+      "acceptableAnswers": [
+        "RMU",
+        "Ring Main Unit",
+        "Kompakt tip RMU"
+      ],
+      "hint": "Üç harfli İngilizce kısaltma.",
+      "explanation": "RMU (Ring Main Unit) hücreler sızdırmaz tek kazan içinde SF6 yalıtımlı olarak üretilir."
+    },
+    {
+      "prompt": "Koruma rölesi fazlar arası aşırı akım tespit ettiğinde ekranında ____ mesajı görünür.",
+      "answer": "PHASE FAULT",
+      "acceptableAnswers": [
+        "PHASE FAULT",
+        "Phase Fault"
+      ],
+      "hint": "İngilizce 'faz arızası'.",
+      "explanation": "Faz aşırı akım arızasında PHASE FAULT, toprak arızasında EARTH FAULT mesajı görüntülenir."
+    },
+    {
+      "prompt": "MMMH ön panelinde kesici ve ayırıcıların konumlarını gösteren şematik düzene ____ denir.",
+      "answer": "mimik diyagram",
+      "acceptableAnswers": [
+        "mimik diyagram",
+        "Mimik diyagram"
+      ],
+      "hint": "Mekanizma yuvasının bulunduğu ön şema.",
+      "explanation": "Mimik diyagram operatörün hücre içi anahtarlama durumunu görsel olarak takip etmesini sağlar."
+    },
+    {
+      "prompt": "Bölmeleri birbirinden topraklanmış metal levhalarla ayıran MMMH bölmelendirme sınıfı ____ sınıfıdır.",
+      "answer": "PM",
+      "acceptableAnswers": [
+        "PM",
+        "PM sınıfı"
+      ],
+      "hint": "Partition Metallic kısaltması.",
+      "explanation": "PM (Partition Metallic) metal bölmelendirme, PI (Partition Insulating) ise yalıtkan bölmelendirme sınıfıdır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "SF6 Gazlı Kesici",
+      "right": "Yüksek dielektrik dayanımlı gaz ile ark söndüren kesici",
+      "hint": "Kükürt hekzaflorür kullanır."
+    },
+    {
+      "left": "Vakumlu Kesici",
+      "right": "Havasız hazne içinde arkı önleyen kesici",
+      "hint": "İyonlaşma ortamı yoktur."
+    },
+    {
+      "left": "Topraklama Ayırıcısı",
+      "right": "Enerjisi kesilmiş hattaki artık yükü toprağa aktaran eleman",
+      "hint": "Bakım güvenliği sağlar."
+    },
+    {
+      "left": "LSC2 Sınıfı",
+      "right": "Ana bara enerjiliyken diğer bölmelere erişim sağlayan sınıf",
+      "hint": "İşletme sürekliliği sınıfı."
+    },
+    {
+      "left": "Kapasitif Gerilim Göstergesi",
+      "right": "Üç fazda OG varlığını LED ışıklarla bildiren gösterge",
+      "hint": "L1, L2, L3 lambaları."
+    },
+    {
+      "left": "Bara Kuplaj Hücresi",
+      "right": "İki ayrı ana barayı birleştiren veya ayıran fonksiyonel birim",
+      "hint": "Kuplaj görevi yapar."
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi Metal Clad (metal bölmelendirilmiş) hücrelerin özelliklerinden biridir?",
+      "options": [
+        "Bölümler arasında bara bölümü dışında ayırıcı levha bulunmaz",
+        "Bölmeler arası metal ayırıcı levhalar ve kızaklı tip kesici bulunur",
+        "Sadece dış ortam direk üstü montajında kullanılır",
+        "Hiçbir zaman LSC2 sınıfında üretilemez"
+      ],
+      "correctIndex": 1,
+      "explanation": "Metal Clad hücrelerde bölümler iç arklara karşı metal levhalarla ayrılır ve gövdeden ayrılabilen kızaklı kesici kullanılır."
+    },
+    {
+      "question": "Kesicili bir MMMH'yi devreye alma manevrasında doğru sıralama aşağıdakilerden hangisidir?",
+      "options": [
+        "Kesiciyi kapat -> Topraklama ayırıcısını aç -> Yük ayırıcısını kapat",
+        "Topraklama ayırıcısını kapat -> Kesiciyi kapat -> Yük ayırıcısını aç",
+        "Yük ayırıcısını kapat -> Topraklama ayırıcısını aç -> Yayı kur -> Kesiciyi kapat",
+        "Yayı kur -> Topraklama ayırıcısını kapat -> Yük ayırıcısını aç"
+      ],
+      "correctIndex": 2,
+      "explanation": "Devreye alırken önce yük ayırıcısı kapatılır, topraklama ayırıcısı açılır, kesici yayı kurulur ve kapama butonuna (I) basılır."
+    },
+    {
+      "question": "SF6 gaz basıncı göstergesinin 1. kontağı konum değiştirdiğinde aşağıdaki olaylardan hangisi gerçekleşir?",
+      "options": [
+        "AG bölümünde kırmızı lamba yanar ve kesici kilitlenir",
+        "AG bölümünde sarı ikaz lambası yanar ve SCADA'ya kontak bilgisi gider",
+        "Topraklama ayırıcısı otomatik olarak kapanır",
+        "Kapasitif gerilim göstergesi devre dışı kalır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gaz basıncı anma değeri ile minimum çalışma değeri arasına düştüğünde 1. kontak sarı ikaz lambasını yakar ve SCADA'ya uyarı gönderir."
+    },
+    {
+      "question": "TEDAŞ-MLZ/2006-002.D şartnamesine göre koruma rölelerinde toprak akım ayar değeri hangi aralıkta ayarlanabilmelidir?",
+      "options": [
+        "5 A – 50 A arası",
+        "50 A – 500 A arası",
+        "100 A – 1000 A arası",
+        "500 A – 5000 A arası"
+      ],
+      "correctIndex": 1,
+      "explanation": "Şartnameye göre faz akım ayarı 100–1000 A, toprak akım ayarı ise 50 A adımlarla 50–500 A arasında ayarlanabilir."
+    },
+    {
+      "question": "MMMH'lerde bakım çalışmasına başlamadan önce aşağıdakilerden hangisi kesinlikle yapılmalıdır?",
+      "options": [
+        "Yük ayırıcısı kapalı tutulup sadece kesici açılmalıdır",
+        "Enerji kesilmeli, gerilim göstergesinden kontrol edilmeli ve topraklama ayırıcısı kapatılmalıdır",
+        "SF6 gazı tamamen tahliye edilmelidir",
+        "Koruma rölesi sökülüp kısa devre edilmelidir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Güvenli bakım için enerji kesilir, gerilimin olmadığı doğrulanır ve topraklama ayırıcısı kapatılarak artık yük toprağa aktarılır."
+    },
+    {
+      "question": "Bir dağıtım merkezinde OG kablo bağlantısı yapılırken elektriksel güvenlik ve koruma rölesi ölçümü için neye dikkat edilir?",
+      "options": [
+        "Kablo ekranı (blendajı) boşta bırakılır",
+        "Kablo pabuçları gevşek bırakılarak esneklik sağlanır",
+        "OG kablo başlığı uygun şekilde yapılır ve kablo ekranı topraklama barasına bağlanır",
+        "Ana bara ile topraklama barası doğrudan köprülenir"
+      ],
+      "correctIndex": 2,
+      "explanation": "OG kablo başlığı izolasyon kurallarına göre hazırlanır, pabuçlar torkunda sıkılır ve kablo ekranı topraklama barasına irtibatlandırılır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Kesicili bir MMMH hücresini güvenli şekilde devreden çıkarma manevrasını sıraya koyunuz.",
+      "items": [
+        "Kesici yayının kurulu olduğunu kontrol edip açma (0) butonuna basmak",
+        "Kapasitif gerilim göstergesinden üç fazlı gerilimin kesildiğini doğrulamak",
+        "Kesiciyi kilitleyip anahtarla yük ayırıcısının kilidini açmak",
+        "Yük ayırıcısı kontaklarını açmak",
+        "Topraklama ayırıcısı kontaklarını kapatmak"
+      ],
+      "explanation": "Önce yük kesiciyle kesilir, gerilimsizlik teyit edilir, ardından yük ayırıcısı açılır ve son olarak topraklama ayırıcısı kapatılır."
+    },
+    {
+      "prompt": "Metal muhafazalı modüler hücrelerin sahaya montaj aşamalarını sıraya koyunuz.",
+      "items": [
+        "Prefabrik dağıtım merkezi zemin ve kablo kanalı ölçülerinin kontrolü",
+        "Hücrelerin taşıma araçlarıyla yerine yerleştirilip su terazisiyle hizalanması",
+        "Yan yana gelen hücrelerin gövde cıvatalarıyla birbirine eklenmesi",
+        "Ana bara bağlantılarının yapılıp tork anahtarıyla sıkılması",
+        "OG giriş-çıkış kablo başlıklarının ve AG klemens bağlantılarının tamamlanması"
+      ],
+      "explanation": "Doğru montaj sırası; zemin hazırlığı, teraziye alma, hücre birleştirme, ana bara montajı ve kablo/AG bağlantılarıdır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "SF6 Basınç İkazı Veren Kesicili Hücre",
+      "scenario": "Bir organize sanayi bölgesi dağıtım merkezinde teknisyen, 34,5 kV kesicili çıkış hücresinin AG panelinde kırmızı SF6 gaz basıncı lambasının yandığını ve SCADA ekranında düşük gaz basıncı alarmı oluştuğunu görür. İşletme mühendisi hattı manuel olarak hemen açmasını ister.",
+      "question": "Bu durumda teknisyen nasıl hareket etmelidir?",
+      "options": [
+        "Kesicinin önündeki mekanik açma butonuna kuvvetlice basarak hattı zorla açmalıdır",
+        "Hücrenin kilidini kırıp yük ayırıcısını yük altında açmalıdır",
+        "Basınç minimum çalışma değerinin altına düştüğü için 2. kontağın kesiciyi kilitlediğini bilmeli, bu hücrede manevra yapmayıp üst besleme kesicisinden enerjiyi kestikten sonra gaz kaçağına müdahale etmelidir",
+        "Hücre kapağını açıp kompresörle hava basmalıdır"
+      ],
+      "correctIndex": 2,
+      "explanation": "SF6 basıncı kritik eşiğin altına indiğinde yalıtım ve ark söndürme yeteneği kaybolur; 2. kontak kesiciyi kilitler. Manevra üst kademe kesicisinden yapılmalıdır."
+    },
+    {
+      "title": "Trafo Koruma Hücresinde Tek Faz Sigorta Atması",
+      "scenario": "Sigortalı yük ayırıcılı transformatör koruma hücresinde L2 fazı YG sigortasının vurucu pimi dışarı çıkmış ve hücredeki yük ayırıcısı otomatik olarak açılmıştır. Teknisyen sadece atan L2 sigortasını değiştirip sistemi hemen devreye almak istemektedir.",
+      "question": "Arızayı gidermek ve güvenliği sağlamak için hangi işlem en doğrudur?",
+      "options": [
+        "Enerjiyi kesmeden izole penseyle sadece L2 sigortasını değiştirmek",
+        "Enerjinin kesildiğini kapasitif göstergeden doğrulayıp topraklama ayırıcısını kapattıktan sonra aynı değerde YG sigortalarıyla değişim yapmak ve arıza sebebini kontrol etmek",
+        "Vurucu pimi içeri iterek eski sigortayı tekrar yerine takmak",
+        "Sigortasız bakır çubuk bağlayarak trafoyu beslemek"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sigorta değişiminden önce enerji kesilip topraklama yapılmalı, izole pense ve dielektrik eldiven kullanılmalı, trafo tarafında kısa devre olup olmadığı kontrol edilmelidir."
+    }
+  ]
+}

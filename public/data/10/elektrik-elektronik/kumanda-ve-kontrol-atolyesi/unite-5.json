@@ -1,0 +1,371 @@
+{
+  "id": "10-elektrik-elektronik-kumanda-ve-kontrol-atolyesi-u5",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Kumanda ve Kontrol Atölyesi",
+  "subjectSlug": "kumanda-ve-kontrol-atolyesi",
+  "branches": [
+    "endustriyel-bakim-onarim",
+    "otomasyon-sistemleri"
+  ],
+  "unitNumber": 5,
+  "title": "Elektropnömatik Sistemler",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Kumanda Ve Kontrol Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KUMANDA VE KONTROL ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "195-222",
+    "chapter": "5. Öğrenme Birimi: Elektropnömatik Sistemler"
+  },
+  "summaryCards": [
+    {
+      "heading": "Elektropnömatik Sistemlerin Yapısı ve Selenoid Valfler",
+      "coreIdea": "Elektropnömatik sistemler, pnömatiğin güçlü ve hızlı hareket yeteneğini elektrik/elektronik kumandanın esnekliğiyle birleştirir; iki alan arasında köprüyü selenoid valfler kurar.",
+      "detailedExplanation": "Saf pnömatik devreler karmaşıklaştıkça çok uzun hava hortumları nedeniyle sinyal gecikmeleri ve montaj zorlukları ortaya çıkar. Elektropnömatik sistemlerde sinyal işleme kısmı 24 V DC elektrik kumanda devresiyle (butonlar, röleler, sensörler, zaman röleleri veya PLC) yapılırken, iş yapma kısmı basınçlı hava ile çalışır. İki kısım arasındaki geçiş elemanı selenoid (elektromanyetik) bobinli yön kontrol valfleridir. Tek bobinli (monostabil, yay geri getirmeli) 5/2 selenoid valfte bobin enerjilendiği sürece valf aktif konumda kalır, enerji kesilince yay eski konumuna döndürür. Çift bobinli (bistabil, hafızalı) 5/2 selenoid valfte ise bir bobine anlık sinyal verilmesi valfin o konumda kalması için yeterlidir.",
+      "bulletPoints": [
+        "Kumanda gerilimi iş güvenliği nedeniyle çoğunlukla 24 V DC seçilir.",
+        "Tek bobinli valf (yay geri getirmeli) elektrik kesildiğinde güvenli başlangıç konumuna döner.",
+        "Çift bobinli (bistabil) valfte Y1 ve Y2 bobinleri aynı anda enerjilenirse valf konum değiştiremez (sinyal çakışması).",
+        "Selenoid valf üzerindeki manuel test butonuyla elektriksel arıza mı yoksa pnömatik arıza mı olduğu kolayca ayırt edilir."
+      ],
+      "examTip": "Çift bobinli 5/2 selenoid valfte aynı anda iki bobine birden (Y1 ve Y2) enerji verilmesi durumunda valf hareket edemez ve bobinler aşırı ısınır; devrede mühürleme/sınır sinyali dikkatle kurulmalıdır.",
+      "commonMistakes": [
+        "24 V DC selenoid bobinine yanlışlıkla 230 V AC uygulayarak bobini yakmak.",
+        "Çift bobinli valfte sürekli basılı kalan sınır anahtarı yüzünden karşı bobin enerjilendiğinde valfin geçmemesine şaşırmak."
+      ],
+      "realWorldExample": "Otomatik dolum hattında silindir ileri çıkıp şişe dolarken sensörden gelen 24 V DC sinyal PLC veya röle üzerinden selenoid valf bobinini tetikleyip pistonu geri çeker.",
+      "textDiagram": "24V DC ──► [Buton / Sensör] ──► [Röle (K1)] ──► [Selenoid Bobin (Y1)] ══(Hava)══► [Silindir]"
+    },
+    {
+      "heading": "Endirekt Kumanda, Röle Kullanımı ve Mühürleme",
+      "coreIdea": "Endirekt elektropnömatik kumandada buton ve sensörler doğrudan selenoid bobini yerine önce bir yardımcı röleyi sürer; röle kontakları ise selenoid valfi enerjiler.",
+      "detailedExplanation": "Direkt kumandada Start butonu doğrudan selenoid bobinine akım gönderir; ancak çoklu şartlar, mühürleme, acil durdurma ve sensör koruma gereken sistemlerde endirekt kumanda (röleli kumanda) tercih edilir. Endirekt devrede buton veya sensör 24 V DC yardımcı röle bobinini (K1) çektirir; rölenin birden fazla NO/NC kontağı hem mühürleme yapar hem de selenoid valf bobinini (Y1) enerjiler. Tek bobinli selenoid valf kullanılan sistemde silindirin ileri konumda kalması isteniyorsa röle devresinde mühürleme yapılır; silindir geri dönüş sensörüne/butonuna basıldığında mühürleme düşer ve valf yayı silindiri geri çeker.",
+      "bulletPoints": [
+        "Röleler düşük akımlı sensör çıkışlarını (ör. reed switch) korur ve çoklu kontak çoğaltma sağlar.",
+        "Endirekt kumandada tek bobinli valfle bile hafızalı (ileri-bekle-geri) hareket elde edilebilir.",
+        "Acil Stop butonu 24 V DC kumanda beslemesinin en başına seri bağlanır.",
+        "Elektropnömatik şemada sol tarafta elektrik kumanda merdiveni (+24 V üstte, 0 V altta), sağ tarafta pnömatik güç şeması çizilir."
+      ],
+      "examTip": "Sensör kontak akımı küçük olduğu için yüksek akım çeken büyük selenoid bobinleri doğrudan sensöre değil, araya yardımcı röle koyularak sürülmelidir.",
+      "commonMistakes": [
+        "Tek bobinli valfte mühürleme yapmadan Start'a anlık basıp silindirin yarı yoldan geri dönmesine şaşırmak.",
+        "Röle bobinindeki serbest geçiş (flyback) diyodunu ters bağlayıp 24 V DC kaynağını kısa devre etmek."
+      ],
+      "realWorldExample": "Bir pres devresinde Start butonuna anlık basıldığında K1 rölesi mühürlenerek Y1 bobinini çeker, silindir ileri gidip B2 sınır sensörüne dokununca K1 mühürlemesi bozulur ve yayla geri döner.",
+      "textDiagram": "+24V ──► [Start // K1 NO] ──► [B2 Sensör NC] ──► [K1 Bobin] ──► 0V  |  [K1 NO] ──► [Y1 Selenoid]"
+    },
+    {
+      "heading": "Temassız Algılayıcılar (Sensörler): Reed, Endüktif, Kapasitif, Optik",
+      "coreIdea": "Temassız algılayıcılar fiziksel temas olmadan silindir konumunu veya iş parçasının varlığını algılayarak elektropnömatik devreye 24 V DC sinyal üretir.",
+      "detailedExplanation": "Otomasyon sistemlerinde mekanik makaralı sınır anahtarlarının yerini aşınmayan ve hızlı tepki veren temassız sensörler almıştır. Manyetik (Reed Switch) sensörler pnömatik silindir gövdesine takılır ve içindeki kalıcı mıknatıslı piston yaklaştığında kontak kapatır. Endüktif sensörler yalnızca metal (demir, alüminyum, bakır) cisimleri elektromanyetik alan değişimiyle algılar. Kapasitif sensörler metal olan ve olmayan (plastik, ahşap, sıvı, cam) tüm malzemeleri dielektrik değişimle algılar. Optik (fotoelektrik) sensörler ise kızılötesi veya lazer ışık huzmesinin kesilmesi/yansımasıyla uzak mesafeden nesne algılar.",
+      "bulletPoints": [
+        "Manyetik (Reed) sensör: Yalnızca mıknatıslı pnömatik silindirlerin strok konumunu algılar.",
+        "Endüktif sensör: Yalnızca metal cisimleri kısa mesafeden (2–15 mm) algılar; plastik ve ahşabı görmez.",
+        "Kapasitif sensör: Hem metal hem metal dışı (plastik, sıvı, tahıl, cam) cisimleri algılar.",
+        "Optik sensör: Cisimden yansımalı, reflektörlü veya karşılıklı (alıcı-verici) tipte uzak mesafeleri algılar."
+      ],
+      "examTip": "Plastik şişe veya sıvı seviyesini temas etmeden algılamak için Endüktif değil Kapasitif (veya Optik) sensör seçilir; yalnızca metal algılanacaksa Endüktif sensör kullanılır.",
+      "commonMistakes": [
+        "3 kablolu (Kahverengi: +24 V, Mavi: 0 V, Siyah: Çıkış) PNP sensörü NPN girişe bağlamaya çalışmak.",
+        "Endüktif sensörle plastik kutu algılamaya çalışmak."
+      ],
+      "realWorldExample": "İçecek dolum hattında cam/plastik şişenin varlığı optik veya kapasitif sensörle, alüminyum kapağın varlığı ise endüktif sensörle kontrol edilir.",
+      "textDiagram": "3 Kablolu PNP Sensör: Kahverengi (+24V) | Mavi (0V) | Siyah (Yük/Röle) ──► 0V"
+    },
+    {
+      "heading": "Zaman Röleli ve Sıralı Elektropnömatik Devreler",
+      "coreIdea": "Zaman röleleri silindirin belirli bir konumda beklemesini sağlarken, kaskad/sıralı röle bağlantıları çok silindirli devrelerde (A+ B+ B- A-) sinyal çakışmasını önler.",
+      "detailedExplanation": "Elektropnömatik sistemlerde bir silindirin ileri uca ulaştıktan sonra örneğin 3 saniye baskı yapıp ardından geri dönmesi için zaman rölesi kullanılır. Piston ileri sınır sensörüne (B2) ulaştığında zaman rölesi bobini enerjilenir; ayarlanan süre dolduğunda zaman rölesi kontağı karşı selenoid bobini (Y2) veya mühürleme kesme kontağını tetikler. Birden fazla silindirin belirli sırayla çalıştığı (örneğin A+ B+ A- B-) devrelerde ise aynı sensörün iki farklı adımda aktif kalması nedeniyle oluşan sinyal çakışmasını engellemek için yardımcı rölelerle grup (kaskad) anahtarlaması yapılır.",
+      "bulletPoints": [
+        "Zaman rölesi bobini 24 V DC besleme ile uyumlu seçilmelidir.",
+        "Çok silindirli sıralı çalışmada hareket diyagramı (yol-adım diyagramı) çıkarılarak adımlar yazılır.",
+        "Sinyal çakışması varsa her grup kendi yardımcı rölesiyle aktif edilip bir sonraki adımda sıfırlanır.",
+        "Kurulum sonrası manuel test butonları ve acil durdurma mutlaka denenmelidir."
+      ],
+      "examTip": "Bir silindirin ileri konumda 5 saniye bekleyip otomatik geri dönmesi isteniyorsa ileri sınır sensörü (B2) doğrudan Y2'yi değil, önce 5 sn ayarlı Düz Zaman Rölesini tetiklemelidir.",
+      "commonMistakes": [
+        "Çift bobinli valfte B2 sınır sensörü basılıyken A- adımına geçmeye çalışıp Y1 bobinini enerjili bırakmak.",
+        "Zaman rölesinin zaman aralığı (saniye/dakika) kadranını kontrol etmeden çalıştırmak."
+      ],
+      "realWorldExample": "Sıcak yapıştırma presinde silindir aşağı inip manyetik sensöre değdiğinde 4 saniye zaman rölesi sayar, ardından valf konum değiştirerek kalıbı yukarı kaldırır.",
+      "textDiagram": "[B2 İleri Sensör] ──► [Zaman Rölesi (4 sn)] ──(4 sn sonra)──► [Y2 Geri Bobin] / [K1 Mühürleme Aç]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Selenoid Valf",
+      "definition": "Elektrik kumanda sinyaliyle elektromıknatıs bobinini enerjileyerek basınçlı havanın yönünü değiştiren valf."
+    },
+    {
+      "term": "Monostabil / Bistabil Valf",
+      "definition": "Tek bobinli ve yay geri getirmeli valfe monostabil; çift bobinli ve son konumunu koruyan hafızalı valfe bistabil denir."
+    },
+    {
+      "term": "Manyetik (Reed) Sensör",
+      "definition": "Pnömatik silindir gövdesine monte edilip içindeki mıknatıslı pistonun konumunu temassız algılayan anahtar."
+    },
+    {
+      "term": "Endüktif Sensör",
+      "definition": "Yalnızca metal nesneleri elektromanyetik alan değişimiyle temassız olarak algılayan sensör."
+    },
+    {
+      "term": "Kapasitif Sensör",
+      "definition": "Metal olan ve olmayan (plastik, sıvı, cam, ahşap) tüm nesneleri temassız algılayabilen sensör."
+    },
+    {
+      "term": "PNP Sensör Çıkışı",
+      "definition": "Algılama yaptığında siyah çıkış kablosundan yüke (+24 V) pozitif sinyal gönderen sensör çıkış tipi."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Tek bobinli (monostabil) ve çift bobinli (bistabil) 5/2 selenoid valf arasındaki fark nedir?",
+      "back": "Tek bobinli valf bobin enerjisi kesilince yayla başlangıca döner; çift bobinli valf anlık sinyalle konum değiştirip diğer bobin enerjilenene kadar o konumda kalır."
+    },
+    {
+      "front": "Endüktif sensör ile kapasitif sensör hangi malzemeleri algılamada ayrılır?",
+      "back": "Endüktif sensör yalnızca metalleri; kapasitif sensör hem metalleri hem plastik, sıvı, cam, ahşap gibi metal dışı malzemeleri algılar."
+    },
+    {
+      "front": "3 kablolu endüstriyel sensörlerde kahverengi, mavi ve siyah kablo renkleri neyi gösterir?",
+      "back": "Kahverengi: +24 V DC, Mavi: 0 V (GND), Siyah: Sinyal çıkışı."
+    },
+    {
+      "front": "Selenoid valf üzerindeki manuel test butonunun amacı nedir?",
+      "back": "Elektrik kumanda devresi olmadan valfi elle tetikleyerek arızanın pnömatik tarafta mı yoksa elektrik tarafında mı olduğunu anlamak."
+    },
+    {
+      "front": "Elektropnömatik sistemlerde kumanda gerilimi neden genellikle 24 V DC seçilir?",
+      "back": "İş güvenliği (çarpılma riskini önlemek), standart PLC/sensör uyumu ve düşük akımlı güvenli anahtarlama için."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Endüktif sensörler plastik şişelerin doluluk veya varlık kontrolünde başarıyla kullanılabilir.",
+      "isTrue": false,
+      "explanation": "Endüktif sensörler yalnızca metalleri algılar; plastik veya sıvı için kapasitif ya da optik sensör gerekir."
+    },
+    {
+      "statement": "Tek bobinli 5/2 selenoid valfte elektrik kesildiğinde valf içindeki yay valfi başlangıç konumuna döndürür.",
+      "isTrue": true,
+      "explanation": "Monostabil (yay geri getirmeli) valf elektrik kesilince güvenli başlangıç konumuna geçer."
+    },
+    {
+      "statement": "Çift bobinli selenoid valfte iki bobine aynı anda sürekli enerji verilmesi normal çalışma şeklidir.",
+      "isTrue": false,
+      "explanation": "İki bobine aynı anda enerji verilmesi sinyal çakışmasına yol açar ve valf konum değiştiremez."
+    },
+    {
+      "statement": "Manyetik (reed) sensörler silindir pistonundaki kalıcı mıknatısı algılayarak konum bilgisi verir.",
+      "isTrue": true,
+      "explanation": "Piston üzerindeki mıknatıs halkası sensörün altından geçerken kontak kapanır."
+    },
+    {
+      "statement": "3 kablolu sensörlerde mavi kablo +24 V beslemeye, kahverengi kablo 0 V'a bağlanır.",
+      "isTrue": false,
+      "explanation": "Standart renk kodunda Kahverengi +24 V, Mavi 0 V, Siyah çıkış ucudur."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Yalnızca metal cisimleri temassız algılayan sensör türü ____ sensördür.",
+      "answer": "endüktif",
+      "acceptableAnswers": [
+        "endüktif",
+        "Endüktif"
+      ],
+      "hint": "Manyetik alan ve fuko kaybıyla çalışır.",
+      "explanation": "Endüktif sensör sadece iletken metal nesnelere tepki verir."
+    },
+    {
+      "prompt": "Hem metal hem de plastik, cam, sıvı gibi metal dışı malzemeleri algılayabilen sensöre ____ sensör denir.",
+      "answer": "kapasitif",
+      "acceptableAnswers": [
+        "kapasitif",
+        "Kapasitif"
+      ],
+      "hint": "Dielektrik sabiti değişimiyle çalışır.",
+      "explanation": "Kapasitif sensör tüm katı ve sıvıları algılayabilir."
+    },
+    {
+      "prompt": "Elektrik sinyaliyle basınçlı havanın yönünü değiştiren elektromanyetik valflere ____ valf denir.",
+      "answer": "selenoid",
+      "acceptableAnswers": [
+        "selenoid",
+        "solenoid",
+        "Selenoid"
+      ],
+      "hint": "Bobinli kumanda valfi.",
+      "explanation": "Selenoid valfler elektrik ve pnömatik sistemleri birbirine bağlar."
+    },
+    {
+      "prompt": "Pnömatik silindirin gövdesine takılarak piston konumunu algılayan sensör ____ (reed) sensördür.",
+      "answer": "manyetik",
+      "acceptableAnswers": [
+        "manyetik",
+        "Manyetik",
+        "reed"
+      ],
+      "hint": "Piston içindeki mıknatısı algılar.",
+      "explanation": "Manyetik sensörler fiziksel temas olmadan strok sonlarını bildirir."
+    },
+    {
+      "prompt": "3 kablolu PNP sensörde ____ renkli kablo sinyal çıkışı olarak röle bobinine bağlanır.",
+      "answer": "siyah",
+      "acceptableAnswers": [
+        "siyah",
+        "Siyah"
+      ],
+      "hint": "Kahverengi (+), Mavi (-), ... (Çıkış).",
+      "explanation": "Siyah kablo sensörün anahtarlanan çıkış ucudur."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Endüktif Sensör",
+      "right": "Yalnızca metal cisimleri algılar",
+      "hint": "Bobinli metal algılayıcı"
+    },
+    {
+      "left": "Kapasitif Sensör",
+      "right": "Plastik, sıvı ve metal dahil her maddeyi algılar",
+      "hint": "Dielektrik algılayıcı"
+    },
+    {
+      "left": "Manyetik (Reed) Sensör",
+      "right": "Silindir gövdesinde piston konumunu algılar",
+      "hint": "Mıknatıslı piston sensörü"
+    },
+    {
+      "left": "Tek Bobinli 5/2 Valf",
+      "right": "Enerji kesilince yayla başlangıca döner",
+      "hint": "Monostabil valf"
+    },
+    {
+      "left": "Çift Bobinli 5/2 Valf",
+      "right": "Son aldığı konumu enerjisizken de korur",
+      "hint": "Bistabil hafızalı valf"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Bir konveyörde yalnızca metal kutuları saymak ve plastik şişelere tepki vermemek için hangi sensör seçilmelidir?",
+      "options": [
+        "Kapasitif sensör",
+        "Endüktif sensör",
+        "Optik sensör",
+        "Ultrasonik sensör"
+      ],
+      "correctIndex": 1,
+      "explanation": "Endüktif sensörler yalnızca metalleri algılar, plastik gibi yalıtkanlara tepki vermez."
+    },
+    {
+      "question": "Elektropnömatik devrede Start'a basıldığında silindir hareket etmiyor. Teknisyen valf üzerindeki manuel test butonuna bastığında silindir normal çalışıyor. Buna göre arıza nerededir?",
+      "options": [
+        "Kompresör kapalıdır",
+        "Silindir keçesi patlaktır",
+        "24 V DC elektrik kumanda devresinde veya selenoid bobinindedir",
+        "Hava hortumu tıkalıdır"
+      ],
+      "correctIndex": 2,
+      "explanation": "Manuel testte silindirin çalışması hava hattı ve mekaniğin sağlam olduğunu, arızanın elektrik sinyal/bobin tarafında olduğunu kanıtlar."
+    },
+    {
+      "question": "Çift bobinli bir 5/2 selenoid valfte Y1 bobiniyle ileri çıkan silindirin geri dönmesi için Y2 bobinine enerji veriliyor ancak valf geri dönmüyorsa en olası sebep nedir?",
+      "options": [
+        "Y1 bobini hâlâ sürekli enerjili kalmaktadır (sinyal çakışması)",
+        "Hava basıncı çok yüksektir",
+        "Silindir tek etkilidir",
+        "Zaman rölesi kapalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "İki bobine aynı anda enerji uygulanırsa çift bobinli valf konum değiştiremez."
+    },
+    {
+      "question": "3 kablolu DC bir sensörün kablo bağlantısında kahverengi uç nereye bağlanır?",
+      "options": [
+        "0 V (eksi) hattına",
+        "+24 V DC besleme hattına",
+        "Topraklama barasına",
+        "Röle A2 ucuna"
+      ],
+      "correctIndex": 1,
+      "explanation": "IEC sensör renk standardında Kahverengi +V, Mavi 0V, Siyah sinyal çıkışıdır."
+    },
+    {
+      "question": "Silindirin ileri uca ulaştıktan sonra 5 saniye bekleyip otomatik olarak geri dönmesi gereken devrede zaman rölesi nereye bağlanır?",
+      "options": [
+        "Ana hava tankının önüne",
+        "İleri konum sensörü (B2) ile geri dönüş bobini (Y2) veya mühürleme kesici arasına",
+        "Acil stop butonunun önüne",
+        "Kompresör motoruna"
+      ],
+      "correctIndex": 1,
+      "explanation": "Piston B2 sensörüne ulaşınca zaman rölesi saymaya başlar ve 5 sn sonra geri dönüşü tetikler."
+    },
+    {
+      "question": "Aşırı akım çeken büyük selenoid bobinlerini doğrudan sensör çıkışına bağlamak yerine araya ne konmalıdır?",
+      "options": [
+        "Mekik valfi",
+        "Yardımcı röle (endirekt kumanda)",
+        "Manometre",
+        "Çabuk egzoz valfi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sensör çıkış transistörünü korumak için küçük akımla yardımcı röle sürülür, selenoidi röle kontağı besler."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Endirekt kumandalı tek bobinli elektropnömatik devrede pistonun ileri gidip geri dönmesini sıraya koyunuz.",
+      "items": [
+        "Start butonuna basılmasıyla K1 yardımcı rölesinin çekip mühürlenmesi",
+        "K1 açık kontağının Y1 selenoid bobinini enerjilemesi ve silindirin ileri çıkması",
+        "Silindirin ileri uçtaki manyetik sensöre (B2) ulaşması",
+        "B2 sinyalinin K1 mühürlemesini bozmasıyla Y1 enerjisinin kesilip silindirin yayla geri dönmesi"
+      ],
+      "explanation": "Mühürleme valfi ileri tutar, B2 sinyali mühürlemeyi açınca tek bobinli valf yayıyla geri döner."
+    },
+    {
+      "prompt": "Çalışmayan bir elektropnömatik devrede arıza tespit adımlarını sıraya diziniz.",
+      "items": [
+        "FRL manometresinden hava basıncının (ör. 6 bar) var olduğunu doğrulamak",
+        "Selenoid valfin manuel test butonuna basarak silindirin mekanik/pnömatik çalıştığını görmek",
+        "24 V DC güç kaynağı çıkışını ve acil stop/buton kontaklarını ölçmek",
+        "Röle kontağı ve selenoid bobin uçlarında 24 V DC olup olmadığını kontrol etmek"
+      ],
+      "explanation": "Önce hava ve valf manuel testiyle pnömatik kısım doğrulanır, ardından elektrik kumanda hattı ölçülür."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Plastik Şişeyi Görmeyen Sensör",
+      "scenario": "Bir içecek dolum hattında konveyör üzerindeki plastik şişeler durdurma noktasına geldiğinde pnömatik silindirin çalışıp kapağı basması gerekiyor. Teknisyen bölgeye endüktif sensör monte ediyor ancak şişeler geçerken sistem hiç tetiklenmiyor.",
+      "question": "Bu hatayı düzeltmek için teknisyen ne yapmalıdır?",
+      "options": [
+        "Endüktif sensörü kapasitif veya optik sensörle değiştirmelidir",
+        "Hava basıncını 10 bara çıkarmalıdır",
+        "Selenoid bobinini ters bağlamalıdır",
+        "Silindiri tek etkiliyle değiştirmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Endüktif sensörler yalnızca metalleri algılar; plastik şişe algılaması için kapasitif veya fotoelektrik (optik) sensör kullanılmalıdır."
+    },
+    {
+      "title": "Manuel Testte Çalışıp Kumandadan Çalışmayan Valf",
+      "scenario": "Elektropnömatik devrede Start butonuna basıldığında silindir hareket etmiyor. Teknisyen 5/2 valfin yanındaki küçük sarı manuel test butonuna bastığında silindir hızla ileri çıkıyor.",
+      "question": "Bu test sonucuna göre arıza hangi bölümde aranmalıdır?",
+      "options": [
+        "Hava kompresöründe",
+        "Silindir piston keçelerinde",
+        "24 V DC güç kaynağı, buton, röle veya selenoid bobini elektrik bağlantılarında",
+        "Hava şartlandırıcıda"
+      ],
+      "correctIndex": 2,
+      "explanation": "Manuel testte silindirin çalışması pnömatik hattın sağlam olduğunu kanıtlar; sorun elektrik kumanda sinyali veya bobindedir."
+    }
+  ]
+}

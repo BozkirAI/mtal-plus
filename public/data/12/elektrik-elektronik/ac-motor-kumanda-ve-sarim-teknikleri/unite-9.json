@@ -1,0 +1,420 @@
+{
+  "id": "12-elektrik-elektronik-ac-motor-kumanda-ve-sarim-teknikleri-u9",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "AC Motor Kumanda ve Sarım Teknikleri",
+  "subjectSlug": "ac-motor-kumanda-ve-sarim-teknikleri",
+  "unitNumber": 9,
+  "title": "Tam Kalıp Sarım",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "AC Motor Kumanda ve Sarım Teknikleri 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/AC MOTOR KUMANDA VE SARIM TEKNİKLERİ_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "237-260",
+    "chapter": "9. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Tam Kalıp (İki Tabakalı) Sarımın Yapısı ve Harmonik Avantajı",
+      "coreIdea": "Tam kalıp sarım, her stator oluğunda presbantla ayrılmış iki bobin kenarının bulunduğu iki tabakalı sarım yöntemidir; harmonikleri azaltması ve güç katsayısını yükseltmesi nedeniyle büyük güçlü motorlarda tercih edilir.",
+      "detailedExplanation": "Tam kalıp sarım, her bir stator oluğunun içinde birbirinden yalıtkan presbant şeridiyle ayrılmış iki ayrı bobin kenarının yer aldığı sarım yöntemidir ve bu yapısı nedeniyle iki tabakalı (çift katlı) sarım olarak da adlandırılır. Bobin grupları eşit adımlı (özdeş ölçüde) veya değişken adımlı bobinlerden oluşturulabilir; sargılar stator çevresine tamamen homojen biçimde dağılır ve her bobinin bir kenarı üst katmanda, diğer kenarı ise adım sayısı kadar ilerideki oluğun alt katmanında yer alır. Bu yapı nedeniyle tam kalıp sarımdaki toplam bobin grubu sayısı, aynı oluk, kutup ve faz sayısına sahip el tipi veya yarım kalıp (tek tabakalı) sarımların tam iki katıdır. Tam kalıp sarımın endüstriyel açıdan en büyük avantajı harmonik bastırma kabiliyetidir. Elektrik motorları çalışırken şebeke frekansından yüksek frekanslı akım ve gerilim bileşenleri (harmonikler) üretebilir; harmonikler elektronik cihazlarda hatalı çalışmaya, dönen makinelerde aşırı ısınma ve mekanik titreşime, kesicilerde hatalı açmaya, kompanzasyon kondansatörlerinin ve izolasyonun bozulmasına, nötr akımı artışına ve makine ömrünün kısalmasına yol açar. Tam kalıp sarımla sarılan motorlar daha az harmonik oluşturur ve ayrıca daha yüksek güç katsayısına sahip olarak şebekeden çekilen reaktif enerjiyi azaltır; bu yüzden yüksek güçlü motorlarda tercih edilir.",
+      "bulletPoints": [
+        "Her stator oluğunda birbirinden presbant ile yalıtılmış iki ayrı bobin kenarı bulunur (iki tabakalı sarım).",
+        "Toplam bobin grubu sayısı, aynı özellikteki tek tabakalı (el tipi veya yarım kalıp) sarımların 2 katıdır.",
+        "Hem eşit adımlı (sabit kalıplı) hem de değişken adımlı bobin gruplarıyla uygulanabilir.",
+        "Şebeke frekansından yüksek frekanslı harmonikleri belirgin ölçüde azaltır; bu nedenle büyük güçlü motorlarda tercih edilir.",
+        "İkincil olumlu etkisi güç katsayısını yükselterek şebekeden çekilen reaktif enerjiyi bir miktar azaltmasıdır."
+      ],
+      "examTip": "Harmoniklerin yol açtığı arızalar (aşırı ısınma, kesicide hatalı açma, kondansatör bozulması, ölçü aleti hatası, nötr akımı artışı) ve tam kalıp sarımın bunu azaltması sınavlarda sıkça sorulur.",
+      "commonMistakes": [
+        "Yarım kalıp sarımın da iki tabakalı (her olukta iki kenar) olduğunu sanmak; iki tabakalı olan yalnızca tam kalıp sarımdır.",
+        "Tam kalıp sarımda yalnızca eşit adımlı bobinlerin kullanılabileceğini düşünmek; değişken adımlı da uygulanabilir."
+      ],
+      "realWorldExample": "Çimento fabrikasındaki 75 kW'lık büyük güçlü kırıcı motoru, şebekeye yayılan harmonikleri en aza indirmek, kompanzasyon kondansatörlerini korumak ve güç katsayısını yüksek tutmak için tam kalıp (iki tabakalı) sarımla üretilir.",
+      "textDiagram": "TAM KALIP (İKİ TABAKALI) STATOR OLUĞU KESİTİ\n\n       +-----------------------+  <-- Oluk Kapağı Presbantı (Kama)\n       |  ( o  o  o  o  o  o ) |  <-- 2. KAT (Üst Bobin Kenarı - Uzun Çizgi)\n       +=======================+  <-- Katlar Arası Yalıtkan Presbant\n       |  ( o  o  o  o  o  o ) |  <-- 1. KAT (Alt Bobin Kenarı - Kısa Çizgi)\n       +-----------------------+  <-- Oluk İç Yalıtım Presbantı\n\n  Sonuç: 1 olukta 2 ayrı bobin kenarı -> Bobin grubu sayısı tek tabakalının 2 KATIDIR."
+    },
+    {
+      "heading": "Tam Kalıp Stator Sargısının Sökülmesi ve Bilgi Kaydı",
+      "coreIdea": "Tam kalıp sargı sökümünde bir olukta iki ayrı bobin kenarı bulunduğu tespit edilir; etiket bilgileri, adım, C değeri, paralel tel sayısı, tel çapı ve sipir sayısı kaydedildikten sonra tek yüzden kesilerek sökülür.",
+      "detailedExplanation": "Tam kalıp sarılmış arızalı bir statorun söküm süreci, el tipi ve yarım kalıp sarımlarla aynı sistematik disiplini izler; ancak iki tabakalı yapı nedeniyle sipir sayımında dikkatli olunmalıdır. Söküme başlamadan önce motor etiketinden marka, model, tür, güç, çalışma gerilimi, bağlantı şekli, frekans ve devir sayısı kayıt formuna işlenir. Motor kapakları ve rotor çıkarıldığında bir oluğun içinde aralarında presbant bulunan iki ayrı bobin kenarı görülmesi, sarımın tam kalıp tekniğiyle yapıldığının kesin göstergesidir. Bobin kenarları arasındaki oluklar sayılarak adım (Yx) bulunur; eğer bobin grubundaki bobin sayısı (C) görsel olarak net ayırt edilemiyorsa C = Yx / m bağıntısıyla hesaplanır. Ardından bobin bağlantı yerlerindeki makaronlar sökülerek paralel iletken sayısı tespit edilir ve 0–25 mm aralığında 0,01 mm hassasiyetli mikrometre ile tel çapı ölçülüp kaydedilir. Veriler eksiksiz alındıktan sonra önce bandaj ipleri kesilir ve sargı üzerini kapatan presbantlar çıkarılır. Statorun bir yüzündeki bobin kenarları kesilir, diğer yüzünden çekilerek çıkarılır; sökülen bobinlerin sipir sayısı (bir oluktaki iki ayrı bobin kenarı birbirine karıştırılmadan) sayılıp kaydedilir ve oluklardaki eski presbant ile vernik artıkları temizlenir.",
+      "bulletPoints": [
+        "Motor kapakları ve rotor söküldüğünde bir olukta iki ayrı bobin kenarı görülmesi sarımın tam kalıp olduğunu kanıtlar.",
+        "Eşit ölçüdeki bobinlerde C görsel olarak seçilemiyorsa adım faz sayısına bölünerek (C = Yx / m) bulunur.",
+        "Makaronlar açılarak paralel tel sayısı tespit edilir; tel çapı 0,01 mm hassasiyetli mikrometre ile ölçülür.",
+        "Bandaj ipleri ve üst presbantlar söküldükten sonra sargılar statorun bir yüzünden kesilip diğer yüzünden çekilir.",
+        "İki tabakalı olduğu için bir oluktaki toplam tel sayısı iki bobin kenarına aittir; tek bobin sipir sayısı buna göre kaydedilir."
+      ],
+      "examTip": "Tam kalıp bir motor sökülürken bir olukta iki ayrı bobin kenarı olduğu unutulmamalıdır; bir oluktan çıkan toplam iletken sayısı tek bir bobin kenarının sipir sayısının 2 katıdır.",
+      "commonMistakes": [
+        "İki tabakalı oluktaki alt ve üst kenarın toplam iletken sayısını tek bobinin sipir sayısı zannedip yeni bobinleri iki kat fazla sipirle sarmak.",
+        "Bandaj iplerini ve makaronları kontrol etmeden sargıyı kesip paralel tel sayısını kaybetmek."
+      ],
+      "realWorldExample": "24 oluklu tam kalıp motoru söken teknisyen, oluk içi ara presbantı görünce sarımın iki tabakalı olduğunu anlar; üst kat kenarından 35 tel, alt kat kenarından 35 tel sayarak tek bobinin sipir sayısının 35 olduğunu kaydeder.",
+      "textDiagram": "TAM KALIP SÖKÜM VE TESPİT KONTROLÜ\n\n  [Etiket Kaydı] -> [Olukta 2 Kenar Tespiti = Tam Kalıp] -> [Yx & C = Yx/m]\n                                                                   |\n                                                                   v\n  [Oluk Temizliği] <- [Tek Bobin Kenarı Sipir Sayımı] <- [Makaron + Mikrometre\n                      & Tek Yüzden Kesme/Çekme]           (0,01 mm Hassasiyet)]"
+    },
+    {
+      "heading": "Tam Kalıp Sarım Hesaplamaları ve İkiye Bölünmüş Daire Şeması",
+      "coreIdea": "Tam kalıp hesaplamaları (C, Yx, α) diğer yöntemlerle aynıdır; şemada her oluk yatay bölünmüş daireyle, üst yarım uzun çizgi (üst kenar) ve alt yarım kısa çizgi (alt kenar) olarak çizilir.",
+      "detailedExplanation": "Tam kalıp sarım şemasının çizimi için gereken hesaplamalar, el tipi ve yarım kalıp sarımlarla tamamen aynı formüllerle yapılır: bilinen oluk sayısı (X), kutup sayısı (2p) ve faz sayısı (m) değerlerinden C = X / (2p · m), Yx = X / 2p ve α = (360 · p) / X hesaplanır. Örneğin X = 12, 2p = 2, m = 3 için C = 12 / (2 · 3) = 2 bobin, Yx = 12 / 2 = 6 oluk ve α = (360 · 1) / 12 = 30° bulunur; X = 24, 2p = 4, m = 3 için yine C = 2, Yx = 6 ve α = 30° elde edilir; X = 18, 2p = 6, m = 3 içinse C = 1, Yx = 3 ve α = 60° çıkar. Şema çiziminde tam kalıp sarımın en ayırt edici görsel kuralı, her stator oluğunun ortasından yatay bir çizgiyle ikiye bölünmüş bir daire ile gösterilmesidir. Dairenin üst yarısı oluktaki üst bobin kenarını, alt yarısı ise alt bobin kenarını simgeler. Önce tüm olukların üst yarım daireleri C değerine göre sırayla üç faz rengine boyanır. Her üst bobin kenarının eşleniği Yx oluk ileride ve altta kalacağı için, üst yarım dairedeki renk Yx oluk sayılarak gidilen oluğun alt yarım dairesine boyanır (ör. X = 12, Yx = 6 için 1–2 üst → 7–8 alt, 7–8 üst → 1–2 alt). Son olarak her dairenin üzerine üst yarım daireyle aynı renkte bir uzun çizgi ve alt yarım daireyle aynı renkte bir kısa çizgi çizilir; böylece her olukta bir uzun, bir kısa çizgi yer alır.",
+      "bulletPoints": [
+        "Formüller değişmez: C = X / (2p · m), Yx = X / 2p, α = (360 · p) / X.",
+        "Her stator oluğu yatay olarak ortadan ikiye bölünmüş bir daire ile temsil edilir.",
+        "Üst yarım daire üst bobin kenarını (uzun çizgi), alt yarım daire alt bobin kenarını (kısa çizgi) gösterir.",
+        "Üst yarım daireler C'ye göre renklendirilir; alt yarım daireler ise Yx oluk ilerideki aynı faz rengiyle boyanır.",
+        "Yarım kalıptan farklı olarak tam kalıpta HER oluk üzerinde hem bir uzun hem bir kısa çizgi bulunur."
+      ],
+      "examTip": "MEB değerlendirme sorusunda dikkat et: 'Kısa çizgi üstte kalan bobin kenarını temsil eder' ifadesi YANLIŞTIR! Uzun çizgi üst kenarı, kısa çizgi alt kenarı temsil eder.",
+      "commonMistakes": [
+        "Her oluğa yalnızca uzun veya yalnızca kısa çizgi çizerek tam kalıp yerine yarım kalıp iskeleti oluşturmak.",
+        "Alt yarım daireleri Yx oluk kaydırarak boyamayı unutup üst yarım daireyle tamamen aynı renge boyamak."
+      ],
+      "realWorldExample": "X = 12, 2p = 2, m = 3 tam kalıp şemasında 1–2 oluklarının üst yarıları mavi boyanır; Yx = 6 adım ilerideki 7–8 oluklarının alt yarıları da mavi boyanarak 1–2'den başlayan mavi bobinlerin 7–8 oluklarının alt katına oturduğu gösterilir.",
+      "textDiagram": "TAM KALIP İKİYE BÖLÜNMÜŞ OLUK DAİRESİ VE KENAR ÇİZGİLERİ\n\n     |  (Uzun çizgi = Üst kenar, üst yarım daire renginde)\n     |   |\n     |   | (Kısa çizgi = Alt kenar, alt yarım daire renginde)\n     v   v\n    +-----+\n    | ÜST |  <-- C'ye göre sıralı boyanır (ör. Oluk 1: Faz U)\n    |-----|\n    | ALT |  <-- Yx oluk geriden gelen faz rengi (ör. Oluk 7 üstü)\n    +-----+"
+    },
+    {
+      "heading": "Eşit ve Değişik Adımlı Tam Kalıp Bağlantıları",
+      "coreIdea": "Tam kalıp şemada eşit adımlı bağlantıda her uzun çizgi Yx ilerideki kısa çizgiyle, değişik adımlıda ise içteki içtekiyle dıştaki dıştakiyle birleştirilir; aynı faz bobin grupları giriş-girişe ve çıkış-çıkışa bağlanır.",
+      "detailedExplanation": "Tam kalıp sarım şemasında olukların üzerine uzun ve kısa çizgiler yerleştirildikten sonra bobin üst bağlantıları eşit adımlı veya değişik adımlı tercihe göre yapılır. Eşit adımlı tam kalıpta 1. oluktan başlanarak her uzun çizgi kendisinden tam Yx oluk ilerideki aynı renkli kısa çizgiyle üstten birleştirilir (ör. X = 12, Yx = 6 için 1→7, 2→8). Şemanın en sol ve en sağından dairesel olarak karşıya geçen hatlara karışıklık olmaması için a–a', b–b', c–c' gibi harf eşleşmeleri yazılır. Değişik adımlı tam kalıp sarımda ise aynı renkli içteki kenarlar içteki kenarlarla (2→7), dıştaki kenarlar dıştaki kenarlarla (1→8) birleştirilir; giriş dıştaki kenardan yapılırsa çıkış içteki kenardan, giriş içteki kenardan yapılırsa çıkış dıştaki kenardan alınır. Tam kalıp sarımın en kritik grup bağlantı kuralı şudur: aynı faza ait bobin gruplarının çıkışları bir sonraki grubun çıkışına, girişleri ise bir sonraki grubun girişine bağlanır (çıkış–çıkışa, giriş–girişe). İlk bobin grubunun giriş ucu faz girişi (U1, V1, W1), son bobin grubunun serbest kalan giriş ucu ise faz çıkışı (U2, V2, W2) olarak etiketlenir. X = 12, 2p = 2, m = 3 örneğinde α = 30° olduğundan 120° (4 oluk) arayla U1 = 1, V1 = 5 ve W1 = 9 oluklarına atanır.",
+      "bulletPoints": [
+        "Eşit adımlı tam kalıpta her uzun çizgi Yx oluk ilerideki aynı renkli kısa çizgiyle birleştirilir; kenar geçişleri a–a', b–b' ile işaretlenir.",
+        "Değişik adımlı tam kalıpta içteki kenar içtekiyle, dıştaki kenar dıştakiyle birleştirilir; giriş dış kenarsa çıkış iç kenardır.",
+        "Tam kalıp sarımda aynı fazın bobin grupları mutlaka ÇIKIŞ–ÇIKIŞA ve GİRİŞ–GİRİŞE bağlanır.",
+        "Faz girişleri (U1, V1, W1) arasında 120° elektriksel açı (120° / α oluk farkı) bulunur.",
+        "Akım yönü kontrolünde U1 ve V1 giriş kabul edilirken W2 ucu giriş (W1 ucu çıkış) alınır; yukarı oklar N, aşağı oklar S kutbunu verir."
+      ],
+      "examTip": "El/yarım kalıp sarımda gruplar çıkış–girişe bağlanırken, tam kalıp sarımda her kutupta ayrı grup bulunduğu için ardışık grupların zıt kutup (N–S–N–S) üretmesi amacıyla ÇIKIŞ–ÇIKIŞA ve GİRİŞ–GİRİŞE bağlanır!",
+      "commonMistakes": [
+        "Tam kalıp sarımda bobin gruplarını çıkış–girişe bağlayıp tüm kutupların aynı yönlü (N–N–N–N) çıkmasına yol açmak.",
+        "Şemanın sağ kenarından çıkan uçları a–a', b–b' etiketleri olmadan bırakarak sol taraftaki eşlerini karıştırmak."
+      ],
+      "realWorldExample": "X = 12, 2p = 2, m = 3 eşit adımlı tam kalıp şemasında L1 fazı 1. oluktan (U1) girer, 1. grubun çıkışı (8. oluk kısa kenar) 2. grubun çıkışına (2. oluk kısa kenar) bağlanır ve 2. grubun giriş ucu (7. oluk uzun kenar) U2 çıkışı olur.",
+      "textDiagram": "TAM KALIP GRUP BAĞLANTI KURALI (ÇIKIŞ-ÇIKIŞA, GİRİŞ-GİRİŞE)\n\n  [Grup 1 (N)]          [Grup 4 (S)]          [Grup 7 (N)]          [Grup 10 (S)]\n   (1)--->(1')           (4)<---(4')           (7)--->(7')          (10)<---(10')\n    ^       |             |       ^             ^       |             |       ^\n    |       +-------------+       |             |       +-------------+       |\n   U1       (Çıkış-Çıkışa)        +-------------+       (Çıkış-Çıkışa)        |\n                                  (Giriş-Girişe)                              U2\n  (Oklar ardışık gruplarda zıt yönlüdür -> N, S, N, S kutupları oluşur)"
+    },
+    {
+      "heading": "Çok Kutuplu Tam Kalıpta Etiketleme ve Alt Bağlantı Yöntemi",
+      "coreIdea": "Bobin grubu sayısı arttığında (ör. X = 24, 2p = 4 → 12 grup) alt bağlantı hatalarını önlemek için gruplar 1–1', 2–2' şeklinde etiketlenir ve zıt yönlü ok çizgileriyle bağlantılar sistematik olarak çıkarılır.",
+      "detailedExplanation": "X = 24, 2p = 4, m = 3 gibi çok kutuplu tam kalıp motorlarda toplam bobin grubu sayısı 2p · m = 4 · 3 = 12 adede yükselir. Bu kadar çok bobin grubunun alt bağlantılarını doğrudan karmaşık şema üzerinde takip etmek hata riskini artırır. Bu nedenle sistematik bir etiketleme yöntemi kullanılır. İlk adımda şemadaki her bobin grubuna soldan sağa 1'den 12'ye kadar numara verilir; her grubun giriş ucu kendi numarasıyla (1, 2, 3...), çıkış ucu ise kesme işaretiyle (1', 2', 3'...) etiketlenir. İkinci adımda her bobin grubu yan yana birer yatay çizgiyle temsil edilir ve bu çizgilerin üzerine ardışık olarak birbirine zıt yönde akım okları (sağa, sola, sağa, sola...) çizilir. Üçüncü adımda U1 için 1 numaralı uç seçilir ve aynı faz rengine sahip 1, 4, 7, 10 numaralı gruplar ok yönleri takip edilerek birleştirilir: 1'–4', 4–7 ve 7'–10' bağlantıları yapılır, 10 numaralı uç U2 olur. L2 fazı (V1) için 1'den itibaren bir renk atlanarak 3 numaralı grup girişi seçilir (120° fark) ve 3'–6', 6–9, 9'–12' bağlantıları ile 12 ucu V2 olur. L3 fazı (W1) için bir renk daha atlanıp 5 numaralı grup seçilir ve 5'–8', 8–11, 11'–2' bağlantıları ile 2 ucu W2 olur; akım yönü kontrolünde W2 giriş, W1 çıkış alınarak 4 kutup (N–S–N–S) doğrulanır.",
+      "bulletPoints": [
+        "X = 24, 2p = 4, m = 3 tam kalıpta toplam 12 bobin grubu (her fazda 4 grup) bulunur.",
+        "Giriş uçları 1, 2, ... 12 ve çıkış uçları 1', 2', ... 12' şeklinde etiketlenir; çizgiler üzerine ardışık zıt oklar çizilir.",
+        "L1 fazı (U1 = 1 → U2 = 10): 1'–4', 4–7, 7'–10' bağlantıları yapılır.",
+        "L2 fazı (V1 = 3 → V2 = 12): 3'–6', 6–9, 9'–12' bağlantıları yapılır (120° faz farkı korunur).",
+        "L3 fazı (W1 = 5 → W2 = 2): 5'–8', 8–11, 11'–2' bağlantıları yapılır; akım testinde W2 giriş, W1 çıkış alınır."
+      ],
+      "examTip": "X = 24, 2p = 4, m = 3 tam kalıp bağlantısında her faz 3 grup atlayarak kendi eşini bulur (L1: 1-4-7-10; L2: 3-6-9-12; L3: 5-8-11-2) ve bağlantılar hep çıkış-çıkışa, giriş-girişe gider!",
+      "commonMistakes": [
+        "V1 girişini bir renk atlamadan 2 numaralı gruptan başlatıp L1 ile L2 arasında 120° yerine 60° açı oluşturmak.",
+        "Grup numaralarının tamamında aynı yönlü oklar çizerek çıkış–girişe yanlış bağlantı şablonu çıkarmak."
+      ],
+      "realWorldExample": "12 bobin gruplu 24 oluklu tam kalıp motorun alt bağlantılarını atölyede karıştırmamak isteyen öğrenci, kağıda 1–1'den 12–12'ye kadar zıt oklu şerit çizerek 1'–4', 4–7, 7'–10' ek listesini oluşturur ve hatasız lehimleme yapar.",
+      "textDiagram": "12 GRUPLU TAM KALIP ALT BAĞLANTI HARİTASI (X=24, 2p=4, m=3)\n\n  Grup No :  1-->1'   2<--2'   3-->3'   4<--4'   5-->5'   6<--6' ...\n  -------------------------------------------------------------------\n  L1 (U)  : U1=1  |  1'-4' ,  4-7  ,  7'-10'  |  U2=10\n  L2 (V)  : V1=3  |  3'-6' ,  6-9  ,  9'-12'  |  V2=12\n  L3 (W)  : W1=5  |  5'-8' ,  8-11 ,  11'-2'  |  W2=2  (Testte W2 giriş)"
+    },
+    {
+      "heading": "Tam Kalıp Sargıların Statora Yerleştirilmesi ve Vernikleme",
+      "coreIdea": "Tam kalıp pratik uygulamada her oluğa önce 1. kat kenarı yerleştirilir, üzeri mutlaka ara presbant ile kapatılır, ardından 2. kat kenarı yerleştirilip oluk ağzı kapatılarak bandaj, test ve vernikleme yapılır.",
+      "detailedExplanation": "Temizlenmiş statorun tam kalıp yöntemle yeniden sarılmasında ilk adım, sökülen orijinal malzeme kalınlığına uygun (ör. 0,10 mm) polyester presbantların kesilip iki kısa kenarından 3 mm katlanarak oluklara yerleştirilmesidir. Eşit veya değişken adımlı sarım seçimine göre bobin kalıbı ayarlanır ve bobin grupları kaydedilen tel çapı, paralel tel sayısı ve sipir sayısına göre sarılır. Yerleştirme aşamasında tam kalıp sarımı tek tabakalı sarımlardan ayıran en kritik işlem uygulanır: önce olukların tabanına 1. katı (alt tabakayı) oluşturan sargı kenarı yerleştirilir, ardından bu 1. kat kenarının üzeri mutlaka ayrı bir ara presbant şeridi ile kapatılarak yalıtılır. Çünkü aynı oluktaki 1. kat ve 2. kat kenarları farklı fazlara ait olabilir ve aralarında yüksek fazlar arası gerilim (ör. 400 V) bulunur. Ara presbant konulduktan sonra 2. katı (üst tabakayı) oluşturan sargı kenarı oluğa yerleştirilir ve oluk ağzı sargıların dışarı çıkmasını önleyecek presbant şeridi/kama ile kapatılır. Şemaya uygun olarak grup ekleri yapılıp makaronla izole edilir, farklı fazların alın kısımları arasına presbant yerleştirilir, uçlar (U1-V1-W1 ve gerekiyorsa U2-V2-W2) klemense çıkarılır ve tiret (bandaj ipi) ile sıkıca bağlanır. Rotor ve kapaklar takılıp motor test edildikten sonra tekrar sökülür, stator sargıları tamamen temas edecek biçimde verniklenip kurutulur, stator iç yüzeyindeki fazla vernik tabakaları temizlenir ve nihai montaj yapılır.",
+      "bulletPoints": [
+        "1. kat (alt tabaka) sargı kenarı oluğa yerleştirildikten hemen sonra üzeri ara presbant ile kapatılır.",
+        "2. kat (üst tabaka) sargı kenarı bu ara presbantın üzerine oturtulur ve oluk ağzı üst presbant/kama ile kapatılır.",
+        "Aynı olukta farklı fazlara ait kenarlar bulunabildiğinden ara presbant eksikliği doğrudan fazlar arası kısa devreye yol açar.",
+        "Ek yerleri 2,5 mm makaronla, faz alınları presbantla izole edilir ve 0,5 cm eninde sargı bandajı (tiret) ile sabitlenir.",
+        "Elektriksel testten sonra vernikleme yapılır; kuruma sonrası stator içindeki fazla vernik temizlenerek rotor ve pervane takılır."
+      ],
+      "examTip": "Tam kalıp uygulama derecelendirme ölçeğindeki ayırt edici adımlar: '1. kat yerleştirildi → 1. katın üzeri presbantla kapatıldı → 2. kat yerleştirildi → üzeri presbantla kapatıldı' sırasıdır!",
+      "commonMistakes": [
+        "1. kat ile 2. kat sargı kenarları arasına ara presbant koymadan iki bobin kenarını doğrudan temas ettirmek.",
+        "Vernik kuruduktan sonra stator iç deliğinde (hava aralığında) biriken fazla verniği temizlemeden rotoru takıp sürtünmeye yol açmak."
+      ],
+      "realWorldExample": "1 HP tam kalıp motorunu saran öğrenci, 1. kat bobin kenarlarını oluklara yerleştirdikten sonra her oluğun ortasına 0,10 mm kalınlığında ara presbant şeridi koyar; 2. katı yerleştirdikten sonra megger testiyle fazlar arası yalıtımın tam olduğunu doğrular.",
+      "textDiagram": "TAM KALIP STATORA YERLEŞTİRME SIRASI\n\n  [Oluk Presbantı (3 mm katlı)] -> [1. Kat Kenarı] -> [ARA PRESBANT (Şart!)]\n                                                              |\n                                                              v\n  [Test -> Vernik -> İç Temizlik] <- [Makaron, Faz Arası  <- [2. Kat Kenarı &\n                                      Presbant & Tiret]        Oluk Kapağı]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Tam Kalıp Sarım (İki Tabakalı Sarım)",
+      "definition": "Her stator oluğunda birbirinden ara presbant ile yalıtılmış iki ayrı bobin kenarının (alt ve üst kat) yer aldığı AC motor sarım tekniğidir."
+    },
+    {
+      "term": "Harmonik",
+      "definition": "Elektrik motorlarının ve doğrusal olmayan yüklerin çalışması sırasında şebeke frekansından daha yüksek frekanslarda oluşan, akım ve gerilim dalga şeklini bozan bileşenlerdir."
+    },
+    {
+      "term": "Ara Presbant (Katlar Arası Yalıtım)",
+      "definition": "Tam kalıp sarımda aynı oluk içinde üst üste oturan 1. kat ve 2. kat bobin kenarlarını birbirinden (özellikle farklı fazları) izole eden yalıtkan şerittir."
+    },
+    {
+      "term": "İkiye Bölünmüş Oluk Dairesi",
+      "definition": "Tam kalıp sarım şemasında her oluğu temsil eden, üst yarısı üst bobin kenarını ve alt yarısı alt bobin kenarını gösteren şema sembolüdür."
+    },
+    {
+      "term": "Çıkış–Çıkışa / Giriş–Girişe Bağlantı",
+      "definition": "Tam kalıp sarımda aynı faza ait ardışık bobin gruplarının zıt manyetik kutup (N–S–N–S) oluşturması için uygulanan seri bağlantı kuralıdır."
+    },
+    {
+      "term": "Güç Katsayısı (cos φ)",
+      "definition": "Aktif gücün görünür güce oranıdır; tam kalıp sarım güç katsayısını yükselterek şebekeden çekilen reaktif enerjiyi azaltır."
+    },
+    {
+      "term": "Bobin Grubu Etiketleme (1–1')",
+      "definition": "Çok kutuplu tam kalıp sarımlarda alt bağlantıları hatasız bulmak için her grubun girişine numara (1), çıkışına kesmeli numara (1') verilmesi yöntemidir."
+    },
+    {
+      "term": "Tiret (Sargı Bandajı)",
+      "definition": "Stator bobin başlarını şekillendirdikten sonra sıkıca bağlayıp mekanik dayanım sağlayan yalıtkan bağlama ipi veya şerididir."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Tam kalıp sarıma neden 'iki tabakalı sarım' da denir?",
+      "back": "Her bir stator oluğunun içinde birbirinden presbantla yalıtılmış iki ayrı bobin kenarı (alt kat ve üst kat) bulunduğu için."
+    },
+    {
+      "front": "Tam kalıp sarımın büyük güçlü motorlarda tercih edilmesinin iki temel elektriksel avantajı nedir?",
+      "back": "(1) Daha az harmonik üretir, (2) Güç katsayısını yükselterek şebekeden çekilen reaktif enerjiyi bir miktar azaltır."
+    },
+    {
+      "front": "Aynı X, 2p ve m değerlerine sahip tam kalıp sarımdaki bobin grubu sayısı, yarım/el tipi sarımın kaç katıdır?",
+      "back": "Tam 2 katıdır (her kutupta her faz için bir bobin grubu bulunur; toplam grup sayısı 2p · m olur)."
+    },
+    {
+      "front": "Tam kalıp sarım şemasında yatay ikiye bölünmüş daire, uzun çizgi ve kısa çizgi neyi gösterir?",
+      "back": "Üst yarım daire ve uzun çizgi oluktaki üst bobin kenarını; alt yarım daire ve kısa çizgi ise altta kalan bobin kenarını gösterir."
+    },
+    {
+      "front": "Tam kalıp sarımda aynı faza ait ardışık bobin grupları birbirine nasıl bağlanır?",
+      "back": "Çıkış–çıkışa ve giriş–girişe bağlanır (ör. 1'–4', 4–7, 7'–10'). İlk grubun girişi faz girişi, son grubun girişi faz çıkışı olur."
+    },
+    {
+      "front": "X = 18, 2p = 6, m = 3 bir motorun tam kalıp sarım hesaplamasında C, Yx ve α kaçtır?",
+      "back": "C = 18 / (6·3) = 1 bobin, Yx = 18 / 6 = 3 oluk, p = 3 olduğundan α = (360·3) / 18 = 60°."
+    },
+    {
+      "front": "Tam kalıp sarımda 1. kat yerleştirildikten hemen sonra ne yapılmalıdır?",
+      "back": "Oluk içindeki 1. kat sargı kenarının üzeri mutlaka ara presbant şeridi ile kapatılıp yalıtılmalı, ardından 2. kat kenarı yerleştirilmelidir."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Yarım kalıp sarım tekniğinde her olukta birbirinden yalıtılmış iki ayrı kat (iki bobin kenarı) oluşur.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; her olukta iki ayrı bobin kenarının (iki katın) oluştuğu teknik yarım kalıp değil, tam kalıp sarımdır."
+    },
+    {
+      "statement": "Tam kalıp sarım tekniğinde bir olukta birbirinden presbantla ayrılmış iki sargı kenarı bulunur.",
+      "isTrue": true,
+      "explanation": "Doğrudur; bu nedenle tam kalıp sarım iki tabakalı sarım olarak da isimlendirilir."
+    },
+    {
+      "statement": "Tam kalıp sarım tekniğinde hem eşit adımlı hem de değişken adımlı bobinler kullanılabilir.",
+      "isTrue": true,
+      "explanation": "Doğrudur; tam kalıp sarım eşit adımlı (paralel üst bağlantılı) veya değişken adımlı (iç içe bağlantılı) olarak uygulanabilir."
+    },
+    {
+      "statement": "Tam kalıp sarım şemasında kısa çizgi üstte kalan bobin kenarını, uzun çizgi ise altta kalan bobin kenarını temsil eder.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; uzun çizgi üstte kalan bobin kenarını (üst yarım daire), kısa çizgi ise altta kalan bobin kenarını (alt yarım daire) temsil eder."
+    },
+    {
+      "statement": "Tam kalıp sarım yöntemiyle sarılan motorlar daha az harmonik oluşturduğu için büyük güçlü motorlarda tercih edilir.",
+      "isTrue": true,
+      "explanation": "Doğrudur; ayrıca güç katsayısını yükselterek reaktif enerji tüketimini de bir miktar azaltır."
+    },
+    {
+      "statement": "Tam kalıp sarımda akım yönleri çizilirken U1 ve V1 giriş kabul edilirse W1 ucu çıkış (W2 ucu giriş) kabul edilmelidir.",
+      "isTrue": true,
+      "explanation": "Doğrudur; üç fazlı sistemde bir t anında iki faz pozitif, bir faz negatif yönlü akım taşıdığı için W2 giriş, W1 çıkış alınır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Bir olukta birbirlerinden presbant ile yalıtılmış iki ayrı sargı kenarı bulunan sarımlara ____ kalıp sarım adı verilir.",
+      "answer": "tam",
+      "acceptableAnswers": ["tam", "Tam"],
+      "explanation": "Her olukta iki sargı kenarı barındıran iki tabakalı sarım yöntemine tam kalıp sarım denir."
+    },
+    {
+      "prompt": "Bobin grubu sayısı tam kalıp sarımda aynı özelliklere sahip tek tabakalı (el veya yarım kalıp) sarımların ____ katıdır.",
+      "answer": "iki",
+      "acceptableAnswers": ["iki", "2", "İki"],
+      "explanation": "Her olukta iki kenar yer aldığı için tam kalıpta toplam bobin grubu sayısı 2p · m olur ve tek tabakalıların 2 katıdır."
+    },
+    {
+      "prompt": "Tam kalıp sarım şemasında yatay bölünmüş dairenin alttaki yarım dairesi, olukta altta kalan ____ kenarlarını gösterir.",
+      "answer": "bobin",
+      "acceptableAnswers": ["bobin", "sargı", "Bobin", "Sargı"],
+      "explanation": "Üst yarım daire üstteki bobin/sargı kenarını, alt yarım daire ise alttaki bobin/sargı kenarını temsil eder."
+    },
+    {
+      "prompt": "Elektrik motorlarının çalışırken şebeke frekansından daha yüksek frekanslarda ürettiği ve dalga şeklini bozan akım/gerilim bileşenlerine ____ denir.",
+      "answer": "harmonik",
+      "acceptableAnswers": ["harmonik", "harmonikler", "Harmonik", "Harmonikler"],
+      "explanation": "Harmonikler şebeke eğrisini bozar, ısınma ve hatalı açmalara neden olur; tam kalıp sarım harmonikleri azaltır."
+    },
+    {
+      "prompt": "Tam kalıp sarımda aynı faza ait ardışık bobin grupları giriş–girişe ve ____ bağlanır.",
+      "answer": "çıkış–çıkışa",
+      "acceptableAnswers": ["çıkış–çıkışa", "çıkış-çıkışa", "çıkış çıkışa"],
+      "explanation": "Ardışık kutupların zıt (N–S–N–S) oluşması için tam kalıp sarımda gruplar çıkış–çıkışa ve giriş–girişe bağlanır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Üst yarım daire + uzun çizgi",
+      "right": "Oluktaki 2. kat (üst) bobin kenarı"
+    },
+    {
+      "left": "Alt yarım daire + kısa çizgi",
+      "right": "Oluktaki 1. kat (alt) bobin kenarı"
+    },
+    {
+      "left": "Ara presbant şeridi",
+      "right": "Aynı oluktaki 1. kat ile 2. kat kenarını yalıtma"
+    },
+    {
+      "left": "Tam kalıp grup bağlantısı",
+      "right": "Aynı faz gruplarının çıkış-çıkışa, giriş-girişe bağlanması"
+    },
+    {
+      "left": "Tam kalıp harmonik etkisi",
+      "right": "Harmoniklerin azalması ve güç katsayısının yükselmesi"
+    },
+    {
+      "left": "1'–4', 4–7, 7'–10' bağlantısı",
+      "right": "X=24, 2p=4 tam kalıp L1 (U) fazı alt bağlantıları"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Tam kalıp sarım tekniği ile ilgili aşağıdaki ifadelerden hangileri doğrudur?\nI. Her olukta iki adet bobin kenarı bulunur.\nII. Sargılar eşit ya da değişken adımlı sarılabilir.\nIII. Faz sayısı mutlaka üç olmalıdır.",
+      "options": [
+        "Yalnız I",
+        "Yalnız II",
+        "I ve II",
+        "I, II ve III"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tam kalıpta her olukta iki bobin kenarı bulunur (I doğru) ve eşit ya da değişken adımlı sarılabilir (II doğru). Ancak faz sayısının mutlaka 3 olması şart değildir (III yanlış)."
+    },
+    {
+      "question": "Tam kalıp sarım şemasının çizimi ile ilgili aşağıdaki ifadelerden hangileri doğrudur?\nI. Kısa çizgi üstte kalan bobin kenarını temsil eder.\nII. Her olukta bir kısa bir de uzun çizgi çizilir.\nIII. Her bir oluk yatay olarak ikiye bölünmüş dairelerle gösterilir.",
+      "options": [
+        "Yalnız I",
+        "Yalnız II",
+        "I ve III",
+        "II ve III"
+      ],
+      "correctIndex": 3,
+      "explanation": "Üstte kalan kenarı uzun çizgi, altta kalan kenarı kısa çizgi temsil eder (I yanlış). Her olukta bir kısa bir uzun çizgi bulunur (II doğru) ve her oluk yatay bölünmüş daireyle gösterilir (III doğru)."
+    },
+    {
+      "question": "Tam kalıp sarımla ilgili aşağıdaki ifadelerden hangileri doğrudur?\nI. Aynı faza ait bobinler giriş–girişe ve çıkış–çıkışa bağlanır.\nII. Üç fazlı sistemde U1–V1–W1 uçlarının bağlı olduğu oluklar arasında 120° fark oluşur.\nIII. Akım yönleri çizilirken U1 ve V1 giriş kabul edilirse W1 ucu çıkış kabul edilmelidir.",
+      "options": [
+        "Yalnız I",
+        "I ve II",
+        "II ve III",
+        "I, II ve III"
+      ],
+      "correctIndex": 3,
+      "explanation": "Tam kalıpta üç ifade de doğrudur: gruplar giriş-girişe ve çıkış-çıkışa bağlanır, faz girişleri 120° aralıklıdır ve akım yönü testinde W2 giriş, W1 çıkış alınır."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi elektrik şebekesinde harmoniklerin yol açtığı olumsuzluklardan biri DEĞİLDİR?",
+      "options": [
+        "Dönen elektrik makinelerinin aşırı ısınması ve titreşmesi",
+        "Devre kesicilerde hatalı açmalar ve kapasitörlerde bozulma",
+        "Motorun güç katsayısının yükselerek veriminin artması",
+        "Nötr akımının artması ve ölçü aletlerinin hatalı ölçüm yapması"
+      ],
+      "correctIndex": 2,
+      "explanation": "Harmonikler verimi artırmaz; aksine enerji kayıplarına, ısınmaya, titreşime, nötr akımı artışına, hatalı açmalara ve izolasyon/kondansatör arızalarına yol açar."
+    },
+    {
+      "question": "X = 24 oluklu, 2p = 4 kutuplu, 3 fazlı tam kalıp sarım şemasında 1'den 12'ye numaralandırılmış bobin gruplarında L2 (V) fazının alt bağlantıları hangisidir?",
+      "options": [
+        "1'–4', 4–7, 7'–10'",
+        "3'–6', 6–9, 9'–12'",
+        "5'–8', 8–11, 11'–2'",
+        "2'–5', 5–8, 8'–11'"
+      ],
+      "correctIndex": 1,
+      "explanation": "L1 fazı 1. gruptan (1-4-7-10), bir renk atlanarak L2 fazı 3. gruptan (3-6-9-12) başlar ve çıkış–çıkışa, giriş–girişe kuralıyla 3'–6', 6–9, 9'–12' bağlanır."
+    },
+    {
+      "question": "X = 18 oluklu, 6 kutuplu (2p = 6), 3 fazlı bir tam kalıp sarımda C, Yx ve α değerleri sırasıyla kaçtır?",
+      "options": [
+        "C = 1, Yx = 3, α = 60°",
+        "C = 2, Yx = 6, α = 30°",
+        "C = 1, Yx = 6, α = 30°",
+        "C = 3, Yx = 3, α = 20°"
+      ],
+      "correctIndex": 0,
+      "explanation": "2p = 6 (p = 3) için C = 18 / (6·3) = 1, Yx = 18 / 6 = 3 oluk ve α = (360·3) / 18 = 60° hesaplanır."
+    },
+    {
+      "question": "Tam kalıp sargıların statora yerleştirilmesi sırasında 1. kat ile 2. kat bobin kenarları arasına neden mutlaka presbant konulur?",
+      "options": [
+        "Motorun devir sayısını iki katına çıkarmak için",
+        "Aynı olukta farklı fazlara ait olabilen alt ve üst bobin kenarlarını birbirinden yalıtmak için",
+        "Bobinlerin vernik emmesini tamamen engellemek için",
+        "Stator oluk sayısını yarıya indirmek için"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tam kalıpta bir olukta farklı fazlara ait iki bobin kenarı üst üste oturabilir; aralarına ara presbant konulmazsa fazlar arası yüksek gerilim izolasyonu delip kısa devre oluşturur."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "X = 24, 2p = 4, m = 3 tam kalıp sarım şemasının çizim ve bağlantı adımlarını doğru sıraya diziniz:",
+      "items": [
+        "X, 2p ve m verilerinden C = 2, Yx = 6 ve α = 30° değerlerini hesaplamak",
+        "24 adet yatay ikiye bölünmüş daire çizip üst yarım daireleri C'ye göre, alt yarım daireleri Yx adım kaydırarak boyamak",
+        "Her daireye üst renkte bir uzun, alt renkte bir kısa çizgi çizip uzun çizgileri Yx ilerideki kısa çizgilerle birleştirmek",
+        "12 bobin grubunu 1–1'den 12–12'ye etiketleyip zıt oklu çizgilerle çıkış-çıkışa ve giriş-girişe alt bağlantıları yapmak",
+        "U1, V1 ve W2 uçlarını giriş kabul ederek akım yönleriyle 4 kutbun (N–S–N–S) oluştuğunu doğrulamak"
+      ],
+      "explanation": "Hesaplama, iki tabakalı oluk boyama, uzun-kısa çizgi birleştirme, etiketli alt bağlantılar ve akım yönü kutup kontrolü sırası izlenir."
+    },
+    {
+      "prompt": "Tam kalıp sargının statora pratik yerleştirilmesi ve devreye alınması aşamalarını doğru sıraya diziniz:",
+      "items": [
+        "Olukları temizleyip kısa kenarları 3 mm katlanmış oluk presbantlarını yerleştirmek",
+        "1. katı oluşturan bobin kenarlarını oluk tabanlarına yerleştirip üzerlerini ara presbantla kapatmak",
+        "2. katı oluşturan bobin kenarlarını yerleştirip oluk ağızlarını üst presbant şeritleriyle kapatmak",
+        "Grup eklerini makaronla, faz aralarını presbantla yalıtıp uçları klemense çıkarmak ve tiretle bandajlamak",
+        "Rotoru ve kapakları takarak elektriksel test yapmak, ardından söküp verniklemek ve fazla verniği temizleyip son montajı yapmak"
+      ],
+      "explanation": "Tam kalıpta 1. kat ile 2. kat arasına mutlaka ara presbant konur; tüm bağlantılar ve bandaj bitince önce test, sonra vernikleme ve iç temizlik yapılır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Tam Kalıp Sarımda Ara Presbant Unutulması Sonucu Faz-Faz Kısa Devresi",
+      "scenario": "Bir atölyede 15 kW tam kalıp (iki tabakalı) asenkron motorun sargısını yenileyen yeni teknisyen, stator oluklarının içine kenarları katlanmış oluk presbantlarını düzgünce yerleştirmiştir. 1. kat bobin kenarlarını oluklara oturttuktan sonra zamandan kazanmak için araya yalıtkan şerit koymadan doğrudan 2. kat bobin kenarlarını üstlerine yerleştirip kamalamış ve bandajlamıştır. Vernik öncesi yapılan 500 V megger testinde U fazı ile V fazı arasında düşük direnç (yalıtım zayıflığı) tespit edilir.",
+      "question": "Fazların bobin başlarında faz arası presbant bulunmasına rağmen U ve V fazları arasında yalıtım zayıflığı görülmesinin en olası nedeni nedir?",
+      "options": [
+        "Bobinlerin eşit adımlı yerine değişken adımlı sarılmış olması",
+        "Tam kalıp sarımda aynı olukta farklı fazlara ait 1. kat ve 2. kat bobin kenarları arasına ara presbant konulmaması nedeniyle sıkıştırma sırasında emayenin zedelenmesi",
+        "Klemens uçlarının U1–V1–W1 şeklinde etiketlenmesi",
+        "Stator oluk presbantlarının 3 mm katlanması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tam kalıpta olukların bir kısmında alt ve üst katta farklı fazların bobin kenarları yer alır. Araya presbant şeridi konmazsa 2. kat yerleştirilirken teller birbirinin emayesini sıyırır ve fazlar arası kısa devre oluşur."
+    },
+    {
+      "title": "Sipir Sayısı İki Kat Fazla Sarılan Tam Kalıp Motor",
+      "scenario": "Arızalı 4 kutuplu tam kalıp bir motorun söküm kaydını alan stajyer, motorun iki tabakalı olduğunu fark etmeden bir oluktan çıkardığı tüm bakır telleri (toplam 80 tel) tek bir bobinin sipir sayısı olarak kaydeder. Yeni bobinleri 80 sipir olarak sardığında, 1. katı oluklara yerleştirmekte zorlandığını ve 2. kat bobin kenarlarının oluklara kesinlikle sığmadığını görür.",
+      "question": "Stajyerin yeni bobinleri oluklara sığdıramamasının temel sebebi nedir?",
+      "options": [
+        "Tam kalıpta bir olukta iki ayrı bobin kenarı bulunduğu için oluktan çıkan 80 tel aslında iki kenarın toplamıdır; tek bobin 40 sipir sarılmalıydı",
+        "Tam kalıp sarımda bobin adımı Yx = X / 2p yerine yarısı alınmalıydı",
+        "Mikrometre ile tel çapı ölçülürken emaye verniği yakılmış olması",
+        "Stator oluklarının yatay bölünmüş daireyle çizilmesi"
+      ],
+      "correctIndex": 0,
+      "explanation": "İki tabakalı (tam kalıp) sarımda her olukta 1. kat ve 2. kat olmak üzere iki bobin kenarı vardır. Bir oluktaki 80 telin yarısı (40 sipir) alt kenara, diğer yarısı (40 sipir) üst kenara aittir."
+    }
+  ]
+}

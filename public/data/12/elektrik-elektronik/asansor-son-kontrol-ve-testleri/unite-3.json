@@ -1,0 +1,417 @@
+{
+  "id": "12-elektrik-elektronik-asansor-son-kontrol-ve-testleri-u3",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Asansör Son Kontrol ve Testleri",
+  "subjectSlug": "asansor-son-kontrol-ve-testleri",
+  "branches": [
+    "asansor-sistemleri"
+  ],
+  "unitNumber": 3,
+  "title": "Asansör Testleri",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Asansör Son Kontrol Ve Testleri 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/ASANSÖR SON KONTROL VE TESTLERİ_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "75-115",
+    "chapter": "3. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Makine Dairesinde Yapılan Elektriksel ve Koruma Testleri",
+      "coreIdea": "Makine dairesinde topraklama sürekliliği, PTC motor sıcaklık koruması, faz koruma rölesi ve termik röle testleri yapılarak elektriksel güvenlik doğrulanır.",
+      "detailedExplanation": "Asansörlerde elektrik çarpmasını ve motor arızalarını önlemek için makine dairesindeki tüm elektriksel koruma devreleri test edilir. Topraklama kontrolünde; 50 V AC üzeri gerilime sahip tüm metal gövdelerin sarı-yeşil renkte, pabuçlu/yüksüklü ve en az besleme kablosu kesitinde topraklama iletkeniyle topraklama barasına paralel bağlandığı kontrol edilir ve multimetrenin sesli süreklilik (buzzer) kademesiyle test edilir. PTC (Pozitif Sıcaklık Katsayılı Termistör) testinde, motor sargıları aşırı ısındığında PTC direncinin yükselerek kumanda panosunu durdurup durdurmadığı kontrol edilir (PTC ucu sökülerek açık devre simüle edildiğinde sistem durmalıdır). Faz koruma rölesi testinde, ana fazlardan biri kesildiğinde veya faz sırası değiştirildiğinde rölenin kontaklarını açarak asansörün ters yönde ya da iki fazda çalışmasını engellediği doğrulanır. Termik (aşırı akım) rölesi testinde ise rölenin test butonuna basılarak 95-96 NC kontağının kumanda devresini kestiği gözlemlenir.",
+      "bulletPoints": [
+        "50 V AC üzerindeki tüm metal asansör ekipmanları sarı-yeşil kabloyla topraklama barasına paralel bağlanmalıdır.",
+        "Topraklama kablo kesiti besleme hattı kesitinden küçük olmamalı, uçlar pabuçlu/yüksüklü yapılmalıdır.",
+        "PTC testi: Motor termistörü aşırı ısınma durumunda motoru durdurup soğuyana kadar yeniden kalkışı önlemelidir.",
+        "Faz koruma rölesi: Faz kaybı, faz sırası hatası ve gerilim dengesizliğinde kumandayı keser.",
+        "Termik röle: Motor anma akımına göre ayarlanır ve Test butonuyla açma mekanizması doğrulanır."
+      ],
+      "examTip": "Topraklama için sınır değerin 50 V AC üzeri olduğunu, topraklama bağlantılarının seri değil topraklama barasına PARALEL yapıldığını ve sarı-yeşil kablo kullanıldığını mutlaka bil.",
+      "commonMistakes": [
+        "Topraklama kablosunu ekipmanlardan birbirine seri atlayarak bağlamak (biri sökülürse sonrakilerin toprağı kopar; baraya paralel bağlanmalıdır).",
+        "Faz koruma rölesini sadece yüksek gerilim koruyucu sanmak; faz sırası tersliğinde kabinin ters yöne gitmesini de önler."
+      ],
+      "realWorldExample": "Kumanda panosunda R-S-T fazlarından R ve S yer değiştirildiğinde faz koruma rölesinin hata LED'i yanar ve kontaktörlerin çekmesi anında engellenir.",
+      "textDiagram": "+----------------------------------------------------------+\n|           MAKINE DAIRESI ELEKTRIKSEL TESTLER             |\n+--------------------+-------------------------------------+\n| Topraklama (>50VAC)| Sari-yesil, baraya paralel, buzzer  |\n| PTC Termistor      | Motor asiri isinma korumasi         |\n| Faz Koruma Rolesi  | Faz kesilmesi & faz sirasi hatasi   |\n| Termik Role        | Asiri akim korumasi (Test butonu)   |\n+--------------------+-------------------------------------+"
+    },
+    {
+      "heading": "Makine Dairesinde Mekanik ve Güvenlik Testleri (UCM, Dengeleme, Sarma Açısı)",
+      "coreIdea": "Karşı ağırlık dengelemesi, istemsiz kabin hareketine karşı koruma (UCM), tahrik kasnağı sarma açısı, hız ölçümü ve motor hareket süresi sınırlayıcısı test edilir.",
+      "detailedExplanation": "Makine dairesindeki elektromekanik güvenlik testleri kabinin düşmesini, kaymasını veya kapı açıkken hareket etmesini önler. Karşı ağırlık dengeleme testinde, kabin içine beyan yükünün (Q) %50'si konulduğunda kabin ile karşı ağırlığın dengede olması gerekir; bu durumda yukarı ve aşağı yönde çekilen motor akımları neredeyse eşit olur (pens ampermetre ile doğrulanır). Hız ölçümü testinde turmetre (takometre) ile kabinin nominal hızı ve hız regülatörü açma hızı ölçülür. İstemsiz Kabin Hareketi (UCM - Unintended Car Movement) testinde, kapılar açıkken ve kilit devresi dışındayken kabinin kat seviyesinden istemsiz kayması durumunda fren veya güvenlik tertibatının kabini izin verilen maksimum mesafe içinde (TS EN 81-20'ye göre en fazla 1,2 m hareket veya standart sınırlar) durdurduğu doğrulanır. Sarma (sarılma) açısı testi halatların tahrik kasnağında kaymadan yeterli sürtünme sağladığını doğrular. Motor hareket süresi sınırlayıcı testinde ise motor enerjili olduğu hâlde kabin hareket etmiyorsa (örneğin halat patinaj yapıyorsa) zamanlayıcının yaklaşık 20-45 saniye içinde (standart sınırlar dâhilinde) motoru kesmesi test edilir.",
+      "bulletPoints": [
+        "Karşı ağırlık dengelemesi: Kabin %50 yükteyken kabin + %50 yük = karşı ağırlık dengesi sağlanır (yukarı/aşağı akımlar eşitlenir).",
+        "UCM (İstemsiz Kabin Hareketi) testi: Kapı açıkken kabinin kontrolsüz kaymasını fren/güvenlik tertibatıyla durdurur.",
+        "Hız testi: Turmetre ile nominal hız ve hız regülatörünün elektriksel/mekanik açma hızları ölçülür.",
+        "Motor hareket süresi sınırlayıcısı: Halat kayması veya sıkışmada motorun uzun süre boşuna dönüp yanmasını önler.",
+        "Sarma açısı testi: Halatların kasnak kanalındaki temas açısının çekiş için yeterli olduğunu doğrular."
+      ],
+      "examTip": "Karşı ağırlığın kütlesi = Kabin boş ağırlığı + Beyan yükünün (Q) %40–%50'sidir (testte %50 yükle akım eşitliği kontrol edilir). UCM açılımının 'İstemsiz Kabin Hareketi' olduğunu unutma.",
+      "commonMistakes": [
+        "Karşı ağırlık dengesini boş kabinde test etmeye çalışmak (boş kabinde karşı ağırlık daha ağır olduğu için motor akımları eşit olmaz).",
+        "UCM testini normal katta durma seviyesi testiyle karıştırmak."
+      ],
+      "realWorldExample": "1000 kg kapasiteli bir asansörün kabinine 500 kg test ağırlığı yüklenir; yukarı ve aşağı seyirde pens ampermetre ile ölçülen faz akımlarının ikisinde de yaklaşık 14 A olduğu görülerek dengeleme onaylanır.",
+      "textDiagram": "  [Kabin + %50 Yuk] <===(Halat/Kasnak)===> [Karsi Agirlik]\n         |\n   Yukari Akim ≈ Asagi Akim  ==>  Dengeleme UYGUN\n\n  [UCM Testi]: Kapi acikken kayma -> [Algilama] -> [Fren/Durdurma]"
+    },
+    {
+      "heading": "Kuyu Boyu ve Kabin Testleri (Aydınlatma, Kapı Kuvveti, Seviye)",
+      "coreIdea": "Kuyu aydınlatması en az 50/20 lüks, kabin aydınlatması en az 100 lüks olmalı; ayrıca topraklama, kapı çarpma kuvveti, gevşek halat ve katta durma seviye doğruluğu test edilmelidir.",
+      "detailedExplanation": "Kuyu boyu ve kabin testleri doğrudan yolcu ve bakım teknisyeni güvenliğini hedefler. Kuyu boyundaki metal aksamların topraklama sürekliliği test edildikten sonra lüksmetre ile aydınlatma ölçümleri yapılır. TS EN 81-20'ye göre tüm kapılar kapalıyken kuyu aydınlatması; kabin çatısı üstünde 1 m yükseklikte en az 50 lüks, çalışma alanlarında kuyu zemininden 1 m yükseklikte en az 50 lüks, gölgede kalan diğer alanlarda ise en az 20 lüks olmalıdır. Kabin içi aydınlatması ise duvarlardan en az 100 mm içeride, zeminden 1 m yukarıda ve kumanda paneli üzerinde en az 100 lüks şiddetinde olmalıdır. Otomatik kapı çarpma kuvveti newtonmetre ile ölçülür (maksimum 150 N sınırı aşılmamalıdır). Gevşek halat güvenlik tertibatı testinde halatlardan biri gevşetildiğinde güvenlik kontağının devreyi kestiği doğrulanır. Son olarak elektrikli asansörlerde katta durma ve seviyeleme doğruluğu testi yapılır: kabin boş ve tam yükte farklı katlara gönderilerek kabin eşiği ile kat eşiği arasındaki seviye farkının ±10 mm (durma doğruluğu) ve yükleme/boşaltmada ±20 mm (seviyeleme) sınırları içinde kaldığı ölçülür.",
+      "bulletPoints": [
+        "Kuyu aydınlatması: Kabin üstü ve çalışma alanlarında 1 m'de en az 50 lüks, diğer bölgelerde en az 20 lüks.",
+        "Kabin aydınlatması: Zeminden 1 m yükseklikte ve kumanda üzerinde en az 100 lüks.",
+        "Kapı çarpma kuvveti: Newtonmetre ile ölçülür ve sıkışma yaralanmalarını önlemek için sınır değerin (150 N) altında olmalıdır.",
+        "Gevşek halat testi: Halat gerilimi düştüğünde güvenlik şalteri sistemi durdurmalıdır.",
+        "Katta durma ve seviye doğruluğu: Kabin ve kat eşiği aynı hizada (±10 mm içinde) durmalıdır."
+      ],
+      "examTip": "Lüks değerlerini kesinlikle ezberle: Kabin içi >= 100 lüks, Kuyu çalışma/kabin üstü >= 50 lüks, Kuyu diğer yerler >= 20 lüks.",
+      "commonMistakes": [
+        "Kuyu aydınlatması için gereken 50 lüks değerini kabin içi için gereken 100 lüks ile karıştırmak.",
+        "Lüksmetre ölçümünü kapılar açıkken gün ışığı altında yapıp hatalı yüksek değer okumak (ölçüm tüm kapılar kapalıyken yapılmalıdır)."
+      ],
+      "realWorldExample": "Kabin içinde tüm kapılar kapalıyken zeminden 1 m yukarıda lüksmetre 135 lüks, kabin çatısı üstünde 1 m'de ise 62 lüks ölçülerek aydınlatma testleri geçer.",
+      "textDiagram": "+----------------------------------------------------------+\n|           AYDINLATMA VE KUYU TEST SINIRLARI              |\n+----------------------------------------------------------+\n| Kabin Ici (1 m yukseklik, panel)  : En az 100 Luks       |\n| Kuyu (Kabin ustu & calisma 1 m)   : En az  50 Luks       |\n| Kuyu (Diger bolgeler)             : En az  20 Luks       |\n| Otomatik Kapi Carpma Kuvveti      : <= 150 Newton        |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Hidrolik Asansör Testleri",
+      "coreIdea": "Hidrolik asansörlerde tam yük testi, aşırı basınç valfi, boru kırılma valfi, aşağı/yukarı seviye kayması ve acil elle indirme testleri gerçekleştirilir.",
+      "detailedExplanation": "Hidrolik asansörler elektrik motoruyla yağ pompalayarak pistonu kaldırdığı için elektrikli (halatlı) asansörlerden farklı özel testlere tabidir. Hidrolik testlerde öncelikle tam yük (beyan yükü) ve aşırı yük (%110 vb.) durumlarında pompa basınçları manometre üzerinden okunur. Aşırı basınç (emniyet) valfi testinde, vanalar kapatılarak veya aşırı basınç oluşturularak valfin sistemdeki basıncı güvenli sınırda tahliye ettiği doğrulanır. Boru kırılma valfi testinde, aşağı yönde yüksek akış simüle edilerek valfin anında kapanıp kabini durdurduğu test edilir. Hidrolik sistemlerde yağ sıcaklığına veya valf sızıntısına bağlı olarak kabinin katta aşağı kayma (sürünme) riski bulunduğundan, kabin tam yüklü hâlde en üst katta belirli bir süre (ör. 10 dakika) bekletilerek seviye kaymasının standart sınırlar (ör. 10 mm) içinde kalıp kalmadığı ve otomatik yeniden seviyelemenin (re-leveling) çalışıp çalışmadığı kontrol edilir. Ayrıca elektrik kesintisi simüle edilerek manuel acil indirme valfi ile kabinin en yakın kata kontrollü indirilebildiği ve termik/yağ sıcaklık sensörlerinin çalıştığı doğrulanır.",
+      "bulletPoints": [
+        "Aşırı basınç valfi testi: Hidrolik devrede tehlikeli basınç yükselmesini tahliye ederek önler.",
+        "Boru kırılma valfi testi: Ani yağ boşalması durumunda kabinin serbest düşmesini durdurur.",
+        "Seviye kayması (sürünme) testi: Tam yüklü kabin bekletilerek valf/keçe iç kaçağı kontrol edilir.",
+        "Acil elle indirme testi: Enerji kesildiğinde manuel valfle kabin güvenli hızda alt kata indirilir.",
+        "Yağ sıcaklık sensörü: Hidrolik yağ aşırı ısındığında sistemi koruma amaçlı durdurur."
+      ],
+      "examTip": "Hidrolik asansörlerde elektrik kesildiğinde kabini kurtarmak için halatlılardaki gibi fren açma kolu değil, yağ tankı üzerindeki manuel acil indirme valfi kullanılır.",
+      "commonMistakes": [
+        "Hidrolik asansörde yukarı çıkış hızıyla iniş hızının tamamen aynı olmasını beklemek (valf ayarına göre küçük farklar olabilir ama sınırları aşmamalıdır).",
+        "Tam yükte seviye kayması testini yapmadan sadece boş kabinle test etmek."
+      ],
+      "realWorldExample": "Bir hidrolik yük asansöründe kabin tam yükle 2. katta 10 dakika bekletilir; 2 mm'den az aşağı kayma olduğu ve otomatik yeniden seviyelemenin çalıştığı ölçülerek test onaylanır.",
+      "textDiagram": "+----------------------------------------------------------+\n|               HIDROLIK ASANSOR TESTLERI                  |\n+----------------------------------------------------------+\n| [Asiri Basinc Valfi] -> Basinc sinirini korur            |\n| [Boru Kirilma Valfi] -> Hortum kopmasinda kabini tutar   |\n| [Seviye Kayma Testi] -> Tam yukte ic sizinti kontrolu    |\n| [Elle Indirme Valfi] -> Enerji kesintisinde kurtarma     |\n+----------------------------------------------------------+"
+    },
+    {
+      "heading": "Muayene Sonrası Yapılan İşlemler ve Renkli Bilgi Etiketleri",
+      "coreIdea": "Muayene ve testler tamamlandıktan sonra sonuçlar rapora bağlanır; asansörün güvenlik durumuna göre yeşil, mavi, sarı veya kırmızı bilgi etiketi yapıştırılır.",
+      "detailedExplanation": "Asansör son kontrol veya periyodik muayene testleri tamamlandığında elde edilen tüm ölçümler ve gözlemler Asansör Son Kontrol / Periyodik Muayene Formu'na eksiksiz işlenir. Muayene kuruluşu, tespit edilen uygunsuzlukların risk düzeyine göre asansör kabini içine herkesin görebileceği şekilde dört standart renkten birine sahip bilgi etiketi yapıştırır: Yeşil Etiket (Kusursuz / Güvenli — asansörün kullanımında hiçbir sakınca yoktur), Mavi Etiket (Hafif Kusurlu — kullanımına engel yoktur, bir sonraki periyodik muayeneye kadar giderilmesi istenir), Sarı Etiket (Kusurlu — can ve mal güvenliği açısından risk taşır, genellikle 60 gün içinde kusurların giderilmesi gerekir, giderilmezse mühürlenir), Kırmızı Etiket (Güvensiz — hayati tehlike içerir, asansör derhal kullanım dışı bırakılır ve elektrik bağlantısı kesilerek mühürlenir; kusurlar giderilmeden çalıştırılamaz). Muayene sonrası raporlar bina sorumlusuna, bakım firmasına ve ilgili belediye/idareye iletilerek yasal takip başlatılır.",
+      "bulletPoints": [
+        "Yeşil Etiket: Kusursuz asansör; güvenle kullanılabilir.",
+        "Mavi Etiket: Hafif kusurlu; kullanılabilir, kusurlar bir sonraki muayeneye kadar giderilir.",
+        "Sarı Etiket: Kusurlu; belirlenen süre içinde (60 gün) kusurlar giderilmezse asansör mühürlenir.",
+        "Kırmızı Etiket: Güvensiz; can güvenliği riski nedeniyle derhal servis dışı bırakılıp mühürlenir.",
+        "Rapor ve etiket kayıtları bina sorumlusu, yetkili bakım firması ve ilgili idareyle paylaşılır."
+      ],
+      "examTip": "Dört etiket renginin anlamını sırasıyla ezberle: Yeşil = Kusursuz, Mavi = Hafif Kusurlu, Sarı = Kusurlu (süreli), Kırmızı = Güvensiz (derhal durdur/mühürle).",
+      "commonMistakes": [
+        "Sarı etiket ile Kırmızı etiketi karıştırmak: Sarı etikette düzeltme için süre verilirken, Kırmızı etikette asansör anında durdurulur.",
+        "Mavi etiketi tehlikeli/yasak sanmak (Mavi = Hafif kusurlu, kullanıma engel değildir)."
+      ],
+      "realWorldExample": "Kuyu aydınlatması 50 lüksün altında çıkan ancak güvenlik aksamları tam olan bir asansöre Sarı veya Mavi etiket (kusur sınıfına göre) düzenlenir; buna karşın kat kapısı kilidi bozuk bir asansöre derhal Kırmızı etiket yapıştırılarak enerjisi kesilir.",
+      "textDiagram": "+-----------+-------------------+--------------------------------+\n| ETIKET    | DURUM             | YAPILACAK ISLEM                |\n+-----------+-------------------+--------------------------------+\n| YESIL     | Kusursuz          | Guvenle kullanima devam        |\n| MAVI      | Hafif Kusurlu     | Sonraki muayeneye kadar duzelt |\n| SARI      | Kusurlu           | Sure icinde duzelt (yoksa muhur|\n| KIRMIZI   | Guvensiz          | DERHAL DURDUR VE MUHURLE       |\n+-----------+-------------------+--------------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "PTC (Pozitif Sıcaklık Katsayılı Termistör)",
+      "definition": "Motor sargısı içine yerleştirilen ve sıcaklık arttığında direnci hızla yükselerek motoru aşırı ısınmaya karşı koruyan sensör."
+    },
+    {
+      "term": "UCM (İstemsiz Kabin Hareketi)",
+      "definition": "Kat ve kabin kapıları açıkken kabinin kat seviyesinden kontrolsüz olarak hareket etmesini algılayıp durduran güvenlik sistemi."
+    },
+    {
+      "term": "Faz Koruma Rölesi",
+      "definition": "Üç fazlı beslemede faz kesilmesi, faz sırası değişimi veya aşırı gerilim dengesizliği durumunda kumanda devresini kesen röle."
+    },
+    {
+      "term": "Sarma (Sarılma) Açısı",
+      "definition": "Taşıyıcı çelik halatların tahrik kasnağı çevresine temas ettiği açı; halatların kaymadan hareket iletmesini sağlar."
+    },
+    {
+      "term": "Gevşek Halat Kontağı",
+      "definition": "Taşıyıcı halatlardan birinin gevşemesi veya kopması durumunda açılarak asansörü durduran güvenlik şalteri."
+    },
+    {
+      "term": "Katta Durma Doğruluğu",
+      "definition": "Kabinin katta durduğunda kabin eşiği ile kat eşiği arasındaki dikey yükseklik farkının standart sınırlar (±10 mm) içinde kalması."
+    },
+    {
+      "term": "Kırmızı Bilgi Etiketi",
+      "definition": "Can ve mal güvenliği açısından güvensiz bulunan asansörlere yapıştırılan ve derhal hizmet dışı bırakılmayı gerektiren etiket."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Asansörde hangi gerilim değerinin üzerindeki metal ekipmanların topraklanması zorunludur?",
+      "back": "50 V AC değerinin üzerindeki tüm metal ekipmanlar sarı-yeşil kabloyla topraklama barasına paralel bağlanmalıdır.",
+      "hint": "Güvenli dokunma gerilimi sınırı",
+      "tag": "Elektrik"
+    },
+    {
+      "front": "Karşı ağırlık dengeleme testinde kabine beyan yükünün yüzde kaçı konur?",
+      "back": "%50'si konur ve yukarı-aşağı motor akımlarının eşit olması beklenir.",
+      "hint": "Yarı yük dengesi",
+      "tag": "Mekanik"
+    },
+    {
+      "front": "TS EN 81-20'ye göre kuyu içi çalışma alanlarında ve kabin içi aydınlatmada minimum lüks değerleri nedir?",
+      "back": "Kuyu çalışma alanları ve kabin üstü: en az 50 lüks (diğer yerler 20 lüks); Kabin içi: en az 100 lüks.",
+      "hint": "50 lx kuyu, 100 lx kabin",
+      "tag": "Ölçüm"
+    },
+    {
+      "front": "UCM testinin amacı nedir?",
+      "back": "Kapılar açıkken kabinin kat seviyesinden istemsiz hareket etmesi durumunda fren/güvenlik tertibatının kabini durdurduğunu doğrulamaktır.",
+      "hint": "Unintended Car Movement",
+      "tag": "Güvenlik"
+    },
+    {
+      "front": "Asansör muayene etiket renklerinden hangisi asansörün derhal kapatılıp mühürlenmesini gerektirir?",
+      "back": "Kırmızı Etiket (Güvensiz).",
+      "hint": "En yüksek tehlike rengi",
+      "tag": "Mevzuat"
+    },
+    {
+      "front": "Hidrolik asansörde enerji kesildiğinde kabindeki yolcuları kurtarmak için hangi valf kullanılır?",
+      "back": "Acil elle indirme valfi.",
+      "hint": "Manuel tahliye",
+      "tag": "Hidrolik"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Asansör ekipmanlarının topraklama bağlantısı birbirine seri eklenerek değil, topraklama barasına paralel bağlanarak yapılmalıdır.",
+      "isTrue": true,
+      "explanation": "Paralel bağlantı sayesinde bir ekipmanın topraklaması sökülse bile diğerlerinin toprak koruması kesilmez."
+    },
+    {
+      "statement": "Kabin içi aydınlatma şiddeti en az 20 lüks olmalıdır.",
+      "isTrue": false,
+      "explanation": "Kabin içi aydınlatma en az 100 lüks olmalıdır; 20 lüks kuyu içindeki gölgeli alanlar için alt sınırdır."
+    },
+    {
+      "statement": "Faz koruma rölesi faz sırası ters bağlandığında asansörün ters yöne hareket etmesini engeller.",
+      "isTrue": true,
+      "explanation": "Faz sırası hatasında faz koruma rölesi kontak açarak kontaktörlerin çekmesini durdurur."
+    },
+    {
+      "statement": "Mavi bilgi etiketi yapıştırılan bir asansör kesinlikle kullanılamaz ve derhal mühürlenir.",
+      "isTrue": false,
+      "explanation": "Mavi etiket 'Hafif Kusurlu' anlamına gelir ve kullanıma engel değildir; derhal durdurma Kırmızı etikette uygulanır."
+    },
+    {
+      "statement": "Hidrolik asansörlerde aşırı basınç valfi sistem basıncının tehlikeli sınıra çıkmasını önler.",
+      "isTrue": true,
+      "explanation": "Aşırı basınç (emniyet) valfi basınç limitini aşınca yağı tanka geri tahliye eder."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "50 V AC üzeri asansör ekipmanlarının topraklama tesisatında ____ renkli kablo kullanılır.",
+      "answer": "sarı-yeşil",
+      "acceptableAnswers": [
+        "Sarı-yeşil",
+        "sarı yeşil",
+        "yeşil-sarı"
+      ],
+      "hint": "Standart koruma toprağı rengidir.",
+      "explanation": "Sarı-yeşil renk uluslararası standartlarda koruma topraklamasını (PE) ifade eder."
+    },
+    {
+      "prompt": "Kabin içi aydınlatma şiddeti lüksmetre ile ölçüldüğünde en az ____ lüks olmalıdır.",
+      "answer": "100",
+      "acceptableAnswers": [
+        "100 lüks",
+        "100 lx"
+      ],
+      "hint": "Kuyu aydınlatmasının (50) iki katıdır.",
+      "explanation": "TS EN 81-20'ye göre kabin aydınlatması en az 100 lüks olmalıdır."
+    },
+    {
+      "prompt": "Kapılar açıkken kabinin kontrolsüz kaymasını durduran güvenlik sistemine ____ (İstemsiz Kabin Hareketi) tertibatı denir.",
+      "answer": "UCM",
+      "acceptableAnswers": [
+        "ucm",
+        "İstemsiz Kabin Hareketi"
+      ],
+      "hint": "Üç harfli İngilizce kısaltmadır.",
+      "explanation": "UCM (Unintended Car Movement), kapı açıkken oluşabilecek tehlikeli kaymaları durdurur."
+    },
+    {
+      "prompt": "Motor sargılarının aşırı ısınmasını algılayıp panoyu durduran sıcaklık sensörüne ____ denir.",
+      "answer": "PTC",
+      "acceptableAnswers": [
+        "ptc",
+        "termistör"
+      ],
+      "hint": "Pozitif sıcaklık katsayılı elemandır.",
+      "explanation": "PTC termistör direnci sıcaklık sınırını aşınca aniden yükselir ve koruma devresini açar."
+    },
+    {
+      "prompt": "Asansör muayenesi sonucunda 'Kusurlu' bulunan ve belirli süre içinde düzeltilmesi gereken asansörlere ____ bilgi etiketi yapıştırılır.",
+      "answer": "sarı",
+      "acceptableAnswers": [
+        "Sarı",
+        "SARI"
+      ],
+      "hint": "Mavi ile kırmızı arasındaki uyarı rengidir.",
+      "explanation": "Sarı etiket kusurlu asansörü gösterir; verilen sürede giderilmezse mühürlenir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Yeşil Etiket",
+      "right": "Kusursuz / Güvenli kullanım",
+      "hint": "Sorun yok"
+    },
+    {
+      "left": "Mavi Etiket",
+      "right": "Hafif kusurlu (kullanılabilir)",
+      "hint": "Sonraki muayeneye kadar"
+    },
+    {
+      "left": "Sarı Etiket",
+      "right": "Kusurlu (süreli düzeltme)",
+      "hint": "60 gün sınır"
+    },
+    {
+      "left": "Kırmızı Etiket",
+      "right": "Güvensiz (derhal mühürle)",
+      "hint": "Hayati tehlike"
+    },
+    {
+      "left": "UCM Testi",
+      "right": "Kapı açıkken istemsiz hareket koruması",
+      "hint": "Fren/tutma"
+    },
+    {
+      "left": "PTC Testi",
+      "right": "Motor sargısı aşırı sıcaklık koruması",
+      "hint": "Termistör"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Asansör topraklama kontrolü ile ilgili aşağıdaki ifadelerden hangisi yanlıştır?",
+      "options": [
+        "50 V AC üzeri gerilime sahip ekipmanlar topraklanmalıdır",
+        "Topraklama kablosu sarı-yeşil renkte olmalıdır",
+        "Topraklama kablosu kesiti besleme kablosu kesitinden küçük olabilir",
+        "Ekipmanlar topraklama barasına paralel bağlanmalıdır"
+      ],
+      "correctIndex": 2,
+      "explanation": "Topraklama tesisatının kablo kesiti, asansör ekipmanında kullanılan elektrik hattının kablo kesitinden küçük olmamalıdır."
+    },
+    {
+      "question": "TS EN 81-20'ye göre tüm kapılar kapalıyken kabin çatısı üstünde 1 m yükseklikte kuyu aydınlatması en az kaç lüks olmalıdır?",
+      "options": [
+        "10 lüks",
+        "20 lüks",
+        "50 lüks",
+        "150 lüks"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kabin çatısı üstünde 1 m ve kuyu çalışma alanlarında en az 50 lüks, diğer gölgeli alanlarda en az 20 lüks aydınlatma sağlanmalıdır."
+    },
+    {
+      "question": "Karşı ağırlık dengeleme testinde kabine nominal yükün %50'si yüklendiğinde aşağıdakilerden hangisinin gerçekleşmesi beklenir?",
+      "options": [
+        "Yukarı ve aşağı yönde çekilen motor akımlarının birbirine çok yakın/eşit olması",
+        "Motorun hiç akım çekmemesi",
+        "Aşağı inerken akımın yukarı çıkarkenki akımın 3 katı olması",
+        "Hız regülatörünün devreye girmesi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Karşı ağırlık kabin + %50 yüke göre dengelendiğinden, bu yükte yukarı ve aşağı seyir akımları yaklaşık eşit olur."
+    },
+    {
+      "question": "Motor hareket süresi sınırlayıcısı testi hangi riski önlemek için yapılır?",
+      "options": [
+        "Kabin lambasının patlamasını",
+        "Halat kayması veya kabin sıkışması durumunda motorun sürekli dönerek yanmasını",
+        "Kat butonlarının kirlenmesini",
+        "Kuyu dibine su dolmasını"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kabin hareket etmediği hâlde motor dönmeye devam ederse sınırlayıcı süre sonunda enerjiyi keserek motoru ve halatları korur."
+    },
+    {
+      "question": "Muayene sonucunda kapı emniyet kontağı arızalı veya paraşüt freni çalışmayan bir asansöre hangi renk bilgi etiketi yapıştırılır?",
+      "options": [
+        "Yeşil",
+        "Mavi",
+        "Sarı",
+        "Kırmızı"
+      ],
+      "correctIndex": 3,
+      "explanation": "Hayati güvenlik riski oluşturan durumlarda 'Güvensiz' anlamına gelen Kırmızı etiket yapıştırılır ve asansör derhal mühürlenir."
+    },
+    {
+      "question": "Hidrolik asansörlerde tam yük altında kabinin en üst katta bekletilerek aşağı doğru kayıp kaymadığının kontrol edildiği testin amacı nedir?",
+      "options": [
+        "Kuyu aydınlatmasını ölçmek",
+        "Valf ve silindir keçelerinde iç yağ sızıntısı (seviye kaybı) olup olmadığını görmek",
+        "Faz sırasını değiştirmek",
+        "Kabin kapısı ağırlığını tartmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hidrolik sistemde valf veya keçe kaçağı varsa kabin yük altında yavaşça aşağı kayar; test bunu tespit eder."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Makine dairesinde topraklama sürekliliği ölçüm adımlarını doğru sıraya diziniz.",
+      "items": [
+        "50 V AC üzeri tüm metal asansör ekipmanlarını ve topraklama barasını belirle.",
+        "Multimetreyi sesli süreklilik (buzzer) veya düşük Ohm kademesine al.",
+        "Bir probu topraklama barasına, diğer probu ekipmanın boyasız metal gövdesine dokundur.",
+        "Sinyal sesini ve düşük direnç değerini gözlemleyerek tüm ekipmanları forma kaydet."
+      ],
+      "explanation": "Önce ekipmanlar belirlenir, ardından multimetre buzzer modunda bara ile gövde arası süreklilik test edilir."
+    },
+    {
+      "prompt": "Asansör muayenesi sonrası etiketleme ve raporlama sürecini sıraya koyunuz.",
+      "items": [
+        "Makine dairesi, kuyu ve kabin testlerinin tüm ölçüm sonuçlarını forma işle.",
+        "Tespit edilen uygunsuzlukları risk seviyesine göre sınıflandır.",
+        "Duruma uygun renkli bilgi etiketini (Yeşil/Mavi/Sarı/Kırmızı) kabine yapıştır.",
+        "Muayene raporunu bina sorumlusuna ve ilgili idareye teslim et."
+      ],
+      "explanation": "Ölçümler kaydedilir, risk sınıfına göre etiket seçilir ve rapor ilgili taraflara iletilir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Kuyu Aydınlatması Ölçümünde Yetersiz Lüks Değeri",
+      "scenario": "Bir teknisyen tüm kat ve kabin kapılarını kapattıktan sonra kabin çatısı üstünde 1 m yükseklikte lüksmetre ile ölçüm yapmış ve 18 lüks değerini okumuştur.",
+      "question": "Standart gereksinime göre bu ölçüm sonucu nasıl değerlendirilir?",
+      "options": [
+        "Yetersizdir; kabin çatısı üstünde 1 m mesafede en az 50 lüks sağlanmalıdır, ek kuyu armatürü takılmalıdır",
+        "Yeterlidir; çünkü 15 lüks üstü kabul edilir",
+        "Sorun kabin içi lambasındadır",
+        "Lüksmetre yerine turmetre kullanılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "TS EN 81-20'ye göre kabin çatısı üstünde 1 m mesafede en az 50 lüks aydınlatma zorunludur; 18 lüks bakım güvenliği için yetersizdir."
+    },
+    {
+      "title": "PTC Sensörü Ucu Açıkken Motorun Çalışmaya Devam Etmesi",
+      "scenario": "Makine dairesinde PTC testi yapan kontrol mühendisi, kumanda panosundan PTC termistör klemensini söktüğü hâlde asansörün normal şekilde çalışmaya devam ettiğini görmüştür.",
+      "question": "Bu durum ne anlama gelir ve ne yapılmalıdır?",
+      "options": [
+        "PTC koruma devresi panoda devre dışı bırakılmış (köprülenmiş) veya arızalıdır; motor aşırı ısınma koruması çalışmadığı için uygunsuzluk yazılmalıdır",
+        "PTC sadece hız ölçer, çalışmaya devam etmesi normaldir",
+        "Motor soğuk olduğu için durmamıştır",
+        "Faz koruma rölesi bozuktur"
+      ],
+      "correctIndex": 0,
+      "explanation": "PTC ucu söküldüğünde sonsuz direnç (aşırı sıcaklık) algılanmalı ve pano asansörü durdurmalıdır; durmuyorsa koruma devresi köprülenmiş veya arızalıdır."
+    }
+  ]
+}

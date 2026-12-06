@@ -1,0 +1,466 @@
+{
+  "id": "10-elektrik-elektronik-elektronik-atolyesi-u4",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Elektronik Atölyesi",
+  "subjectSlug": "elektronik-atolyesi",
+  "unitNumber": 4,
+  "title": "Osilatör ve Filtre Devreleri",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Elektronik Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/ELEKTRONİK ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "186-261",
+    "chapter": "4. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Osilatörlerin Çalışma Şartları, Tank Devresi ve LC Osilatörler",
+      "coreIdea": "Osilatörler, haricî AC sinyal olmadan DC besleme gerilimini pozitif geri besleme ile sürekli AC dalgaya çevirir; yüksek frekanslarda (100 kHz–2 GHz) paralel LC tank devreli Armstrong, Colpitts ve Hartley osilatörleri kullanılır.",
+      "detailedExplanation": "Osilasyon, zamana göre yönü ve şiddeti düzenli olarak tekrarlanan elektriksel salınımdır. Bir yükselteç devresinin kendi kendine osilatör olarak çalışabilmesi için Barkhausen kriteri adı verilen iki şart gereklidir: (1) Toplam çevrim faz kayması 360° (0°) olmalıdır — yani yükselteç 180° faz çeviriyorsa geri besleme devresi de 180° faz ekleyerek pozitif geri besleme sağlamalıdır; (2) Döngü kazancı Acl = Av · B ≥ 1 olmalıdır. Paralel bağlı L bobini ve C kondansatöründen oluşan tank (rezonans) devresinde enerji elektrik alanı ile manyetik alan arasında sürekli gidip gelir. XL = 2·π·f·L ve XC = 1 / (2·π·f·C) eşitlendiğinde rezonans frekansı fo = 1 / (2·π·√(L·C)) olur. Gerçek elemanlardaki omik direnç kayıpları nedeniyle serbest salınım sönümlenir; bu kayıplar yükselteç ve pozitif geri beslemeyle telafi edilerek sabit genlikli sinüs üretilir.\n\nÜç ana LC osilatör yapısı vardır: Armstrong Osilatörde geri besleme transformatörün primer (L1) ve sekonder (L2) sargıları arasında manyetik kuplajla yapılır (B = L2/L1 = N2/N1, Av ≥ L1/L2, fo = 1/(2π√(L1·C1))). Colpitts Osilatörde tank devresinde bir bobine paralel, orta noktası şaseli iki seri kondansatör (C1, C2) bulunur; eş değer kapasite CT = (C1·C2)/(C1+C2), fo = 1/(2π√(L·CT)) ve Av ≥ C1/C2 olur (ör. C1 = 100 nF, C2 = 47 nF, L = 10 µH için CT ≈ 32 nF, fo ≈ 281 kHz, Av ≥ 2,13). Hartley Osilatörde ise bir kondansatöre paralel seri L1 ve L2 bobinleri kullanılır; LT = L1 + L2, fo = 1/(2π√(LT·C)) ve Av ≥ L1/L2 olur (ör. L1 = 100 µH, L2 = 20 µH, C = 10 nF için LT = 120 µH, fo ≈ 145 kHz, Av ≥ 5).",
+      "bulletPoints": [
+        "Barkhausen şartları: toplam faz kayması 360° (pozitif geri besleme) ve döngü kazancı Acl = Av · B ≥ 1.",
+        "LC osilatörler 100 kHz – 2 GHz, RC osilatörler 20 Hz – 20 kHz, Kristal osilatörler 10 kHz – 50 MHz aralığında çalışır.",
+        "Armstrong: transformatörlü manyetik geri besleme; Colpitts: seri C1-C2 kapasitif bölmeli; Hartley: seri L1-L2 endüktif bölmeli.",
+        "Rezonans frekansı XL = XC koşulundan fo = 1 / (2·π·√(L·C)) ile bulunur; L veya C artarsa frekans düşer.",
+        "Yüksek frekanslı LC osilatörlerde op-amp bant genişliği yetersiz kaldığından genellikle BJT transistörlü yükselteç tercih edilir."
+      ],
+      "examTip": "Colpitts ve Hartley formüllerini karıştırma: Colpitts'te iki kondansatör SERİ bağlandığından CT = (C1·C2)/(C1+C2) küçülür; Hartley'de iki bobin SERİ bağlandığından LT = L1 + L2 toplanır.",
+      "commonMistakes": [
+        "Sönümlü salınımı sürekli osilasyon sanmak (kayıpları karşılayan pozitif geri besleme yoksa salınım genliği hızla sıfıra iner).",
+        "Colpitts devresinde CT yerine C1 + C2 kullanmak.",
+        "Birim çevirirken µH (10⁻⁶) ile mH (10⁻³) veya nF (10⁻⁹) ile µF (10⁻⁶) çarpanlarını karıştırmak."
+      ],
+      "realWorldExample": "Radyo alıcı-vericilerinin yüksek frekanslı taşıyıcı ve lokal osilatör katlarında, ayrıca metal dedektörlerinin algılama bobinli salınım devrelerinde Colpitts ve Hartley LC osilatörleri kullanılır.",
+      "textDiagram": "  LC Osilatör Topoloji Karşılaştırması:\n  [Armstrong]  L1 (Primer) || C1  <--Manyetik Kuplaj--> L2 (Sekonder)  Av >= L1/L2\n  [Colpitts ]  L || (C1 --+-- C2)   CT = C1·C2/(C1+C2)                 Av >= C1/C2\n  [Hartley  ]  C || (L1 --+-- L2)   LT = L1 + L2                       Av >= L1/L2"
+    },
+    {
+      "heading": "Kristal Osilatörler, RC Faz Kaymalı ve Wien Köprü Osilatörleri",
+      "coreIdea": "Yüksek frekans kararlılığı gereken saat devrelerinde piezoelektrik kuvars kristali, ses ve alçak frekans bandında ise bobinsiz RC Faz Kaymalı ve Wien Köprü osilatörleri kullanılır.",
+      "detailedExplanation": "Kuvars, turmalin veya Roşel tuzu gibi kristaller iki metal levha arasına yerleştirildiğinde piezoelektrik etki gösterir: alternatif gerilim uygulandığında kesim geometrisine özgü keskin bir frekansta (1 kHz – 50 MHz) mekanik olarak titreşir. Kristalin elektriksel eş değeri seri R-L-Cs koluna paralel Cp kapasitesinden oluşan çok düşük kayıplı bir RLC devresidir; paralel rezonans frekansı seri rezonans frekansından en az 1 kHz büyüktür. Sıcaklık değişiminden neredeyse etkilenmediği için en kararlı osilatör türüdür.\n\nAlçak frekanslarda (20 Hz – 20 kHz) iri ve pahalı bobinler yerine RC osilatörler tercih edilir. RC Faz Kaymalı Osilatörde eviren op-amp 180° faz çevirir; geri beslemedeki üç özdeş RC katı (R1=R2=R3=R, C1=C2=C3=C) 3 × 60° = 180° faz kayması daha ekleyerek 360°'yi tamamlar. Bu ağın zayıflatma oranı B = 1/29 olduğundan osilasyon için Av = Rf/R ≥ 29 şartı gerekir ve frekans fo = 1 / (2·π·√6·R·C) formülüyle hesaplanır (ör. R = 10 kΩ, C = 22 nF için fo ≈ 295 Hz, Rf ≥ 290 kΩ). Wien Köprü Osilatörü ise 5 Hz – 1 MHz aralığında düşük distorsiyonlu sinüs üretir: R1-C1 (alçak geçiren) ve R2-C2 (yüksek geçiren) ileri-geri faz ağı (+) girişe pozitif geri besleme, R3-R4 gerilim bölücü ise (−) girişe negatif geri besleme sağlar. Eşit elemanlarla (R1=R2=R, C1=C2=C) rezonansta faz farkı 0°, zayıflatma B = 1/3, minimum kazanç Av ≥ 3 ve frekans fo = 1 / (2·π·R·C) olur (ör. R = 10 kΩ, C = 22 nF için fo ≈ 723 Hz).",
+      "bulletPoints": [
+        "Kristal osilatör piezoelektrik etkiyle çalışır; ısıya karşı son derece kararlıdır ve paralel rezonansı seri rezonansından ≥1 kHz yüksektir.",
+        "RC Faz Kaymalı Osilatör: 3 özdeş RC kademesi (3×60° = 180°), B = 1/29, Av ≥ 29 ve fo = 1 / (2·π·√6·R·C).",
+        "Wien Köprü Osilatör: hem pozitif (RC köprü) hem negatif (R3-R4) geri besleme; B = 1/3, Av ≥ 3 ve fo = 1 / (2·π·R·C).",
+        "Aynı R ve C değerleriyle Wien köprüsünün frekansı, RC faz kaymalı osilatörün √6 (≈2,45) katıdır.",
+        "Kristal osilatör devrelerindeki şok bobini (L), yüksek frekanslı RF sinyalin DC besleme hattına sızmasını engeller."
+      ],
+      "examTip": "Sınavda R ve C verilip frekans sorulduğunda şemaya bak: 3 adet seri/paralel RC merdiveni varsa paydaya √6 ekle (RC Faz Kaymalı, Av ≥ 29); seri RC + paralel RC köprüsü varsa √6 yok (Wien Köprüsü, Av ≥ 3).",
+      "commonMistakes": [
+        "Wien köprü osilatöründe sadece pozitif geri besleme kullanıldığını sanmak (genlik kararlılığı için negatif geri besleme kolu da vardır).",
+        "RC faz kaymalı osilatörde 3 yerine 2 RC katıyla 180° faz kayması sağlanabileceğini düşünmek (tek RC katı en fazla 90°'ye yaklaşır, pratikte 3×60° gerekir).",
+        "Kristalin çalışma frekansının devredeki haricî polarma dirençleriyle ayarlanabileceğini sanmak (frekans kristalin fiziksel kesimine bağlıdır)."
+      ],
+      "realWorldExample": "Bilgisayar anakartlarındaki ve mikrodenetleyicilerdeki sistem saat üreteçleri kuvars kristal osilatör, laboratuvar ses frekansı sinüs jeneratörleri ise ayarlı çift potansiyometreli Wien köprü osilatörüdür.",
+      "textDiagram": "  Kristal Eş Değeri:                Frekans & Kazanç Özeti:\n       +---[L]--[Cs]--[R]---+       * RC Faz Kaymalı: fo = 1/(2π√6·RC), Av >= 29\n  o----+                    +----o  * Wien Köprüsü  : fo = 1/(2π·RC),    Av >= 3\n       +--------[Cp]--------+       * Kristal       : Piezoelektrik, 10 kHz - 50 MHz"
+    },
+    {
+      "heading": "Multivibratörler ve 555 Zamanlayıcı Entegreli Pals Devreleri",
+      "coreIdea": "Kararsız (astable), tek kararlı (monostable) ve çift kararlı (bistable) multivibratörler ile 555 entegresi; kare dalga, zaman gecikmesi, PWM ve hafıza darbesi üretiminde temel devrelerdir.",
+      "detailedExplanation": "Multivibratörler transistörlü veya entegreli olarak kurulabilir ve kararlı durum sayısına göre üçe ayrılır: (1) Kararsız (Astable) Multivibratör: İki transistör çapraz bağlı C1-C2 kondansatörlerinin şarj/deşarjıyla sırayla iletim ve kesime geçerek haricî tetikleme olmadan sürekli kare dalga üretir; simetrik devrede (R2=R3=R, C1=C2=C) periyot T = 1,4·R·C'dir. (2) Tek Kararlı (Monostable) Multivibratör: Bir kararlı durumu vardır; tetikleme butonu/darbesi geldiğinde R-C zaman sabitesi süresince tek bir sabit kare darbe üretip eski hâline döner (zamanlayıcı ve geciktirici). (3) Çift Kararlı (Bistable) Multivibratör: İki kararlı durumu vardır; B1 veya B2 tetikleme gelene kadar mevcut çıkışını korur ve 1 bitlik dijital hafıza elemanı (flip-flop) görevi yapar.\n\n555 zamanlayıcı entegresi 5 V – 15 V besleme aralığında çalışır ve mikrosaniyelerden saatlere kadar kararlı pals, osilatör ve PWM (Darbe Genişlik Modülasyonu) üretir. 8 bacağının görevleri: Pin 1 GND, Pin 2 Trigger (< Vcc/3 olunca çıkış HIGH), Pin 3 Output (çıkış), Pin 4 Reset (aktif düşük, normal çalışmada +Vcc'ye bağlanır), Pin 5 Control Voltage (iç gerilim 2Vcc/3; parazit önlemek için 10 nF kondansatörle GND'ye bağlanır), Pin 6 Threshold (> 2Vcc/3 olunca çıkış LOW), Pin 7 Discharge (deşarj ucu) ve Pin 8 +Vcc. Astable kare dalga üretecinde T1 (HIGH) = 0,693·(R1+R2)·C1, T2 (LOW) = 0,693·R2·C1, toplam periyot T = 0,693·(R1+2·R2)·C1 ve f = 1/T'dir (ör. R1 = 10 kΩ, R2 = 47 kΩ, C1 = 10 µF için T1 ≈ 0,395 s, T2 ≈ 0,326 s, T ≈ 0,721 s, f ≈ 1,39 Hz).",
+      "bulletPoints": [
+        "Multivibratör çeşitleri: Kararsız (astable — sürekli kare dalga), Tek kararlı (monostable — zamanlayıcı), Çift kararlı (bistable — hafıza).",
+        "Simetrik transistörlü astable multivibratör periyodu: T = 1,4·R·C (f = 1 / (1,4·R·C)).",
+        "555 eşikleri: Pin 2 (Trigger) < Vcc/3 → HIGH; Pin 6 (Threshold) > 2Vcc/3 → LOW.",
+        "555 astable formülleri: T1 = 0,693·(R1+R2)·C1, T2 = 0,693·R2·C1, T = 0,693·(R1+2·R2)·C1, f = 1/T.",
+        "555'te şarj yolu R1+R2, deşarj yolu sadece R2 üzerinden olduğundan standart devrede T1 > T2'dir (PWM için diyot + potansiyometre eklenir)."
+      ],
+      "examTip": "555'in üç temel çalışma modunu Temrin 66–69 ile eşleştir: Astable (Temrin 66: kare dalga osilatör), PWM (Temrin 67: görev oranı ayarlı darbe), Monostable (Temrin 68: tek darbe zamanlayıcı), Bistable (Temrin 69: Set/Reset flip-flop).",
+      "commonMistakes": [
+        "555 astable periyodunu T = 0,693·(R1+R2)·C1 yazıp R2'nin iki kez (şarj + deşarj) devreye girdiğini unutmak.",
+        "555'in 4 numaralı Reset pinini şaseye bağlayarak çıkışın kilitlenmesine sebep olmak.",
+        "Tek kararlı (monostable) ile çift kararlı (bistable) multivibratörün tetikleme davranışlarını karıştırmak."
+      ],
+      "realWorldExample": "LED şerit parlaklık ve DC motor hız kontrolünde kullanılan 555'li PWM sürücüler, trafik uyarı flaşörleri ve otomatik kapı/merdiven zaman röleleri bu devrelerle gerçekleştirilir.",
+      "textDiagram": "  555 İç Eşik ve Astable Zamanlama:\n    Vc (C1) ^       2Vcc/3 (Pin 6 TH -> Çıkış LOW)\n            |   /\\    /\\\n            |  /  \\  /  \\    Vcc/3 (Pin 2 TR -> Çıkış HIGH)\n            +-------------------> t\n    Vout    |  +--+  +--+\n    (Pin 3) |__|  |__|  |__  (T1 = 0,693(R1+R2)C1, T2 = 0,693·R2·C1)"
+    },
+    {
+      "heading": "Kırpıcı (Clipper) ve Kenetleyici (Clamper) Pals Devreleri",
+      "coreIdea": "Diyotlu kırpıcılar sinyalin belirli gerilim sınırlarının dışındaki bölümlerini keserken, kondansatör-diyotlu kenetleyiciler dalganın genliğini değiştirmeden DC referans seviyesini kaydırır.",
+      "detailedExplanation": "Pals devreleri, sinüsoidal olmayan dalga şekilleri (kare, dikdörtgen, trapezoidal, sivriltilmiş, testere dişi) üretmek veya var olan sinyalleri şekillendirmek için kullanılır. Kırpıcı (Clipping / Sınırlayıcı) devreler, diyot ve dirençten oluşur; giriş sinyalinin belirlenen eşik değerinin üstünde (pozitif kırpıcı) veya altında (negatif kırpıcı) kalan kısmını geçirmezken kalan kısmını bozmaz. Polarmasız kırpıcılarda kırpma seviyesi ideal diyotta 0 V, pratik silisyum diyotta 0,7 V'tur. Diyotun bağlantı konumuna göre seri veya paralel, haricî bir VA DC gerilim kaynağı eklenmesine göre polarmasız veya polarmalı (VA < Vm olmalı) kırpıcılar yapılır. Birleşik kırpıcıda zıt yönlü iki diyot ve +V1, −V2 kaynakları ile hem pozitif hem negatif tepeler aynı anda sınırlanır.\n\nKenetleyici (Clamper / Kilitleme) devreler ise seri kondansatör, paralel diyot ve yük direncinden oluşur. Kondansatörün yük direnci üzerinden hızla deşarj olmasını önlemek için zaman sabitesi τ = R·C, giriş sinyalinin periyodundan çok büyük (R·C >> T) seçilir. Sinyalin tepeden tepeye genliği (2·Vm) aynen korunur, sadece DC ekseni yukarı veya aşağı kaydırılır: Polarmasız pozitif kenetleyici, ±Vm giriş sinyalinin alt tepesini 0 V'a kilitleyerek çıkışı 0 ile +2·Vm arasına taşır; polarmasız negatif kenetleyici ise üst tepesini 0 V'a kilitleyerek çıkışı 0 ile −2·Vm arasına kaydırır. Diyota seri bir V1 DC kaynağı eklendiğinde (polarmalı kenetleyici) referans seviyesi 0 V yerine +V1 veya −V1'e kaydırılarak yüksek güç istemeyen devrelerde transformatörsüz gerilim katlama ve seviye öteleme yapılır.",
+      "bulletPoints": [
+        "Kırpıcılar (D + R) genlik sınırlama/kesme yapar; Kenetleyiciler (C + D + R) tepeden tepeye genliği koruyup DC ofset ekler.",
+        "Seri ve paralel kırpıcılarda gerçek silisyum diyot nedeniyle kırpma eşiği 0,7 V kayar; polarmalı tipte VA < Vm olmalıdır.",
+        "Birleşik kırpıcı iki zıt diyot ve iki DC kaynak (+V1, −V2) ile sinyalin hem üst hem alt alternansını kırpar.",
+        "Kenetleyici devrede dalganın bozulmaması için R·C zaman sabitesi giriş sinyalinin periyodundan çok büyük (R·C >> T) seçilmelidir.",
+        "Polarmasız pozitif kenetleyici çıkışı [0, +2Vm], polarmasız negatif kenetleyici çıkışı [0, −2Vm] aralığındadır."
+      ],
+      "examTip": "Bir soruda '±10 V giriş sinyalinin tepeden tepeye genliği 20 V olarak korunuyor ancak çıkış 0 V ile +20 V arasına taşınıyor' diyorsa bu kesinlikle POLARMASIZ POZİTİF KENETLEYİCİDİR.",
+      "commonMistakes": [
+        "Kenetleyici çıkışında tepe geriliminin Vm kaldığını sanmak (polarmasız kenetleyicide tepe değeri 2·Vm'e ulaşır).",
+        "Kırpıcı ile kenetleyici şemasını karıştırmak (kenetleyicide girişe seri bir C kondansatörü mutlaka vardır).",
+        "Kenetleyicide R·C zaman sabitesini giriş periyodundan küçük seçmek."
+      ],
+      "realWorldExample": "Mikrodenetleyici ve ses girişlerinin elektrostatik/aşırı gerilim piklerinden korunmasında birleşik diyot kırpıcılar, gerilim katlayıcı besleme katlarında ve analog video sinyal işlemede ise kenetleyici devreler kullanılır.",
+      "textDiagram": "  Birleşik Kırpıcı (Üst +V1, Alt -V2):     Pozitif Kenetleyici (R·C >> T):\n  Vg --[R]--+-------+---> Vç               Vg --||--+------+---> Vç\n            |       |                           C   |      |\n          [D1↓]   [D2↑]                           [D↑]    [R]\n           +V1     -V2                              |      |\n  GND ------+-------+---                   GND -----+------+--- (0..+2Vm)"
+    },
+    {
+      "heading": "RC Türev/İntegral, Schmitt Trigger, Miller ve Bootstrap Pals Üreteçleri",
+      "coreIdea": "RC devreleri zaman sabitesi (τ = R·C) seçimine göre kare dalgadan sivriltilmiş darbe veya üçgen dalga üretir; Schmitt Trigger kare dalga, Miller ve Bootstrap devreleri ise doğrusal testere dişi dalga üretir.",
+      "detailedExplanation": "Bir RC devresinde boş kondansatörün kaynak geriliminin %63,2'sine şarj olması (veya dolu kondansatörün %36,8'ine düşmesi) için geçen süre zaman sabitesi τ = R·C ile verilir ve tam şarj/deşarj 5τ süresinde gerçekleşir. RC Türev Alıcı devresinde kondansatör girişe seri, direnç paraleldir (çıkış R üzerinden alınır) ve kısa zaman sabitesi (τ << T) kullanılır; kare dalga uygulandığında her kenarda pozitif/negatif sivriltilmiş (trigger) darbeler oluşur. RC İntegral Alıcı devresinde ise direnç seri, kondansatör paraleldir (çıkış C üzerinden alınır) ve uzun zaman sabitesi (τ >> T) seçilir; kondansatör tam şarj/deşarj olamadığından kare dalga girişe karşılık çıkışta üçgen dalga elde edilir.\n\nTransistörlü özel pals şekillendirme devreleri şunlardır: Schmitt Trigger devresi, V1 (alt) ve V2 (üst) olmak üzere iki eşik gerilimiyle girişine uygulanan sinüs, üçgen veya gürültülü işaretleri keskin kenarlı temiz kare dalgaya dönüştürür. Miller Devresi ve Boot Strobe (Bootstrap) Devresi ise girişlerine uygulanan kare dalga sinyali doğrusallığı artırılmış (lineer) pozitif testere dişi dalgaya çevirirler. Miller devresinde iki transistör (TR1, TR2) ve geri besleme kondansatörüyle sabit şarj-deşarj eğimi sağlanırken, Bootstrap devresinde kare dalganın negatif alternansında TR1 kesimde kalarak C1'in R2 üzerinden doğrusal şarj olmasını, pozitif alternansta ise TR1'in iletime geçip C1'i hızla deşarj etmesini sağlar.",
+      "bulletPoints": [
+        "τ = R·C: 1τ sürede %63,2 şarj (veya %36,8'e deşarj); 5τ sürede tam şarj/deşarj tamamlanır.",
+        "RC Türev Alıcı: seri C, çıkış R'den, τ << T → kare dalgadan sivriltilmiş (trigger) darbeler.",
+        "RC İntegral Alıcı: seri R, çıkış C'den, τ >> T → kare dalgadan üçgen dalga.",
+        "Schmitt Trigger: çift eşikli (V1, V2) yapısıyla sinüs/üçgen/gürültülü sinyali temiz kare dalgaya çevirir.",
+        "Miller ve Bootstrap (Boot Strobe) devreleri kare dalgadan doğrusal pozitif testere dişi dalga üretir."
+      ],
+      "examTip": "Pals üreteçlerinin giriş → çıkış dönüşüm tablosunu ezberle: Kare → Sivriltilmiş (Türev), Kare → Üçgen (İntegral), Sinüs/Gürültü → Kare (Schmitt Trigger), Kare → Doğrusal Testere Dişi (Miller / Bootstrap).",
+      "commonMistakes": [
+        "RC türev alıcıda zaman sabitesini uzun, integral alıcıda kısa seçmek (tam tersi olmalıdır).",
+        "Kondansatörün tam şarj süresini 1τ sanmak (tam şarj 5τ sürer).",
+        "Bootstrap ve Miller devrelerinin çıkış dalgasını kare dalga ile karıştırmak (doğrusal testere dişi üretirler)."
+      ],
+      "realWorldExample": "Dijital sistemlerde saat kenarı yakalama için RC türev alıcılar, kirli sensör sinyallerini dijital lojik girişine uygunlaştırmak için Schmitt Trigger devreleri, tarama ve rampa üreteçlerinde ise Miller/Bootstrap devreleri kullanılır.",
+      "textDiagram": "  Pals Şekillendirme Özeti:\n  Kare Dalga ---> [ RC Türev (τ<<T, çıkış R) ] ---> Sivriltilmiş Darbe\n  Kare Dalga ---> [ RC İntegral (τ>>T, çıkış C) ] -> Üçgen Dalga\n  Sinüs/Üçgen --> [ Schmitt Trigger (V1, V2) ] ----> Temiz Kare Dalga\n  Kare Dalga ---> [ Miller / Bootstrap ] ----------> Doğrusal Testere Dişi"
+    },
+    {
+      "heading": "Pasif (RC, T/π Tipi LC) ve Aktif (Op-Amp) Filtre Devreleri",
+      "coreIdea": "Filtreler belirli frekans bantlarını geçirip istenmeyen parazit ve gürültüleri bastırır; kesim frekansı RC filtrelerde fc = 1/(2πRC) ile belirlenir, aktif filtrelerde ise op-amp ile zayıflama olmadan kazançlı süzme sağlanır.",
+      "detailedExplanation": "Filtre (süzgeç) devreleri yapım elemanlarına göre Pasif (R, L, C; haricî güç kaynağı gerektirmez, çıkış genliği girişten küçüktür) ve Aktif (pasif RC ağı + op-amp/transistör; güç kaynağı gerektirir, sinyali hem süzer hem yükseltir) olarak; frekans tepkisine göre ise dört gruba ayrılır: Alçak Geçiren (LPF — fc altını geçirir), Yüksek Geçiren (HPF — fc üstünü geçirir), Bant Geçiren (BPF — HPF ve LPF seri bağlanır, fCH > fCL seçilir, iki kesim frekansı arasını geçirir) ve Bant Durduran (BSF — LPF ve HPF paralel bağlanır, LPF kesim frekansı HPF'den küçük seçilir, aradaki bandı bastırır).\n\nPasif RC filtrelerde kondansatör alçak frekansta açık devre, yüksek frekansta kısa devre gibi davranır: seri R + paralel C (çıkış C'den) LPF, seri C + paralel R (çıkış R'den) HPF oluşturur ve her ikisinde kesim frekansı fc = 1 / (2·π·R·C) formülüyle hesaplanır. Örneğin R1 = 10 kΩ ve C1 = 100 nF seçilen Temrin 70 aktif LPF devresinde fc = 1 / (2·3,14·10.000·100·10⁻⁹) ≈ 159 Hz'dir; kazanç ise op-amp'ın R2-R3 dirençleriyle belirlenir (Av = 1 + R3/R2). Yüksek güçlü devrelerde dirençte ısı kaybı olmaması için direnç yerine bobin (yüksek frekansta açık devre, alçak frekansta kısa devre) kullanılarak T tipi (seri kolda aynı tür iki eleman) ve π tipi (paralel kolda aynı tür iki eleman) LC filtreler yapılır: C1=C2 seçilen π tipi LPF'de fc = 1 / (2·π·√(L·C)), T tipi HPF'de ise fc = 1 / (4·π·√(L·C)) geçerlidir.",
+      "bulletPoints": [
+        "Pasif filtreler güç kaynağı istemez ama sinyali zayıflatır; aktif filtreler op-amp sayesinde zayıflatmadan kazançlı süzme yapar.",
+        "RC LPF ve HPF kesim frekansı: fc = 1 / (2·π·R·C); R veya C artarsa kesim frekansı düşer.",
+        "Bant Geçiren (BPF): HPF + LPF seri (fCH > fCL); Bant Durduran (BSF): LPF + HPF paralel (fCL < fCH).",
+        "Yüksek verimli bobinli LC pasif filtreler: T tipi (seri iki aynı eleman, HPF fc = 1/(4π√LC)) ve π tipi (paralel iki aynı eleman, LPF fc = 1/(2π√LC)).",
+        "Aktif filtrede süzme işini yine pasif RC elemanları yapar; op-amp izolasyon ve gerilim kazancı sağlar."
+      ],
+      "examTip": "T ve π tipi bobinli filtreleri şekillerinin harfine göre ayırt et: 'T' harfinin üst kolunda iki seri eleman + ortada tek paralel eleman vardır; 'π' harfinin iki bacağında iki paralel eleman + üstte tek seri eleman vardır!",
+      "commonMistakes": [
+        "Bant geçiren filtrede alçak geçiren filtrenin kesim frekansını yüksek geçirenden küçük seçmek (hiçbir frekans geçmez).",
+        "Aktif filtrede kesim frekansının op-amp'ın kazanç dirençleriyle (R2, R3) belirlendiğini sanmak (kesim frekansını girişteki R1-C1 süzgeç ağı belirler).",
+        "Bobin ile kondansatörün yüksek frekans davranışını ters hatırlamak (bobin HF'de açık devre, kondansatör HF'de kısa devre)."
+      ],
+      "realWorldExample": "Ses sistemlerindeki bas/tiz ayırıcı crossover ağları, güç kaynaklarının çıkışındaki π tipi LC parazit süzgeçleri ve haberleşme alıcılarındaki bant geçiren aktif filtreler bu ilkelerle tasarlanır.",
+      "textDiagram": "  π Tipi LPF (C paralel):        T Tipi HPF (C seri):         Aktif LPF:\n  Vg ---[ L ]---+---> Vç         Vg --[C1]--+--[C2]--> Vç     Vg -[R1]-+-(+) OpAmp->Vç\n       |        |                           |                         [C1]  (-)─[R3]─+\n      [C1]     [C2]                        [L]                         |    [R2]     |\n  GND -+--------+---             GND -------+---------        GND -----+----+-------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Barkhausen Şartları",
+      "definition": "Bir osilatör devresinin sürekli salınım üretebilmesi için sağlaması gereken 360° toplam çevrim faz kayması ve Acl = Av · B ≥ 1 döngü kazancı koşulları."
+    },
+    {
+      "term": "Sönümlü Osilasyon",
+      "definition": "Paralel LC tank devresindeki enerji kayıpları pozitif geri beslemeyle telafi edilmediğinde salınım genliğinin zamanla azalarak sıfıra inmesi durumu."
+    },
+    {
+      "term": "Colpitts ve Hartley Osilatörü",
+      "definition": "Colpitts, tek bobin ve iki seri kondansatörle (kapasitif bölmeli); Hartley ise tek kondansatör ve iki seri bobinle (endüktif bölmeli) kurulan yüksek frekanslı LC osilatörlerdir."
+    },
+    {
+      "term": "Wien Köprü Osilatörü",
+      "definition": "Alçak ve yüksek geçiren RC köprü ağıyla pozitif geri besleme, gerilim bölücüyle negatif geri besleme kullanan, fo = 1/(2πRC) ve Av ≥ 3 şartlı sinüs osilatörü."
+    },
+    {
+      "term": "555 Zamanlayıcı Entegresi",
+      "definition": "5 V–15 V aralığında çalışan, Trigger (Vcc/3) ve Threshold (2Vcc/3) eşikleriyle astable, monostable, bistable ve PWM pals üretimi yapabilen 8 pinli tümleşik devre."
+    },
+    {
+      "term": "Birleşik Kırpıcı Devre",
+      "definition": "Zıt yönlü iki diyot ve iki DC kaynak yardımıyla giriş sinyalinin hem pozitif hem negatif alternans tepelerini belirlenen seviyelerde sınırlayan devre."
+    },
+    {
+      "term": "Kenetleyici (Clamper) Devre",
+      "definition": "Seri kondansatör ve paralel diyotla, R·C >> T koşulunda giriş sinyalinin tepeden tepeye genliğini bozmadan DC seviyesini yukarı veya aşağı kaydıran devre."
+    },
+    {
+      "term": "Miller / Bootstrap Devresi",
+      "definition": "Girişine uygulanan kare dalga sinyali doğrusallığı artırılmış pozitif testere dişi (rampa) dalgaya çeviren transistörlü pals üreteci."
+    },
+    {
+      "term": "Bant Genişliği (Filtre)",
+      "definition": "Bant geçiren (BPF) veya bant durduran (BSF) filtre devrelerinde alt kesim frekansı (fCL) ile üst kesim frekansı (fCH) arasındaki frekans aralığı."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Armstrong, Colpitts ve Hartley LC osilatörleri geri beslemeyi hangi elemanlarla sağlar?",
+      "back": "Armstrong: transformatör sargılarıyla (manyetik kuplaj). Colpitts: iki seri kondansatörle (C1, C2). Hartley: iki seri bobinle (L1, L2)."
+    },
+    {
+      "front": "Kristal osilatörlerin frekans kararlılığı neden LC ve RC osilatörlere göre çok daha yüksektir?",
+      "back": "Kuvars kristalinin piezoelektrik titreşim kayıpları çok düşüktür ve fiziksel kesimine bağlı rezonans frekansı sıcaklık değişimlerinden neredeyse etkilenmez."
+    },
+    {
+      "front": "RC Faz Kaymalı Osilatörde neden en az üç RC katı kullanılır ve minimum kazanç kaçtır?",
+      "back": "Eviren yükseltecin 180° faz çevirmesini 360°'ye tamamlamak için her biri 60° faz kaydıran 3 adet RC katı (3×60° = 180°) kullanılır; zayıflatma 1/29 olduğundan Av ≥ 29 olmalıdır."
+    },
+    {
+      "front": "Kararsız (Astable), Tek Kararlı (Monostable) ve Çift Kararlı (Bistable) multivibratörlerin kullanım amaçları nelerdir?",
+      "back": "Astable: sürekli kare dalga üretimi; Monostable: tetiklemeyle sabit süreli tek darbe / zaman gecikmesi; Bistable: 1 bitlik hafıza (flip-flop)."
+    },
+    {
+      "front": "555 entegresinin Pin 4 (Reset) ve Pin 5 (Control Voltage) bacakları normal astable çalışmada nasıl bağlanır?",
+      "back": "Pin 4 (Reset) +Vcc besleme hattına bağlanır; Pin 5 (Control Voltage) ise parazitleri engellemek için küçük bir kondansatörle (ör. 10 nF) şaseye (GND) bağlanır."
+    },
+    {
+      "front": "Polarmasız pozitif ve negatif kenetleyici (clamper) devreler ±Vm giriş sinyalini hangi aralıklara taşır?",
+      "back": "Pozitif kenetleyici alt tepeyi 0 V'a kilitleyip [0, +2Vm] aralığına, negatif kenetleyici üst tepeyi 0 V'a kilitleyip [0, −2Vm] aralığına taşır."
+    },
+    {
+      "front": "Yüksek güçlü devrelerde RC pasif filtre yerine neden T veya π tipi bobinli LC pasif filtre tercih edilir?",
+      "back": "RC filtrelerdeki direnç üzerinde güç harcanıp ısınma ve verim kaybı oluşur; bobinli LC filtrelerde reaktif elemanlarla çok daha yüksek verimli süzme yapılır."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Bir osilatörün sürekli salınım yapabilmesi için döngü kazancının Av · B < 1 olması gerekir.",
+      "isTrue": false,
+      "explanation": "Yanlış. Av · B < 1 olursa salınım sönümlenerek durur; sürekli osilasyon için Av · B ≥ 1 şartı sağlanmalıdır."
+    },
+    {
+      "statement": "Kristalin paralel rezonans frekansı, seri rezonans frekansından en az 1 kHz daha yüksektir.",
+      "isTrue": true,
+      "explanation": "Doğru. Kristalin seri R-L-Cs koluna paralel Cp kapasitesi nedeniyle paralel rezonans frekansı seri rezonans frekansından en az 1 kHz büyüktür."
+    },
+    {
+      "statement": "Polarmasız kırpıcı devrelerde pratikte silisyum diyot kullanıldığında kırpılma seviyesi 0 V yerine yaklaşık 0,7 V'ta gerçekleşir.",
+      "isTrue": true,
+      "explanation": "Doğru. İdeal diyotta 0 V olan eşik, gerçek silisyum diyodun 0,7 V iletim gerilimi nedeniyle pratikte ~0,7 V seviyesinde oluşur."
+    },
+    {
+      "statement": "Kenetleyici (clamper) devresi giriş sinyalinin tepeden tepeye genliğini yarıya düşürür.",
+      "isTrue": false,
+      "explanation": "Yanlış. Kenetleyici devre sinyalin tepeden tepeye genliğini (2·Vm) ve dalga şeklini değiştirmez, sadece DC referans seviyesini kaydırır."
+    },
+    {
+      "statement": "555 astable devresinde R1 direnci üzerinden hem şarj hem deşarj akımı geçtiği için T2 süresi R1'e bağlıdır.",
+      "isTrue": false,
+      "explanation": "Yanlış. C1 kondansatörü R1+R2 üzerinden şarj olur, ancak deşarjı yalnızca R2 üzerinden Pin 7'ye doğru yapar; bu yüzden T2 = 0,693·R2·C1 sadece R2'ye bağlıdır."
+    },
+    {
+      "statement": "Bant durduran (BSF) pasif filtre, alçak geçiren ve yüksek geçiren filtrelerin paralel bağlanmasıyla elde edilir ve LPF kesim frekansı HPF'den küçük seçilir.",
+      "isTrue": true,
+      "explanation": "Doğru. LPF (fCL altı) ve HPF (fCH üstü) paralel bağlandığında fCL ile fCH arasındaki orta bant bastırılır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Geri beslemesi transformatörün primer ve sekonder sargıları arasında manyetik kuplajla yapılan LC osilatör türü ____ osilatördür.",
+      "answer": "Armstrong",
+      "acceptableAnswers": [
+        "Armstrong",
+        "Armstrong osilatör"
+      ],
+      "hint": "Colpitts ve Hartley ile birlikte üç temel LC osilatörden ilki."
+    },
+    {
+      "prompt": "Wien köprü osilatöründe rezonans frekansındaki geri besleme zayıflatma oranı B = 1/3 olduğundan osilasyon için yükselteç kazancı Av en az ____ olmalıdır.",
+      "answer": "3",
+      "acceptableAnswers": [
+        "3"
+      ],
+      "hint": "Acl = Av · (1/3) ≥ 1 koşulundan bulunur."
+    },
+    {
+      "prompt": "Simetrik transistörlü kararsız (astable) multivibratör devresinde R2 = R3 = R ve C1 = C2 = C ise üretilen kare dalganın toplam periyodu T = ____ formülüyle bulunur.",
+      "answer": "1,4·R·C",
+      "acceptableAnswers": [
+        "1,4·R·C",
+        "1,4*R*C",
+        "1,4RC",
+        "1.4RC",
+        "1.4*R*C"
+      ],
+      "hint": "2 × 0,693 ≈ 1,4 katsayısı ile R·C çarpımı."
+    },
+    {
+      "prompt": "555 entegresinin 6 numaralı Threshold (Eşik) bacağındaki gerilim ____ değerini aştığında çıkış LOW (Lojik 0) durumuna geçer.",
+      "answer": "2Vcc/3",
+      "acceptableAnswers": [
+        "2Vcc/3",
+        "2/3 Vcc",
+        "2·Vcc/3"
+      ],
+      "hint": "5 numaralı Control Voltage bacağındaki iç gerilim seviyesi."
+    },
+    {
+      "prompt": "Bir RC devresinde kondansatörün tam şarj veya tam deşarj olabilmesi için yaklaşık ____ zaman sabitesi kadar süre geçmelidir.",
+      "answer": "5",
+      "acceptableAnswers": [
+        "5",
+        "5τ",
+        "5 tau"
+      ],
+      "hint": "1τ'da %63,2, tam şarjda bu sayının katı."
+    },
+    {
+      "prompt": "Pasif bobinli LC filtrelerde aynı türden iki elemanın paralel kolda, farklı elemanın ise seri kolda yer aldığı filtre yapısına ____ tipi filtre denir.",
+      "answer": "π",
+      "acceptableAnswers": [
+        "π",
+        "pi",
+        "Pi"
+      ],
+      "hint": "T tipi filtrenin eşleniği olan Yunan harfi."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Armstrong Osilatör",
+      "right": "Transformatörlü manyetik kuplajla 180° faz çeviren LC osilatör"
+    },
+    {
+      "left": "Kristal Osilatör",
+      "right": "Piezoelektrik etkiyle sıcaklıktan bağımsız yüksek kararlılık sağlayan osilatör"
+    },
+    {
+      "left": "Tek Kararlı (Monostable) Multivibratör",
+      "right": "Tetikleme sinyali geldiğinde sabit süreli tek bir kare dalga palsi üreten devre"
+    },
+    {
+      "left": "Birleşik Kırpıcı",
+      "right": "İki diyot ve iki DC kaynakla pozitif ve negatif alternansları birlikte sınırlayan devre"
+    },
+    {
+      "left": "Boot Strobe (Bootstrap) Devresi",
+      "right": "Kare dalga girişten doğrusal pozitif testere dişi dalga üreten pals devresi"
+    },
+    {
+      "left": "Bant Geçiren Aktif Filtre",
+      "right": "Op-amp ile yüksek geçiren ve alçak geçiren süzgeçlerin seri birleşimi (fCL < f < fCH)"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Armstrong osilatör devresinde L1 = 100 µH, L2 = 50 µH ve C1 = 10 nF'tır. Devrenin osilasyon frekansı (fo) ve minimum yükselteç kazancı (Av) aşağıdakilerden hangisidir?",
+      "options": [
+        "fo ≈ 159 kHz, Av ≥ 2",
+        "fo ≈ 145 kHz, Av ≥ 5",
+        "fo ≈ 281 kHz, Av ≥ 2,13",
+        "fo ≈ 159 kHz, Av ≥ 0,5"
+      ],
+      "correctIndex": 0,
+      "explanation": "Armstrong osilatörde fo = 1 / (2·π·√(L1·C1)) = 1 / (6,28 · √(100×10⁻⁶ · 10×10⁻⁹)) = 1 / (6,28 × 10⁻⁶) ≈ 159,2 kHz ve minimum kazanç Av ≥ L1/L2 = 100/50 = 2 bulunur."
+    },
+    {
+      "question": "R1 = R2 = 10 kΩ ve C1 = C2 = 22 nF ile kurulan bir Wien Köprü Osilatörünün osilasyon frekansı (fo) yaklaşık kaç Hz'dir?",
+      "options": [
+        "295 Hz",
+        "723 Hz",
+        "159 Hz",
+        "1450 Hz"
+      ],
+      "correctIndex": 1,
+      "explanation": "Wien köprü osilatörde fo = 1 / (2·π·R·C) = 1 / (2 × 3,14 × 10×10³ × 22×10⁻⁹) ≈ 723,4 Hz bulunur."
+    },
+    {
+      "question": "Simetrik bir transistörlü kararsız (astable) multivibratör devresinde R2 = R3 = 10 kΩ ve C1 = C2 = 10 µF kullanılmıştır. Çıkış kare dalgasının toplam periyodu (T) yaklaşık kaç saniyedir?",
+      "options": [
+        "0,07 s",
+        "0,14 s",
+        "0,70 s",
+        "1,40 s"
+      ],
+      "correctIndex": 1,
+      "explanation": "Simetrik astable multivibratör periyodu T = 1,4·R·C = 1,4 × 10×10³ × 10×10⁻⁶ = 0,14 s (f ≈ 7,14 Hz) olarak hesaplanır."
+    },
+    {
+      "question": "555 astable osilatör devresinde R1 = 1 kΩ, R2 = 10 kΩ ve C1 = 100 µF bağlanmıştır. Çıkışın toplam periyodu (T) yaklaşık kaç saniyedir?",
+      "options": [
+        "0,76 s",
+        "1,46 s",
+        "0,69 s",
+        "2,20 s"
+      ],
+      "correctIndex": 1,
+      "explanation": "T = 0,693·(R1 + 2·R2)·C1 = 0,693 × (1 kΩ + 20 kΩ) × 100×10⁻⁶ F = 0,693 × 21×10³ × 10⁻⁴ ≈ 1,455 s ≈ 1,46 s bulunur."
+    },
+    {
+      "question": "±8 V genlikli bir sinüs sinyali, diyoduna seri +3 V ters polarma kaynağı bağlı paralel pozitif kırpıcıya uygulanmaktadır (diyot ideal kabul ediliyor). Çıkış sinyali hangi gerilim aralığında değişir?",
+      "options": [
+        "−8 V ile +3 V arasında",
+        "−3 V ile +8 V arasında",
+        "0 V ile +16 V arasında",
+        "−3 V ile +3 V arasında"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ters polarmalı paralel pozitif kırpıcıda giriş +3 V'u aştığında diyot iletime geçip çıkışı +3 V'ta sınırlar; negatif alternansta diyot kesimde olduğundan −8 V aynen çıkışa geçer. Aralık −8 V ile +3 V olur."
+    },
+    {
+      "question": "Kare dalga uygulanan bir RC devresinin çıkışında üçgen dalga elde edildiği görülüyor. Bu devrenin eleman dizilimi ve zaman sabitesi hakkında aşağıdakilerden hangisi doğrudur?",
+      "options": [
+        "Çıkış dirençten alınmış ve τ << T seçilmiştir.",
+        "Çıkış kondansatörden alınmış ve τ >> T seçilmiştir.",
+        "Çıkış dirençten alınmış ve τ >> T seçilmiştir.",
+        "Devre RC değil, diyotlu bir kırpıcıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Kare dalgadan üçgen dalga üreten devre RC İntegral Alıcıdır: direnç seri, kondansatör paraleldir (çıkış kondansatörden alınır) ve uzun zaman sabitesi (τ >> T) kullanılır."
+    },
+    {
+      "question": "R = 1 kΩ ve C = 100 nF elemanlarıyla kurulan pasif bir yüksek geçiren filtrenin (HPF) kesim frekansı (fc) yaklaşık kaç Hz'dir?",
+      "options": [
+        "159 Hz",
+        "1592 Hz",
+        "723 Hz",
+        "318 Hz"
+      ],
+      "correctIndex": 1,
+      "explanation": "fc = 1 / (2·π·R·C) = 1 / (2 × 3,14 × 1000 × 100×10⁻⁹) = 1 / (6,28×10⁻⁴) ≈ 1592 Hz bulunur."
+    },
+    {
+      "question": "Aktif bir alçak geçiren filtre (LPF) devresinde daha düşük frekansları geçirmek (kesim frekansını fc daha aşağı çekmek) için hangi elemanların değeri nasıl değiştirilmelidir?",
+      "options": [
+        "Süzgeç kolundaki R1 veya C1 değeri azaltılmalıdır.",
+        "Süzgeç kolundaki R1 veya C1 değeri artırılmalıdır.",
+        "Op-amp besleme gerilimi artırılmalıdır.",
+        "Süzgeç kondansatörü C1 devreden tamamen çıkarılmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "fc = 1 / (2·π·R1·C1) formülünde R1 ve C1 paydada olduğundan, bunlardan herhangi birini veya ikisini birden artırmak kesim frekansını (fc) düşürür."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "555 astable (kare dalga) osilatöründe bir tam salınım periyodunun çalışma sırasını düzenleyiniz:",
+      "items": [
+        "Enerji verildiğinde C1 boştur (Pin 2 < Vcc/3); iç flip-flop kurulur ve Pin 3 çıkışı HIGH olur.",
+        "C1 kondansatörü R1 ve R2 dirençleri üzerinden +Vcc'ye doğru şarj olmaya başlar (T1 süresi).",
+        "C1 gerilimi 2Vcc/3'ü (Pin 6 Threshold) aştığında iç flip-flop sıfırlanır, Pin 3 LOW olur ve Pin 7 deşarj transistörü iletime geçer.",
+        "C1 kondansatörü R2 üzerinden Pin 7'ye deşarj olur (T2 süresi); gerilim Vcc/3'e inince çevrim yeniden başlar."
+      ]
+    },
+    {
+      "prompt": "Bant geçiren (BPF) bir filtre devresinden karmaşık frekanslı bir giriş sinyalinin geçiş aşamalarını sıraya koyunuz:",
+      "items": [
+        "Çok frekanslı giriş sinyali ilk kademe olan yüksek geçiren filtreye (HPF, fCL) uygulanır.",
+        "HPF kademesi fCL altındaki alçak frekanslı bileşenleri bastırır, fCL üzerindeki tüm sinyalleri geçirir.",
+        "Geçen sinyaller seri bağlı ikinci kademe olan alçak geçiren filtreye (LPF, fCH > fCL) ulaşır.",
+        "LPF kademesi fCH üzerindeki yüksek frekansları bastırarak çıkışta yalnızca fCL–fCH bandını bırakır."
+      ]
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Bant Geçiren Filtre Çıkışından Hiç Sinyal Alınamaması",
+      "scenario": "Bir öğrenci Temrin 72'deki aktif bant geçiren filtre (BPF) devresini tasarlarken, ses bandındaki 300 Hz – 3000 Hz aralığını geçirmek istiyor. Ancak hesap hatası yaparak yüksek geçiren (HPF) kademesinin kesim frekansını fCL = 3000 Hz, alçak geçiren (LPF) kademesinin kesim frekansını ise fCH = 300 Hz olacak şekilde direnç-kondansatör değerlerini yerleştiriyor. Sinyal jeneratörüyle tüm ses bandını taradığında çıkışta sinyalin neredeyse tamamen yok olduğunu görüyor.",
+      "question": "Çıkışta hiç geçirme bandı oluşmamasının nedeni nedir ve nasıl düzeltilmelidir?",
+      "options": [
+        "HPF ile LPF seri yerine paralel bağlanmalıdır.",
+        "Bant geçiren filtrede alçak geçiren kesim frekansı (fCH) mutlaka yüksek geçiren kesim frekansından (fCL) büyük olmalıdır; HPF 300 Hz'e, LPF 3000 Hz'e ayarlanmalıdır.",
+        "Op-amp'ın besleme gerilimi 24 V'a çıkarılmalıdır.",
+        "Devreye bir 555 zamanlayıcı eklenmelidir."
+      ],
+      "correctIndex": 1,
+      "explanation": "fCL = 3000 Hz olan HPF 3000 Hz altını keserken, fCH = 300 Hz olan LPF 300 Hz üstünü keser; ikisinin kesişimi boş küme olduğu için tüm frekanslar bastırılır. 300–3000 Hz geçirme bandı için HPF 300 Hz'e (fCL), LPF ise 3000 Hz'e (fCH > fCL) ayarlanmalıdır."
+    },
+    {
+      "title": "Kenetleyici Devrede Çıkış Dalga Şeklinin Bozulup Eğilmesi",
+      "scenario": "Atölyede 1 kHz (T = 1 ms) frekanslı kare dalga ile polarmasız pozitif kenetleyici (Temrin 62) kuran bir öğrenci, C = 100 nF ve R = 1 kΩ elemanlarını seçiyor. Osiloskop ekranında beklediği düzgün [0, +2Vm] kare dalga yerine, her yarım periyotta hızla 0 V'a çöken sivri tepeli bozuk bir dalga görüyor.",
+      "question": "Bu bozulmanın elektriksel sebebi ve doğru çözüm nedir?",
+      "options": [
+        "Devrenin zaman sabitesi τ = R·C = 1 kΩ × 100 nF = 0,1 ms olup giriş periyodu T = 1 ms'den çok küçüktür (devre kenetleyici değil türev alıcı gibi çalışmıştır); R·C >> T olması için R (ör. 100 kΩ) veya C (ör. 10 µF) artırılmalıdır.",
+        "Diyot ters bağlanmıştır; diyodu çıkarmak yeterlidir.",
+        "1 kHz sinyal kenetleyici için çok yüksektir; 1 Hz yapılmalıdır.",
+        "R direnci kısa devre edilerek 0 Ω yapılmalıdır."
+      ],
+      "correctIndex": 0,
+      "explanation": "Kenetleyici devrede kondansatörün şarjını bir periyot boyunca koruyabilmesi için τ = R·C >> T (en az 10·T) şartı zorunludur. Mevcut τ = 0,1 ms < T = 1 ms olduğundan kondansatör direnç üzerinden hızla deşarj olmaktadır. R = 100 kΩ (veya C = 10 µF) seçilerek τ ≥ 10 ms yapıldığında düzgün kenetleme sağlanır."
+    }
+  ]
+}

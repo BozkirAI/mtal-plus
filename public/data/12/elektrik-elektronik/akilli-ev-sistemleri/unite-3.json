@@ -1,0 +1,427 @@
+{
+  "id": "12-elektrik-elektronik-akilli-ev-sistemleri-u3",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Akıllı Ev Sistemleri",
+  "subjectSlug": "akilli-ev-sistemleri",
+  "unitNumber": 3,
+  "title": "Akıllı Ev Sistemlerinde Güvenlik, Medya ve Uzaktan Erişim",
+  "estimatedMinutes": 50,
+  "sourceBook": {
+    "title": "Akıllı Ev Sistemleri 12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/AKILLI EV SİSTEMLERİ 12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "131-216",
+    "chapter": "3. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Güvenlik Uygulamaları ve CCTV Kamera Sistemi Mimarisi",
+      "coreIdea": "Güvenlik sistemleri önleyici, koruyucu ve kurtarıcı olarak üç işlev üstlenir; CCTV (Kapalı Devre Kamera) sistemlerinde görüntü mercek, sensör, AFE ve DSP zincirinden geçerek kayıt cihazı ve monitöre aktarılır.",
+      "detailedExplanation": "Akıllı ev güvenlik uygulamaları; hırsızlık, yangın, gaz kaçağı, su baskını ve panik alarmı ile kamera sistemlerini tek bir otomasyon çatısı altında birleştirir. Güvenlik sistemleri genel olarak 'önleyici, koruyucu ve kurtarıcı' sistemler olarak sınıflandırılır. Kapalı devre kamera sistemi anlamına gelen CCTV (Closed Circuit Television), lokal bir alanın kameralarla izlenmesini, kontrol edilmesini ve kaydedilmesini sağlar (örneğin şehir ölçeğinde MOBESE). Bir CCTV sistemi sekiz temel bileşenden oluşur: kameralar, lensler, monitörler, kayıt cihazları (standalone DVR/NVR), pan-tilt üniteleri, quadlar, switcherlar ve PC (capture/DVR) kartları. Bir kameranın iç sinyal akışı 'Mercek -> Sensör -> AFE -> DSP -> Görüntü Çıkışı' sırasını izler. AFE (Analog Front End), sensördeki işlenmiş ışık verisini DSP'ye aktarır. DSP (Digital Signal Processor) ise kameranın görüntü kalitesini ve maliyetini belirleyen sinyal işleme birimidir; BLC (arka ışık dengeleme), WDR (parlama önleme), OSD (ekran içi menü) ve HLB (yüksek ışık maskeleme) özelliklerini yönetir. Başlıca kamera türleri: Kubbe yapılı ve estetik 'Dome', gündüz renkli/gece siyah-beyaz çift sensörlü 'Day-Night', LDR kontrollü kızılötesi LED'li zifiri karanlık görüşlü 'IR Kamera', lensi değiştirilebilen 'Kutu (Box)', yatay (pan)-dikey (tilt)-yakınlaştırma (zoom) hareketli 'PTZ', dış ortama dayanıklı 'Tüp (Bullet)', kablosuz 'Wireless' ve dahili DVS/web sunuculu Ethernet/Wi-Fi bağlantılı 'IP Kamera'dır.",
+      "bulletPoints": [
+        "Güvenlik sistemleri önleyici, koruyucu ve kurtarıcı sistemlerden oluşur.",
+        "Kamera sinyal zinciri: Mercek -> Sensör -> AFE -> DSP -> Çıkış şeklindedir; DSP kalitesi BLC, WDR, OSD ve HLB özellikleriyle artar.",
+        "Kameralar ışık yansımasıyla çalıştığından zifiri karanlıkta görüntü alabilmek için LDR kontrollü IR LED'li kameralar kullanılır.",
+        "Quad tüm kamera görüntülerini tek ekranda bölerek aynı anda gösterir; Switcher ise kameralar arasında manuel veya zamanlı otomatik geçiş yapar.",
+        "Standalone DVR dijital kayıt yapar (FPS, sıkıştırma, HDD, ağ desteği); PC (DVR/capture) kartı ise görüntüyü bilgisayar sabit diskine döngüsel kaydeder.",
+        "Lensler sabit odaklı (geniş/dar açı), ayarlanabilir odaklı (varifocal: manuel/motorlu zoom) ve yakın mesafe dar açılı (plaka/yüz tanıma) olarak ayrılır."
+      ],
+      "examTip": "Sık sorulan kavram ayrımları: Tüm kameraları tek ekrana bölerek aynı anda izleten = Quad; kameralar arası sırayla geçiş yapan ve ses toplayabilen = Switcher; ışık düşürerek görüş mesafesini belirleyen optik parça = Lens; sinyal işleme birimi = DSP.",
+      "commonMistakes": [
+        "Quad ile Switcher görevlerini karıştırmak (Quad ekranı böler, Switcher kameralar arasında sırayla veya elle geçiş yapar).",
+        "LED monitörlerin LCD'den daha düşük parlaklık verdiğini sanmak (LED arka aydınlatma daha parlak, ince, uzun ömürlü ve az güç tüketimlidir)."
+      ],
+      "realWorldExample": "Bir sitenin araç giriş kapısında plaka okuma için yakın mesafe dar açılı lensli ve WDR/HLB özellikli bir Tüp (Bullet) IR IP kamera kullanılır; böylece gece araç farlarının parlaması HLB/WDR ile maskelenir ve plaka net kaydedilir.",
+      "textDiagram": "  [Işık] -> [LENS] -> [SENSÖR] -> [AFE] -> [DSP (BLC/WDR/OSD/HLB)] -> [DVR / NVR]\n                                                                            |\n                                          +------------------+--------------+\n                                          v                  v              v\n                                    [LED Monitör]        [Quad/Sw.]   [İnternet/Mobil]"
+    },
+    {
+      "heading": "Görüntü Aktarım Teknikleri, Monitörler ve Ağ/Telefon/TV Tesisatı",
+      "coreIdea": "CCTV ve medya sinyalleri koaksiyel, fiber optik, bükülü çift (CAT) kablolar veya kablosuz (RF, mikrodalga, lazer) yöntemlerle taşınır; modem ve splitter analog telefon hattını dijital internet erişimine dönüştürür.",
+      "detailedExplanation": "Kamera ve medya sinyallerinin iletiminde mesafe, maliyet ve ortam koşullarına göre farklı teknikler seçilir: (1) Koaksiyel Kablo: Bakır merkez iletken, yalıtkan, bakır örgü zırh ve PVC kılıftan oluşur; kısa mesafede ekonomik ve parazite dayanıklıdır. TV/anten kablosu olarak empedansı 50–75 Ω olan koaksiyel kablolar kullanılır. (2) Fiber Optik Kablo: Çok saf esnek cam nüveden oluşur; elektrik sinyali ışığa çevrilerek ışık hızında ve kayıpsız iletilir, alıcıda tekrar elektrik sinyaline dönüştürülür. (3) Telefon Hattı, Mikrodalga, Lazer ve RF Aktarım: Kablo çekilemeyen noktalarda kablosuz aktarım sunar ancak mikrodalga, lazer ve RF çevre/hava koşullarından etkilenir. Monitör teknolojilerinde CRT (tüplü), LCD (sıvı kristal, az güç/radyasyonsuz ancak dar görüş açılı), Plazma (iyonize gaz) ve günümüzde yüksek parlaklık, ince yapı ve düşük güç tüketimiyle öne çıkan LED monitörler bulunur. Bilgisayar ve modem kurulumunda ise telefon hattı (analog) üzerinden hem ses hem internet taşımak için 'Splitter' (ayırıcı) kullanılır; LINE girişine telefon hattı, MODEM çıkışına filtresiz hat, PHONE çıkışına ise alçak geçiren filtreli telefon hattı takılır. Modem kurulumunda arayüze genellikle 192.168.1.1 adresinden girilerek PPPoA/PPPoE kullanıcı bilgileri ve Wi-Fi şifresi tanımlanır. Evlerde telefon kabloları 1 veya 2 çift (per) olup apartman girişinde ankastre kutusuna bağlanır; telefon+data birleşik prizleri 'Numeris' priz olarak adlandırılır.",
+      "bulletPoints": [
+        "Anten/TV kablosu olarak empedansı 50–75 Ω olan tek parça bakır koaksiyel kablo kullanılır.",
+        "Fiber optik kablo cam nüve içinde ışık iletimi sağlar; elektromanyetik parazitten etkilenmez ve iletim kaybı çok düşüktür.",
+        "Splitter, tek telefon kablosundan birlikte gelen telefon (ses) ve ADSL internet sinyallerini ayıran cihazdır.",
+        "Modem, analog telefon sinyallerini dijital veriye ve dijital veriyi analog sinyale dönüştürür; arayüzüne genelde 192.168.1.1 üzerinden erişilir.",
+        "LED monitörler LCD ile aynı sıvı kristal mantıkta çalışır ancak LED arka aydınlatma sayesinde daha parlak, titreşimsiz ve uzun ömürlüdür."
+      ],
+      "examTip": "Sınavda çok çıkan rakamlar: Anten koaksiyel kablo empedansı = 50–75 Ω (150–175 Ω YANLIŞTIR!); ev telefon kablosu = 1 veya 2 çift; telefon ve internet sinyalini ayıran cihaz = Splitter; apartman giriş kutusu = Ankastre; telefon+data prizi = Numeris.",
+      "commonMistakes": [
+        "Telefon hattını splitter olmadan hem modeme hem sabit telefona paralel bağlayıp telefon çaldığında internetin kopmasına neden olmak.",
+        "Fiber optik kablonun bakır tel gibi elektrik akımı taşıdığını düşünmek (cam nüvede ışık taşır)."
+      ],
+      "realWorldExample": "Geniş bir fabrika kampüsünde 400 metre uzaktaki güvenlik kulübesinden ana merkeze kamera görüntüsü taşınırken koaksiyel kablodaki sinyal zayıflamasını ve paraziti önlemek için fiber optik kablo ve medya dönüştürücüler kullanılır.",
+      "textDiagram": "  [Telefon Hattı] ---> [SPLITTER (LINE)]\n                          |           |\n                 (MODEM - Filtresiz) (PHONE - Alçak Geçiren Filtre)\n                          |           |\n                          v           v\n                 [MODEM (DSL)]    [Sabit Telefon]\n                   |        \\\n                (LAN/RJ45)  (Wi-Fi)\n                   v          v\n             [Bilgisayar]  [Akıllı Ev Cihazları]"
+    },
+    {
+      "heading": "CAT Kablolar, RJ45 (T568A/T568B), Keystone ve Görüntülü Diyafon Montajı",
+      "coreIdea": "Yerel ağ (LAN) veri iletişiminde 8 iletkenli CAT5/CAT6 kablolar T568B düz veya T568A-T568B cross sıralamasıyla RJ45 soketlere ve keystone prizlere sonlandırılır; görüntülü diyafonlarda DT-8 kablo yerden 150 cm yüksekliğe monte edilir.",
+      "detailedExplanation": "Yerel Alan Ağı (LAN) altyapısında kullanılan bükülü çift (CAT - Category) kablolar kapasite dengesizliğini ve paraziti azaltmak için ikişer ikişer bükülmüş yalıtılmış bakır iletkenlerden oluşur. Sınıfları: CAT1 (telefon), CAT2 (4 Mbps), CAT3 (10 Mbps, 2 çift telefon/ses-veri), CAT4 (16 Mbps), CAT5 (100 Mbps, 8 iletken/4 çift), CAT6 (1000 Mbps/1 Gbps, 8 iletken), CAT7 (10 Gbps) ve CAT8 (40 Gbps). RJ45 soket sonlandırmasında T568B standart renk sırası (1'den 8'e): 1-Turuncu-Beyaz, 2-Turuncu, 3-Yeşil-Beyaz, 4-Mavi, 5-Mavi-Beyaz, 6-Yeşil, 7-Kahverengi-Beyaz, 8-Kahverengi şeklindedir. Bilgisayardan modeme/switch'e bağlantıda her iki uç aynı standartta ('Düz / Sıralı Bağlantı', ör. T568B–T568B) yapılır; doğrudan bilgisayardan bilgisayara bağlantıda ise bir uç T568A diğer uç T568B yapılarak 1–3 ve 2–6 pinleri çaprazlanır ('Cross Bağlantı'). Ethernet prizlerinin (Keystone) arkasındaki 8 klemens üzerindeki renk etiketlerine göre çakılır; ses prizlerinde ise + ve - polariteye dikkat edilir. Kapı giriş güvenliğinde kullanılan 'Görüntülü Diyafon' monitörünün sıva altı kasası, üst hizası yerden 150 cm yukarıda olacak şekilde su terazisiyle alçı ile sabitlenir; önceden çekilen 8 damarlı DT-8 diyafon kablosu 10'lu soketin ilk 8 rengine, daire önü iç zil butonunun 2x0,50 mm² kablosu kalan 2 uca bağlanır ve BUS sistem kod tablosuna göre switch'lerle blok/daire adresi ayarlanır.",
+      "bulletPoints": [
+        "CAT5 ve CAT6 kabloların içinde 4 bükülü çift olmak üzere toplam 8 iletken bulunur.",
+        "T568B RJ45 sıralaması: 1-Turuncu/Beyaz, 2-Turuncu, 3-Yeşil/Beyaz, 4-Mavi, 5-Mavi/Beyaz, 6-Yeşil, 7-Kahverengi/Beyaz, 8-Kahverengi.",
+        "Modem-bilgisayar bağlantısında düz (sıralı), doğrudan bilgisayar-bilgisayar bağlantısında cross (çapraz) RJ45 bağlantı kullanılır.",
+        "Keystone Ethernet prizleri arkalarındaki T568A/B renk etiketlerine göre sonlandırılır; ses prizlerinde +/- uçlar gözetilir.",
+        "Görüntülü diyafon kasası yerden 150 cm yüksekliğe su terazisiyle monte edilir; DT-8 kablo + 2x0,50 iç zil kablosu 10'lu sokete bağlanır."
+      ],
+      "examTip": "Sınavda renk ve sayı soruları: CAT5/CAT6 kablo = 8 iletken; T568B 1. pin = Turuncu-Beyaz, 6. pin = Yeşil; bilgisayardan bilgisayara doğrudan bağlantı = Cross bağlantı; görüntülü diyafon montaj yüksekliği = yerden 150 cm.",
+      "commonMistakes": [
+        "RJ45 T568B sıralamasında 3. ve 6. pinlerdeki Yeşil-Beyaz / Yeşil çiftini bölmeyip Mavi çiftinin dışına almamak (4-5 Mavi çifti ortaya gelmelidir).",
+        "Görüntülü diyafon BUS sisteminde switch ile daire adreslemesini yapmadan monitörün çağrı almasını beklemek."
+      ],
+      "realWorldExample": "Bir dairenin çalışma odasındaki keystone prizden salondaki modeme çekilen CAT6 kablonun her iki ucu T568B standardında (1-TB, 2-T, 3-YB, 4-M, 5-MB, 6-Y, 7-KB, 8-K) çakılıp kablo test cihazında 1'den 8'e sırayla LED'lerin yandığı doğrulanır.",
+      "textDiagram": "  [RJ45 T-568B Düz Bağlantı]              [Görüntülü Diyafon 10'lu Soket]\n  Pin 1: Turuncu-Beyaz  Pin 5: Mavi-Beyaz  Uç 1..8  : DT-8 Diyafon Kablosu\n  Pin 2: Turuncu        Pin 6: Yeşil       Uç 9..10 : 2x0,50 İç Zil Butonu\n  Pin 3: Yeşil-Beyaz    Pin 7: Kahve-Beyaz Kasa Üst : Yerden 150 cm + Su Terazisi\n  Pin 4: Mavi           Pin 8: Kahverengi  Adres    : BUS Kod Switch (Blok/Daire)"
+    },
+    {
+      "heading": "Uzaktan Erişim Güvenliği, IP Konfigürasyonu ve Kamera/Cihaz Entegrasyonu",
+      "coreIdea": "Akıllı evlere dünyanın her yerinden internet ve mobil uygulama üzerinden erişilebilir; güvenli çalışma için şifre/kullanıcı yetkilendirmesi, LAN IP yapılandırması, olay (SMS) bildirimleri ve cihaz resetleme prosedürleri uygulanır.",
+      "detailedExplanation": "Uzaktan erişim, akıllı ev sisteminin internet ve uyumlu bir yazılım aplikasyonu (telefon, tablet, bilgisayar) aracılığıyla zaman ve mekân sınırı olmadan yönetilmesidir. Dışarıdan yetkisiz müdahaleyi önlemek için ilk kurulumda 'Configuration' menüsünden e-posta ve güçlü parola tanımlanır, gerekirse ek kullanıcılar yetkilendirilir. 'Configuration -> LAN Setting' bölümünde kontrolcünün bağlantı tipi ve yerel IP adresi görüntülenir/yapılandırılır. Senaryo parametrelerini güncellemek için 'Scenes -> anahtar simgesi -> Advanced' yolu izlenir. Olay anında (ör. hırsız veya yangın) kullanıcıya SMS gönderilmesi için 'Panels -> SMS Panel -> Enter' menüsünden telefon numarası 'Add' ile kaydedilir. Sisteme IP kamera veya multimedya (TV) eklemek için 'All plugins -> Available -> Cameras / Multimedia' yolu kullanılır; marka listede yoksa kameranın IP adresi (veya 'Search' ile otomatik tarama), kullanıcı adı ve şifresi girilerek eklenir. Kablosuz özgün cihazların (akıllı priz, kamera, su/gaz vanası, PIR, duman, su sensörü, siren) Wi-Fi eşleştirmesinde reset/Wi-Fi butonuna 6 saniye basılarak LED'in hızlı flaş moduna geçmesi beklenir (3 dakika işlem yapılmazsa eşleştirme kapanır). Merkezi ünitede yazılım arızası olduğunda ise üç kurtarma modu vardır: 'Repair system' (merkez sunucudan onarım), 'Repair from file' (PC/USB dosyadan onarım) ve 'Recover system' (fabrika ayarlarına tam sıfırlama). Unutulmamalıdır ki merkezi ünite sıfırlandığında sahadaki pilli ve şebekeli modüller de ayrıca resetlenmelidir.",
+      "bulletPoints": [
+        "Uzaktan erişim için internet bağlantısı ve uyumlu mobil/bilgisayar aplikasyonu yeterlidir.",
+        "Yetkisiz erişimi engellemek için Configuration menüsünden e-posta ve şifre ayarları mutlaka yapılandırılmalıdır.",
+        "Olay anında SMS uyarısı almak için Panels -> SMS Panel üzerinden hedef telefon numarası eklenir.",
+        "Kablosuz Wi-Fi priz, kamera ve su/gaz vanası kurulumunda eşleştirme için Wi-Fi/reset butonuna 6 sn basılır; kamera QR kodla eşleştirilir.",
+        "Merkezi ünite sıfırlamasında: Repair system (sunucudan onarım), Repair from file (dosyadan onarım), Recover system (fabrika ayarları).",
+        "Merkezi ünite resetlendiğinde senaryo bilgileri modüllerde de saklandığı için tüm saha sensör ve dimmerleri ayrıca resetlenmelidir."
+      ],
+      "examTip": "Kurtarma seçeneklerini karıştırma: Repair system = sunucu üzerinden onarır; Repair from file = bilgisayardaki/USB'deki dosyadan onarır; Recover system = sistemi tamamen sıfırlayıp fabrika ayarlarına döndürür.",
+      "commonMistakes": [
+        "Merkezi üniteyi fabrika ayarlarına (Recover system) döndürüp saha modüllerini resetlemeden tekrar eşleştirmeye çalışmak.",
+        "Wi-Fi akıllı kamera veya prizi modemden çok uzak mesafede kurmaya çalışıp 3 dakikalık eşleştirme süresini aşmak."
+      ],
+      "realWorldExample": "Atölyede Wi-Fi akıllı su/gaz vanası SWP eşleştirme moduna alınırken reset butonuna 6 saniye basılı tutulur, LED hızlı yanıp söndüğünde telefon uygulamasından Wi-Fi parolası girilir ve eşleşme sonrası vana kolunun uygulamadan açılıp kapandığı test edilir.",
+      "textDiagram": "  [Uzaktan Erişim & Kurulum Akışı]\n  1) Güvenlik : Configuration -> E-mail & Şifre -> Save\n  2) Ağ Ayarı : Configuration -> LAN Setting (IP Kontrolü)\n  3) Olay SMS : Panels -> SMS Panel -> Tel No -> Add\n  4) Kamera   : All Plugins -> Available -> Cameras -> Open / IP Search\n  5) Kurtarma : Repair (Sunucu) | Repair from File (USB/PC) | Recover (Fabrika)"
+    },
+    {
+      "heading": "Standart Akıllı Ev Senaryo Uygulamaları",
+      "coreIdea": "Akıllı evlerde yaşam güvenliği ve konforu için Serbest Ortam, Acil Durum, İyi Geceler, Evden Ayrılma (Tatil), Yangın, Hırsız, Güne Merhaba, Su Baskını ve Eve Dönüş olmak üzere 9 standart senaryo kurgulanır.",
+      "detailedExplanation": "Kullanıcı gereksinimlerine göre özelleştirilebilen ancak sektörde standart hâle gelmiş dokuz temel senaryo bulunur: (1) Serbest Ortam Senaryosu: Tek bir tuşla o bölgedeki tüm sensör, dedektör ve otomatik kameraları ikinci bir komuta kadar devre dışı bırakır (mahremiyet/bakım modu). (2) Acil Durum Senaryosu: Acil durum (panik) butonuna basıldığında belirlenen kişilere telefon/SMS/e-posta gönderir, yardım ekiplerinin girebilmesi için dış kapıyı açar ve komşuları uyarmak için sireni çalar. (3) İyi Geceler (Uyku) Senaryosu: Tek tuşla tüm ev aydınlatmalarını kapatır, gece lambasını düşük parlaklığa ayarlar ve tüm kapı-pencere güvenlik alarmını devreye alır. (4) Evden Ayrılma / Tatil Senaryosu: Kısa veya uzun süreli ayrılıklarda bahçe aydınlatması ve sulamasını yönetir; evde biri varmış izlenimi vermek için farklı odaların ışıklarını ve TV'yi belirli aralıklarla yakıp söndürür. (5) Yangın Senaryosu: Duman dedektörü tetiklendiğinde belirlenen kişilere bildirim gönderir, sireni çalar, gaz vanasını otomatik kapatır, içeridekilerin tahliyesi için kapı kilitlerini açıp kaçış yollarını aydınlatır ve dumanı atmak için havalandırmayı çalıştırır. (6) Hırsız Senaryosu: Manyetik kapı/pencere kontağı veya hareket sensörü tetiklendiğinde alarm ve sireni çalıştırır, kullanıcıya bildirim yollar, ilgili bölgenin ışığını yakar ve kamerayı kayda geçirir. (7) Güne Merhaba Senaryosu: Sabah oda sıcaklığını konfor değerine getirir, kademeli artan müzikle uyandırır, perdeleri açar ve gün ışığı yetersizse aydınlatmayı tamamlar. (8) Su Baskını Senaryosu: Su dedektörü su algıladığında kullanıcıya bildirim gönderir, ana su vanasını otomatik kapatır ve tahliye pompasını çalıştırır. (9) Eve Dönüş Senaryosu: Eve yaklaşırken iklimlendirmeyi çalıştırır, hava karardıysa dış ışıkları yakar, garaj açılırken alarmı devre dışı bırakır ve giriş ışıklarını/karşılama müziğini devreye alır.",
+      "bulletPoints": [
+        "Yangın senaryosu: Duman dedektörü -> Bildirim + Siren + Gaz vanasını kapat + Kapı kilitlerini aç + Kaçış aydınlatması + Havalandırma.",
+        "Su baskını senaryosu: Su dedektörü -> Bildirim + Ana su vanasını kapat + Tahliye pompasını çalıştır.",
+        "Hırsız senaryosu: Manyetik kontak/PIR -> Bildirim + Siren + İlgili oda ışığını yak + Kamera kaydını başlat.",
+        "Evden ayrılma (tatil) senaryosu: Işıkları ve TV'yi aralıklarla çalıştırarak evde biri varmış izlenimi (varlık simülasyonu) oluşturur.",
+        "Acil durum senaryosu: Panik butonuyla bildirim gönderir, sireni çalar ve dışarıdan yardım girebilmesi için dış kapıyı açar.",
+        "Serbest ortam senaryosu: İlgili bölgedeki tüm sensör ve otomasyon sistemlerini ikinci komuta kadar geçici olarak devre dışı bırakır."
+      ],
+      "examTip": "Kritik güvenlik mantığını hatırla: Yangın ve Acil Durum senaryolarında dış/kaçış kapı kilitleri AÇILIR (tahliye ve yardım girişi için); Yangında GAZ vanası, Su baskınında ise SU ana vanası KAPATILIR ve tahliye pompası çalıştırılır.",
+      "commonMistakes": [
+        "Yangın senaryosunda kapı kilitlerinin kilitlendiğini sanmak (can güvenliği için kapı kilitleri açılır ve kaçış yolları aydınlatılır).",
+        "Hırsız senaryosunda ışıkların kapatıldığını düşünmek (caydırıcılık ve net kamera görüntüsü için sensör bölgesindeki aydınlatma AÇILIR)."
+      ],
+      "realWorldExample": "Mutfaktaki bulaşık makinesinin hortumu patladığında zemindeki Wi-Fi su sensörü nemi algılar; Su Baskını Senaryosu 2 saniye içinde ana girişteki motorlu su vanasını kapatır, bodrum tahliye pompasını çalıştırır ve ev sahibine mobil bildirim/SMS gönderir.",
+      "textDiagram": "  [TETİKLEYİCİ SENSÖR]  ====>  [OTOMATİK GÜVENLİK AKSİYONLARI]\n  Duman Dedektörü       ---->  Gaz Vanası KAPA + Kapı Kilidi AÇ + Siren + Havalandırma + SMS\n  Su Baskını Dedektörü  ---->  Ana Su Vanası KAPA + Tahliye Pompası ÇALIŞTIR + SMS\n  Manyetik Kontak / PIR ---->  Bölge Işığı AÇ + Kamera Kayıt + Siren + SMS\n  Panik Butonu          ---->  Dış Kapı AÇ (Yardım) + Siren + Telefon/SMS/E-mail"
+    },
+    {
+      "heading": "MIT App Inventor ve Arduino (HC-05/HC-06) ile Kablosuz Akıllı Ev Kontrolü",
+      "coreIdea": "MIT App Inventor blok tabanlı mobil uygulama platformu ve Arduino + HC-05/HC-06 Bluetooth modülü kullanılarak cep telefonundan seri haberleşmeyle çok kanallı aydınlatma ve priz kontrolü geliştirilebilir.",
+      "detailedExplanation": "Hazır ticari sistemlerin yanında mikrodenetleyici tabanlı özgün kablosuz akıllı ev prototipleri de geliştirilebilir. MEB 3. Öğrenme Birimi 8. Uygulamasında MIT App Inventor ve Arduino Uno + HC-05/HC-06 Bluetooth modülü birlikte kullanılır. Uygulama iki aşamada oluşturulur: (1) Designer (Tasarım) Aşaması: Layout sekmesinden VerticalArrangement ve HorizontalArrangement yerleşimleri eklenir; User Interface sekmesinden bağlantı durumunu gösterecek 'Label', eşleşmiş Bluetooth cihazlarını listeleyecek 'ListPicker' ve 10 oda/priz kanalını açıp kapatacak '20 adet Button' yerleştirilir; Connectivity sekmesinden ekranda görünmeyen 'BluetoothClient' bileşeni eklenir. (2) Blocks (Kodlama) Aşaması: ListPicker'ın 'BeforePicking' olayı eşleşmiş Bluetooth cihaz adreslerini listeler; 'AfterPicking' olayı seçilen cihaza bağlanıp Label metnini yeşil renkte 'Bağlandı' yapar. Her butona tıklandığında BluetoothClient üzerinden Arduino'ya belirli bir karakter/komut gönderilir (ör. Button1 mutfak lambasını yakmak için '1', Button2 söndürmek için '2'). Canlı test için telefona 'AI Companion' kurulup QR kod/6 haneli kodla bağlanılır veya 'Build -> App (provide QR code for .apk)' ile kurulum dosyası indirilir. HC-05/HC-06 modüllerinin varsayılan eşleşme şifresi '1234'tür. Arduino tarafında `Serial.begin(9600)` ile seri haberleşme açılır, `Serial.available() > 0` koşuluyla gelen veri `Serial.read()` ile okunur ve `if (GelenVeri == '1')` gibi karşılaştırma operatörü (`==`) ile ilgili dijital çıkış pini `HIGH` veya `LOW` yapılarak röle/LED sürülür.",
+      "bulletPoints": [
+        "App Inventor'da ekran görünümü 'Designer' sekmesinde, uygulama mantığı 'Blocks' sekmesinde oluşturulur.",
+        "Bluetooth haberleşmesi için Connectivity sekmesinden 'BluetoothClient', cihaz seçimi için 'ListPicker' bileşeni kullanılır.",
+        "HC-05 ve HC-06 Bluetooth modüllerinin fabrikasyon varsayılan eşleşme şifresi '1234'tür.",
+        "Canlı test 'Connect -> AI Companion' ile, kalıcı APK kurulumu ise 'Build -> App (provide QR code for .apk)' ile yapılır.",
+        "Arduino seri haberleşmesi 9600 bps hızında başlatılır; tek karakter komutlar (ör. '1'/'2' veya 'A'/'a') `==` operatörüyle karşılaştırılarak dijital pinler sürülür."
+      ],
+      "examTip": "C/Arduino kodlamada çok önemli bir ayrıntı: `if (GelenVeri == '1')` şeklinde çift eşittir (`==`) karşılaştırma operatörü kullanılmalıdır; tek eşittir (`=`) atama yaptığı için tüm koşulların sürekli doğru çalışmasına yol açar. Ayrıca `char` tipi tek karakter tutar ('1', 'a' gibi).",
+      "commonMistakes": [
+        "Arduino kodunda karşılaştırma için `==` yerine atama operatörü `=` yazmak veya `char` değişkenini `'10'` gibi iki karakterlik değerle karşılaştırmaya çalışmak.",
+        "HC-05 Bluetooth modülünün TX pinini Arduino TX pinine, RX pinini RX pinine bağlamak (seri haberleşmede TX-RX çapraz bağlanır)."
+      ],
+      "realWorldExample": "Öğrenciler atölyede Android telefonlarına App Inventor ile hazırladıkları APK'yı kurup HC-05 üzerinden Arduino'ya bağlanır; 'Salon Aç' butonuna bastıklarında Arduino'nun 10 numaralı pini HIGH olur ve bağlı röle modülü üzerinden salon LED'i yanar.",
+      "textDiagram": "  [Android Telefon (App Inventor)] ~~~ Bluetooth (HC-05, Şifre:1234) ~~~> [Arduino UNO]\n   ListPicker -> Bağlan (Label: Bağlandı)                                  Serial.begin(9600)\n   Button1 (Aç)   ---('1')--->  [HC-05 TX -> Arduino RX]  --->  digitalWrite(Pin11, HIGH)\n   Button2 (Kapa) ---('2')--->  [HC-05 RX <- Arduino TX]  --->  digitalWrite(Pin11, LOW)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "CCTV (Closed Circuit Television)",
+      "definition": "Belirli bir bölgenin kameralar aracılığıyla kapalı devre olarak izlenmesini, kontrol edilmesini ve görüntülerinin kaydedilmesini sağlayan güvenlik sistemi.",
+      "note": "MOBESE şehir ölçekli bir CCTV uygulamasıdır."
+    },
+    {
+      "term": "DSP (Digital Signal Processor)",
+      "definition": "Kamera sensöründen AFE aracılığıyla gelen görüntü verisini BLC, WDR, OSD ve HLB kriterlerine göre işleyen dijital sinyal işleme birimi.",
+      "note": "Kameranın görüntü kalitesini ve fiyatını büyük ölçüde belirler."
+    },
+    {
+      "term": "Quad",
+      "definition": "Girişlerine bağlanan birden fazla kameranın görüntüsünü kamera sayısına göre ekranı bölerek tek monitörde aynı anda gösteren cihaz.",
+      "note": "Switcher'dan farkı tüm kameraları eş zamanlı göstermesidir."
+    },
+    {
+      "term": "Switcher",
+      "definition": "Birden fazla kameranın bağlı olduğu sistemde monitöre aktarılacak görüntüyü manuel veya ayarlanan süreye göre otomatik seçip değiştiren anahtarlama cihazı.",
+      "note": "Sesli modelleri CCTV sisteminde sesleri bir arada toplayabilir."
+    },
+    {
+      "term": "Standalone DVR",
+      "definition": "CCTV kameralarından gelen görüntüleri kaset yerine sabit disk (HDD) veya dijital ortamlara sıkıştırarak kaydeden bağımsız dijital kayıt cihazı.",
+      "note": "FPS, kanal sayısı ve ağ desteği temel seçim kriterleridir."
+    },
+    {
+      "term": "Splitter (Ayırıcı)",
+      "definition": "Tek bir telefon kablosu üzerinden birlikte gelen analog ses (telefon) ve ADSL internet sinyallerini filtreleyerek ayıran pasif cihaz.",
+      "note": "LINE girişi ile MODEM ve PHONE çıkışlarına sahiptir."
+    },
+    {
+      "term": "Keystone (Ethernet Prizi)",
+      "definition": "CAT5/CAT6 ağ kablolarının arkasındaki 8'li renk kodlu terminallere sonlandırıldığı duvar tipi RJ45 veri prizi.",
+      "note": "T568A veya T568B renk etiketine göre bağlanır."
+    },
+    {
+      "term": "Numeris Priz",
+      "definition": "Ses, telefon ve veri (data) sinyallerini tek gövde üzerinden iletmek için kullanılan telefon+data birleşik priz türü.",
+      "note": "Yapısal kablolamada yaygın kullanılır."
+    },
+    {
+      "term": "Serbest Ortam Senaryosu",
+      "definition": "Tek bir buton veya mobil komutla ilgili bölgedeki tüm sensör, dedektör ve kameraları ikinci bir komuta kadar devre dışı bırakan senaryo.",
+      "note": "Mahremiyet veya bakım durumlarında kullanılır."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Bir CCTV kamerasının temel iç sinyal akış sırası nedir?",
+      "back": "Mercek -> Sensör -> AFE -> DSP -> Görüntü Çıkışı.",
+      "hint": "Sensör ile DSP arasındaki ara birimi unutma.",
+      "tag": "CCTV"
+    },
+    {
+      "front": "DSP birimindeki BLC, WDR, OSD ve HLB kısaltmaları ne işe yarar?",
+      "back": "BLC: Arka ışık dengeleme, WDR: Işık parlamalarını engelleme, OSD: Kamera menüsüne erişim, HLB: Yüksek ışık şiddetlerini maskeleme.",
+      "hint": "DSP özellikleri arttıkça kamera kalitesi artar.",
+      "tag": "CCTV"
+    },
+    {
+      "front": "Quad ile Switcher arasındaki fark nedir?",
+      "back": "Quad ekranı kamera sayısına göre bölerek tüm kameraları aynı anda tek monitörde gösterir; Switcher ise kameralar arasında manuel veya zamanlı otomatik geçiş yapar.",
+      "hint": "Biri böler, biri sırayla değiştirir.",
+      "tag": "CCTV"
+    },
+    {
+      "front": "Anten/TV tesisatında kullanılan koaksiyel kablonun empedans aralığı nedir?",
+      "back": "50–75 Ω (Ohm).",
+      "hint": "150-175 Ω değil, çok daha düşüktür.",
+      "tag": "Medya Tesisatı"
+    },
+    {
+      "front": "RJ45 T568B kablo renk sıralaması 1'den 8'e nasıldır ve 1 ile 6 numaralı pinlerde hangi renkler vardır?",
+      "back": "1-Turuncu/Beyaz, 2-Turuncu, 3-Yeşil/Beyaz, 4-Mavi, 5-Mavi/Beyaz, 6-Yeşil, 7-Kahve/Beyaz, 8-Kahve. (1: Turuncu-Beyaz, 6: Yeşil).",
+      "hint": "Mavi çifti 4 ve 5. pinlerde ortadadır.",
+      "tag": "Ağ Kablolama"
+    },
+    {
+      "front": "Bilgisayardan bilgisayara doğrudan Ethernet bağlantısı için hangi RJ45 bağlantı türü kullanılır?",
+      "back": "Cross (çapraz) bağlantı (bir uç T568A, diğer uç T568B).",
+      "hint": "Modem-PC için düz, PC-PC için çapraz.",
+      "tag": "Ağ Kablolama"
+    },
+    {
+      "front": "Yangın senaryosu ve Su baskını senaryosunda hangi vanalar kapatılır, hangi ek aksiyonlar alınır?",
+      "back": "Yangında gaz vanası kapatılır, kapı kilitleri açılır, kaçış yolları aydınlatılır ve havalandırma çalışır. Su baskınında ana su vanası kapatılır ve tahliye pompası çalıştırılır.",
+      "hint": "Her ikisinde de belirlenen kişilere SMS/telefon bildirimi gider.",
+      "tag": "Senaryolar"
+    },
+    {
+      "front": "Merkezi ünite kurtarma ekranındaki 'Repair system', 'Repair from file' ve 'Recover system' ne yapar?",
+      "back": "Repair system: merkez sunucudan onarır; Repair from file: PC/USB dosyasından onarır; Recover system: sistemi tamamen sıfırlayıp fabrika ayarlarına döndürür.",
+      "hint": "Recover = tam sıfırlama.",
+      "tag": "Uzaktan Erişim"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Kamera içerisinde sensörden sonra kameranın kalitesini ve fiyatını büyük ölçüde etkileyen DSP sinyal işleme birimi bulunur.",
+      "isTrue": true,
+      "explanation": "DSP (Digital Signal Processor) BLC, WDR, HLB gibi gelişmiş görüntü işleme işlevlerini yürütür ve kamera kalitesinin temel belirleyicisidir."
+    },
+    {
+      "statement": "LED monitörler diğer monitörlere göre çözünürlükleri düşük olduğundan daha az parlak görüntü verir.",
+      "isTrue": false,
+      "explanation": "Tam tersine LED monitörler yüksek çözünürlük ve LED arka aydınlatma sayesinde daha parlak, canlı ve gün ışığında daha verimli görüntü sunar."
+    },
+    {
+      "statement": "Quadların kullanım amacı tüm kamera görüntülerini tek ekrandan aynı anda izletmektir.",
+      "isTrue": true,
+      "explanation": "Quad cihazları ekranı bağlı kamera sayısına göre bölerek tüm görüntülerin tek monitörde eş zamanlı izlenmesini sağlar."
+    },
+    {
+      "statement": "Evlerde kullanılan telefon kabloları genellikle bir veya iki çift (per) kablodan oluşur.",
+      "isTrue": true,
+      "explanation": "Ana hatlarda 1800 çifte kadar çıkabilen bakır kalaylı telefon kabloları, ev içi tesisatlarda 1 veya 2 çift olarak kullanılır."
+    },
+    {
+      "statement": "TV anten kablosu olarak empedansı 150–175 Ω olan koaksiyel kablolar kullanılır.",
+      "isTrue": false,
+      "explanation": "TV ve anten tesisatlarında kullanılan koaksiyel kabloların standart empedansı 50–75 Ω (TV için 75 Ω) aralığındadır."
+    },
+    {
+      "statement": "Kablosuz akıllı ev sisteminde merkezi ünite resetlendiğinde saha modüllerini ayrıca resetlemeye gerek kalmaz.",
+      "isTrue": false,
+      "explanation": "Program verileri hem merkezi ünitede hem de sistem elemanlarında saklandığı için merkezi üniteyle birlikte saha sensör ve modülleri de resetlenmelidir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Güvenlik sistemleri denildiğinde önleyici, ____ ve kurtarıcı sistemler akla gelmektedir.",
+      "answer": "koruyucu",
+      "acceptableAnswers": ["Koruyucu"],
+      "hint": "Üçlü güvenlik sınıflandırmasının ortadaki öğesi.",
+      "explanation": "Güvenlik sistemleri olay öncesi önleyici, olay anında koruyucu ve acil durumda kurtarıcı işlevleri birleştirir."
+    },
+    {
+      "prompt": "Kamera etki alanı içerisindeki görüntülerin kamera sensörleri üzerine düşmesini sağlayan optik aygıtlara ____ denir.",
+      "answer": "lens",
+      "acceptableAnswers": ["Lens", "mercek", "Mercek"],
+      "hint": "Sabit odaklı veya varifocal türleri vardır.",
+      "explanation": "Lensler görüş açısını ve mesafesini belirleyerek ışığı sensör yüzeyine odaklar."
+    },
+    {
+      "prompt": "Girişlerine bağlanan kameralara ait görüntüleri tek ekranda görecek şekilde monitöre aktaran ve ekranı bölen cihaza ____ denir.",
+      "answer": "quad",
+      "acceptableAnswers": ["Quad"],
+      "hint": "Dörtlü ekran bölme kökenli 4 harfli terim.",
+      "explanation": "Quad, çoklu kamera görüntülerini tek ekranda aynı anda izlemeyi sağlar."
+    },
+    {
+      "prompt": "Telefon kablosu üzerinden birlikte gelen telefon (ses) ve internet (ADSL) sinyallerini ayıran cihaza ____ denir.",
+      "answer": "splitter",
+      "acceptableAnswers": ["Splitter", "ayırıcı", "Ayırıcı"],
+      "hint": "LINE, MODEM ve PHONE uçlarına sahiptir.",
+      "explanation": "Splitter, telefona giden hatta alçak geçiren filtre uygulayarak ses ve veri sinyallerinin karışmasını önler."
+    },
+    {
+      "prompt": "Santralden gelen telefon kablolarının apartman girişinde girdiği dağıtım kutusuna ____ denir.",
+      "answer": "ankastre",
+      "acceptableAnswers": ["Ankastre", "ankastre kutusu", "Ankastre kutusu"],
+      "hint": "Bina girişindeki ana telefon dağıtım kutusu.",
+      "explanation": "Dış hattan gelen çok çiftli telefon kablosu apartman girişindeki ankastre kutusundan dairelere dağıtılır."
+    },
+    {
+      "prompt": "Ses ve veri sinyallerini birlikte iletmek için kullanılan telefon+data prizleri ____ priz olarak adlandırılır.",
+      "answer": "numeris",
+      "acceptableAnswers": ["Numeris"],
+      "hint": "Telefon+data birleşik priz adı.",
+      "explanation": "Numeris prizler tek kasa içinde hem telefon hem veri hattı sonlandırması sağlar."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "Dome Kamera", "right": "Kubbe yapılı, estetik, nereye baktığı kolay anlaşılmayan kompakt kamera", "hint": "İç mekân tavan tipi" },
+    { "left": "PTZ Kamera", "right": "Uzaktan yatay, dikey hareket ve optik yakınlaştırma yapabilen kamera", "hint": "Pan-Tilt-Zoom" },
+    { "left": "Tüp (Bullet) Kamera", "right": "Suya/toza dayanıklı alüminyum gövdeli dış ortam kamerası", "hint": "Ek muhafaza gerektirmez" },
+    { "left": "Fiber Optik Kablo", "right": "Saf cam nüve üzerinden ışık hızıyla ve kayıpsız veri iletir", "hint": "Elektrik yerine ışık" },
+    { "left": "Splitter", "right": "Telefon hattındaki ses ve ADSL internet sinyallerini ayırır", "hint": "LINE-MODEM-PHONE" },
+    { "left": "PC (DVR/Capture) Kartı", "right": "Görüntü kaydını bilgisayarın sabit diskine döngüsel olarak yapar", "hint": "Anakart slotuna takılır" },
+    { "left": "Yangın Senaryosu", "right": "Gaz vanasını kapatır, kapı kilitlerini açar ve havalandırmayı çalıştırır", "hint": "Duman dedektörüyle tetiklenir" }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi bir kapalı devre kamera (CCTV) sisteminde kullanılan temel elemanlardan biri değildir?",
+      "options": ["Lens", "Quad", "Switcher", "Akıllı priz"],
+      "correctIndex": 3,
+      "explanation": "CCTV sistemi kameralar, lensler, monitörler, kayıt cihazları, pan-tilt üniteleri, quadlar, switcherlar ve PC kartlarından oluşur. Akıllı priz bir konfor/enerji yönetim elemanıdır."
+    },
+    {
+      "question": "LCD monitörlerle ilgili aşağıdaki ifadelerden hangisi yanlıştır?",
+      "options": [
+        "CRT monitörlere göre çok daha geniş görüş açısı sunar.",
+        "Her pikselinde 3 adet RGB alt piksel renk hücresi bulunur.",
+        "Piksellerinde sıvı kristal madde yer alır.",
+        "Çok az güç tüketir ve radyasyon yaymaz."
+      ],
+      "correctIndex": 0,
+      "explanation": "LCD monitörler az yer kaplar, az güç tüketir ve radyasyon yaymaz; ancak en önemli dezavantajlarından biri CRT monitörler kadar geniş görüş açısı sunamamalarıdır."
+    },
+    {
+      "question": "Havalimanlarında yüz tanıma veya araç plaka okuma gibi çok yakından ve ayrıntılı izleme gerektiren durumlarda hangi lens türü tercih edilir?",
+      "options": ["Geniş açılı sabit lens", "Yakın mesafe dar açılı zoom lens", "Balıkgözü panoramik lens", "Yalnızca plastik sabit lens"],
+      "correctIndex": 1,
+      "explanation": "Dar açılı ve zoom özellikli yakın mesafe lensleri geniş alan yerine belirli bir hedefi (yüz, plaka vb.) yüksek ayrıntıyla odaklamak için kullanılır."
+    },
+    {
+      "question": "CAT5 ve CAT6 ağ kablolarının içerisinde toplam kaç adet yalıtılmış bakır iletken bulunur?",
+      "options": ["2", "4", "6", "8"],
+      "correctIndex": 3,
+      "explanation": "CAT5 ve CAT6 kablolar kapasite dengesizliğini azaltmak için bükülmüş 4 çift (toplam 8 iletken) içerir."
+    },
+    {
+      "question": "İki bilgisayarı araya switch veya modem koymadan doğrudan Ethernet kablosuyla birbirine bağlamak için hangi RJ45 kablo bağlantısı yapılır?",
+      "options": ["Düz (sıralı) bağlantı", "Cross (çapraz) bağlantı", "Koaksiyel bağlantı", "DT-8 bağlantı"],
+      "correctIndex": 1,
+      "explanation": "Bilgisayardan bilgisayara doğrudan bağlantı için bir ucu T568A, diğer ucu T568B olan Cross (çapraz) bağlantı kullanılır."
+    },
+    {
+      "question": "İnternete bağlı bir bilgisayar veya akıllı telefondan dahili web sunucusu/DVS sayesinde her yerden doğrudan erişilebilen kamera türü hangisidir?",
+      "options": ["Analog kutu kamera", "IP kamera", "VHS kayıtlı kamera", "Sadece koaksiyel dome kamera"],
+      "correctIndex": 1,
+      "explanation": "IP kameralar üzerlerindeki DVS ile görüntüyü sayısala çevirir ve Ethernet/Wi-Fi üzerinden IP adresiyle doğrudan ağa yayın yapar."
+    },
+    {
+      "question": "Kullanıcının kısa veya uzun süreli olarak evden ayrılması durumunda ışıkları ve TV'yi aralıklarla çalıştırarak evde biri varmış izlenimi veren senaryo hangisidir?",
+      "options": ["İyi geceler senaryosu", "Acil durum senaryosu", "Evden ayrılma (Tatil) senaryosu", "Serbest ortam senaryosu"],
+      "correctIndex": 2,
+      "explanation": "Evden ayrılma (Tatil) senaryosu bahçe sulaması/aydınlatmasının yanı sıra oda ışıkları ve TV'yi periyodik çalıştırarak caydırıcı varlık simülasyonu yapar."
+    },
+    {
+      "question": "Kamera görüntülerinin aktarılmasında aşağıdakilerden hangisi geçerli bir iletim yöntemi değildir?",
+      "options": ["Fiber optik kablo", "Koaksiyel kablo", "Mikrodalga iletim", "Harmonik sinyaller ile iletim"],
+      "correctIndex": 3,
+      "explanation": "CCTV görüntü aktarımında koaksiyel, fiber optik, telefon hattı, mikrodalga, lazer ve RF yöntemleri kullanılır; 'harmonik sinyaller' bir görüntü iletim tekniği değil şebeke bozunumudur."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Görüntülü diyafon monitörünün sıva altı montaj ve elektrik bağlantı adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Sıva altı kasayı ok yönü yukarıda ve üst hizası yerden 150 cm yükseklikte olacak şekilde işaretleyip duvarı kır.",
+        "Kablo giriş deliğini açıp kabloları kasa içine al, su terazisiyle düzlüğünü ayarlayıp alçı ile sabitle.",
+        "DT-8 diyafon kablosunu 10'lu soketin ilk 8 rengine, daire önü iç zil kablosunu (2x0,50) kalan 2 uca bağla.",
+        "10'lu soketi yuvaya tak ve BUS kod tablosuna göre switch'lerle blok ve daire adreslemesini yap.",
+        "Monitörü sıva altı kasaya vidala, gerekirse ara parça vidalarıyla yükseklik farkını ayarlayıp dekoratif çerçeveyi tak."
+      ],
+      "explanation": "Önce kaba inşaat/alçı montajı (150 cm + su terazisi), ardından kablolama ve BUS adresleme, son olarak gövde ve çerçeve montajı yapılır."
+    },
+    {
+      "prompt": "Kablosuz bir akıllı kameranın mobil uygulama üzerinden Wi-Fi ağına kurulum adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Akıllı ev mobil uygulamasını aç, 'Cihaz Ekle' butonuna basıp 'Wi-Fi Akıllı Kamera' seçeneğini seç.",
+        "Kamera üzerindeki Wi-Fi/Reset butonuna 6 saniye basılı tutarak durum LED'inin hızlı flaş (eşleştirme) moduna geçmesini sağla.",
+        "Uygulama ekranına evin Wi-Fi ağ adı ve parolasını girip 'İleri' butonuna bas.",
+        "Telefon ekranında oluşan QR kodu akıllı kameranın lensine göster ve bip sesini duyunca onay butonuna tıkla.",
+        "Eşleşme tamamlandığında kamera üzerine dokunarak canlı görüntü, iki yönlü ses ve anlık fotoğraf özelliklerini test et."
+      ],
+      "explanation": "Resetleme (6 sn) ile kamera eşleştirme moduna alınır, Wi-Fi bilgileri QR kod üzerinden kameraya okutulur ve bağlantı doğrulanır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Duman Dedektörü Tetiklendiğinde Güvenlik Zinciri Tasarımı",
+      "scenario": "12. sınıf öğrencileri akıllı ev projesinde mutfak ve koridor için bir Yangın Senaryosu kurgulamaktadır. Dairede doğalgaz vanasına bağlı motorlu akıllı vana, elektronik dış kapı kilidi, koridor LED'leri, aspiratör/havalandırma rölesi, siren ve GSM/internet bildirim modülü bulunmaktadır.",
+      "question": "Mutfaktaki duman dedektörü duman algıladığında can güvenliği açısından senaryo çıktılarının tamamı nasıl olmalıdır?",
+      "options": [
+        "Gaz vanası kapatılır, dış kapı kilidi güvenlik için kilitlenir, tüm ışıklar söndürülür ve havalandırma durdurulur.",
+        "Gaz vanası kapatılır, dış kapı kilidi açılır, kaçış yolları aydınlatılır, havalandırma çalıştırılır, siren çalar ve belirlenen kişilere telefon/SMS/e-mail bildirimi gönderilir.",
+        "Sadece siren çalar; gaz vanası ve kapı kilitleri kullanıcının manuel onayını bekler.",
+        "Ana su vanası kapatılır, tahliye pompası çalıştırılır ve televizyon açılır."
+      ],
+      "correctIndex": 1,
+      "explanation": "MEB standart Yangın Senaryosunda patlamayı önlemek için gaz vanası kapatılır, tahliye için kapı kilitleri açılıp kaçış yolları aydınlatılır, zehirlenmeyi azaltmak için havalandırma devreye girer ve siren+bildirim başlatılır."
+    },
+    {
+      "title": "App Inventor + Arduino Bluetooth Kontrolünde Tüm LED'lerin Aynı Anda Yanması",
+      "scenario": "Bir öğrenci 8. uygulamada MIT App Inventor ile mobil uygulama tasarlayıp Arduino UNO + HC-05 devresini kurmuştur. Telefon Bluetooth ile 'Bağlandı' mesajını vermekte; ancak kullanıcı uygulamadan yalnızca Mutfak Lambası Aç ('1') butonuna bastığında devredeki tüm odaların LED'leri aynı anda yanıp sönmektedir. Öğrencinin loop() bloğunda `if (GelenVeri = '1') { digitalWrite(MutfakLed, HIGH); }` şeklinde yazdığı görülmüştür.",
+      "question": "Bu yazılım hatasının nedeni ve doğru düzeltme yöntemi nedir?",
+      "options": [
+        "HC-05 şifresi 1234 yerine 0000 yapılmalıdır.",
+        "C/Arduino dilinde `=` atama operatörüdür ve her if koşulunu doğru yapar; karşılaştırma için `==` operatörü kullanılmalı ve 10'dan büyük komutlar için tek karakterlik ('A', 'B' gibi) değerler seçilmelidir.",
+        "Serial.begin(9600) yerine Serial.begin(50) yazılmalıdır.",
+        "App Inventor'da BluetoothClient yerine sadece Label kullanılmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "`if (GelenVeri = '1')` ifadesi karşılaştırma değil atama yapar ve sıfırdan farklı olduğu için her zaman TRUE döner; tüm `if` blokları sırayla çalışır. Doğrusu `==` ile karşılaştırma yapmak ve `char` tipi için tek karakterlik ASCII kodlar ('1'..'9', 'A'..'K') kullanmaktır."
+    }
+  ]
+}

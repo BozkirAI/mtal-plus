@@ -1,0 +1,414 @@
+{
+  "id": "12-elektrik-elektronik-yg-tesislerinde-anahtarlama-ve-otomasyon-u3",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "YG Tesislerinde Anahtarlama ve Otomasyon",
+  "subjectSlug": "yg-tesislerinde-anahtarlama-ve-otomasyon",
+  "branches": [
+    "yuksek-gerilim-sistemleri",
+    "elektrik-tesisatlari-ve-dagitim"
+  ],
+  "unitNumber": 3,
+  "title": "YG Tesislerinde DC Kaynaklar ve Kullanım Yerleri",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Yg Tesislerinde Anahtarlama Ve Otomasyon 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/YG TESİSLERİNDE ANAHTARLAMA VE OTOMASYON_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "115-145",
+    "chapter": "3. Öğrenme Birimi: YG Tesislerinde DC Kaynaklar ve Kullanım Yerleri"
+  },
+  "summaryCards": [
+    {
+      "heading": "YG Tesislerinde DC Güç Kaynakları ve Doğrultucular (Redresörler)",
+      "coreIdea": "Koruma röleleri, kesici-ayırıcı kumanda bobinleri, sinyalizasyon ve haberleşme sistemlerinin AC şebeke kesintisinde bile kesintisiz çalışması için redresör ve akü gruplarından oluşan DC kaynaklar kullanılır.",
+      "detailedExplanation": "Yüksek gerilim tesislerinde şebeke enerjisi kesildiğinde bile koruma rölelerinin kesiciyi açabilmesi, ışıklı/sesli uyarıların çalışması ve SCADA haberleşmesinin sürmesi gerekir. Enerji depolanabildiği için bu kritik devrelerde AC yerine DC güç kaynakları (doğrultucular/redresörler ve akü grupları) kullanılır. Çift yönlü AC gerilimi tek yönlü DC gerilime dönüştüren redresörler ideal çalışma şartlarında sabit akım, otomatik potansiyel ve sabit çıkış gerilimi sağlamalıdır. YG tesislerinde doğrultucular yığın (doğrultucu yığını) şeklinde kullanılır ve malzemesine göre silikon ve selenyum olarak ikiye ayrılır. Silikon doğrultucular verimliliği yüksek, uzun ömürlü ve değiştirilmesi kolaydır; selenyum doğrultucular voltaj dalgalanmalarına dayanıklı olsa da zamanla ve ısıyla verim kaybeder. Önleyici bakımlarda muhafaza topraklaması, soğutma, bağlantı sıkılığı kontrol edilir; AC giriş ile DC çıkış akım/gerilim ölçümleri düzenli kaydedilir.",
+      "bulletPoints": [
+        "DC kaynakların başlıca kullanım alanları: koruma röleleri, kesici açma-kapama, sinyalizasyon, haberleşme ve acil aydınlatma.",
+        "İdeal doğrultucu özellikleri: sabit akım, otomatik potansiyel ve sabit voltaj.",
+        "Silikon doğrultucular yüksek verimli ve uzun ömürlüdür; selenyum doğrultucular ısıya karşı verim kaybeder.",
+        "Bakımda ana giriş AC, trafo kademe ve DC çıkış değerleri periyodik olarak kayıt altına alınır."
+      ],
+      "examTip": "Neden YG koruma devrelerinde AC yerine DC gerilim kullanıldığını açıklarken 'şebeke kesintisinde akülerle depolanabilir ve kesintisiz enerji sağlar' yanıtını mutlaka verin.",
+      "commonMistakes": [
+        "Redresöre bakım yaparken AC şebeke kesim noktasını kilitleyip etiketlemeden çalışmak.",
+        "Arızalı köprü doğrultucuda diyotları devrede enerjiliyken ohmmetre ile ölçmeye çalışmak."
+      ],
+      "realWorldExample": "Bir 154 kV trafo merkezinde şebeke gerilimi sıfıra düştüğünde, 110 V DC akü-redresör grubu koruma rölelerini ve kesici açma bobinlerini beslemeye devam eder.",
+      "textDiagram": "AC Şebeke -> [Alçaltıcı Trafo] -> [Köprü Doğrultucu (Redresör)] --+--> 110V/24V DC Yükler (Röle, Bobin)\n                                                                  |\n                                                           [Seri Akü Grubu] (Tampon / Yedek)"
+    },
+    {
+      "heading": "Doğrultucu Bakımı, Güvenlik Önlemleri ve Arıza Tespiti",
+      "coreIdea": "Redresör bakımı öncesi AC besleme kilitlenip etiketlenmeli, dış metal gövdede gerilim testi yapılmalı ve transformatör/diyot sağlamlık kontrolleri enerjisiz ortamda gerçekleştirilmelidir.",
+      "detailedExplanation": "Redresörlerde yüksek gerilim ve kondansatör enerjisi bulunduğundan montaj ve bakım yalnızca yetkili personel tarafından yapılır. Bakım öncesi AC giriş bağlantısı kesilir, kesim noktası kilitlenerek etiketlenir (LOTO) ve sağlamlığı doğrulanmış gerilim dedektörü ile pano gövdesinde gerilim olmadığı kontrol edilir. İlk devreye almada çıkış gerilimi minimum kademeye ayarlanır, anot uçları DC pozitif (+), katot uçları DC negatif (-) terminallere bağlanır. Ani arızalarda metal takılar çıkarılmalı, mümkünse tek elle çalışılmalı ve muhafazaya elin tersiyle dokunulmalıdır. Yaygın arızalarda köprü doğrultucu diyotları ohmmetre ile tek tek ölçülür; bir yönde düşük direnç, ters yönde yüksek direnç (sonsuz) göstermelidir. Transformatör arızasında ise sargılar yalıtılarak ohmmetre ile ölçülür: sekonder sargı direnci 1 Ω'dan küçük, primer sargı direnci 1–10 Ω aralığında olmalıdır; bu sınırların aşılması sargı arızasını gösterir.",
+      "bulletPoints": [
+        "Bakımda AC giriş kesilir, kilitlenir/etiketlenir ve gerilim dedektörüyle test yapılır.",
+        "İlk enerji vermede redresör en düşük çıkış gerilimi kademesinde çalıştırılır.",
+        "Sağlam transformatörde sekonder direnci < 1 Ω, primer direnci 1–10 Ω aralığındadır.",
+        "İstenen DC çıkış gerilimi ölçülüyorsa sorun genellikle redresörde değil topraklanmış yük devresindedir."
+      ],
+      "examTip": "Trafo sargı sağlamlık testinde primer için 1–10 Ω, sekonder için < 1 Ω referans değerlerini sınav soruları için not alın.",
+      "commonMistakes": [
+        "Redresörün anot/katot uçlarını ters bağlamak veya soğutma havalandırmasını kapatacak biçimde monte etmek.",
+        "Üç fazlı redresörlerde sekonder kademelerini fazlara eşit ayarlamamak."
+      ],
+      "realWorldExample": "DC çıkış gerilimi vermeyen bir köprü redresörde teknisyen önce AC giriş sigortasını, ardından trafoyu ve köprü diyotlarını ohmmetre ile kontrol ederek açık devre diyotu tespit eder.",
+      "textDiagram": "Arıza Arama Akışı:\nAC Giriş Var mı? --(Hayır)--> Şalter/Sigorta Kontrolü\n     |(Evet)\nTrafo Sekonder AC Var mı? --(Hayır)--> Primer (1-10 Ω) / Sekonder (<1 Ω) Testi\n     |(Evet)\nKöprü Diyotlar Sağlam mı? --(Hayır)--> Diyot Ölçümü & Değişim"
+    },
+    {
+      "heading": "YG Tesislerinde Aküler, Yoğunluk Ölçümü (Bomemetre) ve Seri Bağlantı",
+      "coreIdea": "Aküler redresör ile paralel (tampon) çalışarak kesinti anında DC beslemeyi sürdürür; seri bağlantıyla istenen sistem gerilimine (24 V, 48 V, 110 V) ulaşılır ve bakımlı akülerde yoğunluk bomemetre ile ölçülür.",
+      "detailedExplanation": "YG tesislerinde akü grupları özel havalandırmalı akü odalarına yerleştirilir. Bakımlı (kurşun-asitli) akülerde elektrolit yoğunluğu bomemetre adı verilen cam şamandıralı ölçü aletiyle ölçülür; tam şarjlı bir aküde yoğunluk yaklaşık 1,260–1,280 g/cm³ seviyesindedir. Eksilen sıvı durumunda aküye yalnızca saf su ilave edilir (dökülme yoksa asit eklenmez). Akü değişimi veya bakımı sırasında kıvılcım ve asit sıçramasına karşı önlük, iş gözlüğü, maske ve eldiven kullanılmalı, akü odası iyi havalandırılmalıdır. Sistemde ihtiyaç duyulan yüksek DC gerilimleri (örneğin 24 V, 48 V, 110 V) elde etmek için aynı gerilim ve aynı kapasitedeki (Ah) aküler seri bağlanır: birinci akünün artı (+) kutbu ikinci akünün eksi (-) kutbuna bağlanırken toplam gerilim artar, amper-saat kapasitesi sabit kalır. Farklı kapasitede aküler kesinlikle seri bağlanmamalıdır. Akü kutup başlarında oksitlenme olmamalı ve bağlantılar ark oluşmayacak şekilde sıkı tutulmalıdır.",
+      "bulletPoints": [
+        "Bomemetre akü elektrolit yoğunluğunu ölçmek için kullanılır.",
+        "Normal kullanımda buharlaşan su yerine yalnızca saf su eklenir; asit ilavesi sadece dökülme/yoğunluk kaybında yapılır.",
+        "Seri bağlantıda gerilimler toplanır (12 V + 12 V = 24 V), kapasite (Ah) değişmez.",
+        "Aynı kapasiteye sahip olmayan aküler kesinlikle seri bağlanmamalıdır."
+      ],
+      "examTip": "Seri akü bağlantısında 'gerilim artar, kapasite sabit kalır' ve 'eksilen elektrolite sadece saf su eklenir' kurallarını mutlaka hatırlayın.",
+      "commonMistakes": [
+        "Akü su seviyesi azaldığında saf su yerine doğrudan sülfürik asit dökmek.",
+        "Farklı Ah değerindeki eski ve yeni aküleri aynı seri gruba bağlamak."
+      ],
+      "realWorldExample": "Bir trafo merkezinde 110 V DC bara oluşturmak için 55 adet 2 V'luk stasyoner akü hücresi seri bağlanarak akü odasında raflara dizilir.",
+      "textDiagram": "Seri Akü Bağlantısı (24 V):\n(-) [12 V Akü 1] (+) -----> (-) [12 V Akü 2] (+)\n |                                             |\n<------------------- 24 V DC ------------------>"
+    },
+    {
+      "heading": "Ayırıcı ve Kesici Kumandasında Kullanılan Doğru Akım (DC) Motorları",
+      "coreIdea": "Şalt sahalarındaki kesici yaylarını kurmak ve motorlu ayırıcı kontaklarını açıp kapatmak için yüksek kalkış momentli ve kolay devir/yön kontrollü DC motorlar kullanılır.",
+      "detailedExplanation": "YG şalt sahalarında ve modüler hücrelerde kesici açma-kapama yaylarının kurulması ile motorlu ayırıcıların hareket ettirilmesi genellikle DC motorlarla sağlanır. Bu motorlar şebeke kesintisinde dahi akü grubundan beslenebildiği için işletme güvenliği sağlar. DC motorlar uyartım sargısının endüviye bağlanma şekline göre seri, şönt, kompund ve serbest uyartımlı olarak sınıflandırılır. Seri uyartımlı motorlar çok yüksek kalkış momenti (tork) ürettiği için ağır mekanik yay kurma ve ayırıcı mekanizmalarında avantajlıdır; ancak yüksüz çalıştırılmamalıdır. Şönt motorlar ise yük değişimlerinde devir sayısını sabit tutar. Bir DC motorun dönüş yönünü değiştirmek için ya sadece endüvi (armatür) uçlarının ya da sadece uyartım (endüktör) sargı uçlarının polaritesi ters çevrilir; her ikisi birden ters çevrilirse motor aynı yönde dönmeye devam eder.",
+      "bulletPoints": [
+        "DC motorlar kesici yay kurma mekanizmasında ve motorlu ayırıcılarda görev yapar.",
+        "DC motor çeşitleri: seri, şönt, kompund ve serbest uyartımlı.",
+        "Dönüş yönü değiştirmek için endüvi VEYA uyartım sargısından yalnız birinin uçları yer değiştirilir.",
+        "Akü grubundan beslenebilmesi şebeke kesintisinde dahi manevra yapılabilmesini sağlar."
+      ],
+      "examTip": "'DC motorun hem endüvi hem de uyartım uçları aynı anda ters çevrilirse ne olur?' sorusuna 'Dönüş yönü değişmez, aynı yönde döner' cevabını verin.",
+      "commonMistakes": [
+        "Seri uyartımlı DC motoru mekanik yük bağlı değilken (yüksüz) çalıştırmak (aşırı devirle dağılma riski).",
+        "Dönüş yönünü değiştirmek için sadece kaynak (+) ve (-) besleme kablolarını ters bağlamanın yeterli olduğunu sanmak."
+      ],
+      "realWorldExample": "Bir 154 kV motorlu hat ayırıcısı uzaktan SCADA komutuyla kapatılırken, 110 V DC motor redüktör dişlileri aracılığıyla döner izolatörleri 90° döndürür.",
+      "textDiagram": "DC Motor Yön Değiştirme:\n  [Endüvi (+ / -)] Ters Çevir + [Uyartım Sabit]  ==> Yön DEĞİŞİR\n  [Endüvi Ters]              + [Uyartım Ters]   ==> Yön DEĞİŞMEZ"
+    },
+    {
+      "heading": "DC Motorlarda Arıza Nedenleri, Bakım ve Onarım",
+      "coreIdea": "Kömür fırça aşınması, kolektör kirlenmesi, rulman bozulması ve aşırı ısınma DC motorlarda başlıca arıza nedenleridir; düzenli temizlik ve yalıtım kontrolü gerektirir.",
+      "detailedExplanation": "Kesici ve ayırıcı mekanizmalarında görev yapan DC motorlar genellikle açık saha panoları içinde çalıştığından nem, toz, sıcaklık farkı ve mekanik titreşime maruz kalır. En sık karşılaşılan DC motor arızaları; fırçaların (kömürlerin) aşınması veya yay baskısının azalması nedeniyle kolektörde aşırı ark oluşması, kolektör lamelleri arasının kömür tozuyla dolup kısa devre yapması, rulman/yatak aşınması, sargı izolasyonunun bozulması ve mekanik sıkışma nedeniyle aşırı akım çekilmesidir. Bakım ve onarım sırasında öncelikle DC besleme enerjisi kesilir; motor gövdesi, soğutma kanalları ve kolektör yüzeyi temizlenir. Fırça boyları kontrol edilip sınırın altındaysa yenilenir, kolektör lamelleri arası temizlenerek mika çukurları açılır. Sargıların gövdeye karşı yalıtım direnci meger ile ölçülür ve mekanik redüktör yağlaması kontrol edilir.",
+      "bulletPoints": [
+        "Fırça-kolektör arkı, aşınmış kömür veya kirli kolektör yüzeyinden kaynaklanır.",
+        "Kolektör lamelleri arasındaki kömür tozu temizlenmezse kısa devre ve aşırı ısınma yapar.",
+        "Sargı yalıtım direnci meger cihazı ile ölçülerek gövde kaçağı kontrol edilir.",
+        "Bakım öncesi DC sigorta/şalter kapatılarak mekanik yay kurma tehlikesi önlenir."
+      ],
+      "examTip": "DC motor bakımında kolektör lamellerinin arasını temizlemenin ve fırça yay basıncını kontrol etmenin arkı azaltan temel işlem olduğunu vurgulayın.",
+      "commonMistakes": [
+        "Kolektör yüzeyini kalın zımpara veya metal eğe ile aşındırmak (ince cam zımpara veya kolektör taşı kullanılmalıdır).",
+        "Kesici yayı kurulu iken motor dişli grubuna el ile müdahale etmek."
+      ],
+      "realWorldExample": "Periyodik bakımda kesici yayını yavaş kuran bir DC motorun kömür fırçalarının sınırın altına düştüğü görülüp değiştirildiğinde normal kurma süresine dönülür.",
+      "textDiagram": "DC Motor Bakım Kontrol Listesi:\n1. DC Beslemeyi Kes -> 2. Fırça Boyu & Yay Baskısı -> 3. Kolektör Temizliği -> 4. Meger Yalıtım Testi -> 5. Yükte Çalışma Testi"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Redresör (Doğrultucu)",
+      "definition": "Çift yönlü alternatif akım (AC) gerilimini tek yönlü doğru akım (DC) gerilimine dönüştüren güç kaynağı devresi."
+    },
+    {
+      "term": "Doğrultucu Yığını",
+      "definition": "Yüksek gerilim tesislerinde güç ihtiyacını karşılamak üzere seri/paralel diyot elemanlarının bir araya getirilmesiyle oluşturulan doğrultucu grubu."
+    },
+    {
+      "term": "Bomemetre",
+      "definition": "Bakımlı kurşun-asitli akülerin elektrolit yoğunluğunu (özgül ağırlığını) ölçmek için kullanılan cam şamandıralı ölçü aleti."
+    },
+    {
+      "term": "Tampon Çalışma",
+      "definition": "Redresörün bir yandan DC yükleri beslerken aynı anda paralel bağlı akü grubunu sürekli şarj altında tuttuğu çalışma düzeni."
+    },
+    {
+      "term": "Endüvi (Armatür)",
+      "definition": "Doğru akım motorlarında üzerinde sargılar ve kolektör bulunan dönen rotor kısmı."
+    },
+    {
+      "term": "Kolektör",
+      "definition": "DC motor endüvisine dış devreden fırçalar aracılığıyla akım aktaran ve komütasyonu sağlayan bakır dilimli parça."
+    },
+    {
+      "term": "Seri Bağlı Akü Grubu",
+      "definition": "Birinci akünün (+) kutbunun ikincinin (-) kutbuna bağlanarak toplam gerilimin artırıldığı akü bağlantı şekli."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "İdeal bir doğrultucuda bulunması gereken üç temel parametre nedir?",
+      "back": "Sabit akım, otomatik potansiyel ve sabit çıkış voltajı.",
+      "hint": "Çıkış kararlılığını sağlayan üç özellik.",
+      "tag": "Doğrultucu"
+    },
+    {
+      "front": "Silikon ve selenyum doğrultucular arasındaki temel farklar nelerdir?",
+      "back": "Silikon doğrultucular yüksek verimli, uzun ömürlü ve kolay değiştirilebilirdir; selenyum doğrultucular voltaj dalgalanmalarına dayanıklı olsa da ısı ve zamanla verim kaybeder.",
+      "hint": "Verim ve ısı dayanımı.",
+      "tag": "Doğrultucu"
+    },
+    {
+      "front": "Sağlam bir redresör transformatöründe primer ve sekonder sargı dirençleri nasıl olmalıdır?",
+      "back": "Sekonder sargı direnci 1 Ω'dan küçük, primer sargı direnci ise 1–10 Ω aralığında olmalıdır.",
+      "hint": "Ohmmetre ile yalıtılmış ölçüm.",
+      "tag": "Arıza Tespiti"
+    },
+    {
+      "front": "Bakımlı bir aküde sıvı seviyesi eksildiğinde ne ilave edilir?",
+      "back": "Normal buharlaşma durumunda yalnızca saf su ilave edilir; asit ilavesi sadece elektrolit döküldüyse yoğunluk ayarı için yapılır.",
+      "hint": "Asit buharlaşmaz, su buharlaşır.",
+      "tag": "Akü Bakımı"
+    },
+    {
+      "front": "İki adet 12 V 100 Ah akü seri bağlanırsa toplam gerilim ve kapasite ne olur?",
+      "back": "Toplam gerilim 24 V olur, kapasite ise 100 Ah olarak sabit kalır.",
+      "hint": "Seride gerilim toplanır.",
+      "tag": "Akü Bağlantısı"
+    },
+    {
+      "front": "DC motorun dönüş yönü nasıl değiştirilir?",
+      "back": "Yalnızca endüvi (armatür) uçlarının veya yalnızca uyartım (endüktör) sargısı uçlarının bağlantı yönü ters çevrilir.",
+      "hint": "İkisi birden değişirse yön değişmez.",
+      "tag": "DC Motor"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "YG tesislerinde redresör çıkışı istenen DC gerilimi üretiyorsa, sistemdeki arıza genellikle doğrultucunun kendisinde değil topraklanmış yük devresindedir.",
+      "isTrue": true,
+      "explanation": "Redresör çıkışında doğru DC gerilim okunması redresör devresinin sağlam çalıştığını gösterir."
+    },
+    {
+      "statement": "Redresöre ilk kez enerji verilirken çıkış gerilimi doğrudan en yüksek kademeye ayarlanmalıdır.",
+      "isTrue": false,
+      "explanation": "İlk enerji vermede ve başlangıç aşamasında doğrultucu daima en düşük (minimum) çıkış gerilimi ayarında çalıştırılır."
+    },
+    {
+      "statement": "Aynı kapasitede olmayan aküler birbirine seri olarak bağlanmamalıdır.",
+      "isTrue": true,
+      "explanation": "Farklı kapasitedeki aküler seri bağlandığında zayıf akü aşırı deşarj veya aşırı şarj olarak tüm grubu bozar."
+    },
+    {
+      "statement": "DC motorun hem endüvi hem de uyartım uçları aynı anda ters çevrilirse motor ters yönde döner.",
+      "isTrue": false,
+      "explanation": "Her iki sargının polaritesi birden ters çevrildiğinde manyetik alan ve akım yönü birlikte değişeceğinden motor aynı yönde dönmeye devam eder."
+    },
+    {
+      "statement": "Bakımlı akülerin elektrolit yoğunluğu bomemetre adı verilen cihazla ölçülür.",
+      "isTrue": true,
+      "explanation": "Bomemetre akü içindeki sıvıyı çekerek şamandıra yardımıyla yoğunluğu gösterir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Çift yönlü AC gerilimi tek yönlü DC gerilime dönüştüren cihazlara doğrultucu veya ____ denir.",
+      "answer": "redresör",
+      "acceptableAnswers": [
+        "redresör",
+        "Redresör"
+      ],
+      "hint": "YG tesislerinde sık kullanılan eş anlamlısı.",
+      "explanation": "Redresör, AC'yi DC'ye çevirip aküleri şarj eden ve DC barayı besleyen cihazdır."
+    },
+    {
+      "prompt": "Doğrultucuda ____ ucundan gelen kablolar DC pozitif (+), katot ucundan gelen kablolar DC negatif (-) terminale bağlanır.",
+      "answer": "anot",
+      "acceptableAnswers": [
+        "anot",
+        "Anot"
+      ],
+      "hint": "Diyotun pozitif yön ucu.",
+      "explanation": "Doğrultma işleminde anot-katot bağlantı yönü DC çıkış polaritesini belirler."
+    },
+    {
+      "prompt": "Akü elektrolitinin özgül ağırlığını (yoğunluğunu) ölçmek için ____ kullanılır.",
+      "answer": "bomemetre",
+      "acceptableAnswers": [
+        "bomemetre",
+        "Bomemetre",
+        "hidrometre"
+      ],
+      "hint": "Cam şamandıralı akü ölçü aleti.",
+      "explanation": "Bomemetre ile akünün şarj durumu yoğunluk üzerinden belirlenir."
+    },
+    {
+      "prompt": "DC motorlarda kolektör yüzeyine temas ederek akım iletimini sağlayan parçalara ____ (kömür) denir.",
+      "answer": "fırça",
+      "acceptableAnswers": [
+        "fırça",
+        "kömür fırça",
+        "Fırça"
+      ],
+      "hint": "Aşındığında değiştirilen karbon parça.",
+      "explanation": "Fırçalar sabit gövdeden dönen kolektöre elektrik akımı aktarır."
+    },
+    {
+      "prompt": "12 V nominal gerilime sahip iki özdeş akü seri bağlandığında uçlar arasında ____ V DC gerilim ölçülür.",
+      "answer": "24",
+      "acceptableAnswers": [
+        "24",
+        "24 V"
+      ],
+      "hint": "12 + 12.",
+      "explanation": "Seri bağlantıda akü gerilimleri toplanır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Silikon Doğrultucu",
+      "right": "Yüksek verimli, uzun ömürlü ve kolay değişebilen doğrultucu yığını",
+      "hint": "Modern redresörlerde tercih edilir."
+    },
+    {
+      "left": "Selenyum Doğrultucu",
+      "right": "Voltaj dalgalanmalarına dayanıklı ancak ısıyla verimi düşen tip",
+      "hint": "Zamanla verimi azalır."
+    },
+    {
+      "left": "Bomemetre",
+      "right": "Akü elektrolit yoğunluğunu ölçen alet",
+      "hint": "Şarj durumu göstergesi."
+    },
+    {
+      "left": "Seri Akü Bağlantısı",
+      "right": "İlk akünün (-) ucu ile son akünün (+) ucu arasında toplam gerilim alma",
+      "hint": "Gerilimi yükseltir."
+    },
+    {
+      "left": "Şönt DC Motor",
+      "right": "Yük değişimlerinde devir sayısını yaklaşık sabit tutan DC motor",
+      "hint": "Paralel uyartımlı."
+    },
+    {
+      "left": "Endüvi Uçlarını Çevirme",
+      "right": "DC motorun dönüş yönünü değiştirme yöntemi",
+      "hint": "Uyartım sabit kalır."
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "YG tesislerinde koruma röleleri ve kesici açma bobinleri için neden DC güç kaynağı tercih edilir?",
+      "options": [
+        "DC gerilim daha ucuz transformatörlerle üretildiği için",
+        "Enerji depolanabildiği ve AC şebeke kesintisinde dahi kesintisiz koruma sağladığı için",
+        "DC kablolarda hiç gerilim düşümü olmadığı için",
+        "Koruma röleleri yalnızca yüksek frekansta çalıştığı için"
+      ],
+      "correctIndex": 1,
+      "explanation": "AC şebeke arıza nedeniyle kesildiğinde akülerde depolanan DC enerji koruma ve kumanda sistemlerini çalıştırmaya devam eder."
+    },
+    {
+      "question": "Redresör bakımından önce yapılması gereken ilk güvenlik adımı aşağıdakilerden hangisidir?",
+      "options": [
+        "Çıkış gerilimini maksimuma çıkarmak",
+        "AC şebeke beslemesini kesip kesim noktasını kilitlemek, etiketlemek ve gerilim dedektörüyle test etmek",
+        "Akü kutup başlarını kısa devre etmek",
+        "Transformatör yağını boşaltmak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Başka kişilerin enerjiyi açmasını önlemek için AC besleme kesilip kilitlenir/etiketlenir ve gerilimsizlik dedektörle doğrulanır."
+    },
+    {
+      "question": "Bir redresör transformatörünün sağlamlık kontrolünde primer ve sekonder sargı dirençleri sırasıyla hangi değerlerde olmalıdır?",
+      "options": [
+        "Primer 100–200 Ω, sekonder 50 Ω",
+        "Primer 1–10 Ω, sekonder 1 Ω'dan küçük",
+        "Primer 0 Ω, sekonder sonsuz",
+        "Her iki sargı da 500 Ω üzerinde"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kitapta belirtilen referans değerlere göre sekonder sargı < 1 Ω, primer sargı ise 1–10 Ω aralığında olmalıdır."
+    },
+    {
+      "question": "2 adet 12 V 60 Ah bakımlı aküyü seri bağlayan bir öğrenci, ilk akünün (-) kutbu ile son akünün (+) kutbu arasında kaç volt ölçmelidir?",
+      "options": [
+        "6 V",
+        "12 V",
+        "24 V",
+        "48 V"
+      ],
+      "correctIndex": 2,
+      "explanation": "Seri bağlantıda gerilimler toplandığı için 12 V + 12 V = 24 V ölçülür."
+    },
+    {
+      "question": "Kesici yay kurma mekanizmasındaki bir DC motorun dönüş yönünü değiştirmek isteyen teknisyen ne yapmalıdır?",
+      "options": [
+        "Yalnızca endüvi uçlarının veya yalnızca uyartım sargısı uçlarının yerini değiştirmelidir",
+        "Hem endüvi hem uyartım uçlarını birlikte ters çevirmelidir",
+        "Motorun kolektörünü sökmelidir",
+        "Seri direnç bağlamalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "İki sargıdan yalnızca birinin polaritesinin ters çevrilmesi DC motorun dönüş yönünü değiştirir."
+    },
+    {
+      "question": "DC motor kolektöründe aşırı kıvılcım (ark) oluşmasının en yaygın nedeni aşağıdakilerden hangisidir?",
+      "options": [
+        "Motorun aküden beslenmesi",
+        "Fırçaların aşınmış olması veya kolektör yüzeyinin/aralarının kirlenmiş olması",
+        "Motor devrinin sabit kalması",
+        "Uyartım sargısının paralel bağlanması"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aşınmış fırçalar, yetersiz yay baskısı ve lameller arası kömür tozu birikimi kolektörde ark oluşturur."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "İki adet 12 V aküyü seri bağlayarak 24 V elde etme uygulamasının adımlarını sıraya koyunuz.",
+      "items": [
+        "İş önlüğü, eldiven, gözlük ve maske gibi KKD'leri giymek",
+        "Akülerin gerilim ve kapasitelerini ölçerek özdeş olduklarını doğrulamak",
+        "Birinci akünün (+) kutbunu ikinci akünün (-) kutbuna ark oluşmayacak şekilde sıkıca bağlamak",
+        "İlk akünün (-) ucu ile son akünün (+) ucu arasındaki toplam gerilimi 24 V olarak ölçmek"
+      ],
+      "explanation": "Önce KKD ve özdeşlik kontrolü yapılır, ardından seri köprü kurulup toplam gerilim ölçülür."
+    },
+    {
+      "prompt": "Redresörde önleyici bakım ve devreye alma adımlarını sıraya koyunuz.",
+      "items": [
+        "AC şebeke beslemesini kesmek, kilitleyip etiketlemek ve gövdeyi gerilim dedektörüyle test etmek",
+        "Gevşek terminalleri sıkmak, toz ve kiri temizlemek, topraklamayı kontrol etmek",
+        "Çıkış gerilim ayarını en düşük (minimum) seviyeye getirmek",
+        "Enerji verip giriş AC ve çıkış DC değerlerini ölçerek kaydetmek"
+      ],
+      "explanation": "Güvenli izolasyon sonrası mekanik temizlik/sıkma yapılır ve devreye alma daima minimum gerilim ayarında gerçekleştirilir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Akü Odasında Düşük Elektrolit Seviyesi",
+      "scenario": "Bir trafo merkezinin akü odasında yapılan haftalık kontrolde 110 V akü grubundaki 4 hücrenin sıvı seviyesinin minimum çizgisinin altına düştüğü görülür. Bomemetre ile yapılan ölçümde elektrolit yoğunluğunun normalin biraz üzerinde olduğu tespit edilir.",
+      "question": "Teknisyen eksilen sıvıyı tamamlamak için ne yapmalıdır?",
+      "options": [
+        "Hücrelere doğrudan sülfürik asit eklemelidir",
+        "Hücrelere yalnızca saf su ilave ederek seviyeyi tamamlamalı ve şarj sonrası yoğunluğu tekrar ölçmelidir",
+        "Musluk suyu doldurarak kapağı kapatmalıdır",
+        "Aküleri hemen paralel bağlayıp kısa devre etmelidir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Zamanla buharlaşan sudur; bu nedenle yoğunluk artmış görünür. Yalnızca saf su eklenmelidir, musluk suyu mineralleri plakaları bozar."
+    },
+    {
+      "title": "DC Çıkış Gerilimi Vermeyen Köprü Doğrultucu",
+      "scenario": "Atölye testinde bir köprü tip redresörün AC girişinde 230 V bulunduğu hâlde DC çıkışında 0 V okunmaktadır. Teknisyen enerjiyi kesip trafoyu yalıttığında primer sargıyı 5 Ω, sekonder sargıyı 0,4 Ω ölçer.",
+      "question": "Bu ölçümlere göre arıza büyük ihtimalle nerededir?",
+      "options": [
+        "Transformatörün primer sargısı kopuktur",
+        "Transformatörün sekonder sargısı yanmıştır",
+        "Transformatör değerleri normaldir; köprü doğrultucu diyotları veya çıkış sigortası/bağlantıları kontrol edilmelidir",
+        "Şebeke gerilimi DC'ye dönüşmüştür"
+      ],
+      "correctIndex": 2,
+      "explanation": "Primer 1–10 Ω ve sekonder < 1 Ω aralığında olduğu için trafo sağlamdır; sorun köprü diyotlarında veya DC çıkış hattındadır."
+    }
+  ]
+}

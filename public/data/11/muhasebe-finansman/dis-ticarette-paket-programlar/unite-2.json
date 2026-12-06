@@ -1,0 +1,235 @@
+{
+  "id": "11-muhasebe-finansman-dis-ticarette-paket-programlar-u2",
+  "grade": 11,
+  "field": "muhasebe-finansman",
+  "fieldName": "Muhasebe ve Finansman",
+  "subject": "Dış Ticarette Paket Programlar",
+  "subjectSlug": "dis-ticarette-paket-programlar",
+  "branches": ["dis-ticaret-ofis-hizmetleri"],
+  "unitNumber": 2,
+  "title": "Gümrük İşlemleri ve Beyannameler",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Dış Ticarette Paket Programlar 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/DIŞ TİCARETTE PAKET PROGRAMLAR 11 (Muhasebe ve Finansman).pdf",
+    "pages": "42-153",
+    "chapter": "2. Öğrenme Birimi: Gümrük İşlemleri ve Beyannameler"
+  },
+  "summaryCards": [
+    {
+      "heading": "Dosya Tanımlama ve İhracat Beyannamesi Düzenleme",
+      "coreIdea": "Paket programda her dış ticaret operasyonu için bir dosya numarası açılır; ihracat beyannamesinde gönderici, alıcı, teslim şekli (Incoterms), kalem/GTİP, birlik onayı ve dolaşım belgeleri (A.TR, EUR.1) düzenlenir.",
+      "detailedExplanation": "Beyanname düzenleme süreci öncelikle 'Dosya Tanımlama' ile başlar; her ithalat veya ihracat işlemine benzersiz bir dosya referans numarası verilir. İhracat Beyannamesi oluşturulurken ana ekranda ihracatçı, yurt dışı alıcı, rejim kodu (ör. 1000 kesin ihracat), çıkış gümrüğü, teslim şekli (FOB, EXW, CIF vb.), ödeme şekli (peşin, akreditifli, mal mukabili) ve taşıma aracı bilgileri girilir. Ardından 'Kalem Bilgileri' sekmesinde her ürün için 12 haneli GTİP, menşe ülke, kap adedi, brüt/net ağırlık ve fatura bedeli tanımlanır. İhracat beyannamelerinde ek form menüsünden 'A.TR' (AB Sanayi Ürünleri), 'EUR.1' (STA ülkeleri) veya 'Menşe Şahadetnamesi' gibi dolaşım belgeleri üretilir; son olarak İhracatçı Birliği onayı ve E-İmza ile BİLGE'ye tescil gönderilir.",
+      "bulletPoints": [
+        "1000 rejim kodu kesin ihracatı; 4000 rejim kodu kesin ithalatı (serbest dolaşıma giriş) ifade eder.",
+        "Kalem sekmesinde GTİP, menşe, brüt/net kilogram ve istatistiki kıymet yer alır.",
+        "İhracat beyannamesine ek olarak A.TR, EUR.1 ve Menşe Şahadetnamesi programdan hazırlanır.",
+        "Tescil öncesi 'Beyanname Kontrol' butonuyla eksik alan ve tutarsızlıklar taranır."
+      ],
+      "examTip": "İhracatta dolaşım belgeleri (AB için A.TR, STA ülkeleri için EUR.1) ve beyanname kalemindeki brüt-net kg ile GTİP zorunluluğu sıkça sorulur.",
+      "commonMistakes": [
+        "Brüt ağırlığı net ağırlıktan küçük girmek (brüt ağırlık ambalaj dâhil olduğu için daima net ağırlıktan büyük veya eşit olmalıdır).",
+        "A.TR belgesini tüm dünya ülkeleri için düzenlemek (A.TR yalnızca AB ile Gümrük Birliği kapsamındaki sanayi ürünleri içindir)."
+      ],
+      "realWorldExample": "FOB İzmir teslim şekliyle Almanya'ya tekstil ihraç eden firma, paket programda ihracat beyannamesini oluşturup ek form menüsünden A.TR Dolaşım Belgesi'ni de aynı verilerden otomatik yazdırır.",
+      "textDiagram": "İHRACAT BEYANNAMESİ AKIŞI\n  [Dosya Aç] -> [Genel Bilgiler (Alıcı, Incoterms, Ödeme)] -> [Kalemler (GTİP, Net/Brüt kg, Bedel)]\n        -> [Ek Formlar: A.TR / EUR.1] -> [Birlik Onayı & Tescil]"
+    },
+    {
+      "heading": "İthalat Beyannamesi, CIF Hesaplama ve Vergi Matrahı",
+      "coreIdea": "İthalat beyannamesinde gümrük vergisinin matrahı CIF kıymettir (Mal Bedeli + Navlun + Sigorta); program navlun ve sigortayı kalemlere ağırlık/bedel oranında dağıtarak vergileri otomatik hesaplar.",
+      "detailedExplanation": "İthalat Beyannamesi düzenlenirken rejim türüne göre (ör. 4000 kesin ithalat, 5100 Dâhilde İşleme) seçim yapılır. İthalatta vergi hesaplamasının temeli 'CIF (Cost, Insurance, Freight)' kıymetidir. Eğer fatura EXW veya FOB gibi teslim şekilleriyle kesilmişse, yurt dışı taşıma bedeli (navlun) ve sigorta bedeli programa ayrı girilir. Paket program bu navlun, sigorta ve varsa yurt dışı/yurt içi giderleri birden fazla kalem varsa kalemlere orantılı olarak dağıtır ve her kalemin gümrük kıymetini bulur. Ardından GTİP oranına göre Gümrük Vergisi, İlave Gümrük Vergisi, ÖTV ve son olarak (Mal Bedeli + Navlun + Sigorta + Gümrük Vergisi + Diğer Vergiler toplamı üzerinden) KDV matrahını ve KDV tutarını otomatik hesaplar.",
+      "bulletPoints": [
+        "CIF Kıymet = FOB Mal Bedeli + Navlun (Taşıma) + Sigorta.",
+        "Gümrük Vergisi matrahı eşyanın CIF gümrük kıymetidir.",
+        "İthalatta KDV matrahı: CIF Kıymet + Gümrük Vergisi + Diğer Mali Yükler + Yurt İçi Giderler toplamıdır.",
+        "Fatura zaten CIF kesilmişse ayrıca navlun/sigorta eklenmez, faturadaki tutarlar ayrıştırılır."
+      ],
+      "examTip": "CIF = Mal Bedeli + Navlun + Sigorta formülü ve İthalat KDV matrahına Gümrük Vergisi'nin de dâhil edildiği kuralı hem teorik hem hesaplama sorularında mutlaka çıkar.",
+      "commonMistakes": [
+        "KDV'yi yalnızca mal bedeli üzerinden hesaplamak (ithalatta KDV, gümrük vergisi dâhil tüm yüklerin toplamı üzerinden alınır).",
+        "CIF faturanın üzerine ikinci kez navlun ve sigorta eklemek."
+      ],
+      "realWorldExample": "FOB bedeli 20.000 $, navlunu 1.500 $, sigortası 500 $ olan ithalatta paket program CIF gümrük kıymetini 22.000 $ olarak hesaplar ve vergileri buna göre çıkarır.",
+      "textDiagram": "İTHALAT VERGİ HESAPLAMA\n  [FOB Mal Bedeli] + [Navlun] + [Sigorta] = [CIF (Gümrük Kıymeti)]\n        |\n        +--> Gümrük Vergisi = CIF x GV%\n        +--> KDV Matrahı    = CIF + Gümrük Vergisi + Diğer Vergiler ---> KDV"
+    },
+    {
+      "heading": "Antrepo, Transit, Özet Beyan ve NCTS İşlemleri",
+      "coreIdea": "Antrepo beyannamesi vergisiz depolama için, Özet Beyan giriş öncesi ön bildirim için, NCTS ise Avrupa/Ortak Transit kapsamındaki transit beyannamelerinin elektronik takibi için kullanılır.",
+      "detailedExplanation": "Paket program yalnızca kesin ithalat ve ihracat değil, özel rejim beyannamelerini de yönetir: 1) Antrepo Beyannamesi (7100 rejimi): Eşyanın vergi ödenmeksizin gümrüklü antrepoya alınması için düzenlenir; kalem bilgilerinin ardından antrepo kodu ve teminat bilgileri girilerek tescil edilir. 2) Özet Beyan: Eşya Türkiye Gümrük Bölgesi'ne girmeden önce taşıyıcı/acente tarafından (deniz, hava, kara sürelerine uyularak) verilen ön bildirimdir; postadan gelen kişisel eşya gibi bazı istisnalarda özet beyan aranmaz. 3) Transit Beyannamesi ve NCTS (Yeni Bilgisayarlı Transit Sistemi): Ortak Transit Sözleşmesi'ne taraf ülkeler (AB, EFTA, Türkiye vb.) arasında gümrük gözetimindeki eşyanın sınır kapılarında yeniden beyan vermeden tek elektronik transit beyannamesiyle (T1/T2) taşınmasını sağlayan sistemdir. Programda NCTS listesi, transit beyanı ve teminat parametreleri buradan yönetilir.",
+      "bulletPoints": [
+        "Antrepo beyannamesi ile eşya vergi ödenmeden süresiz/kontrollü şekilde antrepoda bekletilir.",
+        "Özet beyan, eşya gümrüğe gelmeden önce verilen taşıma bildirimidir.",
+        "NCTS (Yeni Bilgisayarlı Transit Sistemi), Ortak Transit Rejimi kapsamında sınır geçişlerini hızlandırır.",
+        "NCTS sisteminde teminat kontrolü ve hareket-varış gümrükleri elektronik olarak eşleştirilir."
+      ],
+      "examTip": "NCTS'nin açılımı 'Yeni Bilgisayarlı Transit Sistemi' (New Computerised Transit System) olup Ortak Transit Rejimi'nde kullanıldığını ve Özet Beyan'ın eşya gelmeden önce verildiğini unutmayın.",
+      "commonMistakes": [
+        "NCTS'yi yalnızca yurt içi kargo takip programı sanmak (uluslararası ortak transit beyan sistemidir).",
+        "Antrepo beyannamesiyle eşyanın doğrudan serbest dolaşıma girdiğini sanmak."
+      ],
+      "realWorldExample": "İstanbul'dan çıkan bir tırın Bulgaristan ve Avusturya üzerinden Almanya'ya kadar tek bir elektronik transit beyannamesiyle (T1) geçmesi NCTS sistemiyle yapılır.",
+      "textDiagram": "DİĞER BEYANNAMELER\n  |-- Özet Beyan     ---> Varış öncesi ön bildirim\n  |-- Antrepo (7100) ---> Vergisiz depolama beyanı\n  +-- NCTS Transit   ---> Ortak Transit Rejimi (T1/T2 elektronik takip)"
+    },
+    {
+      "heading": "Beyanname Kontrol ve Raporlama Araçları",
+      "coreIdea": "Paket programlardaki beyanname raporları, kalem raporları, sayı raporları ve grafik raporlar yönetime dış ticaret hacmini, vergi yükünü ve operasyon performansını analiz etme imkânı sunar.",
+      "detailedExplanation": "Beyanname tescil edilmeden önce paket programın 'Beyanname Kontrol' modülü çalıştırılarak eksik GTİP, hatalı döviz kodu, uyumsuz ağırlık veya eksik belge uyarıları giderilir. İşlemler tamamlandıktan sonra 'Beyanname Raporları' menüsünden çeşitli yönetim raporları alınır: 'Beyanname Raporları' (tarih, rejim, gümrük ve firma bazlı genel liste), 'Beyanname Kalem Raporları' (GTİP ve ürün bazlı miktar/tutar analizi), 'Beyanname Sayı Raporu' (aylık veya yıllık işlem adedi) ve 'Beyanname Grafik Raporu' (ülke, rejim veya döviz dağılımının görsel analizi). Bu raporlar hem muhasebe kayıtlarının kontrolü hem de üst yönetime sunulan dış ticaret strateji analizleri için kullanılır.",
+      "bulletPoints": [
+        "Beyanname Kontrol işlemi tescil öncesi olası BİLGE ret hatalarını önler.",
+        "Kalem Raporları hangi üründen (GTİP) ne kadar ithalat/ihracat yapıldığını gösterir.",
+        "Sayı ve Grafik Raporları aylık performans ve ülke dağılımını görselleştirir.",
+        "Raporlar Excel veya PDF formatında dışa aktarılabilir."
+      ],
+      "examTip": "Rapor türleri (Beyanname Raporu, Kalem Raporu, Sayı Raporu, Grafik Raporu) ve tescil öncesi kontrol işlevi sınavlarda sorulmaktadır.",
+      "commonMistakes": [
+        "Beyanname kontrolünü çalıştırmadan doğrudan tescil tuşuna basmak."
+      ],
+      "realWorldExample": "Yıl sonunda dış ticaret müdürü, paket programdan 'Beyanname Kalem ve Grafik Raporu' alarak en çok ihracat yapılan 5 ülkeyi ve GTİP grubunu yönetim kuruluna sunar.",
+      "textDiagram": "RAPORLAMA: [Genel Beyanname Listesi] + [Kalem (GTİP) Raporu] + [Sayı Raporu] + [Grafik Analizi]"
+    }
+  ],
+  "glossaryTerms": [
+    { "term": "CIF (Cost, Insurance, Freight)", "definition": "Mal bedeli, sigorta ve navlun toplamından oluşan teslim şekli ve ithalatta gümrük vergisi matrahı." },
+    { "term": "NCTS", "definition": "Yeni Bilgisayarlı Transit Sistemi; Ortak Transit Rejimi kapsamındaki transit beyanlarının elektronik ortamda yürütüldüğü sistem." },
+    { "term": "A.TR Dolaşım Belgesi", "definition": "Türkiye ile Avrupa Birliği arasındaki Gümrük Birliği kapsamında serbest dolaşımdaki sanayi ürünlerinin vergisiz dolaşımını sağlayan belge." },
+    { "term": "EUR.1 Dolaşım Sertifikası", "definition": "Türkiye'nin Serbest Ticaret Anlaşması (STA) imzaladığı ülkelere yapılan ihracatta tercihli tarife indirimi sağlayan menşe ispat belgesi." },
+    { "term": "Antrepo Beyannamesi", "definition": "Eşyanın gümrük vergileri ödenmeden gümrüklü antrepoya konulması için düzenlenen beyanname." }
+  ],
+  "flashcards": [
+    { "front": "İthalatta gümrük kıymeti olan CIF nasıl hesaplanır?", "back": "CIF = Mal Bedeli (FOB) + Navlun (Taşıma) + Sigorta.", "hint": "Cost + Insurance + Freight.", "tag": "Hesaplama" },
+    { "front": "AB ülkelerine sanayi ürünü ihracatında ve STA ülkelerine ihracatta hangi dolaşım belgeleri düzenlenir?", "back": "AB ülkelerine A.TR Dolaşım Belgesi; Serbest Ticaret Anlaşması (STA) ülkelerine EUR.1 Dolaşım Sertifikası.", "hint": "A.TR vs. EUR.1.", "tag": "Belgeler" },
+    { "front": "NCTS kısaltmasının açılımı nedir ve hangi rejimde kullanılır?", "back": "Yeni Bilgisayarlı Transit Sistemi (New Computerised Transit System); Ortak Transit Rejimi'nde kullanılır.", "hint": "Uluslararası transit.", "tag": "Transit" },
+    { "front": "İthalatta KDV matrahına gümrük vergisi dâhil edilir mi?", "back": "Evet; İthalatta KDV matrahı CIF Kıymet + Gümrük Vergisi + Diğer Mali Yükler toplamından oluşur.", "hint": "Verginin vergisi dâhildir.", "tag": "Vergi" },
+    { "front": "Beyanname kaleminde brüt ağırlık ile net ağırlık arasındaki kural nedir?", "back": "Ambalaj dâhil olduğu için brüt ağırlık daima net ağırlıktan büyük veya eşit olmalıdır.", "hint": "Net <= Brüt.", "tag": "Kontrol" }
+  ],
+  "trueFalse": [
+    { "statement": "İthalatta gümrük vergisi hesaplanırken esas alınan CIF kıymet, mal bedeli, navlun ve sigortanın toplamıdır.", "isTrue": true, "explanation": "CIF (Cost, Insurance, Freight) ithalatta gümrük kıymetinin temelidir." },
+    { "statement": "A.TR Dolaşım Belgesi, Serbest Ticaret Anlaşması yapılan tüm uzak doğu ülkelerine yapılan ihracatta kullanılır.", "isTrue": false, "explanation": "A.TR yalnızca Türkiye-AB Gümrük Birliği kapsamındaki sanayi ürünleri için düzenlenir." },
+    { "statement": "NCTS sistemi, Ortak Transit Rejimi kapsamında eşyanın sınır kapılarında tek elektronik transit beyanıyla taşınmasını sağlar.", "isTrue": true, "explanation": "NCTS sınır geçişlerini elektronik olarak hızlandıran transit sistemidir." },
+    { "statement": "İthalat beyannamesinde KDV matrahı hesaplanırken Gümrük Vergisi tutarı dikkate alınmaz.", "isTrue": false, "explanation": "İthalatta KDV matrahına CIF kıymetin yanında Gümrük Vergisi ve diğer ithalat vergileri de eklenir." },
+    { "statement": "Paket programdaki 'Beyanname Kontrol' aracı tescil öncesinde eksik veya çelişkili verileri tespit etmeye yarar.", "isTrue": true, "explanation": "Tescil öncesi kontrol gümrük sisteminden ret gelmesini önler." }
+  ],
+  "fillBlanks": [
+    { "prompt": "İthalatta gümrük vergisinin hesaplandığı CIF kıymeti; Mal Bedeli + ____ + Sigorta toplamından oluşur.", "answer": "Navlun", "acceptableAnswers": ["navlun", "taşıma"], "hint": "Uluslararası taşıma ücreti.", "explanation": "Navlun, uluslararası taşıma bedelidir." },
+    { "prompt": "Ortak Transit Rejimi kapsamında elektronik transit beyanlarının yönetildiği sistemin kısa adı ____'dir.", "answer": "NCTS", "acceptableAnswers": ["ncts"], "hint": "Yeni Bilgisayarlı Transit Sistemi.", "explanation": "NCTS uluslararası transit işlemlerini dijitalleştirir." },
+    { "prompt": "Türkiye'den Avrupa Birliği ülkelerine gönderilen sanayi ürünlerinde gümrük vergisi muafiyeti için ____ Dolaşım Belgesi düzenlenir.", "answer": "A.TR", "acceptableAnswers": ["ATR", "atr", "a.tr"], "hint": "AB Gümrük Birliği belgesi.", "explanation": "A.TR belgesi AB ile Gümrük Birliği kapsamında kullanılır." },
+    { "prompt": "Eşyanın gümrük vergisi ödenmeksizin gümrüklü depoya alınması için ____ beyannamesi düzenlenir.", "answer": "antrepo", "acceptableAnswers": ["Antrepo"], "hint": "7100 rejimi.", "explanation": "Antrepo beyannamesi vergisiz depolama sağlar." },
+    { "prompt": "İthalat beyannamesi kaleminde ambalajlı ağırlığı ifade eden ____ ağırlık, net ağırlıktan küçük olamaz.", "answer": "brüt", "acceptableAnswers": ["Brüt"], "hint": "Net'in karşıtı.", "explanation": "Brüt ağırlık ürün + ambalaj ağırlığıdır." }
+  ],
+  "matchingPairs": [
+    { "left": "CIF Kıymet", "right": "Mal Bedeli + Navlun + Sigorta", "hint": "İthalat vergi matrahı." },
+    { "left": "A.TR Belgesi", "right": "AB ülkelerine sanayi ürünü dolaşım belgesi", "hint": "Gümrük Birliği." },
+    { "left": "EUR.1 Sertifikası", "right": "STA ülkelerine tercihli menşe belgesi", "hint": "İndirimli tarife." },
+    { "left": "NCTS", "right": "Yeni Bilgisayarlı Transit Sistemi", "hint": "Ortak transit." },
+    { "left": "Özet Beyan", "right": "Eşya gümrüğe gelmeden önce verilen taşıma bildirimi", "hint": "Ön bildirim." }
+  ],
+  "quickCheck": [
+    {
+      "question": "FOB mal bedeli 10.000 $, navlunu 1.000 $ ve sigortası 200 $ olan bir ithalat işleminde paket programın hesaplayacağı CIF gümrük kıymeti kaç dolardır?",
+      "options": [
+        "10.000 $",
+        "11.000 $",
+        "11.200 $",
+        "9.200 $"
+      ],
+      "correctIndex": 2,
+      "explanation": "CIF = Mal Bedeli (10.000) + Navlun (1.000) + Sigorta (200) = 11.200 $."
+    },
+    {
+      "question": "İthalat beyannamesinde KDV matrahı aşağıdakilerden hangilerinin toplamından oluşur?",
+      "options": [
+        "Sadece FOB mal bedeli",
+        "CIF Kıymet + Gümrük Vergisi + Diğer Vergi/Fonlar ve Yurt İçi Giderler",
+        "Sadece navlun bedeli",
+        "Sadece sigorta bedeli"
+      ],
+      "correctIndex": 1,
+      "explanation": "İthalatta KDV, gümrük kıymeti ve ithalatta ödenen diğer tüm vergi/giderlerin toplamı üzerinden hesaplanır."
+    },
+    {
+      "question": "Türkiye'den AB üyesi İtalya'ya sanayi ürünü ihraç eden bir firma paket programın ek form menüsünden hangi belgeyi düzenlemelidir?",
+      "options": [
+        "A.TR Dolaşım Belgesi",
+        "Antrepo Beyannamesi",
+        "Özet Beyan",
+        "NCTS İptal Formu"
+      ],
+      "correctIndex": 0,
+      "explanation": "AB ile Gümrük Birliği kapsamındaki sanayi ürünlerinde A.TR belgesi düzenlenir."
+    },
+    {
+      "question": "Ortak Transit Rejimi kapsamında sınır kapılarından tek elektronik beyanla geçiş yapılmasını sağlayan sistem hangisidir?",
+      "options": [
+        "NCTS",
+        "KDV",
+        "CIF",
+        "FOB"
+      ],
+      "correctIndex": 0,
+      "explanation": "NCTS (Yeni Bilgisayarlı Transit Sistemi) uluslararası transit işlemlerini yönetir."
+    },
+    {
+      "question": "Paket programda bir ihracat beyannamesi kalemine net ağırlık 500 kg, brüt ağırlık 450 kg girilirse sistem nasıl tepki verir?",
+      "options": [
+        "Brüt ağırlık net ağırlıktan küçük olamayacağı için hata/uyarı verir",
+        "Otomatik olarak onaylar",
+        "Vergiyi sıfırlar",
+        "Döviz kurunu değiştirir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ambalajlı ağırlık (brüt), ürünün saf ağırlığından (net) küçük olamaz."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Paket programda yeni bir ithalat beyannamesi düzenleme adımlarını doğru sıraya diziniz.",
+      "items": [
+        "1. Dosya tanımlama yapıp rejim türünü (ör. 4000 kesin ithalat) seçme",
+        "2. Gönderici, alıcı, teslim şekli (FOB/CIF) ve navlun-sigorta bilgilerini girme",
+        "3. Kalem bilgilerine GTİP, menşe, ağırlık ve tutarları girip vergi hesaplatma",
+        "4. Beyanname kontrolünü çalıştırıp E-İmza ile BİLGE'ye tescil etme"
+      ],
+      "explanation": "Dosya açma -> genel bilgiler/navlun -> kalem ve vergi hesabı -> kontrol ve tescil sırası izlenir."
+    },
+    {
+      "prompt": "İhracat beyannamesi sonrası raporlama ve arşivleme sürecini sıralayınız.",
+      "items": [
+        "1. İhracat beyannamesinin E-Birlik onayı ve BİLGE tescilinin tamamlanması",
+        "2. Ek form menüsünden A.TR veya EUR.1 belgesinin yazdırılması",
+        "3. Fiilî ihracat (kapanma) bilgisinin programa işlenmesi",
+        "4. Beyanname ve Kalem Raporları alınarak dijital arşive kaydedilmesi"
+      ],
+      "explanation": "Tescil -> dolaşım belgesi -> kapanma -> raporlama ve arşivleme sırası izlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "FOB Faturada Navlun Girişi Unutulursa",
+      "scenario": "Bir dış ticaret uzmanı, FOB 30.000 $ bedelli ithalat faturasını paket programa girerken 2.500 $ tutarındaki deniz navlununu ve 300 $ sigortayı sisteme girmeyi unutmuştur.",
+      "question": "Bu hata ithalat beyannamesinde nasıl bir sonuca yol açar?",
+      "options": [
+        "CIF gümrük kıymeti 2.800 $ eksik hesaplanır ve gümrük vergisi ile KDV eksik beyan edilmiş olur",
+        "İhracatçıya fazla para ödenir",
+        "Brüt ağırlık artar",
+        "Hiçbir şey değişmez"
+      ],
+      "correctIndex": 0,
+      "explanation": "FOB teslimde navlun ve sigorta alıcıya aittir ve CIF gümrük kıymetine mutlaka eklenmelidir."
+    },
+    {
+      "title": "Çok Kalemli Faturada Navlun Dağıtımı",
+      "scenario": "Tek bir konteyner içinde 3 farklı GTİP koduna sahip ürün ithal edilmiştir ve konteyner için toplam 3.000 $ navlun faturası kesilmiştir.",
+      "question": "Paket program bu 3.000 $ navlunu 3 farklı beyanname kalemine nasıl dağıtır?",
+      "options": [
+        "Kalemlerin FOB bedellerine veya ağırlıklarına göre orantılı olarak otomatik dağıtır",
+        "Tamamını sadece 1. kaleme yazar",
+        "Navlunu tamamen siler",
+        "Eşit olmayan rastgele sayılar üretir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Paket programlar toplam navlun ve sigortayı kalemlerin kıymet veya ağırlık oranlarına göre otomatik paylaştırır."
+    }
+  ]
+}

@@ -1,0 +1,439 @@
+{
+  "id": "9-elektrik-elektronik-temel-elektrik-elektronik-u6",
+  "grade": 9,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Temel Elektrik-Elektronik",
+  "subjectSlug": "temel-elektrik-elektronik",
+  "unitNumber": 6,
+  "title": "Elektronik Devrelerde Temel Ölçümler",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Temel Elektrik-Elektronik 9",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TEMEL ELEKTRİK-ELEKTRONİK_9 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "196-223",
+    "chapter": "6. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Breadboardun Yapısı ve Güvenli Devre Kurma Kuralları",
+      "coreIdea": "Breadboard, lehimleme yapmadan elektronik devrelerin kurulup test edilmesini sağlayan delikli deney tahtasıdır; kenar enerji hatları yatay, orta eleman bağlantı sütunları dikey olarak iletkendir ve orta kanal iki bloğu birbirinden yalıtır.",
+      "detailedExplanation": "Elektronik devre tasarımlarını kalıcı baskı devreye (PCB) geçirmeden önce hızlı, düzenli ve lehimsiz test edebilmek için breadboard (deney tahtası) kullanılır. Breadboard, içinde yaylı metal kontak şeritleri bulunan çok delikli plastik bir gövdeden oluşur. Üzerinde iki temel bağlantı bölgesi vardır: (1) Enerji (besleme) hatları: Genellikle üst ve alt kenarlarda (+ kırmızı, - mavi) bulunur ve delikleri YATAY doğrultuda birbirine bağlıdır; bir noktadan verilen besleme tüm yatay hat boyunca taşınır. (2) Eleman bağlantı blokları: Ortadaki yalıtkan kanalın üstünde ve altında yer alır; her sütundaki (genellikle 5'li) delikler DİKEY doğrultuda birbirine bağlıdır.\n\nOrta kanal, iki bloğu elektriksel olarak ayırdığı için entegre devreler (DIP kılıf) ve çok bacaklı elemanlar karşılıklı ayakları kısa devre olmayacak şekilde bu orta kanalın iki yanına oturacak biçimde yerleştirilir. Aynı dikey sütuna bir elemanın iki bacağını takmak o elemanı doğrudan kısa devre eder!\n\nBreadboard kullanım kuralları şunlardır: Delik çapına uygun (genellikle 0,5 mm² tek damarlı zil teli / jumper) iletken kullanılmalıdır; kalın teller içerideki yaylı kontakları genişleterek bozar. Eleman bacakları dik ve düzgün yerleştirilmeli, entegre yerleştirildikten sonra önce besleme bağlantıları yapılmalı, devreye enerji yalnızca besleme hatlarından verilmeli ve enerji verilmeden önce tüm bağlantılar kısa devreye karşı mutlaka kontrol edilmelidir.",
+      "bulletPoints": [
+        "Breadboard, lehimleme yapmadan elektronik devrelerin hızlı ve tekrar kullanılabilir biçimde kurulmasını sağlar.",
+        "Kenarlardaki enerji hatları YATAY, orta bloklardaki eleman bağlantı delikleri ise DİKEY doğrultuda iletkendir.",
+        "Orta yalıtkan kanal iki bloğu birbirinden ayırır; entegre devreler bu kanalın üzerine oturtulur.",
+        "Bir direncin veya LED'in iki bacağı aynı dikey sütuna takılırsa eleman kısa devre olur.",
+        "Enerji vermeden önce bağlantılar kontrol edilmeli ve deliklere zarar verecek aşırı kalın kablolar zorlanmamalıdır."
+      ],
+      "examTip": "Breadboard iç bağlantı yönünü asla karıştırma: Enerji rayları YATAY (—), eleman grupları DİKEY (|) bağlıdır ve orta kanal iki tarafı yalıtır!",
+      "commonMistakes": [
+        "Bir direncin iki bacağını aynı dikey 5'li delik grubuna takarak direnci kısa devre etmek.",
+        "Entegre devrenin iki yan bacaklarını orta kanal yerine aynı blok içine yerleştirip karşılıklı pinleri birbirine kısa devre etmek."
+      ],
+      "realWorldExample": "Bir öğrenci 555 zamanlayıcı entegresini breadboardun orta kanalına yerleştirir, 8 ve 1 numaralı besleme pinlerini üst-alt yatay enerji hatlarına bağlar ve direnç/kondansatörleri farklı dikey sütunlar arasına kurarak devreyi güvenle test eder.",
+      "textDiagram": "  BREADBOARD İÇ İLETKENLİK ŞEMASI\n  (+) o---o---o---o---o---o---o---o  (Yatay Enerji Hattı +)\n  (-) o---o---o---o---o---o---o---o  (Yatay Enerji Hattı -)\n      o   o   o   o   o   o   o   o  |\n      |   |   |   |   |   |   |   |  | Dikey 5'li Eleman Sütunları\n      o   o   o   o   o   o   o   o  |\n  ========= ORTA YALITKAN KANAL (Entegreler buraya oturur) =========\n      o   o   o   o   o   o   o   o  |\n      |   |   |   |   |   |   |   |  | Dikey 5'li Eleman Sütunları"
+    },
+    {
+      "heading": "Dirençlerin Görevleri ve Sınıflandırılması (Sabit, Ayarlı, Ortam Etkili)",
+      "coreIdea": "Direnç (R, Ohm Ω) elektronik devrelerde akımı sınırlar ve gerilimi böler; kullanımına göre sabit (karbon, metal film, telli), ayarlı (trimpot, potansiyometre, reosta) ve ortam etkili (LDR, NTC, PTC) olarak üçe ayrılır.",
+      "detailedExplanation": "Elektrik akımına karşı gösterilen zorluğa direnç denir; R ile gösterilir ve birimi Ohm (Ω)'dur. Bir iletkenin uçları arasına 1 V uygulandığında üzerinden 1 A akım geçiyorsa o iletkenin direnci 1 Ω'dur. Elektronik devrelerde dirençlerin iki temel görevi vardır: akımı güvenli değerle sınırlamak (ör. LED ön direnci) ve gerilimi bölmek.\n\nDirençler kullanım şekline göre üç ana gruba ayrılır:\n1) Sabit Dirençler (değeri değişmeyen): Karbon dirençler (1/6 W – 5 W, 1 Ω – 22 MΩ, genellikle %5–%20 toleranslı, renk kodlu); Metal film dirençler (seramik gövde üzerine ince metal kaplama, yüksek hassasiyetli ölçüm ve profesyonel devreler için); Telli dirençler (yalıtkan gövdeye sarılı nikel-krom direnç teli, yüksek güç ve yüksek akım/ısınma gerektiren devreler için).\n2) Ayarlı Dirençler (değeri değiştirilebilen): Trimpot (ince tornavida ile bir kez hassas ayarlanıp sabit bırakılan küçük direnç); Potansiyometre (ses açma-kapama gibi sık elle ayarlanan döner/sürgülü direnç); Reosta (yüksek akım ve güç devrelerinde kullanılan büyük hareketli sürgülü direnç).\n3) Ortam Etkili (Duyarlı) Dirençler: LDR (Foto direnç: Üzerine düşen ışık arttıkça direnci AZALIR, karanlıkta ARTAR; sokak lambaları ve ışık alarmlarında kullanılır); NTC (Negatif sıcaklık katsayılı: Sıcaklık arttıkça direnci AZALIR; sıcaklık ölçümü ve dengeleme devrelerinde); PTC (Pozitif sıcaklık katsayılı: Sıcaklık arttıkça direnci ARTAR; aşırı akım koruma ve akım sınırlama devrelerinde).",
+      "bulletPoints": [
+        "Sabit dirençler: Karbon (genel amaçlı), Metal film (yüksek hassasiyet) ve Telli direnç (yüksek güç/nikel-krom).",
+        "Ayarlı dirençler: Trimpot (tornavida ile tek ayar), Potansiyometre (sık el ayarı), Reosta (yüksek güç).",
+        "LDR: Işık arttıkça direnci azalır, karanlıkta direnci artar (otomatik aydınlatma sensörü).",
+        "NTC: Sıcaklık arttıkça direnci AZALIR (Negatif Katsayı) | PTC: Sıcaklık arttıkça direnci ARTAR (Pozitif Katsayı).",
+        "Direnç birim dönüşümleri: 1 MΩ = 1000 kΩ = 10^6 Ω; 1 kΩ = 1000 Ω."
+      ],
+      "examTip": "Baş harf ipucu: NTC (Negatif -> sıcaklık artınca direnç ters yönde AZALIR), PTC (Pozitif -> sıcaklık artınca direnç doğru yönde ARTAR), LDR (Light -> ışık artınca direnç AZALIR)!",
+      "commonMistakes": [
+        "NTC ile PTC'nin sıcaklık davranışını ters söylemek.",
+        "Trimpot ile potansiyometreyi karıştırmak (trimpot devre içi tornavidayla kalibrasyon içindir, potansiyometre kullanıcı tarafından elle sık çevrilir)."
+      ],
+      "realWorldExample": "Gece otomatik yanan sokak lambasında ortam kararınca direnci yükselen bir LDR sensörü kullanılırken, bir güç kaynağının aşırı ısınmada akımı kesmesi için sıcaklıkla direnci artan PTC elemanı yerleştirilir.",
+      "textDiagram": "  DİRENÇ SINIFLANDIRMA AĞACI\n                        DİRENÇLER (R, Ω)\n        +----------------------+----------------------+\n        |                      |                      |\n      SABİT                 AYARLI              ORTAM ETKİLİ\n  - Karbon (genel)      - Trimpot (tornavida)  - LDR (Işık ↑ -> R ↓)\n  - Metal Film (hassas) - Potansiyometre (el)  - NTC (Isı  ↑ -> R ↓)\n  - Telli (yüksek güç)  - Reosta (yüksek güç)  - PTC (Isı  ↑ -> R ↑)"
+    },
+    {
+      "heading": "Direnç Renk Kodları ve Birim Dönüşümleri (4 ve 5 Bantlı Okuma)",
+      "coreIdea": "Direnç renk kodları tolerans bandı sağda kalacak şekilde soldan sağa okunur; 0–9 sırası 'SoKaKTa SaYaMaM GiBi' tekerlemesiyle kodlanır, 4 bantta 3. bant, 5 bantta 4. bant 10'luk çarpandır.",
+      "detailedExplanation": "Karbon ve metal film dirençlerin gövdeleri küçük olduğundan direnç değeri ve toleransı renk bantlarıyla kodlanır. Okumaya başlamadan önce genellikle altın (%5), gümüş (%10) veya diğer bantlardan biraz daha ayrı duran tolerans bandı SAĞ tarafa getirilir ve bantlar soldan sağa okunur. 0'dan 9'a kadar renk sırası ders kitabındaki 'SoKaKTa SaYaMaM GiBi' tekerlemesiyle kolayca hatırlanır: Siyah=0, Kahve=1 (±%1), Kırmızı=2 (±%2), Turuncu=3, Sarı=4, Yeşil=5 (±%0,5), Mavi=6 (±%0,25), Mor=7 (±%0,1), Gri=8 (±%0,05), Beyaz=9; ayrıca toleransta Altın = ±%5, Gümüş = ±%10.\n\n4 Renkli (4 Bantlı) Dirençler: 1. bant 1. rakam, 2. bant 2. rakam, 3. bant çarpan (10^n), 4. bant toleranstır. Örnek (kitaptan): Kahve–Siyah–Kırmızı–Altın => 1, 0, ×10^2, ±%5 => 10 × 100 = 1000 Ω ±%5 = 1 kΩ ±%5. Diğer standart değerler: Kırmızı–Kırmızı–Kırmızı–Altın = 2,2 kΩ; Turuncu–Turuncu–Kırmızı–Altın = 3,3 kΩ; Sarı–Mor–Kırmızı–Altın = 4,7 kΩ; Yeşil–Mavi–Kırmızı–Altın = 5,6 kΩ.\n\n5 Renkli (5 Bantlı) Hassas Dirençler: 1., 2. ve 3. bantlar ilk üç rakamı, 4. bant çarpanı (10^n), 5. bant ise toleransı verir. Örnek (kitaptan): Turuncu–Beyaz–Siyah–Kahve–Kahve => 3, 9, 0, ×10^1, ±%1 => 390 × 10 = 3900 Ω ±%1 = 3,9 kΩ ±%1. Direnç birim dönüşümlerinde 1 kΩ = 1000 Ω, 1 MΩ = 1000 kΩ = 10^6 Ω kuralları uygulanır (ör. 330 Ω = 0,33 kΩ; 0,47 MΩ = 470 kΩ; 670 kΩ = 0,67 MΩ). Gerçek ölçümde multimetrede okunan değer, direncin ±% tolerans aralığı içinde nominal değerden hafif farklı çıkabilir.",
+      "bulletPoints": [
+        "Renk kodları (0-9): Siyah(0), Kahve(1), Kırmızı(2), Turuncu(3), Sarı(4), Yeşil(5), Mavi(6), Mor(7), Gri(8), Beyaz(9).",
+        "4 bantlı direnç: [1. Rakam][2. Rakam] × 10^(3. Bant) ± (4. Bant Tolerans).",
+        "5 bantlı direnç: [1. Rakam][2. Rakam][3. Rakam] × 10^(4. Bant) ± (5. Bant Tolerans).",
+        "Tolerans bandı (ör. Altın ±%5, Gümüş ±%10, Kahve ±%1) okuma sırasında mutlaka SAĞ tarafta tutulur.",
+        "Ölçülen gerçek değer ile renk kodu değeri arasındaki küçük fark direncin üretim toleransından kaynaklanır."
+      ],
+      "examTip": "'SoKaKTa SaYaMaM GiBi' = S(0)-Ka(1)-K(2)-T(3)-S(4)-Y(5)-M(6)-M(7)-G(8)-B(9). 4 bantta Kırmızı çarpan (10^2 = ×100) daima kΩ sınırındadır (ör. 4-7-Kırmızı = 4700 Ω = 4,7 kΩ)!",
+      "commonMistakes": [
+        "Siyah rengi 1'den başlatıp tüm renkleri 1 basamak kaydırmak (Siyah mutlaka 0'dır!).",
+        "3. bandı (4 bantlı dirençte) rakam olarak yazıp çarpanı unutmak veya direnci ters (sağdan sola) okumak."
+      ],
+      "realWorldExample": "Atölyede kutudan çıkarılan Sarı–Mor–Kırmızı–Altın direncin nominal değeri 47 × 10^2 = 4,7 kΩ ±%5 (4,465 kΩ – 4,935 kΩ aralığı) hesaplanır ve multimetreyle 4,68 kΩ okunduğunda direncin sağlam olduğu doğrulanır.",
+      "textDiagram": "  4 BANTLI: [Kahve=1] [Siyah=0] [Kırmızı=x10^2] | [Altın=±%5]  --> 10 x 100 = 1000 Ω = 1 kΩ ±%5\n  5 BANTLI: [Tur=3] [Beyaz=9] [Siyah=0] [Kahve=x10^1] | [Kahve=±%1] --> 390 x 10 = 3,9 kΩ ±%1"
+    },
+    {
+      "heading": "Ohm Kanunu ve Kirşof'un Gerilimler-Akımlar Kanunlarıyla Devre Analizi",
+      "coreIdea": "Ohm Kanunu tek elemanın U = I·R ilişkisini verir; Kirşof Gerilimler Kanunu seri devrede kaynak geriliminin direnç düşümleri toplamına (U = U1+U2), Kirşof Akımlar Kanunu ise düğüme giren akımların çıkanlara (I = I1+I2) eşit olduğunu belirtir.",
+      "detailedExplanation": "Elektrik-elektronik devre analizinin temeli Ohm ve Kirşof Kanunlarıdır. Ohm Kanunu'na göre bir elemanın uçları arasındaki gerilim, üzerinden geçen akımla direncinin çarpımına eşittir: U = I · R (I = U / R, R = U / I). Örnek: U = 40 V, R = 10 Ω ise I = 40 / 10 = 4 A; U = 60 V, I = 1,2 A ise R = 60 / 1,2 = 50 Ω = 0,05 kΩ. LED koruma ön direnci de Ohm Kanunu'ndan bulunur: R = (U_kaynak - U_LED) / I_LED. Örneğin U_LED = 2 V ve I_LED = 20 mA (0,02 A) olan kırmızı LED için 6 V pilde R = (6 - 2) / 0,02 = 200 Ω (iki adet 100 Ω direnç SERİ bağlanarak elde edilebilir), 9 V pilde R = (9 - 2) / 0,02 = 350 Ω (en yakın standart 390 Ω veya 330 Ω) gerekir.\n\nKirşof Gerilimler Kanunu (KGK): Kapalı bir seri devrede tüm dirençlerden aynı akım geçer, toplam direnç Reş = R1 + R2 + ... + Rn olur ve dirençler üzerindeki gerilim düşümlerinin toplamı kaynak gerilimine eşittir (U = U1 + U2 + ...). Kitap örneği: 12 V kaynakta seri 220 Ω, 330 Ω ve 470 Ω dirençlerin toplamı Reş = 220 + 330 + 470 = 1020 Ω = 1,02 kΩ; akım I = 12 / 1020 ≈ 0,0118 A ≈ 11,8 mA.\n\nKirşof Akımlar Kanunu (KAK): Bir düğüm noktasına giren akımların toplamı, o düğümden çıkan akımların toplamına eşittir. Paralel devrelerde tüm kolların gerilimi eşittir (U = U1 = U2), ana kol akımı kol akımlarının toplamıdır (I = I1 + I2) ve eşdeğer direnç her zaman en küçük dirençten daha küçüktür: 1/Reş = 1/R1 + 1/R2 (iki direnç için Reş = (R1·R2)/(R1+R2); iki eşit dirençte Reş = R/2). Örnekler: 8 Ω ve 24 Ω paralel -> Reş = (8·24)/(8+24) = 192/32 = 6 Ω. Karışık devrede (12 V; R1 = 470 Ω seri, R2 = 330 Ω // R3 = 670 Ω): R23 = (330·670)/(330+670) = 221,1 Ω -> Reş = 470 + 221,1 = 691,1 Ω -> I = 12 / 691,1 = 0,01736 A ≈ 17,4 mA.",
+      "bulletPoints": [
+        "Ohm Kanunu: U = I · R | LED ön direnci: R = (U_kaynak - U_LED) / I_LED.",
+        "Seri devre (KGK): Akım her elemanda aynı (I sabit), gerilimler toplanır (U = U1 + U2), Reş = R1 + R2 + R3.",
+        "Paralel devre (KAK): Gerilim her kolda aynı (U sabit), kol akımları toplanır (I = I1 + I2), Reş = (R1·R2)/(R1+R2).",
+        "Paralel bağlı iki özdeş direncin eşdeğeri bir direncin yarısıdır (ör. iki 100 Ω paralel = 50 Ω).",
+        "Karışık devreler önce paralel blokların eşdeğeri bulunup ardından seri dirençlerle toplanarak çözülür."
+      ],
+      "examTip": "Seri ve paralel ayrımını iki kelimeyle sabitle: SERİ = Akım Sabit, Gerilim Bölünür (Reş büyür) | PARALEL = Gerilim Sabit, Akım Bölünür (Reş küçülür)!",
+      "commonMistakes": [
+        "LED ön direnci hesabında mA'i Ampere çevirmeyi unutmak (20 mA = 0,02 A yazılmadan 4 / 20 = 0,2 Ω gibi yanlış sonuç bulmak).",
+        "Paralel eşdeğer direnci hesaplarken 1/Reş sonucunu ters çevirmeyi (pay-payda yer değiştirmeyi) unutmak."
+      ],
+      "realWorldExample": "Elinde yalnızca iki adet 100 Ω direnç bulunan öğrenci, 6 V pille 2 V / 20 mA kırmızı LED çalıştırmak için gereken 200 Ω direnci iki 100 Ω direnci seri bağlayarak elde eder.",
+      "textDiagram": "  KARIŞIK DEVRE ÇÖZÜM ÖRNEĞİ (U = 12 V)\n  (+)---[ R1 = 470 Ω ]---+---[ R2 = 330 Ω ]---+     1) R2 // R3 = (330*670)/(330+670) = 221,1 Ω\n                         |                    |     2) Reş = 470 + 221,1 = 691,1 Ω\n                         +---[ R3 = 670 Ω ]---+---(-) 3) I = 12 / 691,1 = 17,36 mA"
+    },
+    {
+      "heading": "Multimetre ve LCR Metre ile Direnç, Gerilim ve Akım Ölçümleri",
+      "coreIdea": "Multimetre DC/AC gerilim (paralel), akım (seri) ve enerjisiz direnç ölçümü yapar; LCR metre ise gerilim/akım ölçmez, yalnızca bobin (L), kondansatör (C) ve direnç (R) pasif elemanlarının hassas değerini ölçer.",
+      "detailedExplanation": "Elektronik atölyesinde en sık kullanılan iki çok fonksiyonlu ölçü aleti dijital multimetre ve LCR metredir. Multimetre; LCD ekran, döner kademe seçici anahtar, HOLD/mod butonları ile COM (siyah prob), VΩmA (kırmızı prob: gerilim, direnç ve düşük mA akım) ve 10A (kırmızı prob: yüksek akım) giriş terminallerinden oluşur. Modele göre iletkenlik (buzzer), diyot, kapasitans ve frekans da ölçebilir. LCR metre ise multimetreden farklı olarak kesinlikle gerilim ve akım ölçmez; yalnızca pasif devre elemanları olan bobin (endüktans L), kondansatör (kapasitans C) ve direnç (R) değerlerini yüksek hassasiyetle ölçer.\n\nMultimetre ile üç temel ölçüm kuralı hayati önem taşır:\n1) Direnç ölçümü (200 Ω – 20 MΩ kademeleri): Devrenin enerjisi MUTLAKA KESİLMELİ ve mümkünse ölçülecek direncin en az bir bacağı devreden ayrılmalıdır. Enerjili devrede direnç kademesi cihaza zarar verir ve yanlış sonuç üretir.\n2) Gerilim ölçümü (DC: 200 mV – 500 V; AC: 200 V – 750 V): Kırmızı prob VΩmA, siyah prob COM yuvasında olmalı ve multimetre ölçülecek noktalara PARALEL bağlanmalıdır. Ölçülecek değer bilinmiyorsa (ör. priz 230 V AC için 750 V AC) kademe daima EN YÜKSEK değerden başlatılıp gerekirse adım adım düşürülür.\n3) Akım ölçümü (2000 µA – 200 mA – 10 A): Multimetre devreye mutlaka SERİ bağlanır! Küçük akımlarda kırmızı prob VΩmA yuvasında (200 mA kademesi), yüksek akımlarda 10A yuvasında (10 A kademesi) olmalıdır. Akım kademesinde probları kaynağa paralel dokundurmak kısa devre yapar ve multimetre iç sigortasını patlatır. Ölçüm sonunda kademe anahtarı OFF konumuna getirilir.",
+      "bulletPoints": [
+        "Multimetre gerilim, akım ve direnç ölçer; LCR metre gerilim/akım ölçmez, sadece L (bobin), C (kondansatör) ve R (direnç) ölçer.",
+        "Direnç ölçümü YALNIZCA enerjisi kesilmiş (enerjisiz) devrede yapılır.",
+        "Gerilim ölçümünde multimetre devreye PARALEL bağlanır; bilinmeyen gerilimde en yüksek kademeden başlanır.",
+        "Akım ölçümünde multimetre devreye SERİ bağlanır; mA için VΩmA, büyük akımlar için 10A yuvası kullanılır.",
+        "Ölçüm bittikten sonra pil ömrü ve güvenlik için kademe anahtarı OFF konumuna alınır."
+      ],
+      "examTip": "Multimetre vs. LCR metre farkı ile 3 altın kuralı unutma: LCR = sadece pasif L-C-R (U ve I ölçmez)! Multimetrede: Gerilim = Paralel, Akım = Seri, Direnç = Enerjisiz!",
+      "commonMistakes": [
+        "Multimetreyi akım veya direnç kademesinde unutup doğrudan 230 V prize sokmak (cihaz sigortası atar veya cihaz yanar).",
+        "LCR metreyi voltmetre gibi enerjili bir devrenin gerilimini ölçmek için kullanmaya çalışmak."
+      ],
+      "realWorldExample": "Bir öğrenci breadboard üzerindeki seri devrenin akımını ölçmek için devrenin bir kablosunu açar, multimetreyi 200 mA DC kademesine alıp açtığı iki nokta arasına seri bağlayarak 11,8 mA akımı güvenle okur.",
+      "textDiagram": "  MULTİMETRE PROB VE BAĞLANTI ÖZETİ\n  +-------------+-------------+---------------+-------------------------+\n  | Ölçüm       | Kırmızı Prob| Bağlantı      | Kritik Kural            |\n  +-------------+-------------+---------------+-------------------------+\n  | Gerilim (V) | VΩmA        | PARALEL       | Bilinmiyorsa en üst kad.|\n  | Akım (mA)   | VΩmA        | SERİ          | Asla paralel bağlama!   |\n  | Akım (10A)  | 10A         | SERİ          | Yüksek akım (200mA üstü)|\n  | Direnç (Ω)  | VΩmA        | Paralel(Eleman)| ENERJİ KESİK OLMALI!   |\n  +-------------+-------------+---------------+-------------------------+"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Breadboard",
+      "definition": "Lehimleme yapılmadan elektronik devre elemanlarının delikli kontak bloklarına takılarak hızlıca kurulup test edilmesini sağlayan deney tahtası.",
+      "note": "Enerji hatları yatay, eleman bağlantı delikleri dikey bağlıdır."
+    },
+    {
+      "term": "Trimpot, Potansiyometre ve Reosta",
+      "definition": "Direnç değeri ayarlanabilen elemanlar: trimpot tornavidayla tek ayar, potansiyometre elle sık ayar, reosta ise yüksek güçlü ayarlı dirençtir.",
+      "note": "Ayarlı direnç grubunu oluştururlar."
+    },
+    {
+      "term": "LDR (Foto Direnç)",
+      "definition": "Üzerine düşen ışık şiddeti arttıkça direnci azalan, karanlıkta direnci artan ışığa duyarlı ortam etkili direnç.",
+      "note": "Otomatik sokak lambası ve ışık alarm devrelerinde kullanılır."
+    },
+    {
+      "term": "NTC ve PTC Termistör",
+      "definition": "Sıcaklığa duyarlı dirençler; NTC'de sıcaklık arttıkça direnç azalır (negatif), PTC'de ise sıcaklık arttıkça direnç artar (pozitif).",
+      "note": "NTC ölçümde, PTC koruma ve akım sınırlamada yaygındır."
+    },
+    {
+      "term": "Direnç Toleransı",
+      "definition": "Bir direncin gerçek ölçülen değerinin renk kodunda belirtilen nominal değerden yüzde olarak ne kadar sapabileceğini gösteren aralık.",
+      "note": "Altın ±%5, gümüş ±%10, kahverengi ±%1."
+    },
+    {
+      "term": "Ohm Kanunu",
+      "definition": "Bir elektrik devresinde gerilim (U), akım (I) ve direnç (R) arasındaki U = I · R doğrusal ilişkisini tanımlayan temel kanun.",
+      "note": "Tek bir elemanın akım, gerilim veya direncini hesaplamada kullanılır."
+    },
+    {
+      "term": "Kirşof Gerilimler Kanunu (KGK)",
+      "definition": "Kapalı bir elektrik devresinde kaynak geriliminin, seri bağlı elemanlar üzerindeki gerilim düşümlerinin toplamına eşit olduğunu belirten kanun.",
+      "note": "U = U1 + U2 + ...; seri devre analizinin temelidir."
+    },
+    {
+      "term": "Kirşof Akımlar Kanunu (KAK)",
+      "definition": "Bir devre düğüm noktasına giren akımların toplamının, o düğümden çıkan akımların toplamına eşit olduğunu belirten kanun.",
+      "note": "I = I1 + I2 + ...; paralel devre analizinin temelidir."
+    },
+    {
+      "term": "LCR Metre",
+      "definition": "Gerilim ve akım ölçmeden yalnızca pasif elektronik elemanların endüktans (L), kapasitans (C) ve direnç (R) değerlerini hassas ölçen cihaz.",
+      "note": "Bobin, kondansatör ve direnç testinde kullanılır."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Breadboard üzerinde enerji hatları ile eleman bağlantı delikleri hangi doğrultularda birbirine bağlıdır?",
+      "back": "Kenarlardaki enerji (+ / -) hatları YATAY doğrultuda, orta kanalın iki yanındaki eleman bağlantı delikleri ise DİKEY doğrultuda birbirine bağlıdır.",
+      "hint": "Enerji yatay ray, elemanlar dikey 5'li sütun.",
+      "tag": "Breadboard"
+    },
+    {
+      "front": "LDR, NTC ve PTC dirençlerinin ortam etkisi karşısındaki direnç değişimleri nasıldır?",
+      "back": "LDR: Işık artınca direnç AZALIR. NTC: Sıcaklık artınca direnç AZALIR. PTC: Sıcaklık artınca direnç ARTAR.",
+      "hint": "N = Negatif (ters), P = Pozitif (doğru), L = Light (ışık artınca düşer).",
+      "tag": "Ortam Etkili Direnç"
+    },
+    {
+      "front": "Sarı – Mor – Kırmızı – Altın renk kodlu 4 bantlı direncin değeri ve toleransı nedir?",
+      "back": "4,7 kΩ ±%5. Çözüm: Sarı(4), Mor(7), Kırmızı(×10^2 = ×100), Altın(±%5) => 47 × 100 = 4700 Ω = 4,7 kΩ ±%5.",
+      "hint": "SoKaKTa SaYaMaM GiBi: Sarı=4, Mor=7, Kırmızı=2.",
+      "tag": "Renk Kodları"
+    },
+    {
+      "front": "Turuncu – Beyaz – Siyah – Kahve – Kahve renk kodlu 5 bantlı hassas direncin değeri nedir?",
+      "back": "3,9 kΩ ±%1. Çözüm: Turuncu(3), Beyaz(9), Siyah(0), Kahve çarpan(×10^1), Kahve tolerans(±%1) => 390 × 10 = 3900 Ω = 3,9 kΩ ±%1.",
+      "hint": "5 bantta ilk 3 bant rakam, 4. bant çarpandır.",
+      "tag": "Renk Kodları"
+    },
+    {
+      "front": "6 V pil ile çalışma gerilimi 2 V, akımı 20 mA olan kırmızı bir LED'i yakmak için gereken seri ön direnç kaç Ω'dur?",
+      "back": "200 Ω. Çözüm: R = (U_kaynak - U_LED) / I_LED = (6 - 2) / 0,02 A = 4 / 0,02 = 200 Ω.",
+      "hint": "20 mA = 0,02 A dönüşümünü yap.",
+      "tag": "Ohm Kanunu"
+    },
+    {
+      "front": "8 Ω ve 24 Ω değerindeki iki direnç paralel bağlandığında eşdeğer direnç kaç Ω olur?",
+      "back": "6 Ω. Çözüm: Reş = (R1 · R2) / (R1 + R2) = (8 × 24) / (8 + 24) = 192 / 32 = 6 Ω.",
+      "hint": "Çarpımları bölü toplamları.",
+      "tag": "Paralel Devre"
+    },
+    {
+      "front": "LCR metre ile dijital multimetre arasındaki en önemli kullanım farkı nedir?",
+      "back": "Multimetre gerilim, akım ve direnç ölçer; LCR metre ise gerilim ve akım ölçmez, yalnızca bobin (L), kondansatör (C) ve direnç (R) pasif elemanlarını hassas ölçer.",
+      "hint": "LCR harfleri hangi üç pasif elemanı temsil ediyor?",
+      "tag": "Ölçü Aletleri"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Breadboard üzerindeki orta kanalın iki tarafı elektriksel olarak birbirinden bağımsızdır ve entegre devreler bu kanal üzerine yerleştirilir.",
+      "isTrue": true,
+      "explanation": "Orta kanal iki bloğu yalıtır; böylece entegrenin karşılıklı bacakları kısa devre olmadan ayrı sütunlara bağlanır."
+    },
+    {
+      "statement": "NTC direncinin üzerine etkiyen sıcaklık arttıkça direnç değeri artar.",
+      "isTrue": false,
+      "explanation": "NTC (Negatif Sıcaklık Katsayılı) dirençte sıcaklık arttıkça direnç AZALIR; sıcaklıkla direnci artan eleman PTC'dir."
+    },
+    {
+      "statement": "LCR metre ile elektrik prizindeki AC gerilim ve motorun çektiği akım doğrudan ölçülebilir.",
+      "isTrue": false,
+      "explanation": "LCR metre gerilim ve akım ölçümü yapmaz; yalnızca bobin (L), kondansatör (C) ve direnç (R) pasif elemanlarını enerjisiz olarak ölçer."
+    },
+    {
+      "statement": "Multimetre ile direnç ölçümü yapılırken devrenin enerjisi mutlaka kesilmiş olmalıdır.",
+      "isTrue": true,
+      "explanation": "Enerjili devrede direnç ölçümü hem yanlış sonuca yol açar hem de multimetrenin iç devrelerine zarar verir."
+    },
+    {
+      "statement": "Paralel bağlı iki direncin değerleri birbirine eşitse eşdeğer direnç, bir direncin yarısına eşittir.",
+      "isTrue": true,
+      "explanation": "R1 = R2 = R iken Reş = (R · R) / (R + R) = R² / 2R = R / 2 bulunur."
+    },
+    {
+      "statement": "Kirşof Gerilimler Kanunu'na göre seri bağlı bir devrede her direnç üzerindeki gerilim düşümü kaynak gerilimine eşittir.",
+      "isTrue": false,
+      "explanation": "Seri devrede kaynak gerilimi dirençler arasında bölünür; dirençler üzerindeki gerilim düşümlerinin TOPLAMI kaynak gerilimine eşittir (U = U1 + U2)."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Üzerine düşen ışık şiddeti arttıkça direnci azalan, karanlıkta direnci artan ortam etkili dirence ____ denir.",
+      "answer": "LDR",
+      "acceptableAnswers": ["LDR", "ldr", "foto direnç", "fotodirenç"],
+      "hint": "Üç harfli kısaltma (Light Dependent Resistor).",
+      "explanation": "LDR (ışığa duyarlı direnç) sokak lambalarının otomatik yakılıp söndürülmesinde sensör olarak kullanılır."
+    },
+    {
+      "prompt": "Devrede genellikle ince uçlu bir tornavida ile bir kez hassas ayarlanıp bırakılan küçük ayarlı dirence ____ denir.",
+      "answer": "trimpot",
+      "acceptableAnswers": ["trimpot", "Trimpot"],
+      "hint": "Potansiyometre elle sık çevrilir; tornavidayla kalibre edilen hangisidir?",
+      "explanation": "Trimpot düşük güçlü elektronik devrelerde hassas kalibrasyon için kullanılır."
+    },
+    {
+      "prompt": "4 bantlı bir direncin okunmasında genellikle altın veya gümüş renkte olan ____ bandı sağ tarafa getirilerek soldan sağa okuma yapılır.",
+      "answer": "tolerans",
+      "acceptableAnswers": ["tolerans", "Tolerans"],
+      "hint": "Direncin yüzde (±%) sapma payını gösteren son bant.",
+      "explanation": "4 bantlı dirençlerde 4. bant (altın ±%5, gümüş ±%10) toleransı belirtir ve sağda tutulur."
+    },
+    {
+      "prompt": "Bir devre düğüm noktasına giren akımların toplamının çıkan akımların toplamına eşit olduğunu belirten yasaya ____ Kanunu denir.",
+      "answer": "Kirşof Akımlar",
+      "acceptableAnswers": ["Kirşof Akımlar", "Kirşof'un Akımlar", "kirşof akımlar"],
+      "hint": "Paralel devrelerde kol akımlarının toplamını açıklayan Kirşof yasası.",
+      "explanation": "Kirşof Akımlar Kanunu'na göre I_toplam = I1 + I2 + ... şeklindedir."
+    },
+    {
+      "prompt": "Multimetre ile bilinmeyen bir gerilim değeri ölçülürken kademe anahtarı cihazı korumak için önce ____ gerilim kademesine ayarlanır.",
+      "answer": "en yüksek",
+      "acceptableAnswers": ["en yüksek", "En yüksek", "maksimum"],
+      "hint": "Önce büyük aralıktan başlanıp adım adım aşağı inilir.",
+      "explanation": "Bilinmeyen gerilimde en yüksek kademeden başlamak ölçme sınırının aşılıp cihaza zarar verilmesini önler."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Telli Direnç (Nikel-Krom)",
+      "right": "Yüksek güç ve yüksek akım geçen devrelerde kullanılan sabit direnç",
+      "hint": "Isınmaya dayanıklı yüksek wattlı direnç"
+    },
+    {
+      "left": "Potansiyometre",
+      "right": "Üzerindeki kolla elle sık sık direnç ayarı yapılan eleman",
+      "hint": "Ses kontrol düğmesi gibi"
+    },
+    {
+      "left": "PTC Direnç",
+      "right": "Sıcaklık arttıkça direnci artan koruma ve akım sınırlama elemanı",
+      "hint": "Pozitif sıcaklık katsayılı"
+    },
+    {
+      "left": "Kahve – Siyah – Kırmızı – Altın",
+      "right": "1 kΩ ±%5 değerindeki 4 bantlı sabit direnç",
+      "hint": "10 × 10^2 = 1000 Ω"
+    },
+    {
+      "left": "Kirşof Gerilimler Kanunu (KGK)",
+      "right": "Seri devrede gerilim düşümleri toplamının kaynak gerilimine eşitliği",
+      "hint": "U = U1 + U2 + U3"
+    },
+    {
+      "left": "LCR Metre",
+      "right": "Yalnızca bobin (L), kondansatör (C) ve direnç (R) ölçen pasif test cihazı",
+      "hint": "Gerilim ve akım ölçmez"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdakilerden hangisi sıcaklığı arttıkça direnci AZALAN ortam etkili direnç türüdür?",
+      "options": [
+        "PTC",
+        "NTC",
+        "LDR",
+        "Trimpot"
+      ],
+      "correctIndex": 1,
+      "explanation": "NTC (Negatif Sıcaklık Katsayılı) dirençte sıcaklık arttıkça direnç azalır; PTC'de artar, LDR ise ışığa duyarlıdır."
+    },
+    {
+      "question": "Yeşil – Mavi – Kırmızı – Altın renk kodlarına sahip 4 bantlı bir direncin nominal değeri ve toleransı nedir?",
+      "options": [
+        "560 Ω ±%5",
+        "5,6 kΩ ±%5",
+        "56 kΩ ±%10",
+        "6,5 kΩ ±%5"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yeşil=5, Mavi=6, Kırmızı=10^2 (×100), Altın=±%5 => 56 × 100 = 5600 Ω = 5,6 kΩ ±%5."
+    },
+    {
+      "question": "60 V gerilim uygulanan bir elektrik devresinden 1,2 A akım geçmektedir. Ohm Kanunu'na göre devrenin direnci kaç kΩ'dur?",
+      "options": [
+        "0,05 kΩ",
+        "0,50 kΩ",
+        "5,00 kΩ",
+        "50,0 kΩ"
+      ],
+      "correctIndex": 0,
+      "explanation": "R = U / I = 60 / 1,2 = 50 Ω. Birim dönüşümü: 50 Ω = 50 × 10^-3 = 0,05 kΩ."
+    },
+    {
+      "question": "12 V DC kaynağa seri bağlı R1 = 220 Ω, R2 = 330 Ω ve R3 = 470 Ω dirençlerinden oluşan devrenin eşdeğer direnci ve yaklaşık akımı nedir?",
+      "options": [
+        "Reş = 1,02 kΩ, I ≈ 11,8 mA",
+        "Reş = 102 Ω, I ≈ 118 mA",
+        "Reş = 550 Ω, I ≈ 21,8 mA",
+        "Reş = 1,02 kΩ, I ≈ 1,18 A"
+      ],
+      "correctIndex": 0,
+      "explanation": "Seri devrede Reş = 220 + 330 + 470 = 1020 Ω = 1,02 kΩ. Akım I = 12 / 1020 = 0,01176 A ≈ 11,8 mA."
+    },
+    {
+      "question": "9 V kaynağa paralel bağlı R1 = 470 Ω ve R2 = 1 kΩ (1000 Ω) dirençlerinin yaklaşık eşdeğer direnci ve toplam akımı hangisidir?",
+      "options": [
+        "Reş = 1470 Ω, I ≈ 6,1 mA",
+        "Reş ≈ 320 Ω, I ≈ 28 mA",
+        "Reş = 735 Ω, I ≈ 12,2 mA",
+        "Reş ≈ 235 Ω, I ≈ 38 mA"
+      ],
+      "correctIndex": 1,
+      "explanation": "Paralel devrede Reş = (470 × 1000) / (470 + 1000) = 470000 / 1470 ≈ 319,7 Ω ≈ 320 Ω. Toplam akım I = 9 / 320 ≈ 0,028 A = 28 mA."
+    },
+    {
+      "question": "9 V kare pil ile 2 V, 20 mA özellikli bir kırmızı LED'i güvenli yakmak için Ohm Kanunu'na göre hesaplanan seri ön direnç değeri kaç Ω'dur?",
+      "options": [
+        "100 Ω",
+        "200 Ω",
+        "350 Ω",
+        "450 Ω"
+      ],
+      "correctIndex": 2,
+      "explanation": "R = (U_kaynak - U_LED) / I_LED = (9 - 2) / 0,02 A = 7 / 0,02 = 350 Ω bulunur (uygulamada en yakın standart 390 Ω veya 330 Ω seçilir)."
+    },
+    {
+      "question": "Dijital multimetre ile bir devrenin 150 mA seviyesindeki DC akımını ölçmek için problar ve bağlantı şekli nasıl olmalıdır?",
+      "options": [
+        "Kırmızı prob VΩmA yuvasında, 200 mA kademesinde ve devreye SERİ",
+        "Kırmızı prob VΩmA yuvasında, 200 mA kademesinde ve devreye PARALEL",
+        "Kırmızı prob 10A yuvasında, 200 Ω kademesinde ve enerjisiz",
+        "Kırmızı prob COM yuvasında, 20 V kademesinde ve paralel"
+      ],
+      "correctIndex": 0,
+      "explanation": "150 mA < 200 mA olduğundan kırmızı prob VΩmA yuvasına, siyah prob COM yuvasına takılır, 200 mA DC kademesi seçilir ve multimetre devreye seri bağlanır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bilinmeyen bir DC gerilim kaynağını dijital multimetre ile güvenli ölçme adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Siyah probu COM girişine, kırmızı probu VΩmA girişine tak.",
+        "Döner kademe anahtarını en yüksek DC gerilim kademesine (ör. 500 V DC) getir.",
+        "Probları ölçülecek gerilim kaynağının veya elemanın iki ucuna paralel temas ettir.",
+        "Ölçülen değer küçükse daha hassas okuma için kademeyi adım adım uygun alt kademeye (ör. 20 V) düşür.",
+        "Değeri ekrandan okuyup kaydettikten sonra probları ayır ve kademe anahtarını OFF konumuna getir."
+      ],
+      "explanation": "Doğru prob yuvası -> en yüksek kademeden başlama -> paralel bağlantı -> uygun kademeye inme -> OFF kapatma sırası cihazı korur."
+    },
+    {
+      "prompt": "Karışık bağlı bir direnç devresinde (R1 seri; R2 ile R3 paralel) toplam akımı teorik olarak hesaplama adımlarını sıraya diziniz.",
+      "items": [
+        "Tüm dirençlerin renk kodlarını okuyarak R1, R2 ve R3 değerlerini aynı birime (Ω) çevir.",
+        "Paralel bağlı R2 ve R3 dirençlerinin eşdeğerini R23 = (R2 · R3) / (R2 + R3) formülüyle hesapla.",
+        "Bulunan R23 değerini seri bağlı R1 ile toplayarak devrenin toplam eşdeğer direncini (Reş = R1 + R23) bul.",
+        "Ohm Kanunu'ndan I = U / Reş formülünü uygulayarak ana kol akımını hesapla.",
+        "Sonucu enerjisiz eşdeğer direnç ve enerjili seri akım ölçümleriyle multimetre üzerinden doğrula."
+      ],
+      "explanation": "Karışık devreler daima en içteki paralel gruptan başlanarak sadeleştirilir ve sonunda Ohm Kanunu ile ana kol akımı bulunur."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Breadboard Ölçümünde Üçlü Multimetre Hatası",
+      "scenario": "Bir öğrenci breadboard üzerinde 12 V kaynaklı seri-paralel direnç devresi kurmuş; ardından (1) devre enerjiliyken direnç ölçümü yapmaya çalışmış, (2) akım ölçmek için multimetreyi mA kademesinde direncin iki ucuna paralel dokundurmuş ve (3) breadboard bağlantılarını kontrol etmeden doğrudan enerji vermiştir.",
+      "question": "Bu hataların doğuracağı sonuçlar ve her ölçüm için doğru yöntem aşağıdakilerden hangisidir?",
+      "options": [
+        "Yalnızca ekranda eksi işareti çıkar; cihaza hiçbir zarar gelmez",
+        "Enerjili direnç ölçümü hatalı sonuç verir ve cihazı bozabilir; paralel akım ölçümü kısa devre yaparak multimetrenin iç sigortasını yakar. Doğrusu: direnç enerjisiz, gerilim paralel, akım ise devre açılarak seri ölçülmelidir",
+        "Akım ölçümü paralel, gerilim ölçümü ise seri yapılmalıdır",
+        "Breadboard enerji verilmeden önce kontrol edilmese de sigorta her zaman elemanları kurtarır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Multimetre akım kademesinde çok düşük iç dirence sahiptir; paralel bağlandığında aşırı akım çekerek sigortasını patlatır. Direnç daima enerjisiz devrede, gerilim paralel ve akım seri ölçülmelidir."
+    },
+    {
+      "title": "Multimetre ile Priz Ölçümü Yapmak İsteyen Yeni Öğrenci",
+      "scenario": "Elektroniğe yeni başlayan Halil, satın aldığı dijital multimetre ile tüm büyüklükleri ölçebileceğini düşünerek kademe anahtarını kontrol etmeden (cihaz 20 V DC kademesinde bırakılmışken) probları doğrudan 230 V AC duvar prizine sokmak üzeredir.",
+      "question": "Halil'in yapacağı bu işlemde hangi iki kritik kademe hatası vardır ve priz gerilimini güvenle ölçmek için ne yapmalıdır?",
+      "options": [
+        "20 V DC kademesi priz için uygundur; sadece kırmızı prob 10A yuvasına alınmalıdır",
+        "Hem akım türü yanlıştır (DC yerine AC seçilmelidir) hem de 20 V ölçme sınırı 230 V'tan çok küçüktür; kırmızı prob VΩmA yuvasında iken kademe 750 V (veya 600 V) AC konumuna getirilmelidir",
+        "Priz ölçümü için LCR metre kullanılmalı ve direnç kademesine alınmalıdır",
+        "Ölçüm yapmadan önce prizdeki iki delik problarla kısa devre edilmelidir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Şebeke prizi 230 V AC'dir. Ölçme sınırı ölçülecek değerden büyük olmalı (600 V veya 750 V) ve mutlaka AC gerilim (V~) kademesi seçilmelidir; aksi hâlde cihaz arızalanır ve güvenlik riski doğar."
+    }
+  ]
+}

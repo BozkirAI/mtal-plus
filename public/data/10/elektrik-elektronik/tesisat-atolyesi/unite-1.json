@@ -1,0 +1,484 @@
+{
+  "id": "10-elektrik-elektronik-tesisat-atolyesi-u1",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Tesisat Atölyesi",
+  "subjectSlug": "tesisat-atolyesi",
+  "unitNumber": 1,
+  "title": "Topraklama ve Paratoner Tesisatları",
+  "sourceBook": {
+    "title": "Tesisat Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TESİSAT ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "15-46",
+    "chapter": "1. Öğrenme Birimi"
+  },
+  "estimatedMinutes": 40,
+  "summaryCards": [
+    {
+      "id": "sc-1",
+      "heading": "Topraklamanın Tanımı, Tehlikeli Gerilim ve Topraklama Çeşitleri",
+      "coreIdea": "Elektrik Tesislerinde Topraklamalar Yönetmeliği'ne (ETTY) göre topraklama, iletken bölümlerin bir topraklama tesisi üzerinden toprağa bağlanmasıdır ve canlıları 50 V üzerindeki tehlikeli dokunma gerilimlerinden korur.",
+      "detailedExplanation": "Elektrik Tesislerinde Topraklamalar Yönetmeliği'ne (ETTY) göre etkin değeri 1000 V ve altındaki fazlar arası gerilim alçak gerilim (AG), 1000 V üzerindeki gerilim yüksek gerilim (YG) olarak tanımlanır. Alçak gerilimde etkin değeri 50 V'un üzerindeki gerilim canlılar için tehlikeli gerilim sınırını oluşturur. Topraklama; yalıtım hatası sonucu metal gövdelerde oluşabilecek kaçak akımları en düşük dirençli yoldan toprağa akıtarak insan ve hayvanları dolaylı dokunma tehlikesine karşı korur. ETTY topraklamayı üç ana başlıkta sınıflandırır: (1) Çeşitlerine göre: ek direnç içermeyen dolaysız topraklama, ohmik/endüktif/kapasitif direnç eklenen dolaylı topraklama ve parafudr/eklatör bağlanan açık topraklama. (2) Amaçlarına göre: işletme akım devresinde bulunmayan metal gövdelerin topraklandığı koruma topraklaması; tesisin normal çalışması için nötr/yıldız noktasının topraklandığı işletme topraklaması (dirençsiz veya dirençli); iletişim ve cihaz işlevini sağlayan fonksiyon topraklaması; her iki görevi tek iletkende birleştiren fonksiyon ve koruma topraklaması; bilgi işlem sistemleri için düşük gürültülü topraklama; raylı sistem topraklaması ve yıldırıma karşı topraklama. (3) Şekline göre: her cihazın kendi elektroduna bağlandığı münferit (tekil), iletkenlerin tek noktada toplandığı yıldız, birden fazla topraklama iletkeninin birleştirildiği çoklu ve ağ biçimli yüzeysel topraklama. Örneğin bir cihazda 10 Ω topraklama direnci üzerinden 3 A hata akımı akarsa temas gerilimi U_T = I × R_E = 3 × 10 = 30 V < 50 V olup güvenli bölgede kalır; direnç 25 Ω olursa U_T = 75 V > 50 V tehlikeli sınıra geçer.",
+      "bulletPoints": [
+        "Alçak gerilim ≤ 1000 V, yüksek gerilim > 1000 V; AG'de tehlikeli dokunma gerilimi sınırı 50 V üzeridir.",
+        "Çeşitlerine göre topraklama: dolaysız, dolaylı (ek dirençli) ve açık (parafudr/eklatörlü) topraklama.",
+        "Amaçlarına göre en temel iki tür: metal gövdeler için koruma topraklaması, yıldız/nötr noktası için işletme topraklamasıdır.",
+        "İletişim ve veri sistemlerinde fonksiyon topraklaması ile düşük gürültülü topraklama uygulanır.",
+        "Şekline göre münferit (tekil), yıldız, çoklu ve yüzeysel topraklama yöntemleri kullanılır."
+      ],
+      "examTip": "Sorularda 'makine metal gövdesindeki kaçak akımdan canlıları korumak' ifadesini gördüğünüzde kesinlikle 'koruma topraklaması', 'yıldız/nötr noktasının işletme amaçlı topraklanması' ifadesinde ise 'işletme topraklaması' seçeneğini işaretleyin.",
+      "commonMistakes": [
+        "Makine gövdesi topraklamasını fonksiyon topraklaması veya işletme topraklaması ile karıştırmak (metal gövdeler koruma topraklamasına girer).",
+        "Alçak gerilimde tehlikeli gerilim sınırını 220 V sanmak (yönetmeliğe göre AG'de 50 V üzeri tehlikeli gerilimdir)."
+      ],
+      "realWorldExample": "Bir çamaşır makinesinde ısıtıcı rezistans izolasyonu delindiğinde faz gerilimi metal gövdeye temas eder; koruma topraklaması ve kaçak akım rölesi sayesinde hata akımı toprağa akıp devreyi milisaniyeler içinde keserek kullanıcıyı çarpmadan korur.",
+      "textDiagram": "  +-----------------------+       +----------------------+\n  |  Trafo Yildiz Noktasi |       |  Makine Metal Govde  |\n  |  (Isletme Topraklama) |       |  (Koruma Topraklama) |\n  +-----------+-----------+       +-----------+----------+\n              |                               | (PE Yesil-Sari)\n            =====                           =====\n             ===  Toprak                     ===  Toprak\n              =                               =\n  Guvenlik Kosulu (AG): Dokunma Gerilimi U_T = I_hata x R_E <= 50 V"
+    },
+    {
+      "id": "sc-2",
+      "heading": "Bina Temel Topraklaması, Topraklayıcılar ve Yayılma Direnci",
+      "coreIdea": "Bina temel topraklaması, temel betonunun en az 5 cm içinde kapalı bir ring oluşturan en az 30×3,5 mm galvanizli çelik şerit veya Ø10 mm yuvarlak çelikle yapılarak geniş toprak teması ve eş potansiyel sağlar.",
+      "detailedExplanation": "Bina temel topraklaması, inşaat aşamasında temel demirleri üzerine kelepçelerle veya toprak üzerine mesafe tutucularla yerleştirilerek beton dökümüyle korunur. ETTY'ye göre temel topraklayıcı binanın dış duvar temellerinde kapalı bir ring (halka) şeklinde döşenmeli, taban alanı büyük yapılarda enine bağlantılarla 20×20 m'lik gözlere bölünmelidir. Kullanılacak en küçük malzeme kesiti 30×3,5 mm galvanizli çelik şerit (veya örgü şerit) ya da Ø10 mm yuvarlak çeliktir ve şerit korozyondan korunmak için en az 5 cm beton içinde kalmalıdır. Büyük binaların genleşme/hareket derzlerinden geçerken şeridin kırılmasını önlemek için dilatasyon (esnek bağlantı) elemanı kullanılır. Bina köşelerinde şeride dik olarak çakılan bakır çubuk veya galvanizli profil kazıklar derin topraklayıcı (derinlik > 1 m) olarak irtibatlandırılır; 0,5–1 m derinliktekiler ise yüzeysel şerit topraklayıcıdır. Birden fazla çubuk topraklayıcı kullanıldığında aralarındaki mesafe en az bir çubuk boyunun iki katı (≥ 2l) olmalıdır. Bir çubuk topraklayıcının yayılma direnci kesin olarak R_E = (ρ_E / (2π·l)) · ln(4l/d), yaklaşık olarak ise R_E ≈ ρ_E / l formülüyle hesaplanır (ρ_E: toprak özdirenci Ω·m, l: çubuk boyu m, d: çap m). Örneğin ρ_E = 100 Ω·m olan killi toprakta l = 2 m boyunda çubuk için yaklaşık yayılma direnci R_E ≈ 100 / 2 = 50 Ω bulunur; daha düşük direnç için paralel çubuklar ve temel ringi birlikte kullanılır. Topraklayıcıdan ana panoya çıkan iletken en az 16 mm² bakır, 35 mm² izoleli alüminyum veya 50 mm² çelik şerit seçilir (toprak üstü/kısa bağlantılarda minimum bakır kesiti yönetmelik şartlarına göre kontrol edilir). Bağlantı elemanları (iletken pabucu, çapraz/uç uca/demir şerit kelepçesi) korozyona dayanıklı ve özel aletle sökülebilir olmalıdır.",
+      "bulletPoints": [
+        "Temel topraklayıcı dış temelde kapalı ring oluşturur; büyük binalarda 20×20 m gözlere bölünür.",
+        "Minimum temel topraklayıcı: 30×3,5 mm galvanizli çelik şerit veya Ø10 mm yuvarlak çelik; en az 5 cm beton içinde kalır.",
+        "Genleşme derzlerinde kırılmayı önlemek için dilatasyon (esnek bağlantı) kullanılır.",
+        "Birden fazla derin çubuk topraklayıcı (derinlik > 1 m) arası açıklık en az 2×l olmalıdır; yaklaşık formül R_E ≈ ρ_E / l.",
+        "Temelden ana panoya çıkış: en az 16 mm² bakır, 35 mm² izoleli alüminyum veya 50 mm² çelik şerit."
+      ],
+      "examTip": "Temel topraklamada 30×3,5 mm çelik şerit, 20×20 m göz aralığı, 5 cm beton örtüsü, 2l çubuk aralığı ve yaklaşık yayılma direnci R_E = ρ_E / l değerlerini mutlaka akılda tutun.",
+      "commonMistakes": [
+        "İki çubuk topraklayıcıyı birbirine çok yakın çakmak (yayılma alanları çakıştığından eşdeğer direnç yeterince düşmez; aralık ≥ 2l olmalıdır).",
+        "Bina dilatasyon derzinden galvanizli şeridi düz ve rijit geçirmek (bina oturduğunda şerit kopar; esnek dilatasyon bağlantısı zorunludur)."
+      ],
+      "realWorldExample": "40 m × 40 m taban alanlı bir okul inşaatında temel demirlerine 30×3,5 mm galvanizli şeritle dış ring ve ortadan iki enine bağlantıyla dört adet 20×20 m göz oluşturulur, dört köşeye bakır kazıklar çakılıp bağlantı filizi eş potansiyel baraya çıkarılır.",
+      "textDiagram": "  [Kazik]========30x3,5 mm Galvanizli Serit========[Kazik]\n     |                      |                         |\n     |     20m x 20m        |       20m x 20m         |\n     |       Goz            |         Goz             |\n     +----------------------+-------------------------+\n     |                      |                         |\n  [Kazik]===================+======================[Kazik]\n                            |\n                     [Baglanti Filizi] --> Es Potansiyel Bara"
+    },
+    {
+      "id": "sc-3",
+      "heading": "Eş Potansiyel Bara ve Topraklama Kolon-Linye-Sorti Hatları",
+      "coreIdea": "Binadaki tüm topraklama iletkenleri ve metal tesisatlar eş potansiyel barada toplanır; buradan ana pano, tali pano, buat ve alıcılara standart kesitlerde yeşil-sarı koruma iletkeni çekilir.",
+      "detailedExplanation": "Bina içinde farklı metal yüzeyler (elektrik panosu, kalorifer borusu, su borusu, asansör rayı) arasında tehlikeli potansiyel farkı oluşmasını engellemek için temel topraklamasından gelen filiz ile tüm metal aksamların koruma iletkenleri tek bir eş potansiyel barada (EPB) birleştirilir. Eş potansiyel bara uygun yalıtım değerinde mesnet izolatörü üzerine sabitlenir; iletkenler kablo pabucu sıkılarak korozyona dayanıklı cıvata-somunla ve temas direncini en aza indirecek şekilde bağlanır, gerektiğinde aletle sökülebilir olur. Enerji ve topraklama dağıtım hiyerarşisinde şebekeden ana panoya gelen hat ana kolon hattı, ana panodan tali (kat) panolara giden hat kolon hattı, tali panodan buatlara giden hat linye hattı, buattan alıcı ve prizlere giden hat ise sorti hattıdır. ETTY ve Elektrik İç Tesisleri Yönetmeliği'ne göre izoleli tüm topraklama iletkenleri yeşil-sarı renkte olmalıdır. İletken kesitleri şu şekilde seçilir: temelden ana (sayaç) panoya en az 16 mm² bakır (veya 35 mm² Al / 50 mm² çelik şerit); ana panodan tali panoya giden kolon hattında en az 4 mm² bakır; tali panodan buata kadar aydınlatma ve priz linyelerinde 2,5 mm² bakır; priz sortilerinde 2,5 mm² bakır; metal aydınlatma armatürü sortilerinde 1,5 mm² bakır. Genel kural olarak linye ve sorti hatlarında topraklama iletken kesiti en az faz iletkeni kesitiyle aynı olmalıdır. Topraklama kolon hatlarında pano dışında ek yapılmaz, çekim sonrası faz/nötr ile toprak arasında izolasyon testi yapılır.",
+      "bulletPoints": [
+        "Eş potansiyel bara; temel topraklaması, panolar, kalorifer/su metal boruları, asansör ve bina demir donatısını ortak potansiyelde birleştirir.",
+        "İletkenler eş potansiyel baraya kablo pabucu, rondela ve korozyona dayanıklı cıvata-somunla sıkıca bağlanır.",
+        "Hiyerarşi: Ana kolon (şebeke–ana pano) → Kolon (ana–tali pano) → Linye (tali pano–buat) → Sorti (buat–alıcı).",
+        "Bakır topraklama kesitleri: Temel–ana pano ≥16 mm², kolon ≥4 mm², linye ve priz sortisi 2,5 mm², aydınlatma sortisi 1,5 mm².",
+        "İzoleli topraklama iletkenleri yeşil-sarı renktedir ve kolon hatlarında pano dışında ek yapılmaz."
+      ],
+      "examTip": "Kesit basamaklarını (16 mm² temel çıkışı → 4 mm² kolon → 2,5 mm² linye/priz sortisi → 1,5 mm² aydınlatma sortisi) ve kalorifer demir borularının eş potansiyel baraya bağlandığını unutmayın.",
+      "commonMistakes": [
+        "Topraklama kablosu gevşek bırakıldığında temas direncinin düşeceğini sanmak (gevşek bağlantı temas direncini artırır ve koruma işlevini bozar).",
+        "Kalorifer ve su boruları elektrik tesisatı değildir diye eş potansiyel baraya bağlamamak (farklı potansiyel oluşumu elektrik çarpmasına yol açar)."
+      ],
+      "realWorldExample": "Bir apartmanda zemin kat elektrik odasındaki mesnet izolatörlü eş potansiyel baraya temel topraklama filizi, sayaç panosu PE barası, doğal gaz/kalorifer kollektörleri ve asansör kılavuz rayları pabuçlu 6–16 mm² yeşil-sarı kablolarla bağlanır.",
+      "textDiagram": "  Temel Topraklama (16 mm2 Cu) --> [ Es Potansiyel Bara ]\n                                      |    |    |\n         +----------------------------+    |    +--> Kalorifer / Su / Asansor\n         v                                 v\n  [Ana Pano PE] --(Kolon >=4 mm2)--> [Tali Pano PE]\n                                           |\n                            +--------------+--------------+\n                            | (Linye 2,5 mm2)             | (Linye 2,5 mm2)\n                         [Priz Buati]               [Aydinlatma Buati]\n                            | (Sorti 2,5 mm2)             | (Sorti 1,5 mm2)\n                      [Toprakli Priz]               [Metal Armatur]"
+    },
+    {
+      "id": "sc-4",
+      "heading": "Dağıtım Panoları, Makine ve Cihazların Topraklanması",
+      "coreIdea": "Metal (DKB sac) dağıtım panolarının hem gövdesi hem kapağı ile metal gövdeli makine ve cihazlar pabuçlu yeşil-sarı koruma iletkeniyle topraklanır ve temas direncinin 1 Ω'u geçmediği test edilir.",
+      "detailedExplanation": "Ana ve tali dağıtım panoları çoğunlukla iletken olan DKB sacdan üretildiği için içerideki enerjili kabloların yalıtımı bozulduğunda pano gövdesine ve hareketli kapağına tehlikeli hata gerilimi geçebilir. Bu nedenle koruma iletkeni önce pano içindeki topraklama barasına pabuç ve rondelalı cıvatayla bağlanır, ardından baradan hem pano gövdesine hem de menteşeli pano kapağına esnek yeşil-sarı köprü iletken çekilir. PVC gibi yalıtkan malzemeden üretilen panolarda ise gövdeye hata akımı oluşmayacağından gövde topraklaması yapılmaz. Bağlantı noktalarındaki boya, toz, yağ ve pas mutlaka temizlenmeli; gevşeklik bırakılmamalıdır. ETTY Madde 8 gereği aynı koruma düzeniyle ortak korunan açıktaki bütün iletken bölümler ortak bir topraklayıcıya bağlanır ve Madde 10-c gereği iletken bağlantılarındaki temas direnci 1 Ω'u geçmemelidir. Bir fazlı veya üç fazlı motorların klemens kutularında faz ve nötr bağlantılarından ayrı olarak topraklama sembollü gövde vidasına pabuçlu yeşil-sarı kablo sıkılır. Prizle beslenen cihazlarda topraklama hattının sağlamlığını doğrulamak için multimetre AC voltaj kademesinde ölçüm yapılır: Faz–Nötr ≈ 230 V, Faz–Toprak ≈ 230 V okunmalı; ardından enerji kesilerek Nötr–Toprak arasında kısa devre (sıfırlama) bulunmadığı doğrulanmalıdır.",
+      "bulletPoints": [
+        "DKB sac panolarda hem pano gövdesi hem de hareketli pano kapağı topraklama barasına bağlanır; PVC panolarda gövde topraklanmaz.",
+        "Topraklama bağlantı yüzeyindeki boya, toz, yağ ve pas temizlenmezse yalıtkan tabaka oluşup topraklama gerçekleşmez.",
+        "ETTY Madde 10-c uyarınca koruma iletkeni bağlantı noktalarındaki temas direnci 1 Ω'u geçmemelidir.",
+        "Pano ve motor bağlantıları mutlaka kablo pabucu, rondela ve korozyona dayanıklı somun-cıvatayla yapılır.",
+        "Sağlam bir topraklı prizde Faz–Toprak ≈ 230 V AC ölçülür ve enerji kesildiğinde Nötr–Toprak arası kısa devre olmaz."
+      ],
+      "examTip": "Temas direnci üst sınırı (≤ 1 Ω), PVC panoların topraklanmaması, pano kapağının ayrıca topraklanması ve priz doğrulama ölçümü (Faz–Toprak ≈ 230 V, Nötr–Toprak kısa devresiz) sıkça test edilen pratik bilgilerdir.",
+      "commonMistakes": [
+        "Pano gövdesini boyalı yüzeyin üzerinden doğrudan vidalamak (elektrostatik toz boya yalıtkandır; boya kazınmadan temas sağlanmaz).",
+        "Prizde topraklama hattı yokken nötr ucunu toprak klemensine köprülemek (yasak olan sıfırlama işlemi, nötr kopmasında gövdeye 230 V verir ve kaçak akım rölesini işlevsiz bırakır)."
+      ],
+      "realWorldExample": "Bir atölyedeki 500×600 mm sac tali kuvvet panosunda montaj sonrası ölçü aletiyle PE barası–pano kapağı arasında 8 Ω okununca kapağın bağlantı noktasındaki boya zımparalanıp dişli rondelalı cıvata sıkılır ve temas direnci 0,2 Ω'a düşürülür.",
+      "textDiagram": "  +-----------------------------+\n  |     DKB Sac Dagitim Panosu  |\n  |  [PE Barasi]-----> Govde    |  Temas Direnci <= 1 Ohm\n  |       |----------> Kapak    |\n  +-------+---------------------+\n          | (Yesil-Sari PE)\n          v\n  [Toprakli Priz Kontrolu]\n    L - N  ~= 230 V AC\n    L - PE ~= 230 V AC\n    N - PE  (Enerjisiz): Kisa devre YOK"
+    },
+    {
+      "id": "sc-5",
+      "heading": "Topraklama ve Yalıtkanlık Direncinin İzolasyon Test Cihazıyla Ölçümü",
+      "coreIdea": "Topraklama direnci (E-P-C üç elektrot yöntemiyle) ve tesisat yalıtkanlık direnci, normal ohmmetrelerin pil gerilimi yetersiz kaldığı için 5000 V'a kadar düşük akımlı test gerilimi üretebilen izolasyon test cihazıyla (megger) ölçülür.",
+      "detailedExplanation": "Normal multimetrelerin ohm kademesindeki düşük pil gerilimi (1,5–9 V), hem toprağın yayılma direncini hem de kablo yalıtkanlarının megaohm düzeyindeki izolasyon direncini sağlıklı ölçmek için yetersizdir. Bu ölçümler için eskiden kol çevirmeli manyetolu, günümüzde ise dijital izolasyon test cihazları (megger) kullanılır; cihazlar düşük akımlı olmak üzere 5000 V'a kadar gerilim üretebildiğinden test butonuna basılıyken problara kesinlikle dokunulmaz. Topraklama direnci ölçümünde tesisatın enerjisi tamamen kesilir ve üç renkli prob bağlanır: 'E' (yeşil) topraklama barasına, 'P' (sarı) potansiyel elektrodu iletkenin yettiği uzaklığa çakılan kazığa, 'C' (kırmızı) yardımcı elektrodu aynı doğru üzerinde en uzak noktaya çakılan kazığa bağlanır. Önce 'Earth Voltage' (toprak gerilimi) kademesinde ölçüm yapılır; okunan gerilim 10 V'tan küçükse en büyük direnç kademesinden başlanarak 'Test' butonuna basılı tutulur, değer sabitlenince okunur (gerekirse alt kademeye inilir). Toprağın 1 m³'ünün direnci olan özgül direnç (Ω·m) nem arttıkça düşer: bataklık 5–40 Ω·m, kil/humus 20–200 Ω·m, kum 200–2500 Ω·m, çakıl 2000–3000 Ω·m, granit >50000 Ω·m'dir. Yalıtkanlık direnci (izolasyon) ölçümünde de enerji kesilir, tüm alıcılar devreden ayrılır, cihaz tesisat gerilimine uygun kademeye (örneğin 230 V tesisatta 250 V veya 500 V) alınır ve sırasıyla fazlar arası, Faz–Nötr, Faz–Toprak ve Nötr–Toprak dirençleri ölçülür. İşletme gerilimi 230 V olan bir tesisatta en az 1000 Ω/V kuralına göre yalıtkanlık direnci 230 kΩ'dan yüksek olmalıdır (230 V × 1000 Ω/V = 230 kΩ).",
+      "bulletPoints": [
+        "Topraklama ve yalıtkanlık direnci normal ohmmetre ile değil, dijital izolasyon test cihazı (megger) ile ölçülür.",
+        "Üç prob renk/harf kodu: E (yeşil – topraklama barası), P (sarı – potansiyel kazık), C (kırmızı – yardımcı kazık).",
+        "Topraklama direnci ölçülmeden önce 'Earth Voltage' kontrol edilir; 10 V'un altındaysa direnç ölçümü yapılır.",
+        "Toprak özgül direnci birimi Ω·m'dir; nem arttıkça özgül direnç düşer (bataklık 5–40 Ω·m, granit >50000 Ω·m).",
+        "Yalıtkanlık testinde enerji kesilir, alıcılar sökülür; 230 V tesisatta yalıtkanlık direnci 230 kΩ'dan yüksek olmalıdır."
+      ],
+      "examTip": "E (yeşil), P (sarı), C (kırmızı) prob eşleşmesini, toprak gerilimi sınırını (< 10 V) ve 230 V tesisat için yalıtkanlık direnci sınırını (230 kΩ'dan yüksek) mutlaka hatırlayın.",
+      "commonMistakes": [
+        "Yalıtkanlık testi yaparken lamba, motor veya elektronik cihazları prizden çekmemek (hem test gerilimi cihazlara zarar verir hem ölçüm hatalı çıkar).",
+        "Toprak gerilimi 10 V'un üzerindeyken direnç ölçümüne geçmek veya test butonuna basılıyken çıplak problara dokunmak (elektrik çarpması ve yanlış ölçüm riski)."
+      ],
+      "realWorldExample": "Okul bahçesinde yapılan topraklama ölçümünde E probu ana topraklama barasına, P ve C kazıkları aynı doğru üzerinde 10 m ve 20 m uzağa çakılır; Earth Voltage 1,2 V (< 10 V) doğrulandıktan sonra direnç kademesinde 3,8 Ω değeri okunup kaydedilir.",
+      "textDiagram": "  [Izolasyon Test Cihazi (Megger)]\n    | (E - Yesil)        | (P - Sari)          | (C - Kirmizi)\n    v                    v                     v\n  [Topraklama Barasi]---[Potansiyel Kazik]----[Yardimci Kazik]\n  =================== Ayni Dogru Uzerinde =====================\n  Kontrol 1: Earth Voltage < 10 V\n  Kontrol 2: Izolasyon (230 V tesisat) -> R_izo > 230 kOhm"
+    },
+    {
+      "id": "sc-6",
+      "heading": "Yıldırımdan Korunma (Paratoner) Sistemleri ve TS 13709 Montaj Kuralları",
+      "coreIdea": "Paratoner tesisatı, bulut ile yeryüzü arasındaki yıldırım deşarjını binanın en yüksek noktasından yakalayıp yüksek saflıkta bakır iniş iletkeniyle 10 Ω altındaki topraklayıcıya güvenle aktarır.",
+      "detailedExplanation": "Bulutlar arasındaki elektrik yükü boşalmasına şimşek, bulut ile yeryüzü arasındaki yüksek enerjili elektrik yükü akışına ise yıldırım denir. Yıldırım özellikle yüksek binalar, kuleler ve verici direkleri gibi sivri yükseltilere düşme eğilimindedir. Yıldırımdan korunma tesisatı temel olarak paratoner başlığı (yıldırım yakalama çubuğu), paratoner tabanı, iletken kelepçesi, iniş topraklama iletkeni ve topraklayıcıdan oluşur. Başlıca üç sistem uygulanır: (1) Faraday Kafesi: Bina yatay ve dikey iletkenlerle kafes hâlinde sarılıp topraklanır. (2) Franklin Çubuğu: Binanın en yüksek noktasına kaide üzerine dikilen sivri ana çubuk ve yardımcı çubuklardan oluşur. (3) Aktif Paratonerler: Erken akım yayarak yıldırımı daha geniş koruma yarıçapında yakalayıp hızla toprağa iletir; piezo elektrik kristalli Franklin France (yıldırım basıncıyla akım üretip yolu iyonize eder), elektrostatik (yağmurlu/nemli havada statik yüklenir) ve radyoaktif (özel taşıma/bertaraf şartları nedeniyle günümüzde pek tercih edilmez) olmak üzere üçe ayrılır. Aktif paratonerler TS 13709 standardına uygun kurulur: yakalama çubuğu paslanmaz çelikten en az 16 mm² kesitli ve en az 50 cm boyunda olmalı, korozyona dayanıklı 6 m boyundaki direğe sabitlenmelidir. İniş topraklama iletkeni tek damarlı, içi dolu, %99,5 saflıkta 2×30 mm² veya 2×50 mm² bakır olmalı; TV, telefon ve telsiz gibi sinyal kablolarından uzakta kroşelerle dış duvardan indirilmelidir. Paratoner topraklama direnci mutlaka 10 Ω'dan küçük olmalı ve toprak altındaki iletken ile bağlantı aparatlarının üzeri korozyona karşı zift ile kaplanmalıdır.",
+      "bulletPoints": [
+        "Yıldırım bulut–yeryüzü arasında, şimşek ise bulut–bulut arasında gerçekleşir; paratoner yıldırımdan korur.",
+        "Başlıca paratoner türleri: Faraday kafesi, Franklin çubuğu ve aktif paratonerler (piezo, elektrostatik, radyoaktif).",
+        "TS 13709'a göre paslanmaz çelik yakalama çubuğu ≥16 mm² kesit, ≥50 cm boy ve 6 m korozyona dayanıklı direk üzerinde olmalıdır.",
+        "İniş iletkeni %99,5 saflıkta tek damarlı içi dolu 2×30 mm² veya 2×50 mm² bakırdır; sinyal hatlarından uzak çekilir.",
+        "Paratoner topraklayıcı direnci 10 Ω'dan küçük olmalı ve toprak altı bağlantılar zift ile kaplanmalıdır."
+      ],
+      "examTip": "Paratoner topraklama direnci üst sınırı (< 10 Ω), standardın numarası (TS 13709), direk boyu (6 m), bakır saflığı (%99,5) ve yıldırım/şimşek ayrımı sınavların vazgeçilmez sorularıdır.",
+      "commonMistakes": [
+        "Paratoner iniş iletkenini TV, telefon veya veri kablolarıyla aynı şafttan/kanalı paylaşarak indirmek (yıldırım darbesinde endüklenen yüksek gerilim tüm iletişim cihazlarını yakar).",
+        "Paratonerin şimşekten koruduğunu söylemek (şimşek bulutlar arasındadır; paratoner yeryüzüne düşen yıldırıma karşı koruma sağlar)."
+      ],
+      "realWorldExample": "12 katlı bir hastane binasının çatı katındaki en yüksek asansör kulesine 6 m galvanizli direk üzerine TS 13709 uyumlu elektrostatik aktif paratoner monte edilir; iki adet %99,5 saflıkta 50 mm² som bakır iniş iletkeni sinyal hatlarından uzak dış cepheden indirilip ziftle korunmuş topraklayıcıya bağlanır ve ölçümde 4,2 Ω (< 10 Ω) elde edilir.",
+      "textDiagram": "            /\\\n           /||\\  Aktif Paratoner Basligi (>=50 cm, >=16 mm2)\n            ||\n            ||   Korozyona Dayanikli Direk (6 m)\n      +-----++-----+\n      | Cati / Bina|\n      |            |=== Inis Iletkeni (%99,5 Bakir, 2x30 veya 2x50 mm2)\n      |  [TV/Tel]  |    (Sinyal hatlarindan UZAK)\n      +------------+    |\n  ===================== | ===================== Toprak\n                    [Ziftli Baglanti + Topraklayici]\n                    Sart: R_paratoner < 10 Ohm"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Tehlikeli Gerilim",
+      "definition": "ETTY'ye göre alçak gerilimde etkin değeri 50 voltun üzerinde olan, yüksek gerilimde ise hata süresine bağlı olarak değişen ve canlılar için ölümcül risk oluşturan gerilim."
+    },
+    {
+      "term": "Koruma Topraklaması",
+      "definition": "İnsan ve hayvanları tehlikeli dokunma gerilimlerine karşı korumak amacıyla işletme akım devresinde bulunmayan metal gövde ve aksamların topraklanması."
+    },
+    {
+      "term": "İşletme Topraklaması",
+      "definition": "Elektrik tesislerinin ve cihazların normal işletilmesi amacıyla işletme akım devresinin bir noktasının (örneğin trafo yıldız/nötr noktasının) topraklanması."
+    },
+    {
+      "term": "Eş Potansiyel Bara",
+      "definition": "Temel topraklamasından gelen filiz ile binadaki panolar, metal borular, asansör rayları ve koruma iletkenlerinin tek merkezde birleştirilerek potansiyel farkını sıfırladığı bara."
+    },
+    {
+      "term": "Dilatasyon Bağlantısı",
+      "definition": "Geniş tabanlı binaların genleşme/hareket derzlerinde temel topraklama şeridinin kopmasını önlemek için kullanılan esnek iletken bağlantı."
+    },
+    {
+      "term": "Toprak Özgül Direnci (ρ_E)",
+      "definition": "1 m³ toprağın elektrik akımına karşı gösterdiği direnç değeri; birimi ohmmetre (Ω·m) olup toprağın cinsine ve nem oranına bağlıdır."
+    },
+    {
+      "term": "İzolasyon Test Cihazı (Megger)",
+      "definition": "Normal ohmmetrelerin yetersiz kaldığı topraklama direnci ve tesisat yalıtkanlık direnci ölçümlerini düşük akımlı yüksek gerilim (5000 V'a kadar) üreterek yapan ölçü aleti."
+    },
+    {
+      "term": "Paratoner (Yıldırımdan Korunma Tesisatı)",
+      "definition": "Bulut ile yeryüzü arasındaki yıldırım yükünü yakalayıp çevreye ve yapıya zarar vermeden toprağa ileten yakalama başlığı, iniş iletkeni ve topraklayıcı sistemi."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "fc-1",
+      "front": "ETTY'ye göre alçak gerilim (AG), yüksek gerilim (YG) ve AG tehlikeli gerilim sınırları nedir?",
+      "back": "Alçak gerilim ≤ 1000 V, yüksek gerilim > 1000 V'tur. Alçak gerilimde etkin değeri 50 V'un üzerindeki gerilim tehlikeli gerilim sayılır.",
+      "category": "Yönetmelik"
+    },
+    {
+      "id": "fc-2",
+      "front": "Bina temel topraklamasında minimum malzeme kesiti, beton örtüsü ve göz ölçüsü nedir?",
+      "back": "En az 30×3,5 mm galvanizli çelik şerit veya Ø10 mm yuvarlak çelik kullanılır; en az 5 cm beton içinde kalır ve büyük binalarda 20×20 m gözlere bölünür.",
+      "category": "Temel Topraklama"
+    },
+    {
+      "id": "fc-3",
+      "front": "Temel çıkışı, kolon, linye ve sorti hatlarında en küçük bakır topraklama iletken kesitleri nedir?",
+      "back": "Temel–ana pano ≥16 mm², kolon hattı ≥4 mm², priz/aydınlatma linyesi 2,5 mm², priz sortisi 2,5 mm², aydınlatma sortisi 1,5 mm² (daima en az faz kesiti kadar).",
+      "category": "İletken Kesitleri"
+    },
+    {
+      "id": "fc-4",
+      "front": "İzolasyon test cihazında E, P ve C problarının renkleri ve bağlantı yerleri nelerdir?",
+      "back": "E (yeşil) topraklama barasına, P (sarı) potansiyel elektrot kazığına, C (kırmızı) ise aynı doğru üzerinde en uzak yardımcı elektrot kazığına bağlanır.",
+      "category": "Ölçüm"
+    },
+    {
+      "id": "fc-5",
+      "front": "Topraklama direnci ölçümünde 'Earth Voltage' (toprak gerilimi) eşiği kaç volttur?",
+      "back": "Toprak gerilimi 10 V'un altında olmalıdır; 10 V'tan yüksek gerilim okunuyorsa arıza/kaçak kontrol edilmeden direnç ölçümü yapılmaz.",
+      "category": "Ölçüm"
+    },
+    {
+      "id": "fc-6",
+      "front": "ETTY Madde 10-c'ye göre cihaz/pano topraklama bağlantılarında temas direnci sınırı nedir?",
+      "back": "İletken bağlantıları iyice sıkılmalı, yüzey temiz olmalı ve temas direnci 1 ohm'u (1 Ω) geçmemelidir.",
+      "category": "Güvenlik"
+    },
+    {
+      "id": "fc-7",
+      "front": "TS 13709 standardına göre aktif paratoner sisteminde topraklama direnci, direk boyu ve iniş iletkeni ne olmalıdır?",
+      "back": "Topraklama direnci < 10 Ω, direk boyu 6 m, iniş iletkeni %99,5 saflıkta tek damarlı içi dolu 2×30 mm² veya 2×50 mm² bakır olmalıdır.",
+      "category": "Paratoner"
+    }
+  ],
+  "trueFalse": [
+    {
+      "id": "tf-1",
+      "statement": "Canlıları elektrik akımının zararlı etkilerinden korumak için yapılan tesisata koruma topraklaması denir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Koruma topraklaması, işletme akım devresinde yer almayan metal gövdelerin topraklanarak canlıların tehlikeli dokunma gerilimlerinden korunmasını sağlar."
+    },
+    {
+      "id": "tf-2",
+      "statement": "Topraklayıcıdan alıcılara kadar uzanan tüm izoleli topraklama iletkenleri yeşil-sarı renkli olmalıdır.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Standartlar gereği izoleli koruma ve topraklama iletkenlerinin yalıtkan kılıf rengi yeşil-sarı olmalıdır."
+    },
+    {
+      "id": "tf-3",
+      "statement": "Makine gövdesindeki kaçak akımdan korunmak için fonksiyon topraklaması yapılır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Makine gövdesindeki kaçak akımdan canlıları korumak için koruma topraklaması yapılır; fonksiyon topraklaması iletişim veya cihaz işlevini sağlamak içindir."
+    },
+    {
+      "id": "tf-4",
+      "statement": "PVC ve benzeri yalıtkan malzemeden yapılan dağıtım panolarının gövdelerine topraklama bağlantısı yapılmaz.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Yalıtkan PVC panoların gövdesine hata akımı geçmeyeceği için metal DKB sac panolardaki gibi gövde topraklaması yapılmaz."
+    },
+    {
+      "id": "tf-5",
+      "statement": "Topraktaki nem oranı arttıkça toprağın özgül direnci yükselir ve iletkenliği azalır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Topraktaki nem özgül direnci düşürür ve toprağın iletkenliğini artırır (örneğin bataklık 5–40 Ω·m iken kuru kum 200–2500 Ω·m'dir)."
+    },
+    {
+      "id": "tf-6",
+      "statement": "Radyoaktif paratonerler, taşıma, montaj ve bertaraf şartları özel gereksinimler içerdiğinden günümüzde fazla tercih edilmemektedir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Radyoaktif element barındırmaları nedeniyle özel taşıma, sökme ve atık bertaraf şartları gerektirdiğinden günümüzde piezo veya elektrostatik aktif paratonerler tercih edilir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "id": "fb-1",
+      "prompt": "Kalorifer tesisatı demir borularından ve binadaki tüm metal tesisatlardan ____ barasına bir iletken çekilmelidir.",
+      "answer": "eş potansiyel",
+      "acceptableAnswers": [
+        "eş potansiyel",
+        "eşpotansiyel",
+        "es potansiyel"
+      ],
+      "hint": "Tüm topraklama ve metal aksamı aynı gerilim seviyesinde toplayan bara"
+    },
+    {
+      "id": "fb-2",
+      "prompt": "Topraklama barasında somun ve cıvatalar gevşek bırakılırsa temas ____ artar.",
+      "answer": "direnci",
+      "acceptableAnswers": [
+        "direnci",
+        "direnc"
+      ],
+      "hint": "ETTY Madde 10-c'ye göre 1 ohm'u geçmemesi gereken elektriksel büyüklük"
+    },
+    {
+      "id": "fb-3",
+      "prompt": "Aydınlatma ve kuvvet tesisatlarında topraklama kolon hatlarında en az ____ mm² bakır iletken kullanılır.",
+      "answer": "4",
+      "acceptableAnswers": [
+        "4",
+        "4 mm2",
+        "4 mm²"
+      ],
+      "hint": "Ana panodan tali panolara giden topraklama hattının minimum kesiti"
+    },
+    {
+      "id": "fb-4",
+      "prompt": "Linye ve sorti hatlarında topraklama iletken kesiti, en az ____ iletkeni kesitiyle aynı olmalıdır.",
+      "answer": "faz",
+      "acceptableAnswers": [
+        "faz",
+        "Faz"
+      ],
+      "hint": "Enerjiyi taşıyan aktif iletken"
+    },
+    {
+      "id": "fb-5",
+      "prompt": "DKB sac pano topraklaması, pano topraklama barası ile pano ____ ve kapağı arasında iletken bağlantısıyla yapılır.",
+      "answer": "gövdesi",
+      "acceptableAnswers": [
+        "gövdesi",
+        "govdesi",
+        "gövdesine"
+      ],
+      "hint": "Panonun metal ana kasası"
+    }
+  ],
+  "matchingPairs": [
+    {
+      "id": "mp-1",
+      "left": "Koruma topraklaması",
+      "right": "Metal gövdeleri topraklayarak canlıları dokunma geriliminden korur"
+    },
+    {
+      "id": "mp-2",
+      "left": "Dilatasyon bağlantısı",
+      "right": "Bina hareket derzlerinde temel topraklama şeridinin kırılmasını önler"
+    },
+    {
+      "id": "mp-3",
+      "left": "İzolasyon test cihazı (Megger)",
+      "right": "Topraklama ve yalıtkanlık direncini yüksek test gerilimiyle ölçer"
+    },
+    {
+      "id": "mp-4",
+      "left": "Faraday kafesi",
+      "right": "Binayı yatay ve dikey iletken ağla sararak yıldırımdan korur"
+    },
+    {
+      "id": "mp-5",
+      "left": "Piezo elektrikli aktif paratoner",
+      "right": "Yıldırım basıncıyla elektrik üretip deşarj yolunu iyonize eder"
+    },
+    {
+      "id": "mp-6",
+      "left": "E (Yeşil) – P (Sarı) – C (Kırmızı)",
+      "right": "Topraklama direnci ölçümünde sırasıyla topraklayıcı, potansiyel ve yardımcı elektrot"
+    }
+  ],
+  "quickCheck": [
+    {
+      "id": "qc-1",
+      "question": "Makine ve elektrikli cihazların işletme akım devresinde bulunmayan metal gövdelerine hangi topraklama uygulanır?",
+      "options": [
+        "Fonksiyon topraklaması",
+        "Koruma topraklaması",
+        "İşletme topraklaması",
+        "Raylı sistem topraklaması"
+      ],
+      "correctIndex": 1,
+      "explanation": "İnsan ve hayvanları tehlikeli dokunma gerilimlerine karşı korumak için işletme akım devresinde bulunmayan metal gövdelerin topraklanmasına koruma topraklaması denir."
+    },
+    {
+      "id": "qc-2",
+      "question": "Topraklama direncini ve tesisat yalıtkanlık direncini sağlıklı biçimde ölçmek için hangi ölçü aleti kullanılır?",
+      "options": [
+        "Standart pil beslemeli ohmmetre",
+        "Pens ampermetre",
+        "İzolasyon test cihazı (Megger)",
+        "Analog vatmetre"
+      ],
+      "correctIndex": 2,
+      "explanation": "Normal ohmmetrelerin pil gerilimi yetersiz kaldığından topraklama ve yalıtkanlık direnci, düşük akımlı yüksek test gerilimi üreten izolasyon test cihazıyla (megger) ölçülür."
+    },
+    {
+      "id": "qc-3",
+      "question": "230 V çalışma gerilimine sahip bir fazlı elektrik tesisatının uygun yalıtkanlık direnci aşağıdakilerden hangisi olmalıdır?",
+      "options": [
+        "230 kΩ'dan yüksek",
+        "230 kΩ'dan düşük",
+        "10 Ω'dan düşük",
+        "50 Ω ile 100 Ω arasında"
+      ],
+      "correctIndex": 0,
+      "explanation": "Çalışma gerilimi 230 V olan bir tesisatta volt başına en az 1000 Ω kuralı gereğince yalıtkanlık direnci 230 V × 1000 Ω/V = 230 kΩ'dan yüksek olmalıdır."
+    },
+    {
+      "id": "qc-4",
+      "question": "Paratoner tesisatı kurulurken topraklayıcının topraklama direnci kaç ohmdan küçük olmalıdır?",
+      "options": [
+        "50 Ω",
+        "25 Ω",
+        "10 Ω",
+        "100 Ω"
+      ],
+      "correctIndex": 2,
+      "explanation": "TS 13709 ve paratoner montaj kurallarına göre yıldırım darbe akımının güvenle toprağa deşarj edilebilmesi için paratoner topraklayıcısının direnci 10 Ω'dan küçük olmalıdır."
+    },
+    {
+      "id": "qc-5",
+      "question": "Özgül direnci ρ_E = 120 Ω·m olan bir toprakta l = 3 m boyunda dikey çubuk topraklayıcı kullanıldığında yaklaşık yayılma direnci R_E ≈ ρ_E / l kaç ohm olur?",
+      "options": [
+        "12 Ω",
+        "40 Ω",
+        "120 Ω",
+        "360 Ω"
+      ],
+      "correctIndex": 1,
+      "explanation": "Derin çubuk topraklayıcının yaklaşık yayılma direnci formülü R_E ≈ ρ_E / l'dir. Değerler yerine konulduğunda R_E ≈ 120 / 3 = 40 Ω olarak hesaplanır."
+    },
+    {
+      "id": "qc-6",
+      "question": "Birden çok derin çubuk topraklayıcı kullanıldığında elektrotlar arasındaki mesafe ETTY'ye göre en az ne kadar olmalıdır?",
+      "options": [
+        "Bir çubuk boyunun yarısı kadar",
+        "Bir çubuk boyu kadar",
+        "Bir çubuk boyunun iki katı kadar (2l)",
+        "En fazla 50 cm"
+      ],
+      "correctIndex": 2,
+      "explanation": "ETTY'ye göre istenilen küçük yayılma direncini elde etmek ve elektrotların yayılma alanlarının çakışmasını önlemek için çubuklar arası mesafe en az bir topraklayıcı boyunun iki katı (≥ 2l) olmalıdır."
+    },
+    {
+      "id": "qc-7",
+      "question": "Paratoner tesisatı hangi doğa olayının yıkıcı etkilerine karşı koruma sağlar?",
+      "options": [
+        "Bulutlar arasında oluşan şimşekten",
+        "Bulut ile yeryüzü arasında oluşan yıldırımdan",
+        "Şebeke frekans düşümünden",
+        "Elektromotor kuvvetin ters fazından"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bulutlar arasındaki boşalma şimşek, bulut ile yeryüzü arasındaki elektrik yükü akışı ise yıldırımdır. Paratoner tesisatı yapıları yıldırımdan korur."
+    }
+  ],
+  "ordering": [
+    {
+      "id": "ord-1",
+      "prompt": "Dijital izolasyon test cihazıyla topraklama direnci ölçümünün doğru işlem sırasını belirleyiniz.",
+      "items": [
+        "Çevre güvenliğini sağlayıp ölçüm yapılacak tesisatın enerjisini tamamen kesmek",
+        "E (yeşil) probunu topraklama barasına, P (sarı) ve C (kırmızı) problarını aynı doğru üzerinde uzak mesafelere çakılan kazıklara bağlamak",
+        "Cihazı 'Earth Voltage' (toprak gerilimi) kademesine alıp okunan değerin 10 V'un altında olduğunu doğrulamak",
+        "Cihazı en büyük direnç kademesine alarak problara dokunmadan 'Test' butonuna basılı tutmak ve gerekirse alt kademeye inerek sabitlenen değeri okumak",
+        "Ölçüm değerini kaydedip cihazı 'OFF' konumuna alarak probları ve kazıkları toplamak"
+      ]
+    },
+    {
+      "id": "ord-2",
+      "prompt": "Bir fazlı elektrik tesisatında izolasyon test cihazıyla yalıtkanlık direnci ölçüm basamaklarını sıraya koyunuz.",
+      "items": [
+        "İş güvenliği önlemlerini alıp tesisatın enerjisini keserek bağlı bütün alıcıları devreden ayırmak",
+        "Probları izolasyon ölçme soketlerine takıp ölçüm kademesini tesisat gerilimine uygun konuma (250 V) getirmek",
+        "Test butonuna basılı tutarak Faz–Nötr arasındaki sabitlenen yalıtkanlık direncini okuyup kaydetmek",
+        "Faz–Toprak ve Nötr–Toprak arasındaki yalıtkanlık dirençlerini ayrı ayrı ölçüp kaydetmek",
+        "Ölçülen değerlerin 230 kΩ sınırının üzerinde olduğunu doğrulayıp cihazı kapatmak"
+      ]
+    }
+  ],
+  "caseStudies": [
+    {
+      "id": "cs-1",
+      "title": "Topraklı Prizde Hata Tespiti ve Sıfırlama Riski",
+      "scenario": "Bir atölyede yeni devreye alınan metal gövdeli taşlama makinesine dokunulduğunda hafif karıncalanma hissedilmiştir. Teknisyen, makinenin takılı olduğu prizde multimetreyle ölçüm yaptığında Faz–Nötr arasını 230 V, Faz–Toprak arasını 35 V ve enerji kesildikten sonra Nötr–Toprak arasını açık devre (sonsuz direnç) ölçmüştür. Yardımcı teknisyen 'Faz–Toprak 230 V çıksın diye prizin içinde nötrden toprağa kısa köprü atalım' önerisinde bulunmuştur.",
+      "question": "Bu ölçüm sonucu neyi göstermektedir ve doğru müdahale nasıl olmalıdır?",
+      "options": [
+        "Prizdeki topraklama hattı sağlamdır; makine bozuktur",
+        "Topraklama iletkeninde kopukluk veya gevşek bağlantı vardır; priz içinde nötr–toprak köprüsü (sıfırlama) kesinlikle yapılmamalı, buattan ve panodan PE hattı takip edilip kesintisiz yeşil-sarı koruma iletkeni onarılmalıdır",
+        "Priz içinde nötr ile toprak birleştirilmelidir; böylece 230 V okunur",
+        "Makinenin metal gövdesi boyanarak yalıtılmalıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sağlam bir topraklı prizde Faz–Toprak ≈ 230 V ölçülmeli ve Nötr–Toprak kısa devre olmamalıdır. 35 V gibi hayalet bir gerilim okunması topraklama iletkeninin kopuk veya bağlı olmadığını gösterir. Priz içinde nötr–toprak köprüsü (sıfırlama) yapmak nötr kopmasında gövdeye doğrudan 230 V verir ve kaçak akım rölesini devre dışı bırakır; doğru çözüm PE hattının sürekliliğini ve bağlantılarını onarmaktır."
+    },
+    {
+      "id": "cs-2",
+      "title": "Paratoner İniş Hattı Güzergâhı ve Topraklama Direnci Sorunu",
+      "scenario": "6 katlı bir ofis binasında kurulan aktif paratoner sisteminin kontrolünde iki sorun tespit edilmiştir: (1) İniş iletkeni, bina içindeki telefon ve uydu anteni kablolarının bulunduğu şafttan indirilmiştir. (2) İzolasyon test cihazıyla ölçülen paratoner topraklama direnci 24 Ω çıkmıştır.",
+      "question": "TS 13709 ve paratoner kurulum kurallarına göre bu iki uygunsuzluk nasıl giderilmelidir?",
+      "options": [
+        "24 Ω yeterlidir, yalnızca telefon kablolarına bant sarılmalıdır",
+        "İniş iletkeni %99,5 saflıkta 2×30 veya 2×50 mm² som bakırla sinyal kablolarından uzak dış duvardan indirilmeli; topraklayıcıya en az 2l aralıkla ek derin çubuklar çakılıp ziftle korunarak topraklama direnci 10 Ω altına düşürülmelidir",
+        "Paratoner başlığı çatının en alçak noktasına taşınmalıdır",
+        "İniş iletkeni 1,5 mm² esnek kabloyla değiştirilmelidir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Paratoner iniş iletkeni yüksek darbe akımı taşırken çevresinde güçlü elektromanyetik alan oluşturur; bu nedenle TV, telefon ve veri hatlarından uzak dış cepheden indirilmelidir. Ayrıca paratoner topraklama direnci mutlaka 10 Ω'dan küçük olmalı, ek topraklama elektrotlarıyla direnç düşürülüp toprak altı bağlantılar korozyona karşı ziftle kaplanmalıdır."
+    }
+  ]
+}

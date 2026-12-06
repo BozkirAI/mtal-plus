@@ -1,0 +1,493 @@
+{
+  "id": "10-elektrik-elektronik-analog-dijital-elektronik-atolyesi-u6",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Analog-Dijital Elektronik Atölyesi",
+  "subjectSlug": "analog-dijital-elektronik-atolyesi",
+  "unitNumber": 6,
+  "title": "Dijital Elektronik Uygulamaları",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Analog-Dijital Elektronik Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/ANALOG-DİJİTAL ELEKTRONİK ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "272-361",
+    "chapter": "6. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Sayı Sistemleri (Onluk, İkilik, Onaltılık), Veri Tipleri ve İkilik Aritmetik",
+      "coreIdea": "Dijital sistemler 0 (LOW / 0 V) ve 1 (HIGH / +5 V) düzeylerinden oluşan ikilik tabanda çalışır; büyük ikilik dizileri kolay okumak için 4 bitlik gruplar hâlinde onaltılık (hexadecimal) tabanla ifade edilir.",
+      "detailedExplanation": "Analog sinyal belirli sınırlar arasında kesintisiz sonsuz değer alabilirken, dijital (sayısal) sinyal yalnızca iki ayrık değer alır: Lojik 0 (0 V – 1,5 V aralığı, GND / anahtar açık) ve Lojik 1 (2 V – 5 V aralığı, +5 V / anahtar kapalı). İkilik (Binary, 2 tabanlı) sayı sistemindeki her rakama bit denir; en sağdaki basamak LSB (en düşük değerlikli bit, 2⁰ = 1), en soldaki basamak MSB (en yüksek değerlikli bit) olarak adlandırılır. Veri birimleri: 4 bit = 1 Nibble, 8 bit = 1 Byte, 16 bit = 1 Word (2 Byte), 32 bit = 1 Double Word (4 Byte).\n\nTaban dönüşümlerinde: Onluk sayıdan ikiliğe geçerken sayı sürekli 2'ye bölünür ve kalanlar sondan başa (MSB→LSB) yazılır (ör. (17)₁₀: 17/2=8 k=1, 8/2=4 k=0, 4/2=2 k=0, 2/2=1 k=0, 1/2=0 k=1 → (10001)₂) veya 2'nin kuvvetlerinden (32,16,8,4,2,1) çıkarma yapılır ((47)₁₀ = 32+8+4+2+1 = (101111)₂). İkilikten onluğa geçerken her bit kendi 2ⁿ ağırlığıyla çarpılıp toplanır ((101101)₂ = 32+0+8+4+0+1 = (45)₁₀). Onaltılık (Hexadecimal, 16 tabanlı) sistemde 0–9 rakamlarına ek olarak 10=A, 11=B, 12=C, 13=D, 14=E, 15=F harfleri kullanılır. 16 = 2⁴ olduğundan ikilikten onaltılığa geçerken sayı sağdan sola 4'er bitlik gruplara ayrılır (ör. (100111111010111)₂ → 0100 1111 1101 0111 → (4FD7)₁₆); tersi işlemde her hex hane 4 bit yazılır ((AC37F)₁₆ = (1010 1100 0011 0111 1111)₂). İkilik toplamada 1+1 = 10 (Toplam=0, Elde C=1), ikilik çıkarmada 0−1 = 1 (Borç B=1; soldaki basamaktan 2 alınır) kuralları geçerlidir.",
+      "bulletPoints": [
+        "Veri büyüklükleri: 1 Bit (0/1) → 4 Bit = Nibble → 8 Bit = Byte → 16 Bit = Word → 32 Bit = Double Word.",
+        "İkilik sayıda en sağdaki bit LSB (2⁰), en soldaki bit MSB olarak adlandırılır.",
+        "Onluk→İkilik dönüşüm sürekli 2'ye bölerek (kalanlar sondan başa); İkilik→Onluk dönüşüm 2ⁿ ağırlıkları toplanarak yapılır.",
+        "İkilik↔Onaltılık dönüşümde her 1 hex karakteri (0–9, A–F) tam olarak 4 ikilik bite karşılık gelir.",
+        "İkilik aritmetik kritik kuralları: toplamada 1+1 = 0 (Elde C=1), çıkarmada 0−1 = 1 (Borç B=1)."
+      ],
+      "examTip": "İkilikten onaltılığa çevirirken gruplamaya HER ZAMAN EN SAĞDAN (LSB'den) başla ve en soldaki grupta eksik bit kalırsa soluna sıfır (0) ekleyerek 4 bite tamamla.",
+      "commonMistakes": [
+        "Onluktan ikiliğe çevirirken 2'ye bölme kalanlarını baştan sona (ters sırada) yazmak.",
+        "İkilikten onaltılığa geçerken 4'lü gruplamaya soldan başlayıp basamak değerlerini kaydırmak.",
+        "Hexadecimal harfleri kaydırmak (A=10, B=11, C=12, D=13, E=14, F=15'tir; A=11 değildir)."
+      ],
+      "realWorldExample": "Mikrodenetleyici port kayıtçılarının (ör. PORTB = 0xAF) programlanmasında, ağ cihazlarının MAC adreslerinde ve bellek haritalarında uzun 0-1 dizileri yerine okunabilirliği yüksek onaltılık (hex) gösterim kullanılır.",
+      "textDiagram": "  Hex <-> Binary (4-Bit Gruplama):\n  (100 1111 1101 0111)2  --> Sol gruba 0 ekle:\n   0100 | 1111 | 1101 | 0111\n     4  |  15  |  13  |   7  --> (4FD7)16\n  Veri Tipleri: [Nibble: 4b] [Byte: 8b] [Word: 16b] [DWord: 32b]"
+    },
+    {
+      "heading": "Temel Lojik Kapılar ve Standart 74xx TTL Entegreleri",
+      "coreIdea": "Lojik kapılar, ikilik giriş sinyallerine mantıksal çarpma, toplama, değilleme ve karşılaştırma işlemleri uygulayan dijital elektroniğin temel yapı taşlarıdır.",
+      "detailedExplanation": "Dijital sistemlerin tüm karmaşık karar devreleri temel lojik kapıların birleştirilmesiyle kurulur. Başlıca 8 lojik kapı ve çalışma kuralları şöyledir: (1) AND (VE — Q = A·B, 7408): Seri bağlı iki anahtar gibi çalışır; çıkışın 1 olması için TÜM girişlerin 1 olması gerekir. (2) OR (VEYA — Q = A+B, 7432): Paralel bağlı iki anahtar gibidir; girişlerden EN AZ BİRİ 1 ise çıkış 1 olur. (3) NOT (DEĞİL — Q = A̅, 7404): Tek girişli eviricidir; 0'ı 1'e, 1'i 0'a çevirir. (4) NAND (VE DEĞİL — Q = (A·B)̅, 7400): AND çıkışının tersidir; tüm girişler 1 iken çıkış 0, diğer tüm durumlarda 1'dir. (5) NOR (VEYA DEĞİL — Q = (A+B)̅, 7402): OR çıkışının tersidir; yalnızca tüm girişler 0 iken çıkış 1 olur.\n\n(6) EX-OR (ÖZEL VEYA — Q = A⊕B = A̅·B + A·B̅, 7486): Karşılaştırma ve özel toplama kapısıdır; girişler FARKLI iken (0-1 veya 1-0) çıkış 1, AYNI iken (0-0 veya 1-1) çıkış 0 olur. (7) EX-NOR (ÖZEL VEYA DEĞİL — Q = (A⊕B)̅ = A·B + A̅·B̅): Girişler AYNI iken (0-0 veya 1-1) çıkış 1, farklı iken 0 verir (eşitlik dedektörü). (8) BUFFER (TAMPON — Q = A, 7407): Giriş sinyalini lojik değerini değiştirmeden güçlendirerek çıkışa aktarır. Standart 14 pinli 74xx serisi TTL entegrelerde (ör. 7408, 7432, 7400, 7402, 7486) Pin 14 +5 V (Vcc), Pin 7 ise GND (0 V) besleme bacağıdır ve bir kılıfta genellikle 4 adet iki girişli (NOT'ta 6 adet) bağımsız kapı bulunur.",
+      "bulletPoints": [
+        "AND (7408): tüm girişler 1 ise çıkış 1; OR (7432): herhangi bir giriş 1 ise çıkış 1; NOT (7404): girişi tersler.",
+        "NAND (7400) ve NOR (7402) evrensel kapılardır; tek başlarına diğer tüm lojik kapıları oluşturabilirler.",
+        "EX-OR (7486): girişler farklıysa (0-1, 1-0) çıkış 1; EX-NOR: girişler aynıysa (0-0, 1-1) çıkış 1 üretir.",
+        "BUFFER (Tampon) kapısı lojik değeri değiştirmez (Q = A), ancak sinyalin akım sürme ve yalıtım gücünü artırır.",
+        "14 pinli standart 74xx TTL kapı entegrelerinde Pin 14 (+5 V Vcc) ve Pin 7 (GND) besleme bağlantısıdır."
+      ],
+      "examTip": "EX-OR ile EX-NOR'u karıştırma: EX-OR = 'FARKLIYSA 1' (yarım toplayıcıdaki Toplam S çıkışı), EX-NOR = 'AYNIYSA 1' (karşılaştırıcıdaki A = B eşitlik çıkışı).",
+      "commonMistakes": [
+        "NAND kapısında girişler 0-0 iken çıkışın 0 olduğunu sanmak (0·0=0, değili 1'dir).",
+        "7402 (NOR) entegresinin bacak dizilimini 7400/7408 ile aynı sanmak (7402'de Pin 1 çıkış, Pin 2-3 giriştir).",
+        "TTL entegre girişlerini boşta bırakıp kesin 0 kabul etmek (boşta kalan TTL girişleri gürültü kapar veya HIGH davranır)."
+      ],
+      "realWorldExample": "Endüstriyel pres makinelerinde operatörün iki elinin aynı anda iki butona basmasını zorunlu kılan çift el güvenlik devresi AND (VE) mantığıyla, iki kapıdan herhangi biri açıldığında alarm çalan sistem ise OR (VEYA) mantığıyla çalışır.",
+      "textDiagram": "  Temel Doğruluk Tablosu Özeti:\n  A B | AND  OR  NAND NOR XOR XNOR\n  ----+----------------------------\n  0 0 |  0   0    1    1   0   1\n  0 1 |  0   1    1    0   1   0\n  1 0 |  0   1    1    0   1   0\n  1 1 |  1   1    0    0   0   1"
+    },
+    {
+      "heading": "Boolean Matematiği, De Morgan Teoremleri ve Karnaugh Haritaları",
+      "coreIdea": "Boolean cebri kuralları ve Karnaugh haritaları, karmaşık doğruluk tablolarını en az sayıda lojik kapı gerektiren en sade mantık denklemine indirgeyerek devre maliyetini ve gecikmesini düşürür.",
+      "detailedExplanation": "Boolean matematiği, lojik devreleri cebirsel denklemlerle ifade etmeye ve sadeleştirmeye yarar. Temel özdeşlikler: A + 0 = A, A + 1 = 1, A + A = A, A + A̅ = 1; A·0 = 0, A·1 = A, A·A = A, A·A̅ = 0 ve (A̅)̅ = A. Dağılma ve yutma kuralları: A + A·B = A ve A + A̅·B = A + B. İki hayati De Morgan Teoremi ise şöyledir: (A + B)̅ = A̅ · B̅ (toplamın değili, değillerin çarpımına eşittir) ve (A · B)̅ = A̅ + B̅ (çarpımın değili, değillerin toplamına eşittir). Örneğin Q = A·B + A·B̅ ifadesi ortak parantezle Q = A·(B + B̅) = A·1 = A şekline indirgenerek 3 kapı yerine doğrudan bağlantıyla çözülebilir.\n\nDeğişken sayısı 2, 3 veya 4 olduğunda cebirsel sadeleştirme yerine grafiksel bir yöntem olan Karnaugh (K-Map) Haritası kullanılır. 2 değişkenli haritada 2² = 4, 3 değişkenlide 2³ = 8, 4 değişkenlide 2⁴ = 16 hücre bulunur. Satır ve sütun başlıkları komşu hücrelerde yalnızca tek bit değişecek biçimde Gray kodu sırasıyla (00, 01, 11, 10) dizilir! Doğruluk tablosundaki Q = 1 veren satırlar ilgili hücrelere 1 olarak yerleştirilir. Ardından yatay, dikey veya kenarlardan sarmal (üst-alt, sol-sağ kenarlar komşudur) olarak 2ⁿ boyutunda (1, 2, 4, 8, 16'lık) mümkün olan EN BÜYÜK gruplar oluşturulur. Her grupta hem 0 hem 1 değerini alan (değişen) değişkenler sadeleşerek elenir, sabit kalan değişkenler çarpım terimi olarak yazılır ve gruplar OR (+) ile toplanır.",
+      "bulletPoints": [
+        "Temel Boolean kuralları: A + 1 = 1, A·0 = 0, A + A̅ = 1, A·A̅ = 0, A + A·B = A, A + A̅·B = A + B.",
+        "De Morgan Teoremleri: (A + B)̅ = A̅·B̅ ve (A·B)̅ = A̅ + B̅ (çizgiyi böl, işareti değiştir).",
+        "Karnaugh haritasında satır/sütun indeksleri Gray kodu sırasıyla 00, 01, 11, 10 şeklinde yazılır.",
+        "K-Map gruplaması yalnızca 2'nin kuvvetleri (1, 2, 4, 8, 16) boyutunda, dikdörtgen/kare biçiminde yapılır; çapraz gruplama yasaktır.",
+        "Haritanın en sol ve en sağ sütunları ile en üst ve en alt satırları birbirine komşudur (silindirik sarmal gruplama)."
+      ],
+      "examTip": "Karnaugh haritası çizerken başlıkları 00-01-10-11 değil, MUTLAKA 00-01-11-10 (Gray kodu) sırasıyla yaz; aksi hâlde komşu hücrelerde iki bit birden değişir ve sadeleştirme tamamen bozulur.",
+      "commonMistakes": [
+        "Karnaugh haritasında 3'lü veya 6'lı gruplar yapmaya çalışmak (yalnızca 1, 2, 4, 8, 16 gibi 2ⁿ gruplar geçerlidir).",
+        "Çapraz (diyagonal) konumdaki iki 1'i aynı grupta birleştirmek.",
+        "De Morgan uygulanırken (A·B)̅ ifadesini A̅·B̅ olarak yazıp AND↔OR dönüşümünü unutmak."
+      ],
+      "realWorldExample": "Bir fabrika güvenlik veya asansör kontrol devresinde 4 sensörün 16 farklı kombinasyonunu 10'dan fazla entegreyle kurmak yerine, Karnaugh haritasıyla sadeleştirilerek tek bir 7408 ve 7432 entegresiyle çok daha ucuz ve hızlı tasarım yapılır.",
+      "textDiagram": "  3 Değişkenli Karnaugh Haritası (Gray Kodu: 00, 01, 11, 10):\n          BC\n     A  | 00 | 01 | 11 | 10 |\n    ----+----+----+----+----+\n     0  |  0 | [1 | 1] |  0 |  --> 4'lü grup: C = 1 (A ve B elenir)\n     1  |  0 | [1 | 1] |  0 |      Sonuç: Q = C\n    ----+----+----+----+----+"
+    },
+    {
+      "heading": "Birleşik Mantık Devreleri: Decoder, Encoder, MUX ve DEMUX",
+      "coreIdea": "Kod çözücüler n bitlik ikili veriyi 2ⁿ çıkışa açar, kodlayıcılar tersini yapar; multiplexer (MUX) çoklu veriden birini tek hatta seçer, demultiplexer (DEMUX) ise tek hattı seçilen çıkışa dağıtır.",
+      "detailedExplanation": "Birleşik (kombinasyonel) mantık devrelerinde çıkış yalnızca o anki giriş kombinasyonuna bağlıdır (hafıza içermez). (1) Kod Çözücü (Decoder): n adet ikilik giriş bilgisini en fazla 2ⁿ adet çıkış hattından ilgili birini aktif ederek anlaşılır biçime dönüştürür (2→4, 3→8, BCD→Desimal 7442/7445). BCD→7 Segment Kod Çözücüler (ör. 7447 ortak anot, 7448 ortak katot), 4 bitlik BCD (0000–1001) kodunu 7 segment LED göstergedeki a, b, c, d, e, f, g segmentlerini yakacak sinyallere çevirir; ortak katotta tüm katotlar GND'ye, ortak anotta tüm anotlar +Vcc'ye bağlıdır. (2) Kodlayıcı (Encoder): Decoder'ın tersi olarak 2ⁿ girişten aktif olan hattın numarasını n bitlik ikilik koda çevirir (4→2, 8→3, Desimal→BCD 74147 öncelikli kodlayıcı).\n\n(3) Multiplexer (MUX — Veri Seçici / Çoklayıcı): 2ⁿ adet veri girişinden hangisinin tek çıkış hattına (Q) aktarılacağını n adet seçici (adres) girişine (S0, S1...) göre belirleyen elektronik anahtar devresidir (ör. 4×1 MUX için 2 seçici, 8×1 MUX 74151 için 3 seçici bit gerekir). Paralel veriyi tek hat üzerinden zamana bölerek (seri) iletmeye yarar. (4) Demultiplexer (DEMUX — Veri Dağıtıcı / Çoklama Çözücü): MUX'un tam tersidir; tek bir veri girişindeki sinyali, seçici girişlerin (S0, S1...) belirlediği 2ⁿ adet çıkış hattından yalnızca birine yönlendirir (ör. 1×4, 1×8 DEMUX / 74138). MUX ve DEMUX çiftleri kablo sayısını azaltmak için haberleşme ve veri toplama sistemlerinde birlikte kullanılır.",
+      "bulletPoints": [
+        "Decoder (Kod Çözücü): n giriş → 2ⁿ çıkış (ör. 7442 BCD→Desimal, 7447/7448 BCD→7 Segment display sürücü).",
+        "7 Segment display türleri: Ortak Katot (GND ortak, segmentlere +1 verilir) ve Ortak Anot (+Vcc ortak, segmentlere 0 verilir).",
+        "Encoder (Kodlayıcı): 2ⁿ giriş → n çıkış; klavye tuşları gibi çoklu girişleri ikilik/BCD koda (ör. 74147) çevirir.",
+        "Multiplexer (MUX — Veri Seçici): 2ⁿ veri girişinden seçici bitlerle (n bit) birini tek çıkışa aktarır (çoktan teke).",
+        "Demultiplexer (DEMUX — Veri Dağıtıcı): Tek veri girişini seçici bitlerle 2ⁿ çıkıştan birine yönlendirir (tekten çoka)."
+      ],
+      "examTip": "MUX ve DEMUX yönünü görselleştir: MUX bir huni gibidir (çok giriş → tek çıkış, veri seçici); DEMUX ters huni gibidir (tek giriş → çok çıkış, veri dağıtıcı). İkisinde de 2ⁿ kanal için n adet seçici (adres) girişi gerekir.",
+      "commonMistakes": [
+        "Ortak anot 7 segment göstergede segmentleri yakmak için +5 V (lojik 1) uygulamak (ortak anotta segmentler 0 V / lojik 0 ile yanar).",
+        "8 kanallı bir MUX veya DEMUX için 8 adet seçici bit gerektiğini sanmak (2³ = 8 olduğundan yalnızca 3 seçici bit S0, S1, S2 gerekir).",
+        "Encoder ile Decoder'ın giriş/çıkış yönlerini ters karıştırmak."
+      ],
+      "realWorldExample": "Dijital saat ve termometrelerde 4 bitlik sayıcı çıkışını rakama çevirmek için BCD→7 segment decoder kullanılır; mikrodenetleyicilerde birden fazla sensörü tek ADC girişine bağlamak için ise analog/dijital multiplexer (MUX) kullanılır.",
+      "textDiagram": "  MUX (4x1 Veri Seçici)             DEMUX (1x4 Veri Dağıtıcı)\n  D0 --\\                                    /--> Y0\n  D1 ---\\  +-----+                         /---> Y1\n  D2 ----->| MUX |---> Q         Data ---->|DMX|--> Y2\n  D3 ---/  +-----+                         \\---> Y3\n             ^ ^                            ^ ^\n            S1 S0 (2 seçici bit)           S1 S0"
+    },
+    {
+      "heading": "Aritmetik Mantık Devreleri: Toplayıcı, Çıkarıcı ve Karşılaştırıcı",
+      "coreIdea": "Yarım ve tam toplayıcılar ikilik toplama, yarım ve tam çıkarıcılar ikilik çıkarma yaparken; karşılaştırıcı devreleri iki ikilik sayının büyüklük (A>B, A=B, A<B) ilişkisini belirler.",
+      "detailedExplanation": "Bilgisayar ve mikroişlemcilerin aritmetik mantık birimleri (ALU) temel aritmetik kapı devrelerinden oluşur. (1) Yarım Toplayıcı (Half Adder): A ve B olmak üzere 1 bitlik iki sayıyı toplar; elde girişi yoktur. Çıkışları Toplam S = A⊕B (EX-OR kapısı) ve Elde Çıkışı Co = A·B (AND kapısı) ile elde edilir (1+1 durumunda S=0, Co=1). (2) Tam Toplayıcı (Full Adder): A ve B bitlerine ek olarak önceki basamaktan gelen elde girişini (Ci) de toplar; iki yarım toplayıcı ve bir OR kapısından oluşur (S = A⊕B⊕Ci, Co = A·B + Ci·(A⊕B)). Birden çok bitlik toplama için 74LS83 gibi 4 bitlik tam toplayıcı entegreleri kullanılır (Temrin 89): iki adet 4 bitlik sayı (en fazla 15+15 = 30, elde girişi de 1 ise 31) toplanır ve taşma eldesi C4 çıkışından alınır.\n\n(3) Yarım Çıkarıcı (Half Subtractor): İki 1 bitlik sayıyı (A − B) çıkarır; Fark D = A⊕B (EX-OR) ve Borç Çıkışı Bo = A̅·B (NOT + AND) olur (yalnızca 0−1 durumunda D=1, Bo=1). (4) Tam Çıkarıcı (Full Subtractor): A, B ve önceki basamaktan borç girişi (Bi) ile iki yarım çıkarıcı ve bir OR kapısından kurulur. (5) Karşılaştırıcı (Comparator): A ve B ikilik sayılarını karşılaştırarak A>B, A=B ve A<B olmak üzere üç çıkış üretir. Tek bitlik karşılaştırıcıda A>B = A·B̅, A<B = A̅·B ve A=B = (A⊕B)̅ (EX-NOR) şeklindedir; 4 bitlik karşılaştırmalar için 74LS85 gibi entegreler kullanılır ve kaskat bağlanarak 8 veya 16 bitlik karşılaştırıcılar oluşturulabilir.",
+      "bulletPoints": [
+        "Yarım Toplayıcı (HA): elde girişi yok; S = A⊕B (EX-OR), Co = A·B (AND).",
+        "Tam Toplayıcı (FA): elde girişli (A, B, Ci); 2 Yarım Toplayıcı + 1 OR kapısı; 4 bit entegre örneği 74LS83.",
+        "Yarım Çıkarıcı (HS): Fark D = A⊕B, Borç Bo = A̅·B; Tam Çıkarıcı (FS): 2 Yarım Çıkarıcı + 1 OR kapısı.",
+        "4 bitlik tam toplayıcıyla (74LS83) toplanabilecek en büyük iki 4 bitlik sayı 1111 + 1111 = 11110₂ = 30₁₀'dur (Ci=1 ise 31).",
+        "Karşılaştırıcı (Comparator) çıkışları: A>B, A=B (EX-NOR mantığı) ve A<B."
+      ],
+      "examTip": "Yarım Toplayıcı ile Yarım Çıkarıcıyı kıyasla: İkisinin de ana çıkışı (Toplam S / Fark D) aynı EX-OR (A⊕B) kapısıdır; fark sadece yan çıkıştadır (Toplayıcıda Elde Co = A·B, Çıkarıcıda Borç Bo = A̅·B).",
+      "commonMistakes": [
+        "Çok bitli ikilik toplamada elde girişi (Ci) olmadığı hâlde üst basamaklarda yarım toplayıcı kullanılabileceğini sanmak (sadece en sağdaki LSB basamağında HA yeterlidir, üst basamaklar FA ister).",
+        "Yarım çıkarıcıda borç formülünü A·B̅ yazmak (0−1 işleminde A=0, B=1 iken borç oluşur, bu yüzden Bo = A̅·B'dir).",
+        "4 bitlik toplayıcının en büyük toplamını 15 sanmak (15 + 15 = 30, 5 bitlik C4-S4-S3-S2-S1 çıkışıyla 30'a kadar gösterilir)."
+      ],
+      "realWorldExample": "Mikroişlemcilerin ALU (Aritmetik Mantık Birimi) çekirdeği milyarlarca işlemi tam toplayıcı zincirleriyle yürütür; endüstriyel paketleme bantlarında hedeflenen ürün sayısına ulaşılıp ulaşılmadığı ise dijital karşılaştırıcı (comparator) devreleriyle denetlenir.",
+      "textDiagram": "  Yarım Toplayıcı:                Tam Toplayıcı:\n  A --+-->[XOR]--> S (Toplam)     A, B, Ci --> [ HA1 ]--+--> [ HA2 ] --> S\n  B --|-+                                               |               |\n      | +>[AND]--> Co (Elde)                            +-->[ OR ]<-----+--> Co\n      +---^                       (2 Yarım Toplayıcı + 1 OR Kapısı)"
+    },
+    {
+      "heading": "Ardışık Mantık Devreleri: Flip-Floplar, Sayıcılar ve Kaydediciler",
+      "coreIdea": "Flip-floplar saat darbesiyle (Clock) 1 bitlik bilgi saklayan ardışık devrelerdir; bunların kaskat bağlanmasıyla asenkron/senkron sayıcılar ve seri/paralel veri kaydedicileri (register) oluşturulur.",
+      "detailedExplanation": "Ardışık mantık devrelerinin çıkışı yalnızca mevcut girişlere değil, önceki duruma (hafızaya) da bağlıdır. Temel bellek elemanı olan Flip-Flop (FF), birbirinin tersi Q ve Q̅ çıkışlarına sahiptir ve saat palsinin (Clock — Clk) yükselen (0→1, pozitif) veya düşen (1→0, negatif) kenarıyla durum değiştirir. Dört temel FF türü vardır: (1) RS Flip-Flop (S=Set, R=Reset): S=0,R=0 durum korur; S=1,R=0 kurar (Q=1); S=0,R=1 sıfırlar (Q=0); S=1,R=1 yasaklı/belirsiz durumdur. (2) JK Flip-Flop: RS'deki yasak durumu ortadan kaldırır; J=1, K=1 iken çıkış her saat darbesinde konum değiştirir (Toggle). (3) D (Data) Flip-Flop: JK girişleri arasına NOT kapısı eklenerek elde edilir; Clk geldiğinde D girişi aynen Q'ya aktarılır (veri kaydetme). (4) T (Toggle) Flip-Flop: JK girişleri kısa devre edilerek yapılır; T=1 iken her Clk darbesinde çıkış terslenir (frekans 2'ye bölünür, sayıcı temeli).\n\nSayıcılar (Counters): n adet FF ile 2ⁿ farklı durum (0'dan 2ⁿ−1'e kadar) sayılabilir (3 FF → Mod-8: 0–7; 4 FF → Mod-16: 0–15). Asenkron sayıcıda Clk yalnızca ilk FF'ye verilir, diğerleri önceki FF'nin çıkışından (yukarı sayıcıda Q, aşağı sayıcıda Q̅) tetiklenir; basit ama FF sayısı arttıkça yayılım gecikmesi yüzünden yavaştır. Senkron sayıcıda Clk tüm FF'lere aynı anda uygulanır ve arada AND kapıları kullanılır; gecikmesiz ve hızlıdır. Mod-5 veya Mod-10 (BCD sayıcı, ör. 7490) gibi 2ⁿ dışındaki modlar istenen sayıya gelince Reset girişini tetikleyen kapıyla kurulur. Yürüyen Halka (Johnson / Ring) sayıcıda (ör. 4017) son FF'nin çıkışı ilk FF girişine geri beslenir. Kaydediciler (Registers): D tipi FF'lerle kurulur (besleme kesilince veri silinir) ve veri akışına göre 4 türe ayrılır: SISO (Seri Giriş-Seri Çıkış), SIPO (Seri Giriş-Paralel Çıkış), PIPO (Paralel Giriş-Paralel Çıkış) ve PISO (Paralel Giriş-Seri Çıkış); ayrıca sola/sağa kaydırmalı (Shift Register) yapılar vardır.",
+      "bulletPoints": [
+        "4 temel Flip-Flop: RS (S=1,R=1 yasak), JK (J=1,K=1 toggle/tersle), D (veri aktarır Q=D), T (T=1 iken her Clk'da tersler).",
+        "n adet FF içeren sayıcının maksimum sayma modu 2ⁿ, ulaşabildiği en büyük sayı 2ⁿ − 1'dir (4 FF → Mod-16, 0..15).",
+        "Asenkron sayıcıda her FF bir öncekinin çıkışından tetiklenir (yavaş); Senkron sayıcıda tüm FF'ler aynı anda Clk alır (hızlı).",
+        "Mod-10 (BCD) sayıcı 0–9 arası sayar (ör. 7490); 10 çıkışlı yürüyen ışık/halka sayıcı entegresine 4017 örnektir.",
+        "Kaydedici (Register) türleri: SISO, SIPO, PIPO, PISO; her flip-flop 1 bit saklar (uçucu bellek, enerji kesilince silinir)."
+      ],
+      "examTip": "JK Flip-Flop'un 4 satırını ezberlersen tüm FF'leri çözersin: 00 = Değişmez, 01 = 0 (Reset), 10 = 1 (Set), 11 = Terslenir (Toggle). J ve K'yı birleştirirsen T-FF, arasına NOT koyarsan D-FF elde edersin!",
+      "commonMistakes": [
+        "3 FF'li bir sayıcının 8'e kadar (0–8) sayabildiğini sanmak (Mod-8 sayıcı 0'dan 7'ye kadar toplam 8 durum sayar: 2³−1 = 7).",
+        "Asenkron sayıcıda tüm FF'lerin saat (Clk) uçlarının ortak bağlandığını düşünmek (ortak Clk senkron sayıcının özelliğidir).",
+        "Kaydedicilerin (Register) enerji kesildikten sonra da veriyi kalıcı sakladığını sanmak (flip-flop tabanlı kaydediciler geçici/uçucu bellektir)."
+      ],
+      "realWorldExample": "Dijital saatlerdeki saniye/dakika bölmeleri Mod-60 (Mod-10 ve Mod-6) sayıcılarla, mikrodenetleyici pin sayısını artırmak için kullanılan 74HC595 entegreleri SIPO kaydırmalı kaydedicilerle, yürüyen LED reklam panoları ise CD4017 halka sayıcıyla çalışır.",
+      "textDiagram": "  3 Bit Asenkron Yukarı Sayıcı (Mod-8, J=K=1):\n  Clk -->[FF0 (Q0)]-->Clk-->[FF1 (Q1)]-->Clk-->[FF2 (Q2)]\n           (LSB)              (Orta)             (MSB)\n  Sayma: 000 -> 001 -> 010 -> 011 -> 100 -> 101 -> 110 -> 111 -> 000\n  Senkron Sayıcı: Tek ortak Clk hattı tüm FF'lerin Clk ucuna paralel bağlanır."
+    },
+    {
+      "heading": "Analog-Dijital (ADC) ve Dijital-Analog (DAC) Dönüştürücüler",
+      "coreIdea": "ADC devreleri sıcaklık, basınç ve ses gibi sürekli analog sinyalleri dijital bit dizilerine; DAC devreleri ise dijital verileri hoparlör ve motor gibi gerçek dünya elemanları için analog gerilime dönüştürür.",
+      "detailedExplanation": "Fiziksel büyüklükler (ısı, ışık, ses, basınç) doğada analog olarak değişirken, bilgiyi hızlı ve gürültüsüz işleyen mikroişlemciler dijital çalışır. Bu iki dünya arasındaki köprüyü ADC ve DAC devreleri kurar. ADC (Analog-to-Digital Converter), analog giriş gerilimini n bitlik ikilik sayıya çevirir. Başlıca ADC parametreleri şunlardır: Çözünürlük (bit sayısı n; n bitlik ADC giriş aralığını 2ⁿ basamağa böler — örneğin 1024 basamaklı bir ADC 2¹⁰ = 1024 olduğundan 10 bitliktir), Kuantum / Adım Seviyesi (ΔV = V_aralık / 2ⁿ), Çevrim Zamanı (dönüşümün tamamlanma süresi), Örnekleme Frekansı (saniyedeki dönüşüm sayısı), Doğruluk ve Polarite (tek yönlü 0..+Vin veya çift yönlü −Vin..+Vin). Temrin 99'daki 8 bitlik ADC0804 entegresinde 0–5 V aralığı 2⁸ = 256 basamağa bölünür ve her adım 5 V / 256 ≈ 0,0195 V (≈19,5 mV) olur; giriş −1 V ile +1 V (toplam 2 V aralık) olsaydı adım boyutu 2 V / 256 ≈ 7,81 mV olurdu.\n\nDAC (Digital-to-Analog Converter) ise girişindeki n bitlik dijital kodu çıkışında orantılı analog gerilim veya akıma çevirir (ör. 8 bitlik DAC0800). Başlıca DAC parametreleri: Çözünürlük, Nicemleme Boyutu (ardışık iki dijital kod arasındaki çıkış gerilim adımı; 0–5 V, 8 bit DAC'ta 5 V / 256 ≈ 0,0195 V), Doğruluk, Doğrusallık ve Kayıklık Hatası (Offset Error — tüm girişler 0 iken çıkışta görülen istenmeyen gerilim), Tekdüzelik (Monotonicity — giriş kodu artarken çıkışın asla geriye düşmemesi) ve Durulma Süresi (Settling Time — çıkışın ±1/2 LSB içine oturma süresi). DAC girişinde MSB ağırlığı LSB'den çok büyük olduğundan, örneğin 8 bitlik 10000000₂ (128₁₀ → ≈2,5 V) girişi 01000000₂ (64₁₀ → ≈1,25 V) girişinin iki katı çıkış gerilimi üretir ve bağlı DC motoru daha hızlı döndürür.",
+      "bulletPoints": [
+        "ADC analog sinyali dijitale (sensör → mikrodenetleyici), DAC dijital sinyali analoğa (işlemci → hoparlör/motor) dönüştürür.",
+        "n bitlik bir dönüştürücü 2ⁿ basamağa sahiptir: 8 bit = 256 adım, 10 bit = 1024 adım, 12 bit = 4096 adım.",
+        "Adım gerilimi (Kuantum seviyesi): ΔV = (Vmax − Vmin) / 2ⁿ (ör. 0–5 V, 8 bit ADC0804'te 5/256 ≈ 19,5 mV).",
+        "Kritik ADC ölçütleri: çözünürlük, çevrim zamanı, örnekleme frekansı, kuantum seviyesi, doğruluk ve polarite.",
+        "Kritik DAC ölçütleri: çözünürlük, nicemleme boyutu, kayıklık (offset) hatası, tekdüzelik (monotonicity) ve durulma süresi."
+      ],
+      "examTip": "Çözünürlük ve adım hesaplarında 2'nin kuvvetlerini hızla kullan: 2⁸ = 256, 2¹⁰ = 1024, 2¹² = 4096. Ayrıca aralığın toplam genişliğine (Vmax − Vmin) dikkat et: −1 V ile +1 V arası 1 V değil, 2 V genişliğindedir!",
+      "commonMistakes": [
+        "Çift kutuplu (−1 V ile +1 V) giriş aralığında toplam gerilim farkını 1 V alıp adım boyutunu yarısı kadar yanlış hesaplamak.",
+        "İnternetten indirilen dijital müziğin kulaklığa verilmesini ADC sanmak (dijital veriden analog ses üretimi DAC işlemidir; mikrofonla ses kaydı ADC'dir).",
+        "Tekdüzelik (monotonicity) ile kayıklık hatasını (offset error) birbirine karıştırmak."
+      ],
+      "realWorldExample": "Akıllı telefonda konuşurken sesin mikrofondan alınıp dijitale çevrilmesi ADC, internetten dinlenen MP3/Spotify müziğinin dijital veriden analog ses dalgasına dönüştürülerek kulaklığa verilmesi ise DAC işlemidir.",
+      "textDiagram": "  Fiziksel Dünya (Analog) <-> Dijital İşlemci Köprüsü:\n  [Sensör/Mikrofon] --(Analog Vg)--> [ ADC (ADC0804) ] --(D7..D0)--> [ CPU / MCU ]\n  [Hoparlör/Motor ] <--(Analog Vç)-- [ DAC (DAC0800) ] <--(D7..D0)-- [ CPU / MCU ]\n  8-Bit (0..5V): Basamak = 2^8 = 256  |  Adım = 5V / 256 = 0,0195 V"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "LSB ve MSB",
+      "definition": "İkilik bir sayıda en sağdaki en düşük değerlikli bit LSB (Least Significant Bit), en soldaki en yüksek değerlikli bit ise MSB (Most Significant Bit) olarak adlandırılır."
+    },
+    {
+      "term": "Lojik Kapı",
+      "definition": "İkilik (0 ve 1) giriş sinyallerine AND, OR, NOT, NAND, NOR, EX-OR, EX-NOR veya BUFFER mantıksal işlemlerini uygulayarak çıkış üreten temel dijital elektronik devresi."
+    },
+    {
+      "term": "De Morgan Teoremleri",
+      "definition": "Boolean cebrinde (A+B)̅ = A̅·B̅ ve (A·B)̅ = A̅+B̅ özdeşlikleriyle mantık ifadelerinin dönüşümünü ve sadeleştirilmesini sağlayan iki temel kural."
+    },
+    {
+      "term": "Karnaugh Haritası (K-Map)",
+      "definition": "Doğruluk tablosundaki 1'lerin Gray kodu sırasıyla yerleştirilip 2ⁿ boyutunda gruplanmasıyla en sade Boolean denklemini veren grafiksel sadeleştirme yöntemi."
+    },
+    {
+      "term": "BCD (Binary Coded Decimal)",
+      "definition": "Onluk sayı sistemindeki 0–9 arasındaki her bir rakamın ikilik sayı sisteminde 4 bitlik gruplarla (0000–1001) ayrı ayrı kodlandığı gösterim biçimi."
+    },
+    {
+      "term": "Multiplexer (MUX) ve Demultiplexer (DEMUX)",
+      "definition": "MUX seçici girişlere göre 2ⁿ veri girişinden birini tek çıkışa aktaran veri seçici; DEMUX ise tek veri girişini 2ⁿ çıkıştan birine yönlendiren veri dağıtıcıdır."
+    },
+    {
+      "term": "Flip-Flop (FF)",
+      "definition": "Saat darbesi (Clock) ile kontrol edilen, Q ve Q̅ olmak üzere birbirinin tersi iki çıkışı bulunan ve 1 bitlik ikili veriyi saklayabilen temel ardışık mantık elemanı."
+    },
+    {
+      "term": "Sayıcı Modülü (Mod-N)",
+      "definition": "Bir dijital sayıcının başa dönmeden (tekrarlamadan) sayabildiği toplam farklı durum sayısı; n flip-flopla en fazla 2ⁿ durum (0 ile 2ⁿ−1 arası) sayılır."
+    },
+    {
+      "term": "Kaydedici (Register)",
+      "definition": "Çok bitlik ikili veriyi geçici olarak saklamak, seri-paralel dönüştürmek veya sağa-sola kaydırmak amacıyla flip-floplardan oluşturulan ardışık mantık devresi."
+    },
+    {
+      "term": "Kuantum (Adım) Seviyesi",
+      "definition": "Bir ADC veya DAC'ta dijital değerdeki 1 LSB'lik en küçük değişime karşılık gelen analog gerilim aralığı; ΔV = V_aralık / 2ⁿ ile hesaplanır."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Dijital elektronikte Nibble, Byte, Word ve Double Word kaç bitten oluşur?",
+      "back": "Nibble = 4 bit, Byte = 8 bit, Word = 16 bit (2 Byte), Double Word = 32 bit (4 Byte)."
+    },
+    {
+      "front": "EX-OR ve EX-NOR kapılarının çıkış kuralları arasındaki fark nedir?",
+      "back": "EX-OR kapısı girişler farklıyken (0-1, 1-0) çıkış 1, aynıyken 0 verir. EX-NOR kapısı ise girişler aynıyken (0-0, 1-1) çıkış 1, farklıyken 0 verir."
+    },
+    {
+      "front": "Karnaugh haritasında satır ve sütun başlıkları neden 00, 01, 10, 11 yerine 00, 01, 11, 10 sırasıyla yazılır?",
+      "back": "Yan yana bulunan iki komşu hücre arasında yalnızca tek bir bitin değişmesini (Gray kodu) sağlamak ve böylece değişen değişkeni gruplama sırasında doğru biçimde elemek için."
+    },
+    {
+      "front": "Yarım Toplayıcı (Half Adder) ile Tam Toplayıcı (Full Adder) arasındaki temel yapısal fark nedir?",
+      "back": "Yarım toplayıcının elde girişi yoktur (2 giriş: A, B; 1 XOR + 1 AND). Tam toplayıcının önceki basamaktan gelen elde girişi (Ci) vardır (3 giriş: A, B, Ci; 2 Yarım Toplayıcı + 1 OR)."
+    },
+    {
+      "front": "JK Flip-Flop'un RS Flip-Flop'a göre en büyük üstünlüğü nedir?",
+      "back": "RS flip-flop'ta S=1, R=1 durumu yasak/belirsiz çıkış üretirken, JK flip-flop'ta J=1, K=1 girişi her saat palsinde çıkışı kararlı biçimde tersler (Toggle modu)."
+    },
+    {
+      "front": "Asenkron sayıcı ile Senkron sayıcı arasındaki çalışma ve hız farkı nedir?",
+      "back": "Asenkron sayıcıda saat palsi sadece ilk FF'ye gider, diğerleri önceki FF çıkışından tetiklenir (basit ama yayılım gecikmesi nedeniyle yavaştır). Senkron sayıcıda saat palsi tüm FF'lere aynı anda uygulanır (gecikmesiz ve hızlıdır)."
+    },
+    {
+      "front": "0–5 V aralığında çalışan 8 bitlik bir ADC'nin (ADC0804) basamak sayısı ve adım gerilimi kaçtır?",
+      "back": "Basamak sayısı 2⁸ = 256, her bir adıma karşılık gelen gerilim 5 V / 256 ≈ 0,0195 V (19,5 mV)'tur."
+    },
+    {
+      "front": "Mikrofonla bilgisayara ses kaydetmek ve internetten hoparlörle müzik dinlemek sırasıyla hangi dönüştürücüye örnektir?",
+      "back": "Mikrofonla analog sesi dijitale çevirmek ADC (Analog-Dijital Dönüştürücü), dijital ses dosyasını hoparlör için analoğa çevirmek ise DAC (Dijital-Analog Dönüştürücü) örneğidir."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "İkilik (101101)₂ sayısının onluk sayı sistemindeki karşılığı 45'tir.",
+      "isTrue": true,
+      "explanation": "Doğru. 1×32 + 0×16 + 1×8 + 1×4 + 0×2 + 1×1 = 32 + 8 + 4 + 1 = 45 bulunur."
+    },
+    {
+      "statement": "NOR kapısının çıkışının lojik 1 olabilmesi için tüm girişlerinin lojik 0 olması gerekir.",
+      "isTrue": true,
+      "explanation": "Doğru. NOR kapısı OR işleminin tersidir; 0+0 = 0 olduğundan yalnızca tüm girişler 0 iken çıkış değillenerek 1 olur."
+    },
+    {
+      "statement": "Karnaugh haritasında 3 veya 6 adet komşu '1' hücresi tek bir grup içine alınarak sadeleştirme yapılabilir.",
+      "isTrue": false,
+      "explanation": "Yanlış. Karnaugh haritasında gruplama yalnızca 2'nin kuvvetleri (1, 2, 4, 8, 16) şeklinde yapılabilir; 3'lü veya 6'lı grup geçersizdir."
+    },
+    {
+      "statement": "Bir multiplexer (MUX) devresi, tek bir veri girişindeki sinyali seçici girişlere göre birden fazla çıkış hattına dağıtan devredir.",
+      "isTrue": false,
+      "explanation": "Yanlış. Bu tanım Demultiplexer (DEMUX — veri dağıtıcı) devresine aittir; Multiplexer (MUX) çoklu girişten birini seçip tek çıkışa aktarır."
+    },
+    {
+      "statement": "D tipi flip-flop, JK tipi flip-flop'un J ve K girişleri arasına bir NOT kapısı bağlanarak elde edilir.",
+      "isTrue": true,
+      "explanation": "Doğru. J doğrudan D'ye, K ise NOT kapısı üzerinden D̅'ye bağlandığında saat palsi geldiğinde Q = D olur."
+    },
+    {
+      "statement": "Giriş analog sinyalini 1024 eşit basamağa bölebilen bir ADC dönüştürücü 10 bitlik çözünürlüğe sahiptir.",
+      "isTrue": true,
+      "explanation": "Doğru. Basamak sayısı 2ⁿ ile hesaplanır; 2¹⁰ = 1024 olduğundan dönüştürücü 10 bitliktir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "İkilik sayı sisteminde 8 bitin yan yana gelmesiyle oluşan veri tipine ____, 16 bitin yan yana gelmesiyle oluşan veri tipine ise word denir.",
+      "answer": "byte",
+      "acceptableAnswers": [
+        "byte",
+        "bayt"
+      ],
+      "hint": "1 nibble = 4 bit, 2 nibble = 8 bit."
+    },
+    {
+      "prompt": "De Morgan teoremine göre (A + B)̅ ifadesinin Boolean eş değeri ____ şeklindedir.",
+      "answer": "A̅·B̅",
+      "acceptableAnswers": [
+        "A̅·B̅",
+        "A'·B'",
+        "A'.B'",
+        "A'B'"
+      ],
+      "hint": "Üst çizgiyi kır ve toplama (+) işaretini çarpmaya (·) çevir."
+    },
+    {
+      "prompt": "0–9 arası onluk rakamları 4 bitlik ikilik kodlara dönüştüren sisteme ____ (Binary Coded Decimal) denir.",
+      "answer": "BCD",
+      "acceptableAnswers": [
+        "BCD",
+        "Binary Coded Decimal"
+      ],
+      "hint": "7 segment göstergeleri süren 7447/7448 entegrelerinin giriş kodu."
+    },
+    {
+      "prompt": "JK tipi flip-flop'un J ve K girişlerinin birbirine kısa devre edilmesiyle elde edilen ve her saat palsinde çıkışı tersleyen flip-flop türü ____ tipi flip-floptur.",
+      "answer": "T",
+      "acceptableAnswers": [
+        "T",
+        "Toggle",
+        "T (Toggle)"
+      ],
+      "hint": "İngilizce 'Toggle' kelimesinin baş harfi."
+    },
+    {
+      "prompt": "Tetikleme saat sinyalinin (Clock) tüm flip-floplara aynı anda uygulandığı ve yayılım gecikmesinin oluşmadığı sayıcı türü ____ sayıcıdır.",
+      "answer": "senkron",
+      "acceptableAnswers": [
+        "senkron",
+        "eş zamanlı"
+      ],
+      "hint": "Asenkron sayıcının karşıtı."
+    },
+    {
+      "prompt": "Bir DAC devresinde tüm dijital giriş bitleri 0 iken çıkışta görülen istenmeyen sıfır dışı gerilime ____ hatası denir.",
+      "answer": "kayıklık",
+      "acceptableAnswers": [
+        "kayıklık",
+        "offset",
+        "offset error"
+      ],
+      "hint": "İngilizcesi 'offset error'."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "7408 Entegresi",
+      "right": "İçinde 4 adet iki girişli AND (VE) kapısı barındıran TTL entegre"
+    },
+    {
+      "left": "7447 / 7448 Entegresi",
+      "right": "4 bitlik BCD kodunu 7 segment LED gösterge sinyaline çeviren kod çözücü"
+    },
+    {
+      "left": "74LS83 Entegresi",
+      "right": "İki adet 4 bitlik ikilik sayıyı elde çıkışıyla toplayan tam toplayıcı"
+    },
+    {
+      "left": "7490 Entegresi",
+      "right": "0'dan 9'a kadar sayabilen Mod-10 (BCD) dijital sayıcı"
+    },
+    {
+      "left": "CD4017 Entegresi",
+      "right": "Her saat palsinde 10 çıkışını sırayla aktif eden yürüyen halka sayıcı"
+    },
+    {
+      "left": "ADC0804 Entegresi",
+      "right": "Analog giriş gerilimini 8 bitlik (256 basamaklı) dijital çıkışa çeviren dönüştürücü"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "İkilik sayı sistemindeki (1001 1011 0101 1101)₂ sayısının onaltılık (hexadecimal) sayı sistemindeki karşılığı aşağıdakilerden hangisidir?",
+      "options": [
+        "(9A5D)₁₆",
+        "(9B5D)₁₆",
+        "(8B5C)₁₆",
+        "(9B6D)₁₆"
+      ],
+      "correctIndex": 1,
+      "explanation": "4'lü gruplara ayırırsak: 1001 = 9, 1011 = 11 = B, 0101 = 5, 1101 = 13 = D olur. Birleştirildiğinde sonuç (9B5D)₁₆ olarak bulunur."
+    },
+    {
+      "question": "İkilik (11010)₂ sayısından (111)₂ sayısı çıkarıldığında elde edilen ikilik sonuç aşağıdakilerden hangisidir?",
+      "options": [
+        "(10001)₂",
+        "(10011)₂",
+        "(10101)₂",
+        "(10111)₂"
+      ],
+      "correctIndex": 1,
+      "explanation": "Onluk sağlama ile (11010)₂ = 26 ve (111)₂ = 7'dir. 26 − 7 = 19 olur. 19 = 16 + 2 + 1 = (10011)₂ bulunur."
+    },
+    {
+      "question": "Q = A·B + A·B̅ + A̅·B Boolean ifadesi sadeleştirildiğinde aşağıdakilerden hangisi elde edilir?",
+      "options": [
+        "A · B",
+        "A + B",
+        "A ⊕ B",
+        "A̅ + B̅"
+      ],
+      "correctIndex": 1,
+      "explanation": "İlk iki terimden A·(B + B̅) = A elde edilir. İfade Q = A + A̅·B hâline gelir. Boolean yutma kuralıyla (A + A̅·B = A + B) sonuç Q = A + B bulunur."
+    },
+    {
+      "question": "Girişine 8 farklı veri hattı bağlanan bir 8×1 Multiplexer (veri seçici) devresinde hangi girişin çıkışa aktarılacağını seçmek için kaç adet seçici (adres) ucu gereklidir?",
+      "options": [
+        "2 adet",
+        "3 adet",
+        "4 adet",
+        "8 adet"
+      ],
+      "correctIndex": 1,
+      "explanation": "n seçici bit ile 2ⁿ adet giriş seçilebilir. 2ⁿ = 8 olduğundan n = 3 adet seçici giriş (S0, S1, S2) yeterlidir."
+    },
+    {
+      "question": "İki adet 4 bitlik sayıyı toplayan 74LS83 tam toplayıcı devresinde elde girişi C0 = 0 iken elde edilebilecek en büyük toplam sonucunun onluk karşılığı kaçtır?",
+      "options": [
+        "15",
+        "16",
+        "30",
+        "32"
+      ],
+      "correctIndex": 2,
+      "explanation": "4 bitlik en büyük sayı (1111)₂ = 15'tir. İki sayının toplamı 15 + 15 = 30 = (11110)₂ olur (C4 = 1, S4..S1 = 1110)."
+    },
+    {
+      "question": "Dört adet JK flip-flop kullanılarak kurulan tam modlu (sıfırlamasız) bir asenkron sayıcı hangi aralıkta sayar ve kaç modludur?",
+      "options": [
+        "0'dan 7'ye kadar, Mod-8",
+        "0'dan 15'e kadar, Mod-16",
+        "1'den 16'ya kadar, Mod-15",
+        "0'dan 9'a kadar, Mod-10"
+      ],
+      "correctIndex": 1,
+      "explanation": "n = 4 flip-flop için sayma modu 2⁴ = 16 (Mod-16) ve sayabileceği aralık 0'dan 2⁴ − 1 = 15'e kadardır (0000'dan 1111'e)."
+    },
+    {
+      "question": "8 bitlik bir ADC0804 devresinde giriş gerilim aralığı −1 V ile +1 V arasında değiştirilmektedir. Bu durumda ADC'nin her bir dijital adımına (kuantum seviyesine) karşılık gelen gerilim yaklaşık kaç mV olur?",
+      "options": [
+        "3,91 mV",
+        "7,81 mV",
+        "19,53 mV",
+        "39,06 mV"
+      ],
+      "correctIndex": 1,
+      "explanation": "Toplam giriş gerilim aralığı V_aralık = +1 V − (−1 V) = 2 V'tur. 8 bit için basamak sayısı 2⁸ = 256 olduğundan adım boyutu ΔV = 2 V / 256 = 0,0078125 V ≈ 7,81 mV bulunur."
+    },
+    {
+      "question": "0–5 V çıkışlı 8 bitlik bir DAC çıkışına bağlı DC motor sürücüye sırasıyla (10000000)₂ ve (01000000)₂ dijital verileri uygulanıyor. Motor hızı hakkında ne söylenebilir?",
+      "options": [
+        "(01000000)₂ uygulandığında motor daha hızlı döner.",
+        "(10000000)₂ uygulandığında motor iki kat daha yüksek gerilim alarak daha hızlı döner.",
+        "İki durumda da sadece tek bit 1 olduğu için motor aynı hızda döner.",
+        "Her iki durumda da çıkış 0 V olur ve motor dönmez."
+      ],
+      "correctIndex": 1,
+      "explanation": "MSB bitinin ağırlığı diğer bitlerden büyüktür: (10000000)₂ = 128₁₀ (çıkış ≈ 2,5 V), (01000000)₂ = 64₁₀ (çıkış ≈ 1,25 V). Dolayısıyla (10000000)₂ girişinde DAC çıkış gerilimi iki kat yüksek olur ve motor daha hızlı döner."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir doğruluk tablosundan Karnaugh haritası kullanarak en sade lojik devreyi tasarlama adımlarını doğru sıraya diziniz:",
+      "items": [
+        "Değişken sayısına uygun (4, 8 veya 16 hücreli) Karnaugh haritası çizilir ve satır/sütunlar Gray kodu (00, 01, 11, 10) ile etiketlenir.",
+        "Doğruluk tablosunda çıkışı Q = 1 yapan satırlar haritadaki karşılık gelen hücrelere yerleştirilir.",
+        "Komşu '1' hücreleri 2ⁿ (1, 2, 4, 8) boyutundaki mümkün olan en büyük dikdörtgen/kare gruplar hâlinde birleştirilir.",
+        "Her grupta sabit kalan değişkenler çarpım olarak yazılıp OR ile toplanır ve sade lojik kapı şeması çizilir."
+      ]
+    },
+    {
+      "prompt": "4 bitlik Seri Giriş-Seri Çıkışlı (SISO) D flip-flop kaydedicisinde '1' bitinin girişten en son çıkışa ulaşma sırasını düzenleyiniz:",
+      "items": [
+        "Başlangıçta tüm flip-floplar sıfırlanır (A=0, B=0, C=0, D=0) ve ilk FF'nin D girişine 1 uygulanır.",
+        "1. saat darbesinde (Clk) girişteki 1 bilgisi A çıkışına aktarılır (1000).",
+        "2. ve 3. saat darbelerinde veri sırasıyla B ve C flip-floplarına kaydırılır (0100 → 0010).",
+        "4. saat darbesinde veri son flip-flop'un D çıkışından seri çıkış olarak alınır (0001)."
+      ]
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "0–9 Sayıcıda 9'dan Sonra 10 Yerine 0'a Dönmeme Arızası",
+      "scenario": "Bir öğrenci 4 adet JK flip-flop ile 0–9 arası sayan Mod-10 (BCD) asenkron yukarı sayıcı kurup çıkışını BCD→7 Segment kod çözücüye bağlıyor. Ancak sayıcı 0'dan 9'a kadar düzgün saydıktan sonra 0'a dönmek yerine anlamsız 7 segment şekilleri göstererek 15'e kadar saymaya devam ediyor. Öğrenci, 10 sayısını ((1010)₂ = D=1, C=0, B=1, A=0) algılayıp tüm FF'lerin aktif düşük Reset uçlarına bağlaması gereken NAND kapısını devreye eklemeyi unuttuğunu fark ediyor.",
+      "question": "Sayıcının 9'dan (1001) hemen sonra 10'u (1010) görmeden 0000'a sıfırlanması için hangi çıkışlar bir NAND kapısına bağlanıp aktif düşük Reset (CLR) uçlarına verilmelidir?",
+      "options": [
+        "Yalnızca A (LSB) ve C çıkışları",
+        "B (2¹ = 2) ve D (2³ = 8) çıkışları (2 + 8 = 10 durumunu yakalar)",
+        "A, B, C ve D çıkışlarının dördü birden (15 durumunu yakalar)",
+        "Yalnızca D çıkışının değili (D̅)"
+      ],
+      "correctIndex": 1,
+      "explanation": "0–9 arası sayan Mod-10 sayıcıda 9'dan (1001) sonraki ilk yasak durum 10 = (1010)₂'dir. Bu durumda ilk kez aynı anda D=1 (8) ve B=1 (2) olur. B ve D çıkışları 2 girişli NAND kapısına verildiğinde 10 anında NAND çıkışı 0 olur ve tüm FF'lerin aktif düşük Reset uçlarını tetikleyerek sayıcıyı anında 0000'a sıfırlar."
+    },
+    {
+      "title": "7 Segment Göstergede Rakamların Ters (Sönük Segmentlerin Yanık) Görünmesi",
+      "scenario": "Atölyede Temrin 86'daki BCD→7 Segment kod çözücü uygulamasını kuran bir öğrenci, 7447 (aktif düşük çıkışlı, ortak anot uyumlu) kod çözücü entegresinin çıkışlarına elindeki ortak katotlu 7 segment display'i bağlayıp ortak ucu GND'ye veriyor. Girişe 0000 (0 rakamı) verdiğinde normalde a,b,c,d,e,f yanıp g sönük olması gerekirken yalnızca ortadaki g segmentinin yandığını, diğer 6 segmentin söndüğünü gözlemliyor.",
+      "question": "Bu ters görünümün nedeni nedir ve hangi düzeltme yapılmalıdır?",
+      "options": [
+        "Besleme gerilimi 5 V yerine 12 V yapılmalıdır.",
+        "7447 aktif düşük (0) çıkış ürettiği için ortak anotlu 7 segment display (+Vcc ortaklı) ile kullanılmalıdır; ortak katotlu display için aktif yüksek çıkışlı 7448 entegresi seçilmelidir.",
+        "Girişteki BCD anahtarları ters çevrilerek 1111 yapılmalıdır.",
+        "7 segment göstergenin tüm segment dirençleri sökülüp kısa devre edilmelidir."
+      ],
+      "correctIndex": 1,
+      "explanation": "7447 entegresi yanması gereken segmentlere lojik 0, sönük kalması gereken segmentlere lojik 1 gönderir (ortak anot display içindir). Ortak katot display bağlandığında 0 gönderilen segmentler söner, 1 gönderilen (ör. '0' rakamında sadece g) segment yanar. Çözüm, 7447 ile ortak anot display (+Vcc ortak) veya ortak katot display ile 7448 entegresi kullanmaktır."
+    }
+  ]
+}

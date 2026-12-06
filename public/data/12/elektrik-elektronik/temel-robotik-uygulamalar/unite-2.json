@@ -1,0 +1,444 @@
+{
+  "id": "12-elektrik-elektronik-temel-robotik-uygulamalar-u2",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Temel Robotik Uygulamalar",
+  "subjectSlug": "temel-robotik-uygulamalar",
+  "unitNumber": 2,
+  "title": "Mikrodenetleyiciler ve Donanımları",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "Temel Robotik Uygulamalar 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TEMEL ROBOTİK UYGULAMALAR_11-12 (ELEKTRİK ELEKTRONİK TEKNOLOJİSİ).pdf",
+    "pages": "46-61",
+    "chapter": "2. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Mikrodenetleyicinin İç Yapısı: CPU ve Bellek Birimleri",
+      "coreIdea": "Mikrodenetleyici (MCU), merkezi işlem birimi (CPU), farklı amaçlı bellek birimleri ve giriş-çıkış donanımlarını tek yonga üzerinde birleştiren programlanabilir gömülü sistem çipidir.",
+      "detailedExplanation": "Mikrodenetleyici (MCU), ev aletlerinden otomotiv ve robotik sistemlere kadar gömülü uygulamalarda bilgisayarın temel bileşenlerini tek bir entegre devrede toplar. Yapının beyni olan Merkezi İşlem Birimi (CPU), bellekten aldığı makine komutlarını çözümler ve sırayla yürütür; toplama-çıkarma gibi aritmetik işlemler ile VE, VEYA, karşılaştırma gibi mantıksal işlemleri yapar ve bellek ile giriş-çıkış portları arasındaki veri akışını yönetir. MCU içinde dört farklı bellek bölgesi görev paylaşır: Flash bellek enerji kesildiğinde içeriğini koruyan kalıcı bellektir ve derlenmiş program kodlarını saklar. RAM (SRAM) programın çalışma anındaki değişkenleri ve geçici işlem verilerini tutar; güç kesildiğinde içeriği silinir. EEPROM yine kalıcı olup elektriksel olarak silinip yazılabilir; sensör kalibrasyon katsayıları, PID ayarları veya kullanıcı tercihleri gibi küçük ama güç kesilince kaybolmaması gereken veriler için idealdir. SFR (Özel Fonksiyon Kayıtları) ise veri saklamak için değil, doğrudan port yönlerini, zamanlayıcıları, ADC'yi ve kesme bayraklarını donanım seviyesinde kontrol etmek için CPU tarafından okunup yazılan özel kayıt alanıdır.",
+      "bulletPoints": [
+        "CPU aritmetik/mantıksal işlemleri yürütür ve bellek-port arasındaki veri akışını koordine eder.",
+        "Flash bellek kalıcıdır; derlenmiş program makine kodları burada depolanır.",
+        "RAM (SRAM) geçicidir; çalışma anındaki değişkenler ve yığın verileri tutulur, enerji gidince silinir.",
+        "EEPROM kalıcıdır; sensör kalibrasyon değerleri ve küçük ayar verileri elektriksel olarak güncellenebilir.",
+        "SFR (Özel Fonksiyon Kayıtları) veri depolamaz; port, timer, ADC ve kesme donanımlarını yönetir."
+      ],
+      "examTip": "Bellek türlerini üç kelimeyle ayır: Flash = Program (kalıcı), RAM = Değişken (geçici), EEPROM = Kalibrasyon/Ayar (kalıcı), SFR = Donanım Kontrol Kaydı.",
+      "commonMistakes": [
+        "Program değişkenlerinin EEPROM veya Flash içinde sürekli değiştiğini sanmak (çalışma zamanı değişkenleri SRAM'de tutulur).",
+        "SFR kayıtlarını normal veri depolama belleği olarak değerlendirmek."
+      ],
+      "realWorldExample": "Bir çizgi izleyen robotta QTR sensör dizisinin siyah-beyaz kalibrasyon eşik değerleri EEPROM'a kaydedilir; böylece robotun pili kapatılıp açıldığında yeniden kalibrasyon yapmadan Flash'taki program bu eşikleri okuyarak çalışır.",
+      "textDiagram": "+----------------------------------------------------------+\n|                MIKRODENETLEYICI (MCU)                    |\n|  +-----------+    +---------+  +-------+  +----------+   |\n|  |    CPU    |<-->|  FLASH  |  | SRAM  |  |  EEPROM  |   |\n|  | (ALU+CU)  |    | (Kod)   |  |(Gecici|  |(Kalibr.) |   |\n|  +-----+-----+    +---------+  +-------+  +----------+   |\n|        |                                                 |\n|  +-----v-----+    +----------------------------------+   |\n|  |    SFR    |<-->| GPIO Portlari / Timer / ADC / PWM|   |\n|  +-----------+    +----------------------------------+   |\n+----------------------------------------------------------+",
+      "codeExample": "// EEPROM'a kalibrasyon esigi kaydetme ve okuma (Arduino)\n#include <EEPROM.h>\nconst int ADRES_ESIK = 0;\nint sensorEsik = 520; // SRAM'de tutulan calisma degiskeni\n\nvoid setup() {\n  Serial.begin(9600);\n  EEPROM.put(ADRES_ESIK, sensorEsik); // Kalici olarak EEPROM'a yaz\n  int okunanEsik = 0;\n  EEPROM.get(ADRES_ESIK, okunanEsik); // Guc acildiginda geri oku\n  Serial.print(\"Kayitli Kalibrasyon Esigi: \");\n  Serial.println(okunanEsik);\n}\nvoid loop() {}"
+    },
+    {
+      "heading": "Pinler, Giriş-Çıkış Portları ve Pin Çoklama (Multiplexing)",
+      "coreIdea": "Mikrodenetleyici pinleri port adı verilen gruplar hâlinde düzenlenir ve çoklama (multiplexing) sayesinde tek bir fiziksel pin yazılımla farklı donanım görevlerine atanabilir.",
+      "detailedExplanation": "Mikrodenetleyicinin dış dünya ile kurduğu elektriksel arayüz fiziksel pinlerdir. Besleme (VCC/GND), sıfırlama (MCLR/RESET) ve haricî saat (OSC) gibi sabit görevli özel pinlerin dışında kalan uçlar Genel Amaçlı Giriş/Çıkış (GPIO) olarak sensörlerden veri okumak (giriş) veya LED, röle, motor sürücü gibi elemanları tetiklemek (çıkış) için kullanılır. Donanım verimliliğini artırmak amacıyla pek çok pin yalnızca dijital GPIO değil, aynı zamanda ADC, PWM, UART, SPI veya I2C gibi ikincil donanım işlevlerini de üstlenebilir; bir fiziksel pinin birden fazla görev arasında programla seçilebilmesine çoklama (multiplexing) denir. Pinler mimariye bağlı olarak Port A, Port B, Port C gibi 8'li veya daha geniş gruplara ayrılır ve A0, PB1, RA0 şeklinde adlandırılır. Port gruplaması, aynı porttaki 8 pini tek bir SFR yazma komutuyla eş zamanlı okuyup yazmaya imkân vererek yüksek hızlı robotik kontrol ve düzenli yazılım-donanım etkileşimi sağlar.",
+      "bulletPoints": [
+        "VCC/GND güç beslemesini, MCLR/RESET sıfırlamayı, OSC ise saat sinyali girişini sağlar.",
+        "GPIO pinleri yazılımla giriş (sensör/buton okuma) veya çıkış (LED/sürücü kontrolü) olarak yapılandırılır.",
+        "Çoklama (multiplexing), aynı fiziksel pinin programla GPIO, ADC, PWM veya UART/SPI/I2C işlevine atanmasıdır.",
+        "Port A, Port B, Port C gibi gruplamalar pinlere tek tek yerine toplu (paralel) erişim hızı kazandırır.",
+        "ATmega328P gibi 8-bit MCU'larda DDRx yönü, PORTx çıkışı, PINx ise giriş durumunu yöneten SFR kayıtlarıdır."
+      ],
+      "examTip": "Pin çoklama (multiplexing) tanımını mutlaka bil: Bir pinin yalnızca GPIO değil, programlama yoluyla ADC/PWM/UART/SPI/I2C gibi ikincil görevler üstlenebilmesidir.",
+      "commonMistakes": [
+        "Bir pini hem UART haberleşmesi hem de aynı anda dijital motor kontrol çıkışı olarak çakıştırmak.",
+        "Her pinin sınırsız akım verebildiğini sanmak (tipik I/O pin sınırı 20 mA, mutlak maksimum 40 mA'dir)."
+      ],
+      "realWorldExample": "8 sensörlü bir çizgi izleyen robotta sensörlerin tamamını aynı porta (örneğin PORTD) bağlayarak tek bir saat çevriminde `PIND` kaydını okumak, `digitalRead()` fonksiyonunu 8 kez çağırmaktan onlarca kat daha hızlıdır.",
+      "textDiagram": "ATmega328P PORT B PIN COKLAMA (MULTIPLEXING) ORNEGI\n-------------------------------------------------------\nPB0 (D8)  --> GPIO / Timer1 Input Capture\nPB1 (D9)  --> GPIO / PWM (OC1A)\nPB2 (D10) --> GPIO / PWM (OC1B) / SPI SS\nPB3 (D11) --> GPIO / PWM (OC2A) / SPI MOSI\nPB4 (D12) --> GPIO / SPI MISO\nPB5 (D13) --> GPIO / SPI SCK / Dahili LED",
+      "codeExample": "// SFR (DDRB ve PORTB) ile Port B pinlerine toplu erisim (AVR/Arduino Uno)\nvoid setup() {\n  // PB0..PB3 (D8..D11) cikis, PB4..PB5 giris yap (0b00001111)\n  DDRB = 0x0F;\n}\n\nvoid loop() {\n  PORTB = 0b00001010; // D9 ve D11 ayni anda HIGH\n  delay(300);\n  PORTB = 0b00000101; // D8 ve D10 ayni anda HIGH\n  delay(300);\n}"
+    },
+    {
+      "heading": "Çevre Birimleri ve 7 Adımlı Mikrodenetleyici Çalışma Prensibi",
+      "coreIdea": "Osilatör, zamanlayıcı, PWM, ADC, kesme ve WDT gibi çevre birimleri CPU yükünü azaltır; MCU enerjilendiğinde sürekli Getirme-Çözümleme-Yürütme-Yazma döngüsüyle çalışır.",
+      "detailedExplanation": "Mikrodenetleyiciyi robotik uygulamalarda güçlü kılan unsur, CPU etrafına entegre edilen donanımsal çevre birimleridir. Osilatör tüm birimlerin senkron çalışması için saat darbesini üretir. Zamanlayıcılar (Timer) CPU'yu bekletmeden süre ölçer ve periyodik kesmeler oluşturur. PWM birimi dijital darbenin görev oranını (duty cycle) değiştirerek DC motor hızı ve servo konumu üretir. ADC analog sensör voltajını sayısal değere (örneğin 10-bit 0–1023 veya 12-bit 0–4095) çevirir; DAC ise tersini yapar ancak her MCU'da bulunmaz. Program Sayacı (PC) yürütülecek bir sonraki komutun bellek adresini tutar. Kesme Birimi (Interrupt) acil bir olayda (buton, enkoder darbesi) ana akışı anında duraklatıp öncelikli alt programı çalıştırır. WDT (Watchdog Timer) yazılım kilitlendiğinde sistemi otomatik resetler. UART, SPI ve I2C ise haricî modüllerle seri haberleşmeyi yürütür. Çalışma prensibi 7 ardışık adımdan oluşur: (1) Program Yükleme (derlenmiş makine kodunun Flash'a yazılması), (2) Güç Verme (Program Sayacının başlangıç adresi olan 0x0000'ı göstermesi), (3) Komut Getirme (Fetch), (4) Komut Çözümleme (Decode), (5) Komut Yürütme (Execute), (6) Belleğe Yazma (Write-back) ve (7) Döngü (PC'nin bir sonraki adrese ilerlemesi).",
+      "bulletPoints": [
+        "WDT (Watchdog Timer), yazılım sonsuz döngüye girip kilitlendiğinde mikrodenetleyiciyi otomatik sıfırlar.",
+        "Kesme (Interrupt) birimi, enkoder sayımı veya acil durdurma gibi zaman kritik olaylara anında yanıt verir.",
+        "ADC analog sensörleri dijitale çevirir; DAC dijitalden analoga çevirir ve her mikrodenetleyicide yer almaz.",
+        "Güç verildiğinde Program Sayacı (PC) varsayılan başlangıç adresini (genellikle 0x0000) işaret eder.",
+        "Getirme -> Çözümleme -> Yürütme -> Yazma adımları enerji kesilene dek kesintisiz tekrarlanır."
+      ],
+      "examTip": "7 adımlı çalışma sırasını ezberle: 1. Program Yükleme -> 2. Güç Verme -> 3. Komut Getirme -> 4. Komut Çözümleme -> 5. Komut Yürütme -> 6. Belleğe Yazma -> 7. Döngü.",
+      "commonMistakes": [
+        "Zamanlayıcı ve kesme yerine uzun `delay()` kullanarak robotun engellere geç tepki vermesine neden olmak.",
+        "ADC ile DAC'ın görevlerini tersine çevirmek."
+      ],
+      "realWorldExample": "Bir mobil robotun tekerlek enkoderi haricî kesme (INT0) pinine bağlandığında, ana döngü Bluetooth verisi işlerken bile enkoderin her darbesi kaçırılmadan donanımsal kesmeyle sayılır.",
+      "textDiagram": "MIKRODENETLEYICI KOMUT DONGUSU\n[1. Program Yukleme (Flash)] -> [2. Guc Verme (PC = 0x0000)]\n                                            |\n      +-------------------------------------+\n      v\n[3. Komut Getirme (Fetch)] --> [4. Komut Cozumleme (Decode)]\n      ^                                     |\n      |                                     v\n[7. Dongu (PC++)] <-- [6. Bellege Yazma] <-- [5. Komut Yurutme]",
+      "codeExample": "// Harici kesme (Interrupt) ile enkoder darbesi sayma + ADC okuma\nvolatile unsigned long enkoderSayac = 0;\nconst int ENKODER_PIN = 2; // INT0 kesme pini\n\nvoid enkoderISR() {\n  enkoderSayac++; // Donanim kesmesi: cok kisa tutulmali\n}\n\nvoid setup() {\n  pinMode(ENKODER_PIN, INPUT_PULLUP);\n  attachInterrupt(digitalPinToInterrupt(ENKODER_PIN), enkoderISR, RISING);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int pilHam = analogRead(A0); // 10-bit ADC (0..1023)\n  Serial.print(\"Darbe: \"); Serial.print(enkoderSayac);\n  Serial.print(\" | ADC: \"); Serial.println(pilHam);\n  delay(200);\n}"
+    },
+    {
+      "heading": "Mikrodenetleyici Sınıflandırması: Veri Yolu, Aile ve Komut Seti",
+      "coreIdea": "Mikrodenetleyiciler 8/16/32/64-bit veri yolu genişliğine, AVR/PIC/ARM çekirdek ailelerine ve RISC/CISC komut seti mimarilerine göre sınıflandırılır.",
+      "detailedExplanation": "Robotik projeye uygun çipi seçebilmek için üç temel sınıflandırma eksenini bilmek gerekir. Birincisi veri yolu genişliğidir: 8-bit mikrodenetleyiciler veriyi 8 bitlik paketlerle işler; çizgi izleyen, basit sensör okuma ve birkaç servo kontrolü için yeterli ve ekonomiktir. 16-bit çipler motor kontrolü ve temel DSP görevlerinde, 32-bit çipler çoklu sensör füzyonu, yüksek hızlı haberleşme ve otonom navigasyonda, 64-bit mimariler ise büyük veri ve yapay zekâ ağırlıklı endüstriyel gömülü sistemlerde öne çıkar. İkinci eksen temel mimari aileleridir: AVR ailesi genellikle 8-bit olup kullanım kolaylığı ve geniş topluluğuyla eğitim kartlarında yaygındır; PIC ailesi 8-bitten 32-bite kadar düşük maliyet ve düşük güç tüketimiyle basit endüstriyel kontrolde tercih edilir; ARM ailesi ise genellikle 32-bit yüksek performans ve enerji verimliliğiyle modern endüstriyel robotlarda standarttır. Üçüncü eksen komut seti mimarisidir: RISC (Azaltılmış Komut Setli) mimaride az sayıda sade komut bulunur ve çoğu komut tek saat darbesinde tamamlanır, bu da yüksek hız ve düşük güç tüketimi getirir. CISC (Karmaşık Komut Setli) mimaride tek komut çok aşamalı iş yapar ancak birden fazla saat darbesi ve daha karmaşık donanım gerektirir. Modern bazı MCU'lar ise RISC temelini özel hızlandırıcı komutlarla birleştiren genişletilmiş mimari kullanır.",
+      "bulletPoints": [
+        "Veri yolu genişliği (8/16/32/64-bit) işlemcinin tek hamlede işlediği veri miktarını ve hesaplama gücünü belirler.",
+        "AVR eğitim/hobi kartlarında, PIC düşük güç/maliyetli kontrolde, ARM ise 32-bit yüksek performanslı endüstriyel sistemlerde yaygındır.",
+        "RISC mimarisinde komutların çoğu tek saat darbesinde tamamlanır; donanımı sade ve güç tüketimi düşüktür.",
+        "CISC mimarisi geniş ve karmaşık komut setine sahiptir; komutlar çoğunlukla birden fazla saat darbesi harcar.",
+        "Genişletilmiş komut seti mimarileri, RISC hızını DSP veya çarpma-toplama gibi özel ek komutlarla destekler."
+      ],
+      "examTip": "RISC = Az ve sade komut, tek saat darbesi, düşük güç (modern MCU'ların çoğu). CISC = Çok ve karmaşık komut, çok saat darbesi, karmaşık donanım.",
+      "commonMistakes": [
+        "PIC mikrodenetleyicilerin yalnızca 8-bit üretildiğini sanmak (8-bitten 32-bite kadar modelleri vardır).",
+        "Daha fazla komut sayısının (CISC) her zaman daha hızlı yürütme anlamına geldiğini düşünmek."
+      ],
+      "realWorldExample": "Bir çizgi izleyen eğitim robotu 8-bit RISC tabanlı AVR (ATmega328P) ile rahatlıkla yönetilirken, 6 eksenli ters kinematik ve FOC fırçasız motor kontrolü yapan endüstriyel kol 32-bit ARM Cortex-M çekirdeği gerektirir.",
+      "textDiagram": "MIKRODENETLEYICI SINIFLANDIRMA MATRISI\n+------------------+----------------------+---------------------+\n| Veri Yolu        | Mimari Ailesi        | Komut Seti          |\n+------------------+----------------------+---------------------+\n| 8-bit  (Temel)   | AVR (Egitim/Hobi)    | RISC (Tek saat, az) |\n| 16-bit (Orta/DSP)| PIC (Dusuk guc/end.) | CISC (Cok saat, cok)|\n| 32-bit (Gelismis)| ARM (32-bit yuksek)  | Genisletilmis RISC  |\n| 64-bit (YZ/End.) |                      |                     |\n+------------------+----------------------+---------------------+",
+      "codeExample": "// Veri yolu genisligi ve ADC cozunurlugu karsilastirma hesabi\nvoid setup() {\n  Serial.begin(9600);\n  // 8-bit AVR (Arduino Uno) -> 10-bit ADC, 5.0V referans\n  float adim8BitKart = 5.0 / 1024.0;   // ~4.88 mV / adim\n  // 32-bit Kablosuz Kart (ESP32) -> 12-bit ADC, 3.3V referans\n  float adim32BitKart = 3.3 / 4096.0;  // ~0.81 mV / adim\n  Serial.print(\"10-bit ADC cozunurluk (mV): \"); Serial.println(adim8BitKart * 1000, 2);\n  Serial.print(\"12-bit ADC cozunurluk (mV): \"); Serial.println(adim32BitKart * 1000, 2);\n}\nvoid loop() {}"
+    },
+    {
+      "heading": "Geliştirme Kartları, Tek Kart Bilgisayarlar ve Genişleme Donanımları",
+      "coreIdea": "Başlangıç 8-bit kartları, dahili Wi-Fi/BT'li 32-bit kartlar, yüksek performanslı ARM kartları ve Linux çalıştıran tek kart bilgisayarlar farklı proje katmanlarına hitap eder.",
+      "detailedExplanation": "Mikrodenetleyiciler projelerde çoğunlukla hazır geliştirme kartları üzerinde kullanılır. Başlangıç seviyesi 8-bit AVR kartları (örneğin Arduino Uno eşdeğeri: 16 MHz saat hızı, 5 V çalışma gerilimi, 7–12 V giriş gerilimi, 32 KB Flash, 2 KB SRAM, 1 KB EEPROM, 14 dijital pin [3, 5, 6, 9, 10, 11 PWM], 6 analog giriş A0–A5, pin başı 20 mA / maks. 40 mA, 3,3 V çıkışı 50 mA) eğitim için idealdir. Kablosuz haberleşmeli 32-bit geliştirme kartları (örneğin ESP32 sınıfı: çift çekirdekli Tensilica Xtensa LX6, 160–240 MHz, 3,3 V çalışma / 5 V giriş gerilimi, 4 MB Flash, 520 KB SRAM, 34 dijital pin, 18 adet 12-bit ADC, 2 adet 8-bit DAC, dahili Wi-Fi/Bluetooth, SPI/I2C/UART/CAN ve tüm dijital pinlerde PWM) IoT ve kablosuz robotlarda kullanılır. Yüksek performanslı 32-bit ARM kartları (örneğin STM32 sınıfı) çok sayıda donanımsal PWM kanalı ve düşük güç tüketimiyle hassas servo/step kontrolü sunar. Tek Kart Bilgisayarlar (SBC, örneğin Raspberry Pi) ise tam teşekküllü bir işletim sistemi (Linux) çalıştırırken GPIO pinleriyle donanım kontrolü de yapabilir; kamera tabanlı görüntü işleme ve yapay zekâda tercih edilir. Ayrıca haricî kabloyla bağlanan tek görevli küçük kartlara modül, ana kartın üstüne doğrudan oturtulup kablolamayı azaltan kartlara ise genişleme kartı (shield) denir.",
+      "bulletPoints": [
+        "Başlangıç 8-bit AVR kartı: 16 MHz, 5 V lojik, 32 KB Flash, 2 KB SRAM, 1 KB EEPROM, 6 PWM (3,5,6,9,10,11) ve 6 analog pin.",
+        "Kablosuz 32-bit kart (Xtensa LX6): 160-240 MHz, 3,3 V lojik, 4 MB Flash, 520 KB SRAM, 18×12-bit ADC, 2×8-bit DAC, Wi-Fi + Bluetooth.",
+        "Yüksek performanslı ARM kartları çoklu donanımsal PWM çıkışlarıyla karmaşık motor senkronizasyonunda öne çıkar.",
+        "Tek kart bilgisayarlar (SBC) Linux gibi işletim sistemleri çalıştırarak görüntü işleme ve yapay zekâyı GPIO ile birleştirir.",
+        "Modül kartlar kabloyla bağlanır; genişleme kartları (shield) geliştirme kartının üstüne doğrudan takılır."
+      ],
+      "examTip": "Başlangıç kartının (5 V lojik, 32 KB Flash, 6 PWM) ile kablosuz 32-bit kartın (3,3 V lojik, 4 MB Flash, 18×12-bit ADC, 2×DAC) teknik farklarını mutlaka karşılaştırmalı bil.",
+      "commonMistakes": [
+        "3,3 V çalışma gerilimli 32-bit kablosuz kartların GPIO pinlerine doğrudan 5 V sensör sinyali uygulamak (pin hasar görür).",
+        "Tek kart bilgisayarı (Linux çalıştıran SBC) sıradan bir 8-bit mikrodenetleyici kartıyla aynı kategoriye koymak."
+      ],
+      "realWorldExample": "Bir akıllı tarım robotunda kamera ile bitki hastalığı tespiti için tek kart bilgisayar (Linux + OpenCV), motor ve sulama vanası gibi gerçek zamanlı düşük seviye kontroller için ise 8-bit veya 32-bit mikrodenetleyici kartı birlikte kullanılır.",
+      "textDiagram": "KART KATEGORILERI KARSILASTIRMASI\n-----------------------------------------------------------------\n[8-bit Baslangic]  16 MHz  | 5V   | 32 KB Flash | 6 PWM  | Basit\n[32-bit Kablosuz]  240 MHz | 3.3V | 4 MB Flash  | WiFi/BT| IoT\n[32-bit ARM]       Yuksek  | 3.3V | Coklu PWM   | Dusuk P| End.\n[Tek Kart PC]      GHz     | OS   | Kamera+GPIO | Linux  | YZ/CV",
+      "codeExample": "// Baslangic kartinda (5V, 6 PWM) ve 32-bit kartta (3.3V) gerilim uyumu kontrolu\nconst float KART_LOJIK_V = 3.3; // Kablosuz 32-bit kart lojik seviyesi\nconst float SENSOR_CIKIS_V = 5.0; // 5V cikis veren sensor\n\nvoid setup() {\n  Serial.begin(9600);\n  if (SENSOR_CIKIS_V > KART_LOJIK_V) {\n    // R1 = 1k, R2 = 2k gerilim bolucu: Vout = 5.0 * 2 / (1+2) = 3.33V\n    float bolunmusV = SENSOR_CIKIS_V * (2000.0 / (1000.0 + 2000.0));\n    Serial.print(\"Uyari: Lojik seviye donusturucu/bolucu gerekli! Vout=\");\n    Serial.println(bolunmusV, 2);\n  }\n}\nvoid loop() {}"
+    },
+    {
+      "heading": "Robotik Projelerde Mikrodenetleyici Seçim Kriterleri",
+      "coreIdea": "Doğru mikrodenetleyici seçimi robotun görev tanımından başlar; işlemci performansı, pin/PWM kapasitesi, haberleşme, güç tüketimi ve topluluk desteği birlikte değerlendirilir.",
+      "detailedExplanation": "Başarılı bir robotik proje için mikrodenetleyici seçiminin ilk adımı robotun yapacağı görevlerin, sensör-motor sayısının ve iletişim ihtiyaçlarının netleştirilmesidir. Altı temel seçim kriteri değerlendirilir: (1) İşlemci performansı; mimari genişlik (8/16/32-bit), saat hızı (MHz) ve çekirdek sayısı (eş zamanlı görev yönetimi) ile ölçülür. (2) Giriş/çıkış pin sayısı ve özellikleri; her sensör ve motor sürücü için yeterli GPIO, analog sensörler (LDR vb.) için ADC, hız ve servo açı kontrolü için yeterli PWM çıkışı bulunmalıdır. (3) Haberleşme birimleri; UART, I2C ve SPI protokollerinin donanımsal olarak hazır bulunması ek devre ihtiyacını ortadan kaldırır. (4) Kablosuz bağlantı gereksinimi; mobil uygulama veya ağ tabanlı kontrol isteniyorsa dahili Wi-Fi/Bluetooth destekli kartlar seçilir. (5) Güç tüketimi ve taşınabilirlik; batarya ömrü ve motor sürücü/besleme voltaj uyumu dikkate alınır. (6) Programlama kolaylığı ve topluluk desteği; zengin kütüphane ve örnek proje ekosistemi geliştirme süresini kısaltır. Buna göre çizgi izleyen, ışık izleyen ve engelden kaçan robotlar başlangıç seviyesi kartlarla; çok servolu örümcek ve robot kol ile hızlı tepkili sumo robotlar başlangıç veya yüksek pinli kablosuz/32-bit kartlarla; kameralı görüntü işleyen robotlar ise tek kart bilgisayarlarla gerçekleştirilir.",
+      "bulletPoints": [
+        "İşlemci performansını belirleyen üç temel etken: mimari genişlik, saat hızı ve çekirdek sayısıdır.",
+        "Işık izleyen (LDR) projelerde yeterli analog giriş (ADC), çok servolu örümcek/kol robotlarında ise çoklu PWM çıkışı belirleyicidir.",
+        "Donanımsal UART, I2C ve SPI birimleri ek dönüştürücü donanım ihtiyacını ortadan kaldırır.",
+        "Görüntü işleme ve kamera destekli robotlarda mikrodenetleyici yerine Linux çalıştıran tek kart bilgisayar seçilir.",
+        "Geniş topluluk desteği ve hazır kütüphaneler eğitim projelerinde hata ayıklama süresini büyük ölçüde azaltır."
+      ],
+      "examTip": "Tablo 2.3 eşleştirmelerine dikkat et: Çizgi/Işık/Engel -> Başlangıç seviyesi kart; Wi-Fi kontrollü -> Kablosuz kart; Görüntü işleyen -> Tek kart bilgisayar.",
+      "commonMistakes": [
+        "Basit bir çizgi izleyen robot için gereksiz yere yüksek güç tüketen ve pahalı tek kart bilgisayar seçmek.",
+        "12 servo motorlu bir örümcek robot için yalnızca 6 PWM pinli kart seçip ek servo sürücü kartı (PCA9685 vb.) planlamamak."
+      ],
+      "realWorldExample": "18 servo motorlu bir altı ayaklı robotta Arduino Uno'nun 6 donanımsal PWM pini yetersiz kaldığından ya daha yüksek pinli/kablosuz bir 32-bit kart ya da I2C üzerinden 16 kanal PWM üreten bir genişleme sürücü kartı seçilir.",
+      "textDiagram": "MIKRODENETLEYICI SECIM KARAR AGACI\n[Gorev Tanimi]\n   |-- Kamera / Görüntü Isleme / Linux? ---> [Tek Kart Bilgisayar]\n   |-- Dahili Wi-Fi / Bluetooth (IoT)?  ---> [32-bit Kablosuz Kart]\n   |-- Coklu Hizli Motor / Hassas PWM?  ---> [32-bit ARM Kart]\n   +-- Temel IR / LDR / HC-SR04 / 2 DC? ---> [8-bit Baslangic Karti]",
+      "codeExample": "// Proje gereksinimine gore pin butcesi kontrol betigi\nint gerekenDijital = 6;  // Motor surucu (IN1..IN4 + ENA/ENB)\nint gerekenAnalog  = 5;  // 5'li IR cizgi sensor dizisi\nint gerekenPWM     = 2;  // 2 adet DC motor hiz kontrolu\n\nvoid setup() {\n  Serial.begin(9600);\n  bool baslangicKartiUygun = (gerekenDijital <= 14) &&\n                             (gerekenAnalog  <= 6)  &&\n                             (gerekenPWM     <= 6);\n  Serial.println(baslangicKartiUygun ? \"8-bit Baslangic Karti Uygun\"\n                                     : \"Daha Yuksek Pinli Kart Secin\");\n}\nvoid loop() {}"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Mikrodenetleyici (MCU)",
+      "definition": "CPU, bellek birimleri, giriş/çıkış portları ve çevre birimlerini tek bir yarı iletken yongada toplayan programlanabilir entegre.",
+      "note": "Gömülü kontrol ve eğitim robotlarının temel kontrol birimidir."
+    },
+    {
+      "term": "SFR (Özel Fonksiyon Kayıtları)",
+      "definition": "Mikrodenetleyici içindeki portlar, zamanlayıcılar, ADC ve kesme gibi donanım birimlerini kontrol etmek için kullanılan özel bellek kayıt alanı."
+    },
+    {
+      "term": "Çoklama (Multiplexing)",
+      "definition": "Tek bir fiziksel mikrodenetleyici pininin programlama yoluyla GPIO, ADC, PWM veya seri haberleşme gibi birden fazla işlevden birine atanabilmesi."
+    },
+    {
+      "term": "Program Sayacı (PC)",
+      "definition": "CPU içinde bulunan ve bellekten getirilecek bir sonraki komutun adresini tutan özel kayıt birimi.",
+      "note": "Güç verildiğinde genellikle 0x0000 başlangıç adresini gösterir."
+    },
+    {
+      "term": "Watchdog Timer (WDT)",
+      "definition": "Yazılım belirli bir süre içinde yanıt vermeyip kilitlendiğinde mikrodenetleyiciyi otomatik olarak sıfırlayan (resetleyen) güvenlik zamanlayıcısı."
+    },
+    {
+      "term": "Kesme (Interrupt)",
+      "definition": "Haricî bir pin değişimi veya zamanlayıcı dolması gibi acil olaylarda ana program akışını geçici durdurup öncelikli kodu çalıştıran donanım mekanizması."
+    },
+    {
+      "term": "RISC Mimarisi",
+      "definition": "Az sayıda sade komuttan oluşan ve komutların çoğunu tek saat darbesinde yürüterek yüksek hız ve düşük güç tüketimi sağlayan işlemci mimarisi."
+    },
+    {
+      "term": "Tek Kart Bilgisayar (SBC)",
+      "definition": "Tam teşekküllü bir işletim sistemi (ör. Linux) çalıştırabilen ve aynı zamanda GPIO pinleriyle donanım kontrolü yapabilen yüksek işlem güçlü kart."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Flash, RAM (SRAM) ve EEPROM belleklerinin temel farkları nelerdir?",
+      "back": "Flash: kalıcı program kodu; RAM: geçici çalışma değişkenleri (enerji gidince silinir); EEPROM: kalıcı ayar ve kalibrasyon verileri.",
+      "hint": "Kalıcılık ve kullanım amacı",
+      "tag": "Bellek"
+    },
+    {
+      "front": "SFR (Özel Fonksiyon Kayıtları) ne için kullanılır?",
+      "back": "Veri depolamak için değil; giriş/çıkış portları, zamanlayıcılar, ADC ve kesmeler gibi iç donanım birimlerini kontrol etmek için kullanılır.",
+      "hint": "Donanım yönetimi",
+      "tag": "İç Yapı"
+    },
+    {
+      "front": "Mikrodenetleyicilerde WDT (Watchdog Timer) hangi sorunu önler?",
+      "back": "Programın kilitlenmesini veya sonsuz döngüde kalmasını önler; belirli sürede yanıt gelmezse sistemi otomatik olarak resetler.",
+      "hint": "Bekçi köpeği zamanlayıcısı",
+      "tag": "Çevre Birimi"
+    },
+    {
+      "front": "Başlangıç seviyesi 8-bit AVR geliştirme kartının PWM destekli dijital pin numaraları hangileridir?",
+      "back": "Toplam 6 adet PWM pini bulunur: 3, 5, 6, 9, 10 ve 11 numaralı dijital pinler.",
+      "hint": "Tablo 2.1 verisi",
+      "tag": "Donanım"
+    },
+    {
+      "front": "Kablosuz haberleşmeli 32-bit kartın (Xtensa LX6) çalışma gerilimi, ADC ve DAC özellikleri nelerdir?",
+      "back": "3,3 V çalışma gerilimi (5 V giriş), 18 adet 12-bit ADC girişi, 2 adet 8-bit DAC çıkışı, 4 MB Flash ve 520 KB SRAM.",
+      "hint": "Tablo 2.2 verisi",
+      "tag": "Donanım"
+    },
+    {
+      "front": "RISC ve CISC mimarileri arasındaki temel fark nedir?",
+      "back": "RISC az sayıda sade komutu çoğunlukla tek saat darbesinde ve düşük güçle yürütür; CISC karmaşık komutları birden fazla saat darbesinde işler.",
+      "hint": "Komut seti mimarisi",
+      "tag": "Mimari"
+    },
+    {
+      "front": "Modül ile genişleme kartı (shield) arasındaki fark nedir?",
+      "back": "Modül genellikle kablolarla bağlanan tek amaçlı küçük karttır; genişleme kartı (shield) doğrudan geliştirme kartının üstüne takılarak kablolamayı azaltır.",
+      "hint": "Fiziksel montaj farkı",
+      "tag": "Donanım"
+    },
+    {
+      "front": "Kamera ile görüntü işleme yapacak bir robot için hangi kontrol kartı türü seçilmelidir?",
+      "back": "Linux işletim sistemi, kamera arayüzü ve yüksek hesaplama gücü sunan Tek Kart Bilgisayar (SBC).",
+      "hint": "Tablo 2.3 uygulama eşleştirmesi",
+      "tag": "Seçim"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "RAM bellekte tutulan değişkenler mikrodenetleyicinin enerjisi kesildiğinde silinir.",
+      "isTrue": true,
+      "explanation": "Doğrudur; RAM (SRAM) geçici çalışma belleğidir ve güç kesildiğinde verilerini kaybeder."
+    },
+    {
+      "statement": "Her mikrodenetleyicide dahili Sayısal-Analog Dönüştürücü (DAC) birimi standart olarak bulunur.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; ADC çoğu mikrodenetleyicide bulunurken DAC her mikrodenetleyicide yer almaz (örneğin başlangıç seviyesi 8-bit AVR kartında DAC yoktur)."
+    },
+    {
+      "statement": "Pinlerin Port A, Port B, Port C şeklinde gruplanması yazılım sırasında pinlere toplu erişim ve düzenli kontrol sağlar.",
+      "isTrue": true,
+      "explanation": "Doğrudur; port gruplaması sayesinde aynı porta ait pinler tek komutla grup hâlinde okunup yazılabilir."
+    },
+    {
+      "statement": "RISC tabanlı mikrodenetleyicilerde komutların çoğu tek saat darbesinde tamamlanır ve donanım yapısı daha sadedir.",
+      "isTrue": true,
+      "explanation": "Doğrudur; bu özellik RISC mimarisine yüksek hız ve düşük güç tüketimi avantajı kazandırır."
+    },
+    {
+      "statement": "Başlangıç seviyesi 8-bit AVR geliştirme kartının her bir I/O pini doğrudan 500 mA motor akımı sağlayabilir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; Tablo 2.1'e göre her I/O pin için önerilen akım 20 mA, mutlak maksimum sınır ise 40 mA'dir."
+    },
+    {
+      "statement": "Kablosuz haberleşmeli 32-bit geliştirme kartları (Xtensa LX6) 3,3 V çalışma gerilimine ve dahili Wi-Fi/Bluetooth desteğine sahiptir.",
+      "isTrue": true,
+      "explanation": "Doğrudur; Tablo 2.2'de belirtildiği üzere 3,3 V lojik seviyesiyle çalışır ve dahili Wi-Fi ile Bluetooth içerir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Mikrodenetleyicide kalibrasyon verileri ve kullanıcı ayarları gibi küçük kalıcı verilerin saklandığı, elektriksel olarak silinip yazılabilen bellek türü ____'dur.",
+      "answer": "EEPROM",
+      "acceptableAnswers": ["eeprom"],
+      "hint": "Başlangıç kartında 1 KB kapasitededir.",
+      "explanation": "EEPROM enerji kesildiğinde verileri korur ve çalışma sırasında küçük ayarların güncellenmesine olanak verir."
+    },
+    {
+      "prompt": "Bir mikrodenetleyici pininin yalnızca GPIO değil aynı zamanda ADC, PWM veya UART gibi ikincil görevlerde kullanılabilmesine ____ denir.",
+      "answer": "çoklama",
+      "acceptableAnswers": ["Çoklama", "multiplexing", "Multiplexing"],
+      "hint": "İngilizcesi multiplexing'dir.",
+      "explanation": "Pin çoklama sayesinde sınırlı fiziksel bacak sayısıyla çok sayıda çevre birimi desteklenir."
+    },
+    {
+      "prompt": "Programın kilitlenmesini önlemek için belirli sürede yanıt gelmediğinde mikrodenetleyiciyi otomatik sıfırlayan birime ____ denir.",
+      "answer": "WDT",
+      "acceptableAnswers": ["Watchdog Timer", "watchdog", "wdt"],
+      "hint": "Üç harfli kısaltma ile ifade edilir.",
+      "explanation": "WDT (Watchdog Timer), gömülü sistemlerin sahada kilitlenip kalmasını engelleyen güvenlik mekanizmasıdır."
+    },
+    {
+      "prompt": "CPU içinde yürütülecek bir sonraki komutun bellek adresini tutan özel kayıt birimine ____ denir.",
+      "answer": "program sayacı",
+      "acceptableAnswers": ["Program sayacı", "Program Sayacı", "PC"],
+      "hint": "Güç verildiğinde 0x0000'ı işaret eder.",
+      "explanation": "Her komut çalıştırıldığında Program Sayacı otomatik olarak bir sonraki komutun adresine ilerler."
+    },
+    {
+      "prompt": "Sensörlerden gelen sürekli değişen analog gerilimleri mikrodenetleyicinin işleyebileceği dijital sayılara çeviren birime ____ denir.",
+      "answer": "ADC",
+      "acceptableAnswers": ["Analog-Sayısal Dönüştürücü", "analog-sayısal dönüştürücü", "adc"],
+      "hint": "Analog-to-Digital Converter kısaltmasıdır.",
+      "explanation": "ADC, LDR veya analog mesafe sensörü gibi sürekli sinyalleri sayısal verilere dönüştürür."
+    },
+    {
+      "prompt": "Geliştirme kartının üzerine doğrudan takılarak bağlantı kapasitesini artıran ve kablolama karmaşasını azaltan kartlara ____ denir.",
+      "answer": "genişleme kartı",
+      "acceptableAnswers": ["Genişleme kartı", "shield", "genişleme kartları"],
+      "hint": "İngilizcede shield olarak bilinir.",
+      "explanation": "Genişleme kartları ana kartın pin dizilimine doğrudan oturarak modül bağlantılarını düzenler."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "Flash Bellek", "right": "Derlenmiş program kodunun saklandığı kalıcı bellek", "hint": "Başlangıç kartında 32 KB" },
+    { "left": "SFR", "right": "Port, zamanlayıcı ve ADC donanımlarını yöneten kayıt alanı", "hint": "Özel Fonksiyon Kayıtları" },
+    { "left": "Osilatör", "right": "CPU ve birimlerin senkron çalışması için saat sinyali üretir", "hint": "Frekans kaynağı" },
+    { "left": "Kesme Birimi", "right": "Acil olayda ana akışı durdurup öncelikli işlem tetikler", "hint": "Interrupt" },
+    { "left": "AVR Ailesi", "right": "Genellikle 8-bit, kolay kullanımlı eğitim/hobi MCU ailesi", "hint": "Arduino Uno çekirdeği" },
+    { "left": "ARM Ailesi", "right": "32-bit yüksek performanslı ve enerji verimli endüstriyel MCU", "hint": "STM32 vb." },
+    { "left": "Tek Kart Bilgisayar", "right": "Linux işletim sistemi ve GPIO ile görüntü işleme desteği", "hint": "SBC" }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdaki bellek birimlerinden hangisi veri depolamak için değil, giriş/çıkış portları, zamanlayıcılar ve ADC gibi donanım birimlerini doğrudan kontrol etmek için kullanılır?",
+      "options": [
+        "Flash Bellek",
+        "EEPROM",
+        "SFR (Özel Fonksiyon Kayıtları)",
+        "Haricî SD Kart"
+      ],
+      "correctIndex": 2,
+      "explanation": "SFR (Special Function Registers), CPU'nun mikrodenetleyici içindeki çevre birimlerine komut göndermek ve durum okumak için eriştiği donanım kontrol kayıtlarıdır."
+    },
+    {
+      "question": "Tablo 2.1'e göre başlangıç seviyesi 8-bit AVR geliştirme kartının teknik özellikleri aşağıdakilerden hangisinde doğru verilmiştir?",
+      "options": [
+        "160 MHz saat hızı, 3,3 V çalışma gerilimi, 4 MB Flash, 520 KB SRAM",
+        "16 MHz saat hızı, 5 V çalışma gerilimi, 32 KB Flash, 2 KB SRAM, 1 KB EEPROM",
+        "240 MHz saat hızı, 12 V çalışma gerilimi, 18 adet 12-bit ADC, 2 adet DAC",
+        "64-bit işlemci, Linux işletim sistemi, 4 GB RAM"
+      ],
+      "correctIndex": 1,
+      "explanation": "Başlangıç seviyesi 8-bit AVR kartı 16 MHz saat hızına, 5 V çalışma gerilimine, 32 KB Flash, 2 KB SRAM ve 1 KB EEPROM belleğe sahiptir."
+    },
+    {
+      "question": "Bir mikrodenetleyicide program çalışması sırasında donanımsal olarak periyodik süre ölçen ve CPU'nun bekleme yükünü azaltan çevre birimi hangisidir?",
+      "options": [
+        "DAC",
+        "Zamanlayıcı (Timer)",
+        "EEPROM",
+        "MCLR Pini"
+      ],
+      "correctIndex": 1,
+      "explanation": "Zamanlayıcılar sayma işlemlerini donanımsal olarak yürüttüğü için CPU'nun yükünü azaltır ve belirli aralıklarla kesme üretebilir."
+    },
+    {
+      "question": "Kablosuz haberleşmeli 32-bit bir kartta (Tablo 2.2) bulunan 12-bit çözünürlüklü ADC girişi, 0–3,3 V analog gerilim aralığını kaç farklı dijital basamağa (değere) ayırır?",
+      "options": [
+        "256 (0–255)",
+        "1024 (0–1023)",
+        "2048 (0–2047)",
+        "4096 (0–4095)"
+      ],
+      "correctIndex": 3,
+      "explanation": "12-bit çözünürlük 2^12 = 4096 farklı dijital seviye (0 ile 4095 arası tam sayı) anlamına gelir."
+    },
+    {
+      "question": "Işığı takip eden bir robotta 4 adet LDR (fotodirenç) okunacak ve 2 adet DC motor PWM ile sürülecektir. Tablo 2.3'e göre en ekonomik ve uygun kart seçimi hangisidir?",
+      "options": [
+        "Başlangıç seviyesi 8-bit mikrodenetleyici geliştirme kartı",
+        "64-bit endüstriyel sunucu kartı",
+        "Linux tabanlı tek kart bilgisayar",
+        "Yalnızca DAC çıkışı bulunan ses işlemcisi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Başlangıç seviyesi karttaki 6 analog giriş (A0–A5) 4 LDR için, 6 PWM çıkışı ise 2 DC motor kontrolü için fazlasıyla yeterlidir ve en ekonomik çözümdür."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi mikrodenetleyicinin işlemci performansını doğrudan belirleyen üç temel faktörden biridir?",
+      "options": [
+        "Kartın fiziksel rengi",
+        "Mimari (bit genişliği), saat hızı ve çekirdek sayısı",
+        "Jumper kablo uzunluğu",
+        "Breadboard satır sayısı"
+      ],
+      "correctIndex": 1,
+      "explanation": "İşlemci performansı; veri yolu mimarisi (8/16/32-bit), saat hızı (saniyedeki işlem sayısı) ve çekirdek sayısı (eş zamanlı görev yürütme) tarafından belirlenir."
+    },
+    {
+      "question": "RISC ve CISC komut seti mimarileri kıyaslandığında RISC mimarisinin gömülü sistemlerde yaygın tercih edilmesinin temel nedeni nedir?",
+      "options": [
+        "Her komutun onlarca saat darbesi sürmesi",
+        "Az sayıda sade komutun çoğunlukla tek saat darbesinde düşük güçle yürütülmesi",
+        "Sadece masaüstü bilgisayarlarda çalışabilmesi",
+        "RAM ve Flash belleğe hiç ihtiyaç duymaması"
+      ],
+      "correctIndex": 1,
+      "explanation": "RISC mimarisi sade donanımı, tek saat darbesinde yürütülen hızlı komutları ve düşük enerji tüketimi sayesinde gömülü mikrodenetleyicilerde standart hâline gelmiştir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Bir mikrodenetleyicinin çalışma prensibini oluşturan 7 adımı baştan sona doğru sıraya diziniz.",
+      "items": [
+        "Program Yükleme: Derlenmiş makine kodu Flash/ROM belleğe yazılır.",
+        "Güç Verme: Program sayacı başlangıç adresini (0x0000) işaret eder.",
+        "Komut Getirme: CPU, program sayacının gösterdiği adresteki komutu alır.",
+        "Komut Çözümleme: Komut çözücü işlemin türünü belirler.",
+        "Komut Yürütme: CPU ilgili aritmetik/mantık veya I/O işlemini yapar.",
+        "Belleğe Yazma: Üretilen sonuç kayda veya bellek adresine yazılır.",
+        "Döngü: Program sayacı bir sonraki komuta ilerler ve işlem tekrarlanır."
+      ],
+      "explanation": "Mikrodenetleyici enerjilendiği sürece Fetch -> Decode -> Execute -> Write-back döngüsünü kesintisiz sürdürür."
+    },
+    {
+      "prompt": "Bir robotik proje için mikrodenetleyici seçimi sürecini mantıksal sıraya diziniz.",
+      "items": [
+        "Robotun görevlerini, kullanılacak sensör ve motor sayılarını netleştir.",
+        "Gerekli GPIO, analog (ADC), PWM ve haberleşme (UART/I2C/SPI) pin bütçesini çıkar.",
+        "İşlemci performansı (mimari, saat hızı, çekirdek) ve kablosuz iletişim ihtiyacını belirle.",
+        "Batarya güç bütçesi, çalışma gerilimi uyumu ve kütüphane/topluluk desteğine göre kartı kesinleştir."
+      ],
+      "explanation": "Kart seçimi her zaman görev ve I/O gereksinimlerinin analizinden başlayıp performans, güç ve yazılım desteği doğrulamasıyla sonuçlanır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "3,3 V Kablosuz Karta 5 V Ultrasonik Sensör Bağlama Hatası",
+      "scenario": "Bir öğrenci Wi-Fi üzerinden kontrol edeceği engelden kaçan robotunda başlangıç seviyesi 8-bit kart yerine dahili Wi-Fi'li 32-bit Xtensa LX6 kartına (Tablo 2.2) geçmiştir. Ancak 5 V ile çalışan HC-SR04 sensörünün ECHO çıkışını doğrudan 32-bit kartın GPIO pinine bağlamış ve kısa süre sonra ilgili pin çalışmaz hâle gelmiştir.",
+      "question": "Bu arızanın nedeni ve doğru bağlantı yöntemi nedir?",
+      "options": [
+        "32-bit kartın 160-240 MHz hızı HC-SR04'ün 40 kHz sinyalini bozmuştur; saat hızı düşürülmelidir.",
+        "Kablosuz 32-bit kartın çalışma lojik gerilimi 3,3 V'tur; 5 V ECHO sinyali doğrudan uygulandığı için pin zarar görmüştür, gerilim bölücü (ör. 1 kΩ / 2 kΩ) veya lojik seviye dönüştürücü kullanılmalıdır.",
+        "Sensör ECHO ucu mutlaka DAC pinine bağlanmalıdır.",
+        "Kartın 520 KB SRAM belleği ultrasonik ölçüm için yetersiz kalmıştır."
+      ],
+      "correctIndex": 1,
+      "explanation": "32-bit kablosuz kartların (ESP32 sınıfı) GPIO çalışma gerilimi 3,3 V'tur. 5 V çıkış veren sensör sinyalleri dirençli gerilim bölücü veya seviye dönüştürücü ile 3,3 V'a indirilmeden bağlanmamalıdır."
+    },
+    {
+      "title": "Kamera ile Nesne Takibi Yapan Robotta Kart Yetersizliği",
+      "scenario": "Bir proje ekibi gerçek zamanlı kamera görüntüsü alıp renk ve yüz tanıma yaparak hareket eden bir robot tasarlamak istemektedir. İlk denemede 8-bit, 16 MHz saat hızlı ve 2 KB SRAM'li başlangıç seviyesi mikrodenetleyici kartı kullanmış ancak tek bir kamera karesini bile belleğe sığdıramamıştır.",
+      "question": "Bu proje için donanım mimarisi nasıl güncellenmelidir?",
+      "options": [
+        "Aynı 8-bit kartın EEPROM belleği görüntü işleme RAM'i olarak kullanılmalıdır.",
+        "Linux işletim sistemi, kamera arayüzü ve yüksek işlem gücü sunan bir Tek Kart Bilgisayar (SBC) seçilmeli; gerekirse alt seviye motor kontrolü seri haberleşme ile bir MCU'ya devredilmelidir.",
+        "Karta yalnızca bir breadboard ve jumper kablo eklemek işlem gücünü artırır.",
+        "8-bit kartın 3,3 V çıkışından (50 mA) kameraya paralel besleme çekilmelidir."
+      ],
+      "correctIndex": 1,
+      "explanation": "2 KB SRAM tek bir düşük çözünürlüklü görüntüyü bile tutamaz. Görüntü işleme ve yapay zekâ algoritmaları için Tek Kart Bilgisayar (Raspberry Pi vb.) gereklidir."
+    }
+  ]
+}

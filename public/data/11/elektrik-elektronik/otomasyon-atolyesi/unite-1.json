@@ -1,0 +1,606 @@
+{
+  "id": "11-elektrik-elektronik-otomasyon-atolyesi-u1",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Otomasyon Atölyesi",
+  "subjectSlug": "otomasyon-atolyesi",
+  "unitNumber": 1,
+  "title": "Endüstriyel Sensörler",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Otomasyon Atölyesi 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/OTOMASYON ATÖLYESİ-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "14-54",
+    "chapter": "1. Öğrenme Birimi: Endüstriyel Sensörler"
+  },
+  "summaryCards": [
+    {
+      "heading": "Endüstriyel Sensörlerin Yapısı, Kablo Renk Kodları ve Seçim Kriterleri",
+      "coreIdea": "Endüstriyel sensörler; ısı, ışık, basınç, hareket ve konum gibi fiziksel veya kimyasal büyüklükleri algılayarak kontrol sistemlerinin işleyebileceği elektriksel sinyallere dönüştüren otomasyon elemanlarıdır.",
+      "detailedExplanation": "Modern üretim, gıda, otomotiv ve haberleşme tesislerinde otomasyon sistemlerinin sahadaki gözü ve kulağı sensörlerdir. Endüstriyel sensörler 10-230 V AC/DC aralığında çalışabilecek biçimde üretilmekle birlikte, iş güvenliği ve PLC girişleriyle doğrudan uyumluluk nedeniyle uygulamalarda çoğunlukla 24 VDC besleme gerilimi tercih edilir. Sensörler iki, üç veya dört kablolu yapıdadır ve IEC renk standardına göre kablo uçları kesin biçimde tanımlanır: Kahverengi (BN) pozitif (+) besleme, mavi (BU) negatif (–) besleme, siyah (BK) ana sinyal çıkış ucu ve beyaz (WH) ikinci (tamamlayıcı) sinyal çıkış ucudur. Endüstriyel sensörler dört temel ölçüte göre sınıflandırılır: giriş büyüklüğüne göre (mekanik, termal, elektriksel, manyetik, optik, kimyasal), çıkış büyüklüğüne göre (dijital lojik 0/1 veya analog 0-10 V / 0-20 mA / 4-20 mA), besleme durumuna göre (haricî enerji gerektirmeyen pasif sensörler ile haricî besleme gerektiren aktif sensörler) ve algılama biçimine göre (temaslı ve temassız). Ayrıca iş güvenliği için kullanılan ve acil stop gibi görev yapan sarı renkli makine emniyet sensörleri (güvenlik switchi), fonksiyonel emniyet standardı olan IEC 61508 kapsamında seçilerek tehlike anında kumanda ve/veya güç devresinin enerjisini keser.",
+      "bulletPoints": [
+        "Kablo renk standardı: BN (Kahverengi) = +24 V, BU (Mavi) = 0 V, BK (Siyah) = Sinyal çıkışı (NO/NC), WH (Beyaz) = Tamamlayıcı çıkış.",
+        "İyi bir sensörün ölçme sınırları proses aralığını kapsamalı, çıkış işareti kontrol cihazına uygun olmalı ve ölçtüğü büyüklüğü bozmamalıdır.",
+        "Pasif sensörler (potansiyometre, LDR, termokupl, fotodiyot) haricî güç kaynağı olmadan sinyal üretir; aktif sensörler haricî besleme ister.",
+        "Sensör seçiminde algılanacak malzeme/ortam, besleme gerilimi, dijital/analog çıkış, fiziksel boyut, algılama mesafesi, NO/NC ve PNP/NPN yapısı birlikte değerlendirilir.",
+        "Makine emniyet sensörleri (güvenlik switchleri) IEC 61508 standardına göre seçilir ve ayırt edici sarı renkle üretilir."
+      ],
+      "examTip": "Kablo renk kısaltmalarını İngilizce karşılıklarından hatırla: BN = Brown (Kahverengi, +), BU = Blue (Mavi, -), BK = Black (Siyah, çıkış), WH = White (Beyaz, 2. çıkış).",
+      "commonMistakes": [
+        "BU (mavi) ile BN (kahverengi) veya BK (siyah) kısaltmalarını karıştırıp sensöre ters besleme vermek.",
+        "Pasif ve aktif sensör ayrımını çıkışın dijital/analog olmasıyla karıştırmak; ayrım yalnızca haricî besleme gereksinimine göredir.",
+        "Sensörün mekanik sabitleme aparatını ihmal ederek titreşimli ortamda algılama mesafesinin bozulmasına yol açmak."
+      ],
+      "realWorldExample": "Bir otomotiv montaj hattında kapı koruma kapağına takılan IEC 61508 uyumlu sarı güvenlik switchi, operatör kapağı açtığı anda robot hücresinin güç devresini keserek kazayı önler.",
+      "textDiagram": "+--------------------+      +-------------------+      +---------------------+\n|  FİZİKSEL GİRİŞ    |      | ENDÜSTRİYEL SENSÖR|      |  ELEKTRİKSEL ÇIKIŞ  |\n| Isı, Işık, Basınç, | ---> | BN (+24V)  BU (0V)| ---> | Dijital (0/1) veya  |\n| Konum, Manyetik    |      | BK (Çıkış) WH (2.)|      | Analog (0-10V/4-20mA)|\n+--------------------+      +-------------------+      +---------------------+"
+    },
+    {
+      "heading": "NPN ve PNP Çıkış Tipleri, NO/NC Kontak Yapıları ve Seri/Paralel Bağlantı",
+      "coreIdea": "PNP sensörler algılama anında çıkıştan pozitif (+24 V, source/kaynak) sinyal, NPN sensörler ise negatif (0 V, sink/akım çeken) sinyal verir; birden fazla sensör VE/VEYA mantığı için seri veya paralel bağlanabilir.",
+      "detailedExplanation": "Endüstriyel dijital sensörlerde çıkış katı transistörlüdür ve yükün (sinyal lambası, röle bobini veya PLC girişi) nasıl bağlanacağını belirleyen iki temel çıkış tipi bulunur. PNP tipi (kaynak/source) sensörde cisim algılandığında siyah çıkış ucundan pozitif (+24 V) sinyal alınır; bu nedenle yükün bir ucu siyah çıkış ucuna, diğer ucu güç kaynağının negatif (0 V) ucuna bağlanır. NPN tipi (akım çeken/sink) sensörde ise cisim algılandığında siyah çıkış ucu negatif (0 V) potansiyeli aktarır; dolayısıyla yükün bir ucu sensörün çıkış ucuna, diğer ucu pozitif (+24 V) beslemeye bağlanır. Kontak davranışı bakımından Normalde Açık (NO) sensörler yalnızca cismi algıladığında çıkış sinyali üretir; Normalde Kapalı (NC) sensörler ise normal durumda sürekli çıkış verir ve cismi algıladığında sinyali keser. Dört kablolu NO+NC sensörlerde siyah ve beyaz kablolar zıt iki çıkışı aynı anda sunar. Birden fazla sensörün aynı anda algılama yapması gerektiğinde seri bağlantı (VE mantığı), herhangi bir sensörün algılama yapması yeterli olduğunda paralel bağlantı (VEYA mantığı) tercih edilir. Seri bağlantıda her sensör üzerindeki gerilim düşümü dikkate alınmalı ve üretici sınırları aşılmamalıdır.",
+      "bulletPoints": [
+        "PNP (Source) çıkış: Cisim algılanınca +24 V verir; yük Siyah (BK) ile 0 V (Mavi/–) arasına bağlanır.",
+        "NPN (Sink) çıkış: Cisim algılanınca 0 V verir; yük +24 V (Kahverengi/+) ile Siyah (BK) arasına bağlanır.",
+        "NO (Normalde Açık): Algılama anında çıkış aktifleşir. NC (Normalde Kapalı): Algılama anında çıkış kesilir.",
+        "Seri sensör bağlantısı tüm sensörler aynı anda algıladığında (VE mantığı) yüke enerji verir.",
+        "Paralel sensör bağlantısı sensörlerden en az biri algıladığında (VEYA mantığı) yüke enerji verir."
+      ],
+      "examTip": "PNP'nin başındaki 'P' harfini 'Pozitif (+) çıkış', NPN'nin başındaki 'N' harfini 'Negatif (–) çıkış' olarak kodla; yük her zaman çıkışın zıt kutbuna tamamlanır.",
+      "commonMistakes": [
+        "PNP sensörde yükü +24 V ile siyah kablo arasına bağlamak (iki uç da +24 V olacağı için yük çalışmaz).",
+        "NPN sensörde yükü siyah kablo ile 0 V arasına bağlamak (potansiyel fark oluşmadığı için çıkış alınamaz).",
+        "Avrupa ve Türkiye'de yaygın kullanılan PNP tipi sensörü, ortak ucu +24 V (sink) olarak bağlanmış PLC giriş kartına doğrudan bağlayıp sinyal okuyamamak."
+      ],
+      "realWorldExample": "Bir hidrolik preste kalıbın hem sol hem sağ kılavuz pimine tam oturduğunu doğrulamak için iki PNP NO endüktif sensör seri bağlanır; yalnızca ikisi birden metal pimi gördüğünde pres iniş izni verilir.",
+      "textDiagram": "  PNP (Source) Bağlantı                 NPN (Sink) Bağlantı\n+24V ----+----[BN]                   +24V ----+----[BN]      +---( Yük )---+\n         |    |  SENSÖR  |                    |    |  SENSÖR |             |\n         |    |  PNP NO  |--[BK]--+           |    |  NPN NO |--[BK]-------+\n         |    +---[BU]---+        |           |    +---[BU]--+\n         |         |           ( Yük )        |         |\n  0V ----+---------+--------------+    0V ----+---------+",
+      "codeExample": "// Sensör seri (VE) ve paralel (VEYA) bağlantılarının PLC mantık karşılığı:\n// Seri Bağlantı (S1 VE S2 aktifse çıkış):     Q0.0 := I0.0 AND I0.1;\n// Paralel Bağlantı (S1 VEYA S2 aktifse çıkış): Q0.1 := I0.0 OR  I0.1;\n// NC sensör kablo kopması güvenliği: Normalde I0.2 = 1, algılama veya kopmada I0.2 = 0"
+    },
+    {
+      "heading": "Dijital Yaklaşım Sensörleri: Endüktif, Kapasitif ve Manyetik Sensörler",
+      "coreIdea": "Endüktif sensörler yalnızca metalleri, kapasitif sensörler metal ve metal dışı tüm cisimleri, manyetik sensörler (Reed röle ve Hall sensörü) ise manyetik alan değişimlerini temassız olarak algılar.",
+      "detailedExplanation": "Temassız dijital yaklaşım sensörleri mekanik aşınma olmadan uzun ömürlü algılama sağlar. Endüktif sensörler içlerindeki osilatör bobini aracılığıyla ön yüzeyde yüksek frekanslı bir manyetik alan oluşturur; bu alana metal bir cisim yaklaştığında oluşan girdap akımları alan enerjisini sönümler ve çıkış katı konum değiştirir. Genellikle silindirik yapıda olup M5, M8, M12, M18 ve M30 gövde çaplarında üretilir; çap büyüdükçe 1 mm ile 50 mm arasında değişen algılama mesafesi artar. Kapasitif sensörler ise bobin yerine elektrotlar kullanarak elektrostatik alan oluşturur; bu sayede metallerin yanında plastik, sıvı, tahta, kâğıt, cam ve kumaş gibi metal olmayan maddeleri de 2 mm ile 40 mm mesafeden (8-30 mm çaplı gövdelerle) algılayabilir. Manyetik sensörler mıknatıs gibi manyetik alan kaynaklarına tepki verir ve iki ana tiptedir: Reed röle, özel inert gaz dolu cam tüp içindeki esnek ferromanyetik kontakların manyetik alan yaklaştığında birbirine temas etmesiyle çalışan mekanik anahtardır ve özellikle pnömatik silindir konum izleme ile güvenlik sistemlerinde kullanılır. Hall (alan etkili) sensörü ise yarı iletken bir malzemeden akım geçerken akıma dik manyetik alan uygulandığında elektronların bir kenarda birikerek gerilim üretmesi (Hall etkisi) prensibiyle çalışır; mekanik kontağı olmadığı için kontak sıçraması yapmaz, 100 kHz üzeri hızlarda çalışabilir ve çoğunlukla S kutbuna (bazı tipleri N kutbuna) duyarlıdır.",
+      "bulletPoints": [
+        "Endüktif sensör: Yalnızca metal cisimleri algılar; M5–M30 gövde çaplarında 1–50 mm algılama mesafesine sahiptir.",
+        "Kapasitif sensör: Metal ve metal dışı (plastik, sıvı, kâğıt, ahşap, kumaş) cisimleri elektrotlarla 2–40 mm aralığında algılar.",
+        "Reed röle: İnert gazlı cam tüp içindeki mekanik kontaklardan oluşur; manyetik alan gidince kontaklar eski konumuna döner.",
+        "Hall sensörü: Yarı iletken tabanlıdır, kontak sıçraması (bounce) yapmaz, 100 kHz+ frekanslarda ve doğrusal ölçümde kullanılabilir.",
+        "Sensör gövde çapı büyüdükçe hem endüktif hem kapasitif sensörlerin algılama menzili artar."
+      ],
+      "examTip": "Sınavda 'plastik bidon içindeki sıvı seviyesi' veya 'karton kutu algılama' sorulursa kapasitif, 'sadece metal dişli/parça' sorulursa endüktif, 'piston içindeki mıknatıs' sorulursa manyetik (Reed/Hall) sensörü seç.",
+      "commonMistakes": [
+        "Endüktif sensörün algılama mesafesini 1–50 metre sanmak (doğrusu 1–50 milimetredir).",
+        "Manyetik sensör ile endüktif sensörü aynı sanmak; endüktif sensör tüm metalleri algılarken manyetik sensör yalnızca mıknatıs/manyetik alanı algılar.",
+        "Kapasitif sensörü tozlu veya nemli ortamda hassasiyet ayarı yapmadan kullanarak yanlış tetikleme almak."
+      ],
+      "realWorldExample": "Gıda dolum hattında plastik süt şişelerinin kapaklarının alüminyum folyo içerip içermediği endüktif sensörle, şişenin içinde süt bulunup bulunmadığı ise dış yüzeyden kapasitif sensörle kontrol edilir.",
+      "textDiagram": "  [Endüktif]        [Kapasitif]         [Reed Röle]            [Hall Sensörü]\n  Bobin -> ~B~     Elektrot -> ~E~    +---(Cam Tüp)---+         N / S Mıknatıs\n    ))))  [Metal]    ))))  [Her Cisim]  ===o / o===  [Mıknatıs]    |  B (Dik)\n  1 - 50 mm         2 - 40 mm         İnert gazlı kontak     I -> [Yarı İletken] -> V_Hall"
+    },
+    {
+      "heading": "Optik Sensörler: Karşılıklı, Reflektörlü, Cisimden Yansımalı, Fiber Optik ve Renk Sensörü",
+      "coreIdea": "Optik sensörler ışık şiddetindeki veya dalga boyundaki değişimi algılayarak 30 cm'den 10 metreye kadar temassız parça sayma, konumlandırma ve renk ayırt etme görevlerini yerine getirir.",
+      "detailedExplanation": "Optik (fotosel) sensörler ortamdaki ışık değişimlerini algılayıp elektrik sinyaline dönüştürür ve çalışma düzenine göre başlıca beş çeşide ayrılır. Karşılıklı (through-beam) optik sensörlerde verici ve alıcı iki ayrı ünite olarak birbirine bakacak şekilde monte edilir; araya cisim girip ışığı kestiğinde algılama gerçekleşir ve menzil 10 metreye kadar ulaşır. Reflektörden yansımalı tipte verici ve alıcı aynı gövdededir; verici ışını karşıdaki özel reflektörden yansıyarak alıcıya döner, cisim araya girip dönüş ışığını kesince çıkış değişir ve ortalama menzil 1 metredir. Cisimden yansımalı (difüz) tipte reflektör gerekmez; vericinin gönderdiği ışık doğrudan hedefin yüzeyinden yansıyıp alıcıya döndüğünde algılama yapılır ve ortalama menzil 30 cm'dir. Saydam cisimler ışığı büyük ölçüde geçirdiği için standart fotosellerle algılanmaları zordur. Fiber optik sensörlerde LED veya lazer diyot ışığı ince, esnek cam elyaf kablolarla taşınır; yüksek sıcaklık, kimyasal ortam, dar montaj alanı ve çok yüksek hızlı sayma için idealdir. Öğretme (TEACH) ve SET tuşlarıyla gönderme gücü (sPor/Lo) ve cisim var/yok eşikleri (2-nd / good) kolayca tanımlanır. Renk sensörleri ise 8 kablolu yapısıyla (BN +24 V, BU 0 V, Q1-Q4 dört farklı renk çıkışı, AT ve Teach uçları) dört farklı rengi hafızaya alıp (SET > 1 sn) ayrı kanallardan çıkış verebilir.",
+      "bulletPoints": [
+        "Karşılıklı optik sensör: Ayrı verici-alıcı, en uzun menzil (10 m'ye kadar), cisim ışığı kestiğinde algılar.",
+        "Reflektörden yansımalı sensör: Birleşik verici-alıcı + karşıda reflektör, ortalama 1 m menzil.",
+        "Cisimden yansımalı sensör: Reflektörsüz, cisimden dönen ışığı algılar, ortalama 30 cm menzil.",
+        "Fiber optik sensör: Cam elyaf kablo ile LED/lazer ışığı taşır; ısıya, kimyasallara dayanıklı ve çok hızlıdır.",
+        "Renk sensörü: SET/+/- butonları veya haricî Teach/AT girişleriyle 4 farklı rengi Q1–Q4 çıkış kanallarına atayabilir."
+      ],
+      "examTip": "Optik sensör ortalama menzillerini büyükten küçüğe sırala: Karşılıklı (10 m) > Reflektörden yansımalı (1 m) > Cisimden yansımalı (30 cm).",
+      "commonMistakes": [
+        "Cisimden yansımalı optik sensörü parlak siyah veya saydam şişelerde deneyip neden algılamadığını gözden kaçırmak (siyah ışığı soğurur, saydam geçirir).",
+        "Fiber optik sensörde TEACH işlemini yaparken cisim varken ve yokken iki aşamalı (2-nd -> good) öğretmeyi eksik bırakmak.",
+        "Karşılıklı optik sensörde verici ve alıcı eksenlerini hizalamadan kablolama hatası aramak."
+      ],
+      "realWorldExample": "Ambalaj tesisinde paket üzerindeki baskı işaretini (marka rengini) okumak için Q1–Q4 kanallı renk sensörü, sıcak fırın çıkışındaki küçük bisküvileri saymak için ise ısıya dayanıklı fiber optik sensör kullanılır.",
+      "textDiagram": "1) Karşılıklı (≤10 m):     [Verici] ===> [Cisim]   X   [Alıcı]\n2) Reflektörlü (~1 m):     [V / A ] ===> [Cisim]   X   |Reflektör|\n3) Cisimden (~30 cm):      [V / A ] ===> [Cisim]  (Yansıma geri döner)\n4) Renk Sensörü Çıkışı:    BN(+24V), BU(0V), Q1(GN), Q2(YE), Q3(PK), Q4(RD), AT(WH), Teach(GY)"
+    },
+    {
+      "heading": "Döner Enkoderler (Artımsal ve Mutlak) ve Enkoder Sayıcı Uygulamaları",
+      "coreIdea": "Enkoder, bağlı bulunduğu motor milinin açısal hareketini sayısal darbelere (pals) dönüştürerek hız, konum ve dönüş yönünü yüksek hassasiyetle ölçen elektromekanik sensördür.",
+      "detailedExplanation": "Hassas konumlandırma, robotik, paketleme, baskı makineleri ve otomatik kapı sistemlerinde motor milinin hareketini izlemek için döner (rotary) enkoderler kullanılır. Optik enkoderin içinde mile bağlı delikli bir döner disk, bir kızılötesi (IR) verici LED ve karşısında IR alıcı fotoelemanlar yer alır. Mil döndükçe yarıklardan geçen ışık kare dalga palslerine dönüşür. Konum bilgisini saklama biçimine göre enkoderler ikiye ayrılır: Artımsal (incremental) enkoderler enerji kesilip tekrar verildiğinde bulunduğu yeri sıfır (0) kabul eder ve her açılışta referans (Home) gerektirir; mutlak (absolute) enkoderler ise her açı için benzersiz kod ürettiğinden enerji kesilse bile konumunu saklar ve kaldığı yerden devam eder. Artımsal enkoderlerde standart olarak üç kanal bulunur: A fazı, B fazı ve Z fazı. A ve B kanalları arasında 90° elektriksel faz farkı vardır; saat yönünde (CW) dönüşte A fazı B'den önde, saat yönünün tersinde (CCW) ise B fazı A'dan önde gelerek dönüş yönünün tespit edilmesini sağlar. Z (tur/index) kanalı her tam 360° dönüşte yalnızca bir pals üretir. Tur başına pals sayısı (PPR) arttıkça açısal çözünürlük ve konum hassasiyeti yükselir. Enkoder sayıcı cihazına A ve B kanalları birlikte bağlanmazsa yalnızca bir kanalla pals sayısı ölçülür ancak dönüş yönü (CW/CCW) ayırt edilemez.",
+      "bulletPoints": [
+        "Artımsal enkoder enerji kesildiğinde konumunu unutur ve başlangıcı 0 kabul eder; mutlak enkoder son konumu korur.",
+        "A ve B kanalları arasındaki 90° faz farkı sayesinde motor milinin dönüş yönü (CW / CCW) belirlenir.",
+        "Z kanalı (tur sinyali) milin her 360° tam turunda 1 kez darbe üretir ve referans noktası olarak kullanılır.",
+        "Tur başına pals sayısı (PPR) yüksek olan enkoder daha küçük açısal adımları ölçerek yüksek konum hassasiyeti sunar.",
+        "Enkoder sağlamlığı osiloskopla A/B faz farkı izlenerek veya AVOmetre ile mil yavaşça çevrilip kanal gerilimi değişimi okunarak test edilebilir."
+      ],
+      "examTip": "A ve B kanallarının arasındaki faz açısı her zaman 90°'dir; Z kanalı ise her 360° (1 tam tur) için tek bir darbe verir.",
+      "commonMistakes": [
+        "Enkoder sayıcıya sadece A kanalını bağlayıp motor geri döndüğünde sayacın eksilmesini beklemek (yön bilgisi için A ve B birlikte şarttır).",
+        "Artımsal enkoderin elektrik kesintisinde pozisyonu hafızada tuttuğunu sanmak (bu özellik mutlak enkodere aittir).",
+        "Enkoder milini motordan esnek kaplin kullanmadan rijit bağlayarak rulman ve optik diske mekanik zarar vermek."
+      ],
+      "realWorldExample": "Sac kesme hattında konveyör silindirine bağlı 1000 PPR artımsal enkoder bir enkoder sayıcıya bağlanır; sayıcı 3000 palse (3 tam tura) ulaştığında röle çıkışıyla giyotin bıçağını tetikler.",
+      "textDiagram": "  Saat Yönünde (CW) Dönüş              Saat Yönü Tersi (CCW) Dönüş\nA: ___|¯¯¯|___|¯¯¯|___|¯¯¯|___       A: _____|¯¯¯|___|¯¯¯|___|¯¯¯|_\n      <-90°->                                <-90°->\nB: _____|¯¯¯|___|¯¯¯|___|¯¯¯|_       B: ___|¯¯¯|___|¯¯¯|___|¯¯¯|___\nZ: ___|¯|_____________________       Z: ___|¯|_____________________\n      <------- 360° (1 Tur) ------->",
+      "codeExample": "// Açısal Çözünürlük ve Devir Hesabı:\n// 1000 PPR enkoderde 1 palsin açı karşılığı = 360° / 1000 = 0,36°\n// 3000 pals sayıldığında tur sayısı         = 3000 / 1000 = 3 tam tur\n// Dakikadaki devir (RPM) = (1 saniyedeki pals * 60) / PPR"
+    },
+    {
+      "heading": "Analog Sıcaklık Sensörleri (Termokupl, NTC/PTC, RTD PT100) ve SSR Kontrolü",
+      "coreIdea": "Sıcaklık ölçümünde termokupllar mV düzeyinde gerilim üretirken, termistörler (NTC/PTC) ve RTD sensörler (PT100) sıcaklıkla direnç değiştirerek çalışır; hassas ısı kontrolünde mekanik kontak içermeyen SSR röleler kullanılır.",
+      "detailedExplanation": "Analog sensörler fiziksel büyüklüğe orantılı olarak sürekli değişen elektriksel işaret (mV, Ω, 0-10 V veya 4-20 mA) üretir. Sıcaklık ölçümünde üç temel sensör ailesi öne çıkar. Termokupl (ısıl çift), farklı iki metal iletkenin bir ucundan kaynatılmasıyla oluşur; ısıyı algılayan birleşim noktasına sıcak uç, referans kabul edilen (genellikle 0 °C kompanzasyonlu) ölçüm tarafına soğuk uç denir. Sıcak uç ısındığında uçlarda sıcaklıkla orantılı milivolt (mV) seviyesinde gerilim oluşur (örneğin J tipi termokupl ortamda ~0 mV iken havya ile ısıtıldığında 4,4 mV civarına çıkar) ve metal çiftine göre –200 °C ile +2.000 °C arası ölçülebilir. Termistörler sıcaklıkla direnci değişen yarı iletkenlerdir: sıcaklık arttıkça PTC'nin direnci artar, NTC'nin direnci azalır; ancak direnç-sıcaklık eğrileri doğrusal değildir. Direnç Sıcaklık Dedektörü (RTD) ise yüksek ısıya dayanıklı seramik yalıtkan üzerine sarılan platin, nikel veya bakır telden oluşur. En yaygın modeli olan PT100 (0 °C'de 100 Ω), sıcaklıkla doğrusal direnç artışı gösterir (örneğin ortamda ~112,8 Ω iken ısıtılınca ~126,6 Ω). Sıcaklık-nem sensörleri (–20..+80 °C, %0–100 RH) indikatöre bağlanarak bağımsız HEAT ve HUM çıkışlarıyla klima veya depo kontrolü sağlar. Hızlı ve hassas ısıtıcı kontrolünde kullanılan SSR (Solid State Relay – Katı Hâl Rölesi), hareketli parçası olmayan yarı iletken bir anahtardır; sessiz, çok hızlı anahtarlama yapar ve uzun ömürlüdür.",
+      "bulletPoints": [
+        "Termokupl: Farklı iki metalin birleşimiyle mV gerilim üretir; –200 °C ile +2.000 °C gibi çok geniş aralıkta ölçüm yapar.",
+        "NTC ve PTC (Termistör): Sıcaklık artınca NTC direnci azalır (Negatif), PTC direnci artar (Pozitif); eğrileri doğrusal değildir.",
+        "RTD (PT100 / PT1000): Platin telin direnci sıcaklıkla doğrusal olarak artar; 0 °C'de PT100 tam 100 Ω değerindedir.",
+        "AVOmetre ölçümünde termokupl mV (gerilim) kademesinde, PT100 ve NTC ise Ω (direnç) kademesinde ölçülür.",
+        "SSR (Katı Hâl Rölesi): Yarı iletken elemanlarla anahtarlama yaptığı için ark oluşturmaz, mekanik aşınma yaşamaz ve yüksek frekanslı ısı kontrolüne uygundur."
+      ],
+      "examTip": "Kısaltmalardaki ilk harflere bak: NTC = Negative (sıcaklık artar, direnç düşer), PTC = Positive (sıcaklık artar, direnç artar), PT100 = Platin + 0 °C'de 100 Ω.",
+      "commonMistakes": [
+        "Termokuplun sağlamlığını AVOmetrede yalnızca direnç ölçerek sıcaklık değişimi beklemek (termokupl gerilim yani mV üretir).",
+        "Termokupl bağlantısında polariteye (+ / –) dikkat etmeden ters bağlayarak sıcaklığın ters yönde düşüyormuş gibi görünmesine neden olmak.",
+        "Yüksek akımlı SSR röleyi soğutucu (alüminyum heatsink) olmadan uzun süre tam yükte çalıştırıp aşırı ısınmasına yol açmak."
+      ],
+      "realWorldExample": "Bir plastik enjeksiyon makinesinin kovan ısıtıcısında J tipi termokupl sıcaklığı PID kontrol cihazına bildirir; kontrol cihazı DC çıkışıyla SSR röleyi saniyede birkaç kez tetikleyerek rezistans sıcaklığını ±1 °C hassasiyetle sabit tutar.",
+      "textDiagram": "  [J Tipi Termokupl] --(mV)--> [Sıcaklık Kontrol Cihazı] --(+/- DC)--> [ SSR Röle ]\n                                                                           |\n  230VAC (L) -----[6A Sigorta]---------------------------------------------+---[Isıtıcı Rezistans]---(N)",
+      "codeExample": "// PT100 yaklaşık doğrusal sıcaklık-direnç bağıntısı (0..100 °C):\n// R(T) ≈ 100 * (1 + 0,00385 * T)   -> Yaklaşık +0,385 Ω / °C\n// Örnek: R = 112,8 Ω ölçüldüğünde T ≈ (112,8 - 100) / 0,385 ≈ 33,2 °C\n// Örnek: R = 126,6 Ω ölçüldüğünde T ≈ (126,6 - 100) / 0,385 ≈ 69,1 °C"
+    },
+    {
+      "heading": "Basınç (Yük Hücresi), Mesafe, Seviye Sensörleri ve Sinyal Çeviriciler",
+      "coreIdea": "Yük hücreleri gerilme sensörleriyle ağırlığı mV sinyaline, ultrasonik/lazer/lineer potansiyometrik sensörler mesafeyi elektriksel büyüklüğe çevirir; sinyal çeviriciler ise bu ham sinyalleri 0-10 V veya 4-20 mA standart forma dönüştürür.",
+      "detailedExplanation": "Endüstriyel proseslerde basınç, ağırlık, mesafe ve seviye ölçümü kritik öneme sahiptir. Gerilme sensörü (Strain Gauge), ince film üzerine serilmiş esnek iletkenlerden oluşur ve mekanik uzama/büzülmeyle direncini değiştirir. Yük hücresi (Load Cell) ise alüminyum gövdeye köprü (Wheatstone) biçiminde bağlanmış dört adet strain gauge içerir; +Exc/–Exc uçlarından 5–10 VDC besleme uygulandığında ağırlıkla köprü dengesi bozulur ve +Sin/–Sin uçlarında ağırlıkla orantılı mV çıkış üretilir (örneğin 0 g'da +3 mV, 500 g'da +4 mV, 1000 g'da +5 mV). Tartım terminaline (indikatör) bağlanırken doğru ölçüm için mutlaka sıfırlama (dara/zero) ve bilinen ağırlıkla kalibrasyon yapılır; terminal RS232/RS485 üzerinden PLC veya HMI'ya veri aktarabilir. Mesafe ölçümünde ultrasonik sensörler insan kulağının duyamadığı 20 kHz üzeri ses dalgalarının gidiş-dönüş süresinden yararlanarak 30 m'ye kadar ölçüm yapar; lazer sensörler çok daha hassastır ancak çalışma sıcaklığı dar (–10 ile +50 °C) ve titreşime duyarlıdır; lineer potansiyometrik cetvel ise hareketli milin konumuna göre direnç/gerilim bölerek mesafe ve yön bilgisi verir. Seviye sensörleri sıvı düzeyini noktasal (şamandıralı reed kontaklı) veya sürekli olarak ölçer. Sinyal çeviriciler (transmitterler) sensörden gelen zayıf veya doğrusal olmayan ham sinyalleri yükseltir, doğrusallaştırır ve galvanik izolasyonla standart analog sinyale dönüştürür: kısa mesafelerde 0-10 V, uzun mesafeli ve elektriksel gürültülü ortamlarda ise gerilim düşümünden etkilenmeyen 0-20 mA veya kopuk kablo tespiti de sunan 4-20 mA akım sinyali tercih edilir.",
+      "bulletPoints": [
+        "Load Cell (Yük hücresi): Köprü bağlı 4 strain gauge ile ağırlığı mV sinyaline dönüştürür; +Exc/–Exc besleme, +Sin/–Sin çıkış uçlarıdır.",
+        "Ultrasonik sensör >20 kHz ses dalgalarıyla 30 m'ye kadar ölçüm yapar; lazer sensör daha hassas fakat titreşime ve sıcaklığa (–10..+50 °C) daha duyarlıdır.",
+        "Lineer potansiyometrik cetvel (1–10 kΩ): Hareketli milin konumuna göre değişen çıkış geriliminden mesafe ve hareket yönü belirlenir.",
+        "Sinyal çevirici üç temel işlev görür: yükseltme, doğrusallaştırma (ör. NTC eğrisini düzeltme) ve galvanik izolasyon.",
+        "Yakın mesafe iletiminde 0-10 V, uzak mesafe ve parazitli endüstriyel ortamlarda 4-20 mA (0 mA = kablo kopuk arızası) tercih edilir."
+      ],
+      "examTip": "Neden 4-20 mA sinyali 0-10 V ve 0-20 mA'dan daha çok tercih edilir? İki temel cevap: (1) Akım sinyali uzun kabloda direnç kaynaklı gerilim düşümünden ve parazitten etkilenmez, (2) 4 mA canlı sıfır (live zero) sayesinde 0 mA okunursa kablo kopukluğu/enerji kesintisi hemen anlaşılır.",
+      "commonMistakes": [
+        "Yük hücresini tartım terminaline bağladıktan sonra sıfırlama ve kalibrasyon yapmadan tartıma başlamak.",
+        "4-20 mA akım çıkışlı transmitteri ölçerken AVOmetreyi devreye paralel (voltmetre gibi) bağlamak (akım ölçümü seri bağlanarak mA kademesinde yapılır).",
+        "0-10 V gerilim sinyalini yüzlerce metrelik kablo hattında kullanarak kablo direnci yüzünden ölçüm hatası oluşturmak."
+      ],
+      "realWorldExample": "Bir çimento silosunda 0–10 bar basınçlı hava hattı 0-10 V basınç transmitteriyle yerel panoya, 80 metre uzaktaki ana PLC panosuna giden fırın sıcaklık PT100 verisi ise 4-20 mA sıcaklık transmitteriyle gürültüsüz biçimde taşınır.",
+      "textDiagram": "  [Doğrusal Olmayan]      +------------+      +-------------------+      [Standart Çıkış]\n  [Ham Sensör (mV/Ω)] --> |  Yükselteç | ---> | Doğrusallaştırma  | ---> 0-10 V (Yakın)\n                          | (Amplifier)|      | & Galvanik İzol.  |      4-20 mA (Uzak)\n                          +------------+      +-------------------+",
+      "codeExample": "// 4-20 mA -> Fiziksel Büyüklük (0-100 °C) Doğrusal Ölçekleme Formülü:\n// T = T_min + ((I_ölçülen - 4) / (20 - 4)) * (T_max - T_min)\n// Örnek: I = 12 mA ise -> T = 0 + ((12 - 4) / 16) * 100 = 50 °C\n// 0-10 bar, 0-10 V basınç transmitterinde 7,41 V ≈ 7,41 bar (doğrusal oran)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Endüstriyel Sensör",
+      "definition": "Isı, ışık, basınç, manyetik alan, mesafe gibi fiziksel veya kimyasal büyüklükleri algılayarak elektriksel sinyallere dönüştüren otomasyon elemanı.",
+      "note": "Endüstride çoğunlukla 24 VDC besleme gerilimi ile kullanılır."
+    },
+    {
+      "term": "PNP (Source) Çıkış",
+      "definition": "Cisim algılandığında sinyal çıkış ucundan (siyah kablo) pozitif (+24 V) gerilim veren transistörlü sensör çıkış tipi.",
+      "note": "Yük, sinyal çıkış ucu ile negatif (0 V) besleme arasına bağlanır."
+    },
+    {
+      "term": "NPN (Sink) Çıkış",
+      "definition": "Cisim algılandığında sinyal çıkış ucundan negatif (0 V) referans veren, yani yükten akım çeken sensör çıkış tipi.",
+      "note": "Yük, pozitif (+24 V) besleme ile sinyal çıkış ucu arasına bağlanır."
+    },
+    {
+      "term": "Endüktif Sensör",
+      "definition": "Oluşturduğu manyetik alanın değişimi sayesinde yalnızca metal cisimleri temassız olarak 1–50 mm aralığında algılayan yaklaşım sensörü.",
+      "note": "M5, M8, M12, M18 ve M30 silindirik gövdelerde üretilir."
+    },
+    {
+      "term": "Kapasitif Sensör",
+      "definition": "Elektrotları yardımıyla hem metal hem de plastik, sıvı, kâğıt, tahta gibi metal olmayan cisimleri 2–40 mm mesafeden algılayan sensör.",
+      "note": "Dielektrik katsayısı değişimine duyarlıdır."
+    },
+    {
+      "term": "Hall Etkisi",
+      "definition": "Akım geçen bir yarı iletkene akım yönüne dik manyetik alan uygulandığında elektronların belirli bölgede yoğunlaşarak yan yüzeylerde gerilim oluşturması olayı.",
+      "note": "Hall sensörleri kontak sıçraması olmadan 100 kHz üzeri hızlarda çalışır."
+    },
+    {
+      "term": "Enkoder",
+      "definition": "Bağlı bulunduğu motor milinin açısal hareketini, hızını, konumunu ve dönüş yönünü sayısal darbelere (pals) dönüştüren elektromekanik sensör.",
+      "note": "Artımsal (incremental) ve mutlak (absolute) olmak üzere iki temel tipi vardır."
+    },
+    {
+      "term": "Termokupl (Isıl Çift)",
+      "definition": "Farklı iki metal iletkenin birer ucunun birleştirilmesiyle oluşturulan ve sıcaklığa bağlı olarak uçlarında mV seviyesinde gerilim üreten sıcaklık sensörü.",
+      "note": "–200 °C ile +2.000 °C arasında geniş ölçüm aralığı sunar."
+    },
+    {
+      "term": "RTD (Direnç Sıcaklık Dedektörü)",
+      "definition": "Yüksek ısıya dayanıklı seramik yalıtkan üzerine sarılan platin, nikel veya bakır telin sıcaklıkla doğrusal direnç değişimi prensibine göre çalışan sensör.",
+      "note": "PT100 sensörü 0 °C sıcaklıkta 100 Ω dirence sahiptir."
+    },
+    {
+      "term": "Yük Hücresi (Load Cell)",
+      "definition": "Alüminyum çerçeve üzerine köprü şeklinde yerleştirilmiş dört adet gerilme sensöründen (strain gauge) oluşan, ağırlık ve kuvveti mV sinyaline çeviren sensör.",
+      "note": "Tartım terminalinde kullanılmadan önce sıfırlama ve kalibrasyon gerektirir."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Üç kablolu endüstriyel sensörde BN, BU ve BK renk kodları neyi ifade eder?",
+      "back": "BN (Kahverengi) = Pozitif (+24 V) besleme, BU (Mavi) = Negatif (0 V) besleme, BK (Siyah) = Sinyal çıkış ucu.",
+      "hint": "Brown, Blue, Black kısaltmaları.",
+      "tag": "Kablolama"
+    },
+    {
+      "front": "PNP ve NPN çıkışlı sensörler arasındaki temel fark nedir?",
+      "back": "Cisim algılandığında PNP çıkıştan pozitif (+), NPN ise negatif (–) sinyal verir; yük PNP'de 0 V'a, NPN'de +24 V'a tamamlanır.",
+      "hint": "İlk harfler (P = Pozitif, N = Negatif).",
+      "tag": "Çıkış Tipleri"
+    },
+    {
+      "front": "Endüktif sensör ile kapasitif sensör hangi cisimleri algılamada ayrılır?",
+      "back": "Endüktif sensör yalnızca metal cisimleri (1–50 mm), kapasitif sensör ise metal ve metal olmayan (plastik, sıvı, tahta, kâğıt) tüm cisimleri (2–40 mm) algılar.",
+      "hint": "Bobin vs Elektrot algılama prensibi.",
+      "tag": "Dijital Sensörler"
+    },
+    {
+      "front": "Optik sensörlerin üç temel çeşidinin ortalama algılama mesafeleri nedir?",
+      "back": "Karşılıklı: 10 m'ye kadar; Reflektörden yansımalı: ~1 m; Cisimden yansımalı: ~30 cm.",
+      "hint": "Ayrı ünite en uzak, reflektörsüz en yakın.",
+      "tag": "Optik Sensörler"
+    },
+    {
+      "front": "Artımsal (incremental) enkoder ile mutlak (absolute) enkoder farkı nedir?",
+      "back": "Artımsal enkoder her açılışta bulunduğu konumu 0 kabul eder; mutlak enkoder enerji kesilse bile konumu saklar ve kaldığı yerden devam eder.",
+      "hint": "Enerji kesintisi sonrası konum hafızası.",
+      "tag": "Enkoder"
+    },
+    {
+      "front": "Enkoderdeki A, B ve Z kanallarının görevleri nelerdir?",
+      "back": "A ve B kanalları aralarındaki 90° faz farkıyla hız, mesafe ve dönüş yönünü (CW/CCW) belirler; Z kanalı her 360° tam turda 1 referans palsi üretir.",
+      "hint": "Faz farkı = yön, Z = tam tur.",
+      "tag": "Enkoder"
+    },
+    {
+      "front": "Termokupl, NTC ve PT100 sensörleri sıcaklık arttığında elektriksel olarak nasıl tepki verir?",
+      "back": "Termokuplun çıkış gerilimi (mV) artar; NTC'nin direnci (Ω) azalır; PT100'ün direnci (Ω) doğrusal olarak artar.",
+      "hint": "Gerilim üreten vs direnç değiştiren sensörler.",
+      "tag": "Sıcaklık Sensörleri"
+    },
+    {
+      "front": "SSR (Solid State Relay) rölenin elektromekanik röleye göre üstünlükleri nelerdir?",
+      "back": "Hareketli mekanik kontağı olmadığı için ark oluşturmaz, sessizdir, çok yüksek anahtarlama hızına sahiptir ve kullanım ömrü çok uzundur.",
+      "hint": "Katı hâl = yarı iletken anahtarlama.",
+      "tag": "Sıcaklık Kontrolü"
+    },
+    {
+      "front": "Ultrasonik sensör ile lazer mesafe sensörü arasındaki farklar nelerdir?",
+      "back": "Ultrasonik sensör >20 kHz ses dalgalarıyla 30 m'ye kadar ölçüm yapar; lazer sensör ışıkla daha hassas ölçer ancak sıcaklık aralığı dar (–10..+50 °C) ve titreşime duyarlıdır.",
+      "hint": "Ses dalgası vs lazer ışını.",
+      "tag": "Mesafe Sensörleri"
+    },
+    {
+      "front": "Uzak mesafeli analog sinyal iletiminde neden 0-10 V yerine 4-20 mA tercih edilir?",
+      "back": "Akım sinyali kablo direncinden kaynaklı gerilim düşümünden ve elektromanyetik parazitten etkilenmez; ayrıca 4 mA canlı sıfır sayesinde 0 mA okunduğunda kablo kopması hemen tespit edilir.",
+      "hint": "Gerilim düşümü ve canlı sıfır avantajı.",
+      "tag": "Sinyal Çeviriciler"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Birbirinden farklı iki metalin birer ucunun birleştirilmesiyle oluşan ve sıcaklığa göre mV gerilim üreten sensörlere termokupl denir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Termokupl (ısıl çift) iki farklı metalin sıcak uçta birleşmesiyle oluşur ve sıcaklık farkına orantılı mV gerilim üretir."
+    },
+    {
+      "statement": "Endüktif sensörlerin algılama mesafesi genellikle 1 metre ile 50 metre arasındadır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Endüktif yaklaşım sensörlerinin algılama mesafesi metre değil milimetre mertebesindedir (1 mm ile 50 mm arası)."
+    },
+    {
+      "statement": "Üç kablolu endüstriyel sensörlerde BU kahverengi, BK mavi, BN ise siyah kabloyu ifade eder.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Doğru eşleştirme: BN = Kahverengi (+), BU = Mavi (–), BK = Siyah (sinyal çıkışı) şeklindedir."
+    },
+    {
+      "statement": "Karşılıklı optik sensörler verici ve alıcının ayrı iki ünite olarak yerleştirildiği ve en uzun algılama mesafesine sahip optik sensörlerdir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Karşılıklı optik sensörlerde verici ve alıcı ayrı gövdelerdedir ve algılama mesafesi 10 metreye kadar ulaşabilir."
+    },
+    {
+      "statement": "Sıcaklık arttıkça NTC termistörünün direnç değeri artarken, PTC termistörünün direnç değeri azalır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Tam tersidir: NTC (Negatif Sıcaklık Katsayılı) direnci sıcaklık arttıkça azalır, PTC (Pozitif Sıcaklık Katsayılı) direnci ise artar."
+    },
+    {
+      "statement": "Hall etkili manyetik sensörler yarı iletken yapıda oldukları için mekanik kontak sıçraması (bounce) yapmaz ve 100 kHz üzeri frekanslarda çalışabilir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Hall sensörlerinde hareketli mekanik kontak bulunmadığından çok yüksek anahtarlama hızlarına ulaşırlar."
+    },
+    {
+      "statement": "Artımsal enkoderler enerji kesildiğinde son konumu hafızasında saklayarak sistem açıldığında sıfırlama gerekmeden kaldığı yerden devam eder.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Konumu enerji kesintisinde saklayan enkoder tipi mutlak (absolute) enkoderdir; artımsal enkoder açıldığında bulunduğu noktayı 0 kabul eder."
+    },
+    {
+      "statement": "Sinyal çeviriciler, NTC gibi doğrusal olmayan sensör çıkışlarını doğrusallaştırarak 0-10 V veya 4-20 mA gibi standart analog sinyallere dönüştürebilir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Sinyal çeviriciler ham sinyali yükseltme, doğrusallaştırma ve galvanik izolasyonla standart analog forma çevirme görevini yapar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Endüstriyel sensörlerde kahverengi (BN) kablo ____ besleme, mavi (BU) kablo ise ____ besleme ucudur.",
+      "answer": "pozitif (+), negatif (–)",
+      "acceptableAnswers": [
+        "pozitif, negatif",
+        "+, -",
+        "pozitif (+) ve negatif (-)",
+        "+24V, 0V"
+      ],
+      "hint": "DC güç kaynağının iki kutbunu düşün.",
+      "explanation": "Standart renk koduna göre BN pozitif (+), BU negatif (–), BK ise sinyal çıkış ucudur."
+    },
+    {
+      "prompt": "Sensör, cismi algıladığında çıkış ucundan pozitif (+) sinyal alınan sensör tipine ____ denir.",
+      "answer": "PNP",
+      "acceptableAnswers": [
+        "pnp",
+        "PNP tipi sensör",
+        "PNP sensör"
+      ],
+      "hint": "Pozitif harfiyle başlayan üç harfli kısaltma.",
+      "explanation": "PNP (source) sensörler algılama anında çıkıştan +24 V sinyal verir; yük siyah kablo ile 0 V arasına bağlanır."
+    },
+    {
+      "prompt": "Devredeki birden fazla sensörden herhangi biri aktifleştiğinde çıkış sinyali alınan bağlantı şekline ____ bağlantı denir.",
+      "answer": "paralel",
+      "acceptableAnswers": [
+        "Paralel",
+        "paralel bağlantı"
+      ],
+      "hint": "VEYA mantığını gerçekleştiren bağlantı türü.",
+      "explanation": "Paralel bağlantıda sensörlerden herhangi birinin çıkış vermesi yükü çalıştırır; hepsinin aynı anda algılaması gerektiğinde seri bağlantı kullanılır."
+    },
+    {
+      "prompt": "Sensör algılama yaptığında çıkış sinyali üretiyorsa kontakları ____ (NO), algılama yaptığında sinyali kesiyorsa ____ (NC) kontaktır.",
+      "answer": "Normalde Açık, Normalde Kapalı",
+      "acceptableAnswers": [
+        "normalde açık, normalde kapalı",
+        "açık, kapalı"
+      ],
+      "hint": "NO = Normally Open, NC = Normally Closed.",
+      "explanation": "NO kontaklar bekleme durumunda açıktır ve algılamada kapanarak sinyal geçirir; NC kontaklar ise normalde kapalı olup algılamada açılır."
+    },
+    {
+      "prompt": "Endüstriyel sensörlerde güvenlik ve PLC uyumluluğu nedeniyle besleme gerilimi olarak genellikle ____ DC kullanılır.",
+      "answer": "24 V",
+      "acceptableAnswers": [
+        "24V",
+        "24 Volt",
+        "24"
+      ],
+      "hint": "Otomasyon panolarının standart kontrol gerilimi.",
+      "explanation": "Endüstriyel sensörler 10-230 V AC/DC aralığında üretilebilse de otomasyon uygulamalarında standart olarak 24 VDC tercih edilir."
+    },
+    {
+      "prompt": "Bir alüminyum çerçeve üzerine köprü şeklinde yerleştirilen dört adet gerilme sensöründen (strain gauge) oluşan ağırlık ölçüm elemanına ____ denir.",
+      "answer": "yük hücresi",
+      "acceptableAnswers": [
+        "Yük hücresi",
+        "load cell",
+        "Load Cell",
+        "Load cell"
+      ],
+      "hint": "İngilizcesi 'Load Cell' olan tartım sensörü.",
+      "explanation": "Yük hücresi (Load Cell), uygulanan ağırlığın oluşturduğu mekanik gerilmeyi Wheatstone köprüsü yardımıyla mV düzeyinde elektrik sinyaline çevirir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Endüktif Sensör",
+      "right": "Yalnızca metal cisimleri manyetik alan değişimiyle (1–50 mm) algılar",
+      "hint": "Bobinli yaklaşım sensörü"
+    },
+    {
+      "left": "Kapasitif Sensör",
+      "right": "Metal olan ve plastik, sıvı, kâğıt gibi metal olmayan cisimleri (2–40 mm) algılar",
+      "hint": "Elektrotlu yaklaşım sensörü"
+    },
+    {
+      "left": "Reed Röle",
+      "right": "İnert gaz dolu cam tüp içindeki manyetik etkili kontak anahtarıdır",
+      "hint": "Mıknatıs yaklaşınca kontak kapatır"
+    },
+    {
+      "left": "Karşılıklı Optik Sensör",
+      "right": "Ayrı verici ve alıcı ünitesiyle 10 metreye kadar algılama yapar",
+      "hint": "En uzun menzilli fotosel"
+    },
+    {
+      "left": "Enkoder",
+      "right": "Motor milinin açısal hareketini A, B, Z fazlarıyla sayısal palslere çevirir",
+      "hint": "Hız, konum ve yön ölçümü"
+    },
+    {
+      "left": "RTD (PT100)",
+      "right": "Platin telin sıcaklıkla doğrusal direnç değişimini ölçen sıcaklık sensörüdür",
+      "hint": "0 °C'de 100 Ω"
+    },
+    {
+      "left": "Ultrasonik Sensör",
+      "right": "20 kHz üzeri ses dalgalarının yansıma süresiyle 30 m'ye kadar mesafe ölçer",
+      "hint": "İnsan kulağının duyamadığı frekans"
+    },
+    {
+      "left": "Sinyal Çevirici (4-20 mA)",
+      "right": "Ham sensör sinyalini yükseltip doğrusallaştırarak uzun mesafeye akım olarak iletir",
+      "hint": "Canlı sıfır ve parazit bağışıklığı"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Aşağıdaki sensörlerden hangisi manyetik alan değişimini algılayarak çalışan yarı iletken bir sensördür?",
+      "options": [
+        "Fiber optik sensör",
+        "Hall sensörü",
+        "NTC termistör",
+        "PT100 (RTD)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hall (alan etkili) sensörü, akım geçen yarı iletkene dik manyetik alan uygulandığında oluşan Hall gerilimi ile çalışan manyetik sensördür."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi analog sensörlerin ve sinyal çeviricilerin standart akım çıkış aralığıdır?",
+      "options": [
+        "0-10 V",
+        "4-20 mA",
+        "0-5 V",
+        "4-20 A"
+      ],
+      "correctIndex": 1,
+      "explanation": "Endüstride standart analog akım çıkışları 0-20 mA ve özellikle kablo kopma tespiti sunan 4-20 mA'dır. 0-10 V ve 0-5 V gerilim çıkışıdır, 4-20 A ise sinyal seviyesi değildir."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi platin, nikel veya bakır gibi ince iletken tellerin yüksek ısıya dayanıklı seramik yalıtkan üzerine sarılmasıyla oluşturulan sıcaklık sensörüdür?",
+      "options": [
+        "Termokupl",
+        "NTC termistör",
+        "RTD (Direnç Sıcaklık Dedektörü)",
+        "SSR röle"
+      ],
+      "correctIndex": 2,
+      "explanation": "RTD (PT100, PT1000) sensörleri seramik yalıtkan üzerine sarılmış platin/nikel/bakır tellerin sıcaklıkla doğrusal direnç değişimi esasına dayanır."
+    },
+    {
+      "question": "İnsan kulağının işitemeyeceği 20 kHz üzeri ses dalgalarının cisme çarpıp geri dönme süresini ölçerek mesafe belirleyen sensör hangisidir?",
+      "options": [
+        "Lazer sensör",
+        "Ultrasonik sensör",
+        "Lineer potansiyometrik cetvel",
+        "Kapasitif sensör"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ultrasonik sensörler 20 kHz üzeri ses dalgaları gönderir, yansıyan dalganın dönüş zamanını ölçerek 30 metreye kadar mesafe hesaplar."
+    },
+    {
+      "question": "PNP, NO özellikli 24 VDC bir endüktif sensörle sinyal lambası çalıştırılmak isteniyor. Lambanın bağlantısı nasıl yapılmalıdır?",
+      "options": [
+        "Lambanın bir ucu +24 V'a, diğer ucu siyah (BK) kabloya bağlanır.",
+        "Lambanın bir ucu siyah (BK) kabloya, diğer ucu 0 V (mavi) hattına bağlanır.",
+        "Lambanın bir ucu kahverengi (BN) kabloya, diğer ucu mavi (BU) kabloya bağlanır.",
+        "Lambanın bir ucu siyah (BK) kabloya, diğer ucu kahverengi (BN) kabloya bağlanır."
+      ],
+      "correctIndex": 1,
+      "explanation": "PNP sensör cisim algıladığında siyah (BK) uçtan +24 V verir. Devrenin tamamlanması için yükün (lambanın) diğer ucu 0 V (negatif) hattına bağlanmalıdır."
+    },
+    {
+      "question": "Bir artımsal enkoderin saat yönünde (CW) mi yoksa saat yönünün tersinde (CCW) mi döndüğünü belirlemek için hangi çıkış kanalları birlikte kullanılmalıdır?",
+      "options": [
+        "Yalnızca A kanalı",
+        "Yalnızca Z kanalı",
+        "Aralarında 90° faz farkı bulunan A ve B kanalları",
+        "Besleme uçları (+24 V ve 0 V)"
+      ],
+      "correctIndex": 2,
+      "explanation": "A ve B kanalları arasında 90° faz farkı bulunur. Hangi kanalın önde geldiği incelenerek dönüş yönü (CW veya CCW) kesin olarak tespit edilir."
+    },
+    {
+      "question": "1000 PPR (tur başına pals) çözünürlüğe sahip bir döner enkoder, bağlı olduğu konveyör silindirinde 3000 pals ürettiğinde silindir kaç tam tur dönmüş olur?",
+      "options": [
+        "0,33 tur",
+        "3 tur",
+        "30 tur",
+        "300 tur"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tur sayısı = Toplam Pals / PPR = 3000 / 1000 = 3 tam tur. Her tam turda Z kanalı da 1 kez pals üretir."
+    },
+    {
+      "question": "Ağırlık ölçümünde kullanılan bir yük hücresi (Load Cell) üzerinde 0 g yükte +3 mV, 500 g yükte +4 mV ve 1000 g yükte +5 mV çıkış gerilimi okunmuştur. Buna göre çıkışta +5,4 mV okunduğunda yük kaç gramdır?",
+      "options": [
+        "1040 g",
+        "1100 g",
+        "1200 g",
+        "1400 g"
+      ],
+      "correctIndex": 2,
+      "explanation": "Her 500 g artışta gerilim 1 mV artmaktadır (duyarlılık = 0,002 mV/g veya 500 g/mV). 5,4 mV - 3 mV = 2,4 mV net değişim; 2,4 mV × 500 g/mV = 1200 g bulunur."
+    },
+    {
+      "question": "0-100 °C ölçüm aralığına sahip 4-20 mA çıkışlı bir sıcaklık sinyal çeviricisinde seri bağlı ampermetre 12 mA gösteriyorsa ölçülen sıcaklık kaç °C'dir?",
+      "options": [
+        "25 °C",
+        "40 °C",
+        "50 °C",
+        "75 °C"
+      ],
+      "correctIndex": 2,
+      "explanation": "T = ((I - 4) / (20 - 4)) × 100 = ((12 - 4) / 16) × 100 = (8 / 16) × 100 = 50 °C bulunur."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Fiber optik sensörde verici gücü ayarlama ve cisim öğretme (TEACH) işleminin doğru adımlarını sıraya diziniz.",
+      "items": [
+        "Üretici bilgi sayfasından bağlantıları kontrol ederek 24 VDC sensör devresini kurup enerjilendir.",
+        "SET butonuna 3 saniye basarak menüye gir, 'sPor' gönderme gücünü ayarlayıp 'End' ile kaydet.",
+        "Algılanacak cismi fiber optik kabloların arasına yerleştir ve TEACH butonuna bas.",
+        "Cismi aradan çek, ekranda '2-nd' ifadesini görünce tekrar TEACH butonuna basarak 'good' onayını gör.",
+        "Cisim aradayken ve dışarıdayken çıkış göstergesinin (LED) ve sinyal lambasının tepkisini doğrula."
+      ],
+      "explanation": "Fiber optik sensörlerde önce elektriksel bağlantı ve gönderme gücü (sPor) ayarlanır, ardından cisim varken (1. adım) ve cisim yokken (2-nd) iki noktalı TEACH öğretmesi tamamlanır."
+    },
+    {
+      "prompt": "Renk sensöründe yeni bir rengi belirli bir çıkış kanalına (Q1–Q4) öğretme adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Sensör ışığını öğretilecek renkli yüzey üzerine tam olarak hizala ve SET tuşuna 1 saniyeden uzun bas.",
+        "'+' ve '-' butonlarıyla renk algılama hassasiyetini ayarla ve SET tuşuna 1 saniyeden uzun basarak kaydet.",
+        "'+' ve '-' butonlarıyla öğretilen rengin atanacağı çıkış kanalını (Q1–Q4 arası) seç ve SET ile onayla.",
+        "SET tuşuna 1 saniyeden uzun basarak renk öğretme işlemini tamamla ve bar göstergesi ile sinyal lambasını test et."
+      ],
+      "explanation": "Renk sensörü programlaması sırasıyla renk örneğini alma, hassasiyet belirleme, çıkış kanalını (Q1-Q4) seçme ve öğretmeyi sonlandırma adımlarından oluşur."
+    },
+    {
+      "prompt": "Yük hücresinin (Load Cell) tartım terminaline bağlanıp güvenilir ölçüm alınması adımlarını sıraya diziniz.",
+      "items": [
+        "Üretici katalogundan +Exc, –Exc, +Sin, –Sin ve +Sen/–Sen uç renklerini tespit edip tartım terminaline bağla.",
+        "24 VDC beslemeyi vererek yük hücresi üzerinde ağırlık yokken sıfırlama (zero/dara) işlemini yap.",
+        "Kütlesi bilinen referans bir ağırlığı yük hücresine koyarak terminalin kalibrasyon parametresini kaydet.",
+        "Farklı bilinen ve bilinmeyen cisimleri tartarak göstergedeki gram değerlerinin doğruluğunu kontrol et."
+      ],
+      "explanation": "Tartım sistemlerinde doğru ölçüm alınabilmesi için kablolamanın ardından mutlaka yüksüz sıfırlama ve bilinen referans ağırlıkla kalibrasyon yapılmalıdır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Dolum Hattında Saydam Şişe ve Metal Kapak Kontrolü",
+      "scenario": "Bir içecek dolum tesisinde konveyör bandından geçen saydam PET şişelerin içindeki su seviyesinin kontrol edilmesi ve hemen sonraki istasyonda alüminyum kapağın şişeye takılıp takılmadığının denetlenmesi gerekmektedir. İlk kurulumda her iki istasyona da ucuz standart cisimden yansımalı fotosel takılmış ancak sistem hem boş/dolu ayrımında hem de şeffaf şişede sık sık yanlış okuma yapmıştır.",
+      "question": "Bu iki istasyon (1: plastik şişe içi su seviyesi, 2: alüminyum kapak varlığı) için en doğru sensör ikilisi hangisidir?",
+      "options": [
+        "1: Endüktif sensör, 2: Termokupl",
+        "1: Kapasitif sensör, 2: Endüktif sensör",
+        "1: Reed röle, 2: Renk sensörü",
+        "1: Endüktif sensör, 2: Kapasitif sensör"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kapasitif sensör plastik şişe cidarından geçerek içindeki sıvıyı (metal olmayan maddeyi) güvenilir biçimde algılayabilir. Endüktif sensör ise yalnızca metal cisimlere tepki verdiğinden plastik şişeyi görmezden gelerek sadece alüminyum kapağın varlığını kesin olarak doğrular."
+    },
+    {
+      "title": "Uzun Hatlı Fırın Sıcaklık İzlemesinde Sinyal Düşümü ve Kablo Arızası",
+      "scenario": "Bir seramik fabrikasında kurutma fırını ile ana PLC kontrol odası arasında 95 metre mesafe bulunmaktadır. Fırın çıkışına takılan 0-10 V çıkışlı sıcaklık transmitterinin PLC ekranında gerçek sıcaklıktan 6 °C düşük gösterdiği, ayrıca kablo kanalı içindeki bir bağlantı koptuğunda sistemin arıza vermek yerine sıcaklığı 0 °C zannederek ısıtıcıları tam güçte açık bıraktığı tespit edilmiştir.",
+      "question": "Bu iki sorunu (gerilim düşümü kaynaklı ölçüm hatası ve kopuk kablo tehlikesi) aynı anda kökten çözmek için hangi değişiklik yapılmalıdır?",
+      "options": [
+        "0-10 V transmitter yerine 4-20 mA çıkışlı sıcaklık sinyal çevirici kullanılmalı ve PLC'de 4 mA altı değerler kablo kopuk arızası olarak tanımlanmalıdır.",
+        "Sensör kablosu 0-10 V yerine 0-20 mA'ya çevrilmeli, başka hiçbir güvenlik önlemi alınmamalıdır.",
+        "Sıcaklık sensörü yerine endüktif yaklaşım sensörü bağlanmalıdır.",
+        "0-10 V kablosuna seri bir sinyal lambası eklenmelidir."
+      ],
+      "correctIndex": 0,
+      "explanation": "4-20 mA akım döngüsü kablo direncinden doğan gerilim düşümünden etkilenmez ve elektromanyetik parazite dirençlidir. Ayrıca 4 mA canlı sıfır (live zero) sayesinde kablo koptuğunda akım 0 mA'ya düşer ve PLC bunu anında arıza olarak algılayıp ısıtıcıları kapatır."
+    },
+    {
+      "title": "Konveyör Enkoder Sayıcısında Geri Hareket Hatası",
+      "scenario": "Ahşap profil kesme makinesinde profil uzunluğunu ölçen bir döner enkoder ve enkoder sayıcı devresi kurulmuştur. Makine ileri giderken sayıcı doğru ölçüm yapmakta, ancak malzeme sıkışması nedeniyle operatör silindiri elle geri çevirdiğinde sayıcı değerinin azalmak yerine artmaya devam ettiği ve bu yüzden yanlış boyda kesim yapıldığı görülmüştür.",
+      "question": "Bu arızanın en olası nedeni ve çözümü aşağıdakilerden hangisidir?",
+      "options": [
+        "Enkoderin Z kanalı bağlanmadığı için yön algılanamamaktadır; sadece Z kanalı bağlanmalıdır.",
+        "Sayıcıya yalnızca A (veya yalnızca B) kanalı bağlanmıştır; aralarında 90° faz farkı bulunan A ve B kanallarının ikisi birden bağlanıp çift yönlü sayma modu seçilmelidir.",
+        "Enkoder yerine NTC sıcaklık sensörü takılmalıdır.",
+        "Enkoderin besleme gerilimi 24 VDC yerine 230 VAC yapılmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Tek kanallı (sadece A) bağlantıda sayıcı yalnızca gelen pals sayısını görür, dönüş yönünü bilemez ve her iki yönde yukarı sayar. Yön tespiti (ileri artırma / geri eksiltme) için 90° faz farklı A ve B kanallarının birlikte bağlanması şarttır."
+    }
+  ]
+}

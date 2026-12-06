@@ -1,0 +1,626 @@
+{
+  "id": "11-muhasebe-finansman-bilgisayarli-muhasebe-u5",
+  "grade": 11,
+  "field": "muhasebe-finansman",
+  "fieldName": "Muhasebe ve Finansman",
+  "subject": "Bilgisayarlı Muhasebe",
+  "subjectSlug": "bilgisayarli-muhasebe",
+  "unitNumber": 5,
+  "title": "Paket Programda Muhasebe Kaydı",
+  "estimatedMinutes": 55,
+  "sourceBook": {
+    "title": "Bilgisayarlı Muhasebe 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/BİLGİSAYARLI MUHASEBE 11 (Muhasebe ve Finansman).pdf",
+    "pages": "238-290",
+    "chapter": "5. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Muhasebe Modülü ve Tek Düzen Hesap Planı (TDHP) Yönetimi",
+      "coreIdea": "1. sınıf tacirlerin bilanço esasına göre kayıtları Mali Müşavir Paketi Muhasebe modülünde yapılır; TDHP ana hesapları altında nokta (.) seviye ayırıcısı ile ara ve alt hesaplar açılır, ancak kayıtlar daima en alt hesaba yapılır.",
+      "detailedExplanation": "VUK'a göre 1. sınıf tacirler için dönem açarken '1. Sınıf (Genel Muhasebe)' seçildiğinde sistem MSUGT'ye uygun Tek Düzen Hesap Planını otomatik yükler. Hesap planına 'Muhasebe > Hesap Planı İşlemleri > Hesap Planı Listesi' yolundan ulaşılır. Çalışma alanını genişletmek için Ctrl+B ile yan ve üst menü gizlenip açılabilir; Alt tuşuna basılı tutulduğunda butonların kısayol etiketleri görünür. Listede hesap hiyerarşisi renklerle ayrılır: Ana hesap (defterikebir, ör. 100 KASA) gri, Ara hesap (ör. 100.01 Merkez Kasa) açık yeşil, Alt hesap (ör. 100.01.01 TL Kasa) koyu yeşil, seçili hesap ise turuncu renkte gösterilir.\n\nAra veya alt hesap açarken seviye ayırmak için mutlaka nokta (.) kullanılır; nokta konulmazsa ara/alt hesap oluşmaz. Yeni hesap eklemek için üst hesap seçilip 'Yeni Hesap (Alt+Y)', mevcut ara/alt hesabı düzenlemek için 'Hesap Düzenle (Alt+D)', bakiyesi olmayan ara/alt hesabı silmek için 'Sil (Alt+S)' kullanılır. Kritik kısıtlar: Ana hesapların kodu ve adı değiştirilemez ve ana hesaplar silinemez. Ara/alt hesapların kodu değiştirilemez (yalnızca Hesap Adı, Birim, Bakiye Şekli ve Durum değiştirilebilir); değişiklik yapılırsa daha önce kullanıldığı fişlere de yansır. Bakiyesi (hareketi) olan bir ara/alt hesap silinemez.",
+      "bulletPoints": [
+        "Hesap Planı yolu: Muhasebe > Hesap Planı İşlemleri > Hesap Planı Listesi.",
+        "Hiyerarşi ve renkler: Ana Hesap (gri, 100) -> Ara Hesap (açık yeşil, 100.01) -> Alt Hesap (koyu yeşil, 100.01.01) -> Seçili (turuncu).",
+        "Seviye ayırıcı olarak nokta (.) zorunludur; muhasebe fiş kayıtları yalnızca en alt hesaba yapılır.",
+        "Kısayollar: Alt+Y (Yeni Hesap), Alt+D (Hesap Düzenle), Alt+S (Sil), Ctrl+B (Geniş ekran).",
+        "Ana hesaplar değiştirilemez ve silinemez; ara/alt hesaplar yalnızca bakiyesi yoksa silinebilir."
+      ],
+      "examTip": "Hesap planına yeni ara/alt hesap ekleme kısayolunun 'Alt+Y' olduğunu, menü yolunun 'Muhasebe > Hesap Planı İşlemleri > Hesap Planı Listesi' olduğunu ve ana hesapların asla silinip değiştirilemeyeceğini unutma.",
+      "commonMistakes": [
+        "Fiş satırında alt hesap (100.01.01) yerine doğrudan ana hesap (100) kodunu yazmaya çalışmak.",
+        "Bakiye/hareket görmüş bir alt hesabı silmeye çalışmak veya alt hesabın hesap kodunu değiştirmeyi denemek."
+      ],
+      "realWorldExample": "MTAL Beyaz Eşya İşletmesi, 100 KASA ana hesabı (gri) altında Alt+Y ile önce 100.01 Merkez Kasa ara hesabını (açık yeşil), ardından 100.01 seçiliyken Alt+Y ile 100.01.01 TL Kasa ve 100.01.02 Avro Kasa alt hesaplarını (koyu yeşil) Bakiye Şekli=Borç, Durum=Aktif olarak tanımlar.",
+      "textDiagram": "Muhasebe -> Hesap Planı İşlemleri -> Hesap Planı Listesi\n+------------+------------------------+-----------+-------------+-----------+\n| Hesap Kodu | Hesap Adı              | Seviye    | Liste Rengi | Silinir?  |\n+------------+------------------------+-----------+-------------+-----------+\n| 100        | KASA HESABI            | Ana Hesap | Gri         | HAYIR     |\n| 100.01     | Merkez Kasa            | Ara Hesap | Açık Yeşil  | Bakiyesiz |\n| 100.01.01  | TL Kasa (Kayıt Buraya) | Alt Hesap | Koyu Yeşil  | Bakiyesiz |\n+------------+------------------------+-----------+-------------+-----------+\n  Kısayollar: [Alt+Y] Yeni Hesap | [Alt+D] Düzenle | [Alt+S] Sil | [Ctrl+B] Ekran"
+    },
+    {
+      "heading": "Muhasebe Fiş Türleri, Açılış Fişi ve Fiş Ekranı Kısayolları",
+      "coreIdea": "Mali Müşavir paketinde 5 muhasebe fiş tipi (Açılış, Mahsup, Tahsil, Tediye, Kapanış) bulunur; dönem başındaki varlık ve kaynaklar Açılış Fişiyle kaydedilir, fiş ekranındaki zengin kısayollarla hızlı ve hatasız kayıt yapılır.",
+      "detailedExplanation": "1. sınıf tacirlerin tüm mali olayları 'Muhasebe > Fiş İşlemleri > Fiş Girişi' ekranında 5 fiş tipinden biriyle kaydedilir: Açılış, Mahsup, Tahsil, Tediye ve Kapanış. İşletmenin ilk kuruluşunda veya her yeni hesap döneminin başında sahip olduğu varlık ve kaynakları kaydetmek için 'Fiş Tipi: Açılış' seçilir. Fiş Detayı ekranının sağ üstündeki 'Değişmez Fiş Numarası', e-Defter mükelleflerinde matbu belge numarası yoksa kayda esas numara olarak kullanılır. 'BT' sütunu yevmiye defteri basımında zorunlu olan Belge Türünü (FT: Fatura, ÇK: Çek, DG: Diğer vb.) tutar.\n\nFiş Detayı ekranında muhasebe hızını katlayan kısayollar (? butonundan görülür) şunlardır: Alt+E (satır ekle), Alt+S (satır sil), Alt+K (fiş kaydet), Alt+Y (yeni fiş), Alt+L (fiş listesi), Alt+1 (üst satırı kopyala), Alt+2 (üst satırdan alan/açıklama kopyala), Alt+3 (mini hesap planı göster/gizle), Alt+4 (evrak no, tarih ve açıklama kopyala), Alt+H (hesaba kapat / borç-alacak eşitle), Alt+C (seçili kasaya kapat), Alt+M (muavin), Alt+N (fiş böl), Alt+P (e-Defter ödeme yöntemi), F10 (hesap kodu alanında yeni hesap aç/düzelt), F12 (mizan değiştir), F3 (KDV bacağı aç), F4 (KDV'yi içinden ayır), F7/F8/F9 (%1, %8, %18 KDV ayır; Shift+F7/F8/F9 tevkifatlı).",
+      "bulletPoints": [
+        "5 Muhasebe Fiş Tipi: Açılış, Mahsup, Tahsil, Tediye, Kapanış.",
+        "Açılış Fişi: İşe başlama veya yeni dönem başında varlıklar borç, kaynaklar alacak kaydedilir.",
+        "BT (Belge Türü) sütunu yevmiye dökümü için zorunludur: FT (Fatura), ÇK (Çek), DG (Diğer).",
+        "Kritik kısayollar: Alt+E (satır ekle), Alt+S (satır sil), Alt+2 (üst alan kopyala), Alt+H (borç-alacak kapat), Alt+3 (mini hesap planı), F10 (yeni hesap aç).",
+        "KDV kısayolları: F7 (%1), F8 (%8), F9 (%18) — kullanabilmek için önce 'KDV Hesapları' tanımlanmalıdır."
+      ],
+      "examTip": "Fiş ekranında Alt+H (hesaba/dengeye kapat), Alt+2 (üst açıklamayı kopyala), Alt+3 (mini hesap planı), F10 (yeni hesap aç) ve F7/F8/F9 (%1/%8/%18 KDV ayır) kısayollarını ezberle!",
+      "commonMistakes": [
+        "KDV hesap tanımları yapılmadan F7, F8 veya F9 tuşlarına basıp neden KDV bacağı oluşmadığını merak etmek.",
+        "Belge Türü (BT) sütununu boş bırakarak e-Defter / Yevmiye Defteri basımında uyarı almak."
+      ],
+      "realWorldExample": "MTAL Beyaz Eşya İşletmesine 01.12.2020 tarihinde Ortak B, 10.000,00 TL nakit sermaye koyarak işe başlamıştır. Fiş Tipi = Açılış seçilir; 1. satırda 100.01.01 TL Kasa Borç 10.000,00 TL, 2. satırda 500.01 Ortak B (Alt+2 açıklama kopyala, Alt+H ile dengeyi kapat) Alacak 10.000,00 TL girilip kaydedilir.",
+      "textDiagram": "FİŞ TİPİ: AÇILIŞ FİŞİ | TARİH: 01.12.2020 | BT: DG\n+------------+--------------------+-------------------+-------------+-------------+\n| Hesap Kodu | Hesap Adı          | Açıklama          |  BORÇ (TL)  | ALACAK (TL) |\n+------------+--------------------+-------------------+-------------+-------------+\n| 100.01.01  | TL Kasa            | Açılış fişi       |  10.000,00  |             |\n| 500.01     | Ortak B            | Açılış fişi       |             |  10.000,00  |\n+------------+--------------------+-------------------+-------------+-------------+\n| TOPLAM     |                    | [Alt+H Eşitler]   |  10.000,00  |  10.000,00  |\n+------------+--------------------+-------------------+-------------+-------------+"
+    },
+    {
+      "heading": "Mahsup Fişi, Otomatik KDV Ayırma (F7/F8/F9) ve Ba-Bs Bildirgesi",
+      "coreIdea": "Kasa hesabının kullanılmadığı veya tamamı nakit olmayan veresiye alış, satış, demirbaş ve amortisman kayıtları Mahsup Fişi ile yapılır; KDV Hesapları tanımlandığında F7/F8/F9 tuşları KDV ve karşı cari satırını otomatik oluşturur.",
+      "detailedExplanation": "Mahsup fişi, kasaya nakit girişi veya kasadan nakit çıkışı olmayan (veresiye mal alımı, veresiye demirbaş alımı, amortisman, banka havalesi, çek/senet veya kısmen nakit) işlemlerin kaydedildiği fiştir. Fiş Detayı ekranındaki 'KDV Hesapları' butonundan %1, %8 ve %18 oranları için 191 ve 391 alt hesapları, Muhtelif Alıcılar/Satıcılar (veya Kasa) hesabı, 'KDV Satırı Eklendikten Sonra: Cariye Kapat' ve tutar giriş biçimi ('KDV Hariç' ya da 'Genel Toplam / KDV Dâhil') bir kez tanımlanır.\n\nBu ayardan sonra veresiye mal alımında 1. satıra 153.01 (veya demirbaşta 255.01), Açıklamaya kayıtlı satıcı (aşağı yön tuşuyla seçilir; bu seçim 'BaBs' kutucuğunu otomatik işaretler), Borç sütununa KDV hariç tutar yazılıp F9 (%18) tuşuna basıldığında sistem hem 191.18 İndirilecek KDV satırını hem de 320.xx Satıcılar alacak satırını tek tuşla fişe ekler. Form Ba (mal/hizmet alımları) ve Form Bs (mal/hizmet satışları), bilanço esasına göre defter tutan mükelleflerin kâğıt belgelerle aylık KDV hariç 5.000,00 TL'yi aşan alım ve satışlarını izleyen ayın 1. gününden son günü saat 24.00'e kadar GİB'e bildirdikleri formlardır.",
+      "bulletPoints": [
+        "Mahsup Fişi: Kasasız veya tamamı nakit olmayan tüm işlemler (veresiye alış, demirbaş, amortisman vb.).",
+        "KDV Hesap Tanımları: F7 (%1), F8 (%8), F9 (%18) tuşlarına 191/391 alt hesapları bağlanır.",
+        "Giriş modu: 'KDV Hariç' seçiliyse matrah, 'Genel Toplam' seçiliyse KDV dâhil tutar girilir.",
+        "Açıklamada kayıtlı cari seçilince 'BaBs' kutusu otomatik işaretlenir (5.000 TL sınırı, izleyen ayın son günü 24.00).",
+        "Amortisman kaydı da Mahsup Fişinde yapılır: 770.08 Amortisman Giderleri Borç / 257.01 Birikmiş Amortismanlar Alacak."
+      ],
+      "examTip": "Kasa yoksa veya işlem sadece kısmen nakitse mutlaka Mahsup Fişi kullanılır! F7=%1, F8=%8, F9=%18 eşleşmesini ve Ba (Alış) / Bs (Satış) ayrımını unutma.",
+      "commonMistakes": [
+        "Veresiye mal alımını veya bilgisayar amortismanını Tediye Fişine kaydetmek (kasa çalışmadığından Mahsup Fişi olmalıdır).",
+        "KDV Hesaplarında 'Genel Toplam' işaretliyken KDV hariç tutar yazıp F9'a basmak (KDV'yi matrahın içinden yanlış ayırır)."
+      ],
+      "realWorldExample": "01.12.2020'de A774 No.lu fatura ile D Ltd. Şti.'nden %18 KDV hariç 3.500,00 TL'ye buzdolabı veresiye alınmıştır. Mahsup Fişinde 153.01 Borç 3.500,00 yazılır ve F9'a basılır; sistem 191.18 Borç 630,00 TL ve 320.01 D Ltd. Şti. Alacak 4.130,00 TL satırlarını otomatik ekler. Benzer şekilde 31.12.2020'de bilgisayar amortismanı (1.000 TL) Mahsup Fişinde 770.08 Borç 1.000 / 257.01 Alacak 1.000 kaydedilir.",
+      "textDiagram": "MAHSUP FİŞİ | 01.12.2020 | Evrak: A774 | BT: FT | [F9 -> %18 KDV + Cariye Kapat]\n+------------+----------------------+--------------------+-------------+-------------+\n| Hesap Kodu | Hesap Adı            | Açıklama           |  BORÇ (TL)  | ALACAK (TL) |\n+------------+----------------------+--------------------+-------------+-------------+\n| 153.01     | Buzdolabı            | D Ltd. Şti. [BaBs] |   3.500,00  |             |\n| 191.18     | İndirilecek KDV %18  | D Ltd. Şti.        |     630,00  |             |\n| 320.01     | D Ltd. Şti.          | D Ltd. Şti.        |             |   4.130,00  |\n+------------+----------------------+--------------------+-------------+-------------+\n| TOPLAM     |                      |                    |   4.130,00  |   4.130,00  |\n+------------+----------------------+--------------------+-------------+-------------+"
+    },
+    {
+      "heading": "Tahsil Fişi ve Tediye Fişi (Kasa Esaslı Fişler)",
+      "coreIdea": "Kasaya nakit girişi olan işlemler Tahsil Fişiyle (100 Kasa borçlu), kasadan nakit çıkışı olan işlemler Tediye Fişiyle (100 Kasa alacaklı) kaydedilir; bu iki fiş kasa dışında başka hesapla kapatılamaz.",
+      "detailedExplanation": "Tahsil Fişi, işletmenin kasasına giren paraların nereden ve hangi nedenle tahsil edildiğini, hangi hesapların alacaklandığını gösteren muhasebe fişidir. Tahsil fişinde 100 KASA alt hesabı daima BORÇ tarafında yer alır ve fiş kasa hesabı dışında başka bir hesapla kapatılamaz. Örneğin peşin mal satışında 600.18 Yurtiçi Satışlar Alacak sütununa matrah yazılıp F9'a basıldığında sistem otomatik olarak 391.18 Hesaplanan KDV'yi alacaklandırır ve toplam tutarı 100.01.01 TL Kasa hesabının borcuna yazar.\n\nTediye Fişi ise işletmenin kasasından çıkan paraların hangi amaçla ödendiğini ve hangi hesapların borçlandığını gösterir. Tediye fişinde 100 KASA alt hesabı daima ALACAK tarafında yer alır ve yine kasa dışında başka hesapla kapatılamaz. Nakit ödenen su, elektrik gibi genel yönetim giderleri (770.xx Borç, 191.xx Borç / 100.01.01 Alacak), satıcıya nakit ödeme (320.xx Borç / 100.01.01 Alacak) veya kasadan bankaya nakit para yatırma (102.01 Borç / 100.01.01 Alacak) işlemleri Tediye Fişiyle kaydedilir.",
+      "bulletPoints": [
+        "Tahsil Fişi: Kasaya para girişi -> 100 KASA her zaman BORÇ tarafındadır.",
+        "Tediye Fişi: Kasadan para çıkışı -> 100 KASA her zaman ALACAK tarafındadır.",
+        "Hem Tahsil hem Tediye fişi yalnızca Kasa hesabı ile kapatılabilir, başka hesapla kapatılamaz.",
+        "Peşin satış (Tahsil): 100.01.01 Borç / 600.18 Alacak + 391.18 Alacak.",
+        "Nakit su faturası (Tediye): 770.05 Borç + 191.08 Borç / 100.01.01 Alacak; Bankaya nakit yatırma (Tediye): 102.01 Borç / 100.01.01 Alacak."
+      ],
+      "examTip": "Tahsil = Kasaya GİRİŞ (100 Borçlu), Tediye = Kasadan ÇIKIŞ (100 Alacaklı). Kasadan bankaya para yatırmak kasadan çıkış olduğu için Tediye Fişi, bankadan kasaya para çekmek kasaya giriş olduğu için Tahsil Fişidir!",
+      "commonMistakes": [
+        "Bankaya nakit para yatırma işlemini Tahsil Fişine kaydetmek (kasadan para çıktığı için Tediye Fişidir!).",
+        "Tahsil fişinde 100 Kasa yerine 102 Bankalar hesabını kapatma hesabı olarak seçmeye çalışmak."
+      ],
+      "realWorldExample": "1) 05.12.2020'de A1071 No.lu fatura ile %18 KDV hariç 4.500,00 TL peşin buzdolabı satışı (Tahsil Fişi, F9): 100.01.01 Borç 5.310,00 / 600.18 Alacak 4.500,00 + 391.18 Alacak 810,00. 2) 17.12.2020'de B1453 No.lu fatura ile %8 KDV hariç 250,00 TL nakit su faturası (Tediye Fişi, F8): 770.05 Borç 250,00 + 191.08 Borç 20,00 / 100.01.01 Alacak 270,00.",
+      "textDiagram": "[TAHSİL FİŞİ - Peşin Satış (F9)]        [TEDİYE FİŞİ - Nakit Su Faturası (F8)]\n------------------------------------     ------------------------------------\n100.01.01 TL Kasa (B)      5.310,00      770.05 Su Gideri (B)         250,00\n   600.18 Y.İçi Sat.(A)    4.500,00      191.08 İnd. KDV %8 (B)        20,00\n   391.18 Hes. KDV (A)       810,00         100.01.01 TL Kasa (A)     270,00\n(Kasa BORÇLU - Başka hesapla kapanmaz)   (Kasa ALACAKLI - Başka hesapla kapanmaz)"
+    },
+    {
+      "heading": "Muhasebe Fişlerinin Listelenmesi, Kontrolü ve Dökümleri",
+      "coreIdea": "Fiş Listesi ekranından aktif/pasif, dengeli/dengesiz ve sıfır bakiyeli (detaysız) fişler denetlenip CSV yedeklemesi yapılabilir; toplu fiş çıktıları Raporlar altındaki Detay Fiş Listesi ve Özet Fiş Listesinden alınır.",
+      "detailedExplanation": "Sisteme kaydedilen fişlerin takibi ve hata kontrolü 'Muhasebe > Fiş İşlemleri > Fiş Listesi' ekranından yapılır. Filtreleme bölümünde üç kritik denetim kriteri bulunur:\n1. Fiş Durumu (Aktif / Pasif): Aktif fişler defter ve mali tablolara dâhil edilir; Pasif fişler hesaplama ve raporlara dâhil edilmez.\n2. Detaysız Fişler (Borç/Alacak Sıfır): İçine tutar girilmemiş boş fişlerdir. Yevmiye madde numarası alacağından defter basımı öncesinde mutlaka bulunup silinmelidir.\n3. Fiş Denge (Dengeli / Dengesiz): Borç ve alacak toplamı eşit olmayan dengesiz fişler hesaplamalara ve raporlara dâhil edilmez; düzeltilmelidir.\n\nFiş Listesi ekranında Detay (fişi açar/günceller), Sil, Yeni, Filtre, Fiş Dökümü (RTF/PDF/Excel; Excel için tek fiş seçilip 'Matbu Excel' tıklanır) ve 'Fiş Yedekle-CSV' (virgülle ayrılmış aktarım dosyası oluşturur) butonları bulunur. Toplu fiş dökümleri ise 'Muhasebe > Raporlar > Genel Raporlar' menüsü altındaki 'Detay Fiş Listesi' (ana veya alt hesap bazında, sayfa atlayarak, giriş/tarih/evrak sırasına göre ayrıntılı döküm) ve 'Özet Fiş Listesi' (tarih, fiş tipi, fiş no, madde no, borç-alacak toplamları alt alta) seçeneklerinden alınır.",
+      "bulletPoints": [
+        "Fiş Listesi yolu: Muhasebe > Fiş İşlemleri > Fiş Listesi (Aktif/Pasif, Dengeli/Dengesiz, Sıfır bakiye kontrolü).",
+        "Pasif ve Dengesiz fişler raporlara dâhil edilmez; Sıfır bakiyeli (detaysız) fişler yevmiye madde numarasını bozduğu için silinmelidir.",
+        "Fiş Yedekle-CSV butonu fişleri virgülle ayrılmış taşınabilir CSV dosyasına aktarır.",
+        "Detay Fiş Listesi yolu: Muhasebe > Raporlar > Genel Raporlar > Detay Fiş Listesi.",
+        "Özet Fiş Listesi yolu: Muhasebe > Raporlar > Genel Raporlar > Özet Fiş Listesi."
+      ],
+      "examTip": "Sınavda 'Detay Fiş Listesi'nin yolunu sorarlar: Fiş İşlemleri altında DEĞİL, 'Muhasebe > Raporlar > Genel Raporlar > Detay Fiş Listesi' altındadır!",
+      "commonMistakes": [
+        "Detay Fiş Listesini 'Muhasebe > Fiş İşlemleri' menüsünde aramak.",
+        "Dengesiz veya tutarsız sıfır bakiyeli (detaysız) fişleri temizlemeden Yevmiye Defteri dökmeye çalışmak."
+      ],
+      "realWorldExample": "Aralık ayı sonunda yevmiye defteri basımı öncesi Fiş Listesinde 'Fiş Denge: Dengesiz' ve 'Detaysız Fişler: Göster' filtresi uygulanır. 14 No.lu fişin tutarsız (0,00 TL) kaldığı görülür ve yevmiye madde numarası atlamaması için 'Sil' butonuyla temizlenir; ardından Detay Fiş Listesi 'Sayfa Atlansın: Evet' seçeneğiyle PDF olarak arşivlenir.",
+      "textDiagram": "Fiş Kontrol & Döküm Menüleri\n  |-- Muhasebe -> Fiş İşlemleri -> Fiş Listesi\n  |      |-- Kontrol: [Pasif] [Dengesiz] [Detaysız/Sıfır Bakiye -> SİL]\n  |      +-- Butonlar: Detay | Sil | Fiş Dökümü (Matbu Excel) | Fiş Yedekle-CSV\n  |\n  +-- Muhasebe -> Raporlar -> Genel Raporlar\n         |-- Detay Fiş Listesi (Kebir Bazında | Detaylı | Sayfa Atlansın)\n         +-- Özet Fiş Listesi  (Tarih, Tip, Fiş No, Madde No, Borç/Alacak)"
+    },
+    {
+      "heading": "Muhasebe Raporları: Hesap Planı Listesi, Mizan, Yevmiye ve Defterikebir",
+      "coreIdea": "Mizan, Hesap Planı Listesi, Yevmiye Defteri ve Defterikebir dökümleri 'Muhasebe > Raporlar' menüsünden RTF, PDF veya Excel formatında alınır; yevmiye numarası uyumsuzlukları 'Diğer İşlemler' üzerinden kontrol edilir.",
+      "detailedExplanation": "Muhasebe kayıtlarından üretilen temel kontrol çizelgeleri ve yasal defterler 'Muhasebe > Raporlar' menüsü altında iki gruba ayrılır:\n- Genel Raporlar altında: 'Hesap Planı Listesi' (Tümü/Ana/Ara/Alt hesap seçimi, sağ üstteki 'Yenile' ile bakiye güncelleme) ve 'Mizan' yer alır. Mizan, hesapların borç ve alacak toplamları ile borç ve alacak kalanlarını gösteren denge çizelgesidir. Mizan ekranında 'Çalışmayan Hesapları Göster: Hayır' ve 'Bakiyesiz Hesapları Gösterme: Evet' seçilerek sadece kalan veren hesaplar sade biçimde listelenebilir.\n- Defterler > Tüm Yazıcılar altında: 'Yevmiye Defteri' ve 'Defteri Kebir' yer alır. Yevmiye Defteri ekranında 'Kebir Hesapları Birleştir: Evet' seçilirse aynı fişte tekrarlanan aynı alt hesaplar birleştirilir; 'Belge Türü' parametresi fişlerdeki BT (FT, ÇK, DG) verisini deftere basmak için zorunludur; 'Detaylı Açıklama Göster' tüm açıklamanın Word/PDF'e çıkmasını sağlar. 'Diğer İşlemler' butonu, fiş no ile yevmiye no arasında uyumsuzluk varsa (dengesiz, pasif veya detaysız fiş nedeniyle) kullanıcıyı uyararak doğrudan Fiş Listesine yönlendirir. Talep edilen raporlara 'Rapor Takip' butonundan ulaşılır.",
+      "bulletPoints": [
+        "Mizan ve Hesap Planı Listesi: Muhasebe > Raporlar > Genel Raporlar.",
+        "Yevmiye Defteri ve Defterikebir: Muhasebe > Raporlar > Defterler > Tüm Yazıcılar.",
+        "Mizanda 'Çalışmayan Hesapları Göster' ve 'Bakiyesiz Hesapları Gösterme' filtreleri bulunur.",
+        "Yevmiye Defterinde 'Belge Türü' zorunludur; 'Kebir Hesapları Birleştir' aynı fişteki tekrar alt hesapları birleştirir.",
+        "Fiş No – Yevmiye No uyumsuzluğunun 3 sebebi: Dengesiz, Pasif ve Detaysız (sıfır bakiyeli) fişlerdir."
+      ],
+      "examTip": "Menü ayrımını net tut: Mizan, Yevmiye Defteri ve Defterikebir -> 'Raporlar' menüsündedir. Bilanço ve Gelir Tablosu ise -> 'Mali Tablolar' menüsündedir!",
+      "commonMistakes": [
+        "Yevmiye Defterini 'Mali Tablolar' menüsünde aramak (Raporlar > Defterler > Tüm Yazıcılar altındadır).",
+        "Mizanda 'Bakiyesiz Hesapları Gösterme: Hayır' seçili bırakıp kapanmış tüm hesapların 10 sayfalık çıktıda yer kaplamasına yol açmak."
+      ],
+      "realWorldExample": "MTAL Beyaz Eşya İşletmesinin 31.12.2020 tarihli kesin mizanında toplam Borç = 54.132,00 TL, toplam Alacak = 54.132,00 TL (eşit); toplam Borç Bakiyesi = 20.636,00 TL, toplam Alacak Bakiyesi = 20.636,00 TL (eşit) çıkarak kayıtların matematiksel doğruluğu teyit edilir.",
+      "textDiagram": "Muhasebe -> Raporlar\n  |-- Genel Raporlar\n  |     |-- Hesap Planı Listesi (RTF / PDF / Excel)\n  |     |-- Mizan (Borç/Alacak Toplam & Bakiye Kontrolü)\n  |     +-- Detay / Özet Fiş Listesi\n  |\n  +-- Defterler -> Tüm Yazıcılar\n        |-- Yevmiye Defteri (BT Zorunlu | Kebir Birleştir | Rapor Takip)\n        +-- Defteri Kebir   (Büyük Defter Dökümü)"
+    },
+    {
+      "heading": "Mali Tablolar: Bilanço ve Gelir Tablosu Düzenleme",
+      "coreIdea": "Bilanço ve Gelir Tablosu 'Muhasebe > Mali Tablolar' menüsünden 'Fişlerden' seçeneğiyle üretilir ve 'Sakla' ile kaydedilir; ancak Gelir Tablosu mutlaka sonuç hesapları kapatılmadan ÖNCE, Bilanço ise 690 kâr/zararı 590/591'e devredildikten SONRA alınmalıdır.",
+      "detailedExplanation": "Bilanço, işletmenin belirli bir tarihteki varlık (aktif) ve kaynaklarını (pasif); Gelir Tablosu ise belirli bir dönemdeki gelir, gider ve dönem net kâr/zararını gösteren temel mali tablolardır. Mali Müşavir paketinde her ikisine de 'Muhasebe > Mali Tablolar' menüsünden ulaşılır. Öteden beri faaliyet gösteren işletmeler karşılaştırmalı tablo hazırlayabilmek için önceki yıl tutarlarını 'Bilanço-Geçmiş Yıl Bilgileri' ve 'Gelir Tablosu-Geçmiş Yıl Bilgileri' ekranlarından ('Sistemden Al' veya elle girip 'Kaydet') tanımlar; işe yeni başlayan işletmelerde geçmiş yıl değeri girilmez.\n\nTablo dökümlerinde 'Bilanço İşlemleri' ve 'Gelir Tablosu İşlemleri' ekranlarında 'Fişlerden' kutusu işaretlenir, tarih aralığı ve 'Önceki Dönemi Göster' / 'Çalışmayan Hesapları Göster' parametreleri seçilerek 'Rapor' (Excel/PDF/RTF) alınır ve 'Sakla' butonuyla dönem tablosu sisteme kaydedilir. Kritik muhasebe sıralama kuralları:\n1. Gelir Tablosu düzenlenmeden önce 621 Satılan Ticari Mallar Maliyeti kaydı ve 770->771->632 maliyet yansıtmaları yapılmış olmalı, fakat 6'lı hesaplar 690'a HENÜZ devredilmemiş (kapatılmamış) olmalıdır!\n2. Bilanço düzenlenmeden önce ise 690 Dönem Kârı veya Zararı bakiyesi 590/591 bilanço hesabına devredilmiş, ancak Kapanış Fişi HENÜZ kesilmemiş olmalıdır!",
+      "bulletPoints": [
+        "Menü yolu: Muhasebe > Mali Tablolar > Bilanço / Gelir Tablosu.",
+        "Geçmiş yıl verileri: 'Geçmiş Yıl Bilgileri' ekranından 'Sistemden Al' ile veya elle girilir.",
+        "Tablo üretiminde 'Fişlerden' kutusu işaretlenir; 'Sakla' butonu dönem mali tablosunu sisteme kaydeder.",
+        "Gelir Tablosu: Maliyet yansıtmaları SONRA, Sonuç Hesapları Kapatma (690) Fişinden ÖNCE alınır.",
+        "Bilanço: 690'ın 590/591'e devrinden SONRA, Kapanış Fişinden ÖNCE alınır (Aktif-Pasif Aynı/Ayrı Sayfada)."
+      ],
+      "examTip": "Sonuç hesapları fişi kesildikten sonra 600, 621, 632 hesapları sıfırlanacağı için Gelir Tablosu boş çıkar! Bu yüzden Gelir Tablosu mutlaka Sonuç Hesapları Fiş Girişinden ÖNCE alınmalıdır.",
+      "commonMistakes": [
+        "Sonuç hesaplarını 690'a kapatıp sıfırladıktan sonra Gelir Tablosu almaya çalışmak (tüm satırlar sıfır görünür).",
+        "690 Dönem Kârı/Zararını 590/591'e devretmeden Bilanço alıp Aktif-Pasif eşitliğini tutturamamak."
+      ],
+      "realWorldExample": "MTAL Beyaz Eşya İşletmesinde 600.18 Satışlar = 7.500 TL, 621.01 STMM = 5.700 TL (Brüt Satış Kârı = 1.800 TL), 632.01 Genel Yönetim Giderleri = 1.250 TL olduğunda, 6'lı hesaplar kapatılmadan önce alınan Gelir Tablosunda Dönem Kârı = 1.800 − 1.250 = 550,00 TL görünür. 550 TL, 590.01'e devredildikten sonra alınan Bilançoda Aktif Toplamı = Pasif Toplamı = 19.636,00 TL (20.636 - 1.000 Birikmiş Amortisman) eşitliği sağlanır.",
+      "textDiagram": "1. Maliyet Yansıtmaları (153->621 ve 770->771->632)\n                 |\n                 v\n2. [GELİR TABLOSU AL & SAKLA]  <-- 6'lı hesaplar henüz açıkken!\n                 |\n                 v\n3. Sonuç Hesapları Kapat (600/621/632 -> 690) & Devir (690 -> 590/591)\n                 |\n                 v\n4. [BİLANÇO AL & SAKLA]        <-- Bilanço hesapları henüz açıkken!\n                 |\n                 v\n5. [KAPANIŞ FİŞİ OLUŞTUR]      <-- Tüm bilanço hesaplarını sıfırla"
+    },
+    {
+      "heading": "KDV Beyannamesi Hesap Kodu Tanımlama ve Tahakkuk Fişi Kesme",
+      "coreIdea": "KDV Beyannamesi 'Muhasebe > Beyannameler > KDV' ekranında Tablo-1, 3, 4 ve 6'ya ilgili 600, 391 ve 191 hesapları tanımlanarak otomatik doldurulur; ardından 'Tahakkuk Fişini Kes' ile aylık KDV mahsup kaydı tek tıkla oluşturulur.",
+      "detailedExplanation": "İşletmelerin satışlarda tahsil ettiği 391 Hesaplanan KDV ile alış ve giderlerde ödediği 191 İndirilecek KDV'yi mahsuplaştırıp bildirdiği KDV Beyannamesi, izleyen ayın 26. günü saat 23.59'a kadar verilir ve ödenir. Mali Müşavir paketinde 'Muhasebe > Beyannameler > KDV' ekranına girildiğinde Tablo-1 (Teslim/Hizmet Matrahları: 600.01, 600.08, 600.18 ve 391.01, 391.08, 391.18), Tablo-3, Tablo-4, Tablo-6 ve 'Bu döneme ait indirilecek KDV oranlara göre dağılımı' (191.01, 191.08, 191.18) satırlarına hesap kodları yazılır. Bir satırda birden fazla alt hesap toplanacaksa aralarına '+' işareti konulur; sadece ana hesap yazılırsa tüm alt hesaplar dâhil edilir. Alt+3 ile hesap planı listesi açılıp kapatılabilir.\n\nArdından 'Tahakkuk Hesap Tanımla' butonundan 190.01 Devreden KDV ve 360.01 Ödenecek KDV hesapları tanımlanıp kaydedilir (satıra çift tıklayarak tüm satırlara kopyalanabilir). Beyanname ekranında 'Aylık' ve ilgili ay seçilip 'Sistemden Al' tıklanır; Excel dökümü alınır. Son adımda 'Tahakkuk Fişini Kes' butonuna basıldığında sistem 391 Hesaplanan KDV'yi borçlandırıp, 191 İndirilecek KDV'yi alacaklandırarak kapatır; 391 > 191 ise farkı 360.01 Ödenecek KDV alacağına, 191 > 391 ise farkı 190.01 Devreden KDV borcuna otomatik kaydeder.",
+      "bulletPoints": [
+        "Menü yolu: Muhasebe > Beyannameler > KDV (izleyen ayın 26. günü saat 23.59'a kadar verilir).",
+        "Çoklu alt hesap yazım kuralı: Alt hesaplar arasına '+' işareti konulur; ana hesap yazılırsa tüm alt hesaplar dâhil olur.",
+        "Tahakkuk Hesap Tanımla ekranında 190.01 Devreden KDV ve 360.01 Ödenecek KDV tanımlanır.",
+        "391 > 191 ise 360 Ödenecek KDV (Alacak), 191 > 391 ise 190 Devreden KDV (Borç) oluşur.",
+        "'Tahakkuk Fişini Kes' butonu aylık KDV mahsup yevmiye fişini sistem tarafından otomatik oluşturur."
+      ],
+      "examTip": "KDV Beyannamesi hesap kodlamasında iki ayrıntı önemlidir: 1) Birden fazla alt hesap arasına '+' konur. 2) 191 > 391 olduğunda 190 Devreden KDV BORÇLU, 391 > 191 olduğunda 360 Ödenecek KDV ALACAKLI çalışır!",
+      "commonMistakes": [
+        "'Tahakkuk Hesap Tanımla' yapmadan 'Tahakkuk Fişini Kes' butonuna basıp eksik hesap uyarısı almak.",
+        "Aralık ayı KDV tahakkuk fişini kesmeden dönem sonu kapanış fişine geçip 191 ve 391 hesaplarını açık bırakmak."
+      ],
+      "realWorldExample": "MTAL Beyaz Eşya İşletmesinin Aralık 2020 KDV bakiyeleri: 391.18 Hesaplanan KDV = 1.350,00 TL (Alacak), 191.08 İndirilecek KDV = 20,00 TL (Borç) ve 191.18 İndirilecek KDV = 1.386,00 TL (Borç) -> Toplam İndirilecek KDV = 1.406,00 TL. İndirilecek KDV > Hesaplanan KDV olduğundan 1.406,00 − 1.350,00 = 56,00 TL Devreden KDV oluşur. Tahakkuk Fişi: 391.18 Borç 1.350,00 + 190.01 Borç 56,00 / 191.08 Alacak 20,00 + 191.18 Alacak 1.386,00.",
+      "textDiagram": "ARALIK 2020 KDV TAHAKKUK FİŞİ (Otomatik - 'Tahakkuk Fişini Kes')\n+------------+----------------------+-------------+-------------+\n| Hesap Kodu | Hesap Adı            |  BORÇ (TL)  | ALACAK (TL) |\n+------------+----------------------+-------------+-------------+\n| 391.18     | Hesaplanan KDV %18   |   1.350,00  |             |\n| 190.01     | Devreden KDV         |      56,00  |             |\n| 191.08     | İndirilecek KDV %8   |             |      20,00  |\n| 191.18     | İndirilecek KDV %18  |             |   1.386,00  |\n+------------+----------------------+-------------+-------------+\n| TOPLAM     | (1.406 > 1.350 -> 56)|   1.406,00  |   1.406,00  |\n+------------+----------------------+-------------+-------------+"
+    },
+    {
+      "heading": "Dönem Sonu Yansıtma, Kâr/Zarar Devri, Kapanış ve Yeni Döneme Toplu Devir",
+      "coreIdea": "Dönem sonu işlemleri 8 aşamalı katı bir sırayla yürütülür: STMM ve 7/A maliyet yansıtmaları, Gelir Tablosu, Sonuç Hesaplarının 690'a kapatılması, 690'ın 590/591'e devri, Bilanço, mizandan otomatik Kapanış Fişi, yeni dönem açma ve Toplu Dönem Aktarma.",
+      "detailedExplanation": "Dönemsellik kavramı gereği hesap dönemi sonunda yapılan devir ve kapanış işlemleri 'Muhasebe > Yansıtma İşlemleri' ve 'Yönetici' menülerinden sistem desteğiyle yürütülür:\n1. Maliyet Hesap Tanımları & Fiş Girişi (Muhasebe > Yansıtma İşlemleri > Maliyet Hesap Tanımları / Maliyet Hesap Fiş Girişi): Önce '7/A-Satılan Ticari Mal Maliyeti' yöntemiyle 153.01–153.02 borç bakiyesi (oran %100 -> 5.700 TL) 621.01'e aktarılır. Sonra '7/A-Arş., Pazarlama, Yönetim...' yöntemiyle 770 (başlangıç 770, bitiş boş bırakılırsa tüm alt hesaplar dâhil olur -> 1.250 TL) yansıtma hesabı 771.01 üzerinden 632.01'e yansıtılır. 'Bakiye Güncelle' ile mizan kontrol edilip 'Fiş Oluştur'a basıldığında sistem iki fiş üretir: Yansıtma fişi (632.01 Borç / 771.01 Alacak) ve Maliyet-Yansıtma Kapatma fişi (771.01 Borç / 770.05 ve 770.08 Alacak).\n2. Gelir Tablosu alınır.\n3. Sonuç Hesap Tanımları & Fiş Girişi (Muhasebe > Yansıtma İşlemleri > Sonuç Hesap Tanımları / Sonuç Hesapları Fiş Girişi): 6'lı Gelir Tablosu hesaplarının 690.01'e devri tanımlanır; 'Bakiye Güncelle' ve 'Fiş Oluştur' ile 600.18 (7.500 TL), 621.01 (5.700 TL) ve 632.01 (1.250 TL) kapatılıp 690.01'e aktarılır.\n4. Dönem Kâr/Zarar Devri (Mahsup Fişi): 690 alacak kalanı veriyorsa kârdır (690.01 Borç / 590.01 Alacak); borç kalanı veriyorsa zarardır (591.01 Borç / 690.01 Alacak).\n5. Bilanço alınır.\n6. Kapanış Fişi (Muhasebe > Fiş İşlemleri > Fiş Girişi -> Fiş Tipi: Kapanış): Kırmızı uyarı çıkar ('Kaydet tuşuna bastığınızda kapanış fişiniz sistem tarafından mizandan oluşturulacaktır'). Mizanda borç kalanı veren hesaplar alacak, alacak kalanı verenler borç yazılarak tüm bilanço hesapları sıfırlanır (Kapanış Fişi toplamı = Mizan bakiye toplamı).\n7. Yeni Hesap Dönemi Açma ('Yönetici > Müşteri İşlemleri > Müşteri Listesi' -> firma seç -> 'Dönem' sekmesi -> 'Yeni' -> 2021 Kaydet).\n8. Yeni Döneme Toplu Devir ('Yönetici > Diğer İşlemler > Toplu Dönem Aktarma' -> 1. Sınıf/2. Sınıf seç -> 'Tümü' işaretle -> 'Dönem Aktar' -> 'Tümüne Evet'). Dikkat: Hesap planının yeni döneme aktarılabilmesi için yeni dönemde henüz ara/alt hesap açılmamış olmalıdır! İşlem sonunda yeni yılın hesap planı ve 01.01 tarihli Açılış Fişi otomatik oluşur.",
+      "bulletPoints": [
+        "Yansıtma ekranında yer alan butonlar: Bakiye Güncelle, Fiş Oluştur, Fiş Listesi, Yansıtma Hesap Tanım ('Fiş Tipi Değiştir' burada YOKTUR!).",
+        "Sonuç Yansıtma Hesap Tanımları 6'lı 'Gelir Tablosu Hesapları' sınıfı için yapılır (690.01'e aktarılır).",
+        "690 Alacak kalanı = Kâr (590.01 Alacak) | 690 Borç kalanı = Zarar (591.01 Borç) -> Mahsup Fişiyle devredilir.",
+        "Kapanış Fişi, sistem tarafından mizandan otomatik ters kayıtla oluşturulur.",
+        "Yeni dönem ekleme: Yönetici > Müşteri İşlemleri > Müşteri Listesi > Dönem > Yeni; Devir: Yönetici > Diğer İşlemler > Toplu Dönem Aktarma."
+      ],
+      "examTip": "Sınavda 4 net bilgi sorulur: 1) Mizandan otomatik oluşan fiş = Kapanış Fişi. 2) Sonuç yansıtma hangi sınıf için yapılır = Gelir Tablosu Hesapları. 3) Yeni dönem ekleme yolu = Yönetici > Müşteri İşlemleri > Müşteri Listesi. 4) Yansıtma ekranında OLMAYAN buton = Fiş Tipi Değiştir.",
+      "commonMistakes": [
+        "Yeni dönem açıp içinde elle ara/alt hesap açtıktan sonra Toplu Dönem Aktarma yapmaya çalışmak (yeni dönemde ara/alt hesap açılmamış olmalıdır).",
+        "690 Dönem Kârı/Zararının 590/591'e devrini Kapanış Fişinden sonra yapmaya çalışmak."
+      ],
+      "realWorldExample": "MTAL Beyaz Eşya İşletmesinde 690.01 Borç 6.950 TL (5.700 STMM + 1.250 GYG) ve Alacak 7.500 TL (Satışlar) olduğundan 550,00 TL alacak kalanı (kâr) verir. 31.12.2020 Mahsup Fişiyle 690.01 Borç 550,00 / 590.01 Alacak 550,00 devredilir. Ardından Kapanış Fişi mizandaki 20.636,00 TL'lik tüm bilanço kalanlarını ters kayıtla kapatır; 2021 dönemi açılıp Toplu Dönem Aktarma ile 20.636,00 TL'lik 01.01.2021 Açılış Fişi otomatik üretilir.",
+      "textDiagram": "DÖNEM SONU & DEVİR ZİNCİRİ (8 ADIM)\n[1. STMM: 153->621] -> [2. 7/A Yansıtma: 770->771->632] -> [3. Maliyet/Yansıtma Kapat]\n         |\n         v\n[4. GELİR TABLOSU]  -> [5. Sonuç Kapat: 600/621/632->690] -> [6. 690 -> 590/591]\n         |\n         v\n[7. BİLANÇO]        -> [8. KAPANIŞ FİŞİ (Mizandan)] -> [Yeni Dönem] -> [Toplu Dönem Aktarma]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Ana Hesap / Ara Hesap / Alt Hesap",
+      "definition": "TDHP'de defterikebir hesabı Ana Hesap (gri, 100), onun alt kırılımı Ara Hesap (açık yeşil, 100.01) ve fiş kaydının yapıldığı en uç kırılım Alt Hesap (koyu yeşil, 100.01.01) olarak adlandırılır.",
+      "note": "Seviyeler mutlaka nokta (.) ile ayrılır."
+    },
+    {
+      "term": "Mahsup Fişi",
+      "definition": "Kasa hesabının kullanılmadığı veya tamamı nakit olmayan mali işlemlerin (veresiye alış-satış, amortisman, kâr devri vb.) kaydedildiği muhasebe fişi.",
+      "note": "5 fiş tipinden biridir (Açılış, Mahsup, Tahsil, Tediye, Kapanış)."
+    },
+    {
+      "term": "Tahsil Fişi",
+      "definition": "İşletmenin kasasına nakit para girişi sağlayan işlemlerin kaydedildiği ve 100 Kasa hesabının daima borç tarafında yer aldığı fiş.",
+      "note": "Kasa dışında başka bir hesapla kapatılamaz."
+    },
+    {
+      "term": "Tediye Fişi",
+      "definition": "İşletmenin kasasından nakit para çıkışı doğuran işlemlerin kaydedildiği ve 100 Kasa hesabının daima alacak tarafında yer aldığı fiş.",
+      "note": "Nakit gider ödemesi ve bankaya para yatırma Tediye Fişiyle yapılır."
+    },
+    {
+      "term": "Kapanış Fişi",
+      "definition": "Hesap dönemi sonunda mizan bakiyesi veren tüm bilanço hesaplarının sistem tarafından otomatik ters kayıt yapılarak kapatıldığı fiş.",
+      "note": "Kapanış fişi toplamı, mizanın bakiye toplamına eşit olmalıdır."
+    },
+    {
+      "term": "Değişmez Fiş Numarası",
+      "definition": "Fiş Detayı ekranının sağ üstünde yer alan ve e-Defter mükelleflerinde matbu belge numarası bulunmayan kayıtlarda belge numarası yerine kullanılan numara.",
+      "note": "Yevmiye defterinde Belge Türü (BT) sütunu ile birlikte denetlenir."
+    },
+    {
+      "term": "Form Ba - Bs",
+      "definition": "Bilanço esasına tabi mükelleflerin kâğıt belgelerle aylık KDV hariç 5.000 TL'yi aşan mal/hizmet alımlarını (Ba) ve satışlarını (Bs) izleyen ay sonuna kadar GİB'e bildirdikleri formlar.",
+      "note": "Fiş açıklamasında kayıtlı cari seçilince 'BaBs' kutusu otomatik işaretlenir."
+    },
+    {
+      "term": "Dengesiz / Detaysız Fiş",
+      "definition": "Borç ve alacak toplamı eşit olmayan fiş (Dengesiz) ile içine tutar girilmemiş sıfır bakiyeli fiş (Detaysız).",
+      "note": "Dengesiz fişler raporlara girmez; detaysız fişler madde no bozduğundan silinmelidir."
+    },
+    {
+      "term": "Yansıtma İşlemleri",
+      "definition": "Dönem sonunda 153 Ticari Mallar maliyetinin 621'e, 7'li maliyet hesaplarının (770) yansıtma hesapları (771) üzerinden 6'lı gelir tablosu hesaplarına (632) aktarılması.",
+      "note": "Muhasebe > Yansıtma İşlemleri menüsünden otomatik fişle yapılır."
+    },
+    {
+      "term": "Toplu Dönem Aktarma",
+      "definition": "Önceki hesap döneminin hesap planı, tanımlamaları ve kapanış fişi/mizan bakiyelerini yeni açılan hesap dönemine açılış fişi olarak otomatik aktaran işlem.",
+      "note": "Yönetici > Diğer İşlemler > Toplu Dönem Aktarma yolundan yapılır."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Muhasebe modülünde Hesap Planı Listesine ulaşma yolu ve yeni ara/alt hesap ekleme kısayolu nedir?",
+      "back": "Yol: Muhasebe > Hesap Planı İşlemleri > Hesap Planı Listesi | Kısayol: Alt+Y (Düzenle: Alt+D, Sil: Alt+S).",
+      "hint": "Y = Yeni Hesap.",
+      "tag": "Hesap Planı"
+    },
+    {
+      "front": "Hesap Planı Listesinde gri, açık yeşil, koyu yeşil ve turuncu renkler neyi gösterir?",
+      "back": "Gri: Ana Hesap | Açık Yeşil: Ara Hesap | Koyu Yeşil: Alt Hesap | Turuncu: Seçili Hesap.",
+      "hint": "Kayıtlar daima koyu yeşil (Alt) hesaba yapılır.",
+      "tag": "Hesap Planı"
+    },
+    {
+      "front": "Fiş Detayı ekranında F7, F8, F9, Alt+H, Alt+2 ve F10 kısayolları ne işe yarar?",
+      "back": "F7/F8/F9: %1/%8/%18 KDV ayır | Alt+H: Hesaba kapat (borç-alacak eşitle) | Alt+2: Üst alan kopyala | F10: Yeni hesap aç/düzelt.",
+      "hint": "KDV tuşları için KDV Hesapları tanımlı olmalıdır.",
+      "tag": "Kısayol"
+    },
+    {
+      "front": "Muhasebe modülünde sistem tarafından mizandan otomatik oluşturulan fiş hangisidir?",
+      "back": "Kapanış Fişi (mizanda kalan veren tüm bilanço hesaplarına ters kayıt yapar).",
+      "hint": "Seçildiğinde sağ altta kırmızı uyarı mesajı gelir.",
+      "tag": "Fiş Türleri"
+    },
+    {
+      "front": "Detay Fiş Listesine ulaşmak için izlenen doğru menü yolu nedir?",
+      "back": "Muhasebe > Raporlar > Genel Raporlar > Detay Fiş Listesi.",
+      "hint": "Fiş İşlemleri altında değil, Raporlar altındadır!",
+      "tag": "Raporlar"
+    },
+    {
+      "front": "Mizan/Yevmiye/Defterikebir ile Bilanço/Gelir Tablosu sırasıyla hangi ana menülerden alınır?",
+      "back": "Mizan, Yevmiye, Defterikebir -> Raporlar | Bilanço, Gelir Tablosu -> Mali Tablolar.",
+      "hint": "Defterler Raporlarda, tablolar Mali Tablolarda.",
+      "tag": "Menü Ayrımı"
+    },
+    {
+      "front": "Sonuç hesapları fiş girişi yapılmadan ÖNCE neden mutlaka Gelir Tablosu dökümü alınmalıdır?",
+      "back": "Çünkü sonuç hesapları fişi 600, 621, 632 gibi gelir-gider hesaplarını 690'a aktarıp sıfırladığı için sonrasında Gelir Tablosu düzenlenemez.",
+      "hint": "Sıfırlanan 6'lı hesaptan tablo çıkmaz.",
+      "tag": "Dönem Sonu"
+    },
+    {
+      "front": "690 Dönem Kârı veya Zararı hesabı alacak kalanı verirse hangi hesaba, borç kalanı verirse hangi hesaba devredilir?",
+      "back": "Alacak kalanı = Kâr -> 590 Dönem Net Kârı (Alacak) | Borç kalanı = Zarar -> 591 Dönem Net Zararı (Borç).",
+      "hint": "Devir işlemi Mahsup Fişi ile yapılır.",
+      "tag": "Kâr/Zarar"
+    },
+    {
+      "front": "KDV Beyannamesinde 191 İndirilecek KDV > 391 Hesaplanan KDV ise Tahakkuk Fişinde hangi hesap borçlanır?",
+      "back": "190 Devreden KDV hesabı aradaki fark kadar borçlanır (391 > 191 olsaydı 360 Ödenecek KDV alacaklanırdı).",
+      "hint": "İndirilecek KDV fazlalığı sonraki aya devreder.",
+      "tag": "KDV Tahakkuk"
+    },
+    {
+      "front": "Mevcut işletmeye yeni hesap dönemi ekleme ve eski dönemi yeni döneme devretme yolları nelerdir?",
+      "back": "Yeni Dönem: Yönetici > Müşteri İşlemleri > Müşteri Listesi > Dönem > Yeni | Devir: Yönetici > Diğer İşlemler > Toplu Dönem Aktarma.",
+      "hint": "Yeni dönemde henüz ara/alt hesap açılmamış olmalıdır.",
+      "tag": "Dönem Devri"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Muhasebe modülünde ana hesapların adı değiştirilebilir ve bakiyesi sıfırsa ana hesaplar silinebilir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Ana hesapların ne kodu ne de adı değiştirilebilir ve ana hesaplar asla silinemez. Yalnızca bakiyesi olmayan ara ve alt hesaplar silinebilir."
+    },
+    {
+      "statement": "Hesap planında ana hesaba ara ve alt hesap eklerken seviye ayırmak için nokta (.) işareti kullanılmazsa ara ve alt hesap oluşmaz.",
+      "isTrue": true,
+      "explanation": "Doğrudur. 100.01 ve 100.01.01 örneklerindeki gibi nokta seviye ayırıcısı zorunludur."
+    },
+    {
+      "statement": "Tahsil ve Tediye fişlerinde 100 Kasa hesabı dışında 102 Bankalar hesabıyla da fiş kapatılabilir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Tahsil ve Tediye fişleri yalnızca 100 Kasa hesabı ile kapatılabilir; banka havaleleri ve kasasız işlemler Mahsup Fişine yazılır."
+    },
+    {
+      "statement": "Dengesiz fişler (borç-alacak toplamı eşit olmayanlar) ve Pasif fişler hesaplama ve raporlara dâhil edilmez.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Ayrıca tutar girilmemiş Detaysız (sıfır bakiyeli) fişler de yevmiye madde numarası alacağından silinmelidir."
+    },
+    {
+      "statement": "KDV Beyannamesi hesap tanımlamasında bir satıra birden fazla alt hesap eklenecekse aralarına '+' işareti konulur.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Ayrıca alana yalnızca ana hesap kodu yazılırsa o ana hesaba bağlı tüm alt hesaplar işleme dâhil edilir."
+    },
+    {
+      "statement": "Sonuç hesapları fiş girişi yapıldıktan sonra Gelir Tablosu dökümü alınması gerekir.",
+      "isTrue": false,
+      "explanation": "Yanlıştır. Sonuç hesapları fiş girişi tüm 6'lı gelir ve gider hesaplarını 690'a devredip sıfırladığı için Gelir Tablosu mutlaka bu fişten ÖNCE alınmalıdır."
+    },
+    {
+      "statement": "Hesap planının Toplu Dönem Aktarma ile yeni döneme devredilebilmesi için yeni dönemde ara ve alt hesapların henüz açılmamış olması gerekir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Yeni dönem boş bırakıldığında Toplu Dönem Aktarma eski yılın hesap planını, tanımlarını ve açılış fişini eksiksiz aktarır."
+    },
+    {
+      "statement": "690 Dönem Kârı veya Zararı hesabının alacak toplamı borç toplamından büyükse işletme kâr etmiştir ve kâr 590 Dönem Net Kârı hesabının alacağına devredilir.",
+      "isTrue": true,
+      "explanation": "Doğrudur. Gelirlerin (alacak) giderlerden (borç) büyük olması kâr doğurur ve Mahsup Fişiyle 690.01 Borç / 590.01 Alacak kaydı yapılır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Hesap Planı Listesinde yeni ara veya alt hesap eklemek için ____ kısayol tuşu kullanılır.",
+      "answer": "ALT+Y",
+      "acceptableAnswers": ["ALT+Y", "Alt+Y", "alt+y"],
+      "hint": "'Yeni Hesap' kısayolu.",
+      "explanation": "Hesap Planı Listesinde Alt+Y Yeni Hesap, Alt+D Hesap Düzenle, Alt+S Sil işlevini görür."
+    },
+    {
+      "prompt": "Muhasebe fişi girişinde %18 KDV'yi ve karşı hesabı otomatik ayırmak için ____ fonksiyon tuşu kullanılır.",
+      "answer": "F9",
+      "acceptableAnswers": ["F9", "f9"],
+      "hint": "F7=%1, F8=%8, ...=%18.",
+      "explanation": "KDV Hesapları tanımlandıktan sonra F7 (%1), F8 (%8) ve F9 (%18) otomatik KDV bacağı açar."
+    },
+    {
+      "prompt": "Muhasebe modülünde sistem tarafından mizandan otomatik ters kayıtla oluşturulan fiş ____ fişidir.",
+      "answer": "Kapanış",
+      "acceptableAnswers": ["Kapanış", "kapanış", "Kapanış Fişi", "kapanış fişi"],
+      "hint": "Yıl sonunda 31.12 tarihinde düzenlenir.",
+      "explanation": "Fiş Tipi 'Kapanış' seçilip kaydedildiğinde sistem mizandaki tüm bilanço kalanlarını ters kayıtla kapatır."
+    },
+    {
+      "prompt": "Muhasebe fişinde borç ve alacak sütun toplamlarını eşitleyerek hesaba kapatmak için ____ kısayolu kullanılır.",
+      "answer": "ALT+H",
+      "acceptableAnswers": ["ALT+H", "Alt+H", "alt+h"],
+      "hint": "'Hesaba Kapat' kısayolu.",
+      "explanation": "Alt+H (Hesaba Kapat) fişteki bakiye farkını aktif satıra yazarak borç-alacak eşitliğini sağlar."
+    },
+    {
+      "prompt": "Sonuç yansıtma hesap tanımları, Tek Düzen Hesap Planındaki ____ hesap sınıfı için yapılır.",
+      "answer": "Gelir Tablosu Hesapları",
+      "acceptableAnswers": ["Gelir Tablosu Hesapları", "gelir tablosu hesapları", "Gelir Tablosu", "6. sınıf"],
+      "hint": "600, 621, 632 gibi 6'lı hesaplar.",
+      "explanation": "6'lı Gelir Tablosu hesaplarının dönem sonunda 690 Dönem Kârı veya Zararı hesabına aktarımı Sonuç Hesap Tanımlarıyla yapılır."
+    },
+    {
+      "prompt": "Bilanço esasına tabi işletmelerde kâğıt belgelerle aylık KDV hariç ____ TL'yi aşan mal ve hizmet alım-satımları Form Ba-Bs ile bildirilir.",
+      "answer": "5.000",
+      "acceptableAnswers": ["5.000", "5000", "5.000,00"],
+      "hint": "Beş bin TL sınırı.",
+      "explanation": "Aylık KDV hariç 5.000,00 TL'yi aşan alımlar Form Ba, satışlar Form Bs ile izleyen ayın son günü saat 24.00'e kadar bildirilir."
+    },
+    {
+      "prompt": "Önceki dönemin hesap planı ve kapanış bakiyelerini yeni döneme açılış fişi olarak aktaran menü Yönetici > Diğer İşlemler > ____'dır.",
+      "answer": "Toplu Dönem Aktarma",
+      "acceptableAnswers": ["Toplu Dönem Aktarma", "toplu dönem aktarma"],
+      "hint": "Yeni hesap dönemi açıldıktan sonra çalıştırılır.",
+      "explanation": "Toplu Dönem Aktarma, önceki yılın hesap planı ve tanımlarıyla yeni yılın açılış fişini otomatik üretir."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Alt+Y / Alt+D / Alt+S (Hesap Planı)",
+      "right": "Yeni Hesap / Hesap Düzenle / Hesap Sil",
+      "hint": "Hesap Planı Listesi kısayolları"
+    },
+    {
+      "left": "F7 / F8 / F9 (Fiş Detayı)",
+      "right": "%1 / %8 / %18 KDV ayırma fonksiyon tuşları",
+      "hint": "Shift ile tevkifatlı"
+    },
+    {
+      "left": "Alt+H (Fiş Detayı)",
+      "right": "Hesaba Kapat (Borç ve alacak sütunlarını eşitler)",
+      "hint": "Dengeleme kısayolu"
+    },
+    {
+      "left": "Tahsil Fişi",
+      "right": "Kasaya para girişi — 100 Kasa daima Borçlu",
+      "hint": "Örn. peşin mal satışı"
+    },
+    {
+      "left": "Tediye Fişi",
+      "right": "Kasadan para çıkışı — 100 Kasa daima Alacaklı",
+      "hint": "Örn. nakit su faturası veya bankaya yatırma"
+    },
+    {
+      "left": "Raporlar Menüsü",
+      "right": "Mizan, Yevmiye Defteri, Defterikebir, Detay/Özet Fiş Listesi",
+      "hint": "Defter ve mizan dökümleri"
+    },
+    {
+      "left": "Mali Tablolar Menüsü",
+      "right": "Bilanço ve Gelir Tablosu (Geçmiş Yıl Bilgileri ve İşlemleri)",
+      "hint": "Temel finansal tablolar"
+    },
+    {
+      "left": "Yansıtma İşlemleri Menüsü",
+      "right": "Maliyet Hesap Tanımları/Fişi (153->621, 770->771->632) ve Sonuç Hesapları (690)",
+      "hint": "Dönem sonu kapanış öncesi"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Muhasebe modülünde hesap planı listesine ulaşmak için izlenecek doğru işlem basamağı hangisidir?",
+      "options": [
+        "Muhasebe > Hesap Planı İşlemleri > Hesap Planı Listesi",
+        "Muhasebe > Defterler > Hesap Planı Listesi",
+        "Muhasebe > Fiş İşlemleri > Hesap Planı Listesi",
+        "Muhasebe > Mali Tablolar > Hesap Planı Listesi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hesap planı listesine 'Muhasebe > Hesap Planı İşlemleri > Hesap Planı Listesi' yolundan ulaşılır (döküm için Raporlar > Genel Raporlar > Hesap Planı Listesi kullanılır)."
+    },
+    {
+      "question": "Hesap Planı Listesine ara ve alt hesap eklemek için kullanılan kısayol tuşu hangisidir?",
+      "options": [
+        "ALT+L",
+        "ALT+Y",
+        "ALT+D",
+        "ALT+S"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hesap Planı Listesinde ALT+Y Yeni Hesap ekler, ALT+D Hesap Düzenle açar, ALT+S ise bakiyesiz hesabı siler."
+    },
+    {
+      "question": "Muhasebe modülünde sistem tarafından mizandan otomatik olarak oluşturulan fiş hangisidir?",
+      "options": [
+        "Açılış Fişi",
+        "Kapanış Fişi",
+        "Mahsup Fişi",
+        "Tediye Fişi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Fiş Tipi 'Kapanış' seçildiğinde sağ altta kırmızı uyarı çıkar ve Kaydet'e basıldığında mizandaki tüm bilanço kalanları ters kayıtla kapatılır."
+    },
+    {
+      "question": "Muhasebe modülünde 'Detay Fiş Listesi'ne ulaşmak için izlenecek işlem basamağı hangisidir?",
+      "options": [
+        "Muhasebe > Fiş İşlemleri > Detay Fiş Listesi",
+        "Muhasebe > Yansıtma İşlemleri > Detay Fiş Listesi",
+        "Muhasebe > Hesap Planı İşlemleri > Detay Fiş Listesi",
+        "Muhasebe > Raporlar > Genel Raporlar > Detay Fiş Listesi"
+      ],
+      "correctIndex": 3,
+      "explanation": "Toplu fiş dökümü sağlayan Detay Fiş Listesi ve Özet Fiş Listesi 'Muhasebe > Raporlar > Genel Raporlar' menüsü altındadır."
+    },
+    {
+      "question": "Muhasebe modülünde Mizan, Yevmiye Defteri ve Defterikebir dökümleri ile Bilanço ve Gelir Tablosu dökümleri sırasıyla hangi menülerden alınır?",
+      "options": [
+        "Mali Tablolar — Raporlar",
+        "Raporlar — Mali Tablolar",
+        "Fiş İşlemleri — Yansıtma İşlemleri",
+        "Yansıtma İşlemleri — Hesap Planı İşlemleri"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mizan, Yevmiye Defteri ve Defterikebir 'Raporlar' menüsünden; Bilanço ve Gelir Tablosu ise 'Mali Tablolar' menüsünden alınır."
+    },
+    {
+      "question": "Muhasebe modülünde 'Yansıtma Fiş Girişi' ekranında aşağıdaki butonlardan hangisi YER ALMAZ?",
+      "options": [
+        "Bakiye Güncelle",
+        "Fiş Oluştur",
+        "Yansıtma Hesap Tanım",
+        "Fiş Tipi Değiştir"
+      ],
+      "correctIndex": 3,
+      "explanation": "Yansıtma Fiş Girişi ekranında Bakiye Güncelle, Fiş Oluştur, Fiş Listesi ve Yansıtma Hesap Tanım butonları bulunur. 'Fiş Tipi Değiştir' ise normal Fiş Detayı ekranındaki bir butondur."
+    },
+    {
+      "question": "İşletmenin Aralık ayı KDV bakiyeleri şöyledir: 391.18 Hesaplanan KDV = 2.160,00 TL, 191.18 İndirilecek KDV = 1.620,00 TL, 191.08 İndirilecek KDV = 140,00 TL. Otomatik kesilen KDV Tahakkuk Fişinde hangi sonuç hesabı ve kaç TL oluşur?",
+      "options": [
+        "190.01 Devreden KDV (Borç) — 400,00 TL",
+        "360.01 Ödenecek KDV (Alacak) — 400,00 TL",
+        "360.01 Ödenecek KDV (Borç) — 540,00 TL",
+        "190.01 Devreden KDV (Alacak) — 540,00 TL"
+      ],
+      "correctIndex": 1,
+      "explanation": "Toplam İndirilecek KDV = 1.620 + 140 = 1.760,00 TL. Hesaplanan KDV (2.160 TL) > İndirilecek KDV (1.760 TL) olduğundan 2.160 − 1.760 = 400,00 TL 360.01 Ödenecek KDV hesabının alacağına kaydedilir."
+    },
+    {
+      "question": "İşletmenin 18.12.2020 tarihinde D2053 No.lu dekontla kasasından Ziraat Bankasındaki hesabına 320,00 TL yatırması hangi fiş tipiyle ve hangi kayıtla işlenir?",
+      "options": [
+        "Tahsil Fişi: 100.01.01 Borç 320 / 102.01 Alacak 320",
+        "Tediye Fişi: 102.01 Borç 320 / 100.01.01 Alacak 320",
+        "Mahsup Fişi: 102.01 Borç 320 / 320.01 Alacak 320",
+        "Açılış Fişi: 102.01 Borç 320 / 100.01.01 Alacak 320"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kasadan para çıkışı olduğundan Tediye Fişi kullanılır; 102.01 Ziraat Bankası 320,00 TL borçlanır, 100.01.01 TL Kasa 320,00 TL alacaklanır."
+    },
+    {
+      "question": "Sisteme kayıtlı bir işletmeye yeni hesap dönemi ekleme işlem basamakları hangisidir?",
+      "options": [
+        "Yönetici > Kullanıcı İşlemleri > Kullanıcı Listesi",
+        "Yönetici > Müşteri İşlemleri > Müşteri Girişi",
+        "Yönetici > Müşteri İşlemleri > Müşteri Listesi (> Dönem > Yeni)",
+        "Muhasebe > Yansıtma İşlemleri > Yeni Dönem"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mevcut firmaya yeni yıl dönemi eklemek için 'Yönetici > Müşteri İşlemleri > Müşteri Listesi' ekranından işletme seçilir, 'Dönem' sekmesine tıklanıp 'Yeni' ile yeni dönem kaydedilir."
+    },
+    {
+      "question": "Bir işletmenin yıl sonu mizanında 600.18 Yurtiçi Satışlar alacak bakiyesi 12.000 TL, 621.01 STMM borç bakiyesi 8.400 TL ve 632.01 Genel Yönetim Giderleri borç bakiyesi 2.100 TL'dir. Sonuç hesapları 690.01'e aktarıldıktan sonra bilanço hesabına yapılacak devir kaydı nedir?",
+      "options": [
+        "591.01 Borç 1.500 TL / 690.01 Alacak 1.500 TL",
+        "690.01 Borç 1.500 TL / 590.01 Alacak 1.500 TL",
+        "690.01 Borç 3.600 TL / 590.01 Alacak 3.600 TL",
+        "590.01 Borç 1.500 TL / 690.01 Alacak 1.500 TL"
+      ],
+      "correctIndex": 1,
+      "explanation": "690.01 Alacak = 12.000 TL, 690.01 Borç = 8.400 + 2.100 = 10.500 TL. Alacak > Borç olduğundan 1.500 TL Dönem Kârı vardır; Mahsup Fişinde 690.01 Borç 1.500 TL / 590.01 Dönem Net Kârı Alacak 1.500 TL kaydedilir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "1. sınıf tacirlerde dönem sonu yansıtma, mali tablo ve kapanış işlemlerini zorunlu muhasebe sırasına diziniz.",
+      "items": [
+        "Satılan Ticari Mallar Maliyeti (153 -> 621) ve 7/A Maliyet Hesaplarının yansıtma/kapatma (770 -> 771 -> 632) fişlerini oluştur.",
+        "6'lı gelir-gider hesapları henüz kapanmadan Gelir Tablosunu düzenle ve Sakla.",
+        "Sonuç Hesapları Fiş Girişi ile 6'lı hesapları 690'a kapat; 690 bakiyesini Mahsup Fişiyle 590/591 bilanço hesabına devret.",
+        "Bilançoyu düzenle/Sakla ve ardından Fiş Girişinden Kapanış Fişini mizandan otomatik oluştur."
+      ],
+      "explanation": "Gelir Tablosu 6'lı hesaplar kapanmadan önce, Bilanço 690 devredilip Kapanış Fişi kesilmeden önce alınmalıdır."
+    },
+    {
+      "prompt": "Kapatılan hesap döneminin ardından yeni yıla devir (Toplu Dönem Aktarma) adımlarını sıraya diziniz.",
+      "items": [
+        "Cari dönemin (ör. 2020) Kapanış Fişini mizandan oluşturup kaydet.",
+        "Yönetici > Müşteri İşlemleri > Müşteri Listesi ekranından firmayı seçip Dönem > Yeni ile yeni hesap dönemini (2021) aç.",
+        "Yeni dönemde hiçbir ara/alt hesap açmadan Yönetici > Diğer İşlemler > Toplu Dönem Aktarma ekranına gir.",
+        "1. Sınıf seçimini yap, 'Tümü' kutusunu ve firmayı işaretle, 'Dönem Aktar' -> 'Tümüne Evet' ile yeni dönem açılış fişini oluştur."
+      ],
+      "explanation": "Önce kapanış fişi tamamlanır, sonra yeni dönem açılır ve boş yeni döneme Toplu Dönem Aktarma çalıştırılır."
+    },
+    {
+      "prompt": "KDV Beyannamesinin otomatik doldurulması ve KDV Tahakkuk Fişinin kesilmesi adımlarını sıraya diziniz.",
+      "items": [
+        "Muhasebe > Beyannameler > KDV ekranında Tablo-1, 3, 4, 6 ve oranlara göre İndirilecek KDV alanlarına 600, 391, 191 hesap kodlarını tanımlayıp kaydet.",
+        "Tahakkuk Hesap Tanımla butonundan 190 Devreden KDV ve 360 Ödenecek KDV hesaplarını tanımlayıp kaydet.",
+        "Aylık ve ilgili ay seçeneğini işaretleyip 'Sistemden Al' butonuyla verileri çek ve Excel dökümünü kontrol et.",
+        "'Tahakkuk Fişini Kes' -> Tamam adımıyla aylık KDV mahsup yevmiye fişini otomatik oluştur."
+      ],
+      "explanation": "Hesap kodları ve tahakkuk hesapları tanımlanmadan 'Sistemden Al' ve 'Tahakkuk Fişini Kes' doğru çalışmaz."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Sıfır Çıkan Gelir Tablosu Hatası",
+      "scenario": "Bir muhasebe öğrencisi, yıl sonu uygulamasında 153->621 STMM ve 770->771->632 yansıtma fişlerini başarıyla oluşturmuştur. Hemen ardından hızla 'Sonuç Hesapları Fiş Girişi'ni de çalıştırıp 600, 621 ve 632 hesaplarını 690'a kapatmıştır. Sonrasında 'Mali Tablolar > Gelir Tablosu İşlemleri'nden rapor aldığında tüm gelir ve gider satırlarının 0,00 TL çıktığını görmüştür.",
+      "question": "Gelir Tablosunun tamamen boş/sıfır gelmesinin nedeni ve çözüm yolu nedir?",
+      "options": [
+        "KDV tahakkuk fişi kesilmediği için gelir tablosu sıfır çıkmıştır; KDV fişi kesilmelidir",
+        "Sonuç Hesapları Kapatma Fişi 6'lı hesapları sıfırladığı için Gelir Tablosu bu fişten ÖNCE alınmalıydı; kapatma fişi silinip/pasif yapılıp Gelir Tablosu alındıktan sonra tekrar kesilmelidir",
+        "Bilanço-Geçmiş Yıl Bilgileri girilmediği için Gelir Tablosu sıfır çıkmıştır",
+        "770 hesapları 7/B yöntemine çevrilmeden Gelir Tablosu alınamaz"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sonuç Hesapları Fiş Girişi tüm 6'lı hesapları 690'a aktararak bakiyelerini sıfırlar. Bu nedenle Gelir Tablosu daima Sonuç Hesapları Fiş Girişinden ÖNCE alınmalı ve 'Sakla' butonuyla kaydedilmelidir."
+    },
+    {
+      "title": "Yevmiye Numarası Atlaması ve Eksik Fiş Uyarısı",
+      "scenario": "Yıl sonu Yevmiye Defteri dökümü alırken 'Diğer İşlemler' ekranında 'Fiş Numarası ile Yevmiye Numarası uyumlu ilerlemeyebilir' uyarısı çıkmıştır. Fiş Listesi incelendiğinde 8 No.lu fişin borç-alacak toplamının 0,00 TL olduğu (tutar girilmeden kaydedilmiş), 11 No.lu fişin ise Borç: 4.130 TL / Alacak: 3.500 TL (dengesiz) olduğu görülmüştür.",
+      "question": "Yevmiye defteri ve mizan raporlarının hatasız üretilmesi için bu iki fişe nasıl müdahale edilmelidir?",
+      "options": [
+        "İkisi de olduğu gibi bırakılır; sistem yevmiye basarken otomatik düzeltir",
+        "0,00 TL'lik 8 No.lu detaysız fiş silinmeli; dengesiz olan 11 No.lu fişin eksik 630 TL'lik KDV/karşı satırı tamamlanarak borç-alacak eşitlenmelidir",
+        "8 No.lu fiş Pasif yapılmalı, 11 No.lu fiş Kapanış Fişine çevrilmelidir",
+        "Her iki fiş de CSV olarak yedeklenip yeni döneme aktarılmalıdır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tutarsız sıfır bakiyeli (detaysız) fişler gereksiz madde numarası alacağından silinmeli, dengesiz fişler ise raporlara ve mizana hiç dâhil edilmediği için mutlaka dengelenmelidir."
+    },
+    {
+      "title": "Toplu Dönem Aktarma Sırasında Hesap Planı Çakışması",
+      "scenario": "MTAL Mobilya Ticaret İşletmesi 2020 yılını Kapanış Fişi ile kapatmış ve 2021 hesap dönemini açmıştır. Yeni döneme geçmeden önce stajyer, 2021 dönemine girip 100.01 TL Kasa ve 102.01 Ziraat Bankası alt hesaplarını elle tanımlamıştır. Ardından 'Toplu Dönem Aktarma' çalıştırıldığında 2020 hesap planının aktarılamadığı görülmüştür.",
+      "question": "Hesap planının yeni döneme aktarılamamasının temel sebebi nedir?",
+      "options": [
+        "2020 yılında Kapanış Fişi yerine Açılış Fişi kesilmiştir",
+        "Hesap planının yeni döneme aktarılabilmesi için yeni dönemde ara ve alt hesapların henüz açılmamış olması gerekir",
+        "Toplu Dönem Aktarma yalnızca 2. sınıf işletme defteri için çalışır",
+        "Mizan Excel yerine PDF alındığı için aktarım durmuştur"
+      ],
+      "correctIndex": 1,
+      "explanation": "Paket program kuralı gereği Toplu Dönem Aktarma ile önceki yılın hesap planının yeni döneme eksiksiz aktarılabilmesi için yeni dönemde önceden ara veya alt hesap açılmamış olması şarttır."
+    }
+  ]
+}

@@ -1,0 +1,506 @@
+{
+  "id": "10-elektrik-elektronik-kumanda-teknikleri-atolyesi-u1",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Kumanda Teknikleri Atölyesi",
+  "subjectSlug": "kumanda-teknikleri-atolyesi",
+  "unitNumber": 1,
+  "title": "Asenkron Motor Kumanda Teknikleri",
+  "estimatedMinutes": 50,
+  "sourceBook": {
+    "title": "Kumanda Teknikleri Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KUMANDA TEKNİKLERİ ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "18-93",
+    "chapter": "1. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Asenkron Motorların Yapısı, Çeşitleri ve Çalışma Prensibi",
+      "coreIdea": "Stator döner manyetik alan devri (ns) ile rotor devri (nr) farklı olan indüksiyon motorlarına asenkron motor denir; üç fazlı stator sargıları 120° elektriksel açı farkıyla yerleştirilerek döner alan oluşturur.",
+      "detailedExplanation": "Elektrik enerjisini mekanik enerjiye çeviren asenkron motorlar, transformatörler gibi indükleme prensibine göre çalıştıkları için indüksiyon motoru olarak da adlandırılır. Motor temel olarak duran kısım olan stator ve dönen kısım olan rotordan meydana gelir. Stator, 0,35-0,8 mm kalınlığındaki bir yüzü yalıtılmış silisyum katkılı sacların preslenip oluk açılmasıyla oluşturulur; bu oluklara aralarında 120° elektriksel açı bulunan üç faz sargısı yerleştirilir. Rotor ise en yaygın olan sincap kafesli (kısa devre çubuklu — alüminyum veya bakır çubukların iki uçtan kısa devre halkalarıyla birleştirildiği) ve bilezikli (rotoru üç fazlı sargılı) olmak üzere iki tiptir. Stator sargılarına 50 Hz üç fazlı gerilim uygulandığında, sağ el kuralına göre her faz etrafında oluşan manyetik alanların bileşkesi sabit genlikli ve saat yönünde dönen bir N-S stator döner manyetik alanı yaratır. Döner alan kuvvet çizgileri duran rotor çubuklarını keserek EMK indükler ve rotor kısa devre çubuklarından geçen akım ikinci bir manyetik alan oluşturur. Aynı kutupların birbirini itmesi ve zıt kutupların çekmesiyle rotor döner alan yönünde harekete geçer. Mekanik sürtünme, vantilasyon ve elektriksel kayıplar nedeniyle rotor devri (nr) hiçbir zaman stator döner alan hızına (ns) eşit olamaz; aksi hâlde kesilme durur ve moment sıfırlanır.",
+      "bulletPoints": [
+        "Stator 0,35-0,8 mm yalıtılmış silisli saclardan, rotor ise sincap kafesli veya bilezikli yapıda üretilir.",
+        "Klemens tablosunda 6 sargı ucu (girişler U1-V1-W1, çıkışlar U2-V2-W2) ve PE topraklama ucu bulunur.",
+        "Avantajları: Az bakım gerektirir, ark oluşturmaz, sağlamdır, maliyeti uygundur ve yüksek moment üretir.",
+        "Dezavantajları: Kalkınma anında anma akımının 3-6 katı akım çeker, hız ayarı için ek donanım gerekir.",
+        "Gövde tiplerine göre açık, kapalı ve flanşlı; çalışma şekline göre yatık ve dikey tipleri bulunur."
+      ],
+      "examTip": "Stator döner alan hızı ns = (120 × f) / 2p formülünde paydadaki 2p toplam kutup sayısını (2, 4, 6, 8...) ifade eder; p ise kutup çifti sayısıdır. 50 Hz'de 2 kutuplu motor 3000 d/dk, 4 kutuplu 1500 d/dk, 6 kutuplu 1000 d/dk senkron hıza sahiptir.",
+      "commonMistakes": [
+        "Formülde 2p yerine kutup sayısını tekrar 2 ile çarparak yanlış senkron devir bulmak.",
+        "Asenkron motorda rotorun stator döner alanıyla aynı hızda (ns = nr) döneceğini zannetmek."
+      ],
+      "realWorldExample": "Endüstriyel fanlar, konveyör bantları, su pompaları, kompresörler ve vinçlerde sağlamlığı ve düşük bakım maliyeti nedeniyle büyük çoğunlukla sincap kafesli üç fazlı asenkron motorlar kullanılır.",
+      "textDiagram": "   3~ Şebeke (L1, L2, L3 - 120° faz farkı)\n          |\n          v\n  +-------------------------+\n  |  STATOR (Duran Kısım)   | --> Döner Manyetik Alan (ns)\n  |   +-----------------+   |\n  |   | ROTOR (Dönen)   |   | --> İndüklenen Akım + Moment\n  |   | Sincap Kafesli  |   |     Rotor Devri: nr < ns\n  |   +-----------------+   |\n  +-------------------------+\n     Kayma: S = (ns - nr) / ns"
+    },
+    {
+      "heading": "Kayma Hesabı, Yıldız-Üçgen Bağlantı ve Devir Yönü Değiştirme",
+      "coreIdea": "Stator döner alan hızı ile rotor hızı arasındaki bağıl farka kayma (S) denir; motor klemensi etiket gerilimine göre yıldız (λ) veya üçgen (Δ) bağlanır ve herhangi iki fazın yeri değiştirilerek devir yönü tersine çevrilir.",
+      "detailedExplanation": "Asenkron motorlarda stator döner alan hızı ns = (120 × f) / 2p formülüyle, kayma ise S = (ns - nr) / ns ve yüzde kayma %S = [(ns - nr) / ns] × 100 formülüyle hesaplanır. Örneğin 50 Hz frekanslı, 6 kutuplu (2p = 6) ve rotor hızı 850 devir/dk olan bir motorda ns = (120 × 50) / 6 = 1000 devir/dk, kayma ise S = (1000 - 850) / 1000 = 0,15 (%15) bulunur. Motor klemens kutusunda sargı girişleri U1-V1-W1, çıkışları ise üçgen köprülemeye uygun biçimde bir sıra kaydırılmış olarak W2-U2-V2 düzeninde yer alır. Yıldız (λ) bağlantıda W2-U2-V2 çıkış uçları pirinç köprülerle kısa devre edilir, U1-V1-W1 uçlarına üç faz uygulanır; bu bağlantıda hat akımı faz akımına eşit (Ih = If), hat gerilimi ise faz geriliminin √3 katıdır (Uh = 1,73 × Uf). Üçgen (Δ) bağlantıda ise U1-W2, V1-U2 ve W1-V2 uçları dikey köprülerle birleştirilir; burada hat gerilimi faz gerilimine eşit (Uh = Uf), hat akımı faz akımının √3 katıdır (Ih = 1,73 × If). Etiketinde 230 V / 400 V (Δ/λ) yazan motor 400 V üç fazlı şebekede mutlaka yıldız bağlanmalıdır; yanlışlıkla üçgen bağlanırsa sargılara √3 kat fazla gerilim uygulanarak sargılar yanar. Devir yönünü değiştirmek için hem yıldız hem üçgen bağlantıda L1, L2, L3 fazlarından herhangi ikisinin yeri değiştirilir, biri sabit bırakılır.",
+      "bulletPoints": [
+        "Senkron hız: ns = (120 × f) / 2p; Kayma: S = (ns - nr) / ns.",
+        "Yıldız (λ) bağlantı: W2-U2-V2 köprülüdür; Ih = If ve Uh = √3 × Uf.",
+        "Üçgen (Δ) bağlantı: U1-W2, V1-U2, W1-V2 köprülüdür; Uh = Uf ve Ih = √3 × If.",
+        "Üç fazlı motorun dönüş yönü L1-L2-L3 fazlarından herhangi ikisi yer değiştirilerek ters çevrilir.",
+        "Katalog/etiket bilgileri: IP55 (toza ve tazyikli suya koruma), I.CL.F (155 °C), IE1-IE4 verim sınıfı, S1 sürekli çalışma, IM B3 ayaklı gövde."
+      ],
+      "examTip": "Klemens uçlarının çıkış sırasında W2-U2-V2 şeklinde kaydırılmasının sebebi, üçgen bağlantıda üç dikey köprü takıldığında aynı fazın giriş ve çıkışının kısa devre olmasını engellemektir.",
+      "commonMistakes": [
+        "Etiketinde Δ 230 V / λ 400 V yazan motoru 380-400 V şebekede üçgen bağlayarak sargıları yakmak.",
+        "Devir yönünü değiştirmek için üç fazın tamamını döngüsel olarak (L1→L2→L3→L1) kaydırmak; bu faz sırasını değiştirmediğinden yön değişmez."
+      ],
+      "realWorldExample": "0,75 kW, 230/400 V (Δ/λ), 3,3/1,9 A, cosφ = 0,72, 1435 d/dk etiketli 4 kutuplu bir motor, Türkiye'deki 400 V üç faz şebekede yıldız bağlanarak 1,9 A çeker; 230 V tek faz girişli bir invertör çıkışında ise üç faz 230 V elde edileceği için üçgen bağlanır.",
+      "textDiagram": "  YILDIZ (λ) KLEMENS          ÜÇGEN (Δ) KLEMENS\n  W2===U2===V2 (Yatay Köprü)   W2   U2   V2\n                               ||   ||   || (Dikey Köprü)\n  U1   V1   W1                 U1   V1   W1\n   |    |    |                  |    |    |\n  L1   L2   L3                 L1   L2   L3\n  Ih = If, Uh = √3·Uf          Uh = Uf, Ih = √3·If"
+    },
+    {
+      "heading": "Bir Fazlı Yardımcı Sargılı Asenkron Motorlar",
+      "coreIdea": "Tek fazlı şebeke doğrudan döner alan üretemediği için bir fazlı motorlarda statora aralarında 90° açı bulunan ana sargı ve kondansatörlü yardımcı sargı yerleştirilir.",
+      "detailedExplanation": "Genellikle 1,5 kW güce kadar üretilen ve çamaşır makinesi, buzdolabı, hidrofor gibi ev ve küçük atölye cihazlarında kullanılan bir fazlı asenkron motorların en yaygın türü yardımcı sargılı (kondansatörlü) motorlardır. Tek fazlı alternatif akım tek başına yalnızca titreşen bir manyetik alan oluşturur ve duran rotora kalkış momenti veremez. Bu yüzden stator oluklarına aralarında 90° elektriksel açı olacak şekilde iki ayrı sargı sarılır ve birbirine paralel bağlanır. Esas çalışma görevini üstlenen ana sargı (AS, uçları U1-U2) kalın kesitli telden az sipirli sarılır ve olukların alt kısmına yerleştirilir; böylece omik direnci küçük, endüktif reaktansı büyük olur ve akımı gerilimden yaklaşık 90° geri kalır. Yardımcı sargı (YS, uçları Z1-Z2) ise ince telden çok sipirli olarak üst kısma sarılır ve kendisine seri bir kondansatör bağlanır. Kondansatör sayesinde yardımcı sargı akımı gerilimden ileri faza alınır; böylece ana ve yardımcı sargı akımları arasında 90° faz farkı doğarak düzgün bir döner manyetik alan oluşur. Motor kalkındıktan sonra daimi kondansatörlü modeller hariç yardımcı sargı santrifüj anahtarı veya yol verme rölesiyle devreden çıkarılır. Bir fazlı motorun devir yönünü değiştirmek için ana sargı (U1-U2) veya yardımcı sargı (Z1-Z2) uçlarından yalnızca birinin akım yönü ters çevrilir; ikisi birden ters çevrilirse dönüş yönü değişmez.",
+      "bulletPoints": [
+        "Ana sargı (U1-U2): Kalın tel, küçük omik direnç, büyük endüktif reaktans; olukların altındadır.",
+        "Yardımcı sargı (Z1-Z2): İnce tel, seri bağlı kondansatör ile akımı ileri faza çeker.",
+        "Ana ve yardımcı sargı akımları arasındaki 90° faz farkı döner manyetik alanı meydana getirir.",
+        "Devir yönü değiştirmek için sadece ana sargının veya sadece yardımcı sargının uçları yer değiştirilir.",
+        "Enversör paket şalter veya kontaktörlerle bir fazlı motorun ileri-geri kumandası yapılabilir."
+      ],
+      "examTip": "Bir fazlı yardımcı sargılı motorda şebeke faz-nötr uçlarını yer değiştirmek dönüş yönünü değiştirmez; mutlaka U1-U2 veya Z1-Z2 çiftinden yalnızca biri terslenmelidir.",
+      "commonMistakes": [
+        "Hem ana sargının hem yardımcı sargının uçlarını aynı anda ters bağlayarak dönüş yönünün değişmemesine yol açmak.",
+        "Yardımcı sargının sürekli çalışma gücü ürettiğini sanmak; esas yük momentini ana sargı taşır."
+      ],
+      "realWorldExample": "Bir marangoz atölyesindeki 1,1 kW bir fazlı planya tezgâhının dönüş yönünü ters çevirmek için klemens kutusunda Z1-Z2 yardımcı sargı uçları yer değiştirilir veya enversör paket şalter kullanılır.",
+      "textDiagram": "  L (220 V AC) --------+------------------+\n                       |                  |\n                  [U1] Ana Sargı     [Z1] Yardımcı Sargı\n                       (AS)               (YS)\n                  [U2]               [Z2]--||-- (Kondansatör C)\n                       |                  |\n  N ------------------+------------------+\n   * Yön değişimi: Sadece U1-U2 VEYA sadece Z1-Z2 terslenir."
+    },
+    {
+      "heading": "Kumanda Devre Elemanları: Butonlar, Şalterler, Röleler ve Kontaktörler",
+      "coreIdea": "Kumanda devrelerinde başlatma/durdurma komutları butonlar ve sınır anahtarlarıyla verilir; yüksek akımlı güç devrelerinin uzaktan anahtarlanması kontaktörler ve zaman röleleriyle gerçekleştirilir.",
+      "detailedExplanation": "Kumanda devrelerinde operatör komutları ani temaslı (yay geri dönüşlü) ve kalıcı tip butonlarla iletilir. Start butonu normalde açık (NO, 3-4), stop butonu normalde kapalı (NC, 1-2), jog (çift yollu) butonu ise tek gövdede bir NC ve bir NO kontağa sahiptir. Acil durdurma (emergency) butonu mantar başlı ve kalıcı kilitli NC emniyet anahtarıdır. Paket (pako) şalterler bir mil üzerinde paketlenmiş bakalit dilimlerdeki kontaklarla 10 A-200 A aralığında aç-kapa, yön değiştirme veya yıldız-üçgen anahtarlama yapar ancak termik-manyetik koruma sağlamaz. Sınır anahtarları (makaralı veya pimli) hareketli makinelerde fiziksel konum sonunu algılar. Röleler 5-48 V bobinle düşük akımlı kumanda sinyallerini anahtarlarken, kontaktörler elektromıknatıs, hareketli palet ve kontaklardan oluşan büyük güçlü elektromanyetik anahtarlardır. Kontaktörde A1-A2 bobin uçları; 1-2, 3-4, 5-6 yüksek akımlı NO güç kontakları; 13-14 ve 43-44 NO yardımcı kontaklar; 21-22 ve 31-32 NC yardımcı kontaklardır. Sincap kafesli asenkron motorların normal yol alma ve durdurma kumandasında AC-3 sınıfı, kesik çalışma ve ters akım frenlemede AC-4 sınıfı kontaktör seçilir. Zaman röleleri ise düz (çekmede gecikmeli — enerjilendikten sonra sayar), ters (bırakmada gecikmeli — enerjisi kesilince sayar), yıldız-üçgen ve sağ-sol tiplerinde üretilir.",
+      "bulletPoints": [
+        "Start butonu NO (3-4), Stop butonu NC (1-2), Jog butonu hem NC hem NO kontağa sahiptir.",
+        "Kontaktör uçları: A1-A2 bobin; 1-2/3-4/5-6 ana güç kontakları; 13-14 NO, 21-22 NC yardımcı kontaklar.",
+        "Kontaktör sınıfları: AC-1 omik yük, AC-2 bilezikli motor, AC-3 sincap kafesli motor, AC-4 kesik çalışma/ters frenleme.",
+        "Düz zaman rölesi bobin enerjilenince gecikme başlatır; ters zaman rölesi bobin enerjisi kesilince gecikme başlatır.",
+        "Multimetre buzzer kademesinde NC kontaklar iletim (ses) verir, NO kontaklar ise basıldığında/çektiğinde iletim verir."
+      ],
+      "examTip": "Kontaktör yardımcı kontak numaralarının son rakamları 3-4 ise normalde açık (NO: 13-14, 43-44), 1-2 ise normalde kapalı (NC: 21-22, 31-32) olduğunu gösterir.",
+      "commonMistakes": [
+        "Paket şalterlerin motoru aşırı akımdan koruduğunu düşünmek; paket şalterlerde termik veya manyetik koruma yoktur.",
+        "Ters zaman rölesinin enerjilendiğinde gecikmeli çektiğini sanmak; ters zaman rölesi enerjilenince anında çeker, enerjisi kesilince gecikmeli bırakır."
+      ],
+      "realWorldExample": "Bir konveyör hattında 5,5 kW sincap kafesli motor için AC-3 sınıfı 12 A kontaktör seçilir; bant sonuna konulan makaralı sınır anahtarı ürün sona ulaştığında NC kontağını açarak kontaktör bobinini enerjisiz bırakır.",
+      "textDiagram": "  KONTAKTÖR UÇ YAPISI\n  Bobin:      [A1]====[K1]====[A2]\n  Güç (NO):   1--/ --2   3--/ --4   5--/ --6  (L1, L2, L3)\n  Yardımcı:  13--/ --14 (NO)    21--/|/--22 (NC)\n             43--/ --44 (NO)    31--/|/--32 (NC)"
+    },
+    {
+      "heading": "Koruma Elemanları ve Kumanda-Güç Kabloları",
+      "coreIdea": "Asenkron motor devreleri kısa devreye karşı C tipi sigorta veya motor koruma şalteri, aşırı yüke karşı termik aşırı akım rölesi, faz hatalarına karşı faz koruma/sırası röleleri ve insan güvenliği için 30 mA kaçak akım rölesiyle korunur.",
+      "detailedExplanation": "Sigortalar devreyi aşırı akım ve kısa devreye karşı korur ve devreye daima seri bağlanır. Otomatik (W otomat) sigortalardan B tipi aydınlatma/prizlerde ani açma yaparken, C tipi gecikmeli açma karakteristiği sayesinde motorların 3-6 katlık kalkınma akımında gereksiz atmaz ve motor devrelerinde tercih edilir; yüksek akımlı sanayi tesislerinde ise NH bıçaklı sigortalar kullanılır. Sigortalar motorun uzun süreli hafif aşırı yüklenmelerini kesemediğinden güç devresine 1-2, 3-4, 5-6 uçlarından seri bağlanan termik aşırı akım rölesi eklenir; aşırı akımda bimetal eğilerek kumanda devresindeki 95-96 NC kontağını açar ve 97-98 NO kontağını kapatarak arıza lambasını yakar. Motor koruma şalteri (MKŞ) hem termik aşırı yük hem hızlı manyetik kısa devre korumasını tek gövdede birleştirir. Faz koruma rölesi iki faza kalan motorun yanmasını engeller; faz sırası rölesi ise asansör veya kompresörde dönüş yönünün istemsiz terslenmesini önler. Gerilim ve frekans koruma röleleri şebeke dalgalanmalarında devreyi açar; kaçak akım rölesi ise gövdeye kaçak akımı algılayarak elektrik çarpmasını önler. Panolarda kumanda kablolaması çok telli esnek NYAF (1-2,5 mm²) ile yapılır; tek telli NYA, PVC kılıflı TTR ve yangında zehirli gaz çıkarmayan, alev geciktirici Halojen Free kablolar kullanım ortamına göre seçilir.",
+      "bulletPoints": [
+        "Motor devrelerinde kalkış akımına dayanıklı C tipi otomatik sigorta, aydınlatmada B tipi sigorta kullanılır.",
+        "Termik aşırı akım rölesinde 95-96 NC kontağı kumanda devresine seri, 97-98 NO kontağı arıza sinyal lambasına bağlanır.",
+        "Motor koruma şalteri sigorta + termik röle görevini tek cihazda yapar ve yüksek kısa devre kesme kapasitesine sahiptir.",
+        "Faz koruma rölesi faz kopmasında, faz sırası rölesi fazların yer değiştirmesinde devreyi açar.",
+        "Pano içi kumanda tesisatında kolay bükülebilen çok telli NYAF kablo; kapalı/kalabalık alanlarda Halojen Free kablo seçilir."
+      ],
+      "examTip": "Aşırı akım rölesinin 95-96 kapalı kontağı her zaman kumanda devresinin en başına (sigortadan hemen sonra) seri bağlanır; böylece aşırı akım anında hangi koldan çalışırsa çalışsın tüm kontaktörlerin enerjisi kesilir.",
+      "commonMistakes": [
+        "Motor güç devresinde B tipi sigorta kullanıp motor her kalkışta sigortanın atmasına neden olmak.",
+        "Aşırı akım rölesinin 95-96 kontağını unutarak yalnızca güç uçlarını bağlamak; bu durumda bimetal atsa bile kontaktör devreyi kesmez."
+      ],
+      "realWorldExample": "Bir soğutma kompresöründe bakım sonrası şebeke fazlarından ikisi yanlışlıkla yer değiştirirse, panodaki faz sırası rölesi çıkış kontağını açarak kompresör motorunun ters dönüp mekanik hasar almasını engeller.",
+      "textDiagram": "  GÜÇ KORUMA ZİNCİRİ                KUMANDA KORUMA HATTI\n  L1-L2-L3                          L1 (Faz)\n     |                                |\n  [C Tipi Sigorta / MKŞ]           [Kumanda Sigortası F2]\n     |                                |\n  [K1 Ana Kontaklar 1-6]           [Termik NC: 95-96]---+--> [97-98 NO]->(Arıza H2)\n     |                                |\n  [Termik Güç: 1-2,3-4,5-6]        [Stop S0 NC] -> [Start S1 NO] -> [K1 Bobin]\n     |                                |\n   ( M 3~ )                           N (Nötr)"
+    },
+    {
+      "heading": "Normlar (TSE, IEC, ANSI), Mühürleme ve Kilitlemeli Devre Çizimi",
+      "coreIdea": "Kumanda şemaları TSE/IEC normlarında yukarıdan aşağıya, ANSI normunda soldan sağa çizilir; sürekli çalışma mühürleme ile, ileri-geri yön değişiminde faz-faz kısa devresini önleme ise elektriksel ve butonsal kilitleme ile sağlanır.",
+      "detailedExplanation": "Kumanda tekniklerinde proje bütünlüğü için TSE (DIN), Avrupa (IEC) ve Amerikan (ANSI/CSA) çizim normları kullanılır. Güç devresi her normda yukarıdan aşağıya ve kalın hatlarla çizilirken, kumanda devresi TSE ve IEC normlarında yukarıdan aşağıya, ANSI normunda ise soldan sağa doğru çizilir. IEC normunda kontaktörler K1-K2, sigorta ve termik röleler F1-F2, butonlar S0-S1, sinyal lambaları H1-H2, sınır anahtarları LS1-LS2, motorlar M1-M2 ile adlandırılır ve kontak numaraları belirtilir; antetli kâğıdın kenarındaki satır-sütun koordinatlarıyla kontaktör altlarında çapraz referans tablosu verilir. Bir asenkron motorun kesik çalışmasında start butonuna basılı tutulduğu sürece motor döner. Sürekli çalışma için start butonuna (S1) paralel olarak kontaktörün kendi normalde açık yardımcı kontağı (K1: 13-14) bağlanır; buna mühürleme denir. Birden fazla kumanda merkezinden kontrol için tüm stop butonları seri, tüm start butonları paralel bağlanır. Üç fazlı motorun ileri-geri çalıştırılmasında ileri (K1) ve geri (K2) kontaktörlerinin aynı anda çekmesi güç devresinde iki faz arasında doğrudan kısa devreye yol açar. Bunu önlemek için K1 bobinine K2'nin NC kontağı (21-22), K2 bobinine K1'in NC kontağı seri bağlanır (elektriksel kilitleme); jog butonlarının NC kontakları karşı kontaktör yoluna seri bağlanırsa (butonsal kilitleme) stopa basmadan da doğrudan yön değiştirilebilir.",
+      "bulletPoints": [
+        "Çizim yönü: TSE ve IEC kumanda devreleri yukarıdan aşağıya, ANSI kumanda devreleri soldan sağa çizilir.",
+        "IEC harf kodları: K kontaktör/röle, F sigorta/termik, S buton, H sinyal lambası, LS sınır anahtarı, M motor.",
+        "Mühürleme: Kontaktörün kendi NO yardımcı kontağının (13-14) start butonuna paralel bağlanmasıdır.",
+        "Çok merkezli kumanda: Tüm stop butonları birbirine SERİ, tüm start butonları birbirine PARALEL bağlanır.",
+        "Elektriksel kilitleme: İleri ve geri kontaktörlerin NC kontakları karşı kontaktör bobinine seri bağlanarak kısa devreyi engeller."
+      ],
+      "examTip": "Çok merkezli kumandada 'Stop Seri, Start Paralel' kuralını unutma; elektriksel kilitlemeli ileri-geri devrede yön değiştirmek için önce stopa basılır, butonsal (jog) kilitlemede ise karşı yön butonuna basmak yeterlidir.",
+      "commonMistakes": [
+        "İkinci merkezdeki stop butonunu ilk stop butonuna paralel bağlamak (bu durumda iki stopa aynı anda basılmadan motor durmaz).",
+        "İleri-geri güç devresinde K1 ve K2 çıkışlarında iki fazın yerini değiştirmeyi unutup motoru iki kontaktörde de aynı yönde döndürmek."
+      ],
+      "realWorldExample": "Bir köprülü tavan vincinde kabin içindeki ve yerdeki kumanda butonlarından kontrol sağlamak için tüm acil stop butonları seri, ileri/geri hareket kontaktörleri ise hem elektriksel hem mekanik kilitlemeli olarak bağlanır.",
+      "textDiagram": "  L1 --[F2]--[F1 95-96]--[S0 NC]--+--[S1 NO]--+--[K2 21-22 NC]--(K1)-- N\n                                  |           |\n                                  +--[K1 13-14]+\n                                  |\n                                  +--[S2 NO]--+--[K1 21-22 NC]--(K2)-- N\n                                  |           |\n                                  +--[K2 13-14]+\n  * K1 ve K2'nin 21-22 NC kontakları elektriksel kilitleme sağlar."
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Asenkron Motor",
+      "definition": "Stator döner manyetik alan devri (ns) ile rotor devri (nr) birbirinden farklı olan, elektromanyetik indüksiyon esasına göre çalışan alternatif akım motorudur.",
+      "note": "Sincap kafesli ve bilezikli olmak üzere iki temel rotor tipine sahiptir."
+    },
+    {
+      "term": "Kayma (S)",
+      "definition": "Stator döner alan hızı (ns) ile rotor devir hızı (nr) arasındaki farkın stator döner alan hızına oranıdır: S = (ns - nr) / ns.",
+      "note": "Asenkron motorda moment üretilebilmesi için kayma daima sıfırdan büyük olmalıdır."
+    },
+    {
+      "term": "Kontaktör",
+      "definition": "Elektromıknatıs, palet ve güç/yardımcı kontaklardan oluşan, yüksek akımlı devreleri uzaktan ve sık anahtarlamaya uygun elektromanyetik anahtardır.",
+      "note": "Sincap kafesli asenkron motorlarda genellikle AC-3 sınıfı kontaktör seçilir."
+    },
+    {
+      "term": "Mühürleme",
+      "definition": "Start butonuna basılıp el çekildikten sonra kontaktörün enerjili kalmaya devam etmesi için kendi normalde açık (NO) yardımcı kontağının start butonuna paralel bağlanmasıdır.",
+      "note": "Sürekli çalışma devrelerinin temel mekanizmasıdır."
+    },
+    {
+      "term": "Elektriksel Kilitleme",
+      "definition": "Aynı anda çalışmaması gereken iki kontaktörün (örneğin ileri-geri) normalde kapalı (NC) yardımcı kontaklarının birbirinin bobin devresine seri bağlanmasıdır.",
+      "note": "Güç devresinde faz-faz kısa devresini önleyen zorunlu emniyet bağlantısıdır."
+    },
+    {
+      "term": "Termik Aşırı Akım Rölesi",
+      "definition": "Bimetal şeritlerin ısınarak eğilmesi prensibiyle motoru uzun süreli aşırı yük akımlarından koruyan, 95-96 NC ve 97-98 NO kumanda kontaklarına sahip koruma elemanıdır.",
+      "note": "Kısa devre koruması için sigorta veya motor koruma şalteri ile birlikte kullanılır."
+    },
+    {
+      "term": "Motor Koruma Şalteri (MKŞ)",
+      "definition": "Hem termik aşırı yük hem de hızlı manyetik kısa devre korumasını tek gövdede birleştiren, motoru doğrudan açıp kapatabilen koruma şalteridir.",
+      "note": "Sigorta ve termik röleye göre panoda yer tasarrufu sağlar."
+    },
+    {
+      "term": "Düz Zaman Rölesi",
+      "definition": "A1-A2 bobinine enerji uygulandıktan sonra ayarlanan gecikme süresinin sonunda kontakları konum değiştiren (çekmede gecikmeli) zaman rölesidir.",
+      "note": "Enerjisi kesildiğinde gecikmeli kontakları anında normal konumuna döner."
+    },
+    {
+      "term": "Faz Sırası Rölesi",
+      "definition": "Üç fazlı sistemde L1-L2-L3 faz sıralamasını izleyerek herhangi iki fazın yer değiştirmesi hâlinde devreyi açan koruma rölesidir.",
+      "note": "Asansör, pompa ve kompresörlerde ters dönmeyi engeller."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "50 Hz frekanslı, 4 kutuplu bir üç fazlı asenkron motorun stator döner alan hızı (ns) kaç devir/dk'dır?",
+      "back": "1500 devir/dk (ns = 120 × 50 / 4 = 1500 d/dk).",
+      "hint": "ns = (120 × f) / 2p formülünü kullan.",
+      "tag": "Hesaplama"
+    },
+    {
+      "front": "Yıldız (λ) bağlantıda hat ve faz gerilimi/akımı bağıntıları nasıldır?",
+      "back": "Ih = If ve Uh = √3 × Uf (≈ 1,73 × Uf).",
+      "hint": "Yıldızda akımlar eşit, gerilimler √3 katlıdır.",
+      "tag": "Bağlantı"
+    },
+    {
+      "front": "Üçgen (Δ) bağlantıda klemens köprüleri hangi uçlar arasına takılır?",
+      "back": "U1-W2, V1-U2 ve W1-V2 uçları arasına dikey üç köprü takılır.",
+      "hint": "Her fazın çıkışı bir sonraki fazın girişine bağlanır.",
+      "tag": "Klemens"
+    },
+    {
+      "front": "Kontaktörde 13-14 ve 21-22 uçları hangi kontak tiplerini gösterir?",
+      "back": "13-14: 1. normalde açık (NO) yardımcı kontak; 21-22: 2. normalde kapalı (NC) yardımcı kontak.",
+      "hint": "Son rakam 3-4 ise NO, 1-2 ise NC'dir.",
+      "tag": "Elemanlar"
+    },
+    {
+      "front": "Aşırı akım rölesinin 95-96 ve 97-98 kontakları nerelerde kullanılır?",
+      "back": "95-96 (NC) kumanda devresine seri bağlanarak aşırı akımda devreyi keser; 97-98 (NO) arıza sinyal lambasını yakar.",
+      "hint": "Biri koruma kesicisi, diğeri ikaz kontağıdır.",
+      "tag": "Koruma"
+    },
+    {
+      "front": "Sincap kafesli asenkron motorların normal çalıştırılmasında hangi kontaktör sınıfı kullanılır?",
+      "back": "AC-3 sınıfı kontaktör kullanılır.",
+      "hint": "En yaygın motor kumanda sınıfıdır.",
+      "tag": "Seçim"
+    },
+    {
+      "front": "Ters zaman rölesi (bırakmada gecikmeli) nasıl çalışır?",
+      "back": "Bobine enerji verildiğinde kontakları anında konum değiştirir; enerji kesildikten sonra ayarlanan süre boyunca gecikme yapar ve süre sonunda normal konumuna döner.",
+      "hint": "Gecikme, enerji kesilince başlar.",
+      "tag": "Zaman Rölesi"
+    },
+    {
+      "front": "ANSI ile IEC normunda kumanda devresinin çizim yönü farkı nedir?",
+      "back": "IEC (ve TSE) normunda kumanda devresi yukarıdan aşağıya, ANSI normunda ise soldan sağa çizilir.",
+      "hint": "Merdiven (Ladder) diyagramı ANSI yönüne benzer.",
+      "tag": "Normlar"
+    },
+    {
+      "front": "Bir fazlı yardımcı sargılı motorda devir yönü nasıl değiştirilir?",
+      "back": "Ana sargı (U1-U2) veya yardımcı sargı (Z1-Z2) uçlarından yalnızca birinin bağlantısı ters çevrilir.",
+      "hint": "İkisi birden terslenirse yön değişmez.",
+      "tag": "Bir Fazlı Motor"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Asenkron motorlarda rotor devri (nr), normal çalışma sırasında stator döner alan devrine (ns) eşittir.",
+      "isTrue": false,
+      "explanation": "Asenkron motorlarda rotor devri daima stator döner alan devrinden küçüktür (nr < ns); eşit olsaydı rotor çubuklarında gerilim indüklenmez ve moment oluşmazdı."
+    },
+    {
+      "statement": "Üç fazlı bir asenkron motorun devir yönünü değiştirmek için klemense giren L1, L2, L3 fazlarından herhangi ikisinin yeri değiştirilir.",
+      "isTrue": true,
+      "explanation": "İki fazın yer değiştirmesi stator döner manyetik alanının dönüş yönünü tersine çevirir; bu kural hem yıldız hem üçgen bağlantıda geçerlidir."
+    },
+    {
+      "statement": "Motor koruma devrelerinde kalkınma akımından etkilenmeden koruma sağlamak için B tipi otomatik sigorta tercih edilir.",
+      "isTrue": false,
+      "explanation": "B tipi sigortalar aydınlatma ve prizlerde kullanılır ve ani atar; motor devrelerinde kalkınma akımına toleranslı gecikmeli açan C tipi sigortalar kullanılır."
+    },
+    {
+      "statement": "Paket (pako) şalterlerin üzerinde termik ve manyetik koruma mekanizması bulunmaz.",
+      "isTrue": true,
+      "explanation": "Paket şalterler yalnızca anahtarlama ve yönlendirme elemanıdır; aşırı akım ve kısa devre koruması için ayrıca sigorta ve koruma rölesi gerekir."
+    },
+    {
+      "statement": "Bir asenkron motorun iki farklı merkezden kontrolünde stop butonları paralel, start butonları seri bağlanır.",
+      "isTrue": false,
+      "explanation": "Tam tersidir: herhangi bir merkezden durdurabilmek için stop butonları SERİ, herhangi bir merkezden başlatabilmek için start butonları PARALEL bağlanır."
+    },
+    {
+      "statement": "Halojen Free kablolar yangın esnasında yoğun duman ve zehirli gaz çıkarmaz, alev geciktirici özelliğe sahiptir.",
+      "isTrue": true,
+      "explanation": "Halojen içermeyen bu kablolar özellikle kapalı alanlarda ve insan yoğunluğu olan tesislerde güvenlik için tercih edilir."
+    },
+    {
+      "statement": "IEC normunda kontaktörler K, sigorta ve aşırı akım röleleri F, butonlar S harfi ile sembolize edilir.",
+      "isTrue": true,
+      "explanation": "Tablo 1.8'e göre Avrupa (IEC) normunda kontaktörler K1-K2, koruma elemanları F1-F2, butonlar S0-S1, sinyal lambaları H1-H2 ile adlandırılır."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Stator döner manyetik alan devri ile rotor devri arasındaki bağıl farka ____ denir.",
+      "answer": "kayma",
+      "acceptableAnswers": ["Kayma", "kayma (S)"],
+      "hint": "S harfi ile gösterilir.",
+      "explanation": "Kayma S = (ns - nr) / ns formülüyle hesaplanır ve asenkron motorun moment üretmesi için zorunludur."
+    },
+    {
+      "prompt": "Üç fazlı asenkron motorun ____ bağlantısında hat gerilimi faz geriliminin √3 katına eşittir (Uh = √3 × Uf).",
+      "answer": "yıldız",
+      "acceptableAnswers": ["Yıldız", "yıldız (λ)"],
+      "hint": "W2-U2-V2 uçlarının köprülendiği bağlantı türüdür.",
+      "explanation": "Yıldız bağlantıda Ih = If ve Uh = √3 × Uf bağıntıları geçerlidir."
+    },
+    {
+      "prompt": "Start butonuna paralel bağlanan kontaktör açık kontağı ile motorun sürekli çalışmasının sağlanmasına ____ denir.",
+      "answer": "mühürleme",
+      "acceptableAnswers": ["Mühürleme"],
+      "hint": "Butondan el çekilse bile bobinin enerjili kalmasını sağlar.",
+      "explanation": "Kontaktör çektiğinde 13-14 NO kontağı kapanarak start butonuna paralel bir akım yolu oluşturur."
+    },
+    {
+      "prompt": "Aşırı akım rölesinin kumanda devresine seri bağlanan normalde kapalı kontağı ____ numaralı uçlardır.",
+      "answer": "95-96",
+      "acceptableAnswers": ["95 - 96", "95, 96"],
+      "hint": "Arıza lambası için 97-98 kullanılır; seri koruma kontağı hemen öncesindeki çifttir.",
+      "explanation": "95-96 NC kontağı aşırı yük anında açılarak kontaktör bobininin enerjisini keser."
+    },
+    {
+      "prompt": "Bir fazlı asenkron motorlarda döner alan oluşturmak için ana sargı ile yardımcı sargı arasında ____ derecelik elektriksel açı bulunur.",
+      "answer": "90",
+      "acceptableAnswers": ["90°", "doksan"],
+      "hint": "Üç fazlılarda 120°, bir fazlılarda dik açıdır.",
+      "explanation": "90° geometrik yerleşim ve seri kondansatör sayesinde iki sargı akımı arasında 90° faz farkı oluşur."
+    },
+    {
+      "prompt": "Kumanda panolarında kolay bükülebilmesi nedeniyle genellikle tek damarlı çok telli ____ tipi bakır kablolar kullanılır.",
+      "answer": "NYAF",
+      "acceptableAnswers": ["nyaf", "NYAF kablo"],
+      "hint": "Dört harfli standart kablo kodudur (NYA'nın çok telli esnek versiyonu).",
+      "explanation": "NYAF kablolar çok telli esnek yapıları sayesinde pano içi kumanda kablolamasında standart olarak kullanılır."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "AC-3 Kontaktör Sınıfı",
+      "right": "Sincap kafesli asenkron motorların çalıştırılması",
+      "hint": "En yaygın sanayi motor sınıfı"
+    },
+    {
+      "left": "95-96 Uçları",
+      "right": "Aşırı akım rölesi normalde kapalı (NC) kumanda kontağı",
+      "hint": "Kumanda devresine seri bağlanır"
+    },
+    {
+      "left": "Jog (Çift Yollu) Buton",
+      "right": "Aynı anda bir NC kontağı açan, bir NO kontağı kapatan buton",
+      "hint": "Butonsal kilitlemede kullanılır"
+    },
+    {
+      "left": "Faz Sırası Rölesi",
+      "right": "Fazların yer değiştirmesiyle motorun ters dönmesini engeller",
+      "hint": "Asansör ve kompresörlerde kritik"
+    },
+    {
+      "left": "C Tipi Otomatik Sigorta",
+      "right": "Gecikmeli açma karakteristiği ile motor devrelerini korur",
+      "hint": "Kalkınma akımında gereksiz atmaz"
+    },
+    {
+      "left": "IP55 Koruma Sınıfı",
+      "right": "Toza ve tazyikli sulara karşı gövde koruması",
+      "hint": "Motor etiketindeki koruma kodu"
+    },
+    {
+      "left": "I.CL.F Yalıtım Sınıfı",
+      "right": "Motor sargılarının 155 °C sıcaklığa kadar dayanımı",
+      "hint": "Standart motor yalıtım sınıfı"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "50 Hz şebeke frekansında çalışan 6 kutuplu (2p = 6) üç fazlı bir asenkron motorun rotor hızı 940 devir/dk ölçülmüştür. Bu motorun yüzde kayması (%S) kaçtır?",
+      "options": ["%4", "%6", "%8", "%12"],
+      "correctIndex": 1,
+      "explanation": "Önce stator döner alan hızı bulunur: ns = (120 × 50) / 6 = 1000 devir/dk. Yüzde kayma %S = [(1000 - 940) / 1000] × 100 = (60 / 1000) × 100 = %6 olur."
+    },
+    {
+      "question": "Etiketinde 230 V / 400 V (Δ/λ) yazılı üç fazlı bir asenkron motor, 400 V üç fazlı şebekeye yanlışlıkla üçgen (Δ) bağlanırsa ne olur?",
+      "options": [
+        "Motor normal akımının üçte biri kadar akım çeker",
+        "Motor ters yönde döner ancak zarar görmez",
+        "Sargılara √3 kat fazla gerilim uygulanır ve sargılar aşırı ısınıp yanar",
+        "Motor hiç kalkınmaz ve akım çekmez"
+      ],
+      "correctIndex": 2,
+      "explanation": "Motorun bir faz sargısı 230 V'a göre tasarlanmıştır. 400 V şebekede üçgen bağlandığında her sargı doğrudan 400 V (230 × √3) alır, aşırı akım çeker ve sargılar kısa sürede yanar."
+    },
+    {
+      "question": "Bir kontaktörün 1-2, 3-4, 5-6 uçları ile 21-22 uçları sırasıyla hangi görevleri üstlenir?",
+      "options": [
+        "Bobin uçları — Normalde açık yardımcı kontak",
+        "Ana güç kontakları (NO) — Normalde kapalı (NC) yardımcı kontak",
+        "Yardımcı kontaklar — Aşırı akım koruma uçları",
+        "Normalde kapalı güç kontakları — Bobin uçları"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kontaktörde 1-2, 3-4, 5-6 üç fazlı yüksek akımlı normalde açık (NO) ana güç kontakları; 21-22 ise 2. normalde kapalı (NC) yardımcı kumanda kontağıdır."
+    },
+    {
+      "question": "İki farklı kumanda merkezinden kontrol edilen bir asenkron motor kumanda devresinde buton bağlantısı nasıl olmalıdır?",
+      "options": [
+        "Stop butonları seri, start butonları paralel",
+        "Stop butonları paralel, start butonları seri",
+        "Hem stop hem start butonları paralel",
+        "Hem stop hem start butonları seri"
+      ],
+      "correctIndex": 0,
+      "explanation": "Herhangi bir merkezdeki stop butonuna basıldığında devrenin kesilmesi için stop butonları seri, herhangi bir start butonundan çalıştırabilmek için start butonları paralel bağlanır."
+    },
+    {
+      "question": "İleri-geri çalıştırılan üç fazlı bir asenkron motorda elektriksel kilitleme neden yapılır?",
+      "options": [
+        "Motorun devir sayısını iki katına çıkarmak için",
+        "Kalkınma akımını 1/3 oranında azaltmak için",
+        "İleri ve geri kontaktörlerinin aynı anda çekip güç devresinde faz-faz kısa devresi yapmasını önlemek için",
+        "Motor dururken dinamik frenleme yapmak için"
+      ],
+      "correctIndex": 2,
+      "explanation": "İleri (K1) ve geri (K2) kontaktörlerinin güç tarafında iki faz yer değiştirmiştir. İkisi aynı anda çekerse L1 ile L3 (veya yer değişen fazlar) kısa devre olur; elektriksel kilitleme bunu kesin olarak engeller."
+    },
+    {
+      "question": "Multimetre buzzer kademesinde sağlam bir stop butonunun uçları ölçülürken nasıl bir sonuç beklenir?",
+      "options": [
+        "Butona basılmazken ses gelmez, basılınca ses gelir",
+        "Butona basılmazken buzzer öter (iletim var), basılınca ses kesilir",
+        "Her iki durumda da sonsuz direnç gösterir",
+        "Her iki durumda da buzzer sürekli öter"
+      ],
+      "correctIndex": 1,
+      "explanation": "Stop butonu normalde kapalı (NC) kontağa sahiptir; bu nedenle basılmadığı durumda iletimde olup buzzer öter, basıldığında kontak açılır ve ses kesilir."
+    },
+    {
+      "question": "Bir fazlı yardımcı sargılı asenkron motorda yardımcı sargıya seri kondansatör bağlanmasının temel amacı nedir?",
+      "options": [
+        "Motor gövdesini topraklamak",
+        "Ana ve yardımcı sargı akımları arasında 90° faz farkı oluşturarak döner alan elde etmek",
+        "Şebeke frekansını 50 Hz'den 100 Hz'e çıkarmak",
+        "Aşırı akım korumasını sağlamak"
+      ],
+      "correctIndex": 1,
+      "explanation": "Seri kondansatör yardımcı sargı akımını gerilimden ileri faza çeker; böylece ana sargı akımı ile arasında yaklaşık 90° faz farkı doğar ve motor kalkınabilir."
+    },
+    {
+      "question": "Üç fazlı sistemde bir faz kesildiğinde iki fazda kalarak aşırı akım çekip yanma riski yaşayan motoru korumak için hangi röle kullanılır?",
+      "options": [
+        "Düz zaman rölesi",
+        "Frekans koruma rölesi",
+        "Motor (faz) koruma rölesi",
+        "Sağ-sol zaman rölesi"
+      ],
+      "correctIndex": 2,
+      "explanation": "Motor (faz) koruma rölesi L1-L2-L3 fazlarının varlık-yokluk denetimini yapar ve bir faz kesildiğinde devreyi açarak motorun iki faza kalıp yanmasını önler."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "IEC normuna göre bir kumanda devresi çizim adımlarını doğru sıraya diziniz.",
+      "items": [
+        "Çizim normunu (IEC) ve yukarıdan aşağıya çizim yönünü belirle.",
+        "Faz hattından nötr hattına doğru koruma, buton ve bobin elemanlarını hizalı yerleştir.",
+        "Elemanlar arası bağlantı hatlarını ve ek noktalarını çiz.",
+        "Elemanlara IEC harf kodlarını (F, S, K, H) ve kontak numaralarını yaz.",
+        "Kontaktör altlarına çapraz referans koordinat tablosunu ekle."
+      ],
+      "explanation": "Standartlara uygun devre çizimi önce norm ve yerleşim planıyla başlar, hat çizimi ve IEC kodlama/koordinatlandırma ile tamamlanır."
+    },
+    {
+      "prompt": "Multimetre ile bir kontaktörün bobin ve kontaklarının sağlamlık kontrol adımlarını sıralayınız.",
+      "items": [
+        "Devrenin enerjisiz olduğundan emin ol ve multimetreyi buzzer/ohm kademesine al.",
+        "A1-A2 bobin uçlarını ölçerek bobin direncinin açık veya kısa devre olmadığını doğrula.",
+        "Ana güç kontaklarını (1-2, 3-4, 5-6) normal konumda açık olarak ölç, palete basarak kapandığını doğrula.",
+        "NO yardımcı kontakların (13-14) normalde açık, NC yardımcı kontakların (21-22) normalde kapalı olduğunu test et.",
+        "Kontaktör paletine basılı tutarak NO ve NC yardımcı kontakların konum değiştirdiğini teyit et."
+      ],
+      "explanation": "Temrin 1 işlem basamaklarına göre ölçüm daima enerjisiz ortamda buzzer/ohm kademesinde bobin, ana kontaklar ve yardımcı kontaklar sırasıyla yapılır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Sürekli Çalışma Devresinde Motorun Buton Bırakılınca Durması",
+      "scenario": "Atölyede üç fazlı asenkron motorun sürekli çalıştırılması devresini kuran bir öğrenci, S1 start butonuna bastığında motorun sorunsuz döndüğünü ancak elini S1 butonundan çektiği anda motorun durduğunu gözlemlemiştir. Aşırı akım rölesi atmamış, stop butonu sağlamdır.",
+      "question": "Bu arızanın en olası nedeni aşağıdakilerden hangisidir?",
+      "options": [
+        "Güç devresindeki fazlardan ikisi yer değiştirmiştir",
+        "K1 kontaktörünün mühürleme kontağı (13-14 NO) S1 butonuna paralel bağlanmamış veya yanlışlıkla NC (21-22) kontağı kullanılmıştır",
+        "C tipi sigorta yerine NH sigorta kullanılmıştır",
+        "Motor klemensinde yıldız yerine üçgen bağlantı yapılmıştır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Starta basılıyken motorun dönüp el çekilince durması tipik kesik çalışma davranışıdır. Mühürleme hattındaki K1 13-14 NO kontağı bağlanmamış, kopuk veya yanlışlıkla NC (21-22) takılmışsa kontaktör çektiğinde kendi enerjisini tutamaz."
+    },
+    {
+      "title": "İleri-Geri Devresinde Yön Değiştirirken Sigortanın Atması",
+      "scenario": "Bir öğrenci üç fazlı asenkron motorun ileri-geri kumanda devresini kurmuştur. İleri butonuna (S1) bastığında motor sağa dönmektedir. Motor sağa dönerken stop butonuna basmadan yanlışlıkla geri butonuna (S2) bastığı anda güç devresi sigortası şiddetli bir ark sesiyle atmıştır.",
+      "question": "Bu tehlikeli kısa devrenin temel sebebi nedir?",
+      "options": [
+        "Kumanda devresinde K1 ve K2 kontaktörleri arasına elektriksel kilitleme (karşılıklı 21-22 NC kontakları) konulmamıştır",
+        "Motor etiketi IE2 verim sınıfındadır",
+        "Sinyal lambası 220 V yerine 24 V seçilmiştir",
+        "Termik rölenin 97-98 kontağı bağlanmamıştır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Elektriksel kilitleme yapılmadığında S2'ye basılınca K1 çekili iken K2 de aynı anda çeker. Güç devresinde K2 üzerinden iki faz çaprazlandığı için faz-faz kısa devresi oluşur ve güç sigortası atar."
+    },
+    {
+      "title": "Yıldız Bağlı Motorda İki Faza Kalma Tehlikesi",
+      "scenario": "Bir fabrikadaki 7,5 kW havalandırma fanı çalışırken şebekedeki üç faz sigortasından biri atmıştır. Motor bir süre uğultulu ve yüksek akım çekerek dönmeye devam etmiş, ardından termik röle devreyi kesmiştir.",
+      "question": "Bu tür faz kesilmesi arızalarını anında algılayıp motorun aşırı ısınmadan devreden çıkmasını sağlamak için panoya hangi ek koruma elemanı yerleştirilmelidir?",
+      "options": [
+        "Düz zaman rölesi",
+        "Motor (faz) koruma rölesi",
+        "Sınır anahtarı",
+        "Jog butonu"
+      ],
+      "correctIndex": 1,
+      "explanation": "Üç fazlı motor çalışırken bir faz kesilse bile iki faz üzerinde aşırı akım çekerek dönmeye çalışır. Motor (faz) koruma rölesi L1-L2-L3 fazlarını sürekli izleyerek faz kaybında devreyi anında açar."
+    }
+  ]
+}

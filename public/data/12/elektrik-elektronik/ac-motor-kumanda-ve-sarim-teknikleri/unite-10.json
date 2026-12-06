@@ -1,0 +1,420 @@
+{
+  "id": "12-elektrik-elektronik-ac-motor-kumanda-ve-sarim-teknikleri-u10",
+  "grade": 12,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "AC Motor Kumanda ve Sarım Teknikleri",
+  "subjectSlug": "ac-motor-kumanda-ve-sarim-teknikleri",
+  "unitNumber": 10,
+  "title": "Özel Sarımlar",
+  "estimatedMinutes": 35,
+  "sourceBook": {
+    "title": "AC Motor Kumanda ve Sarım Teknikleri 11-12",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/AC MOTOR KUMANDA VE SARIM TEKNİKLERİ_11-12 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "261-282",
+    "chapter": "10. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Kısa Adımlı Stator Sarımı ve Kör Oluk Kavramı",
+      "coreIdea": "Kısa adımlı sarım, oyuk adımının normal adımdan q kadar küçük seçildiği (Yx = X/2p − q), daha az bakır harcayan ve yalnızca yarım ile tam kalıpta uygulanan özel sarım yöntemidir.",
+      "detailedExplanation": "Standart (tam adımlı) stator sarımlarında bobin adımı Yx = X / 2p bağıntısıyla kutup başına düşen oluk sayısına eşit seçilir. Kısa adımlı stator sarımında ise bobin adımı, normal adımdan belirli bir kısaltma miktarı (q) çıkarılarak Yx = (X / 2p) − q şeklinde küçültülür. Örneğin X = 24, 2p = 4, m = 3 ve q = 1 için normal adım 24 / 4 = 6 (1–7) iken, kısa adımlı sarımda Yx = 6 − 1 = 5 (1–6) olur. Bu yöntemin en önemli uygulama avantajları, bobin alın (baş) uzunluklarının kısalması sayesinde daha az bakır iletken kullanılması, bobinlerin oluklara yerleştirilmesinin kolaylaşması ve harmonik bileşenlerin zayıflatılmasıdır. Kısa adımlı sargılar yalnızca yarım kalıp ve tam kalıp sarım uygulamalarında kullanılır; el tipi sarım yerleştirmelerinde kullanılmaz. Kısa adımlı sargılar statora yerleştirildiğinde 'kör oluk' (kör nokta) olarak adlandırılan bir elektromanyetik durum ortaya çıkabilir: kör oluk, aynı kutup alanı içerisinde kalan iki sargı kenarının (farklı faz veya katman kenarlarının) oluşturduğu manyetik alanların birbirine zıt yönlü olması durumudur.",
+      "bulletPoints": [
+        "Normal oyuk adımı Yx = X / 2p iken, kısa adımlı sarımda oyuk adımı Yx = (X / 2p) − q formülüyle hesaplanır.",
+        "Alın kısımları kısaldığı için daha az iletken (bakır) kullanılır ve bobinlerin oluklara yerleştirilmesi kolaylaşır.",
+        "Kısa adımlı sargılar yalnızca yarım kalıp ve tam kalıp sarımlarda uygulanır; el tipi sarımda kullanılmaz.",
+        "Kör oluk: Aynı kutup alanı içinde kalan sargı gruplarının ürettiği manyetik alanların birbirine zıt olma durumudur.",
+        "X = 24, 2p = 4, m = 3, q = 1 için C = 2, α = 30° ve kısa adım Yx = 6 − 1 = 5 (1–6) olarak hesaplanır."
+      ],
+      "examTip": "Kısa adımlı sarımda 'el tipi sarımda kullanılır' ifadesi kesinlikle YANLIŞTIR; kısa adım yalnızca yarım kalıp ve tam kalıp sarımlarda uygulanır.",
+      "commonMistakes": [
+        "Kısa adımlı sarımda adım kısaldığı için C (renk sayısı) veya α (elektriksel açı) formüllerinin de değiştiğini sanmak; C ve α değişmez, yalnızca Yx = X/2p − q olur.",
+        "Kör oluğu fiziksel olarak boş bırakılmış (tel konmamış) oluk sanmak; kör oluk, içinde zıt yönlü manyetik alan oluşturan kenarların bulunduğu oluktur."
+      ],
+      "realWorldExample": "X = 24, 2p = 4, m = 3 ve q = 1 kısa adımlı tam kalıp sarımda 1. oluğun üst kenarı 7. oluk yerine 6. oluğun alt kenarına (Yx = 5) bağlanır; kutup sınırlarındaki geçiş oluklarında alt ve üst kenarların akım yönleri zıt çıkarak kör noktaları oluşturur.",
+      "textDiagram": "NORMAL ADIM vs KISA ADIMLI SARIM (X=24, 2p=4, q=1)\n\n  Normal Adım (Yx = 6) :  [Oluk 1] ==================> [Oluk 7]\n  Kısa Adım   (Yx = 5) :  [Oluk 1] ===============> [Oluk 6]  (Daha az bakır)\n\n  Kör Oluk (Tam Kalıp Geçiş Oluğu):\n     Üst Kenar: ( ^ )  Yukarı akım\n     Alt Kenar: ( v )  Aşağı akım  --> Zıt manyetik alan = KÖR OLUK"
+    },
+    {
+      "heading": "Kısa Adımlı Yarım Kalıp ve Tam Kalıp Şema Çizimi",
+      "coreIdea": "Kısa adımlı şemada C ve α sabit kalır; yarım kalıpta her olukta tek kenar, tam kalıpta ise ikiye bölünmüş oluklarda üst-alt kenarlar Yx = (X/2p) − q oluk ilerideki eşleriyle birleştirilir.",
+      "detailedExplanation": "X = 24, 2p = 4, m = 3 ve q = 1 verileriyle kısa adımlı sarım şeması hem yarım kalıp hem de tam kalıp yöntemine göre çizilebilir. Her iki yöntemde de temel hesaplar ortaktır: C = 24 / (4 · 3) = 2 renk, α = (360 · 2) / 24 = 30° ve kısa oyuk adımı Yx = (24 / 4) − 1 = 5 (1–6). Kısa adımlı yarım kalıp şemada 24 oluk çizilip her faz için C = 2 renk atanır; bobin kenarları bir uzun bir kısa çizgi olacak biçimde oluklara yerleştirilir ve üst kısımlar Yx = 5 (1–6) kuralına göre birleştirilir. Oluk başına 30° açı dikkate alınarak 120° faz farkıyla (4 oluk arayla) faz giriş ve çıkış uçları çizilir, ardından akım yönleriyle kutuplar gösterilir. Kısa adımlı tam kalıp şemada ise her oluk ikiye bölünmüş daireyle (üst ve alt tabaka) gösterilir; her oluğa bir uzun (üst) ve bir kısa (alt) kenar çizilir, bobin giriş-çıkış uçları numaralandırılır ve üst kenarlar tam Yx = 5 oluk ilerideki alt kenarlarla (1–6) birleştirilir. Akım yönleri işaretlendiğinde 4 kutup bölgesinin geçiş sınırlarında üst ve alt kenar akımlarının ters düştüğü kör noktalar açıkça görülür.",
+      "bulletPoints": [
+        "Kısa adımlı yarım kalıp ve tam kalıpta C = X/(2p·m) ve α = (360·p)/X formülleri değişmeden uygulanır.",
+        "Kısa adımlı tam kalıpta her oluk dairesi ortadan ikiye bölünerek üst ve alt tabaka ayrı ayrı renklendirilir.",
+        "Üst bağlantılar normal 1–7 yerine kısa adım olan Yx = 5 (1–6) genişliğinde birleştirilir.",
+        "Faz girişleri yine α = 30° üzerinden 120° / 30° = 4 oluk farkla belirlenir ve akım yönleriyle kutuplar doğrulanır.",
+        "Tam kalıp kısa adımlı şemada kutup sınırlarındaki zıt akım yönlü oluklar kör nokta (kör oluk) olarak işaretlenir."
+      ],
+      "examTip": "Kısa adımlı tam kalıp sarım hesabında adım Yx = 5 olarak verildiğinde (1–6) yazılır; çünkü 1. oluktan 6. oluğa olan fark 6 − 1 = 5 oluktur.",
+      "commonMistakes": [
+        "Yx = 5 bulduktan sonra 1. oluğu 5. oluğa bağlayarak fiilen 4 adımlı (1–5) yanlış çizim yapmak; doğru eşleşme 1 + 5 = 6 (1–6)'dır.",
+        "Kısa adımlı tam kalıp şemasında olukları ortadan ikiye bölmeden tek tabaka gibi çizmek."
+      ],
+      "realWorldExample": "Atölyede X = 24, 2p = 4, m = 3, q = 1 kısa adımlı yarım kalıp uygulaması yapan öğrenci, 24 oluklu statora presbantları katlayıp yerleştirdikten sonra Yx = 5 (1–6) adımıyla bobinleri oturtur, faz çıkışlarını yıldız bağlar ve enerji vererek dengeli dönüşü test eder.",
+      "textDiagram": "KISA ADIMLI TAM KALIP ŞEMA ÇİZİM SIRASI (X=24, 2p=4, q=1)\n\n  [1. Hesap: C=2, α=30°, Yx=6-1=5 (1-6)]\n                    |\n                    v\n  [2. 24 Oluk Dairesi İkiye Bölünür (Üst/Alt) + Uzun/Kısa Kenarlar]\n                    |\n                    v\n  [3. Üst Birleştirme: 1->6, 2->7... + Numaralandırma & Grup Bağlantısı]\n                    |\n                    v\n  [4. 120° Faz Girişleri + Akım Yönleri + Kutup & Kör Nokta Gösterimi]"
+    },
+    {
+      "heading": "Kademeli Yarım Kalıp Stator Sarımı",
+      "coreIdea": "Kademeli yarım kalıp sarım, yarım kalıp tekniğinin iç içe geçmiş farklı çap ve adımlı kademeli bobinlerle uygulanmasıdır; üst birleştirme birbirine en yakın kenarlardan başlayarak dışa doğru yapılır.",
+      "detailedExplanation": "Kademeli yarım kalıp stator sarımı, yarım kalıp sarımın değişik (kademeli) adımlı uygulamasıdır. Bu yöntemde bir bobin grubunu oluşturan bobinler birbirinin içine geçmiş halkalar şeklinde tasarlandığından bobin kalıpları kademeli ölçülerde seçilir; dolayısıyla gruptaki bobinlerin sarım çapları ve tekil oyuk adımları birbirinden farklıdır. Bu nedenle kademeli yarım kalıp sarımda sabit tek bir oyuk adımı her bobin için aynı şekilde uygulanmaz (ortalama adım Yx = X / 2p referans alınır ancak tekil bobin adımları kademeli değişir). X = 24, 2p = 4, m = 3 örneğinde C = 2, α = 30° ve referans adım Yx = 6 (1–7) olarak hesaplanır. Şema çizilirken 24 oluk her faz için C = 2 renk olacak şekilde boyanır ve bobin kenarları kademeli iki uzun, kademeli iki kısa çizgi olarak oluklara çizilir. Üst bağlantılar yapılırken temel kural, aynı faz rengindeki uzun ve kısa sargı kenarlarının birbirine en yakın olanlarından (iç bobinden) başlayarak kademeli biçimde dışa doğru birleştirilmesidir. Ardından α = 30° açısına göre 120° faz farkıyla faz giriş ve çıkış uçları belirlenir, grup bağlantıları tamamlanır ve akım yönleriyle 4 kutup gösterilir.",
+      "bulletPoints": [
+        "İç içe sargılardan oluştuğu için bobin kalıpları kademeli seçilir; tekil bobinlerin çapları ve adımları farklıdır.",
+        "X = 24, 2p = 4, m = 3 için C = 2, α = 30° ve ortalama adım Yx = 6 (1–7) hesaplanır.",
+        "Oluklara kademeli iki uzun ve kademeli iki kısa kenar çizilir; uzun ve kısa kenarlar birbirine en yakın olandan başlanarak kademeli birleştirilir.",
+        "Bobinlerin iç içe oturması alın kısmında tellerin çapraz binmesini azaltır ve düzgün bir sarım geometrisi verir.",
+        "Pratik uygulamada her fazın giriş-çıkış uçları etiketlenir, çıkışlar yıldız bağlanarak öğretmen gözetiminde test edilir."
+      ],
+      "examTip": "Kademeli yarım kalıp şemasında üst bağlantılara her zaman birbirine EN YAKIN uzun ve kısa kenardan (iç bobinden) başlanır, sonra dıştaki kenarlar birleştirilir.",
+      "commonMistakes": [
+        "Kademeli yarım kalıp sarımda tüm bobinleri aynı sabit kalıp ölçüsünde sarmaya çalışmak.",
+        "Üst bağlantıları paralel (1→7, 2→8) çizerek kademeli yerine eşit adımlı şema oluşturmak."
+      ],
+      "realWorldExample": "24 oluklu, 4 kutuplu statorda kademeli yarım kalıp uygulaması yapan teknisyen, kademeli kalıp üzerinde önce küçük iç bobini (adım 5), ardından büyük dış bobini (adım 7) sarar; oluklara yerleştirdiğinde bobin başları çapraz yapmadan iç içe temiz bir yay oluşturur.",
+      "textDiagram": "KADEMELİ YARIM KALIP ÜST BİRLEŞTİRME (X=24, C=2)\n\n     +-----------------(Dış Bobin: 2. Birleştirme)-----------------+\n     |    +------------(İç Bobin: En Yakından Başla)----------+    |\n     |    |                                                   |    |\n    [1]  [2]   3    4    5    6                              [7]  [8]\n    UZN  uzn  ksa  KSA  UZN  uzn                             ksa  KSA\n\n  Kural: Önce en yakın kenarlar (2->7), sonra dıştaki kenarlar (1->8) bağlanır."
+    },
+    {
+      "heading": "Dahlender Sarımının Çalışma Prensibi ve Devir Değişimi",
+      "coreIdea": "Asenkron motor devir sayısı ns = 120·f / 2p bağıntısına göre frekansla doğru, kutup sayısıyla ters orantılıdır; Dahlender sarımı tek stator sargısının bağlantısını değiştirerek iki farklı devir (2:1 oranında) elde eder.",
+      "detailedExplanation": "Üç fazlı asenkron motorların senkron devir sayısı ns = (120 · f) / 2p formülü ile belirlenir; burada f şebeke frekansını (Hz), 2p ise toplam kutup sayısını ifade eder. Dolayısıyla bir AC motorun devir sayısı iki temel yolla değiştirilebilir: şebeke frekansını değiştirmek (frekans konvertörü/invertör ile) veya motorun kutup sayısını değiştirmek. Kutup sayısını değiştirerek devir ayarı yapmaya yarayan özel sarım tekniğine Dahlender sarımı denir. Kutup değiştirme iki yöntemle gerçekleştirilir. Birinci yöntemde statora düşük ve yüksek hız için elektriksel olarak birbirinden tamamen bağımsız iki ayrı sargı yerleştirilir; bu yöntemle 2, 3 hatta 4 farklı devir elde edilebilir ancak stator hacmi ve maliyeti artar. İkinci ve maliyet ile kullanışlılık açısından en çok tercih edilen yöntem ise tek bir sargı (gerçek Dahlender sarımı) kullanmaktır. Tek sargılı Dahlender motorunda stator, DÜŞÜK devirdeki kutup sayısına göre (örneğin 2/4 kutuplu motorda 2p = 4'e göre) sarılır. Klemens bağlantısı düşük devirde SERİ-ÜÇGEN (Δ), yüksek devirde ise PARALEL-YILDIZ (YY) yapılarak kutup sayısı yarıya indirilir ve devir iki katına çıkarılır (50 Hz'de 4 kutup ≈ 1500 d/dk, 2 kutup ≈ 3000 d/dk).",
+      "bulletPoints": [
+        "Senkron devir formülü: ns = (120 · f) / 2p; devir sayısı frekansla doğru, kutup sayısıyla ters orantılıdır.",
+        "Kutup sayısını değiştirerek hız ayarı yapan özel sarım tekniğine Dahlender sarımı denir.",
+        "Çift bağımsız sargılı yöntemle 2–4 farklı devir elde edilebilir; iki sargı arasında elektriksel bağlantı yoktur.",
+        "En yaygın yöntem olan tek sargılı Dahlender'da stator düşük devir kutup sayısına (büyük 2p değerine) göre sarılır.",
+        "Tek sargılı Dahlender faz bobinleri düşük devirde SERİ-ÜÇGEN (Δ), yüksek devirde PARALEL-YILDIZ (YY) bağlanır."
+      ],
+      "examTip": "Dahlender bağlantısını kodlayarak hatırla: Düşük devir = Seri-Üçgen (Δ), Yüksek devir = Paralel-Yıldız (YY); ve hesaplamalar her zaman DÜŞÜK devirdeki büyük kutup sayısına (ör. 2p = 4) göre yapılır!",
+      "commonMistakes": [
+        "Yüksek devirde seri-üçgen, düşük devirde paralel-yıldız bağlandığını sanmak (tam tersidir).",
+        "2/4 kutuplu Dahlender hesabını 2 kutba (yüksek devir) göre yapmak; doğru hesaplama 4 kutba (düşük devir) göre yapılır."
+      ],
+      "realWorldExample": "Bir torna tezgâhı veya endüstriyel havalandırma aspiratöründe kullanılan 2/4 kutuplu Dahlender motor, 50 Hz şebekede seri-üçgen bağlantıda 4 kutuplu (~1450 d/dk), paralel-yıldız bağlantıda ise 2 kutuplu (~2900 d/dk) çalışarak pahalı hız sürücüsü olmadan iki kademeli hız kontrolü sunar.",
+      "textDiagram": "DAHLENDER SARIMI DEVİR VE BAĞLANTI ÖZETİ (f = 50 Hz, 2p = 2/4)\n\n  ns = (120 * f) / 2p\n\n  +-------------------+---------------+--------------------+-------------------+\n  | Çalışma Kademesi  | Kutup (2p)    | Senkron Devir (ns) | Sargı Bağlantısı  |\n  +-------------------+---------------+--------------------+-------------------+\n  | Düşük Devir       | 4 kutup       | 1500 devir/dk      | SERİ - ÜÇGEN (Δ)  |\n  | Yüksek Devir      | 2 kutup       | 3000 devir/dk      | PARALEL-YILDIZ(YY)|\n  +-------------------+---------------+--------------------+-------------------+"
+    },
+    {
+      "heading": "2/4 Kutuplu El Tipi Dahlender Sarım Hesabı ve Uç Bağlantıları",
+      "coreIdea": "X = 24, 2p = 2/4 Dahlender motoru 4 kutba göre (C = 2, Yx = 6, α = 30°) sarılır; düşük devirde U2-V2-W2 boşta bırakılıp seri-üçgen beslenir, yüksek devirde L1-L2-L3 U2-V2-W2'ye verilip U4-V4-W4 kısa devre edilir.",
+      "detailedExplanation": "X = 24 oluklu, 2p = 2/4 kutuplu ve m = 3 fazlı bir statorun el tipi Dahlender sarımı yapılırken tüm hesaplamalar düşük devir kutup sayısı olan 2p = 4'e göre gerçekleştirilir. Buna göre bobin grubundaki renk/bobin sayısı C = 24 / (4 · 3) = 2, oyuk adımı Yx = 24 / 4 = 6 (1–7) ve oluk başına elektriksel açı α = (360 · 2) / 24 = 30° olarak bulunur. Her faz için ikişer bobin grubu el tipi kurala uygun olarak çizilir ve numaralandırılır. Bağlantı aşamasında 4 kutuplu el tipi sargıda olduğu gibi bobin grupları çıkış–giriş şeklinde bağlanır ve her bobin faz grubunun çıkış ucu kendinden sonra gelen ilk bobin grubuna eklenerek 6 adet klemens ucu (düşük devir uçları U4, V4, W4 ve yüksek devir orta uçları U2, V2, W2) oluşturulur. Dört kutuplu (düşük devir) çalışma için şebeke fazları L1, L2, L3 üçgen köşeleri olan U4, V4, W4 uçlarına uygulanır; orta noktalar olan U2, V2, W2 uçları tamamen boşta bırakılır ve bobin grupları seri-üçgen çalışır. İki kutuplu (yüksek devir) çalışma içinse daha önce boşta bırakılan U2, V2, W2 uçlarına L1, L2, L3 fazları bağlanır ve U4, V4, W4 uçları kendi arasında kısa devre (yıldız köprüsü) edilir; böylece akım her fazın iki grubundan zıt/paralel dağılarak 2 kutuplu paralel-yıldız bağlantı kurulur.",
+      "bulletPoints": [
+        "X = 24, 2p = 2/4, m = 3 hesabında 2p = 4 alınır: C = 2, Yx = 6 (1–7), α = 30°.",
+        "4 kutuplu (düşük devir) bağlantıda bobin grupları seri-üçgen bağlanır; U2, V2, W2 uçları boşta bırakılır.",
+        "2 kutuplu (yüksek devir) bağlantıda L1, L2, L3 fazları U2, V2, W2 uçlarına uygulanır.",
+        "2 kutuplu çalışmada U4, V4, W4 uçları kısa devre edilerek paralel-yıldız (YY) bağlantı tamamlanır.",
+        "Klemens kutusunda 6 uç bulunduğu için harici bir paket şalter veya kontaktörlü Dahlender kumanda devresiyle iki hız arasında geçiş yapılır."
+      ],
+      "examTip": "İki kutuplu (yüksek devir) Dahlender bağlantısında enerji U2–V2–W2 uçlarına verilirken, düşük devir uçları olan U4–V4–W4 mutlaka kısa devre (köprü) edilmelidir; boşta kalırlarsa motor çalışmaz!",
+      "commonMistakes": [
+        "Yüksek devirde U2–V2–W2'ye enerji verirken U4–V4–W4 uçlarını kısa devre etmeyi unutmak.",
+        "Düşük devirde boşta kalması gereken U2–V2–W2 uçlarını kısa devre ederek sargıları yakmak."
+      ],
+      "realWorldExample": "Atölyede X = 24, 2p = 2/4 el tipi Dahlender motorunu saran öğrenci, klemense çıkardığı 6 ucu (U4, V4, W4 ve U2, V2, W2) avometre ile doğruladıktan sonra önce U2–V2–W2 boşta iken U4–V4–W4'ten enerji verip 1500 d/dk dönüşü, ardından U4–V4–W4'ü köprüleyip U2–V2–W2'den enerji vererek 3000 d/dk dönüşü takometreyle doğrular.",
+      "textDiagram": "DAHLENDER 6 UÇLU KLEMENS BAĞLANTI DİYAGRAMI (2p = 2/4)\n\n  [4 KUTUP - DÜŞÜK DEVİR: SERİ-ÜÇGEN]    [2 KUTUP - YÜKSEK DEVİR: PARALEL-YILDIZ]\n\n    L1    L2    L3                         (Kısa Devre Köprüsü)\n     |     |     |                         +-------+-------+\n    (U4)  (V4)  (W4)                      (U4)    (V4)    (W4)\n\n    (U2)  (V2)  (W2)                      (U2)    (V2)    (W2)\n     ^     ^     ^                         |       |       |\n   (Boşta bırakılır)                      L1      L2      L3"
+    },
+    {
+      "heading": "Özel Sarımların Atölye Uygulaması, Test ve İSG Kuralları",
+      "coreIdea": "Özel sarım uygulamalarında malzeme kontrolü, presbant/makaron yalıtımı, hatasız uç etiketleme ve kademeli enerji verme prosedürü güvenli ve doğru çalışmanın temelidir.",
+      "detailedExplanation": "Kısa adımlı, kademeli yarım kalıp ve Dahlender sarımlarının atölyede hatasız uygulanabilmesi için standart bir hazırlık, montaj ve doğrulama disiplinini izlemek gerekir. İşe başlamadan önce teknik dokümanlar ve sarım şemaları incelenir, iş sağlığı ve güvenliği (İSG) tedbirleri alınarak kişisel koruyucu donanımlar giyilir. Kullanılacak 24 oyuklu stator, polyester presbant, 4,8 mm makaron, bobin telleri, el aletleri ve avometre fiziki ve elektriksel açıdan kontrol edilir. Stator oyuklarının ölçülerine göre kesilip katlanan presbantlar yerleştirildikten sonra her fazın bobinleri sırasıyla statora oturtulur ve bağlantıları yapılır. Özellikle 6 çıkışlı Dahlender gibi özel sarımlarda faz giriş ve çıkış iletken telleri üzerine uç isimlerinin (U1/U4, U2 vb.) sarım esnasında kalıcı biçimde yazılması büyük önem taşır; aksi hâlde uçlar karıştığında kutup dönüşümü gerçekleşmez ve sargılar aşırı akım çekerek yanabilir. Montaj bittiğinde enerji vermeden önce avometre/megger ile fazlar arası direnç dengesi ve gövdeye karşı yalıtım (kaçak) testi yapılır. Son olarak öğretmen veya yetkili gözetiminde enerji verme prosedürü uygulanarak kısa adımlı ve kademeli sarımlarda yıldız bağlantılı çalışma, Dahlender sarımda ise hem 4 kutuplu hem 2 kutuplu çalışma ayrı ayrı test edilir.",
+      "bulletPoints": [
+        "Uygulama öncesi tüm malzemeler (stator, polyester presbant, makaron, bobin teli) fiziki ve elektriksel olarak kontrol edilir.",
+        "Her faz yerleştirildikten hemen sonra giriş ve çıkış iletken telleri üzerine uç isimleri mutlaka yazılmalıdır.",
+        "Enerji vermeden önce avometre ile sargı sürekliliği, faz direnç eşitliği ve gövde yalıtımı kontrol edilir.",
+        "Dahlender motorunda 4 kutuplu ve 2 kutuplu bağlantılar ayrı ayrı enerjilendirilip devir ve akım değerleri doğrulanır.",
+        "Çalışma boyunca İSG, kalite ve çevre koruma kurallarına uyulur; enerji yalnızca yetkili gözetiminde verilir."
+      ],
+      "examTip": "Özel sarımlarda (özellikle Dahlender'da) iki hız bağlantısı aynı anda yanlışlıkla klemenslenirse fazlar arası kısa devre oluşur; bu nedenle kumanda devresinde elektriksel ve mekanik kilitleme şarttır.",
+      "commonMistakes": [
+        "Faz bobinlerinin uçlarını etiketlemeden tüm fazları yerleştirip sonradan uçları tahmini olarak eşleştirmek.",
+        "Enerji vermeden önce gövde-sargı yalıtımını ve kısa devre kontrolünü avometre/meggerle yapmamak."
+      ],
+      "realWorldExample": "Atölyede Dahlender sarımını bitiren ekip, enerji vermeden önce avometreyle U4–V4–W4 ve U2–V2–W2 arası omajların tamamen eşit olduğunu ve gövdeye sonsuz direnç verdiğini teyit eder; böylece ilk enerjilendirmede kısa devre riskini sıfırlar.",
+      "textDiagram": "ÖZEL SARIM ATÖLYE TEST VE DEVREYE ALMA KONTROL LİSTESİ\n\n  [1. İSG & Malzeme Kontrolü] -> [2. Presbant + Faz Yerleştirme + Uç Etiketleme]\n                                                  |\n                                                  v\n  [4. Kontrollü Enerjilendirme] <-- [3. Avometre/Megger: Süreklilik, Omaj\n      (4 Kutup & 2 Kutup Testi)         Eşitliği ve Gövde İzolasyon Testi]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Kısa Adımlı Stator Sarımı",
+      "definition": "Bobin oyuk adımının normal kutup adımından (X/2p) q oluk kadar daha küçük seçildiği (Yx = X/2p − q) özel sarım yerleştirme tekniğidir."
+    },
+    {
+      "term": "Kör Oluk (Kör Nokta)",
+      "definition": "Kısa adımlı sarımlarda aynı kutup alanı içerisinde kalan sargı kenarlarının oluşturduğu manyetik alanların birbirine zıt yönlü olma durumudur."
+    },
+    {
+      "term": "Kademeli Yarım Kalıp Sarım",
+      "definition": "İç içe geçmiş farklı sarım çaplarına ve kademeli oyuk adımlarına sahip bobin gruplarıyla yapılan yarım kalıp stator sarımıdır."
+    },
+    {
+      "term": "Dahlender Sarımı",
+      "definition": "Stator sargı bağlantısını değiştirerek motorun kutup sayısını 2:1 oranında değiştiren ve tek sargıyla iki farklı devir elde edilmesini sağlayan özel sarım tekniğidir."
+    },
+    {
+      "term": "Seri-Üçgen (Δ) Bağlantı",
+      "definition": "Tek sargılı Dahlender motorunda düşük devir (fazla kutup sayısı) elde etmek için uygulanan, U2-V2-W2 uçlarının boşta bırakıldığı faz bağlantı şeklidir."
+    },
+    {
+      "term": "Paralel-Yıldız (YY) Bağlantı",
+      "definition": "Tek sargılı Dahlender motorunda yüksek devir (yarı kutup sayısı) elde etmek için U2-V2-W2 uçlarına şebeke verilip U4-V4-W4 uçlarının kısa devre edildiği bağlantı şeklidir."
+    },
+    {
+      "term": "Senkron Devir (ns)",
+      "definition": "Stator döner manyetik alanının dakikadaki dönüş sayısıdır; ns = (120 · f) / 2p formülü ile hesaplanır."
+    },
+    {
+      "term": "Adım Kısaltma Miktarı (q)",
+      "definition": "Kısa adımlı sarımda bobin adımının normal adımdan (X/2p) kaç oluk eksiltildiğini gösteren tam sayı parametresidir."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Kısa adımlı stator sarımında oyuk adımı (Yx) formülü nedir?",
+      "back": "Yx = (X / 2p) − q (Burada q, normal adımdan yapılan kısaltma miktarıdır)."
+    },
+    {
+      "front": "Kısa adımlı sargılar hangi sarım tiplerinde kullanılır, hangisinde kullanılmaz?",
+      "back": "Yarım kalıp ve tam kalıp sarımlarda kullanılır; el tipi sarım yerleştirmelerinde kullanılmaz."
+    },
+    {
+      "front": "Kısa adımlı sarımlarda 'kör oluk' ne anlama gelir?",
+      "back": "Aynı kutup alanı içerisinde kalan sargı gruplarının (kenarlarının) oluşturduğu manyetik alanın birbirine zıt olma durumudur."
+    },
+    {
+      "front": "Asenkron motorun devir sayısı hangi iki büyüklüğe bağlıdır ve formülü nedir?",
+      "back": "Şebeke frekansına (f) doğru orantılı, kutup sayısına (2p) ters orantılıdır: ns = (120 · f) / 2p."
+    },
+    {
+      "front": "Tek sargılı Dahlender motorunda düşük devir ve yüksek devir bağlantıları nasıldır?",
+      "back": "Düşük devirde (fazla kutup) seri-üçgen (Δ), yüksek devirde (az kutup) paralel-yıldız (YY) bağlanır."
+    },
+    {
+      "front": "2/4 kutuplu Dahlender sarımında hesaplamalar hangi kutup sayısına göre yapılır?",
+      "back": "Düşük devir kutup sayısına yani 2p = 4 değerine göre yapılır."
+    },
+    {
+      "front": "2/4 kutuplu Dahlender motorunda 2 kutuplu (yüksek devir) çalışma için klemens uçları nasıl bağlanır?",
+      "back": "L1, L2, L3 fazları U2, V2, W2 uçlarına bağlanır; U4, V4, W4 uçları kendi arasında kısa devre edilir."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Kör oluk, aynı kutup alanı içerisinde kalan sargı gruplarının oluşturduğu manyetik alanın birbirine zıt olma durumudur.",
+      "isTrue": true,
+      "explanation": "Doğrudur; kısa adımlı sarımlarda kutup geçiş oluklarında zıt yönlü akımlar nedeniyle kör oluk meydana gelebilir."
+    },
+    {
+      "statement": "Kısa adımlı sargılar el tipi sarım uygulamalarında yaygın olarak kullanılır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; kısa adımlı sargılar yalnızca yarım kalıp ve tam kalıp sarımlarda kullanılır, el tipi sarımda kullanılmaz."
+    },
+    {
+      "statement": "Asenkron motor devir sayısı şebeke frekansıyla doğru, kutup sayısıyla ters orantılı olarak değişir.",
+      "isTrue": true,
+      "explanation": "Doğrudur; ns = (120 · f) / 2p bağıntısında f payda (doğru orantı), 2p ise paydada (ters orantı) yer alır."
+    },
+    {
+      "statement": "Tek sargılı Dahlender sarımında stator, yüksek devirdeki küçük kutup sayısına göre sarılır.",
+      "isTrue": false,
+      "explanation": "Yanlıştır; tek sargılı Dahlender motorunda stator her zaman düşük devirdeki büyük kutup sayısına (ör. 2/4 için 2p = 4) göre sarılır."
+    },
+    {
+      "statement": "Kısa adımlı stator sarımlarında normal adımlı sarımlara göre daha az bakır iletken kullanılır.",
+      "isTrue": true,
+      "explanation": "Doğrudur; bobin adımı q oluk kadar kısaldığı için bobin başları küçülür, daha az iletken harcanır ve yerleştirme kolaylaşır."
+    },
+    {
+      "statement": "Çift bağımsız sargılı Dahlender yönteminde düşük ve yüksek hız sargıları arasında elektriksel bağlantı bulunmaz.",
+      "isTrue": true,
+      "explanation": "Doğrudur; statora elektriksel olarak birbirinden bağımsız iki ayrı sargı yerleştirilerek 2, 3 veya 4 farklı devir elde edilebilir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Stator oyuk adımı hesaplaması sonucu normal adıma göre oyuk adımı daha küçük değerde olan sarım yerleştirme şekline ____ denir.",
+      "answer": "kısa adımlı stator sarımı",
+      "acceptableAnswers": ["kısa adımlı stator sarımı", "kısa adımlı sarım", "Kısa adımlı sarım", "Kısa adımlı stator sarımı"],
+      "explanation": "Kısa adımlı stator sarımında oyuk adımı Yx = (X / 2p) − q şeklinde normal adımdan küçük seçilir."
+    },
+    {
+      "prompt": "Alternatif akım motorlarının kutup sayısını değiştirerek devir sayısı ayarını yapmak için ____ sarımı yapılır.",
+      "answer": "Dahlender",
+      "acceptableAnswers": ["Dahlender", "dahlender", "Dahlander", "dahlander"],
+      "explanation": "Dahlender sarımı, kutup sayısını 2:1 oranında değiştirerek AC motorlarda iki farklı devir elde edilmesini sağlar."
+    },
+    {
+      "prompt": "Tek sargılı Dahlender sarımda faz bobinleri düşük devirde ____, yüksek devirde paralel-yıldız bağlanır.",
+      "answer": "seri-üçgen",
+      "acceptableAnswers": ["seri-üçgen", "seri üçgen", "Seri-üçgen", "Seri üçgen"],
+      "explanation": "Dahlender motoru düşük devirde (fazla kutup) seri-üçgen (Δ), yüksek devirde (az kutup) paralel-yıldız (YY) çalışır."
+    },
+    {
+      "prompt": "X = 24, 2p = 4, m = 3 ve q = 1 olarak verilen kısa adımlı stator sarımında oyuk adımı Yx = ____ olur.",
+      "answer": "5",
+      "acceptableAnswers": ["5", "5 (1-6)", "1-6"],
+      "explanation": "Yx = (X / 2p) − q = (24 / 4) − 1 = 6 − 1 = 5 (yani 1–6 olukları arası) olarak hesaplanır."
+    },
+    {
+      "prompt": "2/4 kutuplu Dahlender motorunda 2 kutuplu (yüksek devir) çalışma için L1, L2, L3 fazları U2, V2, W2 uçlarına bağlanırken U4, V4, W4 uçları ____ edilir.",
+      "answer": "kısa devre",
+      "acceptableAnswers": ["kısa devre", "köprü", "yıldız"],
+      "explanation": "U4, V4, W4 uçları kendi arasında kısa devre edilerek paralel-yıldız bağlantı yıldız noktası oluşturulur."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Yx = (X / 2p) − q",
+      "right": "Kısa adımlı stator oyuk adımı"
+    },
+    {
+      "left": "Kör oluk",
+      "right": "Aynı kutup alanında zıt manyetik alan oluşması"
+    },
+    {
+      "left": "Kademeli yarım kalıp",
+      "right": "İç içe farklı çap ve kademeli adımlı bobinler"
+    },
+    {
+      "left": "Dahlender düşük devir",
+      "right": "Seri-üçgen (Δ) bağlantı, U2-V2-W2 boşta"
+    },
+    {
+      "left": "Dahlender yüksek devir",
+      "right": "Paralel-yıldız (YY), U4-V4-W4 kısa devre"
+    },
+    {
+      "left": "ns = (120 · f) / 2p",
+      "right": "Asenkron motor senkron devir sayısı"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Kutup sayısını değiştirerek asenkron motorun devir sayısını değiştiren özel sarım uygulaması aşağıdakilerden hangisidir?",
+      "options": [
+        "Dahlender sarımı",
+        "Kısa adımlı sarım",
+        "Kademeli yarım kalıp sarım",
+        "Tam kalıp sarım"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dahlender sarımı, sargı bağlantı şeklini değiştirerek motorun kutup sayısını 2:1 oranında değiştirir ve iki farklı hız elde edilmesini sağlar."
+    },
+    {
+      "question": "Tek sargılı Dahlender motorunda yüksek devirde çalışmak için hangi bağlantı uygulanmalıdır?",
+      "options": [
+        "Paralel-üçgen",
+        "Paralel-yıldız",
+        "Seri-yıldız",
+        "Seri-üçgen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dahlender motorunda düşük devir için seri-üçgen, yüksek devir için paralel-yıldız (YY) bağlantı yapılır."
+    },
+    {
+      "question": "Asenkron motorların devir sayıları aşağıdaki hangi iki büyüklüğün değiştirilmesine bağlıdır?",
+      "options": [
+        "Akım ve gerilim",
+        "Frekans ve kutup sayısı",
+        "İletken çapı ve direnci",
+        "Oluk sayısı ve gerilim"
+      ],
+      "correctIndex": 1,
+      "explanation": "ns = (120 · f) / 2p formülü gereği devir sayısı frekansla doğru, kutup sayısıyla ters orantılı olarak değişir."
+    },
+    {
+      "question": "Asenkron motorda oluk başına düşen elektriksel açı (α) değerini bulmak için hangi iki değerin bilinmesi gereklidir?",
+      "options": [
+        "Akım ve gerilim",
+        "Frekans ve kutup sayısı",
+        "Oluk sayısı ve kutup sayısı",
+        "İletken çapı ve sipir sayısı"
+      ],
+      "correctIndex": 2,
+      "explanation": "α = (360 · p) / X bağıntısında yalnızca kutup çifti sayısı (p) ve stator oluk sayısı (X) yer alır."
+    },
+    {
+      "question": "X = 24, 2p = 4, m = 3 ve q = 1 değerleri verilen kısa adımlı bir motorda oyuk adımı (Yx), renk sayısı (C) ve oluk başına açı (α) kaçtır?",
+      "options": [
+        "Yx = 6, C = 2, α = 30°",
+        "Yx = 5, C = 2, α = 30°",
+        "Yx = 5, C = 4, α = 15°",
+        "Yx = 4, C = 2, α = 60°"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kısa adımlı sarımda Yx = (24/4) − 1 = 5 (1–6), C = 24 / (4·3) = 2 ve α = (360·2) / 24 = 30° olur."
+    },
+    {
+      "question": "50 Hz şebekede çalışan 2/4 kutuplu bir Dahlender motorun düşük ve yüksek kademelerdeki senkron devir sayıları sırasıyla kaçtır?",
+      "options": [
+        "750 d/dk ve 1500 d/dk",
+        "1000 d/dk ve 2000 d/dk",
+        "1500 d/dk ve 3000 d/dk",
+        "1500 d/dk ve 4500 d/dk"
+      ],
+      "correctIndex": 2,
+      "explanation": "4 kutupta ns = (120·50)/4 = 1500 d/dk; 2 kutupta ns = (120·50)/2 = 3000 d/dk olur."
+    },
+    {
+      "question": "Kademeli yarım kalıp stator sarım şemasında uzun ve kısa sargı kenarlarının üst bağlantıları nasıl çizilir?",
+      "options": [
+        "En uzak kenarlardan başlayarak içe doğru paralel birleştirilir",
+        "Birbirine en yakın uzun ve kısa kenarlardan başlayarak kademeli biçimde dışa doğru birleştirilir",
+        "Tüm bobinler eşit adım (1–7, 2–8) olacak şekilde birleştirilir",
+        "Sadece tek fazın kenarları birleştirilip diğer fazlar boşta bırakılır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kademeli yarım kalıpta iç içe sargılar kullanıldığı için üst bağlantılar birbirine en yakın kenarlardan (iç bobinden) başlayarak kademeli biçimde dışa doğru çizilir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Kısa adımlı tam kalıp sarım şeması çizim basamaklarını doğru sıraya diziniz:",
+      "items": [
+        "Yx = (X/2p) − q, C = X/(2p·m) ve α = (360·p)/X değerlerini hesaplamak",
+        "X adet stator oluğu dairesini çizip ortadan ikiye bölmek ve C değerine göre renklendirmek",
+        "Her oluk için bir uzun bir kısa kenar çizip giriş-çıkış uçlarını numaralandırmak",
+        "Üst kenarları Yx = (X/2p) − q adımına uygun olarak alt kenarlarla birleştirip bobin gruplarını kurmak",
+        "Akım yönlerine göre faz giriş-çıkışlarını bağlayıp kutupları ve oluşan kör noktaları göstermek"
+      ],
+      "explanation": "Önce kısa adım dâhil tüm parametreler hesaplanır, iki tabakalı oluklar ve kenarlar çizilir, kısa adımlı üst bağlantılar yapılır ve son olarak akım yönleriyle kutuplar ile kör oluklar işaretlenir."
+    },
+    {
+      "prompt": "2/4 kutuplu el tipi Dahlender sarımını düşük devirden yüksek devre geçirme işlemlerini doğru sıraya diziniz:",
+      "items": [
+        "4 kutuplu (düşük devir) çalışmada U4, V4, W4 uçlarına gelen L1, L2, L3 şebeke enerjisini kesmek",
+        "Motorun tamamen durmasını beklemek ve klemens/kumanda devresinde enerjisizliği doğrulamak",
+        "Düşük devirde besleme yapılan U4, V4, W4 uçlarını kendi aralarında kısa devre (köprü) etmek",
+        "Düşük devirde boşta bırakılmış olan U2, V2, W2 uçlarına L1, L2, L3 şebeke fazlarını bağlamak",
+        "Enerji vererek motorun 2 kutuplu paralel-yıldız bağlantıda yüksek devirde çalıştığını kontrol etmek"
+      ],
+      "explanation": "Dahlender hız geçişinde enerji kesilmeden bağlantı değiştirilemez; yüksek devirde U4–V4–W4 kısa devre edilip enerji U2–V2–W2'ye verilir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Yüksek Devirde Çalışmayan Dahlender Motoru",
+      "scenario": "Bir atölyede 24 oluklu, 2/4 kutuplu el tipi Dahlender motorunun bağlantıları test edilmektedir. Öğrenciler önce U4, V4, W4 uçlarına L1, L2, L3 fazlarını bağlayıp U2, V2, W2 uçlarını boşta bıraktığında motor 1500 d/dk civarında sorunsuz çalışır. Ardından yüksek devir (3000 d/dk) testi için enerjiyi kesip L1, L2, L3 kablolarını U2, V2, W2 uçlarına taşırlar; ancak U4, V4, W4 uçlarını boşta bırakıp enerji verdiklerinde motorun hiç akım çekmediğini ve dönmediğini görürler.",
+      "question": "Motorun 2 kutuplu yüksek devir testinde hiç akım çekmemesinin ve dönmemesinin nedeni nedir?",
+      "options": [
+        "Motorun 2 kutuplu bağlantısı için L1, L2, L3 fazlarının yine U4, V4, W4'e bağlanması gerekirdi",
+        "Paralel-yıldız bağlantının tamamlanması için U4, V4, W4 uçlarının kendi arasında kısa devre edilmesi unutulmuştur",
+        "24 oluklu bir motorda Dahlender sarımı yalnızca 4 kutupta çalışabilir",
+        "Yüksek devirde şebeke frekansının 100 Hz'e çıkarılması gerekirdi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yüksek devirde (2 kutup) Dahlender motoru paralel-yıldız (YY) çalışır. L1, L2, L3 fazları U2, V2, W2 uçlarına verilirken yıldız noktasını oluşturmak için U4, V4, W4 uçları mutlaka kısa devre edilmelidir; açık bırakılırsa devre tamamlanmaz."
+    },
+    {
+      "title": "El Tipi Sarımda Kısa Adım Denemesi",
+      "scenario": "Maliyeti ve bakır sarfiyatını azaltmak isteyen bir stajyer, 24 oluklu 4 kutuplu bir asenkron motorun sargısını yenilerken el tipi sarım şemasında q = 1 kısa adım uygulayarak tüm bobinleri sabit 5 adımlı (1–6) sarmayı planlar. Usta, planı incelediğinde bu kombinasyonun uygun olmadığını belirtir.",
+      "question": "Ustanın stajyerin planına itiraz etmesinin teknik gerekçesi nedir?",
+      "options": [
+        "24 oluklu motorda q = 1 kısaltması matematiksel olarak yapılamaz",
+        "Kısa adımlı sargılar yalnızca yarım kalıp ve tam kalıp sarımlarda kullanılır; el tipi sarım yerleştirmelerinde kullanılmaz",
+        "Kısa adımlı sarım bakır tüketimini azaltmaz, aksine iki katına çıkarır",
+        "Kısa adımlı sarımda üç fazlı motor tek fazlıya dönüşür"
+      ],
+      "correctIndex": 1,
+      "explanation": "MEB sarım kurallarına göre kısa adımlı sargılar yarım kalıp ve tam kalıp sarımlarda uygulanır; el tipi sarım kademeli ve katlı yapısı gereği kısa adımlı sabit kalıpla uygulanmaz."
+    }
+  ]
+}

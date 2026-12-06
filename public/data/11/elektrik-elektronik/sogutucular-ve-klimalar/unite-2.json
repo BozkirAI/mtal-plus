@@ -1,0 +1,349 @@
+{
+  "id": "11-elektrik-elektronik-sogutucular-ve-klimalar-u2",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Soğutucular ve Klimalar",
+  "subjectSlug": "sogutucular-ve-klimalar",
+  "branches": [
+    "elektrikli-ev-aletleri"
+  ],
+  "unitNumber": 2,
+  "title": "Soğutucu Cihazlar",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Soğutucular Ve Klimalar 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/SOĞUTUCULAR VE KLİMALAR-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "86-135",
+    "chapter": "2. Öğrenme Birimi: Soğutucu Cihazlar"
+  },
+  "summaryCards": [
+    {
+      "heading": "Mekanik Soğutma Çevrimi ve Temel Elemanlar",
+      "coreIdea": "Buhar sıkıştırmalı soğutma çevrimi 4 ana elemandan oluşur: Kompresör (sıkıştırır), Kondenser (yoğuşturur), Kılcal Boru/Genleşme Valfi (basıncı düşürür) ve Evaporatör (buharlaştırıp ısı çeker).",
+      "detailedExplanation": "Buzdolabı, derin dondurucu ve su sebili gibi soğutucular, kapalı boru devresinde dolaşan soğutucu akışkanın (ör. R600a izobütan, R134a) hâl değişiminden yararlanarak iç ortamdaki ısıyı dış ortama taşır. Çevrim 4 aşamada gerçekleşir: 1) Kompresör, evaporatörden gelen düşük basınçlı soğuk gazı emip sıkıştırarak yüksek basınçlı ve yüksek sıcaklıklı gaz hâline getirir. 2) Kondenser (yoğuşturucu), sıcak gazın ısısını dış ortama atarak yüksek basınçlı sıvıya dönüştürür (bu yüzden buzdolabı arkası/yanı sıcaktır). 3) Kurutucu Filtre (Drayer) nem ve pisliği süzdükten sonra Kılcal Boru (kapiler) basıncı ve sıcaklığı hızla düşürür. 4) Evaporatör (buharlaştırıcı), düşük basınçta kaynayarak buharlaşan akışkan sayesinde dolap içindeki ısıyı emer ve soğutma yapar.",
+      "bulletPoints": [
+        "4 Ana Eleman: Kompresör -> Kondenser -> Kılcal Boru (Genleşme) -> Evaporatör.",
+        "Yüksek basınç tarafı: Kompresör basma hattı, Kondenser, Drayer filtre; Alçak basınç tarafı: Kılcal boru çıkışı, Evaporatör, Kompresör emiş hattı.",
+        "Drayer (filtre-kurutucu) sistemdeki nemi tutarak kılcal borunun buzlanıp tıkanmasını önler.",
+        "R600a (izobütan) soğutucu akışkanı yanıcı/patlayıcı özellikte olduğundan onarımda kaynak ve kıvılcıma karşı dikkatli olunmalıdır."
+      ],
+      "examTip": "Soğutma çevriminde ısının emildiği (soğutmanın gerçekleştiği) eleman Evaporatör, ısının dış ortama atıldığı eleman ise Kondenserdir!",
+      "commonMistakes": [
+        "Kondenser ile evaporatörün görevlerini karıştırmak.",
+        "Yanıcı R600a gazlı sistemde gazı tahliye etmeden ve vakumlamadan şaloma/kaynak yapmak."
+      ],
+      "realWorldExample": "Buzdolabının dondurucu bölmesindeki evaporatör soğutma yaparken, cihazın arkasındaki veya yan duvarındaki kondenser boruları el sürüldüğünde sıcak hissedilir.",
+      "textDiagram": "[Kompresör (Sıkıştırır)] ──► [Kondenser (Isı Atar/Sıvılaşır)] ──► [Drayer & Kılcal Boru (Basınç Düşer)] ──► [Evaporatör (Isı Çeker)] ──┐\n       ▲                                                                                                                              │\n       └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘"
+    },
+    {
+      "heading": "Buzdolabı Elektrik Devresi: PTC Röle, Termik, Termostat ve No-Frost",
+      "coreIdea": "Ev tipi buzdolabı kompresörleri PTC kalkış rölesi ve Klixon termikle sürülür; No-Frost modellerde ise evaporatör buzunu eriten defrost rezistansı, termik sigorta ve zamanlayıcı/kart bulunur.",
+      "detailedExplanation": "Buzdolabı kompresör motoru tek fazlı yardımcı sargılı (veya inverter BLDC) bir motordur. Klasik on-off kompresörde klemens üzerinde 3 uç bulunur: Ortak (C - Common), Ana Sargı (R - Run, düşük direnç) ve Yardımcı Sargı (S - Start, yüksek direnç). Kalkış sırasında C ucuna bağlı Klixon aşırı akım/sıcaklık termiği üzerinden akım geçer; R-S uçları arasına takılı PTC röle oda sıcaklığında düşük dirençli olduğu için yardımcı sargıya ilk kalkış akımını verir, 1–2 saniye içinde PTC ısınıp yüksek dirence geçerek yardımcı sargıyı devreden çıkarır. Statik buzdolaplarında karlanma manuel çözülürken, No-Frost buzdolaplarında gizli evaporatör fan yardımıyla soğuk hava üfler ve belirli saatlerde (defrost timer veya elektronik kart ile) Defrost Rezistansı devreye girip biriken buzu eritir.",
+      "bulletPoints": [
+        "Kompresör uç tespiti: En büyük direnç R + S uçları arasındadır; bunun karşısındaki uç Ortak (C) ucudur.",
+        "PTC röle sallandığında içinden kırık seramik/şakırtı sesi geliyorsa PTC diski parçalanmıştır (kompresör kalkamaz).",
+        "No-Frost buzdolabının üstü soğutmuyor ama altı/dondurucusu buz tutmuşsa defrost rezistansı, defrost termik sigortası/bimetal veya fan arızalıdır.",
+        "Kompresör durduktan sonra PTC'nin soğuması için fiş çekilip hemen geri takılmamalı, en az 5 dakika beklenmelidir."
+      ],
+      "examTip": "No-Frost buzdolabında dondurucu buzlanmış ama alt soğutucu bölme soğutmuyorsa, hava kanallarını tıkayan buz eritilemediği için Defrost Rezistansı, Defrost Termik Sigortası veya Evaporatör Fanı arızalıdır!",
+      "commonMistakes": [
+        "PTC röle sıcakken fişi çekip hemen tekrar takarak kompresörün kalkamayıp termik atmasına neden olmak.",
+        "Kompresör R-S-C uçlarını ölçmeden rastgele röle veya faz-nötr bağlamak."
+      ],
+      "realWorldExample": "Buzdolabı 5 saniyede bir 'tık' sesi çıkarıp kompresörü çalıştıramıyorsa ya PTC röle kırılmıştır ya da kompresör mekanik olarak sıkışmıştır.",
+      "textDiagram": "Kompresör: L ─► [Termostat] ─► [Klixon Termik (C)] ─┬─► [Ana Sargı (R)] ──────────► N\n                                                    └─► [PTC Röle] ─► [Yardımcı (S)] ──┘"
+    },
+    {
+      "heading": "Soğutucu Kurulumu, Vakumlama, Gaz Şarjı ve Arıza Tespiti",
+      "coreIdea": "Soğutma devresi onarımında kaçak testi, derin vakumlama (nem ve havayı alma) ve teraziyle gramajlı soğutucu akışkan şarjı uygulanır.",
+      "detailedExplanation": "Yeni soğutucu kurulumunda cihazın teraziye alınması, arka/yan kondenser hava boşluğunun bırakılması ve topraklı prize bağlanması gerekir. Soğutma devresine müdahale (kompresör veya filtre değişimi) yapıldığında: 1) Azot gazıyla basınçlı kaçak testi yapılır (asla oksijen kullanılmaz!). 2) Vakum pompası ve manifold saatiyle sistemdeki tüm hava ve nem vakumlanarak alınır (nem kalırsa kılcal boru donar ve kompresör yağı asitlenir). 3) Dijital hassas terazi kullanılarak cihaz etiketinde yazan tam gramajda (ör. 48 g R600a) soğutucu akışkan şarjı yapılır. Bakım ve arızalarda termostat, defrost sensörleri (NTC), kapı contası sızdırmazlığı ve kompresör akımı kontrol edilir.",
+      "bulletPoints": [
+        "Vakumlama yapılmadan soğutucu gaz şarjı yapılırsa sistemdeki nem kılcal boru çıkışında donarak tıkanma yapar.",
+        "R600a gibi yeni nesil gazlar çok az gramajla (30–70 g) çalıştığı için mutlaka dijital hassas teraziyle şarj edilmelidir.",
+        "Kaçak testinde kesinlikle oksijen veya basınçlı yanıcı gaz kullanılmaz, yalnızca kuru azot (N₂) kullanılır.",
+        "Kapı contası yırtık veya mıknatısı zayıfsa içeri sıcak nemli hava girer ve aşırı buzlanma/terleme oluşur."
+      ],
+      "examTip": "Soğutucu sistemlerde gaz şarjı öncesi mutlaka vakum pompasıyla vakum yapılmalıdır; çünkü içeride kalan hava basıncı yükseltir, nem ise kılcal boruda buzlanıp sistemi tıkar!",
+      "commonMistakes": [
+        "R600a gazını terazi kullanmadan tahmini basarak aşırı gaz vermek (kompresör donar ve aşırı akım çeker).",
+        "Soğutucu boru kaçak testinde azot yerine oksijen tüpü bağlamak (kompresör yağıyla temas edince patlama yapar!)."
+      ],
+      "realWorldExample": "Kompresörü değişen bir buzdolabında yeni drayer takılıp kaynak yapıldıktan sonra 20 dakika vakum çekilir ve etiketteki 52 g R600a teraziyle basılır.",
+      "textDiagram": "Onarım Sırası: [Kaynak & Yeni Drayer] ─► [Azot Kaçak Testi] ─► [Vakum Pompası] ─► [Teraziyle Gramajlı Gaz Şarjı]"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Evaporatör / Kondenser",
+      "definition": "Evaporatör: Soğutucu akışkanın buharlaşarak iç ortamdan ısı çektiği (soğutan) ünite; Kondenser: Gazın dışarı ısı atıp sıvılaştığı (ısınan) ünite."
+    },
+    {
+      "term": "Kılcal Boru (Kapiler)",
+      "definition": "Yüksek basınçlı sıvı soğutucu akışkanın basıncını düşürerek evaporatöre püskürten çok ince çaplı bakır boru."
+    },
+    {
+      "term": "PTC Röle ve Klixon Termik",
+      "definition": "PTC röle kompresörün ilk kalkışında yardımcı sargıyı devreye alır; Klixon termik ise aşırı akım ve sıcaklıkta kompresörü korur."
+    },
+    {
+      "term": "Defrost Sistemi (No-Frost)",
+      "definition": "Evaporatörde biriken kar ve buzu belirli aralıklarla rezistans yardımıyla eritip tahliye eden otomatik buz çözme sistemi."
+    },
+    {
+      "term": "Vakumlama",
+      "definition": "Gaz şarjı öncesinde soğutma boru devresindeki hava ve nemin vakum pompasıyla tamamen çekilmesi işlemi."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Buhar sıkıştırmalı soğutma çevriminin 4 ana elemanı sırasıyla nelerdir?",
+      "back": "1) Kompresör, 2) Kondenser, 3) Kılcal Boru (Genleşme Valfi), 4) Evaporatör."
+    },
+    {
+      "front": "Buzdolabı kompresörünün R, S, C uçları ohmmetre ile nasıl bulunur?",
+      "back": "En büyük direncin ölçüldüğü iki ucun karşısındaki uç Ortak (C); C'ye göre düşük dirençli uç Ana (R), yüksek dirençli uç Yardımcı (S) sargıdır."
+    },
+    {
+      "front": "No-Frost buzdolabında dondurucu bölme buz tutmuş ancak alt soğutucu bölme hiç soğutmuyorsa ilk nereden şüphelenilir?",
+      "back": "Defrost rezistansı, defrost termik sigortası/bimetal veya evaporatör hava sirkülasyon fanı arızasından (buz hava kanalını tıkamıştır)."
+    },
+    {
+      "front": "Soğutma sistemine gaz basmadan önce neden mutlaka vakumlama yapılır?",
+      "back": "Sistemdeki havayı ve özellikle kılcal boruyu tıkayıp yağa zarar veren nemi tamamen çıkarmak için."
+    },
+    {
+      "front": "Soğutma devresi kaçak testinde hangi gaz kullanılır ve hangi gaz kesinlikle kullanılmaz?",
+      "back": "Kuru Azot (N₂) kullanılır; oksijen veya basınçlı hava kesinlikle kullanılmaz (patlama/nem riski)."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Soğutma çevriminde dolap içinden ısıyı emip soğutma yapan eleman Kondenserdir.",
+      "isTrue": false,
+      "explanation": "İçeriden ısıyı emip soğutan eleman Evaporatördür; Kondenser ısıyı dışarı atar."
+    },
+    {
+      "statement": "Buzdolabı fişi çekildikten hemen sonra 1–2 saniye içinde tekrar takılırsa sıcak kalan PTC röle yüzünden kompresör kalkış yapamayabilir.",
+      "isTrue": true,
+      "explanation": "PTC'nin soğuyup düşük dirence dönmesi ve basınçların eşitlenmesi için yaklaşık 5 dakika beklenmelidir."
+    },
+    {
+      "statement": "No-Frost buzdolaplarında evaporatör üzerindeki buzları eriten sisteme defrost sistemi denir.",
+      "isTrue": true,
+      "explanation": "Defrost rezistansı, defrost termiği ve kart/timer buzu periyodik olarak eritir."
+    },
+    {
+      "statement": "Soğutucu gaz kaçağı testinde sisteme oksijen gazı basmak en güvenli test yöntemidir.",
+      "isTrue": false,
+      "explanation": "Oksijen kompresör yağıyla birleştiğinde şiddetli patlamaya yol açar; yalnızca kuru azot kullanılır."
+    },
+    {
+      "statement": "R600a (izobütan) soğutucu akışkanı yanıcı özellikte olduğu için onarım ve kaynak sırasında özel güvenlik önlemi gerektirir.",
+      "isTrue": true,
+      "explanation": "R600a yanıcıdır; kaynak öncesi sistem boşaltılıp azotla süpürülmelidir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Soğutma çevriminde akışkanın buharlaşarak dolap içindeki ısıyı emdiği elemana ____ denir.",
+      "answer": "evaporatör",
+      "acceptableAnswers": [
+        "evaporatör",
+        "Evaporatör",
+        "buharlaştırıcı"
+      ],
+      "hint": "Buzluk içindeki soğutucu serpantin.",
+      "explanation": "Evaporatör soğutmanın gerçekleştiği ısı değiştiricisidir."
+    },
+    {
+      "prompt": "Soğutma devresindeki nemi ve partikülleri tutarak kılcal borunun tıkanmasını önleyen parçaya ____ (filtre-kurutucu) denir.",
+      "answer": "drayer",
+      "acceptableAnswers": [
+        "drayer",
+        "Drayer",
+        "filtre"
+      ],
+      "hint": "Kondenser çıkışındaki bakır tüp filtre.",
+      "explanation": "Drayer içindeki silikajel nemi emer."
+    },
+    {
+      "prompt": "No-Frost buzdolaplarında evaporatör üzerindeki buzlanmayı otomatik eriten işleme ____ denir.",
+      "answer": "defrost",
+      "acceptableAnswers": [
+        "defrost",
+        "Defrost",
+        "buz çözme"
+      ],
+      "hint": "Rezistanslı buz eritme çevrimi.",
+      "explanation": "Defrost hava kanallarının açık kalmasını sağlar."
+    },
+    {
+      "prompt": "Kompresörün ilk kalkışında yardımcı sargıyı devreye alıp ısınınca devreden çıkaran elemana ____ röle denir.",
+      "answer": "PTC",
+      "acceptableAnswers": [
+        "PTC",
+        "ptc"
+      ],
+      "hint": "Sıcaklıkla direnci artan seramik diskli röle.",
+      "explanation": "PTC röle sessiz ve mekanik kontaksız kalkış sağlar."
+    },
+    {
+      "prompt": "Gaz şarjı öncesinde boru devresindeki hava ve nemi çekmek için ____ pompası kullanılır.",
+      "answer": "vakum",
+      "acceptableAnswers": [
+        "vakum",
+        "Vakum"
+      ],
+      "hint": "Negatif basınç oluşturan pompa.",
+      "explanation": "Vakumlama olmadan yapılan gaz şarjı verimsiz ve arızalı olur."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Kompresör",
+      "right": "Soğutucu gazı sıkıştırıp basıncını yükseltir",
+      "hint": "Sistemin kalbi"
+    },
+    {
+      "left": "Kondenser",
+      "right": "Sıcak gazın ısısını dış ortama atıp sıvılaştırır",
+      "hint": "Buzdolabı arkası/yanı"
+    },
+    {
+      "left": "Kılcal Boru",
+      "right": "Yüksek basınçlı sıvının basıncını düşürür",
+      "hint": "İnce bakır boru"
+    },
+    {
+      "left": "Evaporatör",
+      "right": "İç ortamdaki ısıyı emerek soğutma yapar",
+      "hint": "Buzluk serpantini"
+    },
+    {
+      "left": "PTC Röle",
+      "right": "Yardımcı sargıyı kalkışta devreye alır",
+      "hint": "Kompresör klemensi üzerinde"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Buhar sıkıştırmalı soğutma çevriminde yüksek basınçlı sıvı soğutucu akışkanın basıncını düşürerek evaporatöre gönderen eleman hangisidir?",
+      "options": [
+        "Kompresör",
+        "Kondenser",
+        "Kılcal boru (kapiler / genleşme valfi)",
+        "Klixon termik"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kılcal boru dar kesitiyle basıncı düşürerek akışkanın evaporatörde kolayca buharlaşmasını sağlar."
+    },
+    {
+      "question": "Bir No-Frost buzdolabında kompresör çalışıyor, dondurucu bölme buzla kaplanmış ancak alt soğutucu bölme ısınıyorsa en olası arıza nedir?",
+      "options": [
+        "Kapı lambası patlamıştır",
+        "Defrost rezistansı, defrost termik sigortası veya evaporatör fanı arızalandığı için buz eritilememiştir",
+        "Kondenser çok büyüktür",
+        "Fiş ters takılmıştır"
+      ],
+      "correctIndex": 1,
+      "explanation": "Buz eritilemeyince hava kanalları donar ve soğuk hava alt bölmeye inemez."
+    },
+    {
+      "question": "Buzdolabı kompresörü fişe takıldığında 'vın' sesi çıkarıp 3–4 saniye sonra 'tık' diye duruyor ve 1 dakika sonra tekrar aynı şeyi yapıyorsa en olası iki sebep nedir?",
+      "options": [
+        "Lamba patlaktır veya kapı contası temizdir",
+        "PTC kalkış rölesi arızalıdır (kırılmıştır) veya kompresör mekanik olarak sıkışmıştır",
+        "Evaporatör fanı hızlı dönüyordur",
+        "Drayer yenidir"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kalkış yapamayan kompresör yüksek kilitli rotor akımı çektiği için Klixon termik birkaç saniyede 'tık' sesiyle atar."
+    },
+    {
+      "question": "Soğutucu onarımında kaynak ve drayer değişimi bittikten sonra sisteme gaz basılmadan önce neden vakum pompası bağlanır?",
+      "options": [
+        "Boru içindeki oksijeni artırmak için",
+        "Sistem içindeki hava ve nemi tamamen boşaltarak donma ve asitlenmeyi önlemek için",
+        "Kompresörü yağlamak için",
+        "Kılcal boruyu genişletmek için"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nem kılcal boru çıkışında donarak gaz akışını tıkar; vakumlama şarttır."
+    },
+    {
+      "question": "R600a (izobütan) soğutucu akışkanı kullanan bir buzdolabına gaz şarjı yapılırken doğru yöntem hangisidir?",
+      "options": [
+        "Göz kararı tüpten gaz basmak",
+        "Vakum sonrası dijital hassas teraziyle etiket değerindeki tam gramajda şarj etmek",
+        "Basınçlı hava basmak",
+        "Su eklemek"
+      ],
+      "correctIndex": 1,
+      "explanation": "R600a düşük gramajlıdır; birkaç gram fazla veya eksik basmak soğutma verimini bozar."
+    },
+    {
+      "question": "Kompresör klemensinde ölçülen C-R arası 10 Ω, C-S arası 24 Ω ve R-S arası 34 Ω ise ortak uç ve yardımcı sargı ucu hangileridir?",
+      "options": [
+        "Ortak: R, Yardımcı: C",
+        "Ortak: C, Yardımcı: S",
+        "Ortak: S, Yardımcı: R",
+        "Kompresör yanıktır"
+      ],
+      "correctIndex": 1,
+      "explanation": "10 + 24 = 34 Ω -> En büyük direnç R-S arasındadır, dolayısıyla ortak uç C, büyük dirençli uç S (yardımcı sargı)dır."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Soğutucu akışkanın mekanik soğutma çevrimindeki dolaşım sırasını diziniz.",
+      "items": [
+        "Kompresörün alçak basınçlı gazı emip yüksek basınç ve sıcaklıkta basması",
+        "Kondenserin sıcak gazın ısısını dış ortama atarak sıvıya yoğunlaştırması",
+        "Drayer ve kılcal borunun yüksek basınçlı sıvının basıncını düşürmesi",
+        "Evaporatörün soğuk sıvıyı buharlaştırarak dolap içinden ısı çekmesi"
+      ],
+      "explanation": "Kompresör -> Kondenser -> Kılcal Boru -> Evaporatör."
+    },
+    {
+      "prompt": "Kompresörü değişen bir buzdolabında gaz şarjına kadar yapılacak işlemleri sıraya koyunuz.",
+      "items": [
+        "Eski gazı güvenli tahliye edip yeni kompresör ve yeni drayer filtreyi kaynatmak",
+        "Kuru azot gazıyla sisteme basınç verip köpükle kaynak/kaçak testi yapmak",
+        "Azotu boşaltıp manifold üzerinden vakum pompasıyla derin vakum çekmek",
+        "Dijital terazi kullanarak etiket gramajına göre soğutucu akışkan şarjı yapmak"
+      ],
+      "explanation": "Kaynak/Drayer -> Azot kaçak testi -> Vakum -> Teraziyle gaz şarjı."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Üstü Buzlu Altı Sıcak No-Frost Buzdolabı",
+      "scenario": "Bir müşteri No-Frost buzdolabının dondurucu bölümünün çalıştığını ancak alt sebzelik ve kahvaltılık bölümünün oda sıcaklığında kaldığını söylüyor. Servis teknisyeni dondurucu arka panelini söktüğünde evaporatör serpantinlerinin tamamen kalın bir buz kütlesiyle kaplandığını görüyor.",
+      "question": "Teknisyen öncelikle hangi elektrikli parçaları ölçmelidir?",
+      "options": [
+        "Kapı ampulünü",
+        "Defrost rezistansını, seri bağlı defrost termik sigortasını/bimetalini ve evaporatör fan motorunu",
+        "Kondenser borularını",
+        "Kablo fişini"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kalın buz kütlesi defrost sisteminin buzları eritemediğini gösterir; rezistans ve termik sigorta ölçülmelidir."
+    },
+    {
+      "title": "Sürekli 'Tık' Sesi Çıkarıp Kalkamayan Kompresör",
+      "scenario": "Müşteri buzdolabının hiç soğutmadığını ve arkasından her dakika başında bir 'vın' sesi gelip 3 saniye sonra 'tık' diye kesildiğini belirtiyor. Teknisyen PTC röleyi söküp salladığında içinden kırık parça sesleri geliyor.",
+      "question": "Bu arızanın sebebi ve çözümü nedir?",
+      "options": [
+        "PTC kalkış rölesi içindeki seramik disk parçalandığı için yardımcı sargı devreye girememekte ve Klixon termik atmaktadır; PTC röle yenisiyle değiştirilmelidir",
+        "Evaporatör delinmiştir",
+        "Kapı contası yırtıktır",
+        "Defrost timer bozuktur"
+      ],
+      "correctIndex": 0,
+      "explanation": "PTC kırıldığında kompresör yardımcı sargıyı alamaz, kilitli kalıp aşırı akım çeker ve Klixon termik devreyi açar."
+    }
+  ]
+}

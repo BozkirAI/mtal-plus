@@ -1,0 +1,381 @@
+{
+  "id": "11-elektrik-elektronik-otomasyon-atolyesi-u7",
+  "grade": 11,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Otomasyon Atölyesi",
+  "subjectSlug": "otomasyon-atolyesi",
+  "unitNumber": 7,
+  "title": "Servo Motorun PLC ile Kontrolü",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Otomasyon Atölyesi 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/OTOMASYON ATÖLYESİ-11 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "251-272",
+    "chapter": "7. Öğrenme Birimi: Servo Motorun PLC ile Kontrolü"
+  },
+  "summaryCards": [
+    {
+      "heading": "Servo Sistemlerin Özellikleri, Kapalı Çevrim Yapısı ve Motor Bileşenleri",
+      "coreIdea": "Servo, enkoder geri beslemesiyle konum/hız/tork hatasını anlık algılayıp düzelten kapalı çevrim kontrol sistemidir; sabit mıknatıslı senkron servo motorlar nominal hıza kadar sabit ve yüksek tork verir.",
+      "detailedExplanation": "Servo, hedeflenen konum, hız veya tork ile gerçekleşen değer arasındaki hatayı geri besleme elemanı yardımıyla sürekli algılayıp düzelten **kapalı çevrim (closed-loop)** hareket kontrol sistemidir. Sistem temel olarak servo motor, geri besleme ünitesi (enkoder) ve servo sürücüden oluşur. Pozisyonlama performansı yüksek olduğu için endüstride çoğunlukla **rotoru sabit mıknatıslı senkron (AC servo) motorlar** tercih edilir (rotor devri stator döner alan devrine eşittir). Servo motorların step motorlara göre üstünlükleri şunlardır: Farklı hızlarda son derece kararlı çalışır, küçük gövde boyutuna rağmen yüksek moment üretir ve step motordan farklı olarak **nominal hıza kadar (ör. 3000 dev/dk) torku neredeyse sabit kalır** (anlık çalışma bölgesinde sürekli torkun ~3 katına, ör. 1,27 Nm sürekli / 3,81–4,2 Nm anlık torka çıkabilir; hız sınırının aşılmasıyla tork hızla düşer). Yükün dikey eksende (asansör, robot kolu) elektrik kesildiğinde yer çekimiyle düşmemesi için **frenli servo motorlar** kullanılır (24 VDC fren bobini enerjilendiğinde fren açılır, enerji kesildiğinde mekanik yayla kilitlenir). Yüksek tork ve hız uyumu için gerektiğinde mil çıkışına mekanik **redüktör** bağlanır. Geri besleme elemanı olarak motor arkasına bağlı optik veya manyetik **enkoder** (16–22 bit çözünürlük; ör. 16 bit = 65.536 pals/tur) bulunur: **Mutlak (absolute)** enkoderli servo sürücülerde pil bulunduğu için elektrik kesilse bile konum silinmez; **artımsal (incremental)** enkoderlerde ise enerji gidince konum sıfırlanır ve açılışta Home sensörüyle referans alınır.",
+      "bulletPoints": [
+        "Servo kapalı çevrim (feedback) sistemidir: PLC → Sürücü → Motor → Enkoder geri beslemesi → Sürücü hata düzeltme.",
+        "Tork–hız eğrisi: Nominal hıza kadar tork neredeyse sabit kalır; anlık aşırı yük torku sürekli torkun ~3 katına çıkabilir.",
+        "Frenli servo motorlarda 24 VDC fren bobini enerjilenince fren açılır, enerji kesilince dikey yükü güvenle kilitler.",
+        "Enkoder çözünürlüğü 16–22 bit aralığındadır (16 bit = `2¹⁶ = 65.536 pals/tur`).",
+        "Mutlak enkoderli servo sürücüde pil sayesinde elektrik kesilse de konum korunur; artımsal enkoderde açılışta Home gerekir."
+      ],
+      "examTip": "Servo motorun **kapalı çevrim** (enkoder geri beslemeli) olduğunu, nominal hıza kadar torkunun sabit kaldığını, fren bobininin enerjilenince açıldığını ve 16-bit enkoderin tam `65.536 pals/tur` ürettiğini kesin bil!",
+      "commonMistakes": [
+        "Frenli servo motorda fren bobinine enerji verilince frenin kilitlendiğini sanmak (fail-safe güvenlik gereği bobin enerjilenince fren açılır, elektrik kesilince mekanik yayla kilitler).",
+        "Step motor ile servo motor tork eğrisini karıştırmak (step hız arttıkça tork kaybeder; servo nominal hıza kadar sabit tork korur)."
+      ],
+      "realWorldExample": "Bir endüstriyel robot kolunun Z (dikey) ekseninde 400 W, 1,27 Nm, 3000 dev/dk frenli ve pilli mutlak enkoderli AC servo motor kullanılır; böylece elektrik kesildiğinde kol aşağı düşmez ve enerji geldiğinde Home aramadan kaldığı milimetreden devam eder.",
+      "textDiagram": "KAPALI ÇEVRİM SERVO KONTROL SİSTEMİ BLOK ŞEMASI\n  +-------+   Komut (PTO/   +--------------+   U,V,W (Sinüs   +-------------+   Mekanik\n  |  PLC  |---Pals/Yön)---->| SERVO SÜRÜCÜ |---PWM Akımı)---->| SERVO MOTOR |===> Yük\n  +-------+                 | (DSP + IGBT) |                  +------+------+\n                            +------^-------+                         |\n                                   |         Geri Besleme (X5)       |\n                                   +--------[ 16-22 Bit Enkoder ]<---+"
+    },
+    {
+      "heading": "Servo Motor Sürücüsü İç Yapısı, Çalışma Modları ve Güç/Kontrol Bağlantıları",
+      "coreIdea": "Servo sürücüler güç (doğrultucu, filtre, IGBT) ve kontrol (DSP + FPGA) katlarından oluşur; motoru Pozisyon, Hız, Tork ve Karma olmak üzere dört modda çalıştırır ve ayrı güç/enkoder soketleriyle bağlanır.",
+      "detailedExplanation": "Servo motor sürücüsü, iç yapısında **güç devresi** (besleme doğrultma diyotları, DC bara filtre kondansatörleri ve IGBT invertör transistörleri) ile **kontrol devresinden** (Dijital Sinyal İşlemci — DSP ve programlanabilir kapı dizisi — FPGA) oluşur. Servo motor gövdesinde iki ayrı soket/kablo yer alır: kalın pinli **güç kablosu** (`U`, `V`, `W`, `PE` — sürücü motor çıkışına) ve ince pinli **enkoder kablosu** (sürücü `X5` enkoder girişine; frenli motorda ayrıca 24 VDC fren kablosu). Şebeke beslemesi (`200–240 VAC` tek faz örneğinde `2×10 A` sigorta, gürültü filtresi ve kontaktör üzerinden) sürücü kontrol beslemesine (`L1C`, `L2C`) ve güç beslemesine (`L1`, `L2`) bağlanır; yüksek ataletli duruşlarda rejeneratif enerjiyi yakmak için `RB1 / RB−` uçlarına harici **frenleme direnci** bağlanabilir. Harici butonlar veya PLC sinyalleri ise çok pinli kontrol konnektörüne (`X4` / CN1) takılan **konnektör–klemens çevirici** üzerinden (`PUL+`, `PUL−`, `DIR+`, `DIR−`, `DIN3` Servo Aktif, `COM1`, `VEE`) bağlanır. Servo sürücüler motoru **dört farklı çalışma modunda** sürebilir: (1) **Pozisyon Modu** (varsayılan mod; girilen konum referansına gider), (2) **Hız Modu** (girilen devir referansını sabit tutar), (3) **Tork Modu** (girilen moment sınırında kuvvet uygular — sarma/sıkma makineleri) ve (4) **Karma Modlar** (çalışma sırasında modlar arası anlık geçiş). Bu modlara komut üç farklı arayüzden verilebilir: Analog girişler (`−10 V .. 0 .. +10 V`), Yüksek hızlı `Pulse / Dir` (1–100+ kHz) girişleri ve Endüstriyel haberleşme portları (Modbus, CANopen, Profinet, EtherCAT).",
+      "bulletPoints": [
+        "Servo motor bağlantıları: Kalın pinli güç soketi (`U, V, W, PE`) ve ince pinli enkoder soketi (`X5`).",
+        "Servo sürücü dört çalışma modu: **Pozisyon** (varsayılan), **Hız**, **Tork** ve **Karma** modlar.",
+        "Üç komut arayüzü: Analog (`−10..+10 V`), `Pulse / Dir` (pals/yön, 1–100 kHz) ve Haberleşme (Modbus, CANopen, Profinet, EtherCAT).",
+        "Sürücü bağlantıları: Besleme (`L1C/L2C` kontrol, `L1/L2` güç), Motor (`U/V/W/PE`), Enkoder (`X5`), Harici fren direnci (`RB1/RB−`) ve PLC (`X4` klemens çevirici).",
+        "Kontrol paneli tuşları: `MODE` (menü/hane geçişi), Yukarı/Aşağı (değer artırma/azaltma) ve `SET` (seçim ve değişiklik onaylama)."
+      ],
+      "examTip": "Servo sürücünün dört çalışma modunu (Pozisyon, Hız, Tork, Karma), üç komut arayüzünü (Analog, Pulse/Dir, Haberleşme), iki temel motor soketini (Güç + Enkoder) ve harici frenleme direnci bağlantısını mutlaka bil.",
+      "commonMistakes": [
+        "Servo motorun U–V–W güç uçlarını standart asenkron motor gibi sırasına bakmadan bağlamak (AC senkron servo motorda faz sırası enkoder fazıyla eşleşmelidir; yanlış faz sırası motorun kontrolsüz fırlamasına veya hemen alarm vermesine neden olur).",
+        "Sürücü kontrol beslemesi (`L1C/L2C`) ile güç beslemesini (`L1/L2`) veya `PE` topraklamasını eksik bağlamak."
+      ],
+      "realWorldExample": "Bir sarma makinesinde rulo gerginliğini sabit tutmak için servo sürücü Tork Modu'nda çalıştırılırken, aynı hattaki uçan testere ekseni hassas boy kesimi için Pozisyon Modu'nda PLC'den `Pulse/Dir` sinyaliyle sürülür."
+    },
+    {
+      "heading": "Servo Sürücü Parametreleri (bA00–bA04) ve Elektronik Dişli (Tur/Pals) Hesabı",
+      "coreIdea": "16-bit enkoder 1 turda 65.536 pals üretir; PLC'nin gönderdiği makul darbe sayısıyla (ör. 2.000 veya 10.000 pals/tur) tam 1 tur elde etmek için sürücüde Elektronik Dişli Çarpanı (`bA03`) ve Böleni (`bA04`) hesaplanır.",
+      "detailedExplanation": "Servo sürücülerde hızlı devreye alma için kolay kullanım parametreleri (`bA00–bA04`) kullanılır: **`bA00` (Parametre Kayıt)**: `10` = fabrika değerlerine döndür, `1` = kaydet, **`2` = parametreleri kaydet ve sürücüyü yeniden başlat** (yeni ayarlar kaydedilip yeniden başlatılmadan aktif olmaz!), `3` = yeniden başlat. **`bA01` (Motor Tipi / ID)**: Kullanılan motorun üretici ID kodu girilir (kitaptaki 400 W servo motor için `bA01 = 4,0`). **`bA02` (Komut Tipi)**: `0` = CW/CCW pulse train, **`1` = P/D (Pals/Yön — PLC PTO için standart)**, `2` = A/B faz, `6/7` = Analog hız, `8` = Haberleşme, `9` = Pozisyon tablosu. **`bA03` (Elektronik Dişli Çarpanı)** ve **`bA04` (Elektronik Dişli Böleni)**: 16-bit enkoderli bir servo motor 1 tam turda tam **`65.536` (`2¹⁶`)** pals üretir; PLC çıkışının her tur için 65.536 pals üretmesi hızı aşırı sınırlayacağından, PLC'den gelen daha düşük pals sayısını enkoder çözünürlüğüne uyarlamak için **Elektronik Dişli Oranı** kullanılır: `Elektronik Dişli Oranı = bA03 / bA04 = Enkoder Değeri (65.536) / İstenen Tur-Pals`. Dolayısıyla `Tur/Pals = 65.536 / (bA03 / bA04)`. Kitaptaki üç somut hesap örneği: (1) **10.000 pals/tur** için: `65.536 / 10.000 = 6,5536 = 8.192 / 1.250` → `bA03 = 8.192`, `bA04 = 1.250`. (2) **2.000 pals/tur** için: `65.536 / 2.000 = 32,768 = 4.096 / 125` → `bA03 = 4.096`, `bA04 = 125`. (3) **200 pals/tur** (butonla elle test) için: `65.536 / 200 = 327,68 = 16.384 / 50` → `bA03 = 16.384`, `bA04 = 50`. (Parametre aralığı: `bA03` –32.767..+32.768, `bA04` 1..32.767; ekranda 9.999'a kadar onluk, sonrasında on altılık gösterilir).",
+      "bulletPoints": [
+        "Temel parametreler: `bA00 = 10` (fabrika ayarı), `bA01 = 4,0` (400 W motor ID), `bA02 = 1` (P/D pals-yön), `bA00 = 2` (kaydet ve yeniden başlat).",
+        "Elektronik Dişli Formülü: `bA03 / bA04 = 65.536 / (İstenen Pals/Tur)` (16-bit enkoder = `65.536 pals/tur`).",
+        "10.000 pals/tur için: `65.536 / 10.000 = 6,5536` → `bA03 = 8.192`, `bA04 = 1.250`.",
+        "2.000 pals/tur için: `65.536 / 2.000 = 32,768` → `bA03 = 4.096`, `bA04 = 125`.",
+        "200 pals/tur için: `65.536 / 200 = 327,68` → `bA03 = 16.384`, `bA04 = 50`."
+      ],
+      "examTip": "Elektronik dişli formülünü (`bA03 / bA04 = 65.536 / Tur-Pals`) ve üç kitap değerini (10.000 → `8192/1250`, 2.000 → `4096/125`, 200 → `16384/50`) ile `bA00=10` / `bA00=2` anlamlarını mutlaka ezberle!",
+      "commonMistakes": [
+        "`bA01..bA04` parametrelerini girdikten sonra `bA00 = 2` (kaydet ve yeniden başlat) işlemini yapmayı unutmak (sürücü eski ayarlarla çalışmaya devam eder).",
+        "Elektronik dişli oranında çarpan (`bA03`) ile böleni (`bA04`) ters yazmak (motor istenenden çok daha yavaş veya aşırı hızlı dönerek hatalı konumlanır)."
+      ],
+      "realWorldExample": "400 W servo motorun PLC'nin 100 kHz PTO çıkışıyla tam 3000 dev/dk (50 dev/sn) hıza ulaşabilmesi için `2.000 pals/tur` seçilir (`50 × 2000 = 100 kHz`): `bA03 = 4.096`, `bA04 = 125` girilip `bA00 = 2` ile kaydedilir.",
+      "codeExample": "// Servo Motor Elektronik Dişli (Tur/Pals) Hesabı ve Parametre Ayarları\n// 16-bit Enkoder Çözünürlüğü = 2^16 = 65.536 pals/tur\n// Formül: Elektronik Dişli Oranı = bA03 / bA04 = 65.536 / (İstenen Pals/Tur)\n//\n// bA00 = 10      -> Fabrika ayarlarına sıfırla\n// bA01 = 4,0     -> 400 W servo motor ID tanıtımı\n// bA02 = 1       -> P/D (Pals / Yön) komut modu (PLC PTO için)\n// bA03 = 4096    -> Elektronik dişli çarpanı (2.000 pals/tur için: 4096/125 = 32,768)\n// bA04 = 125     -> Elektronik dişli böleni  (65.536 / 32,768 = 2.000 pals/tur)\n// bA00 = 2       -> Tüm parametreleri EEPROM'a kaydet ve sürücüyü yeniden başlat"
+    },
+    {
+      "heading": "PLC ile Servo Motor Hareket Kontrolü: MC_Halt, MC_MoveAbsolute ve MC_MoveRelative",
+      "coreIdea": "PLC, transistör PTO çıkışıyla servo sürücüyü kontrol eder; `MC_Power`, `MC_Reset`, `MC_Home`, `MC_MoveJog` ve `MC_MoveRelative`'e ek olarak `MC_Halt` (eksene kontrollü duruş) ve `MC_MoveAbsolute` (mutlak koordinata git) komutları kullanılır.",
+      "detailedExplanation": "Servo motorun PLC ile kontrolünde de step motordaki gibi yüksek hızlı **PTO darbe çıkışı** üreten transistör çıkışlı PLC ve **`TO_PositioningAxis` (`Axis_1 [DB1]`)** teknoloji objesi kullanılır. Sürücü tarafında `bA02 = 1` (P/D modu) ve örneğin `2.000 pals/tur` (`bA03 = 4096`, `bA04 = 125`) ayarlanır; PLC tarafında `Axis_1 → Mechanics` sekmesine de aynı `2.000 pals/tur` değeri girilir. Temel `MC_Power`, `MC_Reset`, `MC_Home`, `MC_MoveJog` ve `MC_MoveRelative` komutlarına ek olarak servo uygulamalarında iki kritik hareket bloğu öne çıkar: (1) **`MC_Halt` Komutu**: Çalışan tüm hareket görevlerini iptal ederek ekseni ayarlanan yavaşlama rampasıyla kontrollü biçimde durdurur ve ekseni hareketsiz (Standstill) hâle getirir. (2) **`MC_MoveAbsolute` Komutu**: Ekseni, Home referans noktasına göre tanımlanmış **mutlak bir koordinata (`Position`)** götürür. **`MC_MoveRelative` ile `MC_MoveAbsolute` Arasındaki Kritik Fark**: Eksen şu an `200 mm` konumundayken `MC_MoveRelative` bloğuna `Distance = 200` verilirse eksen bulunduğu yerden 200 mm daha ileri giderek **`400 mm`** konumuna ulaşır (bağıl/göreceli hareket). Buna karşılık `MC_MoveAbsolute` bloğuna `Position = 200` verilirse eksen zaten `200 mm`'de olduğu için hareket etmez; `Position = 50` verilirse geri dönerek tam **`50 mm`** mutlak koordinatına gider! `MC_MoveAbsolute` komutunun çalışabilmesi için eksenin öncesinde mutlaka **`MC_Home`** ile referanslanmış (homed) olması şarttır.",
+      "bulletPoints": [
+        "`MC_Halt`: Aktif hareketi durdurarak ekseni kontrollü biçimde hareketsiz (Standstill) hâle getirir.",
+        "`MC_MoveRelative` (Bağıl): Mevcut konumun üzerine `+ / − Distance` kadar ekleme yaparak hareket eder (Home zorunlu değildir).",
+        "`MC_MoveAbsolute` (Mutlak): Home (0,0) noktasına göre doğrudan hedef `Position` koordinatına gider (öncesinde `MC_Home` zorunludur!).",
+        "Karşılaştırma örneği (mevcut konum = 200 mm, girilen değer = 200): `MoveRelative` → `400 mm`'ye gider; `MoveAbsolute` → zaten `200 mm`'de olduğu için durur.",
+        "PLC PTO bağlantısı: `%Q0.0` → `PALS+`, `%Q0.1` → `DIR+`, `%Q0.2` → `DIN3` (Eksen aktif OK / Servo ON)."
+      ],
+      "examTip": "`MC_MoveRelative` (bulunduğu noktadan itibaren bağıl mesafe) ile `MC_MoveAbsolute` (Home sıfır noktasına göre mutlak koordinat; öncesinde Homing şart!) arasındaki farkı sayısal örnekle mutlaka kavra.",
+      "commonMistakes": [
+        "`MC_Home` yapmadan `MC_MoveAbsolute` komutunu çalıştırmaya çalışmak (eksen referanslı olmadığı için `Error` verir ve hareket etmez).",
+        "CNC veya çok istasyonlu tablada hep `MC_MoveRelative` kullanıp biriken yuvarlama hatalarına yol açmak (sabit istasyon koordinatları için `MC_MoveAbsolute` kullanılır)."
+      ],
+      "realWorldExample": "Kitaptaki Temrin 5'te operatör önce `MC_MoveRelative` ile her basışta `200` birim ilerlemeyi gözlemler, ardından Network 4'ü `MC_MoveAbsolute` ile değiştirip aynı `200` değerini girdiğinde motorun Home noktasına göre mutlak `200` koordinatına gidip ikinci basışta yerinde kaldığını doğrular.",
+      "textDiagram": "MC_MoveRelative (BAĞIL) vs. MC_MoveAbsolute (MUTLAK) KARŞILAŞTIRMASI\n  Home (0)          200 mm              400 mm\n     |-----------------|-------------------|\n     |                 ^ (Mevcut Konum = 200 mm)\n     |\n     |  Komut: 200 mm verilirse:\n     |  -> MC_MoveRelative (Distance=200) : 200 + 200 = 400 mm'ye gider!\n     |  -> MC_MoveAbsolute (Position=200) : Zaten 200 mm'de -> HAREKET ETMEZ!\n     |  -> MC_MoveAbsolute (Position=50)  : Geri dönüp tam 50 mm'ye gider!"
+    },
+    {
+      "heading": "HMI + PLC ile Servo Sistemlerin Devreye Alınması, Limit Güvenliği ve Step–Servo Karşılaştırması",
+      "coreIdea": "PLC + HMI entegrasyonunda operatör konum, hız, Home ve Reset komutlarını tek ekrandan yönetir; seçim aşamasında maliyet/basitlik için step, yüksek hız–tork–hassasiyet ve kapalı çevrim güvenliği için servo tercih edilir.",
+      "detailedExplanation": "Endüstriyel otomasyon projelerinde mühendis ve teknisyenlerin en sık verdiği kararlardan biri **step motor mu, servo motor mu** seçileceğidir. İki sistemin teknik karşılaştırması şöyledir: (1) **Çevrim Yapısı**: Step motorlar genellikle açık çevrimdir (aşırı yükte adım kaçırırsa sürücü bunu bilmez); servo motorlar yüksek çözünürlüklü enkoderli (16–22 bit) **kapalı çevrimdir** (konum sapmasını anlık düzeltir, aşırı sapmada alarm verir). (2) **Tork–Hız Karakteristiği**: Step motorlar yalnızca düşük hızlarda yüksek tork verir ve hızlandıkça torkları hızla düşer; servo motorlar nominal hıza (3000+ dev/dk) kadar sabit tork ve kısa süreli 3 kat pik tork sunar. (3) **Hassasiyet ve Dinamik Tepki**: Servo motorlar ani ivmelenme, yüksek hız ve mikrometre hassasiyetli dinamik proseslerde (CNC, robotik, uçan testere, paketleme) üstündür; step motorlar daha ekonomik olduğundan düşük hızlı, hafif yük gerektiren (3B yazıcı, etiketleme, basit dozajlama) işlerde idealdir. (4) **HMI + PLC Devreye Alma Akışı**: Temrin 5'te 7 inç Ethernetli HMI ile PLC (`Axis_1`) ve 400 W servo sürücü entegre edilir; operatör önce `bA00..bA04` sürücü parametrelerini ayarlayıp kaydeder, ardından HMI'dan `Eksen Aktif Et (%M0.0)` → `Home Git (%M0.2)` → `Konum (%MD10)` ve `Hız (%MD14)` girişiyle ekseni yönetir. İleri (`%I0.1`) veya geri (`%I0.2`) limit switch tetiklendiğinde sistem durur ve HMI `Reset (%M0.3)` ile onaylanarak güvenli çalışma sürdürülür.",
+      "bulletPoints": [
+        "Step motor: Açık çevrim (adım kaçırma riski), düşük hızda yüksek tork, ekonomik, kolay kurulum.",
+        "Servo motor: Kapalı çevrim (16–22 bit enkoder geri besleme), nominal hıza kadar sabit + 3× anlık tork, yüksek hız ve dinamik hassasiyet.",
+        "Servo kurulumunda mutlaka `PE` topraklama, `2×10 A` besleme sigortası, ekranlı enkoder kablosu ve limit switch koruması uygulanır.",
+        "HMI bağlantısı CAT6/Ethernet üzerinden yapılır; konum/hız (`%MD10`, `%MD14` Real) ve kontrol bitleri (`%M0.0..%M0.3`) anlık izlenir.",
+        "Limit switch tetiklenince sistem durur; arıza giderilip HMI'dan `Reset` (`MC_Reset`) basılmadan hareket yeniden başlamaz."
+      ],
+      "examTip": "Step ve Servo motor arasındaki 4 temel farkı (açık vs. kapalı çevrim, tork-hız eğrisi, adım kaçırma / hata düzeltme, maliyet-hız) karşılaştırmalı tablo hâlinde aklında tut.",
+      "commonMistakes": [
+        "Yüksek hızda (ör. 2500 dev/dk) ağır dinamik yük ve kesin konum garantisi isteyen bir robot eksenine maliyeti düşük diye açık çevrim step motor seçmek.",
+        "Servo motor enkoder kablosunu ekransız kabloyla uzatmak veya motor güç kablosuyla aynı kanalda çekip enkoder haberleşme hatasına yol açmak."
+      ],
+      "realWorldExample": "Hızlı bir karton kutulama makinesinde saniyede 4 çevrimlik kesme ekseni yüksek hızda sabit tork ve sıfır konum hatası gerektirdiği için 400 W AC servo motorla; yan taraftaki yavaş tarih damgalama ayarı ise daha ekonomik olan NEMA 23 step motorla tasarlanır."
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Servo Sistem (Kapalı Çevrim)",
+      "definition": "Enkoder geri beslemesiyle motorun gerçek konum, hız ve torkunu sürekli izleyip komutla arasındaki hatayı anlık düzelten hareket kontrol sistemidir."
+    },
+    {
+      "term": "Enkoder (16–22 Bit)",
+      "definition": "Servo motor milinin açısal konumunu ve hızını sürücüye bildiren (ör. 16 bit = 65.536 pals/tur) optik veya manyetik geri besleme elemanıdır."
+    },
+    {
+      "term": "Elektronik Dişli Oranı (bA03 / bA04)",
+      "definition": "PLC'den gelen PTO darbe sayısını servo motorun yüksek çözünürlüklü enkoder darbe sayısına (65.536 pals/tur) oranlayan çarpan ve bölen parametreleridir."
+    },
+    {
+      "term": "Frenli Servo Motor",
+      "definition": "Dikey eksenlerde enerji kesildiğinde yükün yer çekimiyle düşmesini önlemek için enerjisizken kilitlenen, 24 VDC verildiğinde açılan elektromanyetik frenli servodur."
+    },
+    {
+      "term": "Harici Frenleme Direnci",
+      "definition": "Servo motor hızla yavaşlarken generatör etkisiyle DC baraya geri dönen rejeneratif enerjiyi ısıya çevirerek sürücüyü aşırı gerilimden koruyan dirençtir."
+    },
+    {
+      "term": "Tork Modu",
+      "definition": "Servo sürücünün hız veya konum yerine motor milinde sabit ve ayarlanan bir döndürme momenti (kuvvet) uyguladığı çalışma modudur."
+    },
+    {
+      "term": "MC_Halt",
+      "definition": "PLC hareket kontrolünde eksenin aktif tüm hareket komutlarını durdurarak ekseni kontrollü biçimde hareketsiz (Standstill) konuma getiren komuttur."
+    },
+    {
+      "term": "MC_MoveAbsolute",
+      "definition": "Home (0,0) referans noktasına göre ekseni doğrudan belirtilen mutlak hedef koordinata (`Position`) konumlandıran hareket bloğudur."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Servo motorların en temel kontrol özelliği nedir ve geri besleme elemanı olarak ne kullanılır?",
+      "back": "Kapalı çevrim (closed-loop) çalışarak konum/hız/tork hatasını anlık düzeltir; geri besleme elemanı olarak 16–22 bit çözünürlüklü enkoder kullanılır."
+    },
+    {
+      "front": "Frenli bir servo motorda 24 VDC fren bobinine enerji verildiğinde fren açılır mı kilitlenir mi?",
+      "back": "Enerji verildiğinde fren AÇILIR; elektrik kesildiğinde veya duruşta mekanik yaylarla KİLİTLENİR (dikey yüklerin düşmesini önleyen arıza-emniyetli yapı)."
+    },
+    {
+      "front": "Servo sürücüler motoru hangi dört farklı çalışma modunda çalıştırabilir?",
+      "back": "1) Pozisyon Modu (varsayılan), 2) Hız Modu, 3) Tork Modu, 4) Karma Modlar."
+    },
+    {
+      "front": "16-bit enkoderli (65.536 pals/tur) bir servo sürücüde Elektronik Dişli formülü nedir?",
+      "back": "`Elektronik Dişli Oranı = bA03 / bA04 = 65.536 / (İstenen Pals/Tur)`."
+    },
+    {
+      "front": "Servo sürücüde `bA00 = 10` ve `bA00 = 2` komutları ne işe yarar?",
+      "back": "`bA00 = 10` parametreleri fabrika değerlerine döndürür; `bA00 = 2` yeni parametreleri kaydedip sürücüyü yeniden başlatır."
+    },
+    {
+      "front": "Eksen `150 mm` konumundayken `MC_MoveRelative(Distance=100)` ve `MC_MoveAbsolute(Position=100)` verilirse eksen hangi konumlara gider?",
+      "back": "`MC_MoveRelative` mevcut yerden 100 mm ileri gidip `250 mm`'ye ulaşır; `MC_MoveAbsolute` ise Home'a göre geri dönüp mutlak `100 mm` koordinatına gider."
+    },
+    {
+      "front": "Servo motorun tork–hız eğrisi step motordan nasıl farklıdır?",
+      "back": "Step motorda hız arttıkça tork hızla düşer; servo motorda ise nominal hıza (ör. 3000 dev/dk) kadar tork neredeyse sabit kalır ve anlık olarak sürekli torkun ~3 katına çıkabilir."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Servo motorlar geri besleme elemanı (enkoder) sayesinde hatayı algılayıp düzelten kapalı çevrim kontrol sistemleridir.",
+      "isTrue": true,
+      "explanation": "Doğru. Enkoderden gelen anlık konum ve hız bilgisi sürücü tarafından komutla kıyaslanarak hata sıfırlanır."
+    },
+    {
+      "statement": "Mutlak (absolute) enkoderli ve pilli servo sistemlerde elektrik kesildiğinde motorun konum bilgisi silinir.",
+      "isTrue": false,
+      "explanation": "Yanlış. Mutlak enkoderli servo sürücülerdeki pil sayesinde elektrik kesilse bile konum hafızada korunur (konum artımsal enkoderde silinir)."
+    },
+    {
+      "statement": "Servo sürücünün kontrol panelinde değişiklikleri onaylamak için `SET` tuşu kullanılır.",
+      "isTrue": true,
+      "explanation": "Doğru. `MODE` hane/parametre geçişi, ok tuşları artırma/azaltma ve `SET` değişiklikleri onaylama görevini yapar."
+    },
+    {
+      "statement": "16-bit enkoderli bir servo motorda 1 tam tur 65.536 enkoder palsine karşılık gelir.",
+      "isTrue": true,
+      "explanation": "Doğru. `2¹⁶ = 65.536` pals/tur çözünürlüğü sağlar."
+    },
+    {
+      "statement": "`MC_MoveAbsolute` komutu ekseni Home (referans) işlemi yapmadan da her zaman doğru mutlak koordinata götürebilir.",
+      "isTrue": false,
+      "explanation": "Yanlış. `MC_MoveAbsolute` mutlak koordinat sistemini kullandığı için öncesinde `MC_Home` ile eksenin referanslanmış olması zorunludur."
+    },
+    {
+      "statement": "`bA02 = 1` parametresi servo sürücüyü PLC PTO çıkışı için P/D (Pals/Yön) komut moduna ayarlar.",
+      "isTrue": true,
+      "explanation": "Doğru. Kitaptaki sürücü tablosunda `bA02 = 1` P/D (pals/yön) modunu seçer."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Servo motorlarda konum ve hızı sürekli ölçerek sürücüye bildiren 16–22 bit çözünürlüklü geri besleme elemanına ____ denir.",
+      "answer": "enkoder",
+      "acceptableAnswers": ["enkoder", "Enkoder", "encoder", "Encoder"],
+      "hint": "Artımsal veya mutlak tipte motor arkasına takılan algılayıcı.",
+      "explanation": "Enkoder, servo motorun kapalı çevrim çalışmasını sağlayan temel geri besleme sensörüdür."
+    },
+    {
+      "prompt": "Servo sürücüler motorları pozisyon, hız, tork ve ____ olmak üzere dört farklı çalışma modunda sürebilir.",
+      "answer": "karma",
+      "acceptableAnswers": ["karma", "Karma", "karma modlar"],
+      "hint": "Çalışma sırasında modlar arasında geçiş yapılan dördüncü mod.",
+      "explanation": "Dört servo sürücü modu: Pozisyon, Hız, Tork ve Karma modlardır."
+    },
+    {
+      "prompt": "16-bit enkoderli bir servo motorda 1 tam turda üretilen enkoder pals sayısı `2¹⁶ =` ____'dır.",
+      "answer": "65536",
+      "acceptableAnswers": ["65536", "65.536"],
+      "hint": "2 üzeri 16'nın tam sayı değeri.",
+      "explanation": "16-bit çözünürlük tam `65.536` pals/tur verir ve elektronik dişli hesabının payını oluşturur."
+    },
+    {
+      "prompt": "Kitaptaki servo sürücüde parametre değişikliklerini EEPROM'a kaydedip sürücüyü yeniden başlatmak için `bA00` parametresine ____ değeri girilir.",
+      "answer": "2",
+      "acceptableAnswers": ["2", "iki"],
+      "hint": "10 = fabrika ayarı, 2 = kaydet ve yeniden başlat.",
+      "explanation": "`bA00 = 2` tüm motor ve elektronik dişli ayarlarını kaydeder ve sürücüyü yeniden başlatarak etkinleştirir."
+    },
+    {
+      "prompt": "PLC hareket kontrolünde eksenin aktif hareketini iptal ederek kontrollü biçimde durmasını sağlayan komut bloğu ____'tir.",
+      "answer": "MC_Halt",
+      "acceptableAnswers": ["MC_Halt", "mc_halt", "Halt"],
+      "hint": "İngilizce 'dur' anlamındaki MC bloğu.",
+      "explanation": "`MC_Halt` eksendeki mevcut hareketi kontrollü yavaşlamayla durdurup ekseni hareketsiz hâle getirir."
+    }
+  ],
+  "matchingPairs": [
+    { "left": "bA00 = 10 / 2", "right": "10: Fabrika ayarları, 2: Parametreleri kaydet ve yeniden başlat", "hint": "Kayıt parametresi" },
+    { "left": "bA01 = 4,0", "right": "400 W AC servo motor ID kimlik tanıtım parametresi", "hint": "Motor tipi seçimi" },
+    { "left": "bA02 = 1", "right": "PLC PTO kontrolü için P/D (Pals/Yön) komut modu seçimi", "hint": "Komut tipi" },
+    { "left": "bA03 / bA04", "right": "Elektronik dişli çarpanı ve böleni (`65.536 / Tur-Pals`)", "hint": "Ör. 4096 / 125" },
+    { "left": "MC_MoveAbsolute", "right": "Home sıfır noktasına göre doğrudan mutlak koordinata gider", "hint": "Önce Homing şart" },
+    { "left": "Frenli Servo Motor", "right": "Dikey eksende elektrik gidince yükün düşmesini mekanik frenle önler", "hint": "24 VDC fren bobini" }
+  ],
+  "quickCheck": [
+    {
+      "question": "16-bit enkoderli (65.536 pals/tur) bir servo motorun PLC'den gelen tam `2.000 pals` ile 1 tur dönmesi istenmektedir. Gerekli elektronik dişli oranı (`bA03 / bA04`) kaç olmalıdır?",
+      "options": [
+        "6,5536 (bA03 = 8.192, bA04 = 1.250)",
+        "32,768 (bA03 = 4.096, bA04 = 125)",
+        "327,68 (bA03 = 16.384, bA04 = 50)",
+        "1,000 (bA03 = 1.000, bA04 = 1.000)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Oran = `65.536 / 2.000 = 32,768`. Sadeleştirilmiş tam sayı oranı: `4.096 / 125 = 32,768` (`bA03 = 4.096`, `bA04 = 125`)."
+    },
+    {
+      "question": "Aynı 16-bit enkoderli servo sürücüde `bA03 = 8.192` ve `bA04 = 1.250` girilip kaydedilmiştir. Motor milinin tam 1 tur dönmesi için PLC kaç pals göndermelidir?",
+      "options": ["200 pals", "2.000 pals", "10.000 pals", "65.536 pals"],
+      "correctIndex": 2,
+      "explanation": "Dişli oranı = `8.192 / 1.250 = 6,5536`. `Tur/Pals = 65.536 / 6,5536 = 10.000 pals/tur`."
+    },
+    {
+      "question": "Servo ekseni Home (0 mm) yapıldıktan sonra önce `MC_MoveAbsolute(Position = 300)` ile 300 mm'ye getirilmiş, ardından `MC_MoveAbsolute(Position = 120)` komutu tetiklenmiştir. Eksen nasıl hareket eder ve nerede durur?",
+      "options": [
+        "İleri yönde 120 mm daha giderek 420 mm'de durur",
+        "Geri yönde 180 mm hareket ederek tam 120 mm mutlak konumunda durur",
+        "Hata verip 0 mm'ye döner",
+        "Hiç hareket etmez"
+      ],
+      "correctIndex": 1,
+      "explanation": "`MC_MoveAbsolute` her zaman Home (0 mm) referansına göre mutlak koordinata gider; `300 mm`'den `120 mm`'ye gitmek için geri yönde `180 mm` hareket edip `120 mm`'de durur."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi servo motor sürücüsünün fiziksel konnektör bağlantılarından biri DEĞİLDİR?",
+      "options": [
+        "Güç besleme (`L1/L2` veya `L1C/L2C`)",
+        "Enkoder geri besleme soketi (`X5`)",
+        "Harici frenleme direnci (`RB1/RB−`)",
+        "Sıvı seviye elektrotları (`U, L, B`)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Servo sürücüde güç besleme, motor çıkış, enkoder, frenleme direnci ve PLC/haberleşme bağlantıları bulunur; `U, L, B` elektrotları sıvı seviye rölesine aittir."
+    },
+    {
+      "question": "Dikey çalışan bir yük asansörü/robot kolunda elektrik aniden kesildiğinde mekanizmanın aşağı düşmesini önlemek için hangi servo özelliği seçilmelidir?",
+      "options": [
+        "24 VDC elektromanyetik frenli servo motor",
+        "Açık çevrim değişken relüktanslı motor",
+        "Redüktörsüz frensiz artımsal servo",
+        "Yalnızca `MC_MoveJog` yazılım komutu"
+      ],
+      "correctIndex": 0,
+      "explanation": "Frenli servo motorda elektrik kesildiğinde fren bobininin enerjisi gider ve mekanik yaylar mili anında kilitleyerek yer çekimiyle düşmeyi önler."
+    },
+    {
+      "question": "Elektrik kesintisi sonrasında Home (sıfırlama) prosedürüne gerek kalmadan motor milinin gerçek konumunu doğrudan koruyabilen servo motor yapılandırması hangisidir?",
+      "options": [
+        "Artımsal enkoderli servo",
+        "Pilli mutlak (absolute) enkoderli servo",
+        "Enkodersiz servo",
+        "Açık çevrim step motor"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mutlak enkoderli servo sürücülerde bulunan pil, enerji kesintisinde çok turlu mutlak pozisyon bilgisini koruyarak açılışta yeniden Homing ihtiyacını ortadan kaldırır."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi servo motorların step motorlara göre belirgin bir avantajıdır?",
+      "options": [
+        "Enkoder ve sürücüye ihtiyaç duymadan doğrudan 220 VAC şebekeye bağlanabilmesi",
+        "Nominal hıza kadar torkunu koruyarak kapalı çevrimde yüksek hız, hassasiyet ve anlık pik tork sunması",
+        "Yalnızca 200 dev/dk altında çalışabilmesi",
+        "Açık çevrim çalıştığı için hiç kablo gerektirmemesi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Servo motorlar kapalı çevrim enkoder geri beslemesiyle nominal hıza kadar sabit tork, yüksek dinamik tepki ve adım kaçırma olmadan kesin konumlama sağlar."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "400 W AC servo sürücünün 2.000 pals/tur PLC PTO kontrolü için kontrol panelinden parametre ayarlama sırasını diziniz.",
+      "items": [
+        "Güç, PE topraklama, motor (`U,V,W`) ve enkoder (`X5`) bağlantılarını yapıp sürücüye enerji ver",
+        "`bA00 = 10` girip `SET` ile onaylayarak tüm parametreleri fabrika değerlerine sıfırla",
+        "`bA01 = 4,0` (400 W motor ID) ve `bA02 = 1` (P/D pals-yön komut modu) parametrelerini gir",
+        "2.000 pals/tur için hesaplanan elektronik dişli değerlerini (`bA03 = 4.096`, `bA04 = 125`) gir",
+        "`bA00 = 2` girip `SET` uzun basarak tüm ayarları kaydet ve sürücünün yeniden başlamasını bekle"
+      ],
+      "explanation": "Servo sürücü devreye alma her zaman güvenli kablolama → fabrika ayarı → motor ID & komut modu → elektronik dişli → `bA00=2` kayıt ve yeniden başlatma sırasıyla yapılır."
+    },
+    {
+      "prompt": "PLC ve HMI üzerinden servo motor ile mutlak konumlandırma (`MC_MoveAbsolute`) çalıştırma sırasını diziniz.",
+      "items": [
+        "PLC yazılımında `TO_PositioningAxis` (`Axis_1`) ekleyip `2.000 pals/tur` mekanik ayarı, PTO çıkışları ve limit/Home switchleri tanımla",
+        "`MC_Power`, `MC_Reset`, `MC_Home` ve `MC_MoveAbsolute` bloklarını yazıp PLC ve HMI programlarını yükle",
+        "HMI ekranından `Eksen Aktif Et` (`MC_Power`) butonuna basarak servo motoru etkinleştir (`Servo ON`)",
+        "`Home Git` (`MC_Home`, Mode 3) butonuna basarak eksenin Home switch'i bulup mutlak sıfırı (`0,0`) tanımlamasını sağla",
+        "HMI'dan hedef mutlak koordinatı (`Position`) ve hızı (`Velocity`) girip `Konuma Git` ile hassas konumlandırmayı gerçekleştir"
+      ],
+      "explanation": "`MC_MoveAbsolute` mutlaka eksenin önce etkinleştirilmesini (`MC_Power`) ve ardından sıfır referansının alınmasını (`MC_Home`) gerektirir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Elektronik Dişli Parametresi Değiştirilmesine Rağmen Hız ve Turun Değişmemesi",
+      "scenario": "Bir teknisyen 400 W AC servo sürücüyü 10.000 pals/tur ayarından `2.000 pals/tur` ayarına geçirmek için kontrol panelinden `bA03 = 4.096` ve `bA04 = 125` değerlerini girmiş ve `SET` tuşuna basmıştır. Ancak PLC 2.000 pals gönderdiğinde motor 1 tam tur yerine yalnızca 1/5 tur (72°) dönmeye devam etmektedir.",
+      "question": "Parametreler ekrandan girildiği hâlde yeni elektronik dişli oranının devreye girmemesinin nedeni nedir?",
+      "options": [
+        "Elektronik dişli ve motor ID değişiklikleri `bA00 = 2` (kaydet ve sürücüyü yeniden başlat) yapılmadan belleğe işlenip aktif olmaz; `bA00 = 2` uygulanarak sürücü yeniden başlatılmalıdır",
+        "16-bit enkoder yalnızca 10.000 pals/tur değerinde çalışabilir, 2.000 pals/tur desteklemez",
+        "Motorun U ve V kabloları yer değiştirilmelidir",
+        "PLC'deki `MC_Power` yerine `TON` zamanlayıcı bağlanmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bu servo sürücü mimarisinde `bA01..bA04` kritik donanım/dişli parametreleri `bA00 = 2` ile EEPROM'a kaydedilip sürücü yeniden başlatılana kadar eski değerle (`10.000 pals/tur`: `2000/10000 = 1/5 tur = 72°`) çalışmayı sürdürür."
+    },
+    {
+      "title": "MC_MoveAbsolute Komutunun 'Homing Gerekli' Hatası Verip Çalışmaması",
+      "scenario": "Temrin 5'in son adımında öğrenci, Network 4'teki `MC_MoveRelative` bloğunu silip yerine `MC_MoveAbsolute` bloğu yerleştirerek PLC'ye yüklemiştir. Enerji verdikten sonra HMI'dan `Eksen Aktif Et` butonuna basıp doğrudan `Konum = 200`, `Hız = 50` yazarak `Konuma Git` tuşuna bastığında servo motor hiç hareket etmemiş ve blok `Error = TRUE` çıkışını vermiştir.",
+      "question": "`MC_MoveRelative` çalışırken `MC_MoveAbsolute` komutunun hata vermesinin sebebi nedir ve ne yapılmalıdır?",
+      "options": [
+        "`MC_MoveAbsolute` mutlak koordinata gitmek için önce referans noktası ister; enerji verildikten sonra mutlaka `MC_Home` (`Home Git`) çalıştırılarak eksen sıfırlanmalı, ardından `MC_MoveAbsolute` verilmelidir",
+        "`MC_MoveAbsolute` yalnızca step motorlarda çalışır, servo motorlarda kullanılamaz",
+        "Servo sürücü `bA02 = 6` analog hız moduna alınmalıdır",
+        "Hız değeri 50 yerine 0 girilmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bağıl hareket (`MC_MoveRelative`) bulunduğu yerden mesafe eklediği için Home olmadan da çalışabilir; ancak mutlak hareket (`MC_MoveAbsolute`) sıfır referansı olmadan hedef koordinatı bilemeyeceğinden önce `MC_Home` çalıştırılmalıdır."
+    }
+  ]
+}

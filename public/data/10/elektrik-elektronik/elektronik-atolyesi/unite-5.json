@@ -1,0 +1,451 @@
+{
+  "id": "10-elektrik-elektronik-elektronik-atolyesi-u5",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Elektronik Atölyesi",
+  "subjectSlug": "elektronik-atolyesi",
+  "unitNumber": 5,
+  "title": "Ses Frekans Devreleri",
+  "estimatedMinutes": 45,
+  "sourceBook": {
+    "title": "Elektronik Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/ELEKTRONİK ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "262-300",
+    "chapter": "5. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Transistörlü Yükselteçlerde Polarma Metotları ve Q Çalışma Noktası",
+      "coreIdea": "Bir transistörün AC sinyali bozulmadan yükseltebilmesi için uygun DC polarma ile çıkış karakteristiğindeki aktif (lineer) bölgenin tam ortasındaki Q sükûnet noktasına yerleştirilmesi gerekir.",
+      "detailedExplanation": "Transistörün AC sinyal uygulanmadan yalnızca DC kaynak altında çalışmasına statik çalışma, AC giriş sinyali uygulanarak çalışmasına dinamik çalışma denir. Giriş sinyali yokken transistörün kesim ile doyum bölgelerinin tam ortasında (aktif bölgede, tipik Vce ≈ Vcc/2) sabitlenmesine Q çalışma (sükûnet) noktası denir. Q noktası yanlış seçilirse (ör. RB1 gereğinden büyükse Vc > Vcc/2 olup pozitif alternans, küçükse Vc < Vcc/2 olup negatif alternans) çıkış sinyali kırpılarak bozulur. Ayrıca akım kazancı β sıcaklıkla doğru orantılı arttığından sıcaklığa karşı kararlı polarma yöntemleri şarttır.\n\nDört temel DC polarma devresi vardır: (1) Sabit Beyz Polarması: Tek RB direnciyle kurulur; Ib = (Vcc − Vbe) / RB, Ic = β·Ib, Vce = Vcc − Ic·RC. Kararlılığı en düşük yöntemdir, sıcaklık değişiminden en çok etkilenir. (2) Emiteri Kararlı Polarma: Emitere RE direnci eklenir; sıcaklık artınca Ic ve VRE yükselir, bu da Ib'yi azaltarak Q noktasını dengeler: Ib = (Vcc − Vbe) / [RB + (β+1)·RE]. AC sinyalde kazanç düşümünü önlemek için RE'ye paralel CE dekuplaj (by-pass) kondansatörü bağlanır. (3) Gerilim Bölücülü (Tam Kararlı / Birleşik) Polarma: RB1 (polarma) ve RB2 (stabilizasyon) ile VB = Vcc · RB2 / (RB1 + RB2), VE = VB − Vbe, Ie = VE / RE ve Vce = Vcc − Ic·(RC + RE) sağlanır; sıcaklığa ve β değişimine karşı en kararlı ve en yaygın yöntemdir. (4) Kollektör Geri Beslemeli Polarma: RB direnci +Vcc yerine kollektörden beyze bağlanarak doğal negatif geri besleme kurar; Ib = (Vcc − Vbe) / [RB + (β+1)·(RC + RE)], özellikle zayıf sinyalli ön yükselteçlerde kullanılır.",
+      "bulletPoints": [
+        "Doğrusal (bozulmasız) yükseltme için transistör aktif bölgenin ortasındaki Q çalışma noktasında (Vc ≈ Vcc/2) polarmalanır.",
+        "Sıcaklık arttıkça β büyür ve Ic artar; sabit beyz polarması bunu dengeleyemez (en kararsız yapı).",
+        "Gerilim bölücülü (tam kararlı) polarma RB1, RB2, RE ve CE elemanlarıyla β ve sıcaklık değişimlerine karşı en yüksek kararlılığı verir.",
+        "Emiter direncine (RE) paralel bağlanan CE by-pass (dekuplaj) kondansatörü, DC kararlılığı bozmadan AC kazancı yüksek tutar.",
+        "Kollektör geri beslemeli polarma kollektör gerilimi üzerinden beyze negatif geri besleme yaparak Q noktasını sabitler."
+      ],
+      "examTip": "Polarma devrelerini kararlılık sırasına diz: Sabit Beyz (en düşük kararlılık) < Emiteri Kararlı < Kollektör Geri Beslemeli < Gerilim Bölücülü Tam Kararlı (en yüksek kararlılık, pratikte standart).",
+      "commonMistakes": [
+        "Emiter by-pass kondansatörü CE'nin DC akımı geçirdiğini sanmak (CE sadece AC sinyalleri şaseye aktarır, DC'de açık devredir).",
+        "Transistörün yükselteç olarak çalışması için kesim veya doyum bölgesinde tutulması gerektiğini sanmak (kesim/doyum anahtarlama içindir, yükselteç aktif bölgede çalışır).",
+        "Gerilim bölücülü polarmada Vbe (≈0,7 V) düşümünü unutup VE = VB almak (VE = VB − 0,7 V olmalıdır)."
+      ],
+      "realWorldExample": "Radyo ve ses ön yükselteçlerindeki BC547/BC548 transistör katlarının neredeyse tamamı, ortam sıcaklığı 10 °C'den 50 °C'ye değişse bile ses distorsiyonu oluşmaması için gerilim bölücülü tam kararlı polarmayla kurulur.",
+      "textDiagram": "  Gerilim Bölücülü Tam Kararlı Polarma:\n            +Vcc\n         +----+----+\n        [RB1]     [RC]---+--||--> Vç\n         |         |     Cç\n  Vg-||--+--(B) [TR1]\n     Cg  |        (E)        VB = Vcc · RB2 / (RB1 + RB2)\n        [RB2]   +--+--+      VE = VB - 0,7V  |  Ie = VE / RE\n         |     [RE]  [CE]    Vce = Vcc - Ic·(RC + RE) ≈ Vcc/2\n        GND ----+-----+--"
+    },
+    {
+      "heading": "Transistörlü Yükselteç Bağlantı Şekilleri, Geri Besleme ve Çalışma Sınıfları",
+      "coreIdea": "Transistörler emiteri, beyzi veya kollektörü ortak bağlanarak farklı empedans ve kazanç profilleri sunar; güç katlarında ise verim ve ses kalitesi dengesine göre A, B ve AB çalışma sınıfları seçilir.",
+      "detailedExplanation": "Yükselteçlerde negatif geri besleme kullanılarak kazanç sabitlenir, distorsiyon ve gürültü azaltılır ve bant genişliği genişletilir. Transistörün üç temel bağlantı şekli vardır: (1) Emiteri Ortak (EO — β = Ic/Ib): Giriş B-E, çıkış C-E arasından alınır; giriş (1–10 kΩ) ve çıkış (10–50 kΩ) empedansı orta, akım/gerilim/güç kazancı yüksek, giriş-çıkış faz farkı 180°'dir. En yaygın gerilim/ses yükselteç bağlantısıdır. (2) Beyzi Ortak (BO — α = Ic/Ie < 1): Giriş E-B, çıkış C-B arasındadır; düşük giriş (50–500 Ω), yüksek çıkış (300 kΩ–1 MΩ) empedansı, 0° faz farkı ve yüksek üst frekans sınırıyla yüksek frekans (RF) devrelerinde tercih edilir. (3) Kollektörü Ortak (KO / Emiter İzleyici — γ = Ie/Ib): Giriş B-C, çıkış E-C arasındadır; çok yüksek giriş (20–300 kΩ), düşük çıkış (300–500 Ω) empedansı, gerilim kazancı < 1, yüksek akım kazancı ve 0° faz farkıyla tampon ve çıkış katı olarak kullanılır.\n\nÇalışma sınıfları ise polarma akımına göre belirlenir: A Sınıfı yükselteçte tek transistör tüm 360° periyot boyunca iletimdedir; distorsiyon sıfıra yakın (en temiz ses) ancak girişte sinyal yokken bile sürekli akım çektiği için çok ısınır ve teorik maksimum verimi yalnızca %25'tir (direnç yükte). B Sınıfı yükselteçte biri NPN diğeri PNP iki transistör (itme-çekme / push-pull) sırayla pozitif ve negatif alternansı yükseltir; boşta akım sıfır olduğundan teorik verim %78,5'e çıkar ancak 0,7 V ölü bölgede 'geçiş (crossover) bozulması' oluştuğundan ses için tek başına tercih edilmez. AB Sınıfı yükselteçte iki diyot (D1-D2) ile transistörlere küçük bir ön polarma verilerek geçiş bozulması giderilir; hem yüksek verim hem düşük ısınma ve kaliteli ses sunduğu için günümüzde ses güç amplifikatörlerinde en çok tercih edilen sınıftır.",
+      "bulletPoints": [
+        "EO (β = Ic/Ib): 180° faz farkı, yüksek gerilim+akım+güç kazancı; BO (α = Ic/Ie < 1): 0° faz farkı, yüksek frekans; KO (Emiter İzleyici): 0° faz farkı, Av < 1, yüksek giriş/düşük çıkış empedansı.",
+        "A Sınıfı: 360° iletim, bozulmasız ses, yüksek ısı, teorik maksimum verim %25.",
+        "B Sınıfı: NPN+PNP çifti (her biri 180°), boşta akım yok, teorik verim ≈%78, ancak sıfır geçişinde geçiş (crossover) bozulması vardır.",
+        "AB Sınıfı: Küçük ön polarma (diyotlarla) sayesinde geçiş bozulmasını giderir, yüksek verim ve kaliteli sesle en yaygın güç yükselteç sınıfıdır.",
+        "Kararlılığı etkileyen faktörler: sıcaklık, çalışma frekansı, limitsel katalog değerleri (Vce_max, Ic_max, P_max, Tj_max), ters polarma, nem/toz, manyetik alan ve soğuk lehim."
+      ],
+      "examTip": "Üç bağlantı şeklinin ayırt edici şifrelerini ezberle: 180° faz tersleyen tek bağlantı = Emiteri Ortak; Akım kazancı < 1 olan = Beyzi Ortak; Gerilim kazancı < 1 olan (Emiter İzleyici) = Kollektörü Ortak!",
+      "commonMistakes": [
+        "B sınıfı yükselteçlerin ses kalitesinin A sınıfından iyi olduğunu sanmak (B sınıfında 0,7 V geçiş bozulması/cızırtı vardır; ses için AB sınıfı kullanılır).",
+        "Emiter izleyicinin (Kollektörü Ortak) yüksek gerilim kazancı verdiğini sanmak (gerilim kazancı ≈1'dir, akım kazancı ve empedans uygunlaştırma sağlar).",
+        "Negatif geri beslemenin sadece op-amp'larda kullanıldığını düşünmek (transistörlü yükselteçlerde de distorsiyon ve kararlılık için esastır)."
+      ],
+      "realWorldExample": "Ev sinema amfileri, araç teypleri ve Temrin 79'daki TDA2030 (14 W) entegresi, hem aşırı ısınmadan yüksek güç vermek hem de sıfır geçiş cızırtısını önlemek için AB sınıfı çıkış mimarisini kullanır.",
+      "textDiagram": "  Bağlantı Şekilleri Özeti:           Çalışma Sınıfları:\n  EO: Zg Orta, Zç Orta, 180°, Av↑ Ai↑  * A  Sınıfı: 360° iletim, η_max ≈ %25 (Temiz, sıcak)\n  BO: Zg Düşük, Zç Yüksek, 0°, Ai<1    * B  Sınıfı: 180° (NPN+PNP), η_max ≈ %78 (Geçiş bozulması)\n  KO: Zg Yüksek, Zç Düşük, 0°, Av<1    * AB Sınıfı: >180° (D1-D2 polarma), yüksek verim + temiz ses"
+    },
+    {
+      "heading": "Yükselteçlerde Katlar Arası Kuplaj Yöntemleri",
+      "coreIdea": "Tek bir transistör katının kazancı yetersiz kaldığında birden fazla kat arka arkaya bağlanır; katlar arası sinyal aktarımı (kuplaj) Doğrudan, RC veya Transformatörlü kuplaj yöntemleriyle yapılır.",
+      "detailedExplanation": "Çok katlı yükselteçlerde bir kattan diğer kata sinyalin en az kayıpla ve DC çalışma noktalarını bozmadan aktarılmasına kuplaj (bağlantı) denir ve üç temel yöntemle uygulanır: (1) Doğrudan (Direkt) Kuplaj: Birinci katın çıkışı doğrudan ikinci katın girişine bağlanır; arada kondansatör veya bobin olmadığı için alt frekans sınırı 0 Hz'e (DC) kadar iner, faz kayması ve reaktif kayıp oluşmaz. Ancak bir kattaki sıcaklık kaynaklı Ib kayması sonraki tüm katlara büyüyerek aktarıldığından kat sayısı sınırlı tutulmalı ve besleme çok kararlı olmalıdır (ör. op-amp iç yapısı ve iki transistörlü bazı ön yükselteçler).\n\n(2) Direnç-Kondansatör (RC) Kuplaj: En yaygın kullanılan kuplaj yöntemidir. Birinci transistörün kollektörü ikincisinin beyzine bir Ckuplaj kondansatörü üzerinden bağlanır. Kondansatör DC'de açık devre davrandığı için iki katın DC polarma gerilimlerini birbirinden tamamen yalıtır, yalnızca AC sinyali geçirir. Küçük boyutlu, ucuz, düşük gürültülü ve geniş frekans tepkilidir; dezavantajı ise çok alçak frekansların kuplaj kondansatörü tarafından sınırlandırılması ve düşük güç/gerilim katlarına uygun olmasıdır. (3) Transformatörlü Kuplaj: Katlar arası bağlantı bir kuplaj transformatörü ile sağlanır. DC yalıtımının yanında empedans uygunlaştırmada en iyi yöntemdir, gerilimi yükseltebilir veya düşürebilir ve yüksek güç/verim sunar; ancak transformatörler ağır, pahalı, büyük boyutludur ve manyetik kayıp/gürültü oluşturabilir.",
+      "bulletPoints": [
+        "Doğrudan kuplaj: 0 Hz (DC) dâhil çok geniş alt frekans tepkisi, faz kayması yok; fakat sıcaklık sürüklenmesi katlar boyunca büyür.",
+        "RC kuplaj: En yaygın yöntem; Ckuplaj DC polarmaları yalıtır, AC sinyali geçirir, küçük boyutlu ve düşük gürültülüdür.",
+        "Transformatörlü kuplaj: En iyi empedans uygunlaştırma ve yüksek güç verimi sağlar; ancak büyük yer kaplar ve maliyetlidir.",
+        "RC kuplajda alçak frekans geçişi kuplaj kondansatörünün kapasitif reaktansı (XC = 1/(2πfC)) nedeniyle sınırlanır.",
+        "Çok katlı bir ses sisteminde ön yükselteçlerde genellikle RC veya doğrudan kuplaj, uzun hatlı ses dağıtımında ise transformatörlü kuplaj kullanılır."
+      ],
+      "examTip": "Kuplaj karşılaştırma sorularında tek kelimelik anahtarlar: 'DC / 0 Hz yükseltme' → Doğrudan kuplaj; 'En yaygın, küçük boyutlu, DC yalıtımlı' → RC kuplaj; 'En iyi empedans uygunlaştırma ve yüksek güç' → Transformatörlü kuplaj.",
+      "commonMistakes": [
+        "RC kuplajın DC (0 Hz) sinyalleri yükseltmek için kullanılabileceğini sanmak (kondansatör DC'yi bloke eder).",
+        "Doğrudan kuplajda iki katın DC çalışma noktalarının birbirinden bağımsız olduğunu düşünmek (bir kattaki sapma tüm devreyi etkiler).",
+        "Transformatörün DC gerilimi de ikincil sargıya aktaracağını sanmak (transformatör yalnızca değişen/AC sinyali endükler)."
+      ],
+      "realWorldExample": "İki katlı ses ön yükselteçlerinde ve mikserlerde DC gerilimin potansiyometrelere veya sonraki katın beyzine sızmasını önlemek için RC kuplaj kondansatörleri (ör. 2,2 µF – 10 µF), op-amp entegrelerinin iç yapısında ise doğrudan kuplaj kullanılır.",
+      "textDiagram": "  Üç Kuplaj Yöntemi:\n  1) Doğrudan  : [Kat 1 Kollektör] -----------------> [Kat 2 Beyz] (0 Hz / DC geçer)\n  2) RC Kuplaj : [Kat 1 Kollektör] ---|| Ckuplaj ---> [Kat 2 Beyz] (DC blok, AC geçer)\n  3) Trafo     : [Kat 1 Kollektör] ---(( || ))------> [Kat 2 Beyz] (DC blok + Empedans uyumu)"
+    },
+    {
+      "heading": "Ses İşleme Katları: Ön Yükselteç, Mikser, Ton Kontrol, Ekolayzer, Eko ve Vumetre",
+      "coreIdea": "Komple bir seslendirme sisteminde 16 Hz – 20 kHz bandındaki ses sinyali sırasıyla ön yükselteç, mikser, ton kontrol/ekolayzer, eko ve vumetre katlarında işlenip güç amplifikatörüne aktarılır.",
+      "detailedExplanation": "İnsan kulağının duyabildiği ses frekans aralığı yaklaşık 16 Hz – 20 kHz'dir. Profesyonel bir ses sistemi şu işleme katlarından oluşur: (1) Ön Yükselteç (Preamplifikatör): Mikrofon gibi kaynaklardan gelen çok düşük genlikli (mV) sinyalleri, güç yükseltecinin sürebileceği hat seviyesine yükseltir. İki transistörlü veya çift eviren op-amp'lı (ör. LM358; tek beslemede R4-R5 ile Vcc/2 sanal referans oluşturularak ve iki kez evrilip faz sıfırlanarak) kurulabilir. (2) Ses Karıştırıcı (Mikser): Mikrofon, gitar, müzik çalar gibi birden çok giriş sinyalinin her birini kendi potansiyometresiyle seviyelendirip tek bir çıkışta birleştiren (genellikle toplayıcı) devredir. (3) Ton Kontrol (Bas-Tiz) ve Ekolayzer: Pasif veya aktif RC filtrelerle düşük (bas/kalın) ve yüksek (tiz/ince) frekansların ayrı ayrı yükseltilip bastırılmasını sağlar; ikiden fazla frekans bandını (ör. 5 kanallı RC filtre bankası) bağımsız kontrol eden devrelere Ekolayzer denir.\n\n(4) Eko (Yankı) Devresi: Ses sinyalini kopyalayıp belirli zaman gecikmesiyle tekrar ekleyerek yankı etkisi oluşturur. Modern dijital eko blok şemasında ses girişi önce ADC ile sayısala çevrilir, RAM hafızada ayarlanabilir gecikme süresi boyunca tutulur, DAC ile tekrar analoğa çevrilir ve birleştirme devresinde orijinal sesle toplanarak çıkışa verilir. (5) Vumetre (VU Meter): Amplifikatördeki ses sinyalinin anlık şiddetini elektromekanik ibre veya LED bar (ör. diyot-transistör basamaklı ya da LM324 karşılaştırıcı dizili 8 LED'li Temrin 78 devresi) üzerinden görsel olarak izlemeye ve aşırı sürüm (klipleme) olmadan seviye ayarlamaya yarar.",
+      "bulletPoints": [
+        "Duyulabilir ses frekans bandı: 16 Hz – 20 kHz (düşük frekanslar = bas/kalın, yüksek frekanslar = tiz/ince).",
+        "Ön yükselteç (Preamplifikatör), mikrofonun mV düzeyindeki zayıf sinyalini işlenebilir seviyeye çıkarır.",
+        "Mikser her kanalda potansiyometre bulundurarak birden fazla ses kaynağını tek çıkışta birleştirir.",
+        "Ton kontrol bas ve tizi ayarlarken, Ekolayzer ikiden fazla (ör. 5 bant) ses frekans aralığını mekân akustiğine göre ayarlar.",
+        "Eko devresi ADC → RAM (gecikme) → DAC → Birleştirici mimarisiyle çalışır; Vumetre ses şiddetini LED/ibre ile görsel izler."
+      ],
+      "examTip": "LM358'li tek kaynaklı ön yükselteçte neden iki adet eviren op-amp arka arkaya bağlanmıştır? İki nedeni var: (1) İki kademede yüksek toplam kazanç sağlamak, (2) 180° + 180° = 360° (0°) ile çıkış fazını girişle tekrar aynı yapmak!",
+      "commonMistakes": [
+        "Mikrofonu ön yükselteç olmadan doğrudan yüksek güçlü amplifikatör girişine bağlayıp yüksek ses beklemek.",
+        "Vumetreyi sesi yükselten bir amplifikatör katı sanmak (vumetre yalnızca ses seviyesini görsel olarak gösteren ölçüm/izleme devresidir).",
+        "Eko devresinde gecikmeli sinyalin orijinal sinyalin yerine geçtiğini sanmak (çıkışta orijinal sinyal + gecikmeli tekrarlar birleştirilir)."
+      ],
+      "realWorldExample": "Konser salonları, cami/okul anons sistemleri ve kayıt stüdyolarındaki ses mikser masaları; mikrofon preamplifikatörü, çok kanallı mikser, 5–10 bant ekolayzer, dijital eko/reverb işlemcisi ve LED vumetre barlarını tek panelde toplar.",
+      "textDiagram": "  Komple Ses Sistemi Blok Şeması (16 Hz - 20 kHz):\n  [Mikrofon] -> [Ön Yükselteç] -> [Mikser] -> [Ton Kontrol / Ekolayzer] -> [Eko] -> [Güç Yüks.] -> [Hoparlör]\n                                                                                        |\n  Eko İç Yapısı: Giriş -+-> [ADC] -> [RAM (Gecikme)] -> [DAC] -+-> Çıkış          [Vumetre (LED)]\n                        +--------------------------------------+ (Birleştirme)"
+    },
+    {
+      "heading": "Güç Yükselteçleri, Verim Hesabı, Hoparlör Güçleri ve Empedans Uygunlaştırma",
+      "coreIdea": "Ses güç yükselteçleri hoparlörleri sürecek akım ve gücü sağlar; arızasız ve kaliteli ses için yükselteç verimi, RMS güç uyumu, hoparlör kutuplaması, crossover filtreleri ve uzun mesafede hat transformatörleri doğru tasarlanmalıdır.",
+      "detailedExplanation": "Güç yükselteçleri cep telefonlarında mW düzeyinden stadyumlarda kW düzeyine kadar değişir; atölye uygulamalarında tek beslemeli (12–36 V) 14 W AB sınıfı TDA2030 (Temrin 79, kısa devre koruma diyotlu D1-D2) ve simetrik beslemeli (±12 V..±35 V) 100 W TDA7294 (Temrin 80) entegreleri mutlaka soğutucu (heatsink) ile kullanılır. Yükselteç verimi %η = (Pç_AC / Pk_DC) × 100 ile hesaplanır; burada DC giriş gücü Pdc = Vcc · Ic, sinüsoidal AC çıkış gücü ise Pac = Vrms · Irms = 0,707·Vp · 0,707·Ip = 0,5·Vp·Ip olur. Örneğin Vcc = 24 V kaynaktan 1 A çeken (Pdc = 24 W) bir yükselteç hoparlöre 14,4 W AC güç veriyorsa verim %η = (14,4 / 24) × 100 = %60'tır.\n\nHoparlör güç tanımları içinde gerçek sürekli elektriksel gücü ifade eden değer RMS (Root Mean Square) değeridir; PMPO ise hoparlörün anlık dayanabildiği ve pratikte yalnızca reklam amaçlı kullanılan abartılı tepe değerdir (sürekli PMPO'da diyafram yırtılır). Güvenli çalışma için hoparlörün RMS gücü, yükseltecin RMS gücünün EN AZ 1,5 KATI olmalıdır (ör. 20 W RMS amfiye en az 30 W RMS hoparlör). Birden çok hoparlör bağlanırken toplam empedans (Zt) yükselteç çıkış empedansına eşit olmalıdır: seri bağlantıda Zt = Z1 + Z2, paralel bağlantıda 1/Zt = 1/Z1 + 1/Z2, her iki durumda toplam güç Ptop = P1 + P2'dir. Zt çıkış empedansından küçük olursa yükselteç aşırı akımdan yanar; çok büyük olursa ses verimi düşer. Hoparlörlerin aynı fazda çalışması için kutuplama (+/−) doğru yapılmalıdır (1,5 V pil anlık dokundurulduğunda koni dışarı çıkıyorsa pilin + ucu hoparlörün + ucudur). Üç yollu kabinlerde bas için Woofer (alçak geçiren L bobini), orta için Squawker (bant geçiren), tiz için Tweeter (yüksek geçiren C-L) hoparlörler kullanılır. Kablo mesafesi 20 metreyi aştığında hat kayıplarını önlemek için hat (linye) transformatörleri kullanılır (ör. 300 Ω çıkışlı hat trafosuna paralel bağlanan üç adet 900 Ω primerli hat trafosu: 1/Zt = 1/900 + 1/900 + 1/900 → Zt = 300 Ω tam empedans uyumu).",
+      "bulletPoints": [
+        "Verim: %η = (Pac / Pdc) × 100; Pdc = Vcc·Ic ve Pac = Vrms·Irms = 0,5·Vp·Ip.",
+        "TDA2030 (14 W, 12–36 V) ve TDA7294 (100 W, ±12..±35 V) güç entegreleri mutlaka soğutucuyla çalıştırılmalıdır.",
+        "Hoparlör RMS gücü yükseltecin RMS gücünün en az 1,5 katı olmalıdır; PMPO yalnızca reklam amaçlı anlık tepe değerdir.",
+        "Seri bağlantıda Zt = Z1 + Z2, paralel bağlantıda 1/Zt = 1/Z1 + 1/Z2; Zt amfi çıkış empedansından küçükse yükselteç arızalanır.",
+        "Üç yollu kabin: Woofer (bas/büyük çap), Squawker (orta), Tweeter (tiz/küçük çap); 20 metreden uzun kablolarda hat (linye) transformatörü kullanılır."
+      ],
+      "examTip": "Hoparlör bağlantı sorularında iki altın kuralı unutma: (1) Empedans direnç gibi hesaplanır (seri toplanır, paralel azalır) ama toplam güç HER İKİ bağlantıda da toplanır; (2) Hoparlör Zt < Amfi Zçıkış = tehlikeli kısa devre/yanma riski!",
+      "commonMistakes": [
+        "Hoparlör seçerken 190 W PMPO yazısına aldanıp 100 W RMS amplifikatöre bağlamak (hoparlör 30 W RMS ise kısa sürede yanar).",
+        "Hoparlör kutuplamasını test ederken 1,5 V pili uzun süre bağlı tutmak (sürekli DC akım ses bobinini yakar; sadece anlık değdirilip çekilir).",
+        "İki adet 8 Ω hoparlörü paralel bağlayınca toplam empedansın 16 Ω olacağını sanmak (paralelde 4 Ω, seride 16 Ω olur)."
+      ],
+      "realWorldExample": "Okul koridorları, camiler ve AVM'lerdeki 20 metreden uzun merkezi anons hatlarında ince kabloda güç kaybı olmaması için yüksek gerilimli/empedanslı hat (linye) transformatörleri (ör. 100 V hat sistemi) kullanılır.",
+      "textDiagram": "  3 Yollu Hoparlör Kabini (Crossover):     Hat Trafolu Dağıtım (>20 m):\n  Amfi -+-[ L1 (LPF) ]--------> Woofer (Bas)   [Amfi]--[300Ω Hat Tr.]\n        +-[ C1/L2 + C2/L3 ]---> Squawker (Orta)           |     |     |\n        +-[ C3/L4 (HPF) ]-----> Tweeter (Tiz)           [900Ω][900Ω][900Ω]\n                                                        (Paralel Zt = 300Ω)"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Q Çalışma (Sükûnet) Noktası",
+      "definition": "Girişe AC sinyal uygulanmadan önce DC polarma ile transistörün aktif bölgenin ortasında (tipik Vce ≈ Vcc/2) sabitlendiği statik akım ve gerilim çalışma noktası."
+    },
+    {
+      "term": "By-Pass (Dekuplaj) Kondansatörü",
+      "definition": "Emiter kararlılık direncine (RE) paralel bağlanarak DC polarma kararlılığını korurken AC sinyalleri şaseye aktarıp gerilim kazancı düşümünü engelleyen kondansatör."
+    },
+    {
+      "term": "AB Sınıfı Yükselteç",
+      "definition": "NPN ve PNP çıkış transistörlerine küçük bir ön polarma uygulanarak B sınıfındaki sıfır geçiş bozulmasını gideren, yüksek verimli ve kaliteli ses veren güç yükselteç sınıfı."
+    },
+    {
+      "term": "Kuplaj (Bağlantı)",
+      "definition": "Çok katlı yükselteçlerde bir kattan elde edilen sinyalin doğrudan, kondansatör (RC) veya transformatör yardımıyla bir sonraki kata en az kayıpla aktarılması işlemi."
+    },
+    {
+      "term": "Ön Yükselteç (Preamplifikatör)",
+      "definition": "Mikrofon gibi kaynaklardan gelen milivolt düzeyindeki çok zayıf ses sinyallerini işlenebilecek ve güç yükselteçlerini sürebilecek seviyeye çıkaran ilk yükselteç katı."
+    },
+    {
+      "term": "Ekolayzer",
+      "definition": "İkiden fazla ses frekans bandını (bas, orta, tiz alt bantları) ayrı RC filtreler ve potansiyometrelerle bağımsız olarak artırıp azaltan ton şekillendirme devresi."
+    },
+    {
+      "term": "Vumetre",
+      "definition": "Ses sistemlerinde amplifikatörün ses sinyal seviyesini elektromekanik ibre veya LED bar yardımıyla anlık olarak görsel izlemeyi sağlayan gösterge devresi."
+    },
+    {
+      "term": "RMS ve PMPO Gücü",
+      "definition": "RMS, hoparlör veya yükseltecin hasar görmeden sürekli verebileceği gerçek etkin güç; PMPO ise yalnızca reklam amaçlı belirtilen anlık maksimum tepe güç değeridir."
+    },
+    {
+      "term": "Woofer, Squawker ve Tweeter",
+      "definition": "Hoparlör kabininde sırasıyla alçak frekanslı bas sesleri (büyük çaplı), orta frekanslı sesleri ve yüksek frekanslı tiz sesleri (küçük çaplı) üreten hoparlör türleri."
+    },
+    {
+      "term": "Hat (Linye) Transformatörü",
+      "definition": "Amplifikatör ile hoparlörler arasındaki mesafe 20 metreyi aştığında kablo kayıplarını azaltmak ve çoklu hoparlör empedansını uygunlaştırmak için kullanılan transformatör."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Transistörlü yükselteçlerde en kararsız ve en kararlı DC polarma yöntemleri hangileridir?",
+      "back": "En kararsız yöntem Sabit Beyz Polarması; sıcaklık ve β değişimlerine karşı en kararlı yöntem ise Gerilim Bölücülü (Tam Kararlı / Birleşik) Polarmadır."
+    },
+    {
+      "front": "Emiteri ortak, beyzi ortak ve kollektörü ortak yükselteçlerin akım kazancı sembolleri ve faz farkları nelerdir?",
+      "back": "EO: β = Ic/Ib (180° faz farkı); BO: α = Ic/Ie < 1 (0° faz farkı); KO (Emiter İzleyici): γ = Ie/Ib, Av < 1 (0° faz farkı)."
+    },
+    {
+      "front": "A, B ve AB sınıfı güç yükselteçlerinin teorik verimleri ve temel özellikleri nelerdir?",
+      "back": "A sınıfı: %25 verim, sıfır distorsiyon, çok ısınır. B sınıfı: %78 verim, sıfır geçiş (crossover) bozulması var. AB sınıfı: yüksek verim + geçiş bozulması giderilmiş (en yaygın ses sınıfı)."
+    },
+    {
+      "front": "Doğrudan, RC ve Transformatörlü kuplaj yöntemlerinin en belirgin üstünlükleri nelerdir?",
+      "back": "Doğrudan: 0 Hz (DC) sinyalleri geçirme; RC: en yaygın, küçük boyutlu, DC yalıtımlı; Transformatörlü: en iyi empedans uygunlaştırma ve yüksek güç aktarımı."
+    },
+    {
+      "front": "Dijital bir eko (yankı) devresinin iç blok sırası nasıldır?",
+      "back": "Ses Girişi → ADC → RAM Hafıza (Gecikme Süresi Ayarı) → DAC → Orijinal Sinyal ile Birleştirme Devresi → Ses Çıkışı."
+    },
+    {
+      "front": "Bir amplifikatör çıkışına bağlanacak hoparlörün RMS gücü nasıl seçilmeli ve kutbu nasıl test edilmelidir?",
+      "back": "Hoparlörün RMS gücü yükseltecin RMS gücünün en az 1,5 katı olmalıdır. Kutuplama testi için 1,5 V pil uçları anlık dokundurulur; koni dışarı hareket ediyorsa pilin (+) ucu hoparlörün (+) ucudur."
+    },
+    {
+      "front": "Amplifikatör ile hoparlörler arasındaki mesafe 20 metreyi geçtiğinde neden hat (linye) transformatörü kullanılır?",
+      "back": "Uzun kablolarda oluşan omik güç kayıplarını önlemek ve birden fazla hoparlörün toplam empedansını yükselteç çıkışına uygunlaştırmak için."
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Emiteri ortak polarmalı bir yükselteçte RB1 polarma direnci gereğinden büyük seçilirse kollektör gerilimi Vc > Vcc/2 olur ve çıkışta pozitif alternansların şekli bozulur.",
+      "isTrue": true,
+      "explanation": "Doğru. RB1 büyüyünce Ib ve Ic azalır, Vc = Vcc − Ic·RC yükselerek Vcc/2'nin üstüne çıkar ve çıkışın pozitif tepeleri Vcc sınırında kırpılır."
+    },
+    {
+      "statement": "Kollektörü ortak (emiter izleyici) yükselteç bağlantısında giriş sinyali ile çıkış sinyali arasında 180° faz farkı vardır.",
+      "isTrue": false,
+      "explanation": "Yanlış. 180° faz farkı yalnızca emiteri ortak bağlantıda bulunur; kollektörü ortak ve beyzi ortak bağlantılarda faz farkı 0°'dir."
+    },
+    {
+      "statement": "RC kuplajlı yükselteçler, 0 Hz (DC) sinyallerin katlar arasında yükseltilmesi için en uygun kuplaj yöntemidir.",
+      "isTrue": false,
+      "explanation": "Yanlış. Kondansatör DC'de açık devre davrandığı için RC kuplaj DC sinyalleri geçirmez; DC sinyaller için doğrudan kuplaj kullanılmalıdır."
+    },
+    {
+      "statement": "Hoparlör etiketinde yazan PMPO değeri hoparlörün sürekli ve güvenli olarak çalışabileceği gerçek gücü ifade eder.",
+      "isTrue": false,
+      "explanation": "Yanlış. Sürekli ve gerçek güç RMS değeridir; PMPO yalnızca reklam amaçlı anlık maksimum değerdir ve o güçte hoparlör kısa sürede zarar görür."
+    },
+    {
+      "statement": "Bir amplifikatör çıkışına bağlanan hoparlörlerin toplam empedansı, yükselteç çıkış empedansından küçük olursa yükselteç aşırı akım nedeniyle arızalanabilir.",
+      "isTrue": true,
+      "explanation": "Doğru. Toplam yük empedansının düşmesi çıkış katından aşırı akım çekilmesine (kısa devre etkisine) ve güç transistörlerinin/entegresinin yanmasına yol açar."
+    },
+    {
+      "statement": "Büyük çaplı hoparlörler (woofer) alçak frekanslı bas sesler, küçük çaplı hoparlörler (tweeter) ise yüksek frekanslı tiz sesler için daha uygundur.",
+      "isTrue": true,
+      "explanation": "Doğru. Bas sesler yüksek hava kütlesi hareketi için geniş diyafram (woofer), tiz sesler ise hızlı titreşim için küçük hafif diyafram (tweeter) gerektirir."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Giriş sinyali yokken transistörün aktif bölgede sabit olarak çalıştığı statik akım ve gerilim noktasına ____ noktası denir.",
+      "answer": "Q çalışma",
+      "acceptableAnswers": [
+        "Q çalışma",
+        "Q",
+        "sükûnet",
+        "sükunet",
+        "çalışma"
+      ],
+      "hint": "İngilizce 'Quiescent' kelimesinin baş harfiyle anılır."
+    },
+    {
+      "prompt": "Emiteri ortak yükselteçte RE direncine paralel bağlanarak AC gerilim dalgalanmalarını şaseye aktaran kondansatöre ____ kondansatörü denir.",
+      "answer": "dekuplaj",
+      "acceptableAnswers": [
+        "dekuplaj",
+        "by-pass",
+        "bypass",
+        "aşırtma"
+      ],
+      "hint": "İngilizcesi 'by-pass' olan CE kondansatörü."
+    },
+    {
+      "prompt": "Çıkış sinyalinin emiterden alındığı, yüksek giriş empedanslı ve düşük çıkış empedanslı kollektörü ortak yükselteç devresine ____ adı da verilir.",
+      "answer": "emiter izleyici",
+      "acceptableAnswers": [
+        "emiter izleyici",
+        "emitter follower"
+      ],
+      "hint": "Çıkış gerilimi girişi neredeyse bire bir izler."
+    },
+    {
+      "prompt": "İnsan kulağının duyabildiği ses sinyallerinin frekans aralığı yaklaşık ____ arasındadır.",
+      "answer": "16 Hz - 20 kHz",
+      "acceptableAnswers": [
+        "16 Hz - 20 kHz",
+        "16 Hz-20 kHz",
+        "20 Hz - 20 kHz",
+        "16 Hz ile 20 kHz"
+      ],
+      "hint": "Ders kitabında verilen alt sınır 16 Hz, üst sınır 20 kHz'dir."
+    },
+    {
+      "prompt": "Yükselteç devresi çıkışına bağlanan hoparlörlerin RMS gücü, yükseltecin RMS gücünün en az ____ katı olmalıdır.",
+      "answer": "1,5",
+      "acceptableAnswers": [
+        "1,5",
+        "1.5"
+      ],
+      "hint": "Örneğin 20 W RMS amfi için en az 30 W RMS hoparlör seçilir."
+    },
+    {
+      "prompt": "Amplifikatör ile hoparlör arasındaki kablo mesafesi ____ metreyi geçtiğinde güç kaybını önlemek için hat (linye) transformatörleri kullanılır.",
+      "answer": "20",
+      "acceptableAnswers": [
+        "20"
+      ],
+      "hint": "Geniş alan seslendirme sistemlerinde hat trafosu eşik mesafesi."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Gerilim Bölücülü Polarma",
+      "right": "RB1, RB2 ve RE ile sıcaklık ve β değişimine karşı en kararlı DC polarma"
+    },
+    {
+      "left": "Beyzi Ortak (BO) Yükselteç",
+      "right": "Akım kazancı 1'den küçük (α < 1), 0° faz farklı ve yüksek frekansa uygun bağlantı"
+    },
+    {
+      "left": "AB Sınıfı Güç Yükselteci",
+      "right": "Ön polarmalı NPN-PNP çifti ile geçiş bozulması giderilmiş verimli ses yükselteci"
+    },
+    {
+      "left": "Transformatörlü Kuplaj",
+      "right": "Katlar arasında DC yalıtımı ile birlikte en iyi empedans uygunlaştırmayı sağlayan bağlantı"
+    },
+    {
+      "left": "TDA2030 / TDA7294",
+      "right": "Soğutucu gerektiren 14 W ve 100 W gücünde entegreli ses güç amplifikatörleri"
+    },
+    {
+      "left": "Woofer / Squawker / Tweeter",
+      "right": "Sırasıyla bas, orta ve tiz frekanslar için ayrılmış üç yollu hoparlör türleri"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Gerilim bölücülü tam kararlı polarmalı bir transistör yükselteç devresinde Vcc = 12 V, RB1 = 10 kΩ, RB2 = 2 kΩ ve RE = 1 kΩ olarak verilmiştir. Silisyum transistör (Vbe = 0,7 V) için yaklaşık emiter akımı (Ie) kaç mA'dır?",
+      "options": [
+        "0,7 mA",
+        "1,3 mA",
+        "2,0 mA",
+        "6,0 mA"
+      ],
+      "correctIndex": 1,
+      "explanation": "Beyz gerilimi VB = Vcc · RB2 / (RB1 + RB2) = 12 × 2 / (10 + 2) = 2 V bulunur. Emiter gerilimi VE = VB − Vbe = 2 − 0,7 = 1,3 V ve emiter akımı Ie = VE / RE = 1,3 V / 1 kΩ = 1,3 mA olur."
+    },
+    {
+      "question": "Aşağıdaki transistörlü yükselteç bağlantılarından hangisi yüksek giriş empedansı, düşük çıkış empedansı, 0° faz farkı ve 1'den küçük gerilim kazancıyla tampon (emiter izleyici) olarak kullanılır?",
+      "options": [
+        "Emiteri ortak bağlantı",
+        "Beyzi ortak bağlantı",
+        "Kollektörü ortak bağlantı",
+        "Sabit beyzli A sınıfı bağlantı"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kollektörü ortak (Emiter İzleyici) bağlantıda giriş empedansı 20–300 kΩ, çıkış empedansı 300–500 Ω, gerilim kazancı < 1, akım kazancı yüksek ve faz farkı 0°'dir."
+    },
+    {
+      "question": "B sınıfı itme-çekme (push-pull) yükselteçlerde sıfır geçişi civarında oluşan ve ses kalitesini bozan geçiş (crossover) bozulması hangi yöntemle giderilir?",
+      "options": [
+        "Çıkış transistörlerinin soğutucusunu sökerek",
+        "Transistörlere diyot/direnç ağıyla küçük bir ön polarma uygulanıp AB sınıfına geçirilerek",
+        "Kuplaj kondansatörünü kısa devre ederek",
+        "Hoparlörü ters kutupta bağlayarak"
+      ],
+      "correctIndex": 1,
+      "explanation": "B sınıfında 0,7 V beyz-emiter eşiği nedeniyle sinyal sıfırdan geçerken iki transistör de kısa süreli kesimde kalır. Diyotlarla küçük ön polarma verilip AB sınıfı yapıldığında bu ölü bölge ortadan kalkar."
+    },
+    {
+      "question": "Bir ses güç yükselteci 30 V DC güç kaynağından 1,2 A ortalama akım çekmektedir. Yükselteç çıkışından 8 Ω hoparlöre 21,6 W AC (RMS) güç aktarıldığına göre bu yükseltecin verimi (%η) kaçtır?",
+      "options": [
+        "%25",
+        "%50",
+        "%60",
+        "%72"
+      ],
+      "correctIndex": 2,
+      "explanation": "DC giriş gücü Pdc = Vcc · Ic = 30 V × 1,2 A = 36 W'tır. Verim %η = (Pac / Pdc) × 100 = (21,6 / 36) × 100 = %60 olarak hesaplanır."
+    },
+    {
+      "question": "Çıkış empedansı 4 Ω ve çıkış gücü 40 W RMS olan bir ses amplifikatörüne, elimizdeki 8 Ω ve 30 W RMS özellikli özdeş iki hoparlör nasıl bağlanmalıdır?",
+      "options": [
+        "Seri bağlanmalıdır (toplam 16 Ω, 60 W RMS).",
+        "Paralel bağlanmalıdır (toplam 4 Ω, 60 W RMS).",
+        "Yalnızca tek bir hoparlör bağlanmalıdır (8 Ω, 30 W RMS).",
+        "Aralarına 10 kΩ direnç konarak seri bağlanmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "İki adet 8 Ω, 30 W RMS hoparlör paralel bağlandığında toplam empedans Zt = 8 / 2 = 4 Ω (amfi çıkış empedansıyla tam uyumlu) ve toplam güç Ptop = 30 + 30 = 60 W RMS (amfi gücünün 1,5 katı: 40 × 1,5 = 60 W) olur."
+    },
+    {
+      "question": "Üç yollu bir hoparlör kabininde alçak frekanslı bas sinyallerin yalnızca woofer hoparlöre gitmesini sağlamak amacıyla hoparlöre seri bağlanan pasif eleman aşağıdakilerden hangisidir?",
+      "options": [
+        "Seri kondansatör",
+        "Seri bobin (endüktör)",
+        "Seri Zener diyot",
+        "Seri LDR"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bobinin endüktif reaktansı XL = 2πfL frekansla doğru orantılıdır; yüksek frekanslı tiz sinyallere büyük zorluk gösterip engellerken alçak frekanslı bas sinyalleri woofer hoparlöre geçirir."
+    },
+    {
+      "question": "300 Ω sekonder çıkışlı bir hat transformatörüne 20 metreden uzun bir koridor hattı boyunca dört adet özdeş hoparlör hat transformatörü paralel bağlanacaktır. Tam empedans uyumu için her bir hoparlör hat transformatörünün primer empedansı kaç Ω seçilmelidir?",
+      "options": [
+        "75 Ω",
+        "300 Ω",
+        "900 Ω",
+        "1200 Ω"
+      ],
+      "correctIndex": 3,
+      "explanation": "Dört özdeş primer paralel bağlandığında Zt = Z_tek / 4 = 300 Ω olmalıdır. Buradan Z_tek = 4 × 300 Ω = 1200 Ω bulunur."
+    },
+    {
+      "question": "Temrin 79 (TDA2030 — 14 W) ve Temrin 80 (TDA7294 — 100 W) güç yükselteç uygulamalarında entegrelere mutlaka metal soğutucu bağlanmasının temel nedeni nedir?",
+      "options": [
+        "Entegrenin çalışma frekansını 88 MHz'e çıkarmak",
+        "Yükseltecin verim kaybı olarak ısıya dönüşen gücünü uzaklaştırarak maksimum jonksiyon sıcaklığının aşılmasını ve entegrenin yanmasını önlemek",
+        "Sinyal girişindeki DC bileşeni filtrelemek",
+        "Hoparlör empedansını 4 Ω'dan 8 Ω'a yükseltmek"
+      ],
+      "correctIndex": 1,
+      "explanation": "AB sınıfı güç yükselteçlerinde kaynaktan çekilen gücün bir kısmı entegre içindeki çıkış transistörlerinde ısıya dönüşür. Soğutucu (heatsink) olmadan maksimum jonksiyon sıcaklığı hızla aşılır ve entegre termal korumaya geçer veya yanar."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Gerilim bölücülü tam kararlı polarmalı bir transistörde ortam sıcaklığı arttığında devrenin kendini otomatik olarak dengeleme (stabilizasyon) adımlarını sıraya diziniz:",
+      "items": [
+        "Sıcaklık artışıyla birlikte transistörün β akım kazancı ve dolayısıyla Ic kollektör akımı artmaya başlar.",
+        "Artan kollektör/emiter akımı, RE emiter direnci üzerinde düşen VRE gerilimini yükseltir.",
+        "RB2 üzerindeki sabit gerilime karşılık VRE yükseldiği için Vbe gerilimi ve beyz akımı Ib azalır.",
+        "Ib akımının azalması Ic = β·Ib artışını dizginleyerek Q çalışma noktasını sabit tutar."
+      ]
+    },
+    {
+      "prompt": "Komple bir konferans salonu ses sisteminde mikrofon sinyalinin hoparlöre kadar izlediği işlem katlarını doğru sıraya koyunuz:",
+      "items": [
+        "Mikrofonun ürettiği mV düzeyindeki zayıf sinyal Ön Yükselteç (Preamplifikatör) ile yükseltilir.",
+        "Mikser katında diğer ses kaynaklarıyla seviye dengesi kurularak tek sinyal hâline getirilir.",
+        "Ton kontrol / ekolayzer ve eko katlarında frekans dengesi ile akustik efektler ayarlanır.",
+        "Güç yükselteci (AB sınıfı) sinyali hoparlörleri sürecek RMS güç seviyesine çıkarır."
+      ]
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Dört Adet 4 Ω Hoparlörün 4 Ω Amplifikatöre Yanlışlıkla Paralel Bağlanması",
+      "scenario": "Okul tören alanında kullanılan 4 Ω çıkış empedanslı 100 W RMS amplifikatöre, bir öğrenci dört adet 4 Ω / 50 W RMS kabin hoparlörünü doğrudan paralel olarak bağlıyor. Ses açıldığında amplifikatör birkaç saniye içinde aşırı ısınıp koruma moduna geçiyor (veya sigorta atıyor). Empedans ölçümünde toplam yükün 1 Ω'a düştüğü görülüyor.",
+      "question": "Dört adet 4 Ω hoparlörle 4 Ω amplifikatör çıkışına tam empedans uyumu sağlamak için doğru bağlantı şekli ne olmalıdır?",
+      "options": [
+        "Dördü birden seri bağlanmalıdır (Zt = 16 Ω).",
+        "İkişerli iki seri grup (her biri 4 + 4 = 8 Ω) oluşturulup bu iki grup birbirine paralel bağlanmalıdır (Zt = 8 // 8 = 4 Ω).",
+        "Hoparlörlerden üçü iptal edilip sadece biri 10 Ω dirençle seri bağlanmalıdır.",
+        "Tüm hoparlörlerin kutupları ters çevrilerek tekrar paralel bağlanmalıdır."
+      ],
+      "correctIndex": 1,
+      "explanation": "Dört adet 4 Ω hoparlör paralel bağlanırsa Zt = 4/4 = 1 Ω olur ve amfiye kısa devre etkisi yaparak aşırı akım çeker. İkişer hoparlör seri bağlanarak iki adet 8 Ω kol elde edilir; bu iki 8 Ω kol paralel bağlandığında Zt = (8×8)/(8+8) = 4 Ω (tam uyum) ve toplam güç 200 W RMS (güvenli) sağlanır."
+    },
+    {
+      "title": "İki Hoparlörlü Kabinde Bas Seslerin Zayıflaması ve Faz İptali",
+      "scenario": "Bir teknisyen, aynı kabin içine iki özdeş 8 Ω bas hoparlörü paralel bağlayıp 4 Ω amfiye takıyor. Ancak iki hoparlör birlikte çalarken beklenenin aksine bas seslerin tek hoparlöre göre belirgin biçimde zayıfladığı duyuluyor. Hoparlör terminallerinde +/− işareti bulunmadığı için teknisyen kabloları rastgele lehimlediğini hatırlıyor.",
+      "question": "Bas seslerin zayıflamasının nedeni nedir ve kutuplar güvenli biçimde nasıl doğrulanır?",
+      "options": [
+        "Hoparlörler ters fazda bağlanmıştır (biri ileri iterken diğeri geri çekip ses dalgalarını sönümlemektedir); 1,5 V pil uçları her hoparlöre anlık dokundurulup koni dışarı çıktığında pilin (+) ucu hoparlörün (+) ucu olarak işaretlenerek aynı fazda bağlanmalıdır.",
+        "Paralel bağlantı ses dalgalarını her zaman iptal eder; seri bağlanmalıdır.",
+        "Hoparlörlere 12 V DC adaptör sürekli bağlanarak kutup yönü 1 dakika gözlemlenmelidir.",
+        "Kabin içine bir vumetre eklenmelidir."
+      ],
+      "correctIndex": 0,
+      "explanation": "Ters kutuplanan iki hoparlör 180° faz farkıyla çalışır ve özellikle düşük frekanslı bas seslerde akustik iptal (zayıflama) oluşturur. 1,5 V pil uçları hoparlöre yalnızca ANLIK değdirilerek koninin dışarı hareket ettiği (+) uç tespit edilir ve tüm hoparlörler aynı fazda bağlanır."
+    }
+  ]
+}

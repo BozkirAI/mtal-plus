@@ -1,0 +1,441 @@
+{
+  "id": "10-elektrik-elektronik-kumanda-teknikleri-atolyesi-u2",
+  "grade": 10,
+  "field": "elektrik-elektronik",
+  "fieldName": "Elektrik-Elektronik Teknolojisi",
+  "subject": "Kumanda Teknikleri Atölyesi",
+  "subjectSlug": "kumanda-teknikleri-atolyesi",
+  "unitNumber": 2,
+  "title": "Asenkron Motorlara Yol Verme Teknikleri",
+  "estimatedMinutes": 40,
+  "sourceBook": {
+    "title": "Kumanda Teknikleri Atölyesi 10",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/KUMANDA TEKNİKLERİ ATÖLYESİ-10 (Elektrik Elektronik Teknolojisi).pdf",
+    "pages": "94-113",
+    "chapter": "2. Öğrenme Birimi"
+  },
+  "summaryCards": [
+    {
+      "heading": "Asenkron Motorlarda Kalkınma Akımı ve Olumsuz Etkileri",
+      "coreIdea": "Asenkron motorlar ilk kalkınma anında rotor durduğu ve zıt EMK en küçük değerde olduğu için şebekeden anma akımının 3 ila 6 katı kalkınma akımı çeker; gücü 4 kW (≈5 HP) üzerindeki motorlara özel yol verme yöntemleri uygulanır.",
+      "detailedExplanation": "Durmakta olan bir üç fazlı asenkron motora şebeke gerilimi uygulandığında stator sargılarında oluşan döner manyetik alan kuvvet çizgilerinin tamamı durgun rotor çubuklarını maksimum bağıl hızla keser. Bu anda rotor devri nr = 0 olduğundan zıt EMK en küçük değerindedir; rotorda indüklenen gerilim ve kısa devre akımı en yüksek seviyeye ulaşır. Buna bağlı olarak motor şebekeden anma akımının 3 ila 6 katı büyüklüğünde kalkınma (yol alma, kalkış) akımı çeker. Rotor dönmeye başlayıp hızlandıkça stator döner alan hızı (ns) ile rotor hızı (nr) arasındaki fark azalır, zıt EMK yükselir ve çekilen akım normal anma değerine iner. Kalkınma akımı kısa süreli olsa da büyük güçlü motorlarda ciddi sorunlara yol açar. Şebeke üzerindeki en belirgin etkisi büyük gerilim düşümleridir; örneğin 100 kW gücündeki bir motor kalkınırken aynı hattan beslenen atölye lambalarının ışık şiddeti 3-4 saniye boyunca gözle görülür biçimde azalır ve hassas cihazlar etkilenebilir. Motor üzerindeki etkisi ise yüksek akımın sargılarda aşırı ısınmaya (I²·R kaybı) yol açması ve yalıtım malzemelerinin zamanla zarar görmesidir. Bu nedenle gücü 4 kW (yaklaşık 5 HP) ve altında olan motorlara direkt yol verilirken, 4 kW üzerindeki motorlarda kalkış akımını sınırlandıran yöntemler kullanılır.",
+      "bulletPoints": [
+        "Kalkınma akımı motor gücüne ve kutup sayısına bağlı olarak anma akımının 3-6 katıdır.",
+        "İlk anda rotor durduğu için zıt EMK minimum, rotor akımı ve şebeke akımı maksimumdur.",
+        "Şebekeye etkisi: Yüksek akım hatlarda ani gerilim düşümüne ve ışık kırpışmasına yol açar.",
+        "Motora etkisi: Sargılarda aşırı ısınma oluşturarak yalıtım ömrünü kısaltır.",
+        "4 kW (≈5 HP) altındaki motorlara direkt yol verilir; 4 kW üzeri motorlarda yol verme yöntemi uygulanır."
+      ],
+      "examTip": "Kalkınma akımının neden yüksek olduğunu soran sorularda anahtar kavram 'ilk anda rotorun durması nedeniyle zıt EMK'nın en küçük değerde olması'dır.",
+      "commonMistakes": [
+        "Direkt yol verme sınırını 4 kW yerine 40 kW sanmak.",
+        "Kalkınma akımının motorun tüm çalışma süresi boyunca sabit kaldığını düşünmek."
+      ],
+      "realWorldExample": "Bir fabrikada 100 kW'lık taş kırma makinesi motoru direkt kalkındırıldığında atölyedeki tüm aydınlatma armatürleri 3-4 saniye boyunca kısılır ve aynı panodaki hassas PLC güç kaynakları gerilim çökmesi uyarısı verebilir.",
+      "textDiagram": "  Akım (I)\n   |\n 6x| *  <-- Kalkınma Akımı (nr = 0, Zıt EMK min)\n   |  *\\\n   |    *\\\n 1x|-------*===============  <-- Anma Akımı (In)\n   +-------------------------> Zaman (t)\n     |<-3-4 sn->| Normal Çalışma"
+    },
+    {
+      "heading": "Yıldız-Üçgen (λ/Δ) Yol Verme Prensibi ve Şartları",
+      "coreIdea": "Yıldız-üçgen yol vermede motor önce yıldız bağlanarak sargı gerilimi Uh/√3'e ve kalkış akımı 1/3 değerine düşürülür; motor hızlandıktan sonra üçgen bağlantıya geçilerek nominal çalışmaya devam edilir.",
+      "detailedExplanation": "Yıldız-üçgen (λ/Δ) yol verme, kalkış akımını düşürmede kullanılan en ekonomik ve yaygın klasik yöntemdir. Bu yöntemin uygulanabilmesi için iki temel şart vardır: Motorun altı klemens ucunun da (U1-V1-W1 ve U2-V2-W2) dışarıya çıkmış olması ve motorun üçgen (Δ) bağlı çalışma geriliminin şebeke hat gerilimine eşit olması gerekir (örneğin 380-400 V üç fazlı şebeke için etiketinde Δ 380 V / 400 V yazmalıdır). Klemens kutusundaki köprüler mutlaka sökülür ve altı kablo ile panoya bağlanır. Kalkış anında motor yıldız (λ) bağlandığında her bir stator sargısına uygulanan gerilim hat geriliminin 1/√3'üne (Uf = Uh / 1,73 ≈ %58) düşer. Gerilimin √3 kat azalmasıyla faz akımı da √3 kat azalır; ayrıca yıldızda hat akımı faz akımına eşitken üçgende √3 katı olduğundan, şebekeden çekilen kalkış akımı üçgen kalkışa göre tam 1/3 oranına düşer. Benzer şekilde kalkış momenti de 1/3 oranında azalır; bu yüzden yıldız-üçgen yol verme boşta veya hafif yükte kalkınan motorlar için uygundur. Motor kalkınıp nominal hızın yaklaşık %80'ine ulaştığında (genellikle 5-15 saniye içinde) yıldız bağlantısı açılır, kısa bir geçiş beklemesi (ms) sonrası üçgen bağlantıya geçilir.",
+      "bulletPoints": [
+        "Yıldız kalkışta sargı gerilimi Uh / 1,73 değerine, şebekeden çekilen kalkış akımı ise 1/3 değerine düşer.",
+        "Motor etiketindeki üçgen çalışma gerilimi mutlaka şebeke hat gerilimine (380-400 V) eşit olmalıdır.",
+        "Bağlantı yapılmadan önce motor klemens tablosundaki tüm köprüler mutlaka sökülmelidir.",
+        "Şebekede yıldız çalışması gereken (λ 380 V) bir motor yanlışlıkla üçgen çalıştırılırsa 1,73 kat fazla gerilimle yanar.",
+        "Yıldızda kalma süresi gereğinden uzun tutulursa düşük moment ve yüksek kayma nedeniyle sargılar ısınır."
+      ],
+      "examTip": "Yıldız-üçgen yol vermede şu iki oranı ezbere bil: Sargı gerilimi 1/√3 (%58) olur, şebekeden çekilen akım (ve kalkış momenti) 1/3 (%33) olur.",
+      "commonMistakes": [
+        "Motor klemensindeki fabrika köprülerini sökmeden yıldız-üçgen panosuna 6 kablo bağlayıp kısa devre oluşturmak.",
+        "230/400 V (Δ/λ) etiketli motoru 400 V şebekede yıldız-üçgen yol vermeye sokup üçgene geçince motoru yakmak."
+      ],
+      "realWorldExample": "15 kW, Δ 400 V etiketli bir santrifüj su pompası motoru direkt kalkınmada 180 A çekerken, yıldız-üçgen yol verme ile kalkış akımı 60 A seviyesine indirilir ve şebeke gerilim düşümü önlenir.",
+      "textDiagram": "  YILDIZ (Kalkış)                     ÜÇGEN (Normal Çalışma)\n  K1 (Ana) + K2 (Yıldız) Çekili       K1 (Ana) + K3 (Üçgen) Çekili\n  U1-V1-W1 <--- L1-L2-L3              U1-W2 <-- L1\n  W2-U2-V2 <--- Kısa Devre (K2)       V1-U2 <-- L2\n                                      W1-V2 <-- L3\n  Uf = Uh / 1,73 | I_kalkış = IΔ / 3  Uf = Uh | I = In (Tam Güç)"
+    },
+    {
+      "heading": "Yıldız-Üçgen Yol Verme Devreleri: Paket Şalter, λ/Δ Rölesi ve Otomatik Devre",
+      "coreIdea": "Yıldız-üçgen geçişi küçük motorlarda manuel paket şalterle, sanayi panolarında ise yıldız-üçgen zaman rölesi veya düz zaman rölesi ile üç kontaktör (K1 ana, K2 yıldız, K3 üçgen) üzerinden elektriksel kilitlemeli olarak yapılır.",
+      "detailedExplanation": "Yıldız-üçgen yol verme üç farklı devre mimarisiyle uygulanabilir. Birinci yöntem olan yıldız-üçgen paket şalterle yol vermede şalter önce λ konumuna alınarak (1-2, 5-6, 7-8, 11-12, 13-14 kontakları kapalı) motor yıldız kalkındırılır, yol alma tamamlanınca Δ konumuna geçirilerek (1-2, 3-4, 5-6, 9-10, 13-14, 15-16 kontakları kapalı) U1-W2, V1-U2, W1-V2 uçları birleştirilir. Bu yöntemde geçiş süresini operatör belirlediği için hata riski vardır. İkinci yöntem olan yıldız-üçgen zaman röleli devrede röle üzerinde iki ayrı ayar potansiyometresi bulunur: yıldız çalışma süresi (saniye) ve yıldızdan üçgene geçiş boşluk süresi (milisaniye). Rölenin 2 numaralı ucu ortak, 3 numaralı ucu yıldız (K2), 1 numaralı ucu üçgen (K3) çıkışıdır. S1 start butonuna basıldığında K1 ana kontaktörü enerjilenip kendini mühürler ve λ/Δ rölesini besler; yıldız kontağı anında kapanarak K2 (λ) kontaktörünü çektirir. Ayarlanan süre dolduğunda K2 bırakır, birkaç on milisaniyelik ark sönme gecikmesi sonrası K3 (Δ) kontaktörü çeker. Üçüncü yöntem olan standart düz zaman röleli otomatik yıldız-üçgen devresinde ise zaman rölesi süresi dolunca NC kontağı K2'yi açar, NO kontağı K3'ü kapatır ve K3 kendini mühürleyerek zaman rölesini devreden çıkarabilir. Tüm otomatik devrelerde K2 ve K3 kontaktörleri arasında faz-faz kısa devresini önlemek için mutlaka elektriksel kilitleme (karşılıklı 21-22 NC kontakları) yapılır.",
+      "bulletPoints": [
+        "Otomatik yıldız-üçgen güç devresinde 3 kontaktör bulunur: K1 (ana), K2 (yıldız), K3 (üçgen).",
+        "K2 (yıldız) ve K3 (üçgen) kontaktörleri aynı anda çekerse faz-faz kısa devresi oluşur; elektriksel kilitleme zorunludur.",
+        "λ/Δ zaman rölesinde yıldız çalışma süresi (sn) ve yıldız-üçgen geçiş bekleme süresi (ms) ayrı ayarlanır.",
+        "Termik aşırı akım rölesi K1 ana kontaktörü altına bağlanırsa akım ayarı motor anma akımının 0,58 katına (If = In / √3) yapılır.",
+        "Paket şalter diyagramındaki 'X' işaretleri o konumda hangi kontakların kapalı olduğunu gösterir."
+      ],
+      "examTip": "Yıldız-üçgen zaman rölesinde milisaniye (ms) cinsinden geçiş bekleme süresi, yıldız kontaktörü (K2) açılırken oluşan ark tamamen sönmeden üçgen kontaktörünün (K3) kapanıp kısa devre yapmasını önlemek içindir.",
+      "commonMistakes": [
+        "K2 (yıldız) kontaktörünün üst uçlarını kısa devre etmeyi unutup motorun yıldızda hiç dönmemesine neden olmak.",
+        "K2 ve K3 arasına elektriksel kilitleme koymadan geçişte şiddetli kısa devre oluşturmak."
+      ],
+      "realWorldExample": "Bir fabrika hava kompresöründe 22 kW motor, 8 saniyelik yıldız süresi ve 50 ms geçiş gecikmesine ayarlı yıldız-üçgen zaman rölesiyle K1-K2-K3 kontaktör grubu üzerinden otomatik olarak yol alır.",
+      "textDiagram": "  L1 --[F2]--[F1 NC]--[S0 NC]--+--[S1 NO]--+--(K1)---------- N\n                               |           |\n                               +--[K1 NO]--+\n                               |\n                               +--[λ/Δ Röle A1-A2]---------- N\n                               |\n                               +--[λ/Δ (2-3) λ]--[K3 NC]--(K2 λ)-- N\n                               |\n                               +--[λ/Δ (2-1) Δ]--[K2 NC]--(K3 Δ)-- N"
+    },
+    {
+      "heading": "Soft Starter (Yumuşak Yol Verici) ve Frekans İnvertörü ile Yol Verme",
+      "coreIdea": "Soft starter her fazdaki ters paralel tristörlerle gerilimi kademeli artırıp azaltarak yumuşak kalkış/duruş sağlar; frekans invertörü ise gerilimle birlikte frekansı da değiştirerek hem en düşük kalkış akımıyla yol verir hem geniş aralıkta hız kontrolü yapar.",
+      "detailedExplanation": "Soft starter (yumuşak yol verici), asenkron motorlara uygulanan gerilimi mikroişlemci denetiminde kademeli olarak artıran tristör tabanlı bir güç elektroniği cihazıdır. Her bir faz hattında birbirine ters paralel bağlı iki adet tristör (SCR) bulunur. Tristörlerin tetikleme açısı yavaşça küçültülerek motora uygulanan etkin gerilim başlangıçta düşük bir değerden nominal şebeke gerilimine kadar yumuşak biçimde yükseltilir; duruş sırasında ise gerilim kademeli azaltılarak (yumuşak duruş) özellikle su pompalarındaki koç darbesi ve konveyörlerdeki mekanik sarsıntı engellenir. Motor nominal devrine ulaştığında tristörler üzerindeki iletim ısı kayıplarını önlemek için yumuşak yol verici bir bypass (baypas) kontaktörü ile devre dışı bırakılır ve motor doğrudan şebekeden beslenir. Frekans invertörleri (motor sürücüleri) ise hem gerilimi hem de frekansı (V/f oranı) birlikte değiştirir. Sadece yol verme amaçlı kullanıldığında soft starter ve yıldız-üçgene göre daha maliyetlidir; ancak çok geniş hız aralığında hassas devir ayarı, en düşük kalkış akımı, yüksek verim ve otomasyon haberleşmesi sunduğu için günümüzde hız kontrolü gereken tüm sistemlerde tercih edilir.",
+      "bulletPoints": [
+        "Soft starter her fazda ters paralel bağlı tristör çiftleriyle faz açısı kontrolü yaparak gerilimi kademeli artırır.",
+        "Motor nominal hıza ulaştığında bypass kontaktörü devreye girerek soft starter'ı ısı kaybından korur.",
+        "Yumuşak kalkış ve yumuşak duruş sayesinde kaplin, kayış, dişli ve boru hatlarındaki mekanik yıpranma en aza iner.",
+        "Frekans invertörü frekansı değiştirdiği için yalnızca kalkışta değil sürekli çalışmada da hassas hız kontrolü sağlar.",
+        "Soft starter devresinde de anma akımına uygun kısa devre ve aşırı yük koruma elemanları seçilmelidir."
+      ],
+      "examTip": "Sınavda 'Soft starter ile frekans invertörü arasındaki temel fark nedir?' diye sorulursa: Soft starter yalnızca gerilimi (tristörle) değiştirir ve kalkış/duruşta görev yapar; invertör ise frekans ve gerilimi birlikte değiştirerek sürekli hız kontrolü de yapar.",
+      "commonMistakes": [
+        "Soft starter ile motorun çalışma hızının sürekli olarak değiştirilebileceğini sanmak (soft starter frekansı değiştirmez).",
+        "Bypass kontaktörünün gereksiz olduğunu düşünmek; bypass yapılmazsa tristörler sürekli akım taşıyıp aşırı ısınır."
+      ],
+      "realWorldExample": "Büyük binaların yüksek basınçlı su terfi pompalarında ani duruşta boru patlatan su koçu darbesini önlemek için yumuşak duruş (soft stop) rampalı soft starter kullanılır.",
+      "textDiagram": "  L1-L2-L3 ---[MKŞ]---+---[ Ters Paralel Tristörler (Soft Starter) ]---+---( M 3~ )\n                      |                                                |\n                      +------------[ Bypass Kontaktörü (KM) ]----------+\n  * Kalkışta: Tristörler gerilimi rampayla artırır.\n  * Nominal hızda: KM kapanır, tristörler devreden çıkar."
+    },
+    {
+      "heading": "Çift Devirli Asenkron (Dahlander) Motorlar ve Yol Verilmesi",
+      "coreIdea": "Dahlander motorlar tek stator sargısının ortasından uçlar çıkarılarak kutup sayısının 1:2 oranında değiştirilmesiyle iki farklı devirde (örneğin 1500/3000 veya 750/1500 d/dk) çalışabilen çift devirli asenkron motorlardır.",
+      "detailedExplanation": "Asenkron motorlarda senkron hız ns = (120 × f) / 2p formülüne göre frekans sabitken kutup sayısı (2p) ile ters orantılıdır. Çift devirli (Dahlander) asenkron motorlarda stator sargıları büyük kutup sayısına (küçük devire) göre sarılır ve her faz sargısının ortasından ilave birer uç çıkarılır. Klemens tablosuna 1U-1V-1W (sargı giriş uçları) ve 2U-2V-2W (sargı orta uçları) olmak üzere 6 uç getirilir. Bu sargıların seri üçgen (Δ) veya çift yıldız (YY) bağlanmasıyla kutup sayısı yarıya indirilir ve devir sayısı tam iki katına çıkar. Tablo 2.1'e göre 50 Hz şebekede Dahlander kutup/devir çiftleri 2/4 kutup → 3000/1500 d/dk, 4/8 kutup → 1500/750 d/dk, 6/12 kutup → 1000/500 d/dk ve 8/16 kutup → 750/375 d/dk şeklindedir. Tipik bir Dahlander bağlantısında 1U-1V-1W uçlarına üç faz uygulanıp 2U-2V-2W boşta bırakıldığında motor düşük devirde (Δ bağlantı) çalışır. 2U-2V-2W uçlarına üç faz uygulanıp 1U-1V-1W uçları bir kontaktörle kısa devre (köprü) edildiğinde ise motor çift yıldız (YY) bağlanarak yüksek devirde çalışır. Düşük devirden yüksek devire geçerken motorun dönüş yönünün terslenmemesi için kontaktör bağlantılarında faz sırasının (L1-L2-L3) korunması şarttır.",
+      "bulletPoints": [
+        "Dahlander motorda klemens uçları 1U-1V-1W ve 2U-2V-2W olarak adlandırılır.",
+        "Düşük devir (büyük kutup sayısı): 1U-1V-1W uçlarına 3 faz uygulanır, 2U-2V-2W açık bırakılır (Δ).",
+        "Yüksek devir (küçük kutup sayısı): 2U-2V-2W uçlarına 3 faz uygulanır, 1U-1V-1W köprülenir (YY).",
+        "50 Hz'de standart devir çiftleri: 3000/1500 (2/4p), 1500/750 (4/8p), 1000/500 (6/12p), 750/375 (8/16p).",
+        "Düşük ve yüksek devir kontaktörleri arasında elektriksel kilitleme yapılır ve faz sırası aynı tutulur."
+      ],
+      "examTip": "Dahlander motor bağlantısında yüksek devir için iki kontaktör (besleme + 1U-1V-1W köprüleme), düşük devir için tek kontaktör (1U-1V-1W besleme) gerekir; toplam 3 kontaktör kullanılır.",
+      "commonMistakes": [
+        "Dahlander motorun iki bağımsız sargılı çift devirli motorla karıştırılması (Dahlander'da tek sargı ortadan bölünür ve devir oranı daima 1:2'dir).",
+        "Yüksek devirde 1U-1V-1W uçlarını köprülemeyi unutmak veya faz sırasını değiştirerek motorun ani ters yön darbesi almasına yol açmak."
+      ],
+      "realWorldExample": "Çift hızlı asansörlerde ve torna/matkap tezgâhlarında Dahlander motor kullanılarak yüksek hızda seyir/işleme, düşük hızda ise hassas kata yanaşma veya kılavuz çekme gerçekleştirilir.",
+      "textDiagram": "  DAHLANDER MOTOR BAĞLANTISI (Δ / YY)\n  Düşük Devir (K1):  L1-L2-L3 ---> 1U-1V-1W  (2U-2V-2W boşta)\n  Yüksek Devir (K2+K3):\n                     L1-L2-L3 ---> 2U-2V-2W (K2 ile)\n                     1U===1V===1W  Kısa Devre (K3 ile)\n  * Örn: 4/8 kutup -> Düşük 750 d/dk | Yüksek 1500 d/dk"
+    }
+  ],
+  "glossaryTerms": [
+    {
+      "term": "Kalkınma (Yol Alma) Akımı",
+      "definition": "Asenkron motorun duruştan harekete geçtiği ilk anda zıt EMK'nın minimum olması nedeniyle şebekeden çektiği, anma akımının 3-6 katı büyüklüğündeki akımdır.",
+      "note": "4 kW üzeri motorlarda yol verme yöntemleriyle sınırlandırılır."
+    },
+    {
+      "term": "Direkt Yol Verme",
+      "definition": "Herhangi bir akım/gerilim düşürücü düzenek kullanmadan motorun doğrudan şebeke gerilimine bağlanmasıyla çalıştırılmasıdır.",
+      "note": "Gücü 4 kW (≈5 HP) altında olan motorlarda uygulanır."
+    },
+    {
+      "term": "Yıldız-Üçgen (λ/Δ) Yol Verme",
+      "definition": "Üçgen gerilimi şebeke gerilimine eşit olan üç fazlı asenkron motorun kalkışta yıldız bağlanarak akımının 1/3'e düşürülmesi, hızlanınca üçgen bağlantıya geçirilmesidir.",
+      "note": "Kalkış akımını düşürmede en ekonomik klasik yöntemdir."
+    },
+    {
+      "term": "Yıldız-Üçgen Zaman Rölesi",
+      "definition": "Yıldız çalışma süresini (sn) ve yıldızdan üçgene geçiş boşluk süresini (ms) ayrı ayrı ayarlayarak otomatik λ/Δ geçişini yöneten özel zaman rölesidir.",
+      "note": "Ortak (2), yıldız (3) ve üçgen (1) kontak uçlarına sahiptir."
+    },
+    {
+      "term": "Soft Starter (Yumuşak Yol Verici)",
+      "definition": "Her fazda ters paralel bağlı tristörlerle motora uygulanan gerilimi kademeli artırıp azaltarak sarsıntısız kalkış ve duruş sağlayan mikroişlemcili cihazdır.",
+      "note": "Nominal devirde bypass kontaktörü ile devreden çıkarılır."
+    },
+    {
+      "term": "Bypass Kontaktörü",
+      "definition": "Soft starter ile yol alan motor nominal hıza ulaştıktan sonra güç akımını tristörler yerine doğrudan şebekeden geçirerek cihazı ısınmadan koruyan kontaktördür.",
+      "note": "Yumuşak yol vericiye paralel bağlanır."
+    },
+    {
+      "term": "Dahlander Motor",
+      "definition": "Stator sargılarının ortalarından uçlar çıkarılarak (1U-1V-1W, 2U-2V-2W) kutup sayısının 1:2 oranında değiştirilmesiyle iki farklı devirde çalışabilen asenkron motordur.",
+      "note": "Δ bağlantıda düşük devir, YY bağlantıda yüksek devir elde edilir."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Asenkron motorlar ilk kalkınma anında anma akımının kaç katı akım çeker?",
+      "back": "Yaklaşık 3 ila 6 katı akım çeker.",
+      "hint": "Rotor ilk anda durduğu için zıt EMK minimumdur.",
+      "tag": "Kalkınma"
+    },
+    {
+      "front": "Kaç kW üzeri asenkron motorlarda yol verme yöntemi uygulanması gerekir?",
+      "back": "Gücü 4 kW'tan (yaklaşık 5 HP) büyük motorlarda yol verme yöntemi uygulanır.",
+      "hint": "4 kW altı motorlara direkt yol verilebilir.",
+      "tag": "Kural"
+    },
+    {
+      "front": "Yıldız-üçgen yol vermede kalkış gerilimi ve kalkış akımı hangi oranda azalır?",
+      "back": "Sargı gerilimi Uh / 1,73 (1/√3) değerine, şebekeden çekilen kalkış akımı ise 1/3 değerine düşer.",
+      "hint": "Gerilim √3 kat, akım 3 kat düşer.",
+      "tag": "Yıldız-Üçgen"
+    },
+    {
+      "front": "Yıldız-üçgen yol verme uygulanabilmesi için motor etiketinde hangi şart aranır?",
+      "back": "Motorun üçgen (Δ) çalışma gerilimi şebeke hat gerilimine (380-400 V) eşit olmalıdır.",
+      "hint": "Normal çalışmada motor üçgen bağlı kalacaktır.",
+      "tag": "Yıldız-Üçgen"
+    },
+    {
+      "front": "Soft starter içinde her fazda hangi yarı iletken anahtarlama elemanları bulunur?",
+      "back": "Her fazda birbirine ters paralel bağlı iki adet tristör (SCR) bulunur.",
+      "hint": "AC gerilimin her iki alternansını kontrol etmek için ters paralel bağlanırlar.",
+      "tag": "Soft Starter"
+    },
+    {
+      "front": "4/8 kutuplu bir Dahlander motorun 50 Hz şebekedeki devir sayıları nedir?",
+      "back": "Yüksek devir 1500 devir/dk (4 kutup), düşük devir 750 devir/dk (8 kutup).",
+      "hint": "ns = 120 × 50 / 2p formülünü her iki kutup sayısı için uygula.",
+      "tag": "Dahlander"
+    },
+    {
+      "front": "Dahlander motorda yüksek devir elde etmek için klemens uçları nasıl bağlanır?",
+      "back": "2U-2V-2W uçlarına üç faz uygulanır ve 1U-1V-1W uçları kısa devre (köprü) edilir (çift yıldız YY).",
+      "hint": "Düşük devirde 1U-1V-1W beslenir, 2U-2V-2W boşta kalır.",
+      "tag": "Dahlander"
+    },
+    {
+      "front": "Yıldız-üçgen zaman rölesinin üzerinde neden iki ayrı zaman ayarı (sn ve ms) vardır?",
+      "back": "Saniye ayarı yıldız çalışma süresini, milisaniye ayarı ise yıldız kontaktörü açıldıktan sonra üçgen kontaktörü kapanana kadarki ark sönme geçiş süresini belirler.",
+      "hint": "Kısa devreyi önlemek için geçişte kısa bir ölü zaman gerekir.",
+      "tag": "Zaman Rölesi"
+    }
+  ],
+  "trueFalse": [
+    {
+      "statement": "Asenkron motorlarda rotor dönmeye başladıkça zıt EMK artar ve şebekeden çekilen kalkınma akımı giderek azalır.",
+      "isTrue": true,
+      "explanation": "Rotor hızlandıkça (ns - nr) farkı azalır, zıt EMK yükselir ve akım anma değerine düşer."
+    },
+    {
+      "statement": "Yıldız-üçgen yol verme yönteminde motor klemensindeki köprüler takılı bırakılmalıdır.",
+      "isTrue": false,
+      "explanation": "Yıldız-üçgen yol vermede klemens köprüleri mutlaka sökülür; yıldız ve üçgen köprüleme işlemleri dışarıdaki kontaktörler veya paket şalterle yapılır."
+    },
+    {
+      "statement": "Soft starter, motor nominal devrine ulaştıktan sonra bypass kontaktörü ile devre dışı bırakılarak motor doğrudan şebekeden beslenir.",
+      "isTrue": true,
+      "explanation": "Bypass kontaktörü sayesinde tristörler sürekli çalışmada devrede kalmaz, ısınma ve enerji kaybı önlenir."
+    },
+    {
+      "statement": "Yıldız-üçgen paket şalterle yol vermede motorun yıldız konumunda gereğinden uzun süre çalıştırılması sargılara zarar vermez.",
+      "isTrue": false,
+      "explanation": "Yük altında uzun süre düşük gerilimle yıldızda kalmak yüksek kaymaya ve aşırı akım/ısınmaya yol açarak sargılara zarar verir."
+    },
+    {
+      "statement": "Dahlander motorlarda kutup sayısı artırıldığında motorun devir sayısı azalır.",
+      "isTrue": true,
+      "explanation": "ns = (120 × f) / 2p formülüne göre frekans sabitken kutup sayısı ile devir sayısı ters orantılıdır."
+    },
+    {
+      "statement": "Frekans invertörü yalnızca yol verme değil, geniş aralıkta sürekli hız kontrolü de sağladığı için yüksek performanslı uygulamalarda tercih edilir.",
+      "isTrue": true,
+      "explanation": "Frekans ve gerilimi birlikte ayarlayabilen invertörler yumuşak kalkışın yanında sürekli devir ayarı sunar."
+    }
+  ],
+  "fillBlanks": [
+    {
+      "prompt": "Gücü ____ kW (yaklaşık 5 HP) altındaki asenkron motorlara direkt yol verilebilir.",
+      "answer": "4",
+      "acceptableAnswers": ["4 kW", "dört"],
+      "hint": "5 HP'ye karşılık gelen kW değeridir.",
+      "explanation": "4 kW altındaki motorların kalkınma akımı şebekeyi olumsuz etkilemediği için direkt yol verme ekonomiktir."
+    },
+    {
+      "prompt": "Yıldız-üçgen yol vermede yıldız kalkış sırasında şebekeden çekilen akım üçgen kalkışa göre ____ değerine düşer.",
+      "answer": "1/3",
+      "acceptableAnswers": ["üçte bir", "1 / 3", "%33"],
+      "hint": "Sargı gerilimi 1/√3 olunca hat akımı 3 kat azalır.",
+      "explanation": "Yıldız bağlantıda hem faz gerilimi √3 kat düşer hem hat akımı faz akımına eşit olur; toplamda kalkış akımı 1/3 oranına iner."
+    },
+    {
+      "prompt": "Her fazda birbirine ters paralel bağlı ____ elemanlarıyla gerilimi kademeli artıran cihaza soft starter denir.",
+      "answer": "tristör",
+      "acceptableAnswers": ["tristörler", "SCR"],
+      "hint": "Güç elektroniğinde faz kontrollü yarı iletken anahtardır.",
+      "explanation": "Soft starter, mikroişlemci kontrolünde ters paralel tristör çiftlerinin tetikleme açısını değiştirerek yumuşak kalkış sağlar."
+    },
+    {
+      "prompt": "Stator sargılarının bölünerek seri/paralel bağlanmasıyla iki farklı devir elde edilen motorlara ____ motor denir.",
+      "answer": "Dahlander",
+      "acceptableAnswers": ["dahlander", "Dahlender", "çift devirli"],
+      "hint": "Klemensinde 1U-1V-1W ve 2U-2V-2W uçları bulunur.",
+      "explanation": "Dahlander bağlantı tek sargıda 1:2 kutup oranı sağlayarak düşük ve yüksek iki devir üretir."
+    },
+    {
+      "prompt": "Soft starter ile yol alan motor anma devrine ulaştığında cihazı devreden çıkaran kontaktöre ____ kontaktörü denir.",
+      "answer": "bypass",
+      "acceptableAnswers": ["baypas", "Bypass", "Baypas"],
+      "hint": "Tristörleri köprüleyerek yükü doğrudan şebekeye aktarır.",
+      "explanation": "Bypass kontaktörü sürekli çalışmada tristör kayıplarını ve ısınmayı önler."
+    }
+  ],
+  "matchingPairs": [
+    {
+      "left": "Direkt Yol Verme",
+      "right": "4 kW altındaki motorlarda en ekonomik ve basit yöntem",
+      "hint": "Ek yol verme düzeneği gerekmez"
+    },
+    {
+      "left": "Yıldız-Üçgen (λ/Δ) Yol Verme",
+      "right": "Kalkış akımını 1/3'e düşürür, Δ 400 V motor gerektirir",
+      "hint": "K1 ana, K2 yıldız, K3 üçgen kontaktörleri"
+    },
+    {
+      "left": "Soft Starter",
+      "right": "Ters paralel tristörlerle yumuşak kalkış/duruş + bypass",
+      "hint": "Frekansı değiştirmez, gerilimi rampalar"
+    },
+    {
+      "left": "Frekans İnvertörü",
+      "right": "Frekans ve gerilimi değiştirerek en düşük kalkış akımı ve hız ayarı",
+      "hint": "Sürücü / hız kontrol cihazı"
+    },
+    {
+      "left": "Dahlander Düşük Devir",
+      "right": "1U-1V-1W uçlarına 3 faz uygulanır, 2U-2V-2W boşta kalır",
+      "hint": "Büyük kutup sayısı (Δ bağlantı)"
+    },
+    {
+      "left": "Dahlander Yüksek Devir",
+      "right": "2U-2V-2W uçlarına 3 faz uygulanır, 1U-1V-1W köprülenir",
+      "hint": "Küçük kutup sayısı (YY bağlantı)"
+    }
+  ],
+  "quickCheck": [
+    {
+      "question": "Durmakta olan bir asenkron motora ilk anda enerji verildiğinde kalkınma akımının çok yüksek olmasının temel fiziksel nedeni nedir?",
+      "options": [
+        "Stator direncinin sıfır olması",
+        "Rotorun henüz dönmemesi nedeniyle zıt EMK'nın en küçük değerde olması",
+        "Şebeke frekansının anlık 150 Hz'e çıkması",
+        "Motor etiketinin IE4 sınıfında olması"
+      ],
+      "correctIndex": 1,
+      "explanation": "İlk anda nr = 0 olduğu için döner alan çizgileri rotor çubuklarını tam hızla keser, zıt EMK en küçük seviyededir ve motor anma akımının 3-6 katı akım çeker."
+    },
+    {
+      "question": "Üçgen bağlantıda kalkınma akımı 90 A olan 400 V'luk bir asenkron motora yıldız-üçgen yol verme uygulanırsa yıldız kalkış anında şebekeden çekilen akım kaç Amper olur?",
+      "options": ["15 A", "30 A", "45 A", "52 A"],
+      "correctIndex": 1,
+      "explanation": "Yıldız-üçgen yol vermede yıldız kalkış akımı üçgen kalkış akımının tam 1/3'üdür: 90 / 3 = 30 A."
+    },
+    {
+      "question": "Aşağıdaki motor etiketlerinden hangisine 380-400 V üç fazlı şebekede yıldız-üçgen (λ/Δ) yol verme UYGULANABİLİR?",
+      "options": [
+        "230 V Δ / 400 V λ",
+        "400 V Δ / 690 V λ",
+        "220 V 1~",
+        "110 V Δ / 220 V λ"
+      ],
+      "correctIndex": 1,
+      "explanation": "Yıldız-üçgen yol vermede motor normal çalışmasını üçgen (Δ) bağlantıda sürdüreceği için motorun üçgen anma gerilimi şebeke gerilimine (400 V) eşit olmalıdır; yani 400 V Δ / 690 V λ etiketli motor uygundur."
+    },
+    {
+      "question": "Otomatik yıldız-üçgen yol verme devresinde K2 (yıldız) ve K3 (üçgen) kontaktörleri arasına elektriksel kilitleme yapılmazsa hangi tehlike ortaya çıkar?",
+      "options": [
+        "Motor ters yönde döner",
+        "K2 ve K3 aynı anda çekerek güç devresinde doğrudan faz-faz kısa devresi oluşturur",
+        "Motor sadece yarım devirde döner",
+        "Zaman rölesi ters yönde sayar"
+      ],
+      "correctIndex": 1,
+      "explanation": "K2 kontaktörü W2-U2-V2 uçlarını kısa devre ederken K3 aynı uçlara şebeke fazlarını bağlar. İkisi aynı anda kapalı olursa üç faz doğrudan kısa devre olur."
+    },
+    {
+      "question": "Soft starter ile yol verme devresinde bypass kontaktörü ne zaman devreye girer?",
+      "options": [
+        "Motor durdurulurken dinamik frenleme sırasında",
+        "Start butonuna basıldığı ilk milisaniyede",
+        "Motor kalkınmasını tamamlayıp nominal devrine ulaştıktan sonra",
+        "Yalnızca aşırı akım rölesi attığında"
+      ],
+      "correctIndex": 2,
+      "explanation": "Soft starter kalkınma rampasını tamamlayıp motor nominal değerlere ulaşınca bypass kontaktörü kapanır ve yük akımı tristörler yerine doğrudan kontaktör kontaklarından akar."
+    },
+    {
+      "question": "6/12 kutuplu bir Dahlander asenkron motor 50 Hz şebekede hangi senkron devir çiftlerinde çalışır?",
+      "options": [
+        "3000 / 1500 devir/dk",
+        "1500 / 750 devir/dk",
+        "1000 / 500 devir/dk",
+        "750 / 375 devir/dk"
+      ],
+      "correctIndex": 2,
+      "explanation": "ns = (120 × 50) / 6 = 1000 devir/dk (yüksek devir) ve ns = (120 × 50) / 12 = 500 devir/dk (düşük devir)."
+    },
+    {
+      "question": "Dahlander motorun düşük devirden yüksek devire geçişinde devir yönünün değişmemesi için neye dikkat edilmelidir?",
+      "options": [
+        "Kontaktör bağlantılarında faz sırasının (L1-L2-L3) aynı kalmasına",
+        "Yalnızca tek faz bağlanmasına",
+        "B tipi sigorta kullanılmasına",
+        "Klemens köprülerinin takılı bırakılmasına"
+      ],
+      "correctIndex": 0,
+      "explanation": "1U-1V-1W ve 2U-2V-2W besleme kontaktörlerinde faz sırası (L1-L2-L3) korunmazsa yüksek devire geçildiğinde motor ani olarak ters yönde dönmeye zorlanır."
+    },
+    {
+      "question": "Aşağıdakilerden hangisi yalnızca yumuşak yol verme değil, aynı zamanda geniş hız aralığında sürekli devir kontrolü sağlar?",
+      "options": [
+        "Yıldız-üçgen paket şalter",
+        "Otomatik yıldız-üçgen kontaktör devresi",
+        "Soft starter",
+        "Frekans invertörü"
+      ],
+      "correctIndex": 3,
+      "explanation": "Frekans invertörü motor beslemesinin hem gerilimini hem frekansını değiştirerek geniş sınırlar içinde sürekli hız kontrolü ve en düşük kalkış akımıyla yol verme yapar."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Yıldız-üçgen zaman rölesi ile otomatik λ/Δ yol verme devresinin çalışma sırasını doğru diziniz.",
+      "items": [
+        "Start (S1) butonuna basılır; K1 ana kontaktörü enerjilenip kendini mühürler ve λ/Δ rölesine enerji verir.",
+        "λ/Δ rölesinin yıldız kontağı (2-3) anında kapanarak K2 (yıldız) kontaktörünü çektirir ve motor yıldız kalkınır.",
+        "Ayarlanan yıldız çalışma süresi (sn) sonunda yıldız kontağı açılır ve K2 kontaktörü bırakır.",
+        "Ayarlanan geçiş gecikmesi (ms) sonunda üçgen kontağı (2-1) kapanarak K3 (üçgen) kontaktörünü çektirir.",
+        "Motor üçgen bağlantıda nominal güçle çalışmaya devam eder; Stop (S0) butonuna basılınca sistem durur."
+      ],
+      "explanation": "Otomatik yıldız-üçgen yol vermede K1 tüm çalışma boyunca çekili kalır; önce K2 yıldız kalkışı yapar, geçiş boşluğu ardından K3 üçgene geçer."
+    },
+    {
+      "prompt": "Üç fazlı asenkron motora yıldız-üçgen paket şalter ile yol verme uygulama adımlarını sıralayınız.",
+      "items": [
+        "Ölçü aleti ile kablo, paket şalter ve motor sargılarının sağlamlığını kontrol et.",
+        "Motor klemens tablosundaki tüm köprülerin sökülmüş olduğundan emin ol ve 6 kabloyu şemaya göre bağla.",
+        "Öğretmen kontrolünde devreye enerji ver ve paket şalteri yıldız (λ) konumuna al.",
+        "Motor nominal hıza yaklaştığında gecikmeden paket şalteri üçgen (Δ) konumuna çevir.",
+        "İşlem bitince şalteri '0' konumuna alarak motoru durdur ve enerjiyi kes."
+      ],
+      "explanation": "Temrin 1'e göre köprülerin sökülmesi zorunludur ve yıldızdan üçgene geçiş süresi motor kalkınmasını tamamladığı anda geciktirilmeden yapılmalıdır."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Yıldız-Üçgen Geçişinde Güç Sigortasının Atması",
+      "scenario": "Bir atölyede 18,5 kW (Δ 400 V) motora otomatik yıldız-üçgen yol verme panosu kurulmuştur. Starta basıldığında motor yıldız konumunda 7 saniye boyunca sessizce hızlanmakta, ancak tam üçgene geçiş anında ana güç sigortası şiddetli arkla atmaktadır.",
+      "question": "Bu arızanın en olası iki teknik sebebinden biri aşağıdakilerden hangisidir?",
+      "options": [
+        "Start butonu normalde açık bağlanmıştır",
+        "Standart düz zaman rölesiyle geçişte K2 arkı sönmeden K3 kapanmış (geçiş gecikmesi yok) veya üçgen kontaktöründe sargı uçları yanlış faz sırasıyla bağlanmıştır",
+        "Motorun gücü 4 kW'ın altındadır",
+        "Pano kapağında sinyal lambası yoktur"
+      ],
+      "correctIndex": 1,
+      "explanation": "Geçiş anındaki kısa devre ya K2 açılırken ark sönmeden K3'ün kapanmasından (λ/Δ rölesindeki ms gecikmenin eksikliği) ya da K3 güç tarafında U1-W2, V1-U2, W1-V2 eşleşmesinin hatalı yapılıp iki fazın kısa devre edilmesinden kaynaklanır."
+    },
+    {
+      "title": "Yanlış Etiketli Motorun Yıldız-Üçgen Panoya Bağlanması",
+      "scenario": "Bir teknisyen, arızalanan 7,5 kW motorun yerine depodan etiketinde '230 V Δ / 400 V λ' yazılı başka bir 7,5 kW motoru mevcut 400 V yıldız-üçgen yol verme panosuna bağlamıştır. Motor yıldızda sorunsuz kalkınmış, üçgene geçtikten 2 dakika sonra yoğun duman çıkararak yanmıştır.",
+      "question": "Motorun üçgene geçtikten kısa süre sonra yanmasının kesin nedeni nedir?",
+      "options": [
+        "Motorun üçgen anma gerilimi 230 V olmasına rağmen üçgen konumda sargılara 400 V (1,73 kat fazla) gerilim uygulanmıştır",
+        "Yıldız bağlantıda akım 3 kat artmıştır",
+        "Bypass kontaktörü devreye girmemiştir",
+        "Motor 2 kutuplu yerine 4 kutupludur"
+      ],
+      "correctIndex": 0,
+      "explanation": "230 V Δ / 400 V λ etiketli motor 400 V şebekede yalnızca yıldız bağlanabilir. Üçgen bağlantıya geçirildiğinde 230 V'luk sargılara doğrudan 400 V uygulanır, akım aşırı yükselir ve sargılar yanar."
+    }
+  ]
+}

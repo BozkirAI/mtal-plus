@@ -1,0 +1,208 @@
+{
+  "id": "11-muhasebe-finansman-dis-ticarette-paket-programlar-u3",
+  "grade": 11,
+  "field": "muhasebe-finansman",
+  "fieldName": "Muhasebe ve Finansman",
+  "subject": "Dış Ticarette Paket Programlar",
+  "subjectSlug": "dis-ticarette-paket-programlar",
+  "branches": ["dis-ticaret-ofis-hizmetleri"],
+  "unitNumber": 3,
+  "title": "Gümrükle İlgili Diğer İşlemler",
+  "estimatedMinutes": 30,
+  "sourceBook": {
+    "title": "Dış Ticarette Paket Programlar 11",
+    "editionYear": "2020",
+    "publisher": "MEB",
+    "url": "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/DIŞ TİCARETTE PAKET PROGRAMLAR 11 (Muhasebe ve Finansman).pdf",
+    "pages": "154-177",
+    "chapter": "3. Öğrenme Birimi: Gümrükle İlgili Diğer İşlemler"
+  },
+  "summaryCards": [
+    {
+      "heading": "Gümrük ve İhracatçı Birliği İletişim Takibi",
+      "coreIdea": "Paket programlardaki 'Gümrük ve Birlik İletişim Takibi' modülü, gönderilen beyannamelerin BİLGE ve E-Birlik sistemlerindeki onay, muayene hattı ve kapanma durumlarını anlık izlemeyi sağlar.",
+      "detailedExplanation": "Beyanname paket programdan gönderildikten sonra süreç bitmez; gümrük idaresi ve İhracatçı Birliği'nden dönen mesajların anlık olarak takip edilmesi gerekir. 'Birlik İletişim Takibi' ekranından ihracat beyannamesinin İhracatçı Birliği'ne ulaşıp ulaşmadığı, nispi aidat kesintisi ve birlik onay numarasının gelip gelmediği görülür. 'Gümrük İletişim Takibi' ekranından ise BİLGE sisteminden gelen tescil numarası, atanan muayene hattı (Kırmızı, Sarı, Mavi, Yeşil), varsa gümrük memurunun red/düzeltme mesajları, muayene onayı ve 'kapanma (fiilî ihracat)' bilgisi takip edilir. Bu anlık takip sayesinde gümrük kapısında bekleyen tırların gecikmesi önlenir.",
+      "bulletPoints": [
+        "Birlik İletişim Takibi: İhracatçı Birliği onay numarası ve aidat durumunu gösterir.",
+        "Gümrük İletişim Takibi: BİLGE tescil no, muayene hattı ve kapanma mesajlarını anlık çeker.",
+        "Hata veya ret mesajı geldiğinde nedenini doğrudan bu ekrandan okuyup düzeltme yapılabilir.",
+        "İhracatın fiilen gerçekleştiği (kapanma tarihi) KDV iadesi ve kambiyo süresi açısından kritiktir."
+      ],
+      "examTip": "Gümrük ve Birlik İletişim Takibi modülünün temel işlevi 'gönderilen beyannamelerin anlık durumunu (tescil, hat, ret, kapanma) izlemek'tir.",
+      "commonMistakes": [
+        "Beyannameyi gönderdikten sonra iletişim takibi yapmadan tescil edildiğini varsaymak (sistem hata vermiş olabilir)."
+      ],
+      "realWorldExample": "Ofis çalışanı Gümrük İletişim Takibi ekranını yenilediğinde beyannamenin 'Sarı Hat'ta atandığını ve muayene memuru tarafından onaylandığını görerek nakliyeciye çıkış izni verir.",
+      "textDiagram": "İLETİŞİM TAKİBİ\n  [Paket Program] <===> [E-Birlik: Onay No] & [BİLGE: Tescil No / Hat / Kapanma]"
+    },
+    {
+      "heading": "GTİP Sorgusu ve Beyanname Kalem Sorgulaması",
+      "coreIdea": "Türk Gümrük Tarife Cetveli entegrasyonu sayesinde program içinden 12 haneli GTİP kodu, vergi oranları ve gereken izinler sorgulanabilir; geçmiş beyanname kalemleri filtrelenebilir.",
+      "detailedExplanation": "Doğru GTİP tespiti dış ticaretin en kritik adımıdır; yanlış GTİP eksik veya fazla vergi ödenmesine ve gümrük cezalarına yol açar. Paket programın 'GTİP Sorgusu' modülünde ürün adına veya tarife koduna göre arama yapılarak Türk Gümrük Tarife Cetveli'ndeki güncel 12 haneli GTİP, ölçü birimi, gümrük vergisi oranları (AB, STA, diğer ülkeler), KDV, ÖTV, İGV ve TAREKS/Gözetim gibi mevzuat uyarıları tek ekranda görülür. 'Beyanname Kalem Sorgulaması' ekranında ise geçmişte düzenlenmiş tüm ithalat ve ihracat beyannamelerinin kalemleri GTİP, firma, tarih veya ürün adına göre sorgulanarak önceki işlemlerin birim fiyatları ve vergi oranları kontrol edilebilir.",
+      "bulletPoints": [
+        "GTİP Sorgusu: Ülke bazlı gümrük vergisi, KDV, ÖTV ve gözetim/izin şartlarını gösterir.",
+        "Beyanname Kalem Sorgulaması: Geçmiş işlemlerdeki GTİP, miktar ve fiyat tutarlılığını denetler.",
+        "Tarife cetveli her yıl 1 Ocak'ta güncellendiği için programdaki GTİP tablosu da güncel tutulmalıdır."
+      ],
+      "examTip": "GTİP sorgusunun yalnızca 12 haneli kodu değil, o koda bağlı vergi oranlarını ve ithalat/ihracat izin uyarılarını da gösterdiğini unutmayın.",
+      "commonMistakes": [
+        "Geçen yılın tarife cetvelini güncellemeyip değişen GTİP koduyla beyanname vermek."
+      ],
+      "realWorldExample": "Yeni bir elektronik parça ithal etmeden önce GTİP Sorgusu ekranından kodun %0 AB vergisine tabi olduğu ancak TAREKS (CE) denetimi gerektirdiği önceden görülür.",
+      "textDiagram": "GTİP SORGUSU ÇIKTILARI: [12 Hane Kod] + [Vergi Oranları (GV/KDV/İGV)] + [İzinler (TAREKS/Gözetim)]"
+    },
+    {
+      "heading": "İhracat Faturası Düzenleme ve Gümrük Parametreleri",
+      "coreIdea": "Paket programdan beyanname verileriyle uyumlu Türkçe/İngilizce ihracat faturası (Commercial Invoice / e-Fatura) üretilir; referans ve gümrük parametreleri sistemin kurallarını belirler.",
+      "detailedExplanation": "İhracat işleminde malın satışını belgeleyen en temel ticari evrak 'İhracat Faturası (Commercial Invoice)'dır. Paket program, girilen beyanname kalemlerinden otomatik olarak ihracat faturası oluşturabilir ve Türkiye'de zorunlu olan e-Fatura (İhracat e-Faturası — Ticaret Bakanlığı Gümrük Portalı uyumlu) formatında GİB üzerinden alıcıya/gümrüğe iletir. Faturada satıcı, alıcı, fatura no-tarih, malın tanımı, GTİP, miktar, birim fiyat, toplam tutar, döviz cinsi, teslim şekli ve ödeme şekli mutlaka yer alır. Ayrıca 'Çeşitli Gümrük İşlemleri' menüsünde referans numaraları, gümrük idaresi kodları, döviz ve rejim parametreleri gibi sistem ayarları yönetilir.",
+      "bulletPoints": [
+        "İhracat faturası ile gümrük beyannamesindeki tutar, miktar, GTİP ve teslim şekli birebir uyumlu olmalıdır.",
+        "Türkiye'de ihracat faturaları GİB e-Fatura sistemi üzerinden Ticaret Bakanlığı portalına elektronik iletilir.",
+        "Referans ve gümrük parametreleri, otomatik numara verme ve varsayılan gümrük ayarlarını yönetir."
+      ],
+      "examTip": "İhracat e-Faturasının GİB üzerinden Ticaret Bakanlığı sistemine gönderildiği ve fatura ile beyanname bilgilerinin birebir örtüşmesi gerektiği temel kuraldır.",
+      "commonMistakes": [
+        "İhracat faturasında KDV hesaplamak (ihracat KDV'den istisnadır) veya faturadaki teslim şeklini beyannameden farklı yazmak."
+      ],
+      "realWorldExample": "Paket programda hazırlanan ihracat faturası GİB e-Fatura olarak gönderildiğinde gümrük memuru 23 haneli e-Fatura referans numarasını BİLGE ekranında doğrudan görür.",
+      "textDiagram": "İHRACAT FATURASI ENTEGRASYONU\n  [Paket Program] ---> [İhracat e-Faturası (KDV %0)] ---> [GİB] ---> [Ticaret Bakanlığı / BİLGE]"
+    }
+  ],
+  "glossaryTerms": [
+    { "term": "Gümrük İletişim Takibi", "definition": "Paket programdan BİLGE sistemine gönderilen beyannamelerin tescil, muayene hattı, ret ve kapanma durumlarının anlık izlenmesi." },
+    { "term": "GTİP Sorgusu", "definition": "Türk Gümrük Tarife Cetveli üzerinden eşyanın 12 haneli kodunu, vergi oranlarını ve mevzuat şartlarını sorgulama işlemi." },
+    { "term": "İhracat Faturası (Commercial Invoice)", "definition": "İhraç edilen malın cinsini, miktarını, birim fiyatını, toplam tutarını ve teslim-ödeme şartlarını gösteren resmî satış faturası." },
+    { "term": "Fiilî İhracat (Kapanma)", "definition": "İhraç eşyasının gümrük işlemlerinin tamamlanıp Türkiye Gümrük Bölgesi'nden yurt dışına fiilen çıkışının onaylandığı aşama." }
+  ],
+  "flashcards": [
+    { "front": "Paket programdaki 'Gümrük İletişim Takibi' ekranından hangi bilgiler anlık izlenir?", "back": "BİLGE tescil numarası, atanan muayene hattı (kırmızı/sarı/mavi/yeşil), varsa ret/düzeltme mesajları ve kapanma durumu.", "hint": "BİLGE'den dönen yanıtlar.", "tag": "Takip" },
+    { "front": "GTİP Sorgusu ekranında 12 haneli kod dışında hangi kritik bilgiler görülür?", "back": "Ülkelere göre Gümrük Vergisi, KDV, ÖTV, İGV oranları ile TAREKS/Gözetim gibi izin gereklilikleri.", "hint": "Vergi ve mevzuat uyarıları.", "tag": "Tarife" },
+    { "front": "İhracat faturasında KDV oranı yüzde kaçtır ve hangi elektronik sistem üzerinden gönderilir?", "back": "KDV %0'dır (istisna); GİB İhracat e-Faturası sistemi üzerinden Ticaret Bakanlığı'na gönderilir.", "hint": "e-Fatura entegrasyonu.", "tag": "Fatura" },
+    { "front": "Beyanname Kalem Sorgulaması ne işe yarar?", "back": "Geçmiş ithalat/ihracat beyannamelerindeki ürün kalemlerini GTİP, firma veya tarih bazında filtreleyip kontrol etmeyi sağlar.", "hint": "Geçmiş işlem analizi.", "tag": "Sorgulama" }
+  ],
+  "trueFalse": [
+    { "statement": "Birlik İletişim Takibi ekranı, ihracat beyannamelerinin İhracatçı Birliği onay durumunu izlemek için kullanılır.", "isTrue": true, "explanation": "İhracatçı Birliği'nden dönen onay ve aidat bilgileri bu ekrandan takip edilir." },
+    { "statement": "Türk Gümrük Tarife Cetveli her 10 yılda bir değiştiği için GTİP sorgusunun güncellenmesine gerek yoktur.", "isTrue": false, "explanation": "Türk Gümrük Tarife Cetveli her yıl güncellenir; programdaki GTİP verileri güncel tutulmalıdır." },
+    { "statement": "İhracat faturası ile ihracat gümrük beyannamesindeki tutar, miktar ve teslim şekli bilgileri birbirini tutmalıdır.", "isTrue": true, "explanation": "Fatura ile beyanname arasındaki uyumsuzluk gümrükte ret veya düzeltme sebebidir." },
+    { "statement": "İhracat e-Faturası düzenlenirken satış tutarına %20 KDV eklenmek zorundadır.", "isTrue": false, "explanation": "İhracat teslimleri KDV'den istisna olduğu için %0 KDV (istisna koduyla) düzenlenir." }
+  ],
+  "fillBlanks": [
+    { "prompt": "İhracat beyannamelerinin İhracatçı Birliği onay durumunu izlemek için ____ İletişim Takibi ekranı kullanılır.", "answer": "Birlik", "acceptableAnswers": ["birlik"], "hint": "İhracatçı Birliği.", "explanation": "Birlik İletişim Takibi E-Birlik yanıtlarını gösterir." },
+    { "prompt": "Türk Gümrük Tarife Cetveli'nden vergi oranlarını ve izin şartlarını görmek için ____ Sorgusu yapılır.", "answer": "GTİP", "acceptableAnswers": ["gtip"], "hint": "12 haneli tarife kodu.", "explanation": "GTİP Sorgusu eşyanın tüm vergi ve mevzuat yükümlülüklerini listeler." },
+    { "prompt": "İhracat faturası Türkiye'de GİB ____ sistemi üzerinden Ticaret Bakanlığı gümrük portalına elektronik olarak iletilir.", "answer": "e-Fatura", "acceptableAnswers": ["e-fatura", "E-Fatura"], "hint": "Elektronik fatura.", "explanation": "İhracat e-Faturası gümrük beyannamesiyle entegre çalışır." },
+    { "prompt": "İhraç malının gümrükten yurt dışına fiilen çıktığını gösteren işlem aşamasına ____ (fiilî ihracat) denir.", "answer": "kapanma", "acceptableAnswers": ["Kapanma", "beyanname kapanması"], "hint": "Beyannamenin son aşaması.", "explanation": "Kapanma tarihi KDV iadesi ve kambiyo süresi için esas alınır." }
+  ],
+  "matchingPairs": [
+    { "left": "Gümrük İletişim Takibi", "right": "BİLGE tescil, hat ve kapanma durumunu izleme", "hint": "Anlık gümrük yanıtları." },
+    { "left": "Birlik İletişim Takibi", "right": "İhracatçı Birliği onay ve aidat takibi", "hint": "E-Birlik." },
+    { "left": "GTİP Sorgusu", "right": "Vergi oranları ve izin şartlarını tarife cetvelinden görme", "hint": "12 haneli kod." },
+    { "left": "İhracat Faturası", "right": "KDV %0 istisnalı yurt dışı satış faturası (e-Fatura)", "hint": "Commercial Invoice." }
+  ],
+  "quickCheck": [
+    {
+      "question": "Gönderilen bir ihracat beyannamesinin hangi muayene hattına (kırmızı/sarı/yeşil) düştüğünü paket programda hangi ekrandan görürsünüz?",
+      "options": [
+        "Gümrük İletişim Takibi",
+        "Personel İzin Takibi",
+        "Cari Alış Faturası",
+        "Fazla Mesai Ekranı"
+      ],
+      "correctIndex": 0,
+      "explanation": "BİLGE sisteminden gelen tescil, muayene hattı ve kapanma bilgileri Gümrük İletişim Takibi ekranında izlenir."
+    },
+    {
+      "question": "İthal edilecek bir ürüne Gümrük Vergisi dışında İlave Gümrük Vergisi veya TAREKS denetimi gerekip gerekmediğini programın hangi menüsünden öğrenirsiniz?",
+      "options": [
+        "GTİP Sorgusu",
+        "Mahsup Fişi",
+        "Vekâlet Takibi",
+        "Antrepo Girişi"
+      ],
+      "correctIndex": 0,
+      "explanation": "GTİP Sorgusu ekranı ürünün tüm vergi oranlarını ve mevzuat/izin uyarılarını gösterir."
+    },
+    {
+      "question": "İhracat faturası düzenlenirken aşağıdakilerden hangisi YANLIŞTIR?",
+      "options": [
+        "Teslim şekli ve ödeme şekli faturada belirtilir",
+        "Fatura tutarı beyanname tutarıyla uyumlu olmalıdır",
+        "İhracat faturasına %20 KDV ilave edilir",
+        "GİB İhracat e-Faturası olarak elektronik gönderilir"
+      ],
+      "correctIndex": 2,
+      "explanation": "İhracat teslimleri KDV'den istisna olduğundan faturada KDV hesaplanmaz."
+    },
+    {
+      "question": "Geçmiş aylarda hangi firmaya hangi GTİP'ten kaç adet ürün gönderildiğini incelemek isteyen çalışan hangi aracı kullanmalıdır?",
+      "options": [
+        "Beyanname Kalem Sorgulaması",
+        "Şifre Değiştirme",
+        "E-İmza Kurulumu",
+        "Döviz Kuru Silme"
+      ],
+      "correctIndex": 0,
+      "explanation": "Beyanname Kalem Sorgulaması geçmiş işlemlerdeki ürün bazlı detayları filtreleyerek gösterir."
+    },
+    {
+      "question": "İhracat beyannamesinin 'kapanma' (fiilî ihracat) tarihinin önemi nedir?",
+      "options": [
+        "KDV iadesi ve ihracat bedeli yurda getirme süresinin başlangıcı bu tarihe göre hesaplanır",
+        "Yalnızca ofis temizliği için kullanılır",
+        "İthalat vergisi ödemek için kullanılır",
+        "Hiçbir hukuki önemi yoktur"
+      ],
+      "correctIndex": 0,
+      "explanation": "Fiilî ihracat tarihi hem vergi dairesi (KDV iadesi) hem de kambiyo mevzuatı açısından yasal başlangıç tarihidir."
+    }
+  ],
+  "ordering": [
+    {
+      "prompt": "Yeni bir ürün ihraç etmeden önce paket programda yapılacak kontrol ve fatura adımlarını sıralayınız.",
+      "items": [
+        "1. GTİP Sorgusu ekranından ürünün 12 haneli tarife kodunu ve ihracat kurallarını kontrol etme",
+        "2. Ürün için Eşya Kartı açıp beyanname kalem bilgilerini oluşturma",
+        "3. Beyannameyle birebir uyumlu İhracat e-Faturası düzenleyip GİB üzerinden gönderme",
+        "4. Birlik ve Gümrük İletişim Takibi ekranlarından onay ve kapanmayı izleme"
+      ],
+      "explanation": "GTİP kontrolü -> kart/beyanname -> e-Fatura -> iletişim takibi sırası hatasız ihracat sağlar."
+    },
+    {
+      "prompt": "Gümrük İletişim Takibi ekranında bir ret/hata mesajı görüldüğünde izlenecek adımları sıralayınız.",
+      "items": [
+        "1. İletişim takibi ekranından BİLGE hata kodunu ve açıklamasını okuma",
+        "2. Beyannamedeki ilgili hatalı alanı (GTİP, ağırlık, fatura no vb.) düzeltme",
+        "3. Beyanname Kontrol butonunu çalıştırıp E-İmza ile tekrar gönderme",
+        "4. Tescil numarası ve muayene hattının oluştuğunu doğrulama"
+      ],
+      "explanation": "Hata tespiti -> düzeltme -> yeniden imzalayıp gönderme -> tescil doğrulama sırası izlenir."
+    }
+  ],
+  "caseStudies": [
+    {
+      "title": "Fatura ve Beyanname Tutarsızlığı",
+      "scenario": "Bir çalışan ihracat faturasında teslim şeklini 'CIF Hamburg' olarak kesmiş ancak paket programdaki ihracat beyannamesine yanlışlıkla 'FOB İzmir' girmiştir. Gümrük İletişim Takibi ekranında sistem uyarı vermiştir.",
+      "question": "Bu uyarının nedeni ve çözümü nedir?",
+      "options": [
+        "İhracat e-Faturası ile gümrük beyannamesindeki teslim şekli uyuşmamaktadır; hatalı olan belge düzeltilerek uyumlu hâle getirilmelidir",
+        "Alman müşterinin pasaportu eksiktir",
+        "KDV oranı %20 yapılmalıdır",
+        "Döviz kuru silinmelidir"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gümrük sistemi e-Fatura ile beyanname verilerini otomatik karşılaştırır; teslim şekli, tutar ve miktar birebir aynı olmalıdır."
+    },
+    {
+      "title": "Yılbaşı Tarife Değişikliği",
+      "scenario": "Ocak ayının ilk haftasında ihracat beyannamesi hazırlayan bir firma, Aralık ayında kullandığı GTİP kodunu gönderdiğinde BİLGE sisteminden 'Geçersiz / Kapanmış GTİP' hatası almıştır.",
+      "question": "Bu sorunun nedeni nedir ve nasıl çözülür?",
+      "options": [
+        "1 Ocak itibarıyla Türk Gümrük Tarife Cetveli güncellenmiştir; paket program sürümü güncellenip GTİP Sorgusu ekranından yeni kod bulunmalıdır",
+        "Gümrük kapısı kışın kapalıdır",
+        "E-imza yalnızca aralık ayında çalışır",
+        "İhracat faturası kâğıda basılmalıdır"
+      ],
+      "correctIndex": 0,
+      "explanation": "Her yıl başında güncellenen tarife cetvelinde bazı GTİP kodları değişebilir; GTİP Sorgusu ile güncel kod seçilmelidir."
+    }
+  ]
+}
