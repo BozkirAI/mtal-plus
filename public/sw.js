@@ -1,8 +1,18 @@
-const CACHE_NAME = "mtal-kampus-offline-v1";
+const CACHE_NAME = "bozkiredu-mtal-plus-offline-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./brand/bozkiredu-black.png",
+  "./brand/bozkiredu-white.png",
+  "./brand/icon-192.png",
+  "./fonts.css",
+  "./fonts/bricolage-grotesque-latin.woff2",
+  "./fonts/bricolage-grotesque-latin-ext.woff2",
+  "./fonts/atkinson-hyperlegible-next-latin.woff2",
+  "./fonts/atkinson-hyperlegible-next-latin-ext.woff2",
+  "./fonts/jetbrains-mono-latin.woff2",
+  "./fonts/jetbrains-mono-latin-ext.woff2",
   "./data/manifest.json",
   "./glossary.json",
 ];

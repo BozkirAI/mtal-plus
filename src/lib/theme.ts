@@ -52,6 +52,13 @@ export const THEME_PRESETS: readonly ThemeMeta[] = [
     themeColor: "#111821",
   },
   {
+    id: "forest",
+    name: "Orman Tahtası",
+    description: "Sınıf kara tahtasından esinlenen sakin koyu çam yeşili",
+    mode: "dark",
+    themeColor: "#0c1712",
+  },
+  {
     id: "latte",
     name: "Sütlü Kahve",
     description: "Sıcak yulaf yüzeyi ve koyu kahve mürekkep",

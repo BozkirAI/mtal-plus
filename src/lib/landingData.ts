@@ -11,9 +11,9 @@ import { isValidFieldSlug, isValidGradeLevel } from "./storage";
 
 export const OPEN_SOURCE_NOTICE = {
   license: "MIT",
-  title: "Açık Kaynak ve Ücretsiz Eğitim Altyapısı",
+  title: "Bozkıredu MTAL+ — Açık Kaynak ve Ücretsiz Eğitim Kampüsü",
   summary:
-    "MTAL Açık Kampüs MIT lisansı ile açık kaynaklıdır; reklamsız, ücretsiz ve okul bilgisayarlarında çevrimdışı çalışacak şekilde tasarlanmıştır.",
+    "Bozkıredu MTAL+ MIT lisansı ile açık kaynaklıdır; reklamsız, sınırsız, ücretsiz ve kısıtlı internetli okul bilgisayarlarında çevrimdışı çalışacak şekilde tasarlanmıştır.",
 } as const;
 
 export const LOCAL_PRIVACY_NOTICE = {

@@ -420,6 +420,7 @@ export type ThemePresetId =
   | "midnight"
   | "terminal"
   | "nordic"
+  | "forest"
   | "latte"
   | "slate"
   | "amber";

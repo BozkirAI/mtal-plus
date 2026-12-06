@@ -2,6 +2,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import {
   MOTION_STORAGE_KEY,
+  THEME_PRESETS,
   THEME_STORAGE_KEY,
   applyAnimationMode,
   applyThemePreset,
@@ -10,6 +11,7 @@ import {
   toggleAnimationMode,
   toggleThemePreset,
 } from "../src/lib/theme";
+import { BOZKIREDU_ASTRYX_THEMES } from "../src/lib/astryxThemes";
 import { readStoreSync, setAnimationPreference } from "../src/lib/storage";
 import { mockMatchMedia, resetAllTestStorage } from "./setup";
 
@@ -87,5 +89,19 @@ describe("Animation Preference & Theme Management", () => {
     const toggled = toggleThemePreset("midnight");
     expect(toggled).toBe("bw-light");
     expect(document.documentElement.dataset.theme).toBe("light");
+  });
+
+  it("exposes all 10 theme presets including forest with matching Astryx definitions", () => {
+    expect(THEME_PRESETS).toHaveLength(10);
+    for (const preset of THEME_PRESETS) {
+      expect(BOZKIREDU_ASTRYX_THEMES[preset.id]).toBeDefined();
+    }
+
+    const forestMeta = applyThemePreset("forest");
+    expect(forestMeta.id).toBe("forest");
+    expect(forestMeta.mode).toBe("dark");
+    expect(forestMeta.themeColor).toBe("#0c1712");
+    expect(document.documentElement.dataset.preset).toBe("forest");
+    expect(document.documentElement.dataset.theme).toBe("dark");
   });
 });

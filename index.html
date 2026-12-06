@@ -7,24 +7,31 @@
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./fonts.css" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111827'/%3E%3Cpath d='M8 9h7.5c2.7 0 4.5 1.3 4.5 3.6 0 1.4-.8 2.5-2.1 3 1.7.5 2.7 1.8 2.7 3.5 0 2.6-2 4.1-5 4.1H8V9zm3.3 5.5h3.7c1.2 0 1.9-.6 1.9-1.5s-.7-1.5-1.9-1.5h-3.7v3zm0 5.9h4c1.3 0 2.1-.6 2.1-1.7s-.8-1.7-2.1-1.7h-4v3.4zM23 11v4h4v2.6h-4v4h-2.6v-4h-4V15h4v-4H23z' fill='%23f8fafc'/%3E%3C/svg%3E"
+    />
     <script>
       try {
         var preset = localStorage.getItem("mtal-theme-preset");
         var osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
         var darkPresets = {
-          "bw-dark": "#000000",
-          midnight: "#0b0f17",
-          terminal: "#070c09",
+          "bw-dark": "#0a0a0b",
+          midnight: "#0b1120",
+          terminal: "#07100a",
           nordic: "#111821",
-          amber: "#14100c"
+          forest: "#0c1712",
+          amber: "#14100b"
         };
         var lightPresets = {
           "bw-light": "#ffffff",
           paper: "#f7f4ec",
           latte: "#f5eee6",
-          slate: "#f2f5f8"
+          slate: "#f1f5f9"
         };
         var validPreset =
           darkPresets[preset] || lightPresets[preset]
@@ -33,8 +40,21 @@
               ? "bw-dark"
               : "bw-light";
         var isDark = Boolean(darkPresets[validPreset]);
-        document.documentElement.dataset.theme = isDark ? "dark" : "light";
-        document.documentElement.dataset.preset = validPreset;
+        var root = document.documentElement;
+        root.dataset.theme = isDark ? "dark" : "light";
+        root.dataset.preset = validPreset;
+
+        var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+        if (schemeMeta) {
+          schemeMeta.setAttribute("content", isDark ? "dark" : "light");
+        }
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) {
+          themeMeta.setAttribute(
+            "content",
+            darkPresets[validPreset] || lightPresets[validPreset]
+          );
+        }
 
         var motionPref = localStorage.getItem("mtal-animation-mode");
         if (motionPref !== "animated" && motionPref !== "none") {
@@ -42,20 +62,19 @@
             ? "none"
             : "animated";
         }
-        document.documentElement.dataset.motion = motionPref;
-        document.documentElement.dataset.animations =
-          motionPref === "none" ? "off" : "on";
+        root.dataset.motion = motionPref;
+        root.dataset.animations = motionPref === "none" ? "off" : "on";
       } catch (e) {}
     </script>
-    <title>MTAL Açık Kampüs — Çoklu Bölüm Çalışma Platformu</title>
+    <title>Bozkıredu MTAL+ — Çoklu Bölüm Açık Çalışma Kampüsü</title>
     <meta
       name="description"
-      content="Türkiye MTAL 9-12. sınıf Sağlık Hizmetleri, Elektrik-Elektronik Teknolojisi, Muhasebe ve Finansman ve Ortak dersler için sunucusuz, çevrimdışı çalışabilen açık kaynak çalışma kampüsü."
+      content="Bozkıredu MTAL+: Türkiye 9–12. sınıf MTAL Elektrik-Elektronik Teknolojisi, Sağlık Hizmetleri, Muhasebe ve Finansman (16 alt dal) ve Ortak dersler için %100 ücretsiz, açık kaynaklı ve çevrimdışı çalışma kampüsü."
     />
   </head>
   <body>
-    <div id="app" data-shell="mtal-acik-kampus">
-      <noscript>Bu çalışma kampüsü çevrimdışı önbellek ve etkileşimli etkinlikler için JavaScript gerektirir.</noscript>
+    <div id="app" data-shell="bozkiredu-mtal-plus">
+      <noscript>Bozkıredu MTAL+ çevrimdışı önbellek ve etkileşimli etkinlikler için JavaScript gerektirir.</noscript>
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
