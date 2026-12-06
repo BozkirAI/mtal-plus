@@ -1,78 +1,104 @@
-# MTAL Açık Kampüs
+<div align="center">
 
-Türkiye Mesleki ve Teknik Anadolu Liseleri (**MTAL**) öğrencileri için **ücretsiz, açık kaynaklı (MIT), sunucusuz ve çevrimdışı çalışabilen (PWA)** çoklu alan çalışma kampüsü altyapısı.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/brand/bozkiredu-white.png" />
+  <source media="(prefers-color-scheme: light)" srcset="public/brand/bozkiredu-black.png" />
+  <img src="public/brand/bozkiredu-black.png" alt="BozkırEdu" width="260" />
+</picture>
 
-## Kapsam ve Doğrulanmış İçerik Metrikleri
+# Bozkıredu MTAL+
 
-Toplam **93 resmi 2026 MEB ders kitabı**, **535 ünite** ve **16 resmi alt dal** tam şema doğrulamasından geçirilmiş şekilde indekslenmiştir:
+**Türkiye Mesleki ve Teknik Anadolu Liseleri (9–12. sınıf) için ücretsiz, açık kaynaklı (MIT), sunucusuz ve çevrimdışı (PWA) çoklu bölüm çalışma kampüsü.**
+
+[![Lisans: MIT](https://img.shields.io/badge/Lisans-MIT-blue.svg)](LICENSE)
+![MEB 2026](https://img.shields.io/badge/MEB%20Ders%20Kitab%C4%B1-93%20Kitap%20%C2%B7%20535%20%C3%9Cnite-1d4ed8)
+![Terim Sözlüğü](https://img.shields.io/badge/Terim%20S%C3%B6zl%C3%BC%C4%9F%C3%BC-7.031%20Kavram-0f766e)
+![Temalar](https://img.shields.io/badge/Tema-10%20Haz%C4%B1r%20Tema-4ade80)
+![Gizlilik](https://img.shields.io/badge/Verileriniz-Sadece%20Cihaz%C4%B1n%C4%B1zda-111318)
+
+<br />
+
+<img src="docs/assets/demo.gif" alt="Bozkıredu MTAL+ canlı arayüz önizlemesi" width="880" />
+
+</div>
+
+---
+
+## Neden Bozkıredu MTAL+?
+
+- **Tamamen Cihazınızda (Sunucusuz Gizlilik):** Adınız, ilerlemeniz, notlarınız, bilgi kartı kutularınız ve PDF kaynaklarınız yalnızca tarayıcınızdaki `localStorage + IndexedDB` hibrit deposunda saklanır; hiçbir sunucuya gönderilmez, hesap veya kayıt gerekmez.
+- **Taşınabilir `.json` Yedekleme:** İstediğiniz zaman tüm verilerinizi tek bir `.json` dosyası olarak dışa aktarabilir, başka bir cihazda **Birleştir** veya **Üzerine Yaz** seçeneğiyle geri yükleyebilirsiniz.
+- **Esnek Giriş:** Açılışta **İsimle Giriş** (Ad zorunlu, Soyad isteğe bağlı) veya tek tıkla **Konuk Girişi**; Konuk kullanıcılar ilerlemelerini kaybetmeden Ayarlar'dan isimli profile geçebilir.
+- **10 Hazır Çalışma Teması:** Klasik Aydınlık, Klasik Karanlık, Defter Kâğıdı, Gece Laciverti, Atölye Koyu, Kuzey Mavisi, Orman Tahtası, Sütlü Kahve, Grafit Stüdyo ve Gece Kehribarı.
+- **Animasyonlu / Animasyonsuz Mod:** Sistem `prefers-reduced-motion` tercihini algılar ve düşük donanımlı okul bilgisayarları için tek tıkla sıfır-animasyon (`Animasyonsuz`) moduna geçer.
+- **Yerel Barındırılan Yazı Tipleri & Çevrimdışı PWA:** `Bricolage Grotesque`, `Atkinson Hyperlegible Next` ve `JetBrains Mono` (Türkçe `latin-ext` destekli WOFF2) doğrudan `public/fonts/` içinden sunulur; harici CDN gerektirmez ve Service Worker ile çevrimdışı çalışır.
+
+---
+
+## Kapsam ve Doğrulanmış Müfredat İçeriği
+
+Toplam **93 güncel 2026 MEB ders kitabı**, **535 ünite** ve **16 resmi alt dal** tam şema doğrulamasından geçirilmiş şekilde tek uygulamada toplanmıştır:
 
 | Alan | Ders / Kitap | Ünite | Alt Dallar |
 | :--- | :---: | :---: | :--- |
 | **Elektrik-Elektronik Teknolojisi** | 44 | 245 | 10 alt dal (`elektrik-tesisatlari-ve-dagitim`, `endustriyel-bakim-onarim`, `otomasyon-sistemleri`, `elektrikli-ev-aletleri`, `asansor-sistemleri`, `guvenlik-sistemleri`, `haberlesme-sistemleri`, `goruntu-ve-ses-sistemleri`, `savunma-elektronik`, `yuksek-gerilim-sistemleri`) |
 | **Sağlık Hizmetleri** | 23 | 142 | 3 alt dal (`hemsire-yardimciligi`, `ebe-yardimciligi`, `saglik-bakim-teknisyenligi`) |
 | **Muhasebe ve Finansman** | 24 | 136 | 3 alt dal (`muhasebe`, `dis-ticaret-ofis-hizmetleri`, `finans-ve-borsa-hizmetleri`) |
-| **Ortak Alan Dersleri** | 2 | 12 | Tüm alanlar ortak (9. sınıf *Mesleki Gelişim Atölyesi*, 12. sınıf *Ahilik Kültürü ve Girişimcilik*) |
+| **Ortak Alan Dersleri** | 2 | 12 | Tüm alanlarda otomatik dahil (*Mesleki Gelişim Atölyesi 9* & *Ahilik Kültürü ve Girişimcilik 12*) |
 | **Toplam** | **93** | **535** | **16 alt dal + Ortak** |
 
-### Etkileşimli İçerik Havuzu
-- **2.650** derin konu özet kartı (`detailedExplanation`, ASCII `textDiagram`, sınav ipuçları ve yaygın hatalar)
-- **7.031** Türkçe terim sözlüğü maddesi (`public/glossary.json`)
+### Etkileşimli Çalışma Modülleri
+- **2.650** derin konu anlatım kartı (`detailedExplanation`, ASCII `textDiagram`, kod/formül örnekleri, sınav ipuçları, yaygın hatalar, kişisel notlar ve yazdırma görünümü)
+- **7.031** Türkçe terim sözlüğü maddesi (`public/glossary.json` — `tr-TR` İ/i, I/ı duyarlı anlık arama ve harf filtresi)
 - **3.706** Leitner 5-kutulu aralıklı tekrar bilgi kartı (`flashcards`)
-- **3.460** çoktan seçmeli değerlendirme sorusu (`quickCheck`)
-- **3.112** Doğru / Yanlış sorusu (`trueFalse`)
-- **2.825** boşluk doldurma sorusu (`fillBlanks` — `tr-TR` Türkçe duyarsız kontrol)
-- **3.212** eşleştirme çifti (`matchingPairs`)
-- **1.109** işlem/sıralama etkinliği (`ordering`)
-- **1.118** mesleki senaryo ve vaka çalışması (`caseStudies`)
+- **3.460** çoktan seçmeli soru (`quickCheck`) + rastgele **Deneme Sınavı** oluşturucu ve **Tekrar Kutusu**
+- **3.112** Doğru / Yanlış (`trueFalse`), **2.825** Boşluk Doldurma (`fillBlanks`), **3.212** Eşleştirme (`matchingPairs`), **1.109** İşlem Sıralama (`ordering`) ve **1.118** Mesleki Vaka Çalışması (`caseStudies`)
+- **Çevrimdışı Cep Referans Tabloları:** İSG güvenlik işaretleri, direnç renk kodları, Ohm/güç formülleri, normal vital değerler, Tek Düzen Hesap Planı (TDHP) ve daha fazlası.
 
-## Temel Altyapı Özellikleri
+---
 
-- **Sunucusuz ve Yerel Gizlilik**: Tüm kullanıcı ilerlemesi, notlar, yer imleri ve sınav kayıtları yalnızca cihazda `localStorage + IndexedDB` hibrit deposunda saklanır; hiçbir sunucuya gönderilmez.
-- **Taşınabilir `.json` Yedekleme (`PortableBackupBundle`)**: İlerleme, profil, çevrimdışı ünite önbelleği ve IndexedDB PDF kaynakları tek bir `.json` dosyası olarak dışa/içe aktarılabilir (`replace` veya `merge` modu).
-- **Esnek Öğrenci Profili**: Bölüm → Alt Dal → Sınıf (`9–12`) seçimi; Ad zorunlu / Soyad isteğe bağlı giriş veya tek tıkla **Konuk Öğrenci** modu (sonradan veri kaybı olmadan isimli profile yükseltilebilir).
-- **Animasyonlu / Animasyonsuz Mod**: Sistem `prefers-reduced-motion` tercihini okur ve düşük donanımlı okul bilgisayarları için tek tıkla animasyonsuz (`data-animations="off"`) çalışma desteği sunar.
-- **Çevrimdışı PWA**: `public/manifest.webmanifest` ve `public/sw.js` ile çevrimdışı önbellekleme.
-
-## Dizin Yapısı
+## Proje Yapısı
 
 ```text
-├── docs/SCHEMA.md                 # JSON veri şeması ve doğrulama kuralları
+├── DESIGN.md                      # 10 tema, tipografi ve arayüz tasarım sistemi
+├── docs/
+│   ├── SCHEMA.md                  # JSON veri şeması ve doğrulama kuralları
+│   └── assets/demo.gif            # Canlı arayüz önizleme GIF'i
 ├── public/
+│   ├── brand/                     # BozkırEdu açık/koyu logo ve PWA ikonu
+│   ├── fonts/ & fonts.css         # Yerel WOFF2 yazı tipleri (Bricolage, Atkinson, JetBrains Mono)
 │   ├── manifest.webmanifest       # PWA manifesti
 │   ├── sw.js                      # Çevrimdışı Service Worker
-│   ├── glossary.json              # Otomatik üretilen terim sözlüğü
-│   └── data/
-│       ├── manifest.json          # Otomatik üretilen müfredat indeksi
-│       ├── extras/                # Alan bazlı referans tabloları
-│       └── <9|10|11|12>/<alan>/<ders>/unite-<n>.json
+│   ├── glossary.json              # 7.031 maddelik terim sözlüğü
+│   └── data/                      # manifest.json, extras/ ve 535 ünite JSON dosyası
 ├── scripts/
 │   ├── build-manifest.mjs         # public/data/manifest.json üreticisi
 │   ├── build-glossary.mjs         # public/glossary.json üreticisi
 │   └── validate-data.mjs          # UTF-8, şema ve hijyen doğrulayıcı
 └── src/
-    ├── types/curriculum.ts        # Çekirdek TypeScript tipleri
-    └── lib/
-        ├── activities.ts          # Tüm etkinlik tipleri ve deneme sınavı motoru
-        ├── data.ts                # Manifest, ünite ve alt-dal filtreleme yükleyicisi
-        ├── glossary.ts            # tr-TR sözlük arama ve harf gruplama
-        ├── landingData.ts         # Giriş metinleri, alt-dal listesi ve doğrulama
-        ├── pdfDb.ts               # IndexedDB PDF deposu (40 MB sınırı, %PDF- doğrulama)
-        ├── pwa.ts                 # Service Worker ve ağ durumu yardımcıları
-        ├── spacedRepetition.ts    # 5-kutulu Leitner aralıklı tekrar motoru
-        ├── storage.ts             # localStorage + IndexedDB hibrit durum ve yedekleme
-        └── theme.ts               # Tema önayarları ve animasyon modu yönetimi
+    ├── App.tsx & main.tsx         # Uygulama kökü, rota bazlı kod bölme, Tema sarmalayıcı
+    ├── components/                # Astryx tabanlı sade arayüz bileşenleri
+    ├── lib/                       # Depolama (localStorage + IndexedDB), 10 tema, etkinlik, Leitner, sözlük
+    ├── styles/app.css             # Katmanlı (@layer) yerleşim, hareket ve yazdırma stilleri
+    └── types/curriculum.ts        # Çekirdek TypeScript tipleri
 ```
 
-## Kurulum ve Komutlar
+---
+
+## Yerel Geliştirme ve Komutlar
 
 ```bash
 npm install
+npm run dev            # Geliştirme sunucusunu başlatır (http://localhost:5173)
 npm run typecheck      # TypeScript tip kontrolü (tsc --noEmit)
-npm test               # Vitest birim testleri
+npm test               # Vitest birim ve depolama testleri
 npm run build:data     # manifest.json + glossary.json üretimi ve 535 ünite doğrulaması
-npm run build          # Tip kontrolü + hafif üretim derlemesi (dist/)
+npm run build          # Tip kontrolü + üretim derlemesi (dist/)
+npm run preview        # Derlenen uygulamayı yerelde önizler
 ```
+
+---
 
 ## Lisans
 
-Bu proje [MIT Lisansı](LICENSE) ile lisanslanmıştır.
+Bu proje kamu yararı gözetilerek [MIT Lisansı](LICENSE) altında açık kaynak olarak geliştirilmektedir.
