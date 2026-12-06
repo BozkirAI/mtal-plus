@@ -23,6 +23,60 @@ const FIELD_NAMES = {
   ortak: "Ortak Dersler",
 };
 
+// Official MEB subject -> branch fallback when unit JSONs omit `branches`
+const SUBJECT_BRANCH_FALLBACK = {
+  "elektrik-elektronik": {
+    "elektrik-tesisat-projeleri": ["elektrik-tesisatlari-ve-dagitim"],
+    "dagitim-sebekesi-ve-tarifeleri": ["elektrik-tesisatlari-ve-dagitim", "yuksek-gerilim-sistemleri"],
+    "yg-sistemleri": ["yuksek-gerilim-sistemleri", "elektrik-tesisatlari-ve-dagitim"],
+    "yg-tesislerinde-anahtarlama": ["yuksek-gerilim-sistemleri"],
+    "aydinlatma-sistemleri": ["elektrik-tesisatlari-ve-dagitim"],
+    "kontrol-panolari": ["endustriyel-bakim-onarim", "otomasyon-sistemleri"],
+    "pano-atolyesi": ["elektrik-tesisatlari-ve-dagitim", "endustriyel-bakim-onarim"],
+    "pano-projeleri-cizimi": ["elektrik-tesisatlari-ve-dagitim", "endustriyel-bakim-onarim"],
+    "otomasyon-atolyesi": ["otomasyon-sistemleri"],
+    "hidrolik-ve-pnomatik-sistemler": ["otomasyon-sistemleri"],
+    "temel-robotik-uygulamalar": ["otomasyon-sistemleri", "savunma-elektronik"],
+    "endustriyel-elektronik": ["endustriyel-bakim-onarim", "otomasyon-sistemleri"],
+    "ac-motor-kumanda-ve-sarim-teknikleri": ["endustriyel-bakim-onarim"],
+    "dc-motor-sarim-teknikleri": ["endustriyel-bakim-onarim"],
+    "asansor-sistemleri": ["asansor-sistemleri"],
+    "elektrikli-ev-aletleri": ["elektrikli-ev-aletleri"],
+    "sogutucular-ve-klimalar": ["elektrikli-ev-aletleri"],
+    "guvenlik-sistemleri": ["guvenlik-sistemleri"],
+    "haberlesme-sistemleri": ["haberlesme-sistemleri"],
+    "goruntu-sistemleri": ["goruntu-ve-ses-sistemleri"],
+    "seslendirme-ve-isiklandirma": ["goruntu-ve-ses-sistemleri"],
+    "savunma-elektronik": ["savunma-elektronik"],
+    "ileri-mikrodenetleyici": ["savunma-elektronik", "otomasyon-sistemleri"],
+  },
+  "saglik-hizmetleri": {
+    "hemsire-yardimciligi-meslek-uygulamalari": ["hemsire-yardimciligi"],
+    "ebe-yardimciligi-meslek-uygulamalari": ["ebe-yardimciligi"],
+    "yenidogan-ve-cocuk-sagligi": ["ebe-yardimciligi", "hemsire-yardimciligi"],
+    "saglik-bakim-teknisyenligi-uygulamalari": ["saglik-bakim-teknisyenligi"],
+    "saglik-bakim-teknisyenligi-mesleki-uygulamalar": ["saglik-bakim-teknisyenligi"],
+    "engelli-bakimi": ["saglik-bakim-teknisyenligi", "hemsire-yardimciligi"],
+    "engelli-hizmetleri": ["saglik-bakim-teknisyenligi"],
+    "saglik-turizmi-merkezleri": ["saglik-bakim-teknisyenligi"],
+    "saglik-turizmi-surec-yonetimi": ["saglik-bakim-teknisyenligi"],
+    "termal-uygulamalar": ["saglik-bakim-teknisyenligi"],
+  },
+  "muhasebe-finansman": {
+    "tek-duzen-muhasebe-sistemi": ["muhasebe"],
+    "bilgisayarli-muhasebe": ["muhasebe"],
+    "dis-ticarete-giris": ["dis-ticaret-ofis-hizmetleri"],
+    "dis-ticaret-muhasebesi": ["dis-ticaret-ofis-hizmetleri", "muhasebe"],
+    "dis-ticaret-uygulamalari": ["dis-ticaret-ofis-hizmetleri"],
+    "dis-ticaret-girisimciligi": ["dis-ticaret-ofis-hizmetleri"],
+    "dis-ticaret-mevzuati-ve-uygulama": ["dis-ticaret-ofis-hizmetleri"],
+    "dis-ticarette-paket-programlar": ["dis-ticaret-ofis-hizmetleri"],
+    "bankacilik": ["finans-ve-borsa-hizmetleri"],
+    "finans-ve-borsa-islemleri": ["finans-ve-borsa-hizmetleri"],
+    "banka-ve-sigorta-muhasebesi": ["finans-ve-borsa-hizmetleri", "muhasebe"],
+  },
+};
+
 function slugToTitle(slug) {
   return slug
     .split("-")
@@ -64,6 +118,7 @@ function main() {
             .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
 
           const units = [];
+          const branchSet = new Set();
           let resolvedSubjectName = slugToTitle(subjectSlug);
 
           for (const fileName of unitFiles) {
@@ -76,6 +131,13 @@ function main() {
               }
               if (typeof raw.subject === "string" && raw.subject.trim()) {
                 resolvedSubjectName = raw.subject.trim();
+              }
+              if (Array.isArray(raw.branches)) {
+                for (const b of raw.branches) {
+                  if (typeof b === "string" && b.trim()) {
+                    branchSet.add(b.trim());
+                  }
+                }
               }
               units.push({
                 id: String(raw.id || `${gradeNum}-${fieldSlug}-${subjectSlug}-${fileName.replace(/\.json$/, "")}`),
@@ -91,9 +153,18 @@ function main() {
 
           if (units.length > 0) {
             units.sort((a, b) => a.unitNumber - b.unitNumber);
+            const fallbackBranches = SUBJECT_BRANCH_FALLBACK[fieldSlug]?.[subjectSlug] ?? [];
+            const branches =
+              branchSet.size > 0
+                ? Array.from(branchSet).sort()
+                : fallbackBranches.length > 0
+                  ? [...fallbackBranches].sort()
+                  : undefined;
+
             subjects.push({
               slug: subjectSlug,
               name: resolvedSubjectName,
+              ...(branches ? { branches } : {}),
               units,
             });
           }

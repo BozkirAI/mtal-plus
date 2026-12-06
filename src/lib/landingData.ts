@@ -1,6 +1,8 @@
 import {
+  MTAL_BRANCHES,
   MTAL_FIELDS,
   type AnimationMode,
+  type BranchMeta,
   type FieldSlug,
   type GradeLevel,
   type MtalFieldMeta,
@@ -23,6 +25,28 @@ export const LOCAL_PRIVACY_NOTICE = {
 export const LANDING_DEPARTMENTS: readonly MtalFieldMeta[] = MTAL_FIELDS.filter(
   (f) => f.slug !== "bilisim"
 );
+
+export const BRANCHES_BY_FIELD: Record<FieldSlug, readonly BranchMeta[]> = {
+  "elektrik-elektronik": MTAL_BRANCHES.filter(
+    (b) => b.fieldSlug === "elektrik-elektronik"
+  ),
+  "saglik-hizmetleri": MTAL_BRANCHES.filter(
+    (b) => b.fieldSlug === "saglik-hizmetleri"
+  ),
+  "muhasebe-finansman": MTAL_BRANCHES.filter(
+    (b) => b.fieldSlug === "muhasebe-finansman"
+  ),
+  bilisim: [],
+  ortak: [],
+};
+
+export function getBranchesForField(fieldSlug: FieldSlug): readonly BranchMeta[] {
+  return BRANCHES_BY_FIELD[fieldSlug] ?? [];
+}
+
+export function isBranchOptionalForGrade(grade: GradeLevel): boolean {
+  return grade === 9;
+}
 
 export const ANIMATION_MODE_OPTIONS: ReadonlyArray<{
   mode: AnimationMode;
@@ -47,6 +71,7 @@ export interface OnboardingInput {
   firstName?: string;
   lastName?: string;
   fieldSlug: FieldSlug;
+  branchSlug?: string;
   grade: GradeLevel;
   school?: string;
   animationMode?: AnimationMode;
@@ -60,6 +85,7 @@ export interface OnboardingValidationResult {
     firstName: string;
     lastName?: string;
     fieldSlug: FieldSlug;
+    branchSlug?: string;
     grade: GradeLevel;
     school?: string;
     animationMode: AnimationMode;
@@ -77,6 +103,17 @@ export function validateOnboardingInput(
 
   if (!isValidGradeLevel(input.grade)) {
     errors.push("Sınıf düzeyi 9, 10, 11 veya 12 olmalıdır.");
+  }
+
+  const trimmedBranch = (input.branchSlug ?? "").trim();
+  if (trimmedBranch && isValidFieldSlug(input.fieldSlug)) {
+    const allowedBranches = getBranchesForField(input.fieldSlug);
+    if (
+      allowedBranches.length > 0 &&
+      !allowedBranches.some((b) => b.slug === trimmedBranch)
+    ) {
+      errors.push("Seçilen alt dal, seçilen MTAL alanına ait değil.");
+    }
   }
 
   const trimmedFirst = (input.firstName ?? "").trim();
@@ -98,6 +135,7 @@ export function validateOnboardingInput(
       firstName: input.mode === "guest" ? "Konuk Öğrenci" : trimmedFirst,
       lastName: input.mode === "named" && trimmedLast ? trimmedLast : undefined,
       fieldSlug: input.fieldSlug,
+      branchSlug: trimmedBranch || undefined,
       grade: input.grade,
       school: input.school?.trim() || undefined,
       animationMode: input.animationMode ?? "animated",

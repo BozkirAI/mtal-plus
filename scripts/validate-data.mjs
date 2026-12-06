@@ -202,6 +202,11 @@ function validateUnitFile(relPath, expectedMeta, seenFileUnitIds) {
   if (typeof unit.estimatedMinutes !== "number" || unit.estimatedMinutes < 1) {
     errors.push("estimatedMinutes >= 1 sayı olmalı");
   }
+  if (unit.branches !== undefined) {
+    if (!Array.isArray(unit.branches) || unit.branches.some((b) => !isNonEmptyString(b))) {
+      errors.push("branches tanımlıysa boş olmayan string dizisi olmalı");
+    }
+  }
 
   if (!Array.isArray(unit.summaryCards) || unit.summaryCards.length === 0) {
     errors.push("summaryCards en az 1 kart içermeli");

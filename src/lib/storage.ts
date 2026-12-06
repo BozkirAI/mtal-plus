@@ -149,6 +149,13 @@ export function sanitizeStore(
       ? parsed.profile.grade
       : 9;
 
+  const rawBranch =
+    typeof parsed.selectedBranch === "string" && parsed.selectedBranch.trim()
+      ? parsed.selectedBranch.trim()
+      : typeof parsed.profile?.branch === "string" && parsed.profile.branch.trim()
+        ? parsed.profile.branch.trim()
+        : undefined;
+
   const rawProfile = parsed.profile;
   const isNamed =
     rawProfile &&
@@ -175,7 +182,7 @@ export function sanitizeStore(
         branch:
           typeof rawProfile.branch === "string" && rawProfile.branch.trim()
             ? rawProfile.branch.trim()
-            : undefined,
+            : rawBranch,
         createdAt: Number(rawProfile.createdAt) || Date.now(),
         updatedAt: Number(rawProfile.updatedAt) || Date.now(),
       }
@@ -195,6 +202,10 @@ export function sanitizeStore(
           rawProfile && isValidGradeLevel(rawProfile.grade)
             ? rawProfile.grade
             : selectedGrade,
+        branch:
+          rawProfile && typeof rawProfile.branch === "string" && rawProfile.branch.trim()
+            ? rawProfile.branch.trim()
+            : rawBranch,
         createdAt: Number(rawProfile?.createdAt) || Date.now(),
         updatedAt: Number(rawProfile?.updatedAt) || Date.now(),
       };
@@ -243,6 +254,7 @@ export function sanitizeStore(
     lastVisitedAt:
       typeof parsed.lastVisitedAt === "number" ? parsed.lastVisitedAt : undefined,
     selectedField,
+    selectedBranch: rawBranch,
     selectedGrade,
     readingScale:
       parsed.readingScale === "sm" ||
@@ -469,16 +481,24 @@ export function calculateDailyStreak(dailyActivity: Record<string, number>): num
 
 export function loginAsGuest(
   fieldSlug?: FieldSlug,
-  grade?: GradeLevel
+  grade?: GradeLevel,
+  branchSlug?: string
 ): ProgressStore {
+  const cleanBranch = branchSlug?.trim() || undefined;
   return updateStore((prev) => {
     const nextField = fieldSlug ?? prev.selectedField;
     const nextGrade = grade ?? prev.selectedGrade;
+    const nextBranch = branchSlug !== undefined ? cleanBranch : prev.selectedBranch;
+    const guest = createGuestUserProfile(nextField, nextGrade);
     return {
       ...prev,
       selectedField: nextField,
+      selectedBranch: nextBranch,
       selectedGrade: nextGrade,
-      profile: createGuestUserProfile(nextField, nextGrade),
+      profile: {
+        ...guest,
+        branch: nextBranch,
+      },
     };
   });
 }
@@ -488,20 +508,25 @@ export function loginWithName(
   lastName?: string,
   fieldSlug?: FieldSlug,
   grade?: GradeLevel,
-  school?: string
+  school?: string,
+  branchSlug?: string
 ): ProgressStore {
   const cleanFirst = firstName.trim();
   if (!cleanFirst) {
     throw new Error("Ad alanı boş bırakılamaz. İsimsiz devam etmek için Konuk modunu kullanın.");
   }
   const cleanLast = lastName?.trim();
+  const cleanBranch = branchSlug?.trim() || undefined;
   const now = Date.now();
   return updateStore((prev) => {
     const nextField = fieldSlug ?? prev.selectedField;
     const nextGrade = grade ?? prev.selectedGrade;
+    const nextBranch =
+      branchSlug !== undefined ? cleanBranch : prev.selectedBranch ?? prev.profile.branch;
     return {
       ...prev,
       selectedField: nextField,
+      selectedBranch: nextBranch,
       selectedGrade: nextGrade,
       profile: {
         mode: "named",
@@ -510,7 +535,7 @@ export function loginWithName(
         fieldSlug: nextField,
         grade: nextGrade,
         school: school?.trim() || prev.profile.school,
-        branch: prev.profile.branch,
+        branch: nextBranch,
         createdAt: prev.profile.createdAt || now,
         updatedAt: now,
       },
@@ -544,16 +569,41 @@ export function upgradeGuestToNamed(
 
 export function setFieldAndGrade(
   fieldSlug: FieldSlug,
-  grade: GradeLevel
+  grade: GradeLevel,
+  branchSlug?: string
 ): ProgressStore {
+  const cleanBranch = branchSlug?.trim() || undefined;
+  return updateStore((prev) => {
+    const nextBranch =
+      branchSlug !== undefined
+        ? cleanBranch
+        : fieldSlug === prev.selectedField
+          ? prev.selectedBranch
+          : undefined;
+    return {
+      ...prev,
+      selectedField: fieldSlug,
+      selectedBranch: nextBranch,
+      selectedGrade: grade,
+      profile: {
+        ...prev.profile,
+        fieldSlug,
+        grade,
+        branch: nextBranch,
+        updatedAt: Date.now(),
+      },
+    };
+  });
+}
+
+export function setSelectedBranch(branchSlug?: string): ProgressStore {
+  const cleanBranch = branchSlug?.trim() || undefined;
   return updateStore((prev) => ({
     ...prev,
-    selectedField: fieldSlug,
-    selectedGrade: grade,
+    selectedBranch: cleanBranch,
     profile: {
       ...prev.profile,
-      fieldSlug,
-      grade,
+      branch: cleanBranch,
       updatedAt: Date.now(),
     },
   }));

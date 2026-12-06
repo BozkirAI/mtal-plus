@@ -181,3 +181,4 @@ Her `unite-<n>.json` dosyası aşağıdaki yapıda **geçerli UTF-8 JSON** olmal
   }
   ```
 - **`RawSummaryCard.detailedExplanation`** *(opsiyonel)*: `coreIdea` (1-2 cümlelik öz) dışında kısıtlamasız, çok paragraflı kapsamlı konu anlatımı alanıdır.
+- **`RawUnit.branches`** *(opsiyonel)*: Dersin/ünitenin ait olduğu resmi MEB alt dal slug listesi (`string[]`). Boş veya tanımsızsa **alan ortak dersi** kabul edilir ve alanın tüm alt dallarında görünür.

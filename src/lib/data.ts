@@ -89,6 +89,9 @@ export function normalizeRawUnit(raw: RawUnit): NormalizedUnit {
     fieldName: raw.fieldName ?? getFieldDisplayName(raw.field),
     subject: raw.subject,
     subjectSlug: raw.subjectSlug ?? raw.subject,
+    branches: Array.isArray(raw.branches)
+      ? raw.branches.filter((b): b is string => typeof b === "string" && b.trim().length > 0)
+      : undefined,
     unitNumber: raw.unitNumber,
     title: raw.title,
     estimatedMinutes: raw.estimatedMinutes,
@@ -140,6 +143,7 @@ export function buildCurriculumIndex(manifest: Manifest): CurriculumIndex {
           fieldName: fieldEntry.name,
           subjectSlug: subjectEntry.slug,
           subjectName: subjectEntry.name,
+          branches: subjectEntry.branches,
           units: sortedUnits,
           totalMinutes,
           searchText: normalizeTurkish(
@@ -163,6 +167,7 @@ export function buildCurriculumIndex(manifest: Manifest): CurriculumIndex {
             subjectSlug: subjectEntry.slug,
             subjectName: subjectEntry.name,
             subjectKey,
+            branches: subjectEntry.branches,
             unitNumber: u.unitNumber,
             title: u.title,
             estimatedMinutes: u.estimatedMinutes,
@@ -215,6 +220,28 @@ export function getSubjectsFor(
       return s.fieldSlug === fieldSlug;
     }
     return true;
+  });
+}
+
+/**
+ * Returns subjects for the selected field, grade, and optional branch.
+ * - Common courses (`ortak` field, e.g. 9th-grade Mesleki Gelişim Atölyesi, 12th-grade Ahilik) are always included.
+ * - Field courses with undefined/empty `branches` are field-common and appear for every branch.
+ * - Field courses with non-empty `branches` appear only when `branchSlug` is unset or matches.
+ */
+export function filterSubjectsByFieldBranchGrade(
+  index: CurriculumIndex,
+  fieldSlug: FieldSlug,
+  grade: GradeLevel,
+  branchSlug?: string
+): FlatSubjectRef[] {
+  const cleanBranch = branchSlug?.trim() || undefined;
+  return index.subjects.filter((s) => {
+    if (s.grade !== grade) return false;
+    if (s.fieldSlug === "ortak") return true;
+    if (s.fieldSlug !== fieldSlug) return false;
+    if (!cleanBranch || !s.branches || s.branches.length === 0) return true;
+    return s.branches.includes(cleanBranch);
   });
 }
 

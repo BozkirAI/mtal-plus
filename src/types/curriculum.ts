@@ -58,6 +58,115 @@ export const MTAL_FIELDS: readonly MtalFieldMeta[] = [
   },
 ] as const;
 
+export interface BranchMeta {
+  slug: string;
+  name: string;
+  fieldSlug: FieldSlug;
+  description: string;
+}
+
+export const MTAL_BRANCHES: readonly BranchMeta[] = [
+  // Elektrik-Elektronik Teknolojisi
+  {
+    slug: "elektrik-tesisatlari-ve-dagitim",
+    name: "Elektrik Tesisatları ve Dağıtım",
+    fieldSlug: "elektrik-elektronik",
+    description: "Bina içi/dışı elektrik tesisatları, dağıtım şebekeleri ve aydınlatma projeleri.",
+  },
+  {
+    slug: "endustriyel-bakim-onarim",
+    name: "Endüstriyel Bakım Onarım",
+    fieldSlug: "elektrik-elektronik",
+    description: "Endüstriyel tesislerde motor, pano ve güç elektroniği sistemlerinin bakım ve onarımı.",
+  },
+  {
+    slug: "otomasyon-sistemleri",
+    name: "Otomasyon Sistemleri",
+    fieldSlug: "elektrik-elektronik",
+    description: "PLC, SCADA, sensörler, pnömatik/hidrolik ve endüstriyel robotik kontrol.",
+  },
+  {
+    slug: "elektrikli-ev-aletleri",
+    name: "Elektrikli Ev Aletleri Teknik Servisi",
+    fieldSlug: "elektrik-elektronik",
+    description: "Soğutma, ısıtma, beyaz eşya ve küçük ev aletlerinin arıza tespiti ve onarımı.",
+  },
+  {
+    slug: "asansor-sistemleri",
+    name: "Asansör Sistemleri",
+    fieldSlug: "elektrik-elektronik",
+    description: "Asansör elektrik kumanda devreleri, güvenlik tertibatları ve periyodik bakım.",
+  },
+  {
+    slug: "guvenlik-sistemleri",
+    name: "Güvenlik Sistemleri",
+    fieldSlug: "elektrik-elektronik",
+    description: "CCTV kamera, yangın algılama, hırsız alarm ve geçiş kontrol sistemleri.",
+  },
+  {
+    slug: "haberlesme-sistemleri",
+    name: "Haberleşme Sistemleri",
+    fieldSlug: "elektrik-elektronik",
+    description: "Kablolu/kablosuz iletişim altyapıları, santral ve fiber optik sistemler.",
+  },
+  {
+    slug: "goruntu-ve-ses-sistemleri",
+    name: "Görüntü ve Ses Sistemleri",
+    fieldSlug: "elektrik-elektronik",
+    description: "Seslendirme, ışıklandırma, stüdyo ve çoklu ortam görüntü sistemleri.",
+  },
+  {
+    slug: "savunma-elektronik",
+    name: "Savunma Elektronik Sistemleri",
+    fieldSlug: "elektrik-elektronik",
+    description: "Savunma elektroniği, radar, RF ve ileri mikrodenetleyici uygulamaları.",
+  },
+  {
+    slug: "yuksek-gerilim-sistemleri",
+    name: "Yüksek Gerilim Sistemleri",
+    fieldSlug: "elektrik-elektronik",
+    description: "Yüksek gerilim tesisleri, trafo merkezleri, kesici/ayırıcı ve şalt sahaları.",
+  },
+  // Sağlık Hizmetleri
+  {
+    slug: "hemsire-yardimciligi",
+    name: "Hemşire Yardımcılığı",
+    fieldSlug: "saglik-hizmetleri",
+    description: "Klinik hasta bakımı, vital bulgu takibi, enfeksiyon kontrolü ve tedaviye destek.",
+  },
+  {
+    slug: "ebe-yardimciligi",
+    name: "Ebe Yardımcılığı",
+    fieldSlug: "saglik-hizmetleri",
+    description: "Anne-çocuk sağlığı, doğum öncesi/sonrası izlem ve yenidoğan bakımı desteği.",
+  },
+  {
+    slug: "saglik-bakim-teknisyenligi",
+    name: "Sağlık Bakım Teknisyenliği",
+    fieldSlug: "saglik-hizmetleri",
+    description: "Tıbbi bakım, rehabilitasyon, yaşlı/engelli bakımı ve sağlık turizmi uygulamaları.",
+  },
+  // Muhasebe ve Finansman
+  {
+    slug: "muhasebe",
+    name: "Bilgisayarlı Muhasebe",
+    fieldSlug: "muhasebe-finansman",
+    description: "Tekdüzen hesap planı, yevmiye/kebir kayıtları, beyannameler ve paket programlar.",
+  },
+  {
+    slug: "dis-ticaret-ofis-hizmetleri",
+    name: "Dış Ticaret Ofis Hizmetleri",
+    fieldSlug: "muhasebe-finansman",
+    description: "İthalat/ihracat mevzuatı, gümrük belgeleri, teslim şekilleri ve dış ticaret işlemleri.",
+  },
+  {
+    slug: "finans-ve-borsa-hizmetleri",
+    name: "Finans ve Borsa Hizmetleri",
+    fieldSlug: "muhasebe-finansman",
+    description: "Para ve sermaye piyasaları, bankacılık işlemleri, finansal analiz ve borsa.",
+  },
+] as const;
+
 export interface ManifestUnitMeta {
   id: string;
   unitNumber: number;
@@ -69,6 +178,7 @@ export interface ManifestUnitMeta {
 export interface ManifestSubject {
   slug: string;
   name: string;
+  branches?: string[];
   units: ManifestUnitMeta[];
 }
 
@@ -195,6 +305,7 @@ export interface RawUnit {
   fieldName?: string;
   subject: string;
   subjectSlug?: string;
+  branches?: string[];
   unitNumber: number;
   title: string;
   estimatedMinutes: number;
@@ -218,6 +329,7 @@ export interface NormalizedUnit {
   fieldName: string;
   subject: string;
   subjectSlug: string;
+  branches?: string[];
   unitNumber: number;
   title: string;
   estimatedMinutes: number;
@@ -242,6 +354,7 @@ export interface FlatSubjectRef {
   fieldName: string;
   subjectSlug: string;
   subjectName: string;
+  branches?: string[];
   units: ManifestUnitMeta[];
   totalMinutes: number;
   searchText: string;
@@ -256,6 +369,7 @@ export interface FlatUnitRef {
   subjectSlug: string;
   subjectName: string;
   subjectKey: string;
+  branches?: string[];
   unitNumber: number;
   title: string;
   estimatedMinutes: number;
@@ -427,6 +541,7 @@ export interface ProgressStore {
   lastVisitedUnitId?: string;
   lastVisitedAt?: number;
   selectedField: FieldSlug;
+  selectedBranch?: string;
   selectedGrade: GradeLevel;
   readingScale: ReadingScale;
   mockExams: MockExamRecord[];
