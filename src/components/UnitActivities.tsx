@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Banner } from "@astryxdesign/core/Banner";
 import { Button } from "@astryxdesign/core/Button";
@@ -48,6 +48,7 @@ export function FlashcardsPanel({
   const [flipped, setFlipped] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const [dueOnly, setDueOnly] = useState(false);
+  const [slideNonce, setSlideNonce] = useState(0);
 
   const cards = unit.flashcards;
   const leitner = useMemo(
@@ -59,9 +60,75 @@ export function FlashcardsPanel({
     [cards.length, progress]
   );
 
-  const activeIndices = dueOnly
-    ? dueIndices
-    : cards.map((_, idx) => idx);
+  const activeIndices = useMemo(
+    () => (dueOnly ? dueIndices : cards.map((_, idx) => idx)),
+    [dueOnly, dueIndices, cards]
+  );
+
+  const safePos = activeIndices.length > 0 ? cursor % activeIndices.length : 0;
+  const cardIndex = activeIndices[safePos] ?? 0;
+
+  const advance = useCallback(
+    (knewIt: boolean) => {
+      if (activeIndices.length === 0) return;
+      onRecordFlashcard(cardIndex, knewIt);
+      setFlipped(false);
+      setShowHint(false);
+      setSlideNonce((n) => n + 1);
+      setCursor((prev) => (prev + 1) % Math.max(1, activeIndices.length));
+    },
+    [activeIndices.length, cardIndex, onRecordFlashcard]
+  );
+
+  const goPrev = useCallback(() => {
+    if (activeIndices.length === 0) return;
+    setFlipped(false);
+    setShowHint(false);
+    setSlideNonce((n) => n + 1);
+    setCursor((prev) => (prev - 1 + activeIndices.length) % activeIndices.length);
+  }, [activeIndices.length]);
+
+  const goNext = useCallback(() => {
+    if (activeIndices.length === 0) return;
+    setFlipped(false);
+    setShowHint(false);
+    setSlideNonce((n) => n + 1);
+    setCursor((prev) => (prev + 1) % activeIndices.length);
+  }, [activeIndices.length]);
+
+  // Keyboard shortcuts (Space = flip, Left/Right = navigate, 1 = Repeat, 2 = Know)
+  useEffect(() => {
+    if (activeIndices.length === 0) return;
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.code === "Space") {
+        e.preventDefault();
+        setFlipped((f) => !f);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        goNext();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goPrev();
+      } else if (e.key === "1") {
+        e.preventDefault();
+        advance(false);
+      } else if (e.key === "2") {
+        e.preventDefault();
+        advance(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [activeIndices.length, advance, goNext, goPrev]);
 
   if (cards.length === 0) {
     return (
@@ -94,17 +161,8 @@ export function FlashcardsPanel({
     );
   }
 
-  const safePos = cursor % activeIndices.length;
-  const cardIndex = activeIndices[safePos];
   const card = cards[cardIndex];
   const box = getFlashcardBox(progress, cardIndex);
-
-  const advance = (knewIt: boolean) => {
-    onRecordFlashcard(cardIndex, knewIt);
-    setFlipped(false);
-    setShowHint(false);
-    setCursor((prev) => (prev + 1) % Math.max(1, activeIndices.length));
-  };
 
   return (
     <VStack gap={4}>
@@ -134,34 +192,55 @@ export function FlashcardsPanel({
         />
       </HStack>
 
-      <button
-        type="button"
-        className="bz-flashcard"
-        onClick={() => setFlipped((f) => !f)}
-        aria-label={flipped ? "Soruyu göster" : "Cevabı çevir ve göster"}
-      >
-        <VStack gap={2} hAlign="center">
-          <HStack gap={1.5} vAlign="center">
-            <Badge
-              label={flipped ? "Cevap" : "Soru"}
-              variant={flipped ? "success" : "info"}
-            />
-            {card.tag && <Badge label={card.tag} variant="neutral" />}
-          </HStack>
+      <div key={slideNonce} className="bz-card-slide">
+        <button
+          type="button"
+          className="bz-flashcard-stage"
+          onClick={() => setFlipped((f) => !f)}
+          aria-pressed={flipped}
+          aria-label={flipped ? "Soruyu göster" : "Cevabı çevir ve göster"}
+        >
+          <div className="bz-flashcard-inner" data-flipped={String(flipped)}>
+            <div className="bz-flashcard-face bz-flashcard-front">
+              <HStack gap={1.5} vAlign="center">
+                <Badge label="Soru" variant="neutral" />
+                {card.tag && <Badge label={card.tag} variant="neutral" />}
+              </HStack>
 
-          <Text
-            size="lg"
-            weight={flipped ? "normal" : "semibold"}
-            style={{ maxWidth: "56ch", lineHeight: 1.55 }}
-          >
-            {flipped ? card.back : card.front}
-          </Text>
+              <Text
+                size="lg"
+                weight="semibold"
+                style={{ maxWidth: "56ch", lineHeight: 1.55 }}
+              >
+                {card.front}
+              </Text>
 
-          <Text type="supporting" color="secondary">
-            {flipped ? "Soruya dönmek için tıkla" : "Cevabı görmek için karta tıkla"}
-          </Text>
-        </VStack>
-      </button>
+              <Text type="supporting" color="secondary">
+                Cevabı görmek için karta tıkla veya Boşluk tuşuna bas
+              </Text>
+            </div>
+
+            <div className="bz-flashcard-face bz-flashcard-back">
+              <HStack gap={1.5} vAlign="center">
+                <Badge label="Cevap" variant="success" />
+                {card.tag && <Badge label={card.tag} variant="neutral" />}
+              </HStack>
+
+              <Text
+                size="lg"
+                weight="normal"
+                style={{ maxWidth: "56ch", lineHeight: 1.55 }}
+              >
+                {card.back}
+              </Text>
+
+              <Text type="supporting" color="secondary">
+                Soruya dönmek için karta tıkla veya Boşluk tuşuna bas
+              </Text>
+            </div>
+          </div>
+        </button>
+      </div>
 
       {card.hint && !flipped && (
         <HStack hAlign="center">
@@ -185,11 +264,7 @@ export function FlashcardsPanel({
           label="Önceki"
           size="sm"
           variant="secondary"
-          onClick={() => {
-            setFlipped(false);
-            setShowHint(false);
-            setCursor((prev) => (prev - 1 + activeIndices.length) % activeIndices.length);
-          }}
+          onClick={goPrev}
         />
 
         <HStack gap={2} wrap="wrap">
@@ -205,6 +280,15 @@ export function FlashcardsPanel({
             onClick={() => advance(true)}
           />
         </HStack>
+      </HStack>
+
+      <HStack hAlign="center" gap={2} wrap="wrap">
+        <Text type="supporting" color="secondary">
+          <span className="bz-kbd">Boşluk</span> Çevir ·{" "}
+          <span className="bz-kbd">←</span>/<span className="bz-kbd">→</span> Geç ·{" "}
+          <span className="bz-kbd">1</span> Tekrar ·{" "}
+          <span className="bz-kbd">2</span> Biliyorum
+        </Text>
       </HStack>
     </VStack>
   );
