@@ -29,8 +29,6 @@ import { THEME_PRESETS } from "../lib/theme";
 import { PRESET_PALETTES } from "../lib/astryxThemes";
 import {
   IconArrowRight,
-  IconBook,
-  IconShield,
   IconUpload,
 } from "./Icons";
 
@@ -167,20 +165,17 @@ export function LandingPage({
             </p>
           </VStack>
 
-          {/* Compact curriculum ledger (clean ruled rows, no card bloat) */}
-          <VStack gap={2}>
-            <Heading level={2}>Kapsanan Bölümler ve Alt Dallar</Heading>
+          {/* Compact minimal curriculum list */}
+          <VStack gap={1.5}>
+            <Text type="label" color="secondary" weight="semibold">
+              Kapsanan Bölümler ve Alt Dallar
+            </Text>
             <VStack gap={0} className="bz-ledger">
               {SELECTABLE_FIELDS.map((dept) => {
                 const st = DEPARTMENT_STATS[dept.slug];
                 return (
-                  <div key={dept.slug} className="bz-ledger-row">
-                    <VStack gap={0.5}>
-                      <Text weight="semibold">{dept.name}</Text>
-                      <Text type="supporting" color="secondary">
-                        {dept.description}
-                      </Text>
-                    </VStack>
+                  <div key={dept.slug} className="bz-ledger-row" style={{ paddingBlock: "11px" }}>
+                    <Text weight="medium">{dept.name}</Text>
                     {st && (
                       <Text
                         type="supporting"
@@ -194,15 +189,10 @@ export function LandingPage({
                   </div>
                 );
               })}
-              <div className="bz-ledger-row">
-                <VStack gap={0.5}>
-                  <Text weight="semibold">
-                    Ortak Alan Dersleri (Mesleki Gelişim Atölyesi 9 &amp; Ahilik 12)
-                  </Text>
-                  <Text type="supporting" color="secondary">
-                    Tüm bölümlerde ortak okutulan mesleki temel dersler otomatik dahil edilir.
-                  </Text>
-                </VStack>
+              <div className="bz-ledger-row" style={{ paddingBlock: "11px" }}>
+                <Text weight="medium">
+                  Ortak Alan (Mesleki Gelişim Atölyesi 9 &amp; Ahilik 12)
+                </Text>
                 <Text
                   type="supporting"
                   color="secondary"
@@ -216,22 +206,19 @@ export function LandingPage({
           </VStack>
 
           {/* Privacy & Open-Source commitment */}
-          <VStack gap={2}>
-            <HStack gap={2} vAlign="center">
-              <IconShield size={18} />
-              <Heading level={2}>Verileriniz Sadece Sizin Cihazınızda</Heading>
-            </HStack>
+          <VStack gap={1.5}>
+            <Heading level={2}>Verileriniz Sadece Sizin Cihazınızda</Heading>
             <Text color="secondary" as="p" style={{ margin: 0, lineHeight: 1.65 }}>
               {LOCAL_PRIVACY_NOTICE.summary}
             </Text>
-            <Text color="secondary" as="p" style={{ margin: 0, lineHeight: 1.65 }}>
+            <Text type="supporting" color="secondary" as="p" style={{ margin: 0, lineHeight: 1.6 }}>
               {OPEN_SOURCE_NOTICE.summary}
             </Text>
           </VStack>
         </VStack>
 
         {/* Right: Direct working onboarding card */}
-        <Card padding={5} elevation="low">
+        <Card padding={5} elevation="none">
           <form onSubmit={handleSubmit}>
             <VStack gap={4}>
               <VStack gap={1}>
@@ -401,25 +388,19 @@ export function LandingPage({
 
       <Divider />
 
-      {/* Live 10-Theme Preview Strip right on landing */}
-      <section style={{ paddingBlock: "32px" }} aria-labelledby="themes-heading">
-        <VStack gap={3}>
+      {/* Minimal compact 10-Theme pill switcher */}
+      <section style={{ paddingBlock: "20px 28px" }} aria-labelledby="themes-heading">
+        <VStack gap={2}>
           <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
-            <VStack gap={0.5}>
-              <Heading level={2} id="themes-heading">
-                10 Hazır Çalışma Teması
-              </Heading>
-              <Text type="supporting" color="secondary">
-                Aydınlık sınıf ortamından gece ders çalışmasına kadar anında geçiş yap.
-              </Text>
-            </VStack>
-            <Text type="supporting" color="secondary" hasTabularNumbers>
-              Aktif:{" "}
-              {THEME_PRESETS.find((t) => t.id === store.settings.themePreset)?.name}
+            <Text type="label" color="secondary" weight="semibold" id="themes-heading">
+              Tema Seçimi (10 Tema)
+            </Text>
+            <Text type="supporting" color="secondary">
+              Bozkıredu MTAL+ · MIT Açık Kaynak · Çevrimdışı PWA
             </Text>
           </HStack>
 
-          <div className="bz-swatch-grid">
+          <div className="bz-theme-pills">
             {THEME_PRESETS.map((preset) => {
               const pal = PRESET_PALETTES[preset.id];
               const active = store.settings.themePreset === preset.id;
@@ -427,56 +408,25 @@ export function LandingPage({
                 <button
                   key={preset.id}
                   type="button"
-                  className="bz-swatch-btn"
+                  className="bz-theme-pill"
                   aria-pressed={active}
                   onClick={() => onSelectTheme(preset.id)}
                 >
                   <span
-                    className="bz-swatch-dots"
-                    style={{ background: pal.body }}
+                    className="bz-theme-pill-dot"
+                    style={{
+                      background:
+                        preset.mode === "dark" ? pal.body : pal.accent,
+                    }}
                     aria-hidden="true"
-                  >
-                    <span
-                      className="bz-swatch-dot"
-                      style={{ background: pal.card }}
-                    />
-                    <span
-                      className="bz-swatch-dot"
-                      style={{ background: pal.accent }}
-                    />
-                  </span>
-                  <VStack gap={0}>
-                    <Text size="sm" weight="semibold">
-                      {preset.name}
-                    </Text>
-                    <Text size="xsm" color="secondary">
-                      {preset.mode === "dark" ? "Koyu" : "Açık"}
-                    </Text>
-                  </VStack>
+                  />
+                  <span>{preset.name}</span>
                 </button>
               );
             })}
           </div>
         </VStack>
       </section>
-
-      <Divider />
-
-      {/* Capabilities summary footer */}
-      <footer style={{ paddingBlock: "28px 44px" }}>
-        <HStack hAlign="between" vAlign="center" wrap="wrap" gap={3}>
-          <HStack gap={2} vAlign="center">
-            <IconBook size={17} />
-            <Text type="supporting" color="secondary">
-              Her ünitede kısıtlamasız konu anlatımı, ASCII diyagramlar, bilgi kartları (Leitner),
-              D/Y, boşluk doldurma, eşleştirme, sıralama, vaka analizi ve çoktan seçmeli test.
-            </Text>
-          </HStack>
-          <Text type="supporting" color="secondary">
-            Bozkıredu MTAL+ · MIT Açık Kaynak · Çevrimdışı PWA
-          </Text>
-        </HStack>
-      </footer>
     </main>
   );
 }

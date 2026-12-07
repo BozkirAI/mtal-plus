@@ -1,10 +1,10 @@
 import { Button } from "@astryxdesign/core/Button";
 import { HStack } from "@astryxdesign/core/HStack";
-import { Text } from "@astryxdesign/core/Text";
 import type { AnimationMode, ProgressStore } from "../types/curriculum";
 import { getThemeMeta } from "../lib/theme";
 import { BrandLogo } from "./BrandLogo";
-import { IconSearch, IconSettings, IconSpark } from "./Icons";
+import { IconMoon, IconSearch, IconSettings, IconSpark, IconSun } from "./Icons";
+import { PomodoroWidget } from "./PomodoroWidget";
 
 export type AppView =
   | "landing"
@@ -14,6 +14,7 @@ export type AppView =
   | "mock-exam"
   | "review"
   | "references"
+  | "tools"
   | "settings";
 
 interface TopBarProps {
@@ -23,6 +24,7 @@ interface TopBarProps {
   onNavigate: (view: AppView) => void;
   onOpenSearch: () => void;
   onToggleMotion: () => void;
+  onToggleQuickDark: () => void;
 }
 
 const NAV_ITEMS: ReadonlyArray<{ id: AppView; label: string }> = [
@@ -30,6 +32,7 @@ const NAV_ITEMS: ReadonlyArray<{ id: AppView; label: string }> = [
   { id: "glossary", label: "Sözlük" },
   { id: "mock-exam", label: "Deneme" },
   { id: "review", label: "Tekrar" },
+  { id: "tools", label: "Atölye" },
   { id: "references", label: "Referans" },
 ];
 
@@ -40,15 +43,10 @@ export function TopBar({
   onNavigate,
   onOpenSearch,
   onToggleMotion,
+  onToggleQuickDark,
 }: TopBarProps) {
   const themeMeta = getThemeMeta(store.settings.themePreset);
   const motionMode: AnimationMode = store.settings.animationMode;
-  const displayName =
-    store.profile.mode === "guest"
-      ? "Konuk"
-      : [store.profile.firstName, store.profile.lastName]
-          .filter(Boolean)
-          .join(" ");
 
   return (
     <header className="bz-topbar">
@@ -56,7 +54,7 @@ export function TopBar({
         className="bz-container"
         hAlign="between"
         vAlign="center"
-        gap={3}
+        gap={2}
         paddingBlock={2}
         wrap="wrap"
       >
@@ -78,7 +76,7 @@ export function TopBar({
 
         {hasEnteredCampus && view !== "landing" && (
           <nav aria-label="Ana gezinme">
-            <HStack gap={1} vAlign="center" wrap="wrap">
+            <HStack gap={0.5} vAlign="center" wrap="wrap">
               {NAV_ITEMS.map((item) => {
                 const isActive =
                   view === item.id ||
@@ -97,17 +95,37 @@ export function TopBar({
           </nav>
         )}
 
-        <HStack gap={1.5} vAlign="center" wrap="wrap">
+        <HStack gap={1} vAlign="center" wrap="wrap">
           {hasEnteredCampus && view !== "landing" && (
-            <Button
-              label="Ara"
-              size="sm"
-              variant="secondary"
-              icon={<IconSearch size={15} />}
-              onClick={onOpenSearch}
-              tooltip="Ders ve ünite ara (Ctrl+K)"
-            />
+            <>
+              <PomodoroWidget />
+              <Button
+                label="Ara"
+                size="sm"
+                variant="ghost"
+                isIconOnly
+                icon={<IconSearch size={15} />}
+                onClick={onOpenSearch}
+                tooltip="Ders ve ünite ara (Ctrl+K)"
+              />
+            </>
           )}
+
+          <Button
+            label={themeMeta.mode === "dark" ? "Açık" : "Koyu"}
+            size="sm"
+            variant="ghost"
+            isIconOnly
+            icon={
+              themeMeta.mode === "dark" ? (
+                <IconSun size={15} />
+              ) : (
+                <IconMoon size={15} />
+              )
+            }
+            onClick={onToggleQuickDark}
+            tooltip="Siyah-Beyaz Açık / Koyu hızlı geçiş"
+          />
 
           <Button
             label={motionMode === "animated" ? "Animasyonlu" : "Animasyonsuz"}
@@ -121,23 +139,12 @@ export function TopBar({
           <Button
             label="Ayarlar"
             size="sm"
-            variant={view === "settings" ? "primary" : "secondary"}
+            variant={view === "settings" ? "primary" : "ghost"}
+            isIconOnly={hasEnteredCampus && view !== "landing"}
             icon={<IconSettings size={15} />}
             onClick={() => onNavigate("settings")}
+            tooltip="Ayarlar, 10 tema ve .json yedekleme"
           />
-
-          {hasEnteredCampus && view !== "landing" && (
-            <Text
-              type="supporting"
-              color="secondary"
-              style={{
-                paddingInline: "6px",
-                whiteSpace: "nowrap",
-              }}
-            >
-              {displayName}
-            </Text>
-          )}
         </HStack>
       </HStack>
     </header>

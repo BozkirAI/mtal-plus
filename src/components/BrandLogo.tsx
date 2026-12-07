@@ -33,16 +33,16 @@ export function BrandLogo({
       {showPlus && (
         <Text
           type="label"
-          weight="bold"
-          color="accent"
+          weight="semibold"
+          color="secondary"
           style={{
             fontFamily: '"Bricolage Grotesque", system-ui, sans-serif',
             letterSpacing: "0.02em",
-            fontSize: height >= 26 ? "0.95rem" : "0.78rem",
+            fontSize: height >= 26 ? "0.9rem" : "0.75rem",
             padding: "2px 6px",
             borderRadius: "4px",
-            border: "1px solid var(--color-border-emphasized)",
-            background: "var(--color-accent-muted)",
+            border: "1px solid var(--color-border)",
+            background: "transparent",
             lineHeight: 1.1,
           }}
         >
