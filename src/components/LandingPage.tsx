@@ -396,7 +396,20 @@ export function LandingPage({
               Tema Seçimi (10 Tema)
             </Text>
             <Text type="supporting" color="secondary">
-              Bozkıredu MTAL+ · MIT Açık Kaynak · Çevrimdışı PWA
+              <a
+                href="https://bozkiredu.org"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  color: "var(--color-text-primary)",
+                  textDecoration: "underline",
+                  textUnderlineOffset: "3px",
+                  fontWeight: 500,
+                }}
+              >
+                bozkiredu.org
+              </a>{" "}
+              tarafından geliştirildi · MIT Açık Kaynak · Çevrimdışı PWA
             </Text>
           </HStack>
 
