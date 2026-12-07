@@ -48,12 +48,34 @@ test.describe("Bozkıredu MTAL+ E2E Suite", () => {
     const errors = attachErrorCollector(page);
     await page.goto("/");
 
-    await expect(page).toHaveTitle(/Bozkıredu MTAL\+/);
+    await expect(page).toHaveTitle(/Meslek Lisesi \(MTAL\) Ders Notları.*Bozkıredu/);
     await expect(page.getByRole("heading", { level: 1, name: "Bozkıredu MTAL+" })).toBeVisible();
     await expect(page.getByText("93 güncel 2026 MEB ders kitabı")).toBeVisible();
     await expect(page.getByText("535 ünite")).toBeVisible();
     await expect(page.getByText("7.031 terim")).toBeVisible();
     await expect(page.getByText("Verileriniz Sadece Sizin Cihazınızda")).toBeVisible();
+
+    // Verify SEO metadata & JSON-LD structured data
+    const seo = await page.evaluate(() => {
+      const ldRaw = document.querySelector('script[type="application/ld+json"]')?.textContent ?? "";
+      let ldValid = false;
+      try {
+        const parsed = JSON.parse(ldRaw);
+        ldValid = Array.isArray(parsed["@graph"]) && parsed["@graph"].length >= 3;
+      } catch {
+        ldValid = false;
+      }
+      return {
+        canonical: document.querySelector('link[rel="canonical"]')?.getAttribute("href"),
+        ogImage: document.querySelector('meta[property="og:image"]')?.getAttribute("content"),
+        ogLocale: document.querySelector('meta[property="og:locale"]')?.getAttribute("content"),
+        ldValid,
+      };
+    });
+    expect(seo.canonical).toContain("https://");
+    expect(seo.ogImage).toContain("/brand/og-cover.png");
+    expect(seo.ogLocale).toBe("tr_TR");
+    expect(seo.ldValid).toBe(true);
 
     const logo = page.locator('header img[alt="BozkırEdu"]');
     await expect(logo).toBeVisible();

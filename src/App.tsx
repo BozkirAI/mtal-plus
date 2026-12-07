@@ -191,23 +191,121 @@ export function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, [hasEntered]);
 
-  // Dynamic document title for accessibility (WCAG 2.4.2)
+  // Read optional SEO deep-link query params (?alan=, ?sinif=, ?sayfa=, ?unite=)
   useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const alan = params.get("alan");
+      const sinif = params.get("sinif");
+      const sayfa = params.get("sayfa");
+      const unite = params.get("unite");
+
+      const validFields: FieldSlug[] = [
+        "elektrik-elektronik",
+        "saglik-hizmetleri",
+        "muhasebe-finansman",
+      ];
+      if (alan && validFields.includes(alan as FieldSlug)) {
+        const gradeNum = Number(sinif);
+        const validGrade: GradeLevel =
+          gradeNum === 9 || gradeNum === 10 || gradeNum === 11 || gradeNum === 12
+            ? gradeNum
+            : store.selectedGrade;
+        setFieldAndGrade(alan as FieldSlug, validGrade);
+        if (!hasCompletedOnboarding()) {
+          loginAsGuest(alan as FieldSlug, validGrade);
+          markOnboarded(true);
+          setHasEntered(true);
+        }
+        setView("campus");
+      }
+
+      if (sayfa === "sozluk") {
+        if (!hasCompletedOnboarding()) {
+          loginAsGuest(store.selectedField, store.selectedGrade);
+          markOnboarded(true);
+          setHasEntered(true);
+        }
+        setView("glossary");
+      } else if (sayfa === "referans") {
+        if (!hasCompletedOnboarding()) {
+          loginAsGuest(store.selectedField, store.selectedGrade);
+          markOnboarded(true);
+          setHasEntered(true);
+        }
+        setView("references");
+      } else if (sayfa === "deneme") {
+        if (!hasCompletedOnboarding()) {
+          loginAsGuest(store.selectedField, store.selectedGrade);
+          markOnboarded(true);
+          setHasEntered(true);
+        }
+        setView("mock-exam");
+      } else if (sayfa === "atolye") {
+        if (!hasCompletedOnboarding()) {
+          loginAsGuest(store.selectedField, store.selectedGrade);
+          markOnboarded(true);
+          setHasEntered(true);
+        }
+        setView("tools");
+      } else if (unite) {
+        if (!hasCompletedOnboarding()) {
+          loginAsGuest(store.selectedField, store.selectedGrade);
+          markOnboarded(true);
+          setHasEntered(true);
+        }
+        setActiveUnitId(unite);
+        setView("unit");
+      }
+    } catch {
+      // ignore invalid URL params
+    }
+    // run once on initial mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Dynamic document title & meta description for SEO and accessibility (WCAG 2.4.2)
+  useEffect(() => {
+    const unitMeta = activeUnitId ? index?.unitsById.get(activeUnitId) : undefined;
     const titles: Record<AppView, string> = {
-      landing: "Bozkıredu MTAL+ — Çoklu Bölüm Açık Çalışma Kampüsü",
-      campus: "Dersler | Bozkıredu MTAL+",
-      unit: activeUnitId && index?.unitsById.get(activeUnitId)
-        ? `${index.unitsById.get(activeUnitId)!.title} | Bozkıredu MTAL+`
-        : "Ünite | Bozkıredu MTAL+",
-      glossary: "Terim Sözlüğü | Bozkıredu MTAL+",
-      "mock-exam": "Deneme Sınavı | Bozkıredu MTAL+",
-      review: "Tekrar Kutusu | Bozkıredu MTAL+",
-      references: "Cep Referans Tabloları | Bozkıredu MTAL+",
-      tools: "Çalışma Atölyesi | Bozkıredu MTAL+",
+      landing: "Meslek Lisesi (MTAL) Ders Notları, Konu Anlatımı ve Test | Bozkıredu",
+      campus: `${store.selectedGrade}. Sınıf Meslek Lisesi Ders Notları | Bozkıredu MTAL+`,
+      unit: unitMeta
+        ? `${unitMeta.title} (${unitMeta.grade}. Sınıf ${unitMeta.subjectName}) | Bozkıredu MTAL+`
+        : "Ünite Konu Anlatımı ve Test | Bozkıredu MTAL+",
+      glossary: "Meslek Lisesi Terim Sözlüğü (7.031 Kavram) | Bozkıredu MTAL+",
+      "mock-exam": "MTAL Karma Deneme Sınavı ve Test Çöz | Bozkıredu MTAL+",
+      review: "Tekrar Kutusu (Leitner Kartlar) | Bozkıredu MTAL+",
+      references: "MTAL Cep Referans Tabloları (İSG, Direnç, Vital, TDHP) | Bozkıredu",
+      tools: "Çalışma Atölyesi (Sprint, Pomodoro, Hesaplayıcı) | Bozkıredu MTAL+",
       settings: "Ayarlar ve Veri Yönetimi | Bozkıredu MTAL+",
     };
+    const descriptions: Record<AppView, string> = {
+      landing:
+        "9, 10, 11 ve 12. sınıf Elektrik-Elektronik, Sağlık Hizmetleri ve Muhasebe ders notları, 2026 MEB ünite özetleri, bilgi kartları ve ücretsiz testler.",
+      campus: `${store.selectedGrade}. sınıf MTAL ders kitapları, ünite konu anlatımları, bilgi kartları ve ücretsiz testler.`,
+      unit: unitMeta
+        ? `${unitMeta.grade}. sınıf ${unitMeta.subjectName} — Ünite ${unitMeta.unitNumber}: ${unitMeta.title} konu anlatımı, bilgi kartları, D/Y ve test soruları.`
+        : "MEB 2026 müfredatına uygun ünite konu anlatımı, bilgi kartları ve testler.",
+      glossary:
+        "Elektrik-Elektronik, Sağlık Hizmetleri ve Muhasebe alanları için 7.031 mesleki terim sözlüğü ve anlık Türkçe arama.",
+      "mock-exam":
+        "Meslek lisesi derslerinin tüm ünitelerinden ücretsiz rastgele çoktan seçmeli deneme sınavı oluştur ve çöz.",
+      review:
+        "Yanlış çözülen sorular, tekrar bekleyen Leitner bilgi kartları ve yer imli konu notları.",
+      references:
+        "İSG güvenlik işaretleri, 4-bant direnç renk kodları, normal vital bulgular ve Tek Düzen Hesap Planı (TDHP) çevrimdışı özet tabloları.",
+      tools:
+        "60 saniye hızlı sprint, 14 günlük çalışma karnesi, sınav takvimi, Ohm/Direnç/VKİ/KDV hesaplayıcı ve çevrimdışı PDF kitaplığı.",
+      settings:
+        "10 hazır çalışma teması, animasyonlu/animasyonsuz mod ve taşınabilir .json yedekleme ayarları.",
+    };
     document.title = titles[view];
-  }, [view, activeUnitId, index]);
+    const descMeta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (descMeta) {
+      descMeta.content = descriptions[view];
+    }
+  }, [view, activeUnitId, index, store.selectedGrade]);
 
   const handleOpenUnit = useCallback((unitId: string) => {
     recordUnitVisit(unitId);
