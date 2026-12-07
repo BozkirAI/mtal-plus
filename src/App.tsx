@@ -42,7 +42,12 @@ import {
   upgradeGuestToNamed,
   writeStoreSync,
 } from "./lib/storage";
-import { applyAnimationMode, applyThemePreset, getThemeMeta } from "./lib/theme";
+import {
+  applyAnimationMode,
+  applyThemePreset,
+  getThemeMeta,
+  toggleThemePreset,
+} from "./lib/theme";
 import { CampusHome } from "./components/CampusHome";
 import { LandingPage } from "./components/LandingPage";
 import { TopBar, type AppView } from "./components/TopBar";
@@ -75,6 +80,11 @@ const ReviewBoxView = lazy(() =>
 const SettingsView = lazy(() =>
   import("./components/SettingsView").then((m) => ({
     default: m.SettingsView,
+  }))
+);
+const ToolsHubView = lazy(() =>
+  import("./components/ToolsHubView").then((m) => ({
+    default: m.ToolsHubView,
   }))
 );
 const UnitStudio = lazy(() =>
@@ -193,6 +203,7 @@ export function App() {
       "mock-exam": "Deneme Sınavı | Bozkıredu MTAL+",
       review: "Tekrar Kutusu | Bozkıredu MTAL+",
       references: "Cep Referans Tabloları | Bozkıredu MTAL+",
+      tools: "Çalışma Atölyesi | Bozkıredu MTAL+",
       settings: "Ayarlar ve Veri Yönetimi | Bozkıredu MTAL+",
     };
     document.title = titles[view];
@@ -218,6 +229,11 @@ export function App() {
       store.settings.animationMode === "animated" ? "none" : "animated";
     setAnimationPreference(next);
   }, [store.settings.animationMode]);
+
+  const handleToggleQuickDark = useCallback(() => {
+    const next = toggleThemePreset(store.settings.themePreset);
+    updateAppSettings({ themePreset: next });
+  }, [store.settings.themePreset]);
 
   const handleCompleteOnboarding = useCallback(
     (payload: {
@@ -324,6 +340,7 @@ export function App() {
           }}
           onOpenSearch={() => setSearchOpen(true)}
           onToggleMotion={handleToggleMotion}
+          onToggleQuickDark={handleToggleQuickDark}
         />
 
         {manifestError && (
@@ -381,6 +398,10 @@ export function App() {
             (activeUnitRef ? (
               <UnitStudio
                 unitRef={activeUnitRef}
+                siblingUnits={
+                  index?.subjectsByKey.get(activeUnitRef.subjectKey)?.units ?? []
+                }
+                unitsProgress={store.units}
                 progress={store.units[activeUnitRef.id]}
                 readingScale={store.readingScale}
                 onBack={() => setView("campus")}
@@ -434,6 +455,14 @@ export function App() {
           )}
 
           {view === "references" && <ReferenceTablesView />}
+
+          {view === "tools" && index && (
+            <ToolsHubView
+              index={index}
+              store={store}
+              onOpenUnit={handleOpenUnit}
+            />
+          )}
 
           {view === "settings" && (
             <SettingsView

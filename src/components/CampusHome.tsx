@@ -2,13 +2,13 @@ import { useMemo, useState } from "react";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { Card } from "@astryxdesign/core/Card";
-import { Divider } from "@astryxdesign/core/Divider";
 import { Heading } from "@astryxdesign/core/Heading";
 import { HStack } from "@astryxdesign/core/HStack";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
 import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { Selector } from "@astryxdesign/core/Selector";
 import { Text } from "@astryxdesign/core/Text";
+import { TextInput } from "@astryxdesign/core/TextInput";
 import { VStack } from "@astryxdesign/core/VStack";
 import {
   MTAL_BRANCHES,
@@ -19,10 +19,10 @@ import {
   type GradeLevel,
   type ProgressStore,
 } from "../types/curriculum";
-import { filterSubjectsByFieldBranchGrade } from "../lib/data";
+import { filterSubjectsByFieldBranchGrade, normalizeTurkish } from "../lib/data";
 import { getBranchesForField } from "../lib/landingData";
 import { calculateDailyStreak } from "../lib/storage";
-import { IconArrowRight, IconBook, IconCheck } from "./Icons";
+import { IconArrowRight, IconBook, IconCheck, IconChevronRight, IconSearch } from "./Icons";
 
 interface CampusHomeProps {
   index: CurriculumIndex;
@@ -41,7 +41,10 @@ export function CampusHome({
   onOpenUnit,
   onChangeSelection,
 }: CampusHomeProps) {
-  const [expandedSubjectKey, setExpandedSubjectKey] = useState<string | null>(null);
+  const [expandedKeys, setExpandedKeys] = useState<Set<string>>(() => new Set());
+  const [hasManualToggle, setHasManualToggle] = useState(false);
+  const [expandAll, setExpandAll] = useState(false);
+  const [unitFilter, setUnitFilter] = useState("");
 
   const activeField: FieldSlug =
     store.selectedField === "bilisim" || store.selectedField === "ortak"
@@ -127,6 +130,37 @@ export function CampusHome({
     };
   };
 
+  const filteredSubjects = useMemo(() => {
+    const q = normalizeTurkish(unitFilter);
+    if (!q) return visibleSubjects;
+    return visibleSubjects
+      .map((subj) => {
+        const subjectMatches = normalizeTurkish(subj.subjectName).includes(q);
+        const matchingUnits = subjectMatches
+          ? subj.units
+          : subj.units.filter(
+              (u) =>
+                normalizeTurkish(u.title).includes(q) ||
+                `ünite ${u.unitNumber}`.includes(q) ||
+                `u${u.unitNumber}` === q
+            );
+        if (matchingUnits.length === 0) return null;
+        return { ...subj, units: matchingUnits };
+      })
+      .filter((s): s is FlatSubjectRef => s !== null);
+  }, [visibleSubjects, unitFilter]);
+
+  const toggleCourse = (key: string) => {
+    setHasManualToggle(true);
+    setExpandAll(false);
+    setExpandedKeys((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  };
+
   return (
     <main id="main-content" className="bz-container bz-panel-enter" style={{ paddingBlock: "28px 56px" }}>
       <VStack gap={5}>
@@ -169,8 +203,8 @@ export function CampusHome({
           variant="accent"
         />
 
-        {/* Quick field / branch / grade switcher */}
-        <Card padding={4}>
+        {/* Quick field / branch / grade switcher — clean flat hairline band */}
+        <div className="bz-flat-band">
           <VStack gap={3}>
             <div className="bz-two-col">
               <Selector
@@ -228,14 +262,14 @@ export function CampusHome({
               </Text>
             </HStack>
           </VStack>
-        </Card>
+        </div>
 
         {/* Continue where you left off */}
         {lastUnitRef && (
-          <Card padding={3} variant="muted">
+          <div className="bz-flat-callout">
             <HStack hAlign="between" vAlign="center" wrap="wrap" gap={3}>
               <HStack gap={2} vAlign="center">
-                <IconBook size={18} />
+                <IconBook size={17} />
                 <VStack gap={0.5}>
                   <Text type="supporting" color="secondary">
                     Kaldığın yerden devam et · {lastUnitRef.subjectName}
@@ -253,69 +287,111 @@ export function CampusHome({
                 onClick={() => onOpenUnit(lastUnitRef.id)}
               />
             </HStack>
-          </Card>
+          </div>
         )}
 
-        {/* Subjects & Units Ledger */}
-        <VStack gap={2}>
-          <Heading level={2}>
-            {store.selectedGrade}. Sınıf Dersleri
-          </Heading>
+        {/* Subjects & Units Ledger — easy unit browsing, search & quick-jump */}
+        <VStack gap={3}>
+          <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
+            <Heading level={2}>
+              {store.selectedGrade}. Sınıf Dersleri ve Üniteleri
+            </Heading>
 
-          {visibleSubjects.length === 0 ? (
-            <Card padding={5}>
+            <HStack gap={2} vAlign="center" wrap="wrap">
+              <div style={{ width: "min(280px, 100%)" }}>
+                <TextInput
+                  label="Ders veya ünite ara"
+                  isLabelHidden
+                  size="sm"
+                  value={unitFilter}
+                  onChange={setUnitFilter}
+                  placeholder="Ders veya ünite adı filtrele..."
+                  startIcon={<IconSearch size={15} />}
+                  hasClear
+                />
+              </div>
+
+              {visibleSubjects.length > 1 && (
+                <Button
+                  label={expandAll ? "Üniteleri Daralt" : "Tüm Üniteleri Aç"}
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => {
+                    const next = !expandAll;
+                    setExpandAll(next);
+                    setHasManualToggle(true);
+                    setExpandedKeys(
+                      next ? new Set(visibleSubjects.map((s) => s.key)) : new Set()
+                    );
+                  }}
+                />
+              )}
+            </HStack>
+          </HStack>
+
+          {filteredSubjects.length === 0 ? (
+            <Card padding={5} elevation="none">
               <VStack gap={2}>
-                <Heading level={3}>Bu seçimde henüz ders bulunamadı</Heading>
+                <Heading level={3}>
+                  {unitFilter.trim()
+                    ? `"${unitFilter.trim()}" için eşleşen ünite bulunamadı`
+                    : "Bu seçimde henüz ders bulunamadı"}
+                </Heading>
                 <Text color="secondary">
-                  Alt dal filtresini &quot;Tüm Alt Dallar&quot; olarak değiştirerek bölümdeki tüm
-                  dersleri görüntüleyebilirsin.
+                  {unitFilter.trim()
+                    ? "Arama filtresini temizleyerek bu sınıftaki tüm ders ve üniteleri görebilirsin."
+                    : 'Alt dal filtresini "Tüm Alt Dallar" olarak değiştirerek bölümdeki tüm dersleri görüntüleyebilirsin.'}
                 </Text>
                 <Button
-                  label="Tüm Alt Dalları Göster"
+                  label={
+                    unitFilter.trim()
+                      ? "Filtreyi Temizle"
+                      : "Tüm Alt Dalları Göster"
+                  }
                   variant="secondary"
                   size="sm"
-                  onClick={() =>
-                    onChangeSelection(activeField, store.selectedGrade, "")
-                  }
+                  onClick={() => {
+                    if (unitFilter.trim()) {
+                      setUnitFilter("");
+                    } else {
+                      onChangeSelection(activeField, store.selectedGrade, "");
+                    }
+                  }}
                 />
               </VStack>
             </Card>
           ) : (
-            <VStack gap={3}>
-              {visibleSubjects.map((subj) => {
+            <div className="bz-ledger">
+              {filteredSubjects.map((subj, subjIdx) => {
                 const comp = getSubjectCompletion(subj);
+                const hasQuery = unitFilter.trim().length > 0;
                 const isOpen =
-                  expandedSubjectKey === subj.key || visibleSubjects.length <= 3;
+                  hasQuery ||
+                  expandAll ||
+                  filteredSubjects.length <= 2 ||
+                  (!hasManualToggle && subjIdx === 0) ||
+                  expandedKeys.has(subj.key);
 
                 return (
-                  <Card key={subj.key} padding={0}>
+                  <div
+                    key={subj.key}
+                    style={{ borderBottom: "1px solid var(--color-border)" }}
+                  >
                     <button
                       type="button"
-                      onClick={() =>
-                        setExpandedSubjectKey((prev) =>
-                          prev === subj.key ? null : subj.key
-                        )
-                      }
+                      onClick={() => toggleCourse(subj.key)}
                       aria-expanded={isOpen}
+                      className="bz-ledger-row-btn"
                       style={{
-                        width: "100%",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        gap: "16px",
-                        padding: "16px 20px",
-                        background: "transparent",
-                        border: 0,
-                        color: "inherit",
-                        textAlign: "left",
-                        cursor: "pointer",
+                        borderBottom: 0,
+                        padding: "16px 8px",
                       }}
                     >
-                      <VStack gap={1}>
+                      <VStack gap={0.5}>
                         <HStack gap={2} vAlign="center" wrap="wrap">
                           <Heading level={3}>{subj.subjectName}</Heading>
                           {subj.fieldSlug === "ortak" && (
-                            <Badge label="Ortak Ders" variant="info" />
+                            <Badge label="Ortak Ders" variant="neutral" />
                           )}
                         </HStack>
                         <Text type="supporting" color="secondary" hasTabularNumbers>
@@ -328,7 +404,6 @@ export function CampusHome({
                         <Text
                           size="sm"
                           weight="semibold"
-                          color="accent"
                           hasTabularNumbers
                         >
                           %{comp.pct}
@@ -336,76 +411,126 @@ export function CampusHome({
                         <Text type="supporting" color="secondary">
                           {isOpen ? "Gizle" : "Üniteler"}
                         </Text>
+                        <span className="bz-chevron" data-open={String(isOpen)}>
+                          <IconChevronRight size={16} />
+                        </span>
                       </HStack>
                     </button>
 
-                    {isOpen && (
-                      <>
-                        <Divider />
-                        <VStack gap={0}>
-                          {subj.units.map((u) => {
-                            const prog = store.units[u.id];
-                            const hasQuiz = prog?.quizBestScore !== undefined;
-                            const hasStudy =
-                              (prog?.understoodCards.length ?? 0) > 0 ||
-                              (prog?.masteredFlashcards.length ?? 0) > 0 ||
-                              hasQuiz;
-                            return (
-                              <button
-                                key={u.id}
-                                type="button"
-                                className="bz-ledger-row-btn"
-                                onClick={() => onOpenUnit(u.id)}
-                                style={{ paddingInline: "20px" }}
+                    {/* Direct 1-click unit quick-jump chips even when course is collapsed */}
+                    {!isOpen && (
+                      <div
+                        className="bz-theme-pills"
+                        style={{ padding: "0 8px 14px" }}
+                      >
+                        {subj.units.map((u) => {
+                          const prog = store.units[u.id];
+                          const studied =
+                            (prog?.understoodCards.length ?? 0) > 0 ||
+                            (prog?.masteredFlashcards.length ?? 0) > 0 ||
+                            prog?.quizBestScore !== undefined;
+                          return (
+                            <button
+                              key={u.id}
+                              type="button"
+                              className="bz-theme-pill"
+                              onClick={() => onOpenUnit(u.id)}
+                              title={`Ünite ${u.unitNumber}: ${u.title}`}
+                              style={{ padding: "4px 10px", fontSize: "0.8rem" }}
+                            >
+                              <span style={{ fontFamily: '"JetBrains Mono", monospace' }}>
+                                Ü{u.unitNumber}
+                              </span>
+                              <span
+                                style={{
+                                  maxWidth: "20ch",
+                                  overflow: "hidden",
+                                  textOverflow: "ellipsis",
+                                  whiteSpace: "nowrap",
+                                }}
                               >
-                                <HStack gap={2} vAlign="center">
+                                {u.title}
+                              </span>
+                              {studied && <IconCheck size={12} />}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {isOpen && (
+                      <VStack
+                        gap={0}
+                        className="bz-expand-enter"
+                        style={{
+                          paddingBottom: "8px",
+                          paddingLeft: "12px",
+                          borderTop: "1px solid var(--color-border)",
+                          background: "var(--color-background-muted)",
+                        }}
+                      >
+                        {subj.units.map((u) => {
+                          const prog = store.units[u.id];
+                          const hasQuiz = prog?.quizBestScore !== undefined;
+                          const hasStudy =
+                            (prog?.understoodCards.length ?? 0) > 0 ||
+                            (prog?.masteredFlashcards.length ?? 0) > 0 ||
+                            hasQuiz;
+                          return (
+                            <button
+                              key={u.id}
+                              type="button"
+                              className="bz-ledger-row-btn"
+                              onClick={() => onOpenUnit(u.id)}
+                              style={{ padding: "11px 12px" }}
+                            >
+                              <HStack gap={2} vAlign="center">
+                                <Text
+                                  type="code"
+                                  color="secondary"
+                                  hasTabularNumbers
+                                  style={{ minWidth: "34px" }}
+                                >
+                                  Ü{u.unitNumber}
+                                </Text>
+                                <VStack gap={0.5}>
+                                  <Text weight="medium">{u.title}</Text>
                                   <Text
-                                    type="code"
+                                    type="supporting"
                                     color="secondary"
                                     hasTabularNumbers
-                                    style={{ minWidth: "36px" }}
                                   >
-                                    Ü{u.unitNumber}
+                                    ~{u.estimatedMinutes} dk
+                                    {hasQuiz
+                                      ? ` · En iyi test: %${prog.quizBestScore}`
+                                      : ""}
                                   </Text>
-                                  <VStack gap={0.5}>
-                                    <Text weight="medium">{u.title}</Text>
-                                    <Text
-                                      type="supporting"
-                                      color="secondary"
-                                      hasTabularNumbers
-                                    >
-                                      ~{u.estimatedMinutes} dk
-                                      {hasQuiz
-                                        ? ` · En iyi test: %${prog.quizBestScore}`
-                                        : ""}
-                                    </Text>
-                                  </VStack>
-                                </HStack>
+                                </VStack>
+                              </HStack>
 
-                                <HStack gap={2} vAlign="center">
-                                  {hasStudy && (
-                                    <span
-                                      title="Çalışıldı"
-                                      style={{
-                                        color: "var(--color-text-success)",
-                                        display: "inline-flex",
-                                      }}
-                                    >
-                                      <IconCheck size={16} />
-                                    </span>
-                                  )}
-                                  <IconArrowRight size={16} />
-                                </HStack>
-                              </button>
-                            );
-                          })}
-                        </VStack>
-                      </>
+                              <HStack gap={2} vAlign="center">
+                                {hasStudy && (
+                                  <span
+                                    title="Çalışıldı"
+                                    style={{
+                                      color: "var(--color-text-primary)",
+                                      display: "inline-flex",
+                                    }}
+                                  >
+                                    <IconCheck size={16} />
+                                  </span>
+                                )}
+                                <IconArrowRight size={15} />
+                              </HStack>
+                            </button>
+                          );
+                        })}
+                      </VStack>
                     )}
-                  </Card>
+                  </div>
                 );
               })}
-            </VStack>
+            </div>
           )}
         </VStack>
       </VStack>

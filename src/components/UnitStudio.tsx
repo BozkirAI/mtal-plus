@@ -13,6 +13,7 @@ import { TextArea } from "@astryxdesign/core/TextArea";
 import { VStack } from "@astryxdesign/core/VStack";
 import type {
   FlatUnitRef,
+  ManifestUnitMeta,
   NormalizedUnit,
   ReadingScale,
   UnitProgress,
@@ -47,6 +48,8 @@ type StudioTab =
 
 interface UnitStudioProps {
   unitRef: FlatUnitRef;
+  siblingUnits?: ManifestUnitMeta[];
+  unitsProgress?: Record<string, UnitProgress>;
   progress?: UnitProgress;
   readingScale: ReadingScale;
   onBack: () => void;
@@ -66,6 +69,8 @@ interface UnitStudioProps {
 
 export function UnitStudio({
   unitRef,
+  siblingUnits = [],
+  unitsProgress = {},
   progress,
   readingScale,
   onBack,
@@ -166,6 +171,41 @@ export function UnitStudio({
           )}
         </VStack>
 
+        {/* Direct 1-click sibling unit switcher strip */}
+        {siblingUnits.length > 1 && (
+          <nav
+            aria-label="Bu dersin üniteleri"
+            className="bz-theme-pills bz-no-print"
+          >
+            {siblingUnits.map((su) => {
+              const isCurrent = su.id === unitRef.id;
+              const p = unitsProgress[su.id];
+              const studied =
+                (p?.understoodCards.length ?? 0) > 0 ||
+                (p?.masteredFlashcards.length ?? 0) > 0 ||
+                p?.quizBestScore !== undefined;
+              return (
+                <button
+                  key={su.id}
+                  type="button"
+                  className="bz-theme-pill"
+                  aria-pressed={isCurrent}
+                  onClick={() => {
+                    if (!isCurrent) onOpenUnit(su.id);
+                  }}
+                  title={`Ünite ${su.unitNumber}: ${su.title}`}
+                  style={{ padding: "4px 10px", fontSize: "0.8rem" }}
+                >
+                  <span style={{ fontFamily: '"JetBrains Mono", monospace' }}>
+                    Ü{su.unitNumber}
+                  </span>
+                  {studied && <IconCheck size={12} />}
+                </button>
+              );
+            })}
+          </nav>
+        )}
+
         {loading && (
           <Card padding={5}>
             <Text color="secondary">Ünite içeriği yükleniyor...</Text>
@@ -224,7 +264,8 @@ export function UnitStudio({
               </TabList>
             </div>
 
-            {tab === "konu" && (
+            <div key={`${unit.id}-${tab}`} className="bz-tab-enter">
+              {tab === "konu" && (
               <VStack gap={4}>
                 {unit.summaryCards.map((card) => {
                   const understood = Boolean(
@@ -485,6 +526,7 @@ export function UnitStudio({
                 }
               />
             )}
+            </div>
 
             <Divider />
 
