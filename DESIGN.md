@@ -24,8 +24,8 @@ All 10 themes are defined through `defineTheme({ extends: baseNeutralTheme, ... 
 
 | Theme ID | Turkish Label | Mode | Body Surface | Card Surface | Accent |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| `bw-light` | Klasik Aydınlık | Light | `#f6f7f9` | `#ffffff` | `#1d4ed8` |
-| `bw-dark` | Klasik Karanlık | Dark | `#0a0a0c` | `#16181d` | `#60a5fa` |
+| `bw-light` | Klasik Aydınlık (Varsayılan) | Light | `#ffffff` | `#ffffff` | `#0a0a0a` |
+| `bw-dark` | Klasik Karanlık | Dark | `#09090b` | `#111113` | `#fafafa` |
 | `paper` | Defter Kâğıdı | Light | `#f4efe4` | `#fcfaf5` | `#9a3412` |
 | `midnight` | Gece Laciverti | Dark | `#0b1120` | `#141f36` | `#38bdf8` |
 | `terminal` | Atölye Koyu | Dark | `#07100a` | `#0f1f14` | `#22c55e` |

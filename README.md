@@ -29,8 +29,10 @@
 - **Tamamen Cihazınızda (Sunucusuz Gizlilik):** Adınız, ilerlemeniz, notlarınız, bilgi kartı kutularınız ve PDF kaynaklarınız yalnızca tarayıcınızdaki `localStorage + IndexedDB` hibrit deposunda saklanır; hiçbir sunucuya gönderilmez, hesap veya kayıt gerekmez.
 - **Taşınabilir `.json` Yedekleme:** İstediğiniz zaman tüm verilerinizi tek bir `.json` dosyası olarak dışa aktarabilir, başka bir cihazda **Birleştir** veya **Üzerine Yaz** seçeneğiyle geri yükleyebilirsiniz.
 - **Esnek Giriş:** Açılışta **İsimle Giriş** (Ad zorunlu, Soyad isteğe bağlı) veya tek tıkla **Konuk Girişi**; Konuk kullanıcılar ilerlemelerini kaybetmeden Ayarlar'dan isimli profile geçebilir.
-- **10 Hazır Çalışma Teması:** Klasik Aydınlık, Klasik Karanlık, Defter Kâğıdı, Gece Laciverti, Atölye Koyu, Kuzey Mavisi, Orman Tahtası, Sütlü Kahve, Grafit Stüdyo ve Gece Kehribarı.
-- **Animasyonlu / Animasyonsuz Mod:** Sistem `prefers-reduced-motion` tercihini algılar ve düşük donanımlı okul bilgisayarları için tek tıkla sıfır-animasyon (`Animasyonsuz`) moduna geçer.
+- **Varsayılan Sade Siyah-Beyaz & 10 Tema:** Varsayılan olarak saf siyah-beyaz (`Klasik Aydınlık` / `Klasik Karanlık`) minimalist görünümle açılır; istenirse tek tıkla 10 hazır çalışma temasından birine geçilebilir (`Defter Kâğıdı`, `Gece Laciverti`, `Atölye Koyu`, `Kuzey Mavisi`, `Orman Tahtası`, `Sütlü Kahve`, `Grafit Stüdyo`, `Gece Kehribarı`).
+- **Hafif GPU Animasyonları + Animasyonsuz Mod:** `Animasyonlu` modda 3D perspektifli bilgi kartı çevirme (`rotateY(180deg)` + `Boşluk`/`←`/`→` klavye kısayolları), akıcı sekme/akordeon geçişleri ve doğru/yanlış mikro geri bildirimleri yalnızca compositor (`transform` & `opacity`) katmanında çalışır. Düşük donanımlı okul bilgisayarları için tek tıkla **Animasyonsuz** moda geçilebilir.
+- **Kolay Ünite Gezinmesi:** Dersler ekranında ilk ders açık başlar, daraltılmış derslerin altında bile tek tıkla geçilebilen ünite rozetleri (`Ü1`, `Ü2`, ...) görünür; anlık ders/ünite filtresi, **Tüm Üniteleri Aç** düğmesi ve ünite içi `Ü1 · Ü2 · Ü3` geçiş çubuğu vardır.
+- **Çalışma Atölyesi & Pomodoro:** Üst çubukta yerleşik **Pomodoro Odak Zamanlayıcı** (Web Audio API ile sıfır dosya boyutlu çevrimdışı odak sesi), **60 Saniye Hızlı Sprint**, **Karne & 14 Günlük Çalışma Grafiği**, **Sınav Takvimi (Geri Sayım)**, 3 alana özel **Mesleki Hesaplayıcı** (Ohm Kanunu + 4-Bant Direnç Renk Kodu, VKİ + Serum Damla/Dk, KDV `%1/%10/%20`) ve çevrimdışı **PDF Kitaplığım** (IndexedDB).
 - **Yerel Barındırılan Yazı Tipleri & Çevrimdışı PWA:** `Bricolage Grotesque`, `Atkinson Hyperlegible Next` ve `JetBrains Mono` (Türkçe `latin-ext` destekli WOFF2) doğrudan `public/fonts/` içinden sunulur; harici CDN gerektirmez ve Service Worker ile çevrimdışı çalışır.
 
 ---
@@ -92,6 +94,7 @@ npm install
 npm run dev            # Geliştirme sunucusunu başlatır (http://localhost:5173)
 npm run typecheck      # TypeScript tip kontrolü (tsc --noEmit)
 npm test               # Vitest birim ve depolama testleri
+npm run test:e2e       # Playwright uçtan uca tarayıcı testleri (Chromium)
 npm run build:data     # manifest.json + glossary.json üretimi ve 535 ünite doğrulaması
 npm run build          # Tip kontrolü + üretim derlemesi (dist/)
 npm run preview        # Derlenen uygulamayı yerelde önizler
