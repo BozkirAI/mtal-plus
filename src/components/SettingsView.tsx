@@ -41,6 +41,7 @@ interface SettingsViewProps {
   onImportBackup: (file: File, mode: "replace" | "merge") => Promise<string>;
   onResetAllData: () => Promise<void>;
   onOpenLanding: () => void;
+  onOpenLegal: () => void;
 }
 
 const SELECTABLE_FIELDS = MTAL_FIELDS.filter(
@@ -57,6 +58,7 @@ export function SettingsView({
   onImportBackup,
   onResetAllData,
   onOpenLanding,
+  onOpenLegal,
 }: SettingsViewProps) {
   const [firstName, setFirstName] = useState(
     store.profile.mode === "named" ? store.profile.firstName : ""
@@ -407,6 +409,19 @@ export function SettingsView({
                   onClick={() => setConfirmReset(true)}
                 />
               )}
+            </HStack>
+            <Divider />
+
+            <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
+              <Text type="supporting" color="secondary">
+                MEB bağımsızlığı, KVKK gizlilik bildirimi ve eğitim amaçlı kullanım uyarıları
+              </Text>
+              <Button
+                label="Yasal Uyarı ve KVKK"
+                size="sm"
+                variant="secondary"
+                onClick={onOpenLegal}
+              />
             </HStack>
           </VStack>
         </Card>

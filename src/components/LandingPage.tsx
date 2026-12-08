@@ -395,21 +395,9 @@ export function LandingPage({
             <Text type="label" color="secondary" weight="semibold" id="themes-heading">
               Tema Seçimi (10 Tema)
             </Text>
-            <Text type="supporting" color="secondary">
-              <a
-                href="https://bozkiredu.org"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  color: "var(--color-text-primary)",
-                  textDecoration: "underline",
-                  textUnderlineOffset: "3px",
-                  fontWeight: 500,
-                }}
-              >
-                bozkiredu.org
-              </a>{" "}
-              tarafından geliştirildi · MIT Açık Kaynak · Çevrimdışı PWA
+            <Text type="supporting" color="secondary" hasTabularNumbers>
+              Aktif:{" "}
+              {THEME_PRESETS.find((t) => t.id === store.settings.themePreset)?.name}
             </Text>
           </HStack>
 

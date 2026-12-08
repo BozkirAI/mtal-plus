@@ -530,6 +530,16 @@ export function UnitStudio({
 
             <Divider />
 
+            <Text type="supporting" color="secondary" as="p" className="bz-no-print" style={{ margin: 0 }}>
+              {unit.field === "saglik-hizmetleri"
+                ? "Eğitim Notu: Bu ünitedeki ilk yardım ve klinik bakım bilgileri yalnızca ders tekrarı amaçlıdır; tıbbi tanı veya müdahale yerine geçmez."
+                : unit.field === "elektrik-elektronik"
+                  ? "Eğitim Notu: Devre ve tesisat uygulamaları yetkili atölye öğretmeni gözetimi ve İSG önlemleri olmadan enerji altında uygulanmamalıdır."
+                  : unit.field === "muhasebe-finansman"
+                    ? "Eğitim Notu: Vergi, oran ve beyanname örnekleri eğitim amaçlıdır; yürürlükteki güncel mevzuata göre değişiklik gösterebilir."
+                    : "Eğitim Notu: İçerikler MEB öğretim programları referans alınarak bağımsız ve ücretsiz hazırlanmıştır."}
+            </Text>
+
             {/* Previous / Next Unit navigation */}
             <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2} className="bz-no-print">
               {unitRef.prevUnitId ? (

@@ -1018,6 +1018,16 @@ function VocationalCalculatorTool({ defaultField }: { defaultField: FieldSlug })
           </VStack>
         </Card>
       )}
+
+      <div className="bz-flat-callout">
+        <Text type="supporting" color="secondary" as="p" style={{ margin: 0, lineHeight: 1.55 }}>
+          {calcArea === "saglik"
+            ? "Eğitim Uyarısı: VKİ ve serum damla/dk hesaplayıcıları yalnızca ders çalışması içindir; tıbbi tanı, tedavi veya klinik karar yerine geçmez."
+            : calcArea === "elektrik"
+              ? "Eğitim Uyarısı: Ohm kanunu ve direnç değerleri teorik eğitim amaçlıdır; yetkili gözetim ve İSG önlemleri olmadan fiilî tesisat uygulaması yapılmamalıdır."
+              : "Eğitim Uyarısı: KDV oranları ve vergi hesaplamaları eğitim amaçlıdır; güncel mevzuata göre değişebilir ve mali müşavirlik hizmeti yerine geçmez."}
+        </Text>
+      </div>
     </VStack>
   );
 }

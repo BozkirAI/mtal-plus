@@ -77,6 +77,21 @@ test.describe("Bozkıredu MTAL+ E2E Suite", () => {
     expect(seo.ogLocale).toBe("tr_TR");
     expect(seo.ldValid).toBe(true);
 
+    // Verify footer MEB independence disclaimer & Yasal Uyarı / KVKK modal
+    await expect(
+      page.getByText(/MEB'e bağlı resmî bir kurum uygulaması değildir/)
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Yasal Uyarı, KVKK ve İletişim" }).click();
+    const legalDialog = page.locator("dialog[open]");
+    await expect(legalDialog).toBeVisible();
+    await expect(legalDialog.getByText(/KVKK \(6698 Sayılı Kanun\)/)).toBeVisible();
+    await expect(legalDialog.getByText(/tıbbi tanı, tedavi/i)).toBeVisible();
+    await expect(
+      legalDialog.getByRole("link", { name: /GitHub Issues/ })
+    ).toHaveAttribute("href", "https://github.com/BozkirAI/mtal-plus/issues");
+    await legalDialog.getByRole("button", { name: "Anladım, Kapat" }).click();
+    await expect(legalDialog).toBeHidden();
+
     const logo = page.locator('header img[alt="BozkırEdu"]');
     await expect(logo).toBeVisible();
     const logoInfo = await logo.evaluate((el: HTMLImageElement) => ({
@@ -272,6 +287,7 @@ test.describe("Bozkıredu MTAL+ E2E Suite", () => {
     await page.getByRole("button", { name: /Hesaplayıcı/ }).click();
     await expect(page.getByText(/Ohm Kanunu/)).toBeVisible();
     await expect(page.getByText(/1 kΩ/)).toBeVisible();
+    await expect(page.getByText(/Eğitim Uyarısı:/)).toBeVisible();
 
     await page.getByRole("button", { name: /PDF Kitaplığı/ }).click();
     await expect(page.getByRole("heading", { level: 2, name: "Çevrimdışı PDF Kitaplığım" })).toBeVisible();

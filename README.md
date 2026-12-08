@@ -102,6 +102,15 @@ npm run preview        # Derlenen uygulamayı yerelde önizler
 
 ---
 
+## Yasal Uyarı, KVKK ve Üçüncü Taraf Lisanslar
+
+- **Resmî Bağımsızlık:** Bozkıredu MTAL+, Millî Eğitim Bakanlığı (MEB) veya herhangi bir resmî kurumla bağlantılı değildir; kamuya açık öğretim programları referans alınarak bağımsız ve ücretsiz hazırlanmış açık kaynak bir eğitim projesidir. Telifli ders kitabı PDF'leri repoda ve sunucuda barındırılmaz.
+- **KVKK ve Yerel Gizlilik:** Uygulama hiçbir kişisel veri toplamaz, takip çerezi veya analitik kullanmaz; tüm ilerleme ve notlar yalnızca kullanıcının kendi cihazında (`localStorage + IndexedDB`) saklanır.
+- **Eğitim Amaçlı Kullanım:** Sağlık, elektrik/İSG ve muhasebe/vergi içerik ve hesaplayıcıları yalnızca eğitim amaçlıdır; tıbbi tanı, yetkisiz tesisat uygulaması veya mali müşavirlik yerine geçmez.
+- **İletişim ve Uyar-Kaldır:** Düzeltme veya içerik bildirimleri için [bozkiredu.org](https://bozkiredu.org) üzerinden ya da [GitHub Issues](https://github.com/BozkirAI/mtal-plus/issues) aracılığıyla iletişime geçebilirsiniz.
+
+---
+
 ## Lisans
 
-Bu proje kamu yararı gözetilerek [MIT Lisansı](LICENSE) altında açık kaynak olarak geliştirilmektedir.
+Bu proje kamu yararı gözetilerek [MIT Lisansı](LICENSE) altında açık kaynak olarak geliştirilmektedir. Paketlenen yazı tipleri (`SIL OFL 1.1`) ve açık kaynak bağımlılık bildirimleri [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) dosyasında yer alır.

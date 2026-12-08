@@ -2,6 +2,7 @@ import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { Banner } from "@astryxdesign/core/Banner";
 import { Button } from "@astryxdesign/core/Button";
 import { Card } from "@astryxdesign/core/Card";
+import { HStack } from "@astryxdesign/core/HStack";
 import { Text } from "@astryxdesign/core/Text";
 import { Theme } from "@astryxdesign/core/theme";
 import { VStack } from "@astryxdesign/core/VStack";
@@ -60,6 +61,11 @@ const CommandSearchModal = lazy(() =>
 const GlossaryView = lazy(() =>
   import("./components/GlossaryView").then((m) => ({
     default: m.GlossaryView,
+  }))
+);
+const LegalModal = lazy(() =>
+  import("./components/LegalModal").then((m) => ({
+    default: m.LegalModal,
   }))
 );
 const MockExamView = lazy(() =>
@@ -127,6 +133,7 @@ export function App() {
   const [index, setIndex] = useState<CurriculumIndex | null>(null);
   const [manifestError, setManifestError] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [legalOpen, setLegalOpen] = useState(false);
 
   // Sync store updates + recover from IndexedDB if localStorage was cleared
   useEffect(() => {
@@ -590,6 +597,7 @@ export function App() {
                 setView("landing");
                 window.scrollTo({ top: 0 });
               }}
+              onOpenLegal={() => setLegalOpen(true)}
             />
           )}
 
@@ -601,7 +609,67 @@ export function App() {
               onSelectUnit={handleOpenUnit}
             />
           )}
+
+          {legalOpen && (
+            <LegalModal
+              isOpen={legalOpen}
+              onClose={() => setLegalOpen(false)}
+            />
+          )}
         </Suspense>
+
+        <footer className="bz-footer bz-no-print">
+          <div className="bz-container">
+            <VStack gap={1.5}>
+              <Text type="supporting" color="secondary" as="p" style={{ margin: 0, lineHeight: 1.55 }}>
+                Bozkıredu MTAL+, MEB&apos;e bağlı resmî bir kurum uygulaması değildir; kamuya açık
+                öğretim programları referans alınarak bağımsız ve ücretsiz hazırlanmış açık kaynak bir
+                eğitim projesidir.
+              </Text>
+              <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
+                <Text type="supporting" color="secondary">
+                  <a
+                    href="https://bozkiredu.org"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      color: "var(--color-text-primary)",
+                      textDecoration: "underline",
+                      textUnderlineOffset: "3px",
+                      fontWeight: 500,
+                    }}
+                  >
+                    bozkiredu.org
+                  </a>{" "}
+                  tarafından geliştirildi · MIT Açık Kaynak · Çevrimdışı PWA
+                </Text>
+                <HStack gap={3} vAlign="center" wrap="wrap">
+                  <button
+                    type="button"
+                    className="bz-link-btn"
+                    style={{ fontSize: "0.84rem" }}
+                    onClick={() => setLegalOpen(true)}
+                  >
+                    Yasal Uyarı, KVKK ve İletişim
+                  </button>
+                  <a
+                    href="https://github.com/BozkirAI/mtal-plus/issues"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      fontSize: "0.84rem",
+                      color: "var(--color-text-secondary)",
+                      textDecoration: "underline",
+                      textUnderlineOffset: "3px",
+                    }}
+                  >
+                    İçerik Bildirimi (GitHub)
+                  </a>
+                </HStack>
+              </HStack>
+            </VStack>
+          </div>
+        </footer>
       </div>
     </Theme>
   );
