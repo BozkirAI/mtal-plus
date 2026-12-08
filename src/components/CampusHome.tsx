@@ -27,6 +27,7 @@ import { IconArrowRight, IconBook, IconCheck, IconChevronRight, IconSearch } fro
 interface CampusHomeProps {
   index: CurriculumIndex;
   store: ProgressStore;
+  focusedSubjectSlug?: string | null;
   onOpenUnit: (unitId: string) => void;
   onChangeSelection: (field: FieldSlug, grade: GradeLevel, branch?: string) => void;
 }
@@ -38,6 +39,7 @@ const SELECTABLE_FIELDS = MTAL_FIELDS.filter(
 export function CampusHome({
   index,
   store,
+  focusedSubjectSlug,
   onOpenUnit,
   onChangeSelection,
 }: CampusHomeProps) {
@@ -369,7 +371,10 @@ export function CampusHome({
                   hasQuery ||
                   expandAll ||
                   filteredSubjects.length <= 2 ||
-                  (!hasManualToggle && subjIdx === 0) ||
+                  (!hasManualToggle &&
+                    (focusedSubjectSlug
+                      ? subj.subjectSlug === focusedSubjectSlug
+                      : subjIdx === 0)) ||
                   expandedKeys.has(subj.key);
 
                 return (

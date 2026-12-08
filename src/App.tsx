@@ -132,6 +132,7 @@ export function App() {
   const [activeUnitId, setActiveUnitId] = useState<string | null>(null);
   const [index, setIndex] = useState<CurriculumIndex | null>(null);
   const [manifestError, setManifestError] = useState<string | null>(null);
+  const [focusedSubjectSlug, setFocusedSubjectSlug] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [legalOpen, setLegalOpen] = useState(false);
 
@@ -198,20 +199,33 @@ export function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, [hasEntered]);
 
-  // Read optional SEO deep-link query params (?alan=, ?sinif=, ?sayfa=, ?unite=)
+  // Read optional SEO clean pathname (/{alan}/{sinif}/{ders}/) or query params (?alan=, ?sinif=, ?ders=, ?sayfa=, ?unite=)
   useEffect(() => {
     try {
       const params = new URLSearchParams(window.location.search);
-      const alan = params.get("alan");
-      const sinif = params.get("sinif");
-      const sayfa = params.get("sayfa");
-      const unite = params.get("unite");
+      const pathParts = window.location.pathname
+        .split("/")
+        .map((s) => s.trim())
+        .filter(Boolean);
 
       const validFields: FieldSlug[] = [
         "elektrik-elektronik",
         "saglik-hizmetleri",
         "muhasebe-finansman",
       ];
+
+      let alan = params.get("alan");
+      let sinif = params.get("sinif");
+      let ders = params.get("ders");
+      const sayfa = params.get("sayfa");
+      const unite = params.get("unite");
+
+      if (pathParts.length >= 1 && (validFields.includes(pathParts[0] as FieldSlug) || pathParts[0] === "ortak")) {
+        alan = pathParts[0] === "ortak" ? store.selectedField : pathParts[0];
+        if (pathParts[1]) sinif = pathParts[1];
+        if (pathParts[2]) ders = pathParts[2];
+      }
+
       if (alan && validFields.includes(alan as FieldSlug)) {
         const gradeNum = Number(sinif);
         const validGrade: GradeLevel =
@@ -219,8 +233,27 @@ export function App() {
             ? gradeNum
             : store.selectedGrade;
         setFieldAndGrade(alan as FieldSlug, validGrade);
+        if (ders) setFocusedSubjectSlug(ders);
         if (!hasCompletedOnboarding()) {
           loginAsGuest(alan as FieldSlug, validGrade);
+          markOnboarded(true);
+          setHasEntered(true);
+        }
+        setView("campus");
+      } else if (alan === "ortak" || (pathParts[0] === "ortak" && sinif)) {
+        const gradeNum = Number(sinif);
+        const validGrade: GradeLevel =
+          gradeNum === 9 || gradeNum === 10 || gradeNum === 11 || gradeNum === 12
+            ? gradeNum
+            : 9;
+        const targetField: FieldSlug =
+          store.selectedField === "bilisim" || store.selectedField === "ortak"
+            ? "elektrik-elektronik"
+            : store.selectedField;
+        setFieldAndGrade(targetField, validGrade);
+        if (ders) setFocusedSubjectSlug(ders);
+        if (!hasCompletedOnboarding()) {
+          loginAsGuest(targetField, validGrade);
           markOnboarded(true);
           setHasEntered(true);
         }
@@ -477,10 +510,12 @@ export function App() {
             <CampusHome
               index={index}
               store={store}
+              focusedSubjectSlug={focusedSubjectSlug}
               onOpenUnit={handleOpenUnit}
-              onChangeSelection={(field, grade, branch) =>
-                setFieldAndGrade(field, grade, branch)
-              }
+              onChangeSelection={(field, grade, branch) => {
+                setFocusedSubjectSlug(null);
+                setFieldAndGrade(field, grade, branch);
+              }}
             />
           ) : (
             <main id="main-content" className="bz-container" style={{ paddingBlock: "40px" }}>

@@ -245,14 +245,27 @@ test.describe("Bozkıredu MTAL+ E2E Suite", () => {
     await page.getByRole("button", { name: /Test \(/ }).click();
     await page.getByRole("button", { name: /C.*Buhar tankı/ }).click();
     await page.getByRole("button", { name: "Testi Bitir ve Değerlendir" }).click();
-    await expect(page.getByText(/Sonuç:|doğru/i).first()).toBeVisible();
+    await expect(page.getByText(/Test Sonucu:/)).toBeVisible();
 
     // Direct sibling unit jump right inside UnitStudio (Ü1 -> Ü2)
     await page.getByRole("navigation", { name: "Bu dersin üniteleri" }).getByRole("button", { name: "Ü2" }).click();
     await expect(page.getByRole("heading", { level: 1, name: /Ünite 2:/ })).toBeVisible();
 
+    // Smartboard presentation mode & Offline QR share modal
+    await page.getByRole("button", { name: "Tahta Modu" }).click();
+    await expect(page.locator('main[data-board-mode="true"]')).toBeVisible();
+    await page.getByRole("button", { name: "Tahtadan Çık" }).click();
+    await page.getByRole("button", { name: "QR Paylaş" }).click();
+    const qrDialog = page.locator("dialog[open]");
+    await expect(qrDialog.getByRole("img", { name: /QR kodu/ })).toBeVisible();
+    await qrDialog.getByRole("button", { name: "Kapat" }).click();
+
+    // ReviewBox shows Weak Spot Analysis ("Zayıf Nokta Analizi") from submitted quiz
+    await page.getByRole("button", { name: "Tekrar", exact: true }).click();
+    await expect(page.getByRole("heading", { level: 2, name: /Zayıf Nokta Analizi/ })).toBeVisible();
+
     // Return to Dersler and verify "Kaldığın yerden devam et"
-    await page.getByRole("button", { name: "Derslere Dön" }).click();
+    await page.getByRole("button", { name: "Dersler", exact: true }).click();
     await expect(page.getByText(/Kaldığın yerden devam et/)).toBeVisible();
     expect(errors).toEqual([]);
   });
@@ -269,9 +282,34 @@ test.describe("Bozkıredu MTAL+ E2E Suite", () => {
     await page.getByRole("button", { name: "Başlat" }).click();
     await page.keyboard.press("Escape");
 
-    // Atölye hub: Sprint, Karne, Sınav Takvimi, Mesleki Hesaplayıcı, PDF Kitaplığı
+    // Atölye hub: 3 Simulators, Sprint, Yazılı Kâğıdı, Kart Destem, Karne, Sınav Takvimi, Hesaplayıcı, PDF
     await page.getByRole("button", { name: "Atölye", exact: true }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Çalışma Atölyesi" })).toBeVisible();
+
+    // 3 Field Simulators (Elektrik, Sağlık, Muhasebe)
+    await expect(page.getByRole("heading", { level: 3, name: "Lojik Kapı Simülatörü" })).toBeVisible();
+    await expect(page.getByText(/Eşdeğer Direnç \(R_eş\): 320 Ω/)).toBeVisible();
+    await page.getByRole("radio", { name: "Sağlık: Triyaj & Vital" }).click();
+    await expect(page.getByText(/Triyaj Rengi Seçimi/)).toBeVisible();
+    await page.getByRole("radio", { name: "Muhasebe: Yevmiye Defteri" }).click();
+    await page.getByRole("button", { name: "Çözümü Göster" }).click();
+    await page.getByRole("button", { name: "Yevmiye Kaydını Kontrol Et" }).click();
+    await expect(page.getByText(/borç\/alacak denkliği ve tüm TDHP/i)).toBeVisible();
+
+    // Yazılı Kâğıdı Üretici (A4 PDF)
+    await page.getByRole("button", { name: /Yazılı Kâğıdı/ }).click();
+    await page.getByRole("button", { name: /A4 Yazılı Kâğıdı Oluştur/ }).click();
+    await expect(page.getByText(/Cevap Anahtarı —/)).toBeVisible();
+
+    // Kişisel Kart Destem
+    await page.getByRole("button", { name: /Kart Destem/ }).click();
+    await page.getByPlaceholder("Örn. Ohm Kanunu formülü nedir?").fill("I = V / R nedir?");
+    await page.getByPlaceholder("Örn. V = I · R (Gerilim = Akım × Direnç)").fill("Ohm Kanunu");
+    await page.getByRole("button", { name: "Karta Ekle" }).click();
+    await page.getByRole("button", { name: "3D Kartlarla Çalış" }).click();
+    await expect(page.getByText("I = V / R nedir?")).toBeVisible();
+
+    await page.getByRole("button", { name: /60sn Sprint/ }).click();
     await page.getByRole("button", { name: "60 Saniye Sprinti Başlat" }).click();
     await expect(page.getByText(/sn$/)).toBeVisible();
     await page.getByRole("button", { name: "Bitir" }).click();
@@ -353,6 +391,24 @@ test.describe("Bozkıredu MTAL+ E2E Suite", () => {
     await page.getByRole("button", { name: "Yerel Veriyi Sıfırla" }).click();
     await page.getByRole("button", { name: "Evet, Tüm Yerel Veriyi Sil" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Bozkıredu MTAL+" })).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test("static course SEO page (/elektrik-elektronik/10/elektrik-elektronik-esaslari/) serves rich head & hydrates directly", async ({
+    page,
+    request,
+  }) => {
+    const errors = attachErrorCollector(page);
+    const res = await request.get("/elektrik-elektronik/10/elektrik-elektronik-esaslari/");
+    expect(res.ok()).toBe(true);
+    const rawHtml = await res.text();
+    expect(rawHtml).toContain("10. Sınıf Elektrik-Elektronik Esasları Ders Notları, Özet ve Test | Bozkıredu");
+    expect(rawHtml).toContain('rel="canonical" href="https://plus.bozkiredu.org/elektrik-elektronik/10/elektrik-elektronik-esaslari/"');
+    expect(rawHtml).toContain("Elektriğin Temel Esasları");
+
+    await page.goto("/elektrik-elektronik/10/elektrik-elektronik-esaslari/");
+    await expect(page.getByRole("heading", { level: 1, name: /Hoş geldin/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Ü1.*Elektriğin Temel Esasları/ })).toBeVisible();
     expect(errors).toEqual([]);
   });
 
