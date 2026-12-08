@@ -491,6 +491,27 @@
     cursor: pointer;
   }
 
+  /* Smartboard / Classroom Projection Mode */
+  .bz-root:has([data-board-mode="true"]) .bz-topbar,
+  .bz-root:has([data-board-mode="true"]) .bz-footer {
+    display: none;
+  }
+
+  main[data-board-mode="true"] {
+    max-width: 1120px;
+    --app-reading-size: 1.28rem;
+    --app-reading-leading: 1.85;
+    --app-measure: 78ch;
+  }
+
+  main[data-board-mode="true"] h1 {
+    font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+  }
+
+  main[data-board-mode="true"] .bz-code-block {
+    font-size: 1rem;
+  }
+
   /* Reading prose & technical diagrams */
   .bz-prose {
     font-size: var(--app-reading-size);

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Banner } from "@astryxdesign/core/Banner";
 import { Button } from "@astryxdesign/core/Button";
@@ -19,6 +19,7 @@ import type {
   UnitProgress,
 } from "../types/curriculum";
 import { loadUnitById } from "../lib/data";
+import { QrCodeSvg } from "./QrCodeSvg";
 import {
   CaseStudiesPanel,
   FillBlanksPanel,
@@ -88,6 +89,34 @@ export function UnitStudio({
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<StudioTab>("konu");
   const [openNoteCard, setOpenNoteCard] = useState<number | null>(null);
+  const [boardMode, setBoardMode] = useState(false);
+  const [qrOpen, setQrOpen] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+  const qrDialogRef = useRef<HTMLDialogElement>(null);
+
+  const shareUrl =
+    typeof window !== "undefined"
+      ? `${window.location.origin}/?unite=${encodeURIComponent(unitRef.id)}`
+      : `https://plus.bozkiredu.org/?unite=${encodeURIComponent(unitRef.id)}`;
+
+  useEffect(() => {
+    const el = qrDialogRef.current;
+    if (!el) return;
+    if (qrOpen && !el.open) {
+      el.showModal();
+    } else if (!qrOpen && el.open) {
+      el.close();
+    }
+  }, [qrOpen]);
+
+  useEffect(() => {
+    if (!boardMode) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setBoardMode(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [boardMode]);
 
   useEffect(() => {
     let active = true;
@@ -118,17 +147,18 @@ export function UnitStudio({
       id="main-content"
       className="bz-container-narrow bz-panel-enter"
       data-reading-scale={readingScale}
+      data-board-mode={boardMode ? "true" : undefined}
       style={{ paddingBlock: "24px 64px" }}
     >
       <VStack gap={4}>
         {/* Breadcrumb + controls */}
         <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2} className="bz-no-print">
           <Button
-            label="Derslere Dön"
+            label={boardMode ? "Normal Görünüm" : "Derslere Dön"}
             size="sm"
             variant="ghost"
             icon={<IconArrowLeft size={15} />}
-            onClick={onBack}
+            onClick={() => (boardMode ? setBoardMode(false) : onBack())}
           />
 
           <HStack gap={2} vAlign="center" wrap="wrap">
@@ -144,6 +174,25 @@ export function UnitStudio({
             </SegmentedControl>
 
             <Button
+              label={boardMode ? "Tahtadan Çık" : "Tahta Modu"}
+              size="sm"
+              variant={boardMode ? "primary" : "secondary"}
+              onClick={() => setBoardMode((b) => !b)}
+              tooltip="Akıllı tahta ve projeksiyon için büyük sunum modu (Esc ile çık)"
+            />
+
+            <Button
+              label="QR Paylaş"
+              size="sm"
+              variant="secondary"
+              onClick={() => {
+                setCopiedLink(false);
+                setQrOpen(true);
+              }}
+              tooltip="Sınıfta öğrencilerin taratması için ünite QR kodu"
+            />
+
+            <Button
               label="Yazdır"
               size="sm"
               variant="secondary"
@@ -152,6 +201,60 @@ export function UnitStudio({
             />
           </HStack>
         </HStack>
+
+        {/* Offline QR Code classroom share modal */}
+        <dialog
+          ref={qrDialogRef}
+          className="bz-dialog bz-no-print"
+          aria-labelledby="qr-dialog-title"
+          onCancel={(e) => {
+            e.preventDefault();
+            setQrOpen(false);
+          }}
+          onClick={(e) => {
+            const el = qrDialogRef.current;
+            if (!el) return;
+            const r = el.getBoundingClientRect();
+            if (
+              e.clientX < r.left ||
+              e.clientX > r.right ||
+              e.clientY < r.top ||
+              e.clientY > r.bottom
+            ) {
+              setQrOpen(false);
+            }
+          }}
+        >
+          <VStack gap={3} padding={5} hAlign="center" style={{ textAlign: "center" }}>
+            <HStack hAlign="between" vAlign="center" style={{ width: "100%" }}>
+              <Heading level={2} id="qr-dialog-title" style={{ fontSize: "1.1rem" }}>
+                Ünite QR Bağlantısı
+              </Heading>
+              <Button label="Kapat" size="sm" variant="ghost" onClick={() => setQrOpen(false)} />
+            </HStack>
+
+            <QrCodeSvg value={shareUrl} size={210} label={`Ünite ${unitRef.unitNumber} QR kodu`} />
+
+            <Text weight="semibold">
+              {unitRef.subjectName} — Ünite {unitRef.unitNumber}: {unitRef.title}
+            </Text>
+            <Text type="supporting" color="secondary">
+              Akıllı tahtadan okutan öğrenciler doğrudan bu ünitenin konu ve testlerine açılır.
+            </Text>
+            <Text type="code" color="secondary" style={{ wordBreak: "break-all" }}>
+              {shareUrl}
+            </Text>
+            <Button
+              label={copiedLink ? "Bağlantı Kopyalandı ✓" : "Bağlantıyı Kopyala"}
+              variant="primary"
+              size="sm"
+              onClick={() => {
+                void navigator.clipboard?.writeText(shareUrl);
+                setCopiedLink(true);
+              }}
+            />
+          </VStack>
+        </dialog>
 
         {/* Unit Header */}
         <VStack gap={1.5}>
