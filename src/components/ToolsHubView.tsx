@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Banner } from "@astryxdesign/core/Banner";
 import { Button } from "@astryxdesign/core/Button";
@@ -39,7 +39,25 @@ import {
   IconUpload,
 } from "./Icons";
 
-type HubTab = "sprint" | "karne" | "takvim" | "hesaplayici" | "pdf";
+type HubTab =
+  | "sim"
+  | "sprint"
+  | "yazili"
+  | "kartdeste"
+  | "karne"
+  | "takvim"
+  | "hesaplayici"
+  | "pdf";
+
+const SimulatorsPanel = lazy(() =>
+  import("./SimulatorsPanel").then((m) => ({ default: m.SimulatorsPanel }))
+);
+const WrittenExamBuilder = lazy(() =>
+  import("./WrittenExamBuilder").then((m) => ({ default: m.WrittenExamBuilder }))
+);
+const CustomDeckPanel = lazy(() =>
+  import("./CustomDeckPanel").then((m) => ({ default: m.CustomDeckPanel }))
+);
 
 interface ToolsHubViewProps {
   index: CurriculumIndex;
@@ -1177,7 +1195,7 @@ function PdfLibraryTool({
    Main Tools Hub ("Atölye") View
    ============================================================================ */
 export function ToolsHubView({ index, store, onOpenUnit }: ToolsHubViewProps) {
-  const [tab, setTab] = useState<HubTab>("sprint");
+  const [tab, setTab] = useState<HubTab>("sim");
 
   return (
     <main
@@ -1189,8 +1207,8 @@ export function ToolsHubView({ index, store, onOpenUnit }: ToolsHubViewProps) {
         <VStack gap={1}>
           <Heading level={1}>Çalışma Atölyesi</Heading>
           <Text color="secondary">
-            60 saniye hızlı sprint, çalışma karnesi, sınav takvimi, mesleki hesaplayıcı ve
-            çevrimdışı PDF kitaplığı.
+            Bölüm simülatörleri, 60sn sprint, A4 yazılı kâğıdı üretici, kişisel kart destesi,
+            karne, sınav takvimi, mesleki hesaplayıcı ve PDF kitaplığı.
           </Text>
         </VStack>
 
@@ -1200,29 +1218,37 @@ export function ToolsHubView({ index, store, onOpenUnit }: ToolsHubViewProps) {
           hasDivider
           size="sm"
         >
+          <Tab value="sim" label="Simülatörler" />
           <Tab value="sprint" label="60sn Sprint" icon={<IconSpark size={14} />} />
+          <Tab value="yazili" label="Yazılı Kâğıdı" icon={<IconPrinter size={14} />} />
+          <Tab value="kartdeste" label="Kart Destem" />
           <Tab value="karne" label="Karne & Grafik" icon={<IconChart size={14} />} />
           <Tab value="takvim" label="Sınav Takvimi" icon={<IconCalendar size={14} />} />
           <Tab value="hesaplayici" label="Hesaplayıcı" icon={<IconCalculator size={14} />} />
           <Tab value="pdf" label="PDF Kitaplığı" icon={<IconFile size={14} />} />
         </TabList>
 
-        <div key={tab} className="bz-tab-enter">
-          {tab === "sprint" && <SprintTool index={index} store={store} />}
-          {tab === "karne" && (
-            <ReportCardTool index={index} store={store} onOpenUnit={onOpenUnit} />
-          )}
-          {tab === "takvim" && <ExamScheduleTool />}
-          {tab === "hesaplayici" && (
-            <VocationalCalculatorTool defaultField={store.selectedField} />
-          )}
-          {tab === "pdf" && (
-            <PdfLibraryTool
-              grade={store.selectedGrade}
-              fieldSlug={store.selectedField}
-            />
-          )}
-        </div>
+        <Suspense fallback={<Card padding={4}><Text color="secondary">Modül yükleniyor...</Text></Card>}>
+          <div key={tab} className="bz-tab-enter">
+            {tab === "sim" && <SimulatorsPanel defaultField={store.selectedField} />}
+            {tab === "sprint" && <SprintTool index={index} store={store} />}
+            {tab === "yazili" && <WrittenExamBuilder index={index} store={store} />}
+            {tab === "kartdeste" && <CustomDeckPanel />}
+            {tab === "karne" && (
+              <ReportCardTool index={index} store={store} onOpenUnit={onOpenUnit} />
+            )}
+            {tab === "takvim" && <ExamScheduleTool />}
+            {tab === "hesaplayici" && (
+              <VocationalCalculatorTool defaultField={store.selectedField} />
+            )}
+            {tab === "pdf" && (
+              <PdfLibraryTool
+                grade={store.selectedGrade}
+                fieldSlug={store.selectedField}
+              />
+            )}
+          </div>
+        </Suspense>
       </VStack>
     </main>
   );
