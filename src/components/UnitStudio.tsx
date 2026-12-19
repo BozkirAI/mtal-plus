@@ -266,7 +266,7 @@ export function UnitStudio({
           </Heading>
           {unit?.sourceBook && (
             <Text type="supporting" color="secondary">
-              Kaynak MEB Kitabı: {unit.sourceBook.title}
+              Referans Öğretim Programı: {unit.sourceBook.title}
               {unit.sourceBook.editionYear ? ` (${unit.sourceBook.editionYear})` : ""}
               {unit.sourceBook.pages ? ` · s. ${unit.sourceBook.pages}` : ""} · ~
               {unit.estimatedMinutes} dk

@@ -115,7 +115,7 @@ export function CustomDeckPanel() {
       const parsed = JSON.parse(await file.text()) as { cards?: unknown };
       const list = Array.isArray(parsed) ? parsed : parsed.cards;
       if (!Array.isArray(list)) {
-        throw new Error("Geçerli bir Bozkıredu kart destesi (.json) değil.");
+        throw new Error("Geçerli bir BozkırEdu kart destesi (.json) değil.");
       }
       const valid = list
         .filter(

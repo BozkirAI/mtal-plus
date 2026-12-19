@@ -16,6 +16,7 @@ import type {
   ThemePresetId,
 } from "./types/curriculum";
 import { BOZKIREDU_ASTRYX_THEMES } from "./lib/astryxThemes";
+import { INDEPENDENCE_AND_FSEK_NOTICE } from "./lib/landingData";
 import { loadManifest } from "./lib/data";
 import {
   clearCachedUnitsOffline,
@@ -308,22 +309,22 @@ export function App() {
   useEffect(() => {
     const unitMeta = activeUnitId ? index?.unitsById.get(activeUnitId) : undefined;
     const titles: Record<AppView, string> = {
-      landing: "Meslek Lisesi (MTAL) Ders Notları, Konu Anlatımı ve Test | Bozkıredu",
-      campus: `${store.selectedGrade}. Sınıf Meslek Lisesi Ders Notları | Bozkıredu MTAL+`,
+      landing: "Meslek Lisesi (MTAL) Çalışma Özetleri, Konu Anlatımı ve Test | BozkırEdu",
+      campus: `${store.selectedGrade}. Sınıf Meslek Lisesi Çalışma Özetleri | BozkırEdu MTAL+`,
       unit: unitMeta
-        ? `${unitMeta.title} (${unitMeta.grade}. Sınıf ${unitMeta.subjectName}) | Bozkıredu MTAL+`
-        : "Ünite Konu Anlatımı ve Test | Bozkıredu MTAL+",
-      glossary: "Meslek Lisesi Terim Sözlüğü (7.031 Kavram) | Bozkıredu MTAL+",
-      "mock-exam": "MTAL Karma Deneme Sınavı ve Test Çöz | Bozkıredu MTAL+",
-      review: "Tekrar Kutusu (Leitner Kartlar) | Bozkıredu MTAL+",
-      references: "MTAL Cep Referans Tabloları (İSG, Direnç, Vital, TDHP) | Bozkıredu",
-      tools: "Çalışma Atölyesi (Sprint, Pomodoro, Hesaplayıcı) | Bozkıredu MTAL+",
-      settings: "Ayarlar ve Veri Yönetimi | Bozkıredu MTAL+",
+        ? `${unitMeta.title} (${unitMeta.grade}. Sınıf ${unitMeta.subjectName}) | BozkırEdu MTAL+`
+        : "Ünite Konu Anlatımı ve Test | BozkırEdu MTAL+",
+      glossary: "Meslek Lisesi Terim Sözlüğü (7.031 Kavram) | BozkırEdu MTAL+",
+      "mock-exam": "MTAL Karma Deneme Sınavı ve Test Çöz | BozkırEdu MTAL+",
+      review: "Tekrar Kutusu (Leitner Kartlar) | BozkırEdu MTAL+",
+      references: "MTAL Cep Referans Tabloları (İSG, Direnç, Vital, TDHP) | BozkırEdu",
+      tools: "Çalışma Atölyesi (Sprint, Pomodoro, Hesaplayıcı) | BozkırEdu MTAL+",
+      settings: "Ayarlar ve Veri Yönetimi | BozkırEdu MTAL+",
     };
     const descriptions: Record<AppView, string> = {
       landing:
-        "9, 10, 11 ve 12. sınıf Elektrik-Elektronik, Sağlık Hizmetleri ve Muhasebe ders notları, 2026 MEB ünite özetleri, bilgi kartları ve ücretsiz testler.",
-      campus: `${store.selectedGrade}. sınıf MTAL ders kitapları, ünite konu anlatımları, bilgi kartları ve ücretsiz testler.`,
+        "9, 10, 11 ve 12. sınıf 93 ders modülüyle uyumlu bağımsız çalışma özetleri, 535 ünite, 16 mesleki alan ve dal, bilgi kartları ve ücretsiz çevrimdışı testler.",
+      campus: `${store.selectedGrade}. sınıf MTAL ders modülleriyle uyumlu bağımsız çalışma özetleri, bilgi kartları ve ücretsiz testler.`,
       unit: unitMeta
         ? `${unitMeta.grade}. sınıf ${unitMeta.subjectName} — Ünite ${unitMeta.unitNumber}: ${unitMeta.title} konu anlatımı, bilgi kartları, D/Y ve test soruları.`
         : "MEB 2026 müfredatına uygun ünite konu anlatımı, bilgi kartları ve testler.",
@@ -657,9 +658,7 @@ export function App() {
           <div className="bz-container">
             <VStack gap={1.5}>
               <Text type="supporting" color="secondary" as="p" style={{ margin: 0, lineHeight: 1.55 }}>
-                Bozkıredu MTAL+, MEB&apos;e bağlı resmî bir kurum uygulaması değildir; kamuya açık
-                öğretim programları referans alınarak bağımsız ve ücretsiz hazırlanmış açık kaynak bir
-                eğitim projesidir.
+                {INDEPENDENCE_AND_FSEK_NOTICE}
               </Text>
               <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
                 <Text type="supporting" color="secondary">

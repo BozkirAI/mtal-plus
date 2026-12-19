@@ -1,8 +1,8 @@
-# DESIGN.md — Bozkıredu MTAL+
+# DESIGN.md — BozkırEdu MTAL+
 
 ## Design Direction
 
-**Bozkıredu MTAL+** is a calm, offline-first study studio for Turkish Vocational and Technical Anatolian High School (MTAL, grades 9–12) students across **Elektrik-Elektronik Teknolojisi**, **Sağlık Hizmetleri**, **Muhasebe ve Finansman**, and common vocational courses (**Mesleki Gelişim Atölyesi 9**, **Ahilik Kültürü ve Girişimcilik 12**).
+**BozkırEdu MTAL+** is a calm, offline-first study studio for Turkish Vocational and Technical Anatolian High School (MTAL, grades 9–12) students across **Elektrik-Elektronik Teknolojisi**, **Sağlık Hizmetleri**, **Muhasebe ve Finansman**, and common vocational courses (**Mesleki Gelişim Atölyesi 9**, **Ahilik Kültürü ve Girişimcilik 12**).
 
 The interface prioritizes sustained textbook reading, low-end school hardware performance, and zero distraction over decorative chrome:
 

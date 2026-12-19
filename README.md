@@ -6,25 +6,25 @@
   <img src="public/brand/bozkiredu-black.png" alt="BozkırEdu" width="260" />
 </picture>
 
-# Bozkıredu MTAL+
+# BozkırEdu MTAL+
 
-**Türkiye Mesleki ve Teknik Anadolu Liseleri (9–12. sınıf) için ücretsiz, açık kaynaklı (MIT), sunucusuz ve çevrimdışı (PWA) çoklu bölüm çalışma kampüsü.**
+**Türkiye Mesleki ve Teknik Anadolu Liseleri (9–12. sınıf) için ücretsiz, açık kaynaklı (MIT), sunucusuz ve çevrimdışı (PWA) bağımsız çalışma kampüsü.**
 
 [![Lisans: MIT](https://img.shields.io/badge/Lisans-MIT-blue.svg)](LICENSE)
-![MEB 2026](https://img.shields.io/badge/MEB%20Ders%20Kitab%C4%B1-93%20Kitap%20%C2%B7%20535%20%C3%9Cnite-1d4ed8)
+![Ders Modülleri](https://img.shields.io/badge/Ders%20Mod%C3%BCl%C3%BC-93%20Mod%C3%BCl%20%C2%B7%20535%20%C3%9Cnite-1d4ed8)
 ![Terim Sözlüğü](https://img.shields.io/badge/Terim%20S%C3%B6zl%C3%BC%C4%9F%C3%BC-7.031%20Kavram-0f766e)
 ![Temalar](https://img.shields.io/badge/Tema-10%20Haz%C4%B1r%20Tema-4ade80)
 ![Gizlilik](https://img.shields.io/badge/Verileriniz-Sadece%20Cihaz%C4%B1n%C4%B1zda-111318)
 
 <br />
 
-<img src="docs/assets/demo.gif" alt="Bozkıredu MTAL+ canlı arayüz önizlemesi" width="880" />
+<img src="docs/assets/demo.gif" alt="BozkırEdu MTAL+ canlı arayüz önizlemesi" width="880" />
 
 </div>
 
 ---
 
-## Neden Bozkıredu MTAL+?
+## Neden BozkırEdu MTAL+?
 
 - **Tamamen Cihazınızda (Sunucusuz Gizlilik):** Adınız, ilerlemeniz, notlarınız, bilgi kartı kutularınız ve PDF kaynaklarınız yalnızca tarayıcınızdaki `localStorage + IndexedDB` hibrit deposunda saklanır; hiçbir sunucuya gönderilmez, hesap veya kayıt gerekmez.
 - **Taşınabilir `.json` Yedekleme:** İstediğiniz zaman tüm verilerinizi tek bir `.json` dosyası olarak dışa aktarabilir, başka bir cihazda **Birleştir** veya **Üzerine Yaz** seçeneğiyle geri yükleyebilirsiniz.
@@ -39,15 +39,15 @@
 
 ## Kapsam ve Doğrulanmış Müfredat İçeriği
 
-Toplam **93 güncel 2026 MEB ders kitabı**, **535 ünite** ve **16 resmi alt dal** tam şema doğrulamasından geçirilmiş şekilde tek uygulamada toplanmıştır:
+Toplam **93 ders modülüyle uyumlu bağımsız çalışma özetleri**, **535 ünite** ve **16 mesleki alan ve dal** tam şema doğrulamasından geçirilmiş şekilde tek uygulamada toplanmıştır:
 
-| Alan | Ders / Kitap | Ünite | Alt Dallar |
+| Alan | Ders Modülü | Ünite | Mesleki Dallar |
 | :--- | :---: | :---: | :--- |
-| **Elektrik-Elektronik Teknolojisi** | 44 | 245 | 10 alt dal (`elektrik-tesisatlari-ve-dagitim`, `endustriyel-bakim-onarim`, `otomasyon-sistemleri`, `elektrikli-ev-aletleri`, `asansor-sistemleri`, `guvenlik-sistemleri`, `haberlesme-sistemleri`, `goruntu-ve-ses-sistemleri`, `savunma-elektronik`, `yuksek-gerilim-sistemleri`) |
-| **Sağlık Hizmetleri** | 23 | 142 | 3 alt dal (`hemsire-yardimciligi`, `ebe-yardimciligi`, `saglik-bakim-teknisyenligi`) |
-| **Muhasebe ve Finansman** | 24 | 136 | 3 alt dal (`muhasebe`, `dis-ticaret-ofis-hizmetleri`, `finans-ve-borsa-hizmetleri`) |
-| **Ortak Alan Dersleri** | 2 | 12 | Tüm alanlarda otomatik dahil (*Mesleki Gelişim Atölyesi 9* & *Ahilik Kültürü ve Girişimcilik 12*) |
-| **Toplam** | **93** | **535** | **16 alt dal + Ortak** |
+| **Elektrik-Elektronik Teknolojisi** | 44 ders modülü | 245 | 10 dal (`elektrik-tesisatlari-ve-dagitim`, `endustriyel-bakim-onarim`, `otomasyon-sistemleri`, `elektrikli-ev-aletleri`, `asansor-sistemleri`, `guvenlik-sistemleri`, `haberlesme-sistemleri`, `goruntu-ve-ses-sistemleri`, `savunma-elektronik`, `yuksek-gerilim-sistemleri`) |
+| **Sağlık Hizmetleri** | 23 ders modülü | 142 | 3 dal (`hemsire-yardimciligi`, `ebe-yardimciligi`, `saglik-bakim-teknisyenligi`) |
+| **Muhasebe ve Finansman** | 24 ders modülü | 136 | 3 dal (`muhasebe`, `dis-ticaret-ofis-hizmetleri`, `finans-ve-borsa-hizmetleri`) |
+| **Ortak Alan Dersleri** | 2 ders modülü | 12 | Tüm alanlarda otomatik dahil (*Mesleki Gelişim Atölyesi 9* & *Ahilik Kültürü ve Girişimcilik 12*) |
+| **Toplam** | **93 ders modülü** | **535** | **16 mesleki alan ve dal + Ortak** |
 
 ### Etkileşimli Çalışma Modülleri
 - **2.650** derin konu anlatım kartı (`detailedExplanation`, ASCII `textDiagram`, kod/formül örnekleri, sınav ipuçları, yaygın hatalar, kişisel notlar ve yazdırma görünümü)
@@ -104,7 +104,8 @@ npm run preview        # Derlenen uygulamayı yerelde önizler
 
 ## Yasal Uyarı, KVKK ve Üçüncü Taraf Lisanslar
 
-- **Resmî Bağımsızlık:** Bozkıredu MTAL+, Millî Eğitim Bakanlığı (MEB) veya herhangi bir resmî kurumla bağlantılı değildir; kamuya açık öğretim programları referans alınarak bağımsız ve ücretsiz hazırlanmış açık kaynak bir eğitim projesidir. Telifli ders kitabı PDF'leri repoda ve sunucuda barındırılmaz.
+- **Resmî Bağımsızlık ve 5846 FSEK Şerhi:** BozkırEdu MTAL+, T.C. Millî Eğitim Bakanlığı (MEB) veya herhangi bir resmi kurum ile bağlantılı değildir; 5580 sayılı Kanun kapsamında özel öğretim kurumu değildir. Telifli MEB ders kitaplarının kopyasını değil, 2026 mesleki eğitim öğretim programlarıyla uyumlu özgün çalışma özetleri ve alıştırmalar sunar. Ücretsiz, reklamsız ve MIT lisanslıdır; tüm veriler yalnızca cihazınızda (`localStorage / IndexedDB`) saklanır (**0 KB dış veri çıkışı**).
+- **Lisans Kapsamı:** Kaynak kodu [MIT Lisansı](LICENSE) kapsamındadır. Özgün çalışma özetleri, alıştırmalar ve test soruları 5846 sayılı FSEK kapsamında bağımsız eğitim materyali olarak sunulur; MEB adı yalnızca öğretim programı uyumluluğunu belirtmek amacıyla referans olarak anılır.
 - **KVKK ve Yerel Gizlilik:** Uygulama hiçbir kişisel veri toplamaz, takip çerezi veya analitik kullanmaz; tüm ilerleme ve notlar yalnızca kullanıcının kendi cihazında (`localStorage + IndexedDB`) saklanır.
 - **Eğitim Amaçlı Kullanım:** Sağlık, elektrik/İSG ve muhasebe/vergi içerik ve hesaplayıcıları yalnızca eğitim amaçlıdır; tıbbi tanı, yetkisiz tesisat uygulaması veya mali müşavirlik yerine geçmez.
 - **İletişim ve Uyar-Kaldır:** Düzeltme veya içerik bildirimleri için [bozkiredu.org](https://bozkiredu.org) üzerinden ya da [GitHub Issues](https://github.com/BozkirAI/mtal-plus/issues) aracılığıyla iletişime geçebilirsiniz.

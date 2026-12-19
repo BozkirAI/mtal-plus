@@ -1,7 +1,8 @@
-const CACHE_NAME = "bozkiredu-mtal-plus-offline-v2";
+const CACHE_NAME = "bozkiredu-mtal-plus-offline-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
+  "./init.js",
   "./manifest.webmanifest",
   "./brand/bozkiredu-black.png",
   "./brand/bozkiredu-white.png",

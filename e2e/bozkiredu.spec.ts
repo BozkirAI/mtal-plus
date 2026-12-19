@@ -41,19 +41,25 @@ async function enterCampusAsNamed(
   await expect(page.getByRole("heading", { name: `Hoş geldin, ${name}` })).toBeVisible();
 }
 
-test.describe("Bozkıredu MTAL+ E2E Suite", () => {
+test.describe("BozkırEdu MTAL+ E2E Suite", () => {
   test("landing renders brand logo, self-hosted fonts, live MEB counts, and 0 console errors", async ({
     page,
   }) => {
     const errors = attachErrorCollector(page);
     await page.goto("/");
 
-    await expect(page).toHaveTitle(/Meslek Lisesi \(MTAL\) Ders Notları.*Bozkıredu/);
-    await expect(page.getByRole("heading", { level: 1, name: "Bozkıredu MTAL+" })).toBeVisible();
-    await expect(page.getByText("93 güncel 2026 MEB ders kitabı")).toBeVisible();
+    await expect(page).toHaveTitle(/Meslek Lisesi \(MTAL\) Çalışma Özetleri.*BozkırEdu/);
+    await expect(page.getByRole("heading", { level: 1, name: "BozkırEdu MTAL+" })).toBeVisible();
+    await expect(page.getByText("93 ders modülüyle uyumlu bağımsız çalışma özetleri")).toBeVisible();
     await expect(page.getByText("535 ünite")).toBeVisible();
+    await expect(page.getByText("16 mesleki alan ve dal")).toBeVisible();
     await expect(page.getByText("7.031 terim")).toBeVisible();
     await expect(page.getByText("Verileriniz Sadece Sizin Cihazınızda")).toBeVisible();
+
+    // Verify no copyrighted textbook phrasing leaked
+    const bodyText = await page.evaluate(() => document.body.innerText);
+    expect(bodyText).not.toMatch(/93 güncel 2026 MEB ders kitabı|44 MEB ders kitabı|23 MEB ders kitabı|24 MEB ders kitabı|16 resmi MEB alt dalı/);
+    expect(bodyText).toContain("5580 sayılı Kanun kapsamında özel öğretim kurumu değildir");
 
     // Verify SEO metadata & JSON-LD structured data
     const seo = await page.evaluate(() => {
@@ -79,7 +85,7 @@ test.describe("Bozkıredu MTAL+ E2E Suite", () => {
 
     // Verify footer MEB independence disclaimer & Yasal Uyarı / KVKK modal
     await expect(
-      page.getByText(/MEB'e bağlı resmî bir kurum uygulaması değildir/)
+      page.getByRole("contentinfo").getByText(/T\.C\. Millî Eğitim Bakanlığı \(MEB\) veya herhangi bir resmi kurum ile bağlantılı değildir/)
     ).toBeVisible();
     await page.getByRole("button", { name: "Yasal Uyarı, KVKK ve İletişim" }).click();
     const legalDialog = page.locator("dialog[open]");
@@ -182,7 +188,7 @@ test.describe("Bozkıredu MTAL+ E2E Suite", () => {
     // Empty name validation on İsimle Giriş
     await page.getByRole("button", { name: "Çalışma Kampüsüne Gir" }).click();
     await expect(page.getByText(/ad/i).first()).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Bozkıredu MTAL+" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "BozkırEdu MTAL+" })).toBeVisible();
 
     // Switch to Konuk Girişi and enter without name
     await page.getByRole("radio", { name: "Konuk Girişi" }).click();
@@ -221,7 +227,7 @@ test.describe("Bozkıredu MTAL+ E2E Suite", () => {
     await expect(
       page.getByRole("heading", { level: 1, name: /Ünite 1: Elektriğin Temel Esasları/ })
     ).toBeVisible();
-    await expect(page.getByText(/Kaynak MEB Kitabı:/)).toBeVisible();
+    await expect(page.getByText(/Referans Öğretim Programı:/)).toBeVisible();
 
     // Mark first card understood
     await page.getByRole("button", { name: "Anladım İşaretle" }).first().click();
@@ -390,7 +396,7 @@ test.describe("Bozkıredu MTAL+ E2E Suite", () => {
     // Inline 2-step reset confirmation returns cleanly to landing
     await page.getByRole("button", { name: "Yerel Veriyi Sıfırla" }).click();
     await page.getByRole("button", { name: "Evet, Tüm Yerel Veriyi Sil" }).click();
-    await expect(page.getByRole("heading", { level: 1, name: "Bozkıredu MTAL+" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "BozkırEdu MTAL+" })).toBeVisible();
     expect(errors).toEqual([]);
   });
 
@@ -402,7 +408,7 @@ test.describe("Bozkıredu MTAL+ E2E Suite", () => {
     const res = await request.get("/elektrik-elektronik/10/elektrik-elektronik-esaslari/");
     expect(res.ok()).toBe(true);
     const rawHtml = await res.text();
-    expect(rawHtml).toContain("10. Sınıf Elektrik-Elektronik Esasları Ders Notları, Özet ve Test | Bozkıredu");
+    expect(rawHtml).toContain("10. Sınıf Elektrik-Elektronik Esasları Çalışma Özetleri ve Test | BozkırEdu");
     expect(rawHtml).toContain('rel="canonical" href="https://plus.bozkiredu.org/elektrik-elektronik/10/elektrik-elektronik-esaslari/"');
     expect(rawHtml).toContain("Elektriğin Temel Esasları");
 

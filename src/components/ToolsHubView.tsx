@@ -1122,8 +1122,8 @@ function PdfLibraryTool({
             <VStack gap={0.5}>
               <Heading level={2}>Çevrimdışı PDF Kitaplığım</Heading>
               <Text type="supporting" color="secondary">
-                Ders notlarını veya MEB kitap PDF&apos;lerini tarayıcının IndexedDB deposunda
-                (sunucuya göndermeden) sakla. Toplam: {totalMb} MB.
+                Ders notlarını veya kendi PDF dosyalarını tarayıcının IndexedDB deposunda
+                (sunucuya göndermeden, 0 KB dış veri çıkışıyla) sakla. Toplam: {totalMb} MB.
               </Text>
             </VStack>
             <div>

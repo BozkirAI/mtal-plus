@@ -154,12 +154,13 @@ export function LandingPage({
         <VStack gap={5}>
           <VStack gap={3}>
             <h1 id="landing-heading" className="bz-hero-title">
-              Bozkıredu MTAL+
+              BozkırEdu MTAL+
             </h1>
             <p className="bz-hero-lead">
               Türkiye 9–12. sınıf Mesleki ve Teknik Anadolu Liseleri için{" "}
-              <strong>{manifestCounts.courses} güncel 2026 MEB ders kitabı</strong>,{" "}
-              <strong>{manifestCounts.units} ünite</strong> ve{" "}
+              <strong>{manifestCounts.courses} ders modülüyle uyumlu bağımsız çalışma özetleri</strong>,{" "}
+              <strong>{manifestCounts.units} ünite</strong>,{" "}
+              <strong>16 mesleki alan ve dal</strong> ve{" "}
               <strong>{manifestCounts.glossaryCount.toLocaleString("tr-TR")} terim</strong>{" "}
               tek bir sade, çevrimdışı ve açık kaynak çalışma kampüsünde.
             </p>
@@ -183,7 +184,7 @@ export function LandingPage({
                         hasTabularNumbers
                         style={{ whiteSpace: "nowrap", textAlign: "right" }}
                       >
-                        {st.courses} kitap · {st.units} ünite · {st.branches} dal
+                        {st.courses} ders modülü · {st.units} ünite · {st.branches} dal
                       </Text>
                     )}
                   </div>
@@ -199,7 +200,7 @@ export function LandingPage({
                   hasTabularNumbers
                   style={{ whiteSpace: "nowrap" }}
                 >
-                  2 kitap · 12 ünite
+                  2 ders modülü · 12 ünite
                 </Text>
               </div>
             </VStack>

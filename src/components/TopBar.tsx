@@ -61,7 +61,7 @@ export function TopBar({
         <button
           type="button"
           onClick={() => onNavigate(hasEnteredCampus ? "campus" : "landing")}
-          aria-label="Bozkıredu MTAL+ ana sayfa"
+          aria-label="BozkırEdu MTAL+ ana sayfa"
           style={{
             background: "transparent",
             border: 0,

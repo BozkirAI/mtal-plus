@@ -108,8 +108,8 @@ for (const gradeEntry of manifest.grades) {
         subj.units.length > 5 ? `${unitTitlesPreview} ve diğer üniteler` : unitTitlesPreview;
 
       const relUrl = `/${fieldEntry.slug}/${gradeEntry.grade}/${subj.slug}/`;
-      const title = `${gradeEntry.grade}. Sınıf ${subj.name} Ders Notları, Özet ve Test | Bozkıredu`;
-      const description = `${gradeEntry.grade}. sınıf ${fieldEntry.name} ${subj.name} MEB ders kitabı ünite özetleri (${subj.units.length} ünite): ${unitNamesDesc}. Ücretsiz konu anlatımı, bilgi kartları ve testler.`;
+      const title = `${gradeEntry.grade}. Sınıf ${subj.name} Çalışma Özetleri ve Test | BozkırEdu`;
+      const description = `${gradeEntry.grade}. sınıf ${fieldEntry.name} ${subj.name} bağımsız çalışma özetleri (${subj.units.length} ünite): ${unitNamesDesc}. Ücretsiz konu anlatımı, bilgi kartları ve testler. MEB ile bağlantılı değildir.`;
 
       const unitListItems = subj.units
         .map(
@@ -119,12 +119,12 @@ for (const gradeEntry of manifest.grades) {
         .join("\n          ");
 
       const mainHtml = `<main style="max-width:760px;margin:40px auto;padding:0 20px;font-family:system-ui,sans-serif;font-size:16px;line-height:1.6;color:#0a0a0a">
-        <p style="font-size:14px;color:#525252;margin:0 0 8px"><a href="/">Bozkıredu MTAL+</a> / <a href="/${fieldEntry.slug}/">${escapeHtml(fieldEntry.name)}</a> / ${gradeEntry.grade}. Sınıf</p>
-        <h1 style="font-size:32px;line-height:1.15;margin:0 0 12px">${gradeEntry.grade}. Sınıf ${escapeHtml(subj.name)} Ders Notları ve Testler</h1>
+        <p style="font-size:14px;color:#525252;margin:0 0 8px"><a href="/">BozkırEdu MTAL+</a> / <a href="/${fieldEntry.slug}/">${escapeHtml(fieldEntry.name)}</a> / ${gradeEntry.grade}. Sınıf</p>
+        <h1 style="font-size:32px;line-height:1.15;margin:0 0 12px">${gradeEntry.grade}. Sınıf ${escapeHtml(subj.name)} Çalışma Özetleri ve Testler</h1>
         <p style="font-size:16px;margin:0 0 16px">${escapeHtml(description)}</p>
         <h2 style="font-size:22px;line-height:1.25;margin:24px 0 8px">Ünite Listesi (${subj.units.length} Ünite)</h2>
         <ol style="padding-left:20px">${unitListItems}</ol>
-        <p style="font-size:14px;color:#525252;margin-top:24px">Bozkıredu MTAL+, MEB&apos;e bağlı resmî bir kurum uygulaması değildir; bağımsız ve ücretsiz açık kaynaklıdır (<a href="https://bozkiredu.org">bozkiredu.org</a>).</p>
+        <p style="font-size:14px;color:#525252;border-top:1px solid #e5e5e5;padding-top:16px;margin-top:24px">BozkırEdu MTAL+, T.C. Millî Eğitim Bakanlığı (MEB) veya herhangi bir resmi kurum ile bağlantılı değildir; 5580 sayılı Kanun kapsamında özel öğretim kurumu değildir. Telifli MEB ders kitaplarının kopyasını değil, 2026 mesleki eğitim öğretim programlarıyla uyumlu özgün çalışma özetleri ve alıştırmalar sunar. Ücretsiz, reklamsız ve MIT lisanslıdır; tüm veriler yalnızca cihazınızda (localStorage / IndexedDB) saklanır (0 KB dış veri çıkışı). <a href="https://bozkiredu.org">bozkiredu.org</a></p>
       </main>`;
 
       writeCourseHtml({ relUrl, title, description, mainHtml });
@@ -149,8 +149,8 @@ for (const slug of ["elektrik-elektronik", "saglik-hizmetleri", "muhasebe-finans
   const list = coursesByField.get(slug) ?? [];
   const fieldTitle = FIELD_NAMES[slug];
   const relUrl = `/${slug}/`;
-  const title = `${fieldTitle} (9–12. Sınıf) MTAL Ders Notları ve Testler | Bozkıredu`;
-  const description = `${fieldTitle} alanı 9, 10, 11 ve 12. sınıf güncel MEB ders kitapları (${list.length} ders): ücretsiz ünite özetleri, terim sözlüğü, simülatörler ve testler.`;
+  const title = `${fieldTitle} (9–12. Sınıf) MTAL Çalışma Özetleri ve Testler | BozkırEdu`;
+  const description = `${fieldTitle} alanı 9, 10, 11 ve 12. sınıf için ${list.length} ders modülüyle uyumlu bağımsız çalışma özetleri: ücretsiz ünite özetleri, terim sözlüğü, simülatörler ve testler. MEB ile bağlantılı değildir.`;
 
   const listItems = list
     .map(
@@ -160,11 +160,12 @@ for (const slug of ["elektrik-elektronik", "saglik-hizmetleri", "muhasebe-finans
     .join("\n          ");
 
   const mainHtml = `<main style="max-width:760px;margin:40px auto;padding:0 20px;font-family:system-ui,sans-serif;font-size:16px;line-height:1.6;color:#0a0a0a">
-        <p style="font-size:14px;color:#525252;margin:0 0 8px"><a href="/">Bozkıredu MTAL+</a> / ${escapeHtml(fieldTitle)}</p>
-        <h1 style="font-size:32px;line-height:1.15;margin:0 0 12px">${escapeHtml(fieldTitle)} Ders Notları ve Üniteler</h1>
+        <p style="font-size:14px;color:#525252;margin:0 0 8px"><a href="/">BozkırEdu MTAL+</a> / ${escapeHtml(fieldTitle)}</p>
+        <h1 style="font-size:32px;line-height:1.15;margin:0 0 12px">${escapeHtml(fieldTitle)} Çalışma Özetleri ve Üniteler</h1>
         <p style="font-size:16px;margin:0 0 16px">${escapeHtml(description)}</p>
-        <h2 style="font-size:22px;line-height:1.25;margin:24px 0 8px">Tüm Sınıflar (${list.length} Ders Kitabı)</h2>
+        <h2 style="font-size:22px;line-height:1.25;margin:24px 0 8px">Tüm Sınıflar (${list.length} Ders Modülü)</h2>
         <ul style="padding-left:20px">${listItems}</ul>
+        <p style="font-size:14px;color:#525252;border-top:1px solid #e5e5e5;padding-top:16px;margin-top:24px">BozkırEdu MTAL+, T.C. Millî Eğitim Bakanlığı (MEB) veya herhangi bir resmi kurum ile bağlantılı değildir; 5580 sayılı Kanun kapsamında özel öğretim kurumu değildir. Telifli MEB ders kitaplarının kopyasını değil, 2026 mesleki eğitim öğretim programlarıyla uyumlu özgün çalışma özetleri ve alıştırmalar sunar. Ücretsiz, reklamsız ve MIT lisanslıdır; tüm veriler yalnızca cihazınızda (localStorage / IndexedDB) saklanır (0 KB dış veri çıkışı). <a href="https://bozkiredu.org">bozkiredu.org</a></p>
       </main>`;
 
   writeCourseHtml({ relUrl, title, description, mainHtml });

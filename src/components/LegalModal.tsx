@@ -57,14 +57,15 @@ export function LegalModal({ isOpen, onClose }: LegalModalProps) {
 
         <VStack gap={1.5}>
           <Heading level={2} style={{ fontSize: "1rem" }}>
-            1. Resmî Bağımsızlık ve Telif Hakkı Şeffaflığı
+            1. Resmî Bağımsızlık ve 5846 Sayılı FSEK Telif Şeffaflığı
           </Heading>
           <Text type="supporting" color="secondary" as="p" style={{ margin: 0, lineHeight: 1.65 }}>
-            Bozkıredu MTAL+, Millî Eğitim Bakanlığı (MEB) veya herhangi bir resmî kurumla bağlantılı
-            resmî bir uygulama değildir; kamuya açık öğretim programları referans alınarak bağımsız,
-            reklamsız ve MIT lisansı altında ücretsiz hazırlanmış açık kaynak bir eğitim projesidir.
-            Telifli ders kitabı PDF&apos;leri sunucuda veya depoda barındırılmaz ve dağıtılmaz;
-            içerikler özgün ders özetleri ve alıştırmalardan oluşur.
+            BozkırEdu MTAL+, T.C. Millî Eğitim Bakanlığı (MEB) veya herhangi bir resmi kurum ile
+            bağlantılı değildir; 5580 sayılı Kanun kapsamında özel öğretim kurumu değildir. Telifli
+            MEB ders kitaplarının kopyasını değil, 2026 mesleki eğitim öğretim programlarıyla uyumlu
+            özgün çalışma özetleri ve alıştırmalar sunar. Ücretsiz, reklamsız ve MIT lisanslıdır
+            (kaynak kodu MIT lisansı altındadır; özgün ders özetleri 5846 sayılı FSEK kapsamında
+            bağımsız eğitim materyali olarak sunulur).
           </Text>
         </VStack>
 
@@ -77,7 +78,8 @@ export function LegalModal({ isOpen, onClose }: LegalModalProps) {
           <VStack gap={1}>
             <Text type="supporting" color="secondary" as="p" style={{ margin: 0, lineHeight: 1.6 }}>
               • Tarafımızca hiçbir kişisel veri (ad, e-posta, konum, not veya ilerleme) toplanmaz,
-              işlenmez ve herhangi bir sunucuya iletilmez.
+              işlenmez ve herhangi bir sunucuya iletilmez (<strong>0 KB dış veri çıkışı</strong>;
+              <code>connect-src &apos;self&apos;</code>).
             </Text>
             <Text type="supporting" color="secondary" as="p" style={{ margin: 0, lineHeight: 1.6 }}>
               • Uygulamada reklam, takip çerezi (cookie) veya üçüncü taraf analitik izleyicisi

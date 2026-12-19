@@ -9,17 +9,19 @@ import {
 } from "../types/curriculum";
 import { isValidFieldSlug, isValidGradeLevel } from "./storage";
 
+export const INDEPENDENCE_AND_FSEK_NOTICE =
+  "BozkırEdu MTAL+, T.C. Millî Eğitim Bakanlığı (MEB) veya herhangi bir resmi kurum ile bağlantılı değildir; 5580 sayılı Kanun kapsamında özel öğretim kurumu değildir. Telifli MEB ders kitaplarının kopyasını değil, 2026 mesleki eğitim öğretim programlarıyla uyumlu özgün çalışma özetleri ve alıştırmalar sunar. Ücretsiz, reklamsız ve MIT lisanslıdır; tüm veriler yalnızca cihazınızda (localStorage / IndexedDB) saklanır (0 KB dış veri çıkışı).";
+
 export const OPEN_SOURCE_NOTICE = {
   license: "MIT",
-  title: "Bozkıredu MTAL+ — Açık Kaynak ve Ücretsiz Eğitim Kampüsü",
-  summary:
-    "Bozkıredu MTAL+ MIT lisansı ile açık kaynaklıdır; reklamsız, sınırsız, ücretsiz ve kısıtlı internetli okul bilgisayarlarında çevrimdışı çalışacak şekilde tasarlanmıştır.",
+  title: "BozkırEdu MTAL+ — Açık Kaynak ve Ücretsiz Eğitim Kampüsü",
+  summary: INDEPENDENCE_AND_FSEK_NOTICE,
 } as const;
 
 export const LOCAL_PRIVACY_NOTICE = {
   title: "Verileriniz Yalnızca Cihazınızda Saklanır",
   summary:
-    "Adınız, çalışma ilerlemeniz, notlarınız ve PDF kaynaklarınız tamamen cihazınızda localStorage + IndexedDB içinde tutulur; hiçbir sunucuya gönderilmez. İstediğiniz zaman .json yedek paketi ile dışa/içe aktarabilirsiniz.",
+    "Adınız, çalışma ilerlemeniz, notlarınız ve PDF kaynaklarınız tamamen cihazınızda localStorage + IndexedDB içinde tutulur; hiçbir sunucuya gönderilmez (0 KB dış veri çıkışı). İstediğiniz zaman .json yedek paketi ile dışa/içe aktarabilirsiniz.",
 } as const;
 
 export const LANDING_DEPARTMENTS: readonly MtalFieldMeta[] = MTAL_FIELDS.filter(

@@ -1,6 +1,8 @@
 # Third-Party Licenses & Font Attributions
 
-Bozkıredu MTAL+ bundles self-hosted open-source fonts inside `public/fonts/` and uses open-source libraries under permissive licenses. All third-party notices required for redistribution are recorded below.
+BozkırEdu MTAL+ bundles self-hosted open-source fonts inside `public/fonts/` and uses open-source libraries under permissive licenses. All third-party notices required for redistribution are recorded below.
+
+**License Scope Note:** The [MIT License](LICENSE) covers the **BozkırEdu MTAL+ source code** (`src/`, `scripts/`, `tests/`, configuration). Original study summaries and practice exercises are independently authored educational content aligned with publicly available 2026 vocational curriculum outlines (not copies of copyrighted MEB textbooks) in accordance with Turkish Law No. 5846 (FSEK).
 
 ---
 
